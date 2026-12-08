@@ -1,0 +1,14 @@
+[package]
+name = "cnc_fly"
+version = "0.1.0"
+edition = "2021"
+description = "FlyClass's vector physics translated from the C&C Remastered Red Alert source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+cnc_coord = { path = "../cnc_coord" }

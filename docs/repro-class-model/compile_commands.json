@@ -1,0 +1,10 @@
+[
+ {
+  "directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/docs/repro-class-model",
+  "file": "/home/hyperion/Projects/CnCRemasteredRustMigration/docs/repro-class-model/repro.cpp",
+  "arguments": [
+   "clang", "-x", "c++", "-std=gnu++14", "-fms-extensions",
+   "-c", "repro.cpp", "-o", "repro.o"
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+[package]
+name = "cnc_mixfile"
+version = "0.1.0"
+edition = "2021"
+description = "MixFileClass translated from the C&C Remastered Red Alert source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+# `Offset` hashes every filename with `CRCEngine` before it searches the index,
+# so the wrapper needs that engine too -- and the crate that carries it (already
+# differentially verified against the original C++) is used rather than
+# restating the algorithm.
+cnc_crc = { path = "../cnc_crc" }

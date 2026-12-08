@@ -1,0 +1,20 @@
+# Rust build output
+rust/target/
+
+# Compiled object files
+*.o
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Session state evidence (deliberately not version-controlled)
+.omo/evidence/
+
+# Scratch output
+/tmp/
+
+# Vendored EA source tree: an INDEPENDENT git clone with its own .git.
+# Committing it would create an embedded-repo gitlink and duplicate a
+# repository that must stay outside this one. See docs/hybrid-migration.md.
+CnC_Remastered_Collection/

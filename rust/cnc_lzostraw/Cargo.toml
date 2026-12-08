@@ -1,0 +1,16 @@
+[package]
+name = "cnc_lzostraw"
+version = "0.1.0"
+edition = "2021"
+description = "LZOStraw translated from the C&C Remastered Red Alert source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+
+[dev-dependencies]
+cnc_lzopipe = { path = "../cnc_lzopipe" }

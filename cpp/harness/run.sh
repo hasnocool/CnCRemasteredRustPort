@@ -1,0 +1,897 @@
+#!/usr/bin/env bash
+# Build every translated Rust crate, then link each one with its C++ reference
+# and compare the two implementations.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$root"
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+echo "==> building Rust staticlibs"
+(cd rust && cargo build --release --quiet)
+
+echo "==> preparing HSV reference source"
+tools/prepare_hsv_reference.sh
+
+echo "==> compiling HSV differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/hsv \
+  cpp/harness/hsv_diff.cpp \
+  /tmp/patched_hsv.cpp \
+  cpp/extracted/hsv/rgb.cpp \
+  rust/target/release/libcnc_hsv.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_hsv_diff
+
+echo "==> compiling RGB differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/rgb \
+  cpp/harness/rgb_diff.cpp \
+  "${RGB_REFERENCE:-/tmp/patched_rgb.cpp}" \
+  rust/target/release/libcnc_rgb.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_rgb_diff
+
+echo "==> compiling Palette differential harness"
+clang++ -std=c++14 -O2 -w \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/palette \
+  cpp/harness/palette_diff.cpp \
+  cpp/extracted/palette/palettec.cpp cpp/extracted/palette/rgb.cpp \
+  rust/target/release/libcnc_palette.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_palette_diff
+
+echo "==> compiling LZO1X differential harness"
+# The reference is the ORIGINAL goto-based source; the -D renames give its
+# functions distinct symbols so both sides link into one binary.
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED \
+  -I/tmp/opencode/cnc/ra -Icpp/harness \
+  -Dlzo1x_1_compress=lzo1x_1_compress_orig \
+  -Dlzo1x_decompress=lzo1x_decompress_orig \
+  cpp/harness/lzo_diff.cpp \
+  /tmp/opencode/cnc/ra/lzo1x_c.cpp /tmp/opencode/cnc/ra/lzo1x_d.cpp \
+  rust/target/release/libcnc_lzo1xc.a rust/target/release/libcnc_lzo1xd.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lzo_diff
+
+echo "==> preparing LZOPipe reference source"
+# The original allocates the LZO dictionary with `new char [64*1024]`, the
+# 32-bit size of 16384 pointers. On this 64-bit host the compressor writes
+# 16384 * 8 bytes, so the reference gets the same pointer-size-aware constant
+# the extraction uses.
+python3 - <<'PY'
+import pathlib
+src = pathlib.Path("/tmp/opencode/cnc/ra/lzopipe.cpp").read_text()
+src = src.replace('''#include	"lzopipe.h"
+#include	"lzo.h"''', '''#include	"lzopipe.h"
+#include	"lzo.h"
+#include	"lzo1x.h"''', 1)
+src = src.replace("new char [64*1024]",
+                  "new char [LZO1X_MEM_COMPRESS]	/* 64-bit-host adaptation */")
+pathlib.Path("/tmp/patched_lzopipe.cpp").write_text(src)
+print("patched reference written")
+PY
+
+echo "==> compiling SHAPipe differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/shapipe \
+  cpp/harness/shapipe_diff.cpp \
+  cpp/extracted/shapipe/shapipe.cpp cpp/extracted/shapipe/sha.cpp \
+  cpp/extracted/shapipe/pipe.cpp cpp/extracted/shapipe/xpipe.cpp \
+  cpp/extracted/shapipe/buff.cpp \
+  rust/target/release/libcnc_shapipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_shapipe_diff
+
+echo "==> running SHAPipe"
+/tmp/cnc_shapipe_diff
+
+echo "==> preparing LZOStraw reference source"
+python3 - <<'PY'
+import pathlib
+src = pathlib.Path("/tmp/opencode/cnc/ra/lzostraw.cpp").read_text()
+src = src.replace('#include\t"lzostraw.h"\n#include\t"lzo.h"', '#include\t"lzostraw.h"\n#include\t"lzo.h"\n#include\t"lzo1x.h"', 1)
+src = src.replace("new char [64*1024]", "new char [LZO1X_MEM_COMPRESS]")
+pathlib.Path("/tmp/patched_lzostraw.cpp").write_text(src)
+print("patched reference written")
+PY
+
+echo "==> compiling LZOPipe differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED \
+  -I/tmp/opencode/cnc/ra \
+  -Dlzo1x_1_compress=lzo1x_1_compress_orig \
+  -Dlzo1x_decompress=lzo1x_decompress_orig \
+  cpp/harness/lzopipe_diff.cpp \
+  /tmp/patched_lzopipe.cpp /tmp/opencode/cnc/ra/lzo1x_c.cpp \
+  /tmp/opencode/cnc/ra/lzo1x_d.cpp /tmp/opencode/cnc/ra/pipe.cpp \
+  rust/target/release/libcnc_lzopipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lzopipe_diff
+
+echo "==> compiling Straw/Pipe differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/straw -Icpp/extracted/pipe \
+  cpp/harness/straw_pipe_diff.cpp \
+  cpp/extracted/straw/straw.cpp cpp/extracted/pipe/pipe.cpp \
+  rust/target/release/libcnc_straw.a rust/target/release/libcnc_pipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_sp_diff
+
+echo "==> compiling data-table differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  cpp/harness/data_tables_diff.cpp \
+  cpp/extracted/dtable/dtable.cpp cpp/extracted/itable/itable.cpp \
+  rust/target/release/libcnc_dtable.a rust/target/release/libcnc_itable.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_dt_diff
+
+echo "==> compiling CRCStraw differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/crcstraw \
+  cpp/harness/crcstraw_diff.cpp \
+  cpp/extracted/crcstraw/crcstraw.cpp cpp/extracted/crcstraw/crc.cpp \
+  cpp/extracted/crcstraw/straw.cpp \
+  rust/target/release/libcnc_crcstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_crcstraw_diff
+
+echo "==> compiling CRCPipe differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/crcpipe \
+  cpp/harness/crcpipe_diff.cpp \
+  cpp/extracted/crcpipe/crcpipe.cpp cpp/extracted/crcpipe/crc.cpp \
+  cpp/extracted/crcpipe/pipe.cpp \
+  rust/target/release/libcnc_crcpipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_crcpipe_diff
+
+echo "==> compiling Base64Straw differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/b64straw \
+  cpp/harness/b64straw_diff.cpp \
+  cpp/extracted/b64straw/b64straw.cpp cpp/extracted/b64straw/base64.cpp \
+  cpp/extracted/b64straw/straw.cpp \
+  rust/target/release/libcnc_b64straw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_b64straw_diff
+
+echo "==> compiling Base64Pipe differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/b64pipe \
+  cpp/harness/b64pipe_diff.cpp \
+  cpp/extracted/b64pipe/b64pipe.cpp cpp/extracted/b64pipe/base64.cpp \
+  cpp/extracted/b64pipe/pipe.cpp \
+  rust/target/release/libcnc_b64pipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_b64pipe_diff
+
+echo "==> compiling BlowStraw differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/blwstraw \
+  cpp/harness/blwstraw_diff.cpp \
+  cpp/extracted/blwstraw/blwstraw.cpp cpp/extracted/blwstraw/blowfish.cpp \
+  cpp/extracted/blwstraw/straw.cpp \
+  rust/target/release/libcnc_blwstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_blwstraw_diff
+
+echo "==> compiling BlowPipe differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/blowpipe \
+  cpp/harness/blowpipe_diff.cpp \
+  cpp/extracted/blowpipe/blowpipe.cpp cpp/extracted/blowpipe/blowfish.cpp \
+  cpp/extracted/blowpipe/pipe.cpp \
+  rust/target/release/libcnc_blowpipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_blowpipe_diff
+
+echo "==> compiling LCWStraw differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/lcwstraw \
+  cpp/harness/lcwstraw_diff.cpp \
+  cpp/extracted/lcwstraw/lcwstraw.cpp cpp/extracted/lcwstraw/lcw.cpp \
+  cpp/extracted/lcwstraw/straw.cpp \
+  rust/target/release/libcnc_lcwstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lcwstraw_diff
+
+echo "==> compiling LCWPipe differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/lcwpipe \
+  cpp/harness/lcwpipe_diff.cpp \
+  cpp/extracted/lcwpipe/lcwpipe.cpp cpp/extracted/lcwpipe/lcw.cpp \
+  cpp/extracted/lcwpipe/pipe.cpp \
+  rust/target/release/libcnc_lcwpipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lcwpipe_diff
+
+echo "==> compiling MP differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/mp \
+  cpp/harness/mp_diff.cpp \
+  cpp/extracted/mp/mp.cpp cpp/extracted/mp/straw.cpp \
+  rust/target/release/libcnc_mp.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_mp_diff
+
+echo "==> compiling SHA differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED \
+  -Icpp/extracted/sha \
+  cpp/harness/sha_diff.cpp \
+  cpp/extracted/sha/sha.cpp \
+  rust/target/release/libcnc_sha.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_sha_diff
+
+echo "==> compiling rect differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED \
+  -Icpp/extracted/rect \
+  cpp/harness/rect_diff.cpp \
+  cpp/extracted/rect/rect.cpp \
+  rust/target/release/libcnc_rect.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_rect_diff
+
+echo "==> compiling blowfish differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED \
+  -Icpp/extracted/blowfish \
+  cpp/harness/blowfish_diff.cpp \
+  cpp/extracted/blowfish/blowfish.cpp \
+  rust/target/release/libcnc_blowfish.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_blowfish_diff
+
+echo "==> compiling lcwuncmp differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED \
+   \
+  cpp/harness/lcwuncmp_diff.cpp \
+  cpp/extracted/lcwuncmp/lcwuncmp.cpp \
+  rust/target/release/libcnc_lcwuncmp.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lcwuncmp_diff
+
+echo "==> compiling Base64 differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  cpp/harness/base64_diff.cpp \
+  CnC_Remastered_Collection/REDALERT/BASE64.CPP \
+  -Icpp/extracted/base64 \
+  rust/target/release/libcnc_base64.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_base64_diff
+
+echo "==> compiling CRC differential harness"
+clang++ -std=c++14 -O2 -fwrapv -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED \
+  cpp/harness/crc_diff.cpp \
+  cpp/extracted/crc/crc.cpp \
+  -Icpp/extracted/crc \
+  rust/target/release/libcnc_crc.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_crc_diff
+
+echo "==> compiling LCW differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  cpp/harness/lcw_diff.cpp \
+  cpp/extracted/lcw/lcw.cpp \
+  rust/target/release/libcnc_lcw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lcw_diff
+
+echo "==> compiling Random differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED \
+  cpp/harness/random_diff.cpp \
+  cpp/extracted/random/random.cpp \
+  -Icpp/extracted/random \
+  rust/target/release/libcnc_random.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_random_diff
+
+echo "==> compiling Fixed-point differential harness"
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED \
+  cpp/harness/fixed_diff.cpp \
+  cpp/extracted/fixed/fixed.cpp \
+  -Icpp/extracted/fixed \
+  rust/target/release/libcnc_fixed.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_fixed_diff
+
+echo "==> running HSV"
+/tmp/cnc_hsv_diff
+
+echo "==> running RGB"
+/tmp/cnc_rgb_diff
+
+echo "==> running Palette"
+/tmp/cnc_palette_diff
+
+echo "==> running LZO1X"
+/tmp/cnc_lzo_diff
+
+echo "==> running LZOPipe"
+/tmp/cnc_lzopipe_diff
+
+echo "==> compiling LZOStraw differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED \
+  -I/tmp/opencode/cnc/ra \
+  -Dlzo1x_1_compress=lzo1x_1_compress_orig \
+  -Dlzo1x_decompress=lzo1x_decompress_orig \
+  cpp/harness/lzostraw_diff.cpp \
+  /tmp/patched_lzostraw.cpp /tmp/opencode/cnc/ra/lzo1x_c.cpp \
+  /tmp/opencode/cnc/ra/lzo1x_d.cpp /tmp/opencode/cnc/ra/straw.cpp \
+  rust/target/release/libcnc_lzostraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lzostraw_diff
+
+echo "==> running LZOStraw"
+/tmp/cnc_lzostraw_diff
+
+echo "==> preparing LZW reference sources"
+# The LZW closures use the trimmed xstraw/xpipe (BufferStraw/BufferPipe
+# only -- the File variants need FileClass, which was the original E0038
+# blocker); the checked-in trims are in cpp/extracted/lzwpipe, so this
+# merely stages them under the /tmp name the harness compiles.
+cp cpp/extracted/lzwpipe/xstraw.cpp /tmp/patched_xstraw.cpp
+cp cpp/extracted/lzwpipe/xpipe.cpp /tmp/patched_xpipe.cpp
+
+echo "==> compiling LZWPipe differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED \
+  -I/tmp/opencode/cnc/ra -Icpp/extracted/lzwpipe \
+  cpp/harness/lzwpipe_diff.cpp \
+  /tmp/opencode/cnc/ra/lzwpipe.cpp /tmp/opencode/cnc/ra/lzw.cpp \
+  /tmp/opencode/cnc/ra/buff.cpp \
+  /tmp/patched_xstraw.cpp /tmp/patched_xpipe.cpp \
+  /tmp/opencode/cnc/ra/straw.cpp /tmp/opencode/cnc/ra/pipe.cpp \
+  rust/target/release/libcnc_lzwpipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lzwpipe_diff
+
+echo "==> running LZWPipe"
+/tmp/cnc_lzwpipe_diff
+
+echo "==> compiling LZWStraw differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED \
+  -I/tmp/opencode/cnc/ra -Icpp/extracted/lzwstraw \
+  cpp/harness/lzwstraw_diff.cpp \
+  /tmp/opencode/cnc/ra/lzwstraw.cpp /tmp/opencode/cnc/ra/lzw.cpp \
+  /tmp/opencode/cnc/ra/buff.cpp \
+  /tmp/patched_xstraw.cpp /tmp/patched_xpipe.cpp \
+  /tmp/opencode/cnc/ra/straw.cpp /tmp/opencode/cnc/ra/pipe.cpp \
+  rust/target/release/libcnc_lzwstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_lzwstraw_diff
+
+echo "==> running LZWStraw"
+/tmp/cnc_lzwstraw_diff
+
+echo "==> compiling SHAStraw differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/shastraw \
+  cpp/harness/shastraw_diff.cpp \
+  cpp/extracted/shastraw/shastraw.cpp cpp/extracted/shastraw/sha.cpp \
+  cpp/extracted/shastraw/straw.cpp cpp/extracted/shastraw/xstraw.cpp \
+  cpp/extracted/shastraw/buff.cpp \
+  rust/target/release/libcnc_shastraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_shastraw_diff
+
+echo "==> running SHAStraw"
+/tmp/cnc_shastraw_diff
+
+echo "==> compiling RandomStraw differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED \
+  -Icpp/extracted/rndstraw \
+  cpp/harness/rndstraw_diff.cpp \
+  cpp/extracted/rndstraw/rndstraw.cpp cpp/extracted/rndstraw/random.cpp \
+  cpp/extracted/rndstraw/sha.cpp cpp/extracted/rndstraw/straw.cpp \
+  rust/target/release/libcnc_rndstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_rndstraw_diff
+
+echo "==> running RandomStraw"
+/tmp/cnc_rndstraw_diff
+
+echo "==> running Straw/Pipe"
+/tmp/cnc_sp_diff
+
+echo "==> running data tables"
+/tmp/cnc_dt_diff
+
+echo "==> running CRCStraw"
+/tmp/cnc_crcstraw_diff
+
+echo "==> running CRCPipe"
+/tmp/cnc_crcpipe_diff
+
+echo "==> running Base64Straw diff"
+/tmp/cnc_b64straw_diff
+
+echo "==> running Base64Pipe diff"
+/tmp/cnc_b64pipe_diff
+
+echo "==> running BlowStraw diff"
+/tmp/cnc_blwstraw_diff
+
+echo "==> running BlowPipe diff"
+/tmp/cnc_blowpipe_diff
+
+echo "==> running LCWStraw diff"
+/tmp/cnc_lcwstraw_diff
+
+echo "==> running LCWPipe diff"
+/tmp/cnc_lcwpipe_diff
+
+echo "==> running MP"
+/tmp/cnc_mp_diff
+
+echo "==> running SHA"
+/tmp/cnc_sha_diff
+
+echo "==> running Rect"
+/tmp/cnc_rect_diff
+
+echo "==> running Blowfish"
+/tmp/cnc_blowfish_diff
+
+echo "==> running LCW (uncmp)"
+/tmp/cnc_lcwuncmp_diff
+
+echo "==> running Base64"
+/tmp/cnc_base64_diff
+
+echo "==> running CRC"
+/tmp/cnc_crc_diff
+
+echo "==> running LCW"
+/tmp/cnc_lcw_diff
+
+echo "==> running Random"
+/tmp/cnc_random_diff
+
+echo "==> running Fixed-point"
+/tmp/cnc_fixed_diff
+
+echo "==> compiling PKStraw differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/pk \
+  cpp/harness/pkstraw_diff.cpp \
+  cpp/extracted/pk/pkstraw.cpp cpp/extracted/pk/pk.cpp cpp/extracted/pk/mp.cpp \
+  cpp/extracted/pk/int.cpp \
+  cpp/extracted/pk/blowfish.cpp cpp/extracted/pk/blwstraw.cpp \
+  cpp/extracted/pk/rndstraw.cpp cpp/extracted/pk/random.cpp \
+  cpp/extracted/pk/sha.cpp cpp/extracted/pk/straw.cpp \
+  rust/target/release/libcnc_pkstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_pkstraw_diff
+
+echo "==> running PKStraw"
+/tmp/cnc_pkstraw_diff
+
+echo "==> compiling PKPipe differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/pk \
+  cpp/harness/pkpipe_diff.cpp \
+  cpp/extracted/pk/pkpipe.cpp cpp/extracted/pk/pk.cpp cpp/extracted/pk/mp.cpp \
+  cpp/extracted/pk/int.cpp \
+  cpp/extracted/pk/blowfish.cpp cpp/extracted/pk/blowpipe.cpp \
+  cpp/extracted/pk/rndstraw.cpp cpp/extracted/pk/random.cpp \
+  cpp/extracted/pk/sha.cpp cpp/extracted/pk/pipe.cpp \
+  cpp/extracted/pk/straw.cpp cpp/extracted/pk/buff.cpp cpp/extracted/pk/xpipe.cpp \
+  rust/target/release/libcnc_pkpipe.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_pkpipe_diff
+
+echo "==> running PKPipe"
+/tmp/cnc_pkpipe_diff
+
+echo "==> compiling CacheStraw differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/cstraw -Icpp/harness \
+  cpp/harness/cstraw_diff.cpp \
+  cpp/extracted/cstraw/cstraw.cpp cpp/extracted/cstraw/straw.cpp \
+  cpp/extracted/cstraw/buff.cpp cpp/extracted/cstraw/xstraw.cpp \
+  rust/target/release/libcnc_cstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_cstraw_diff
+
+echo "==> running CacheStraw"
+/tmp/cnc_cstraw_diff
+
+echo "==> compiling FieldClass differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/field \
+  -isystem cpp/win32shim \
+  cpp/harness/field_diff.cpp \
+  cpp/extracted/field/field.cpp \
+  rust/target/release/libcnc_field.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_field_diff
+
+echo "==> running FieldClass"
+/tmp/cnc_field_diff
+
+echo "==> compiling INIClass differential harness"
+# `strtrim` is the MISCASM.CPP helper the reader trims with, and `Int::Error` is
+# the static `int.h` declares and nothing defines; both are supplied inline in
+# the harness so the reference links against the same closure the translation
+# was made from.
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/ini -Icpp/harness \
+  cpp/harness/ini_diff.cpp \
+  cpp/extracted/ini/ini.cpp cpp/extracted/ini/readline.cpp \
+  cpp/extracted/ini/straw.cpp cpp/extracted/ini/pipe.cpp \
+  cpp/extracted/ini/xstraw.cpp cpp/extracted/ini/xpipe.cpp \
+  cpp/extracted/ini/b64straw.cpp cpp/extracted/ini/b64pipe.cpp \
+  cpp/extracted/ini/base64.cpp cpp/extracted/ini/pk.cpp \
+  cpp/extracted/ini/fixed.cpp cpp/extracted/ini/crc.cpp \
+  cpp/extracted/ini/buff.cpp cpp/extracted/ini/mp.cpp cpp/extracted/ini/int.cpp \
+  rust/target/release/libcnc_ini.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_ini_diff
+
+echo "==> running INIClass"
+/tmp/cnc_ini_diff
+
+echo "==> compiling Buffer differential harness"
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/buff \
+  cpp/harness/buff_diff.cpp \
+  cpp/extracted/buff/buff.cpp \
+  rust/target/release/libcnc_buff.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_buff_diff
+
+echo "==> running Buffer"
+/tmp/cnc_buff_diff
+
+echo "==> compiling the shape-buffer differential harness"
+# `shape.cpp` has no header of its own -- the globals and the setter are
+# `extern "C"` in the .cpp -- so the harness declares them itself.
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/shape \
+  cpp/harness/shape_diff.cpp \
+  cpp/extracted/shape/shape.cpp \
+  rust/target/release/libcnc_shape.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_shape_diff
+
+echo "==> running the shape buffer"
+/tmp/cnc_shape_diff
+
+echo "==> compiling the MixFileClass differential harness"
+# `mixfile.cpp` reads through `FileStub`/`FileStubStraw` (the POSIX stand-in for
+# the shipped file object's four-level FileClass chain) rather than the file
+# layer, and the flags and the index are private in the shipped class -- which
+# the harness lifts for this unit alone, since the Rust side exposes them.
+clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED \
+  -Icpp/extracted/mixfile -Icpp/win32shim -Icpp/harness \
+  cpp/harness/mixfile_diff.cpp \
+  cpp/extracted/mixfile/mixfile.cpp cpp/extracted/mixfile/buff.cpp \
+  cpp/extracted/mixfile/crc.cpp cpp/extracted/mixfile/random.cpp \
+  cpp/extracted/mixfile/rndstraw.cpp cpp/extracted/mixfile/blowfish.cpp \
+  cpp/extracted/mixfile/blwstraw.cpp cpp/extracted/mixfile/pk.cpp \
+  cpp/extracted/mixfile/pkstraw.cpp cpp/extracted/mixfile/mp.cpp \
+  cpp/extracted/mixfile/int.cpp cpp/extracted/mixfile/sha.cpp \
+  cpp/extracted/mixfile/shastraw.cpp cpp/extracted/mixfile/straw.cpp \
+  rust/target/release/libcnc_mixfile.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_mixfile_diff
+
+echo "==> running MixFileClass"
+/tmp/cnc_mixfile_diff
+
+echo "==> compiling the PacketClass differential harness"
+# `packet.cpp` walks the field list through its `friend` access to `FieldClass`,
+# and the count, the id and the head are private in the shipped class -- which
+# the harness lifts for this unit alone, since the Rust side exposes them.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/packet -Icpp/win32shim -Icpp/harness \
+  cpp/harness/packet_diff.cpp \
+  cpp/extracted/packet/packet.cpp cpp/extracted/packet/field.cpp \
+  rust/target/release/libcnc_packet.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_packet_diff
+
+echo "==> running PacketClass"
+/tmp/cnc_packet_diff
+
+echo "==> compiling the RAMFileClass differential harness"
+# `ramfile.cpp`'s `FileClass` base is a pure ABC, and with it in place cpp2rust
+# drops all twelve method bodies; `tools/prepare_ramfile.py` de-virtualises the
+# class, and both halves compile that same header. The class's own logic is
+# untouched, and the object's self-allocated buffer is freed with the length the
+# constructor allocated it with.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/ramfile -Icpp/win32shim \
+  cpp/harness/ramfile_diff.cpp \
+  cpp/extracted/ramfile/ramfile.cpp \
+  rust/target/release/libcnc_ramfile.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_ramfile_diff
+
+echo "==> running RAMFileClass"
+/tmp/cnc_ramfile_diff
+
+echo "==> compiling the BufferIOFileClass differential harness"
+# `bfiofile.cpp`'s own logic is complete but written against the base's raw
+# primitives, which live in RAWFILE.CPP over the DOS file API. `bfiostub.h`
+# spells that base over stdio, non-virtual, so all of it lands in the closure
+# and the module's seven qualified `RawFileClass::` calls keep their spelling.
+# Both halves compile that same extraction, so what is compared is the module's
+# own logic: the cache, the commit, the buffering. `Cache` with a caller-supplied
+# pointer is not driven, because the shipped function marks that buffer as
+# allocated and `Free` would release memory the harness owns.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/bfiofile -Icpp/win32shim \
+  cpp/harness/bfiofile_diff.cpp \
+  cpp/extracted/bfiofile/bfiofile.cpp \
+  rust/target/release/libcnc_bfiofile.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_bfiofile_diff
+
+echo "==> running BufferIOFileClass"
+/tmp/cnc_bfiofile_diff
+
+echo "==> compiling the BufferStraw/FileStraw and BufferPipe/FilePipe differential harness"
+# `xstraw.cpp`/`xpipe.cpp`'s `Buffer` halves were already inside every
+# straw/pipe closure; the `File` halves were dropped, because `wwfile.h`'s
+# `FileClass` is a pure abstract base with no bodies -- the original E0038
+# blocker. `xstub.h` spells it over stdio non-virtual, so cpp2rust emits it and
+# the module's `File->Read(...)`/`File->Open(...)` calls resolve. Both halves
+# compile that same extraction, so what is compared is the four classes' own
+# logic. A zero-length buffer is not driven: the shipped `Get` reads `slen`
+# bytes out of it, which aborts in both languages.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/xstraw -Icpp/win32shim \
+  cpp/harness/xstraw_diff.cpp \
+  cpp/extracted/xstraw/xstraw.cpp \
+  cpp/extracted/xstraw/xpipe.cpp \
+  cpp/extracted/xstraw/straw.cpp \
+  cpp/extracted/xstraw/pipe.cpp \
+  cpp/extracted/xstraw/buff.cpp \
+  rust/target/release/libcnc_xstraw.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_xstraw_diff
+
+echo "==> running BufferStraw/FileStraw and BufferPipe/FilePipe"
+/tmp/cnc_xstraw_diff
+
+echo "==> compiling the BMP8 differential harness"
+# `bmp8.cpp`'s reading and palette transform are the module; everything after
+# `GetDC` is the Windows GDI, which `bmp8stub.h` spells over stdio and a
+# recorder: `ReadFile` records each request and the bytes, `CreatePalette`
+# records the 256 entries, `CreateDIBitmap` records the info header. Both halves
+# compile the same extraction, so what is compared is `BMP8::Init`'s own logic.
+# The Win32 structs are packed, because `BITMAPFILEHEADER` is 14 bytes wide and
+# an unpacked spelling puts `bfOffBits` at offset 12 rather than 10. And the
+# shipped `~BMP8` spells `hBitmap` where the class declares `hBMP`, so the file
+# as shipped does not compile; the pre-pass corrects it and both halves compile
+# the corrected file.
+clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED \
+  -Icpp/extracted/bmp8 -Icpp/win32shim \
+  cpp/harness/bmp8_diff.cpp \
+  cpp/extracted/bmp8/bmp8.cpp \
+  cpp/extracted/bmp8/bmp8stub.cpp \
+  rust/target/release/libcnc_bmp8.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_bmp8_diff
+
+echo "==> running BMP8"
+/tmp/cnc_bmp8_diff
+
+echo "==> compiling the FlasherClass differential harness"
+# `flasher.cpp` includes `function.h`, the umbrella that pulls in the whole object
+# model -- but the unit needs three symbols from it: `HOUSE_COUNT` (20, the count
+# of `Defines.H`'s `HousesType` enumerators) and the `NoInitClass` tag, plus the
+# module's own header. `flasherstub.h` supplies those two, and both halves compile
+# the same extraction. `MonoClass`/`Debug_Dump` are behind `#ifdef CHEAT_KEYS`,
+# which nothing defines, so they never reach the translation unit -- which is
+# verified against the preprocessed output, not assumed.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/flasher -Icpp/win32shim \
+  cpp/harness/flasher_diff.cpp \
+  cpp/extracted/flasher/flasher.cpp \
+  rust/target/release/libcnc_flasher.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_flasher_diff
+
+echo "==> running FlasherClass"
+/tmp/cnc_flasher_diff
+
+echo "==> compiling the FacingClass differential harness"
+# `facing.cpp` includes `function.h`, but measured the umbrella was supplying far
+# less than the survey recorded: after the preprocessor the unit is 40 live lines
+# whose only external names are `DirType`, `Facing32`, `min`, `ABS` and
+# `NoInitClass`. Four of those are spelled from headers that *are* in the tree
+# (`FACE.H`, `CONST.CPP`'s live table, `JSHELL.H`'s `min`, `FTIMER.H`); `ABS` is
+# defined nowhere in the tree and reaches this unit only through the missing
+# vendor `<wwlib32.h>`, so it is spelled as the macro its one use site has to mean
+# -- and that deviation is disclosed in facingstub.h, in prepare_facing.py, in the
+# case study and in the disposition table. Both halves compile the same spelling,
+# so what is compared is FacingClass's own logic against a shared helper.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/facing -Icpp/win32shim \
+  cpp/harness/facing_diff.cpp \
+  cpp/extracted/facing/facing.cpp \
+  cpp/extracted/facing/facingstub.cpp \
+  rust/target/release/libcnc_facing.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_facing_diff
+
+echo "==> running FacingClass"
+/tmp/cnc_facing_diff
+
+echo "==> compiling the FuseClass differential harness"
+# `fuse.cpp` includes `function.h`, but measured the umbrella was supplying nine
+# names rather than the object model: `COORDINATE` (pinned to 32 bits, because
+# Win32's `unsigned long` is 32 and this host's is 64, and the union offsets are
+# Win32's), the coordinate unions, `Distance` from `COORD.CPP`'s live body,
+# `max`/`min`, `ICON_LEPTON_W`, `Coord_X`/`Coord_Y`, and `NoInitClass`. The rest of
+# `COORD.CPP` -- `Move_Point`, `calcx`, `calcy` -- is MSVC inline assembly that no
+# compiler on this host parses (`error: expected '}'` at the first instruction), so
+# only the one live function is brought along. `FileClass` is the E0038 blocker,
+# spelled non-virtual and inline over stdio as `xstub.h` spells it.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/fuse -Icpp/win32shim \
+  cpp/harness/fuse_diff.cpp \
+  cpp/extracted/fuse/fuse.cpp \
+  cpp/extracted/fuse/fusestub.cpp \
+  rust/target/release/libcnc_fuse.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_fuse_diff
+
+echo "==> running FuseClass"
+/tmp/cnc_fuse_diff
+
+echo "==> compiling the Choose_Side differential harness"
+# `intro.cpp` includes `function.h`, but measured the umbrella was supplying two
+# symbols rather than the object model: `HousesType` (DEFINES.H's enum, verbatim,
+# with HOUSE_GOOD == 8 measured by walking it -- HOUSE_NONE is -1 and the eight
+# enumerators before it are 0..7) and `Whom` (EXTERNS.H's `extern`, in introstub.cpp
+# so both halves share one definition). The module has no other observable than
+# the global it assigns, so the harness compares the constants *before* comparing
+# any behaviour -- that constant is the behaviour.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/intro -Icpp/win32shim \
+  cpp/harness/intro_diff.cpp \
+  cpp/extracted/intro/intro.cpp \
+  cpp/extracted/intro/introstub.cpp \
+  rust/target/release/libcnc_intro.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_intro_diff
+
+echo "==> running Choose_Side"
+/tmp/cnc_intro_diff
+
+echo "==> compiling the Tiberian Dawn Choose_Side differential harness"
+# `intro.cpp` includes `function.h`, but measured the umbrella was supplying four
+# names rather than the object model: `HousesType` and `ScenarioPlayerType` (both
+# `DEFINES.H`'s, verbatim) and `Whom`/`ScenPlayer` (`EXTERNS.H`'s). **This is not
+# the Red Alert unit**: TD assigns *two* globals and its `HOUSE_GOOD` is 0, not
+# the Red Alert 8 -- `HOUSE_NONE` is -1 and `HOUSE_GOOD` immediately follows it.
+# Both constants are checked on both sides before any behaviour is compared,
+# because a value carrying over from the Red Alert crate would assign a
+# multi-player house and nothing else would notice.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/intro_td -Icpp/win32shim \
+  cpp/harness/intro_td_diff.cpp \
+  cpp/extracted/intro_td/intro.cpp \
+  cpp/extracted/intro_td/introstub.cpp \
+  rust/target/release/libcnc_intro_td.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_intro_td_diff
+
+echo "==> running Choose_Side (Tiberian Dawn)"
+/tmp/cnc_intro_td_diff
+
+echo "==> compiling the IPX95 differential harness"
+# `ipx95.cpp` includes `function.h`, but measured the umbrella was supplying two
+# *spellings* rather than the object model: `BOOL` and `__stdcall`. And it is a
+# complete unit, not a slice --- the shipped source defines exactly the five
+# `IPX_*` wrappers plus the ten `extern "C"` stubs that stand in for the Win95 IPX
+# API, and all fifteen survive. The file's own comment says what it is: "Stub in
+# old IPX here ST - 12/20/2018" -- the path the game takes when the IPX protocol
+# is unavailable, compiled in. Both halves compile the same extraction, so what is
+# compared is the module's answers, and because the module answers every question
+# with a constant the comparison is constant-for-constant.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/ipx95 -Icpp/win32shim \
+  cpp/harness/ipx95_diff.cpp \
+  cpp/extracted/ipx95/ipx95.cpp \
+  rust/target/release/libcnc_ipx95.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_ipx95_diff
+
+echo "==> running IPX95"
+/tmp/cnc_ipx95_diff
+
+echo "==> compiling the Desired_Facing differential harness"
+# `face.cpp` includes `function.h`, but measured the umbrella contributes nothing
+# this unit uses: the 67 live lines reach only what FACE.H itself declares. So the
+# pre-pass drops the umbrella and adds the header the shipped file already had --
+# no stub, because there is nothing to stub. The harness sweeps a 2401-pair grid
+# through both functions, which is how it caught an ABI defect: an `extern "C" fn
+# -> u8` leaves the upper bits of the return register unguaranteed, and the
+# harness reads `int`, so a facing the shipped function truncates to 0 was
+# reaching it as 256.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/face -Icpp/win32shim \
+  cpp/harness/face_diff.cpp \
+  cpp/extracted/face/face.cpp \
+  rust/target/release/libcnc_face.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_face_diff
+
+echo "==> running Desired_Facing"
+/tmp/cnc_face_diff
+
+echo "==> compiling the DoorClass differential harness"
+# `DOOR.CPP` is a door's state machine -- closed, opening, open, closing -- driven by
+# a `StageClass` whose clock is the game's frame counter. It was blocked by two
+# things, both solved: `FTIMER.H` carries a genuine C++ defect (a derived template
+# reaching a dependent base's `Started`/`Timer` unqualified -- 18 errors, all of the
+# same shape, repaired by qualifying exactly the 16 lines the compiler names), and
+# `JSHELL.H` reaches `<conio.h>` -- the DOS console header -- for `getch`/`kbhit` the
+# module never uses, so `doorstub.h` supplies `FrameTimerClass` and `Frame` instead.
+#
+# The harness sweeps every rate/stage pair through both open and close, and pins the
+# shipped quirks it finds: `Stages` is `stages - 1` (one fewer frame than asked for),
+# a door asked for one stage lands open and shows frame **-1**, and `Close_Door()`
+# re-arms the countdown timer so the descent starts one frame in.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/door -Icpp/win32shim \
+  cpp/harness/door_diff.cpp \
+  cpp/extracted/door/door.cpp \
+  cpp/extracted/door/doorstub.cpp \
+  rust/target/release/libcnc_door.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_door_diff
+
+echo "==> running DoorClass"
+/tmp/cnc_door_diff
+
+echo "==> compiling the coordinate-system differential harness"
+# `COORD.CPP` was recorded as blocked by MSVC inline assembly, and the wall was
+# misdiagnosed: `calcx`/`calcy` are the shipped instruction sequence, every step a
+# 16-bit integer operation with a 16-bit truncation, so they are a pure integer
+# expression. The harness runs the real instructions through GNU inline assembly and
+# compares them against the re-spelling -- 67,708,864 pairs, 0 mismatches -- and the
+# detail that made it look un-portable is pinned: `cwd` writes DX only, AX is
+# unchanged, and EAX's upper half is the zero `movzx` put there, so the answer is the
+# **zero extended** 16 bits.
+#
+# It then sweeps the coordinate grid (the packed widths), the cell grid, the lepton
+# distance, every facing through both point movers, both spillage lists and the
+# scatter -- which is where the two layout bugs the harness caught showed up: a
+# coordinate spelled 8 bytes wide instead of 4, and the cell's two 7-bit bitfields
+# spelled 8 bits apart.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/coord -Icpp/win32shim \
+  cpp/harness/coord_diff.cpp \
+  cpp/extracted/coord/coord.cpp \
+  rust/target/release/libcnc_coord.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_coord_diff
+
+echo "==> running the coordinate system"
+/tmp/cnc_coord_diff
+
+echo "==> compiling the FlyClass differential harness"
+# `FLY.CPP` is the vector physics a flying object does every frame: accumulate
+# leptons, extract a whole pixel's worth, move the coordinate. It was recorded as
+# blocked by MSVC inline assembly, and the recorded reason was right about the wall
+# and wrong about its cause -- `calcx`/`calcy` are a pure integer expression, so
+# the call routes onto `cnc_coord`, which already migrates them.
+#
+# The harness sweeps `div` over every numerator, the throttle over every setting
+# and ceiling, the accumulator over forty frames at every ceiling, the edge over
+# three speed/ceiling/Y combinations, and every facing -- and it pins the two
+# shipped quirks: the accumulator's carry wrapping back past the pixel on frame 5,
+# and the throttle rounding a half *up*, so speed 128 gives the whole ceiling while
+# speed 127 gives nothing at all.
+clang++ -std=c++14 -O2 -Wall -Wextra \
+  -DTRUE_FALSE_DEFINED -Icpp/extracted/fly -Icpp/win32shim \
+  cpp/harness/fly_diff.cpp \
+  cpp/extracted/fly/fly.cpp \
+  cpp/extracted/coord/coord.cpp \
+  rust/target/release/libcnc_fly.a \
+  rust/target/release/libcnc_coord.a \
+  -lpthread -ldl -lm \
+  -o /tmp/cnc_fly_diff
+
+echo "==> running FlyClass"
+/tmp/cnc_fly_diff

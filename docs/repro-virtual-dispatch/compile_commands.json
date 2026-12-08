@@ -1,0 +1,17 @@
+[
+ {
+  "directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/docs/repro-virtual-dispatch",
+  "file": "/home/hyperion/Projects/CnCRemasteredRustMigration/docs/repro-virtual-dispatch/repro.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-c",
+   "/home/hyperion/Projects/CnCRemasteredRustMigration/docs/repro-virtual-dispatch/repro.cpp",
+   "-o",
+   "/home/hyperion/Projects/CnCRemasteredRustMigration/docs/repro-virtual-dispatch/repro.o"
+  ]
+ }
+]

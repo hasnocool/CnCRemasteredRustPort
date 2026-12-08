@@ -1,0 +1,4 @@
+[workspace]
+resolver = "2"
+members = ["cnc_support", "cnc_base64", "cnc_crc", "cnc_lcw", "cnc_random", "cnc_fixed", "cnc_sha", "cnc_rect", "cnc_lcwuncmp", "cnc_blowfish", "cnc_rgb", "cnc_hsv", "cnc_mp", "cnc_dtable", "cnc_itable", "cnc_straw", "cnc_pipe", "cnc_crcstraw", "cnc_crcpipe", "cnc_b64straw", "cnc_b64pipe", "cnc_blwstraw", "cnc_blowpipe", "cnc_lcwstraw", "cnc_lcwpipe", "cnc_palette", "cnc_lzo1xd", "cnc_lzo1xc", "cnc_lzostraw", "cnc_lzopipe", "cnc_lzwstraw", "cnc_lzwpipe", "cnc_rndstraw", "cnc_shastraw", "cnc_shapipe", "cnc_pkstraw", "cnc_pkpipe", "cnc_cstraw", "cnc_field", "cnc_ini", "cnc_buff", "cnc_shape", "cnc_mixfile",
+    "cnc_packet", "cnc_ramfile", "cnc_bfiofile", "cnc_xstraw", "cnc_bmp8", "cnc_flasher", "cnc_facing", "cnc_fuse", "cnc_intro", "cnc_intro_td", "cnc_ipx95", "cnc_face", "cnc_door", "cnc_coord", "cnc_fly"]

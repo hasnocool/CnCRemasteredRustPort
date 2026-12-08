@@ -1,0 +1,16 @@
+[package]
+name = "cnc_packet"
+version = "0.1.0"
+edition = "2021"
+description = "PacketClass translated from the C&C Remastered Tiberian Dawn source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+# The field's typed constructors, which the packet's own `Add_Field` overloads
+# and its parser both go through.
+cnc_field = { path = "../cnc_field" }

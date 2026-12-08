@@ -1,0 +1,219 @@
+//! `LZWStraw` from `REDALERT/LZWSTRAW.CPP` / `LZWSTRAW.H`.
+//!
+//! A `Straw` filter that pulls data through it, processing in blocks with the
+//! LZW engine from `LZW.CPP` (`LZW_Compress` / `LZW_Uncompress` over a
+//! `Buffer` pair, 4096-entry dictionary, 12-bit codes). The decompress
+//! direction reads a 4-byte block header (two `unsigned short` counts) from
+//! the chain, uncompresses the block that follows, and serves it until
+//! exhausted; the compress direction does the reverse.
+//!
+//! The closure is four translation units (`lzwstraw.cpp`, `lzw.cpp`,
+//! `buff.cpp`, `straw.cpp`). The extraction's `xstraw.h` keeps only
+//! `BufferStraw` — its `FileStraw` needs `FileClass`, whose all-pure-virtual
+//! interface is what produced the original `E0038: FileClass is not dyn
+//! compatible` blocker; the file layer stays in the C++ core.
+//!
+//! Dispatch note: `Straw::Get` is virtual and the chain links segments through
+//! base-class pointers, so `patch_pipe_dispatch.py` gives the base a `Kind`
+//! tag and routes calls through `straw_dispatch_Get`. Tests observe the stream
+//! through a `SourceStraw`, which is ordinary API here, not migrated code.
+
+use std::ffi::c_void;
+
+pub use cnc_support::postfix;
+
+mod generated {
+    use crate::postfix::*;
+    use cnc_support::libcshim::*;
+    include!("generated.rs");
+}
+
+/// Which direction the filter processes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CompControl {
+    Compress,
+    Decompress,
+}
+
+/// The state a source straw serves from. Shared with the segment through a
+/// raw pointer, so it is refcounted: the segment outlives any single borrow.
+struct SourceState {
+    data: Vec<u8>,
+    served: usize,
+}
+
+/// Dispatch target for `StrawKind::Source`.
+///
+/// # Safety
+/// `p` must point at a live segment whose `Source` is a live `Rc<SourceState>`.
+pub(crate) unsafe fn source_get(p: *mut generated::Straw, target: *mut c_void, len: i32) -> i32 {
+    unsafe {
+        if (*p).Source.is_null() || len < 0 {
+            return 0;
+        }
+        let state = &mut *(*p).Source.cast::<SourceState>();
+        let take = std::cmp::min(len as usize, state.data.len() - state.served);
+        std::ptr::copy_nonoverlapping(
+            state.data[state.served..].as_ptr(),
+            target.cast::<u8>(),
+            take,
+        );
+        state.served += take;
+        take as i32
+    }
+}
+
+/// A straw that serves a fixed byte sequence, then reports end-of-stream.
+///
+/// `#[repr(C)]` matters: the segment is handed to the chain as a `*mut Straw`
+/// through a prefix cast, so `raw` must be the first field at a known offset.
+#[repr(C)]
+pub struct SourceStraw {
+    raw: generated::Straw,
+    state: std::rc::Rc<SourceState>,
+}
+
+impl SourceStraw {
+    /// Create a source that serves `data` in order.
+    pub fn new(data: Vec<u8>) -> Self {
+        let mut raw: generated::Straw = unsafe { std::mem::zeroed() };
+        let state = std::rc::Rc::new(SourceState { data, served: 0 });
+        unsafe {
+            raw.Source = (std::rc::Rc::into_raw(state.clone()) as *mut SourceState)
+                .cast::<c_void>();
+            raw.Kind = generated::StrawKind::Source;
+        }
+        Self { raw, state }
+    }
+}
+
+impl Drop for SourceStraw {
+    fn drop(&mut self) {
+        if !self.raw.Source.is_null() {
+            unsafe {
+                std::rc::Rc::decrement_strong_count(self.raw.Source.cast::<SourceState>());
+            }
+            self.raw.Source = std::ptr::null_mut();
+        }
+    }
+}
+
+/// An LZW-processing straw segment.
+pub struct LzwStraw {
+    raw: generated::LZWStraw,
+}
+
+impl LzwStraw {
+    /// Create a segment with the given direction and block size.
+    pub fn new(control: CompControl, blocksize: i32) -> Self {
+        let mut raw = unsafe { std::mem::zeroed() };
+        unsafe {
+            let value = match control {
+                CompControl::Compress => generated::LZWStraw_CompControl_COMPRESS,
+                CompControl::Decompress => generated::LZWStraw_CompControl_DECOMPRESS,
+            };
+            generated::LZWStraw::construct(&mut raw, value, blocksize);
+        }
+        Self { raw }
+    }
+
+    /// Draw this segment's output from `from` (`Straw::Get_From`).
+    pub fn get_from(&mut self, from: &mut SourceStraw) {
+        unsafe {
+            generated::Straw::get_from_shim(
+                (&mut self.raw as *mut generated::LZWStraw).cast::<generated::Straw>(),
+                &from.raw as *const generated::Straw as *mut generated::Straw,
+            );
+        }
+    }
+
+    /// Detach this segment from the chain.
+    pub fn get_off(&mut self) {
+        unsafe {
+            generated::Straw::get_from_shim(
+                (&mut self.raw as *mut generated::LZWStraw).cast::<generated::Straw>(),
+                std::ptr::null_mut(),
+            );
+        }
+    }
+
+    /// Read up to `out.len()` processed bytes (`Straw::Get`).
+    pub fn get(&mut self, out: &mut [u8]) -> i32 {
+        unsafe {
+            generated::LZWStraw::Get_shim(&mut self.raw, out.as_mut_ptr().cast(), out.len() as i32)
+        }
+    }
+}
+
+impl Drop for LzwStraw {
+    fn drop(&mut self) {
+        // `~LZWStraw` frees the staging buffers the constructor allocated.
+        unsafe {
+            generated::LZWStraw::destroy_shim(&mut self.raw);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// C ABI boundary for the C++ side of the hybrid build.
+// ---------------------------------------------------------------------------
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwstraw_create_decompress(blocksize: i32) -> *mut LzwStraw {
+    Box::into_raw(Box::new(LzwStraw::new(CompControl::Decompress, blocksize)))
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwstraw_destroy(handle: *mut LzwStraw) {
+    if !handle.is_null() {
+        drop(Box::from_raw(handle));
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwstraw_source_create(
+    data: *const u8,
+    len: i32,
+) -> *mut SourceStraw {
+    let bytes = std::slice::from_raw_parts(data, len as usize);
+    Box::into_raw(Box::new(SourceStraw::new(bytes.to_vec())))
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwstraw_source_destroy(handle: *mut SourceStraw) {
+    if !handle.is_null() {
+        drop(Box::from_raw(handle));
+    }
+}
+
+/// `Straw::Get_From`.
+///
+/// # Safety
+/// Both handles must be live.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwstraw_get_from(handle: *mut LzwStraw, source: *mut SourceStraw) {
+    if let (Some(s), Some(src)) = (handle.as_mut(), source.as_ref()) {
+        let src_ptr: *mut generated::Straw =
+            &src.raw as *const generated::Straw as *mut generated::Straw;
+        generated::Straw::get_from_shim(
+            (&mut s.raw as *mut generated::LZWStraw).cast::<generated::Straw>(),
+            src_ptr,
+        );
+    }
+}
+
+/// `Straw::Get`.
+///
+/// # Safety
+/// `handle` must be live and `out` writable for `len` bytes.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwstraw_get(
+    handle: *mut LzwStraw,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
+    match handle.as_mut() {
+        Some(s) => generated::LZWStraw::Get_shim(&mut s.raw, out, len),
+        None => 0,
+    }
+}

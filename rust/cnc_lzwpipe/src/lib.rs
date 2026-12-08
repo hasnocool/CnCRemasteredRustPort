@@ -1,0 +1,341 @@
+//! `LZWPipe` from `REDALERT/LZOPIPE.CPP` / `LZOPIPE.H`.
+//!
+//! A `Pipe` filter that compresses or decompresses the data written through it
+//! with LZO1X in blocks: `Put` accumulates up to `BlockSize` bytes, then
+//! compresses a block (a 4-byte header of two `unsigned short` counts followed
+//! by the LZO stream) and sends it down the chain; the decompress direction
+//! reads such blocks from the chain and emits the reconstructed data.
+//!
+//! The closure is three translation units (`lzwpipe.cpp`, `lzo1x_c.cpp`,
+//! `pipe.cpp`). The `lzw.cpp` engine is table-driven with no gotos; the
+//! extraction's `xstraw.h`/`xpipe.h` keep only their Buffer variants (the File
+//! variants need `FileClass`, whose all-pure-virtual interface was the original
+//! `E0038` blocker).
+//!
+//! Dispatch note: `Pipe::Put`/`Flush` are virtual, and the chain links
+//! segments through base-class pointers, so `patch_pipe_dispatch.py` gives the
+//! base a `Kind` tag and routes calls through `pipe_dispatch_*`. A lone pipe
+//! silently drops output (`Pipe::Put` returns the length when `ChainTo` is
+//! null), so write-side tests observe the output through a `SinkPipe`, which
+//! is ordinary API here, not migrated code.
+
+use std::ffi::c_void;
+
+pub use cnc_support::postfix;
+
+mod generated {
+    use crate::postfix::*;
+    use cnc_support::libcshim::*;
+    include!("generated.rs");
+}
+
+/// Which direction the filter processes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CompControl {
+    Compress,
+    Decompress,
+}
+
+/// The state a sink pipe collects into. Shared with the segment through a raw
+/// pointer, so it is refcounted: the segment outlives any single borrow.
+struct SinkState {
+    data: Vec<u8>,
+}
+
+/// Dispatch target for `PipeKind::Sink`.
+///
+/// # Safety
+/// `p` must point at a live segment whose `Sink` is a live `Rc<SinkState>`.
+pub(crate) unsafe fn sink_put(p: *mut generated::Pipe, source: *const c_void, len: i32) -> i32 {
+    unsafe {
+        if (*p).Sink.is_null() || len <= 0 {
+            return 0;
+        }
+        let state = &mut *(*p).Sink.cast::<SinkState>();
+        let bytes = std::slice::from_raw_parts(source.cast::<u8>(), len as usize);
+        state.data.extend_from_slice(bytes);
+        len
+    }
+}
+
+/// Dispatch target for `PipeKind::Sink`: flushing a sink is a no-op.
+///
+/// # Safety
+/// `p` must point at a live segment whose `Sink` is a live `Rc<SinkState>`.
+pub(crate) unsafe fn sink_flush(p: *mut generated::Pipe) -> i32 {
+    unsafe {
+        if (*p).Sink.is_null() {
+            return 0;
+        }
+        0
+    }
+}
+
+/// A pipe that collects everything written into it.
+///
+/// `Pipe::Put` returns the length when `ChainTo` is null, so without a sink
+/// the bytes simply vanish and the transformed output is unobservable.
+///
+/// `#[repr(C)]` matters: the segment is handed to the chain as a `*mut Pipe`
+/// through a prefix cast, so `raw` must be the first field at a known offset.
+#[repr(C)]
+pub struct SinkPipe {
+    raw: generated::Pipe,
+    state: std::rc::Rc<SinkState>,
+}
+
+impl SinkPipe {
+    /// Create a sink that records everything written to it.
+    pub fn new() -> Self {
+        let mut raw: generated::Pipe = unsafe { std::mem::zeroed() };
+        let state = std::rc::Rc::new(SinkState { data: Vec::new() });
+        unsafe {
+            raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
+            raw.Kind = generated::PipeKind::Sink;
+        }
+        Self { raw, state }
+    }
+
+    /// Everything collected so far, cloned.
+    pub fn collected(&self) -> Vec<u8> {
+        self.state.data.clone()
+    }
+}
+
+impl Default for SinkPipe {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Drop for SinkPipe {
+    fn drop(&mut self) {
+        if !self.raw.Sink.is_null() {
+            unsafe {
+                std::rc::Rc::decrement_strong_count(self.raw.Sink.cast::<SinkState>());
+            }
+            self.raw.Sink = std::ptr::null_mut();
+        }
+    }
+}
+
+/// An LZO-processing pipe segment.
+pub struct LzwPipe {
+    raw: generated::LZWPipe,
+}
+
+impl LzwPipe {
+    /// Create a segment with the given direction and block size.
+    pub fn new(control: CompControl, blocksize: i32) -> Self {
+        let mut raw = unsafe { std::mem::zeroed() };
+        unsafe {
+            let value = match control {
+                CompControl::Compress => generated::LZWPipe_CompControl_COMPRESS,
+                CompControl::Decompress => generated::LZWPipe_CompControl_DECOMPRESS,
+            };
+            generated::LZWPipe::construct(&mut raw, value, blocksize);
+        }
+        Self { raw }
+    }
+
+    /// Link this segment in front of `to` (`Pipe::Put_To`).
+    pub fn put_to(&mut self, to: &mut LzwPipe) {
+        unsafe {
+            generated::Pipe::put_to_shim(
+                (&mut self.raw as *mut generated::LZWPipe).cast::<generated::Pipe>(),
+                &mut to.raw as *mut generated::LZWPipe as *mut generated::Pipe,
+            );
+        }
+    }
+
+    /// Detach this segment from the chain.
+    pub fn put_off(&mut self) {
+        unsafe {
+            generated::Pipe::put_to_shim(
+                (&mut self.raw as *mut generated::LZWPipe).cast::<generated::Pipe>(),
+                std::ptr::null_mut(),
+            );
+        }
+    }
+
+    /// Attach this segment in front of a sink, which is how the transformed
+    /// output becomes observable (`Pipe::Put_To` on the base prefix).
+    pub fn attach_sink(&mut self, sink: &mut SinkPipe) {
+        unsafe {
+            let sink_ptr: *mut generated::Pipe =
+                &sink.raw as *const generated::Pipe as *mut generated::Pipe;
+            generated::Pipe::put_to_shim(
+                (&mut self.raw as *mut generated::LZWPipe).cast::<generated::Pipe>(),
+                sink_ptr,
+            );
+        }
+    }
+
+    /// Attach this segment in front of any other pipe segment.
+    pub fn attach<T>(&mut self, other: &mut T) {
+        unsafe {
+            let other_ptr: *mut generated::Pipe = (other as *mut T as *mut generated::Pipe).cast();
+            generated::Pipe::put_to_shim(
+                (&mut self.raw as *mut generated::LZWPipe).cast::<generated::Pipe>(),
+                other_ptr,
+            );
+        }
+    }
+
+    /// Write `source` through the chain, processing it. Returns how many
+    /// bytes were emitted downstream.
+    pub fn put(&mut self, source: &[u8]) -> i32 {
+        unsafe {
+            generated::LZWPipe::Put_shim(&mut self.raw, source.as_ptr().cast(), source.len() as i32)
+        }
+    }
+
+    /// Emit the staged partial block and flush the chain. Returns how many
+    /// bytes were flushed.
+    pub fn flush(&mut self) -> i32 {
+        unsafe { generated::LZWPipe::Flush_shim(&mut self.raw) }
+    }
+}
+
+impl Drop for LzwPipe {
+    fn drop(&mut self) {
+        // `~LZWPipe` frees the staging buffers the constructor allocated; the
+        // generated `destroy` does the same through `malloc_usable_size`,
+        // which sizes the freeing slice exactly as the allocation was.
+        unsafe {
+            generated::LZWPipe::destroy_shim(&mut self.raw);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// C ABI boundary for the C++ side of the hybrid build.
+// ---------------------------------------------------------------------------
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_create_compress(blocksize: i32) -> *mut LzwPipe {
+    Box::into_raw(Box::new(LzwPipe::new(CompControl::Compress, blocksize)))
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_create_decompress(blocksize: i32) -> *mut LzwPipe {
+    Box::into_raw(Box::new(LzwPipe::new(CompControl::Decompress, blocksize)))
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_destroy(handle: *mut LzwPipe) {
+    if !handle.is_null() {
+        drop(Box::from_raw(handle));
+    }
+}
+
+/// `LZWPipe::Put`.
+///
+/// # Safety
+/// `handle` must be live and `source` readable for `slen` bytes.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_put(
+    handle: *mut LzwPipe,
+    source: *const c_void,
+    slen: i32,
+) -> i32 {
+    match handle.as_mut() {
+        Some(p) => {
+            let bytes = std::slice::from_raw_parts(source.cast::<u8>(), slen as usize);
+            p.put(bytes)
+        }
+        None => 0,
+    }
+}
+
+/// `LZWPipe::Flush`.
+///
+/// # Safety
+/// `handle` must be live.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_flush(handle: *mut LzwPipe) -> i32 {
+    match handle.as_mut() {
+        Some(p) => p.flush(),
+        None => 0,
+    }
+}
+
+/// Create a sink pipe that records everything written into it.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_sink_create() -> *mut SinkPipe {
+    Box::into_raw(Box::new(SinkPipe::new()))
+}
+
+/// Read back `len` collected bytes into `out`.
+///
+/// # Safety
+/// `handle` must be a live sink pipe and `out` writable for `len` bytes.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_sink_read(
+    handle: *mut SinkPipe,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
+    match handle.as_ref() {
+        Some(s) => {
+            let data = s.collected();
+            let take = std::cmp::min(len as usize, data.len());
+            std::ptr::copy_nonoverlapping(data.as_ptr(), out.cast::<u8>(), take);
+            take as i32
+        }
+        None => 0,
+    }
+}
+
+/// How many bytes a sink pipe has collected.
+///
+/// # Safety
+/// `handle` must be a live sink pipe, or null.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_sink_count(handle: *const SinkPipe) -> i32 {
+    handle.as_ref().map_or(0, |s| s.collected().len() as i32)
+}
+
+/// Link a pipe segment in front of a sink.
+///
+/// # Safety
+/// Both handles must be live.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_attach_sink(handle: *mut LzwPipe, sink: *mut SinkPipe) {
+    if let (Some(p), Some(s)) = (handle.as_mut(), sink.as_ref()) {
+        let sink_ptr: *mut generated::Pipe =
+            &s.raw as *const generated::Pipe as *mut generated::Pipe;
+        generated::Pipe::put_to_shim(
+            (&mut p.raw as *mut generated::LZWPipe).cast::<generated::Pipe>(),
+            sink_ptr,
+        );
+    }
+}
+
+/// Link a pipe segment in front of another pipe segment of any type derived
+/// from or equal to `Pipe` (`Pipe::Put_To`). This is what makes a chain of
+/// more than one filter possible.
+///
+/// # Safety
+/// Both handles must be live pipe segments.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_attach_segment(handle: *mut LzwPipe, other: *mut c_void) {
+    if let Some(p) = handle.as_mut() {
+        let other_ptr: *mut generated::Pipe = other.cast();
+        generated::Pipe::put_to_shim(
+            (&mut p.raw as *mut generated::LZWPipe).cast::<generated::Pipe>(),
+            other_ptr,
+        );
+    }
+}
+
+/// Destroy a sink pipe.
+///
+/// # Safety
+/// `handle` must be a live sink pipe, or null.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_lzwpipe_sink_destroy(handle: *mut SinkPipe) {
+    if !handle.is_null() {
+        drop(Box::from_raw(handle));
+    }
+}
