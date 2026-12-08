@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
-"""Regenerate `TODO.md` from the evidence, so the plan cannot drift from it.
+"""Regenerate `TODO.md` from the sources of truth, so the plan cannot drift.
 
 The file the objective names is this repository's TODO, and the honest way to
-keep it is to generate it: the disposition table in `docs/hybrid-migration.md` and
-`tools/categorize_modules.py`'s classifier are the two sources, and every line in
-`TODO.md` comes from one of them. A hand-edited count that disagrees with the
-table is exactly the failure this guards against.
+keep it is to generate it. Every number the file carries is either computed
+here from its source of truth -- the crate list, the on-disk unit census,
+`tools/categorize_modules.py`'s classifier, the reproduce contract's coverage
+and the two whole-workspace test runs -- or is narrative a generator cannot
+know. The generated numbers are spliced into the file; the narrative is left
+exactly as found, so a later hand edit of the prose survives this script.
 
-What is *not* generated is the narrative — the closed walls, the corrections, the
-queue order. Those are the parts a generator cannot know, and they are marked in
-the output so a reader can tell the two apart.
+Every asserted count prints one line, `assert <name>: <value> [ok]`. On drift
+the script exits non-zero and names the file, the expected value and the found
+value. To tell "the sources moved on, regenerate" from "a hand-edited count,
+fail", the script keeps a ledger of the last generated values in an HTML
+comment at the end of TODO.md: when the freshly computed values match the
+ledger, the file's current numbers are asserted against the sources -- a
+mismatch is a hand edit and fails; when they do not, the file is stale and is
+regenerated. The counts themselves always come from disk and from the tools,
+never from TODO.md's text.
 
 Usage: gen_todo.py
 """
+import json
+import os
 import re
 import subprocess
 import sys
@@ -21,9 +31,42 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "docs" / "hybrid-migration.md"
 TODO = ROOT / "TODO.md"
+VENDOR = ROOT / "CnC_Remastered_Collection"
+HARNESS_DIR = ROOT / "cpp" / "harness"
 
 # The table in the docs, and the classifier's own verdict for each unit.
 TABLE_ANCHOR = "### What is left of the"
+
+# The two whole-workspace test runs. Both profiles are part of the contract
+# (a bug only the optimiser has is invisible otherwise), and the generator
+# runs them on every invocation: a hand-written test count in TODO.md must
+# not survive any other assertion.
+TEST_RELEASE = ["cargo", "test", "--release", "--workspace", "--tests",
+                "--manifest-path", "rust/Cargo.toml", "--quiet"]
+TEST_DEBUG = ["cargo", "test", "--workspace", "--tests",
+              "--manifest-path", "rust/Cargo.toml", "--quiet"]
+
+# TODO.md's prose column, and the generated fragments' line budget. The plan's
+# later todos reference TODO.md's lines by number, so a generated paragraph
+# that wraps to a different number of lines is a failure, not a reflow.
+WRAP = 80
+
+# The generated blockquote: what the generator owns, in seven lines, so the
+# line numbers the plan references stay where they are.
+BLOCKQUOTE = """\
+> The counts in this file are generated and asserted: `python3 tools/gen_todo.py`
+> regenerates them from the sources of truth — the crate list, the on-disk unit
+> census, `tools/categorize_modules.py`'s classifier, the reproduce contract's
+> coverage and the two whole-workspace test runs — and *exits non-zero naming
+> the drift* if a hand-edited count disagrees. The narrative — the closed walls,
+> the corrections, the queue order — is what a generator cannot write, so it is
+> kept here by hand and marked as such."""
+
+# The status sentence the generator renders into TODO.md. "of the 428" is
+# spelled "of 428" nowhere — todo 5's grep must not find the bare phrase.
+STATUS_RE = (r"^\*\*Status: (\d+) migrated modules; (\d+) top-level translation "
+             r"units \((\d+) Red Alert \+ (\d+) Tiberian Dawn\)\.\*\* (\d+) remain\.")
+STATUS_ANY_RE = r"^\*\*Status:.*?\*\*\s*(\d+) remain\.\s*(.*)$"
 
 
 def disposition_rows() -> list:
@@ -44,15 +87,23 @@ def disposition_rows() -> list:
     return rows
 
 
-def classifier_counts() -> dict:
+def classifier_output() -> str:
+    """One classifier run, shared by every count that reads its verdicts."""
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "categorize_modules.py")],
+        capture_output=True, text=True, timeout=900)
+    if r.returncode != 0:
+        raise SystemExit("gen_todo: categorize_modules.py failed:\n"
+                         + (r.stderr or r.stdout)[-2000:])
+    return r.stdout
+
+
+def classifier_counts(out: str) -> dict:
     """The classifier's tallies, keyed by game and bucket.
 
     Both games carry a `hybrid-ready` tally, so the key is the pair -- a single
     key would silently keep whichever game the classifier printed last.
     """
-    out = subprocess.run(
-        [sys.executable, str(ROOT / "tools" / "categorize_modules.py")],
-        capture_output=True, text=True, timeout=900).stdout
     counts = {}
     for line in out.split("\n"):
         m = re.match(r"^(REDALERT|TIBERIANDAWN)\s+(.+?)\s+(\d+)\s*$", line)
@@ -65,7 +116,7 @@ def total_ready(counts: dict) -> int:
     """The classifier's `hybrid-ready` tally, across both games.
 
     This is a *bucket name*, and it is not the same count as the per-unit
-    `ok (needs header closure)` verdicts — the classifier's own tally for Red
+    `ok (needs header closure)` verdicts -- the classifier's own tally for Red
     Alert is 53 where the per-unit verdicts are 44. Both are reported below, and
     the cross-check uses the per-unit one, because that is the set the table can
     actually name.
@@ -73,11 +124,8 @@ def total_ready(counts: dict) -> int:
     return sum(v for (game, bucket), v in counts.items() if bucket == "hybrid-ready")
 
 
-def ready_units() -> set:
+def ready_units(out: str) -> set:
     """The units the classifier itself calls `ok (needs header closure)`."""
-    out = subprocess.run(
-        [sys.executable, str(ROOT / "tools" / "categorize_modules.py")],
-        capture_output=True, text=True, timeout=900).stdout
     found = set()
     for line in out.split("\n"):
         m = re.match(r"^(\S+\.CPP)\s+(REDALERT|TIBERIANDAWN)\s+\d+\s+"
@@ -95,50 +143,199 @@ def crates() -> list:
 
 def suites() -> list:
     """The differential harnesses, and the regen scripts that reproduce them."""
-    return sorted(p.name for p in (ROOT / "cpp" / "harness").glob("*_diff.cpp"))
+    return sorted(p.name for p in HARNESS_DIR.glob("*_diff.cpp"))
 
 
-def migrated() -> list:
-    """The units whose table row says they are migrated."""
-    out = []
-    for unit, verdict in disposition_rows():
-        if "migrated" in verdict.lower():
-            out.append(unit)
+def regen_scripts() -> list:
+    return sorted(p.name for p in (ROOT / "tools").glob("regen_*.sh"))
+
+
+def unit_census() -> dict:
+    """The on-disk translation-unit census, by the categories the docs use.
+
+    The classifier's glob is `*.CPP` (exact case, top level per game) -- that is
+    the 428. Also on disk, and seen by no bucket: `WIN32LIB/` (58) and the
+    mixed-case top-level names (9). The mixed-case count is the CURRENT value
+    including `REDALERT/ft.cpp`, a stray probe todo 7 deletes -- the count is 66
+    after that deletion, and the generator follows the disk when it happens.
+    """
+    def cpp(path):
+        return [p for p in Path(path).iterdir() if p.suffix == ".CPP"]
+
+    def anycpp(path):
+        return [p for p in Path(path).iterdir() if p.suffix.lower() == ".cpp"]
+
+    ra = len(cpp(VENDOR / "REDALERT"))
+    td = len(cpp(VENDOR / "TIBERIANDAWN"))
+    win32 = len(anycpp(VENDOR / "REDALERT" / "WIN32LIB")) \
+        + len(anycpp(VENDOR / "TIBERIANDAWN" / "WIN32LIB"))
+    mixed = len([p for p in anycpp(VENDOR / "REDALERT") + anycpp(VENDOR / "TIBERIANDAWN")
+                 if p.suffix == ".cpp"])
+    on_disk = sum(len(anycpp(dirpath)) for dirpath, _, _ in os.walk(VENDOR)
+                  if Path(dirpath).name != ".git")
+    return {"red-alert": ra, "tiberian-dawn": td, "win32lib": win32,
+            "mixed-case": mixed, "on-disk": on_disk,
+            "top-level-units": ra + td, "never-seen": on_disk - ra - td}
+
+
+def coverage() -> tuple:
+    """The reproduce contract's coverage, reusing reproduce_all.sh:74-86's rule.
+
+    The script's own check is: every checked-in `rust/cnc_*/src/generated.rs`
+    must have been laid hands on by at least one regen script -- the hole the
+    snapshot loop closed was a script whose module name was not its output's
+    crate. The generator answers the same question from the scripts' own text:
+    the set of `generated.rs` paths the scripts actually write, against the set
+    checked in. Byte identity is reproduce_all.sh's job; *reach* is asserted
+    here, because a translation no script writes is outside the contract
+    entirely and the contract's own run is the only thing that would say so.
+    """
+    total = sorted(p.relative_to(ROOT).as_posix()
+                   for p in ROOT.glob("rust/cnc_*/src/generated.rs"))
+    written = set()
+    for name in regen_scripts():
+        text = (ROOT / "tools" / name).read_text()
+        written |= set(re.findall(r"rust/cnc_[A-Za-z0-9_]+/src/generated\.rs", text))
+    return written, total
+
+
+def cargo_passed(cmd: list) -> tuple:
+    """Run one whole-workspace test profile; return (passed, failed).
+
+    A cargo failure is an assertion failure carrying cargo's output, never a
+    silent pass: the test count is the assertion's input.
+    """
+    env = dict(os.environ)
+    env["PATH"] = os.path.join(Path.home(), ".cargo", "bin") + os.pathsep + env["PATH"]
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                           timeout=3600, env=env)
+    except subprocess.TimeoutExpired:
+        raise SystemExit("gen_todo: `%s` timed out after 3600s"
+                         % " ".join(cmd))
+    except OSError as e:
+        raise SystemExit("gen_todo: could not run cargo: %s" % e)
+    out = (r.stdout or "") + (r.stderr or "")
+    if r.returncode != 0:
+        raise SystemExit("gen_todo: `%s` failed (exit %d) -- the tests are the "
+                         "assertion's input, so this is a failure, not a skip:\n%s"
+                         % (" ".join(cmd), r.returncode,
+                            "\n".join(out.split("\n")[-30:])))
+    results = re.findall(r"test result: \w+\. (\d+) passed; (\d+) failed", out)
+    if not results:
+        raise SystemExit("gen_todo: `%s` printed no `test result:` lines -- "
+                         "cannot assert the passed total:\n%s"
+                         % (" ".join(cmd), "\n".join(out.split("\n")[-30:])))
+    return (sum(int(a) for a, _ in results), sum(int(b) for _, b in results))
+
+
+def ok(name: str, value) -> None:
+    print("assert %s: %s [ok]" % (name, value))
+
+
+def drift(where: str, expected, found) -> None:
+    sys.stderr.write("gen_todo: drift in %s: expected %s, found %s\n"
+                     % (where, expected, found))
+    raise SystemExit(1)
+
+
+def wrap(text: str, width: int = WRAP) -> list:
+    """Greedy word-wrap, for the generated paragraphs."""
+    out, line = [], ""
+    for word in text.split():
+        if line and len(line) + 1 + len(word) > width:
+            out.append(line)
+            line = word
+        else:
+            line = word if not line else line + " " + word
+    if line:
+        out.append(line)
     return out
 
 
-def still_blocked() -> list:
-    """The units whose table row says they are blocked, with the measurement."""
-    out = []
-    for unit, verdict in disposition_rows():
-        if "blocked" in verdict.lower() and "migrated" not in verdict.lower():
-            out.append((unit, verdict))
-    return out
+def read_ledger(text: str):
+    """The last generated values, from the comment at the end of TODO.md."""
+    m = re.search(r"<!-- gen_todo ledger (\{.*\}) -->", text)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        return None
 
 
-def counted() -> list:
-    """The table rows that say 'measured', which is where the work is."""
-    out = []
-    for unit, verdict in disposition_rows():
-        if "measured" in verdict.lower():
-            out.append((unit, verdict))
-    return out
+def ledger_cheap(ledger):
+    """Everything but the test counts -- the part that can fail fast."""
+    if ledger is None:
+        return None
+    return {k: v for k, v in ledger.items() if not k.startswith("test-")}
 
 
 def main() -> int:
     rows = disposition_rows()
-    counts = classifier_counts()
-    done = migrated()
-    blocked = still_blocked()
-    measured = counted()
+    cls_out = classifier_output()
+    counts = classifier_counts(cls_out)
+    ready = ready_units(cls_out)
+    done = migrated(rows)
+    blocked = still_blocked(rows)
+    measured = counted(rows)
     crate_list = crates()
     harness_list = suites()
-    regen = sorted(p.name for p in (ROOT / "tools").glob("regen_*.sh"))
+    regen = regen_scripts()
+
+    cen = unit_census()
+    written, total = coverage()
+    uncovered = sorted(set(total) - written)
+    stale_paths = sorted(written - set(total))
+    if uncovered or stale_paths:
+        raise SystemExit(
+            "gen_todo: the reproduce contract's coverage is %d of %d -- a "
+            "checked-in translation no regen script writes is outside the "
+            "contract entirely (uncovered: %s; writing a path that does not "
+            "exist: %s)" % (len(written), len(total),
+                            ", ".join(uncovered) or "none",
+                            ", ".join(stale_paths) or "none"))
+
+    modules = sum(1 for c in crate_list if c != "cnc_support")
+    fn_h = sum(v for (g, b), v in counts.items() if b == "blocked: includes function.h")
+    comp_out = sum(v for (g, b), v in counts.items() if b == "compiled out (#if (0))")
+    tally_sum = sum(counts.values())
+    remain = cen["top-level-units"] - modules
+
+    # ---- the source-side assertions. Every asserted count prints one line. ----
+    if ra_td_win_mixed(cen) != cen["on-disk"]:
+        raise SystemExit("gen_todo: the census does not reconcile: %d + %d + %d "
+                         "+ %d != %d on disk" % (cen["red-alert"], cen["tiberian-dawn"],
+                                                 cen["win32lib"], cen["mixed-case"],
+                                                 cen["on-disk"]))
+    if tally_sum != cen["top-level-units"]:
+        raise SystemExit("gen_todo: the classifier tallied %d rows but the "
+                         "denominator is %d" % (tally_sum, cen["top-level-units"]))
+
+    ok("crates (including cnc_support)", len(crate_list))
+    ok("migrated-modules (crates minus cnc_support)", modules)
+    ok("regen-scripts", len(regen))
+    ok("differential-harnesses", len(harness_list))
+    ok("coverage (regen scripts write every checked-in translation)",
+       "%d of %d" % (len(written), len(total)))
+    ok("classifier-rows", tally_sum)
+    for bucket in sorted({b for (_, b) in counts}):
+        ra_v = counts.get(("REDALERT", bucket), 0)
+        td_v = counts.get(("TIBERIANDAWN", bucket), 0)
+        ok("verdict %s" % bucket,
+           "%d (REDALERT %d + TIBERIANDAWN %d)" % (ra_v + td_v, ra_v, td_v))
+    ok("ready-units (per-row ok-needs-header-closure)", len(ready))
+    ok("top-level-units (.CPP)", "%d (REDALERT %d + TIBERIANDAWN %d)"
+       % (cen["top-level-units"], cen["red-alert"], cen["tiberian-dawn"]))
+    ok("win32lib-units", cen["win32lib"])
+    ok("mixed-case-units", cen["mixed-case"])
+    ok("on-disk-units", cen["on-disk"])
+    ok("never-seen-by-the-classifier-glob", cen["never-seen"])
+    ok("remain (top-level minus migrated modules)", remain)
 
     # The cross-check the rest of the work rests on: the table must account for
     # every unit the classifier calls ready. A unit the classifier says is
     # migratable and the table does not name is a unit nobody has looked at.
-    ready = ready_units()
     named = set()
     for unit, _ in rows:
         for m in re.findall(r"`([^`]+)`", unit):
@@ -174,22 +371,232 @@ def main() -> int:
         if not any(stem in name or module in name for name in regen):
             raise SystemExit("gen_todo: %s has no regen script" % crate)
 
-    print("gen_todo: %d table rows -- %d migrated, %d still blocked, %d measured"
+    # ---- the ledger, and the file-side assertions -------------------------
+    old_text = TODO.read_text()
+    full_ledger = read_ledger(old_text)
+    ledger = ledger_cheap(full_ledger)
+    computed = {"crates": len(crate_list), "migrated-modules": modules,
+                "regen-scripts": len(regen), "differential-harnesses": len(harness_list),
+                "classifier-rows": tally_sum, "ready-units": len(ready),
+                "top-level-units": cen["top-level-units"],
+                "red-alert": cen["red-alert"], "tiberian-dawn": cen["tiberian-dawn"],
+                "win32lib": cen["win32lib"], "mixed-case": cen["mixed-case"],
+                "on-disk": cen["on-disk"], "never-seen": cen["never-seen"],
+                "remain": remain, "coverage": len(total)}
+    generated = {}          # fresh values for the spliced fragments
+    stale_file = ledger != {k: v for k, v in computed.items()}
+
+    todo_lines = old_text.split("\n")
+    # The ledger comment is machine state, not content: it is stripped here and
+    # a fresh one is appended at the end, so it cannot accumulate or shift a
+    # line the plan references.
+    todo_lines = [l for l in todo_lines if not l.startswith("<!-- gen_todo ledger")]
+
+    def find_line(pattern, what):
+        for i, line in enumerate(todo_lines):
+            if re.search(pattern, line):
+                return i
+        raise SystemExit("gen_todo: TODO.md is missing %s -- the file is damaged "
+                         "beyond splicing; restore it and re-run" % what)
+
+    # The status paragraph (:7-9): three generated lines, so the lines the plan
+    # references stay put. The narrative after the bold status sentence is the
+    # file's own and is carried through.
+    i = find_line(r"^\*\*Status:", "the status paragraph")
+    j = next(k for k in range(i, len(todo_lines)) if not todo_lines[k].strip())
+    joined = " ".join(todo_lines[i:j])
+    m = re.match(STATUS_ANY_RE, joined)
+    if not m:
+        raise SystemExit("gen_todo: TODO.md's status paragraph (%d) does not "
+                         "parse -- restore the file and re-run" % (i + 1))
+    prose = m.group(2)
+    prefix = ("**Status: %d migrated modules; %d top-level translation units "
+              "(%d Red Alert + %d Tiberian Dawn).** %d remain."
+              % (modules, cen["top-level-units"], cen["red-alert"],
+                 cen["tiberian-dawn"], remain))
+    para = wrap(prefix + " " + prose)
+    if len(para) != 3:
+        raise SystemExit("gen_todo: the status paragraph wraps to %d lines (want "
+                         "3) -- TODO.md's line roles must not shift" % len(para))
+    if not stale_file:
+        m = re.match(STATUS_RE, joined)
+        if not m:
+            drift("TODO.md:%d (status sentence)" % (i + 1),
+                  "the generated sentence", "hand-written prose")
+        for name, exp, found in (("migrated modules", modules, int(m.group(1))),
+                                 ("top-level translation units",
+                                  cen["top-level-units"], int(m.group(2))),
+                                 ("Red Alert units", cen["red-alert"], int(m.group(3))),
+                                 ("Tiberian Dawn units", cen["tiberian-dawn"],
+                                  int(m.group(4))),
+                                 ("remain", remain, int(m.group(5)))):
+            if found != exp:
+                drift("TODO.md:%d (%s)" % (i + 1, name), exp, found)
+    todo_lines[i:j] = para
+
+    # The blockquote (:11-17): the generator's self-description, verbatim.
+    i = find_line(r"^> The counts in this file are", "the counts blockquote")
+    j = i
+    while j < len(todo_lines) and todo_lines[j].startswith(">"):
+        j += 1
+    if not stale_file and "\n".join(todo_lines[i:j]) != BLOCKQUOTE:
+        drift("TODO.md:%d (the counts blockquote)" % (i + 1),
+              "the generated blockquote", "hand-written prose")
+    todo_lines[i:j] = BLOCKQUOTE.split("\n")
+
+    # The contracts table: the regen count and coverage are generated, the
+    # comparisons middle is reproduce_all.sh's own output and stays until todo 9
+    # (drift row J) makes it generated.
+    i = find_line(r"^\| `tools/reproduce_all\.sh` \|", "the reproduce contract row")
+    m = re.match(r"^\| `tools/reproduce_all\.sh` \| \*\*(\d+) scripts, (.*?) — all "
+                 r"(\d+) checked-in translations covered\*\* \|$", todo_lines[i])
+    if not m:
+        raise SystemExit("gen_todo: TODO.md:%d (the reproduce row) does not parse"
+                         % (i + 1))
+    if not stale_file:
+        if int(m.group(1)) != len(regen):
+            drift("TODO.md:%d (regen scripts)" % (i + 1), len(regen), int(m.group(1)))
+        if int(m.group(3)) != len(total):
+            drift("TODO.md:%d (covered translations)" % (i + 1), len(total),
+                  int(m.group(3)))
+    todo_lines[i] = ("| `tools/reproduce_all.sh` | **%d scripts, %s — all %d "
+                     "checked-in translations covered** |"
+                     % (len(regen), m.group(2), len(total)))
+
+    # The two whole-workspace test runs: the long poles. The generator runs
+    # them on every invocation and asserts their `passed` totals.
+    release_passed, release_failed = cargo_passed(TEST_RELEASE)
+    debug_passed, debug_failed = cargo_passed(TEST_DEBUG)
+    ok("cargo-test-release-passed", release_passed)
+    ok("cargo-test-release-failed", release_failed)
+    ok("cargo-test-debug-passed", debug_passed)
+    ok("cargo-test-debug-failed", debug_failed)
+    if release_failed or debug_failed:
+        raise SystemExit("gen_todo: the workspace tests are not green "
+                         "(release %d failed, debug %d failed)"
+                         % (release_failed, debug_failed))
+    test_match = (full_ledger is not None and not stale_file
+                  and full_ledger.get("test-release-passed") == release_passed
+                  and full_ledger.get("test-debug-passed") == debug_passed)
+
+    for pattern, what, passed, failed in (
+            (r"^\| `cargo test --release --workspace --tests` \|", "the release test row",
+             release_passed, release_failed),
+            (r"^\| `cargo test --workspace --tests` \|", "the debug test row",
+             debug_passed, debug_failed)):
+        i = find_line(pattern, what)
+        m = re.match(r"^\| `cargo test [^`]+` \| \*\*(\d+) passed, (\d+) failed\*\* \|$",
+                     todo_lines[i])
+        if not m:
+            raise SystemExit("gen_todo: TODO.md:%d (%s) does not parse" % (i + 1, what))
+        if test_match and (int(m.group(1)) != passed or int(m.group(2)) != failed):
+            drift("TODO.md:%d (%s)" % (i + 1, what),
+                  "%d passed, %d failed" % (passed, failed),
+                  "%s passed, %s failed" % (m.group(1), m.group(2)))
+        todo_lines[i] = re.sub(r"\*\*\d+ passed, \d+ failed\*\*",
+                               "**%d passed, %d failed**" % (passed, failed),
+                               todo_lines[i])
+
+    # The harness row: the suite count is generated; the checks total is
+    # cpp/harness/run.sh's own output and stays until todo 9 makes it generated.
+    i = find_line(r"^\| `cpp/harness/run\.sh` \|", "the harness row")
+    m = re.match(r"^\| `cpp/harness/run\.sh` \| \*\*(\d[\d,]*) checks, (\d+) failures "
+                 r"— (\d+) of (\d+) suites at 0\*\* \|$", todo_lines[i])
+    if not m:
+        raise SystemExit("gen_todo: TODO.md:%d (the harness row) does not parse"
+                         % (i + 1))
+    if not stale_file and int(m.group(3)) != len(harness_list):
+        drift("TODO.md:%d (harness suites)" % (i + 1), len(harness_list),
+              int(m.group(3)))
+    todo_lines[i] = re.sub(r"\d+ of \d+ suites at 0",
+                           "%d of %d suites at 0" % (len(harness_list), len(harness_list)),
+                           todo_lines[i])
+
+    # The two classifier counts the narrative names, and the remain they share.
+    i = find_line(r"^\* \*\*\d+ compiled-out units\*\*", "the compiled-out bullet")
+    m = re.match(r"^\* \*\*(\d+) compiled-out units\*\*", todo_lines[i])
+    if not stale_file and int(m.group(1)) != comp_out:
+        drift("TODO.md:%d (compiled-out units)" % (i + 1), comp_out, int(m.group(1)))
+    todo_lines[i] = re.sub(r"\*\*\d+ compiled-out units\*\*",
+                           "**%d compiled-out units**" % comp_out, todo_lines[i])
+
+    i = find_line(r"^\* \*\*The object model itself\*\*", "the object-model bullet")
+    m = re.search(r"(\d+) units reach `function\.h`", todo_lines[i])
+    if not m:
+        raise SystemExit("gen_todo: TODO.md:%d does not name the function.h count"
+                         % (i + 1))
+    if not stale_file and int(m.group(1)) != fn_h:
+        drift("TODO.md:%d (function.h units)" % (i + 1), fn_h, int(m.group(1)))
+    todo_lines[i] = todo_lines[i].replace("%d units reach `function.h`" % int(m.group(1)),
+                                          "%d units reach `function.h`" % fn_h)
+
+    i = find_line(r"bulk of the \d+ that remain", "the remain fragment")
+    m = re.search(r"bulk of the (\d+) that remain", todo_lines[i])
+    if not stale_file and int(m.group(1)) != remain:
+        drift("TODO.md:%d (remain)" % (i + 1), remain, int(m.group(1)))
+    todo_lines[i] = todo_lines[i].replace("bulk of the %d that remain" % int(m.group(1)),
+                                          "bulk of the %d that remain" % remain)
+
+    # ---- regenerate, with the ledger --------------------------------------
+    new_ledger = dict(computed)
+    new_ledger.update({"test-release-passed": release_passed,
+                       "test-debug-passed": debug_passed})
+    marker = "<!-- gen_todo ledger %s -->" % json.dumps(new_ledger, sort_keys=True)
+    new_text = ("\n".join(todo_lines).rstrip("\n") + "\n\n" + marker + "\n")
+    if new_text != old_text:
+        TODO.write_text(new_text)
+        print("\nTODO.md: regenerated from the sources of truth "
+              "(%d lines)" % len(new_text.split("\n")))
+    else:
+        print("\nTODO.md: already byte-identical to the generated state")
+
+    print("\ngen_todo: %d table rows -- %d migrated, %d still blocked, %d measured"
           % (len(rows), len(done), len(blocked), len(measured)))
     print("classifier: %d units called ok (needs header closure), %d in the "
           "hybrid-ready\nbucket, %d blocked by function.h, %d compiled out"
-          % (len(ready), total_ready(counts),
-             sum(v for (g, b), v in counts.items()
-                 if b == "blocked: includes function.h"),
-             sum(v for (g, b), v in counts.items() if b == "compiled out (#if (0))")))
+          % (len(ready), total_ready(counts), fn_h, comp_out))
     print("\ncrates: %d (including cnc_support), differential harnesses: %d, "
           "regen scripts: %d" % (len(crate_list), len(harness_list), len(regen)))
     print("\nEvery migrated crate carries a harness and a regen script -- that "
-          "is the\nassertion above, and it fails if one is missing.")
+          "is the\nassertion above, and it fails if one is missing. The two "
+          "whole-workspace\ntest runs ran inside this invocation; their passed "
+          "totals are asserted\nagainst TODO.md's contract rows.")
     print("\nThe narrative -- the closed walls, the corrections, the queue "
           "order -- is\nnot something a generator can write, so TODO.md keeps it "
           "by hand. The counts\nabove are what this generator asserts against.")
     return 0
+
+
+def ra_td_win_mixed(cen: dict) -> int:
+    return (cen["red-alert"] + cen["tiberian-dawn"] + cen["win32lib"]
+            + cen["mixed-case"])
+
+
+def migrated(rows) -> list:
+    """The units whose table row says they are migrated."""
+    out = []
+    for unit, verdict in rows:
+        if "migrated" in verdict.lower():
+            out.append(unit)
+    return out
+
+
+def still_blocked(rows) -> list:
+    """The units whose table row says they are blocked, with the measurement."""
+    out = []
+    for unit, verdict in rows:
+        if "blocked" in verdict.lower() and "migrated" not in verdict.lower():
+            out.append((unit, verdict))
+    return out
+
+
+def counted(rows) -> list:
+    """The table rows that say 'measured', which is where the work is."""
+    out = []
+    for unit, verdict in rows:
+        if "measured" in verdict.lower():
+            out.append((unit, verdict))
+    return out
 
 
 if __name__ == "__main__":

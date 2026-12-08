@@ -4,17 +4,17 @@ Every unit, with the measured disposition it has. This file is the plan; the
 evidence for each line is in `docs/hybrid-migration.md`, and the four contracts
 are what say whether the plan is holding.
 
-**Status: 58 of the 428 translation units are migrated.** 370 remain. All five
-contracts are green for the migrated subset, every time, and no contract has been
-made green by narrowing one.
+**Status: 57 migrated modules; 428 top-level translation units (271 Red Alert +
+157 Tiberian Dawn).** 371 remain. All five contracts are green for the migrated
+subset, every time, and no contract has been made green by narrowing one.
 
-> The counts in this file are checked, not asserted: `python3 tools/gen_todo.py`
-> regenerates the tally from `docs/hybrid-migration.md`'s disposition table and
-> `tools/categorize_modules.py`'s classifier, and it *fails* if a unit the
-> classifier calls ready is not in the table, or if a migrated crate has no
-> differential harness and no regen script. The narrative — the closed walls, the
-> corrections, the queue order — is what a generator cannot write, so it is kept
-> here by hand and marked as such.
+> The counts in this file are generated and asserted: `python3 tools/gen_todo.py`
+> regenerates them from the sources of truth — the crate list, the on-disk unit
+> census, `tools/categorize_modules.py`'s classifier, the reproduce contract's
+> coverage and the two whole-workspace test runs — and *exits non-zero naming
+> the drift* if a hand-edited count disagrees. The narrative — the closed walls,
+> the corrections, the queue order — is what a generator cannot write, so it is
+> kept here by hand and marked as such.
 
 ## How to read a line
 
@@ -123,4 +123,6 @@ guessed.
 * **The object model itself** — 277 units reach `function.h`, and the ones that
   reach a *class* are a different and much larger job than the closures above:
   they need the vendor headers' behaviour, not just their spellings. They are the
-  bulk of the 370 that remain, and this file does not pretend otherwise.
+  bulk of the 371 that remain, and this file does not pretend otherwise.
+
+<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 57, "crates": 58, "differential-harnesses": 54, "migrated-modules": 57, "mixed-case": 9, "never-seen": 67, "on-disk": 495, "ready-units": 44, "red-alert": 271, "regen-scripts": 56, "remain": 371, "test-debug-passed": 421, "test-release-passed": 421, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
