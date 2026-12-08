@@ -1779,7 +1779,9 @@ like an ``#if (0)`` one**, and the classifier only knew about the literal.
 The measured effect, file by file, was not small. ``iconlist.cpp`` is 907 lines,
 ``rawolapi.cpp`` 2,099, ``wolapiob.cpp`` 3,433 — and every one of them, plus
 ``woledit.cpp``, Red Alert's ``dde.cpp`` and ``ccdde.cpp``, ``preprocesses to zero
-non-blank lines`` under the game's own flags::
+non-blank lines`` under the bare protocol flags (`-DTRUE_FALSE_DEFINED` alone;
+the zero is real, but the shipped flags define ``WIN32`` on the command line and
+flip ``dde``/``ccdde`` — see the GAP-10 verdict at the disposition table)::
 
     $ clang++ -x c++ -std=gnu++14 -E -DTRUE_FALSE_DEFINED -P ICONLIST.CPP | grep -cvE '^s*$'
     0
@@ -1790,11 +1792,20 @@ classifier cannot simply list them:
 * ``WOLAPI_INTEGRATION`` is defined **nowhere in the tree** — not a header, not a
   makefile, not a project file. Six units are wrapped in it from their first
   conditional to their last, with no ``#else`` to fall back on.
-* ``WIN32`` *is* defined, but only inside ``WIN32LIB/RAWFILE.H`` and
-  ``WIN32LIB/MODEMREG.H``, and no game ``.CPP`` includes either — the only
-  includer of ``rawfile.h`` in the whole tree is ``RAWFILE.CPP`` itself, which
-  includes it from the subdirectory. The units that guard on it reach for
-  ``<windows.h>`` instead, so the symbol is out of reach for them.
+* ``WIN32`` *is* defined, but the audit's premise — "only inside
+  ``WIN32LIB/RAWFILE.H`` and ``WIN32LIB/MODEMREG.H``, and no game ``.CPP``
+  includes either" — was tested and corrected by measurement (GAP-10, see the
+  verdict at the disposition table): the whole-tree grep finds live
+  ``#define WIN32`` in eight places, ``WIN32LIB/RAWFILE.H:42``,
+  ``WIN32LIB/TIMER.H:39``, ``WIN32LIB/wwstd.h:46``, ``WIN32LIB/MODEMREG.H:18``
+  (Red Alert; Tiberian Dawn's ``WIN32LIB`` twins the first, second and fourth)
+  plus, outside ``WIN32LIB/``, the unconditional
+  ``TIBERIANDAWN/REAL.H:124`` — which no source file ``#include``s at all (it
+  appears only as a ``ClInclude`` project entry). The WIN32LIB defines are all
+  ``#ifndef WIN32`` fallbacks, so under the bare protocol flags the symbol is
+  indeed out of reach of the units that guard on it — but the shipped
+  ``.vcxproj`` defines ``WIN32`` on the command line, and that is what makes
+  the guarded units live in the shipped build.
 
 The set of never-defined symbols is *configuration-dependent* — ``ENGLISH``,
 ``FRENCH`` and ``GERMAN`` are language selections, ``MCIMPEG`` and ``DVD`` are
@@ -2525,7 +2536,8 @@ translation cannot remove:
 | `key.cpp` / `keyboard.cpp` | `key.h` includes `<windows.h>` *and* `..\wwflat32\include\keyboard.h`; the keyboard buffer is filled from the Windows message loop. |
 | `w95trace.cpp` | `::OutputDebugStringW` — Windows. |
 | `cominit.cpp` | live, and reachable: nine lines survive the preprocessor, `ComInit::ComInit` calling `OleInitialize`. Blocked on COM, not on translation. |
-| `dde.cpp` / `ccdde.cpp` (Red Alert) | **compiled out**: `#ifdef WIN32` from line 44/52 to the end, and `WIN32` is defined only inside `WIN32LIB/RAWFILE.H`, which no game `.CPP` includes — the only includer of `rawfile.h` in the whole tree is `RAWFILE.CPP` itself. Both preprocess to zero lines. Their Tiberian Dawn counterparts *are* live (84 and 477 lines) and blocked on `<windows.h>` instead. |
+| `dde.cpp` / `ccdde.cpp` (Red Alert) | **live under shipped defines; unqueued this plan**: `#ifdef WIN32` from line 44/52 to the end, and the shipped `RedAlert.vcxproj:71` defines `WIN32` on the command line — so under the shipped flags `dde.cpp` measures 83 and `ccdde.cpp` 130 own live lines (both 0 under `-DTRUE_FALSE_DEFINED` alone; GAP-10 verdict below). The earlier "compiled out" reading was a premise about where `WIN32` comes from, corrected below. |
+| `internet.cpp` / `tcpip.cpp` (Red Alert) | **live under shipped defines; unqueued this plan**: `#ifdef WIN32` from line 50/56; 198 and 382 own live lines under the shipped flags (both 0 under `-DTRUE_FALSE_DEFINED` alone) — GAP-10 measurements. |
 | `rawolapi.cpp`, `wolapiob.cpp`, `woledit.cpp` | **compiled out**: the same `#ifdef WOLAPI_INTEGRATION`, from the first conditional to the last, with no `#else` to fall back on. Each preprocesses to zero lines — 1,911, 3,065 and 137 lines of source, none of it live. |
 | `mplib.cpp`, `mpmgrd.cpp` | DOS DPMI: `<i86.h>`, `magic.h`, `rtq.h`. |
 | `getcpu.cpp` | the routines it calls (`Detect_MMX_Availability`, `CPUType`, `VendorID`) live in `.ASM`. |
@@ -2533,6 +2545,8 @@ translation cannot remove:
 | `dibfile.cpp` / `dibutil.cpp` | their bodies are inside `#if (0)` ("ST - 5/8/2019"), and what they *would* call is `dibapi.h`'s GDI layer. |
 | `mpu.cpp` | `Get_CPU_Clock` is inline assembly (`db 0fh,031h`) under a `__BORLANDC__` guard that is never defined. |
 | `bench.cpp`, `alloc.cpp` | compiled out (`#if (0)`) from top to bottom; `bench`'s only use of `mpu.h` dies with it. |
+
+**GAP-10 verdict (measured 2026-12-07; re-run with `python3 tools/measure_units.py --defines shipped REDALERT/STATS.CPP`):** the shipped build supports reading (b) — `WIN32` rides the command line (`RedAlert.vcxproj:71`), so of the five contested units `ccdde.cpp`/`dde.cpp`/`internet.cpp`/`tcpip.cpp`/`stats.cpp`, all read 0 own live lines under `-DTRUE_FALSE_DEFINED` alone but under the shipped defines measure 130/83/198/382/30 own live lines, and branch (b) was taken: `dde`, `ccdde`, `internet` and `tcpip` are recorded above as `live under shipped defines; unqueued this plan` (no migration rows; the next plan owns them), while `stats.cpp`'s existing live rows stand. Supporting facts, all grepped/measured: live `#define WIN32` exists at exactly `REDALERT/WIN32LIB/RAWFILE.H:42`, `REDALERT/WIN32LIB/TIMER.H:39`, `REDALERT/WIN32LIB/wwstd.h:46`, `REDALERT/WIN32LIB/MODEMREG.H:18`, `TIBERIANDAWN/REAL.H:124`, `TIBERIANDAWN/WIN32LIB/RAWFILE.H:42`, `TIBERIANDAWN/WIN32LIB/TIMER.H:39`, `TIBERIANDAWN/WIN32LIB/MODEMREG.H:18` (plus `WIN32_LEAN_AND_MEAN` spellings and two commented-out lines the grep also surfaces); no game unit's include chain reaches `REAL.H` — no source file `#include`s it anywhere in the tree, it is referenced only by `TiberianDawn.vcxproj:273`'s `ClInclude` list — and the four WIN32LIB sites are `#ifndef WIN32` fallbacks that cannot fire once the command line defines the symbol, so no header hands any of the five units `WIN32` under bare protocol flags (their `#ifdef WIN32` guards sit before every include and each unit's full expansion is 0 lines under flag set (a)). Evidence: `.omo/evidence/task-1-migrate-remaining-units.md`.
 
 So the bucket is drained of everything a translation can reach, and the last of
 it is `cnc_mixfile`. Everything above is either already in the workspace or
