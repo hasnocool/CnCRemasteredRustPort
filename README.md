@@ -27,9 +27,13 @@ Collection C++ source to Rust.
 
 ## What works today
 
-Fifty-eight modules are translated into dependency-free Rust crates and checked against
+Fifty-eight crates — `cnc_support` plus 57 migrated modules — are translated into
+dependency-free Rust and checked against
 the original C++ with differential harnesses — including on **real asset bytes
-from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files):
+from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files)
+(superseded by `tools/gen_todo.py`'s `assert migrated-modules (crates minus
+cnc_support): 57` — the "fifty-eight modules" tally counted the workspace's
+crates):
 
 | Module | Differential result |
 |---|---|
@@ -115,7 +119,10 @@ updated to match.
 ### What is left, and why
 
 `tools/categorize_modules.py` and `tools/trial_batch.py` survey the tree. Of 428
-translation units, **45 are hybrid-ready and 44 are compiled out entirely** — and
+translation units, **44 are ready and 44 are compiled out entirely** (the 45 was
+a stale hand-tally — superseded by `tools/gen_todo.py`'s `assert ready-units
+(per-row ok-needs-header-closure): 44`; the classifier's `hybrid-ready` bucket
+is a different, larger count — 57, REDALERT 53 + TIBERIANDAWN 4) — and
 the second number is this turn's correction: the classifier only knew about
 `#if (0)`, so twenty-two more units whose bodies sit inside a build symbol this
 build never defines (`WOLAPI_INTEGRATION`, which is defined nowhere in the tree,
@@ -125,8 +132,10 @@ being counted as candidates. `iconlist.cpp`, `rawolapi.cpp` and `wolapiob.cpp` �
 game's own flags, and the classifier now asks the preprocessor rather than
 guessing which symbols are dead (see `docs/hybrid-migration.md` for the
 measurement and the two host artefacts it had to get past). The rest are not
-ready: 168 Red Alert and 118 Tiberian Dawn files include `function.h`, the header
-that pulls in the whole object model, and the remainder are blocked by bitfields, `goto`,
+ready: 159 Red Alert and 118 Tiberian Dawn files include `function.h`, the header
+that pulls in the whole object model (the 168 was a stale tally — superseded by
+`tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277
+(REDALERT 159 + TIBERIANDAWN 118)`), and the remainder are blocked by bitfields, `goto`,
 inheritance or virtuals — except the ones the new recipe reaches: `flasher`, `facing` and `fuse` are the
 first three `function.h` units migrated, because after the preprocessor each needed
 a handful of symbols from the umbrella rather than the object model — and `fuse`
@@ -247,7 +256,7 @@ reproduce today.
 | `tools/prepare_xstraw.py` | route `wwfile.h` at a non-virtual POSIX `FileClass` stub, drop `FUNCTION.H`, and pin `long` — the pre-pass that reopened the E0038 blocker |
 | `tools/patch_xstraw_output.py` | publish every struct's state, give `Buffer`'s `delete[]` its allocation length, route the `libc` spellings onto the shim, and re-emit the `Pipe::End` the normaliser merges away |
 | `tools/prepare_bmp8.py` | route the Windows headers at a stdio-and-recorder GDI stub, correct the shipped `hBitmap`/`hBMP` typo the file does not compile without, and cut `drawBmp` — GDI end to end |
-| `tools/prepare_flasher.py` | route `function.h` at a three-symbol closure stub — the recipe that opens the 168-file blocker bucket: measure what the preprocessor leaves, supply that, assert the result |
+| `tools/prepare_flasher.py` | route `function.h` at a three-symbol closure stub — the recipe that opens the 168-file blocker bucket (the tally then; superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277 (REDALERT 159 + TIBERIANDAWN 118)`): measure what the preprocessor leaves, supply that, assert the result |
 | `tools/prepare_facing.py` | the same recipe for a five-symbol closure; `ABS` is the one with no shipped source (it reaches only through the missing vendor `wwlib32.h`) and is disclosed as a deviation |
 | `tools/prepare_fuse.py` | the same recipe for a nine-symbol closure; `COORDINATE` pinned to 32 bits, `Distance` carved out of `COORD.CPP` (whose assembler half no compiler here parses), `FileClass` spelled non-virtual over stdio |
 | `tools/prepare_intro.py` | the same recipe for a two-symbol closure — `HousesType` and `Whom`, both from the tree — with `HOUSE_GOOD == 8` asserted |

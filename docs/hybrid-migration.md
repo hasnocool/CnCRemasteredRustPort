@@ -24,7 +24,7 @@ Rust. This document records the pipeline and the completed slices.
 | LCW (uncmp) parity vs. original C++ | **1,496 checks, 0 failures** |
 | RGB/HSV parity vs. original C++ | **1,038 checks, 0 failures** |
 | HSV→RGB parity vs. original C++ | **165,720 checks, 0 failures** |
-| MP (big integers) parity vs. original C++ | **162 checks, 0 failures** |
+| MP (big integers) parity vs. original C++ | **1,188 checks, 0 failures** (the 162 was a stale tally — superseded by measurement: building and running `cpp/harness/mp_diff.cpp` prints the trailer `1188 checks, 0 failures`) |
 | DiffTable + IndexTable parity vs. original C++ | **2,854 checks, 0 failures** |
 | Straw + Pipe chain parity vs. original C++ | **22 checks, 0 failures** |
 | CRCStraw parity vs. original C++ | **83 checks, 0 failures** |
@@ -1351,7 +1351,9 @@ translation rather than the test).
 
 More importantly, finishing this module is when the survey stops being a
 to-do list. The categoriser's "hybrid-ready" bucket counts files that **parse**
-after the header shims; triaging the 57 that were left by what they actually
+after the header shims; triaging the 57 that were left (the classifier's
+`hybrid-ready` bucket, which `tools/gen_todo.py` asserts at 57 — REDALERT 53 +
+TIBERIANDAWN 4) by what they actually
 *depend on* is what says what is genuinely left:
 
 | Blocked by | Modules (of the remaining 57) |
@@ -1375,7 +1377,10 @@ The bucket's own headline changed this turn, and not by migrating anything: the
 classifier was wrong about six units, and correcting it moved them out of the
 ready bucket entirely — `iconlist`, `rawolapi`, `wolapiob`, `woledit`, Red Alert's
 `dde` and `ccdde` are compiled out behind a build symbol this build never defines
-(see the case study above). What was 48 ready units is 45, of which 39 are already
+(see the case study above). What was 48 ready units is 45 (both tallies are that
+turn's — superseded by `tools/gen_todo.py`'s `assert ready-units (per-row
+ok-needs-header-closure): 44`; the classifier's `hybrid-ready` bucket is 57), of
+which 39 are already
 inside a crate. The 39+6 that remain are each blocked with the evidence recorded
 in the table, and four of them (`stub.cpp`, `_wsproto.cpp`, `int.cpp`, `packet.cpp`
 Red Alert) have nothing to migrate at all.
@@ -1833,7 +1838,10 @@ preprocessor could answer:
 
     428 files checked, 0 disagreements
 
-And the bucket itself shrank from 48 "needs header closure" units to **45**: six
+And the bucket itself shrank from 48 "needs header closure" units to **45**
+(both tallies are that turn's — superseded by `tools/gen_todo.py`'s `assert
+ready-units (per-row ok-needs-header-closure): 44`; the classifier's
+`hybrid-ready` bucket is 57): six
 left it, all compiled out, none of them migratable and none of them worth another
 attempt. The remaining 45 include 39 already inside a crate; the unmigrated ones
 are each blocked with the evidence recorded in the table above.
@@ -1841,8 +1849,10 @@ are each blocked with the evidence recorded in the table above.
 ## Case study: FlasherClass, the first `function.h` unit
 
 ``REDALERT/FLASHER.CPP`` includes ``function.h``, the umbrella that pulls in the
-whole object model and that accounts for 168 of the Red Alert files this
-repository has not migrated. It migrates anyway, because the umbrella turned out
+whole object model and that accounts for 159 of the Red Alert files this
+repository has not migrated (the 168 was a stale tally — superseded by
+`tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277
+(REDALERT 159 + TIBERIANDAWN 118)`). It migrates anyway, because the umbrella turned out
 to be doing less for it than the survey recorded.
 
 Measured, not assumed: after ``clang++ -E -DTRUE_FALSE_DEFINED`` over the shipped
@@ -2058,7 +2068,9 @@ The two candidates I measured after it, both blocked:
 
 The last turn recorded blockers for the four ``function.h``-blocked units I had
 *tried*, and then said the reachable candidates were exhausted. That was not
-established by the evidence: I had measured four units out of 286.
+established by the evidence: I had measured four units out of 286 (the tally
+then — superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes
+function.h: 277 (REDALERT 159 + TIBERIANDAWN 118)`).
 
 So this turn ran the measurement across **all** of them, under the game's own
 flags, and listed the classes each unit's surviving code actually references::
@@ -2485,17 +2497,27 @@ not target is done.
 
 What is next is therefore not a translation but a decision:
 
-1. **The `function.h` layer.** 168 Red Alert and 118 Tiberian Dawn files include
-   the umbrella that pulls in the whole object model. Each of those needs its
+1. **The `function.h` layer.** 159 Red Alert and 118 Tiberian Dawn files include
+   the umbrella that pulls in the whole object model (the 168 was a stale tally —
+   superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes
+   function.h: 277 (REDALERT 159 + TIBERIANDAWN 118)`). Each of those needs its
    OO layer pushed into the C++ core and a C ABI drawn around the remainder --
    a port of the core, not a translation.
-2. **The 26 compiled-out units** (`#if (0)` from top to bottom, `PACKET.CPP`
+2. **The 44 compiled-out units** (`#if (0)` from top to bottom, `PACKET.CPP`
    among them): there is nothing in them to translate, only a preamble.
+   (The 26 was a stale tally — superseded by `tools/gen_todo.py`'s `assert
+   verdict compiled out (#if (0)): 44 (REDALERT 37 + TIBERIANDAWN 7)`; the
+   classifier asks the preprocessor, and a guard-level scan of the 44: 22 behind
+   a literal `#if (0)`, 18 behind a build symbol this build never defines —
+   `WOLAPI_INTEGRATION`, `WIN32`, `__BORLANDC__` — and 4 behind no guard at all:
+   `class`, `crew` in both games, `inibin`.)
 
 ### What is left of the "hybrid-ready" bucket, and why
 
-The survey still classifies 48 Red Alert / Tiberian Dawn units as needing only
-a header closure. Accounted for, one line each — a module is either already
+The survey still classifies 44 Red Alert / Tiberian Dawn units as needing only
+a header closure (the 48 was a stale tally — superseded by `tools/gen_todo.py`'s
+`assert ready-units (per-row ok-needs-header-closure): 44`). Accounted for, one
+line each — a module is either already
 migrated, already translated inside a bigger closure, or blocked by something a
 translation cannot remove:
 
@@ -2522,7 +2544,7 @@ translation cannot remove:
 | `debug.cpp` | 2 live lines, both `typedef`s of `__builtin_va_list`. |
 | `fly.cpp` | **measured, and the wall is gone**: its closure was `Coord_Move` -> `Move_Point` -> `calcx`/`calcy`, recorded as "raw MSVC `__asm`, no route that does not reach the assembler". That was wrong about the cause -- the two functions are a **pure integer expression**, re-spelled and verified against the real instructions over 67,708,864 pairs. `COORD.CPP` itself is migrated as `cnc_coord`, so the wall is closed and what remains is `fly`'s own `FlyClass` plus `DriveClass`. |
 | `door.cpp` | migrated as `cnc_door`. Its wall was **solvable in two parts**: `FTIMER.H` carries a genuine C++ defect -- `TTimerClass<T>` and `CDTimerClass<T>` reach their dependent base's `Started`/`Timer` unqualified, which no conforming compiler accepts, 19 errors -- repaired by qualifying exactly the 16 sites the compiler names (measured, 19 to 0); and `JSHELL.H` reaches `<conio.h>`, the DOS console header, for `getch`/`kbhit` the module never uses, which `doorstub.h` supplies instead. And there *was* a `FTIMER.CPP`: the six bodies live inline in `ftimer.h`, so they were never missing -- only the translator was skipping every member-init list that names a base, which the post-pass restores. |
-| `tracker.cpp` | **blocked by the object model itself**: 55 live lines, and every one of them walks the global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` -- the whole object model, which is what the 286-file blocker is. |
+| `tracker.cpp` | **blocked by the object model itself**: 55 live lines, and every one of them walks the global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` -- the whole object model, which is what the 277-file blocker is (the 286 was a stale tally — superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277`). |
 | `turret.cpp` | **measured, and the wall is gone but the closure is not**: its three constructors and its destructor are the whole unit, and the third delegates to `DriveClass(classid, house)` -- which is `DRIVE.CPP`, 2,338 lines of `FootClass`-derived movement. The `calcx`/`calcy` wall it was recorded against is closed, and what remains is transcribing that closure the way `bfiostub.h` spells `RawFileClass`. |
 | `facing.cpp` | migrated as `cnc_facing`. Its umbrella was supplying four of the five names it needed from headers that *are* in the tree, and one — `ABS` — from the missing vendor `<wwlib32.h>`, which is spelled as the macro its use site has to mean and disclosed as a deviation. See the case study. |
 | `int.cpp` | one translation unit of four statics (`bignum::Error` and the rest); they are inside the `pk`, `ini` and `mixfile` closures, which is why those slices carry them. |
@@ -2532,7 +2554,7 @@ translation cannot remove:
 | `iconlist.cpp` | **compiled out**: the whole body, line 16 to 907, is inside `#ifdef WOLAPI_INTEGRATION`, which is defined nowhere in the tree — not a header, not a makefile, not a project file. Preprocesses to zero lines. |
 | `lzwotraw.cpp` | **the shipped source does not compile**: line 162 declares `stageing_buffer` and line 163 reads `staging_buffer`. It is the `File` variant on top of that. |
 | `sprite.cpp` | `#include <wwlib32.h>` — a vendor library that is not in the tree (nor anywhere on disk). |
-| `carry.cpp` | 64 live lines, and `BuildingTypeClass`, `CarryoverClass`, `InfantryTypeClass`, `UnitTypeClass` and `VesselTypeClass` in tow — the object model, i.e. the 286-file blocker. |
+| `carry.cpp` | 64 live lines, and `BuildingTypeClass`, `CarryoverClass`, `InfantryTypeClass`, `UnitTypeClass` and `VesselTypeClass` in tow — the object model, i.e. the 277-file blocker (the 286 was a stale tally — superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277`). |
 | `key.cpp` / `keyboard.cpp` | `key.h` includes `<windows.h>` *and* `..\wwflat32\include\keyboard.h`; the keyboard buffer is filled from the Windows message loop. |
 | `w95trace.cpp` | `::OutputDebugStringW` — Windows. |
 | `cominit.cpp` | live, and reachable: nine lines survive the preprocessor, `ComInit::ComInit` calling `OleInitialize`. Blocked on COM, not on translation. |
@@ -2613,7 +2635,9 @@ Done since that list was written:
   the GDI surface is a stub; and the shipped `~BMP8` does not compile, which is
   recorded rather than quietly fixed.
 * `cnc_flasher` (`FlasherClass`) — the first `function.h` unit, and therefore the
-  first of the 168-file blocker bucket. It migrates because the umbrella was
+  first of the 168-file blocker bucket (the tally then; superseded by
+  `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277` —
+  REDALERT 159 + TIBERIANDAWN 118). It migrates because the umbrella was
   doing less for it than the survey recorded, and the recipe is the *measurement*
   (preprocess it and see what survives), not an exception.
 * `cnc_facing` (`FacingClass`) — the second `function.h` unit, and the first to
@@ -2624,7 +2648,9 @@ Done since that list was written:
   assembler with it: `Distance` is carved out of `COORD.CPP` and the file's
   assembler half is left alone, which is what also blocked the smaller `FLY.CPP`.
 * `cnc_intro` (`Choose_Side`) — the fourth, found by running the measurement
-  across *all* 286 `function.h` files rather than the four already tried. Its
+  across *all* 286 `function.h` files rather than the four already tried (the 286
+  was the tally then — superseded by `tools/gen_todo.py`'s `assert verdict
+  blocked: includes function.h: 277 (REDALERT 159 + TIBERIANDAWN 118)`). Its
   closure is two symbols and its body is one assignment, and the interesting part
   is the constant the whole module rests on: `HOUSE_GOOD` is 8, measured by
   walking `Defines.H`'s enum.
@@ -2675,11 +2701,14 @@ Done since that list was written:
   `sizeof(data)` as its size, so an unpinned `long` field would be eight bytes
   wide on a wire that carries four.
 * `tools/categorize_modules.py` now flags TUs whose whole body is inside
-  `#if (0)`. The shipped source compiles 26 of them out, including
+  `#if (0)`. The shipped source compiles 44 of them out, including
   `PACKET.CPP` — the only consumer of `FieldClass`, which is why the field
   module is migrated without it. cpp2rust emits a bare preamble for such a file
   and says nothing, so before this a translation run on one looked like a tool
-  failure rather than a dead module.
+  failure rather than a dead module. (The 26 was the first survey's tally — the
+  18 never-defined-symbol units the preprocessor found bring it to 44 —
+  superseded by `tools/gen_todo.py`'s `assert verdict compiled out (#if (0)):
+  44 (REDALERT 37 + TIBERIANDAWN 7)`.)
 * `cnc_pkpipe` found the pipe-side mirror of the straw's trap: `Put_To` on the
   base prefix links `ChainTo` directly, skipping the embedded blowfish pipe the
   original chains in, so the payload leaves unencrypted. The shim has to enter
@@ -2718,6 +2747,12 @@ include `function.h`, the header that pulls in the whole object model, plus
 17/24 by bitfields, 3 by `goto`, 3/2 by inheritance, 2 by `virtual`, and 19/7
 are compiled out entirely (`#if (0)`, so translating them yields a bare
 preamble — `PACKET.CPP`, the only consumer of `FieldClass`, is one of those).
+(These were the first survey's tallies, kept as the record of that turn —
+superseded by `tools/gen_todo.py`'s classifier lines: `top-level-units (.CPP):
+428 (REDALERT 271 + TIBERIANDAWN 157)`, `verdict hybrid-ready: 57 (REDALERT 53 +
+TIBERIANDAWN 4)`, `verdict blocked: includes function.h: 277 (REDALERT 159 +
+TIBERIANDAWN 118)`, `verdict compiled out (#if (0)): 44 (REDALERT 37 +
+TIBERIANDAWN 7)`.)
 Of the survivors, only about a third survive a real cpp2rust run, because their
 header closures include platform headers that need an i686 target to parse.
 
@@ -2783,7 +2818,14 @@ cd .. && tools/reproduce_all.sh       # every regen_*.sh must reproduce its
 The third command is the one that catches drift: cpp2rust's physical layout
 varies from run to run, and the per-module patches anchor on shape, so a patch
 whose patterns no longer match fails there rather than in a reviewer's diff. All
-45 reproduce today.
+56 reproduce today (the 45 was a stale tally — superseded by
+`tools/gen_todo.py`'s `assert regen-scripts: 56`).
+
+(The contract results themselves are rowed in `TODO.md` — the generated count
+ledger that `tools/gen_todo.py` regenerates from the sources of truth and
+asserts on every run. Its harness row, `TODO.md:38`, still carries
+`cpp/harness/run.sh`'s checks total as hand-written prose; a later plan todo
+generates that row, and its reconciliation completes there.)
 
 ### Regenerating the CRC slice
 
