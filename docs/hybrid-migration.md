@@ -9,7 +9,7 @@ Rust. This document records the pipeline and the completed slices.
 
 | Piece | State |
 |---|---|
-| `rust/` workspace (85 crates: `cnc_support` plus the migrated modules, ending in `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`, `cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, `cnc_const`, `cnc_getcpu`, `cnc_wolstrng`, `cnc_key`, `cnc_lzwotraw`, `cnc_readline`, `cnc_connect`, `cnc_udpaddr`, `cnc_checkbox_td`, `cnc_txtlabel_td`, `cnc_ending`) | working |
+| `rust/` workspace (101 crates: `cnc_support` plus the migrated modules, ending in `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`, `cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, `cnc_const`, `cnc_getcpu`, `cnc_wolstrng`, `cnc_key`, `cnc_lzwotraw`, `cnc_readline`, `cnc_connect`, `cnc_udpaddr`, `cnc_checkbox_td`, `cnc_txtlabel_td`, `cnc_ending`, `cnc_shapebtn_td`, `cnc_toggle`, `cnc_toggle_td`, `cnc_shapebtn`, `cnc_cheklist_td`, `cnc_descdlg`, `cnc_txtlabel`, `cnc_rules_td`, `cnc_control_td`, `cnc_carry`, `cnc_control`, `cnc_credits_td`, `cnc_confdlg`, `cnc_bar`, `cnc_checkbox`, `cnc_descdlg_td`) | working |
 | cpp2rust → standalone Rust (no `libcc2rs`) | working |
 | C ABI boundary + C++ differential harness | working |
 | Differential testing against real installed game assets | working |
@@ -39,6 +39,22 @@ Rust. This document records the pipeline and the completed slices.
 | Shape buffer parity vs. original C++ | **60 checks, 0 failures** (install, size, bytes, uninstall) |
 | MixFileClass parity vs. original C++ | **1,005 checks, 0 failures** (both header formats, the index, the digest, the real `SETUP.MIX` files) |
 | PacketClass parity vs. original C++ | **133 checks, 0 failures** (every data type, the wire form byte for byte, the parse, the getters) |
+| ShapeButton (Tiberian Dawn) parity vs. original C++ | **560 checks, 0 failures** |
+| Toggle (Red Alert) parity vs. original C++ | **335 checks, 0 failures** |
+| Toggle (Tiberian Dawn) parity vs. original C++ | **362 checks, 0 failures** |
+| ShapeButton (Red Alert) parity vs. original C++ | **310 checks, 0 failures** |
+| CheckList (Tiberian Dawn) parity vs. original C++ | **395 checks, 0 failures** |
+| Description dialog parity vs. original C++ | **2,793 checks, 0 failures** |
+| TextLabel (Red Alert) parity vs. original C++ | **14,929 checks, 0 failures** |
+| Rules (Tiberian Dawn) parity vs. original C++ | **169 checks, 0 failures** |
+| Control (Tiberian Dawn) parity vs. original C++ | **301 checks, 0 failures** |
+| Carry (Red Alert) parity vs. original C++ | **114,720 checks, 0 failures** |
+| Control (Red Alert) parity vs. original C++ | **229 checks, 0 failures** |
+| Credits (Tiberian Dawn) parity vs. original C++ | **16,804 checks, 0 failures** |
+| Confirmation dialog parity vs. original C++ | **139,302 checks, 0 failures** |
+| Bar (Red Alert) parity vs. original C++ | **1,189,097 checks, 0 failures** |
+| CheckBox (Red Alert) parity vs. original C++ | **314 checks, 0 failures** |
+| Tiberian Dawn description dialog parity vs. original C++ | **3,077 checks, 0 failures** |
 
 All three harnesses now run their data through the **original installed game
 assets** as well as synthetic vectors: `SETUP.MIX` (the one plain, unencrypted
@@ -1368,7 +1384,7 @@ TIBERIANDAWN 4) by what they actually
 | dead or trivial | `class` (comments only), `stub` (a `main()`), `_wsproto` (one global) |
 | **migrated** | `ini`, `buff`, `shape`, `mixfile`, `packet`, `ramfile`, `bfiofile`, `xstraw`/`xpipe`, `bmp8`, `flasher`, `facing`, `fuse`, `intro` (Red Alert **and** Tiberian Dawn), `ipx95`, `face`, `door`, `coord`, `fly`, and the 39 before them |
 
-So the honest count is the defined sentence, not a bare denominator: **84
+So the honest count is the defined sentence, not a bare denominator: **100
 migrated modules of 428 top-level translation units (271 Red Alert + 157
 Tiberian Dawn); a further 66 shipped units sit in `WIN32LIB/` (58) or carry
 mixed-case names (8) and are recorded, not attempted** (67 before todo 7
@@ -2851,8 +2867,8 @@ cd .. && tools/reproduce_all.sh       # every regen_*.sh must reproduce its
 The third command is the one that catches drift: cpp2rust's physical layout
 varies from run to run, and the per-module patches anchor on shape, so a patch
 whose patterns no longer match fails there rather than in a reviewer's diff. All
-56 reproduce today (the 45 was a stale tally — superseded by
-`tools/gen_todo.py`'s `assert regen-scripts: 56`).
+99 reproduce today (the 45 was a stale tally — superseded by
+`tools/gen_todo.py`'s `assert regen-scripts: 99`).
 
 (The contract results themselves are rowed in `TODO.md` — the generated count
 ledger that `tools/gen_todo.py` regenerates from the sources of truth and

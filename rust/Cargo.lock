@@ -32,6 +32,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_bar"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_base64"
 version = "0.1.0"
 dependencies = [
@@ -81,6 +88,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_carry"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_checkbox"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_checkbox_td"
 version = "0.1.0"
 dependencies = [
@@ -88,7 +109,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_cheklist_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_cominit"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_confdlg"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -104,6 +139,20 @@ dependencies = [
 [[package]]
 name = "cnc_const"
 version = "0.1.0"
+
+[[package]]
+name = "cnc_control"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_control_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
 
 [[package]]
 name = "cnc_coord"
@@ -141,7 +190,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_credits_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_cstraw"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_descdlg"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_descdlg_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -530,6 +600,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_rules_td"
+version = "0.1.0"
+
+[[package]]
 name = "cnc_sha"
 version = "0.1.0"
 dependencies = [
@@ -538,6 +612,20 @@ dependencies = [
 
 [[package]]
 name = "cnc_shape"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_shapebtn"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_shapebtn_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -567,6 +655,27 @@ dependencies = [
 [[package]]
 name = "cnc_support"
 version = "0.1.0"
+
+[[package]]
+name = "cnc_toggle"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_toggle_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_txtlabel"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
 
 [[package]]
 name = "cnc_txtlabel_td"

@@ -1,0 +1,13 @@
+[package]
+name = "cnc_bar"
+version = "0.1.0"
+edition = "2021"
+description = "Bar"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }

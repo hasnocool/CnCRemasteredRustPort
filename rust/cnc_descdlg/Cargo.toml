@@ -1,0 +1,13 @@
+[package]
+name = "cnc_descdlg"
+version = "0.1.0"
+edition = "2021"
+description = "DescriptionClass mission-description dialog (Red Alert)"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }

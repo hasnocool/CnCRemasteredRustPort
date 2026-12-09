@@ -27,12 +27,12 @@ Collection C++ source to Rust.
 
 ## What works today
 
-Eighty-five crates — `cnc_support` plus 84 migrated modules — are translated into
+One hundred and one crates — `cnc_support` plus 100 migrated modules — are translated into
 dependency-free Rust and checked against
 the original C++ with differential harnesses — including on **real asset bytes
 from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files)
 (superseded by `tools/gen_todo.py`'s `assert migrated-modules (crates minus
-cnc_support): 84` — the "fifty-eight modules" tally counted the workspace's
+cnc_support): 100` — the "fifty-eight modules" tally counted the workspace's
 crates):
 
 | Module | Differential result |
@@ -91,6 +91,22 @@ crates):
 | `rust/cnc_door` | 47,880 checks, 0 failures (every rate/stage pair through both open and close, frame by frame: the animation frame, the stage count, the rate, all four states and the redraw flag, plus the shipped quirks) |
 | `rust/cnc_fly` | 336 checks, 0 failures — and the sweep behind it: `div` over every numerator, the throttle over every setting and ceiling, the accumulator over forty frames at every ceiling, the edge over three combinations, and every facing — **26,184 comparisons, 0 mismatches** |
 | `rust/cnc_coord` | 7,554 checks, 0 failures — and the shipped `__asm` instruction sequence run through GNU inline assembly against the re-spelling over **67,708,864 parameter pairs, 0 mismatches**, plus the coordinate and cell grids, the lepton distance, both point movers over every facing, both spillage lists and the scatter |
+| `rust/cnc_shapebtn_td` | 560 checks, 0 failures |
+| `rust/cnc_toggle` | 335 checks, 0 failures |
+| `rust/cnc_toggle_td` | 362 checks, 0 failures |
+| `rust/cnc_shapebtn` | 310 checks, 0 failures |
+| `rust/cnc_cheklist_td` | 395 checks, 0 failures |
+| `rust/cnc_descdlg` | 2,793 checks, 0 failures |
+| `rust/cnc_txtlabel` | 14,929 checks, 0 failures |
+| `rust/cnc_rules_td` | 169 checks, 0 failures |
+| `rust/cnc_control_td` | 301 checks, 0 failures |
+| `rust/cnc_carry` | 114,720 checks, 0 failures |
+| `rust/cnc_control` | 229 checks, 0 failures |
+| `rust/cnc_credits_td` | 16,804 checks, 0 failures |
+| `rust/cnc_confdlg` | 139,302 checks, 0 failures |
+| `rust/cnc_bar` | 1,189,097 checks, 0 failures |
+| `rust/cnc_checkbox` | 314 checks, 0 failures |
+| `rust/cnc_descdlg_td` | 3,077 checks, 0 failures |
 
 Each needed a different pre-pass, which is the real lesson of this migration:
 translation is mechanical, but the Win32 assumptions underneath it are not.
@@ -119,7 +135,7 @@ updated to match.
 ### What is left, and why
 
 `tools/categorize_modules.py` and `tools/trial_batch.py` survey the tree. The
-denominator, defined once and reused everywhere: **84 migrated modules of 428
+denominator, defined once and reused everywhere: **100 migrated modules of 428
 top-level translation units (271 Red Alert + 157 Tiberian Dawn); a further 66
 shipped units sit in `WIN32LIB/` (58) or carry mixed-case names (8) and are
 recorded, not attempted** (67 before todo 7 deleted the stray probe
