@@ -3,6 +3,21 @@
 version = 4
 
 [[package]]
+name = "cnc_2keyfram"
+version = "0.1.0"
+dependencies = [
+ "cnc_lcwuncmp",
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_adpcm"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_b64pipe"
 version = "0.1.0"
 dependencies = [
@@ -60,6 +75,13 @@ dependencies = [
 
 [[package]]
 name = "cnc_buff"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_cominit"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -259,6 +281,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_keyframe_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_lcw"
 version = "0.1.0"
 dependencies = [
@@ -391,7 +420,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_profile_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_ramfile"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_rand"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_rand_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -464,6 +514,13 @@ dependencies = [
 [[package]]
 name = "cnc_support"
 version = "0.1.0"
+
+[[package]]
+name = "cnc_wol_gsup"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
 
 [[package]]
 name = "cnc_xstraw"

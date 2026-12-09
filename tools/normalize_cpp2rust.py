@@ -114,16 +114,55 @@ def strip_cpp_attributes(text: str) -> str:
     # it always precedes the `drop(Box::from_raw(p))` the normalizer generates
     # for the same statement. The impls for the trait are dropped with the rest
     # of the runtime, so the call is removed rather than left dangling.
-    text = re.sub(r"\s*DestructibleUnsafe::destroy\s*\([^;]*\)\s*;", "", text)
+    # The argument can span lines and its own `;` is the statement's, which
+    # `[^;]*` would stop short of, so the argument is walked by parentheses
+    # instead: a `delete` of a static's initialiser registers that destructor
+    # through a multi-line `force_mut(...)` call.
+    while True:
+        match = re.search(r"DestructibleUnsafe::destroy\s*\(", text)
+        if match is None:
+            break
+        depth = 0
+        i = match.end() - 1
+        while i < len(text):
+            if text[i] == "(":
+                depth += 1
+            elif text[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        end = i + 1
+        while end < len(text) and text[end] in " \t\r\n":
+            end += 1
+        if end < len(text) and text[end] == ";":
+            end += 1
+        text = text[:match.start()] + text[end:]
     return text
 
 
 def find_block_end(text: str, open_brace: int) -> int:
-    """Return the index just past the `}` matching the `{` at open_brace."""
+    """Return the index just past the `}` matching the `{` at open_brace.
+
+    String and character literals are skipped: a `'{'` inside a quoted spelling
+    (a format string, a `match` pattern) is data, not a brace, and counting it
+    desynchronises every block boundary after it.
+    """
     depth = 0
     i = open_brace
     while i < len(text):
         ch = text[i]
+        if ch == '"':
+            i += 1
+            while i < len(text) and text[i] != '"':
+                if text[i] == "\\":
+                    i += 1
+                i += 1
+            i += 1
+            continue
+        if ch == "'" and i + 2 < len(text) and text[i + 2] == "'":
+            i += 3
+            continue
         if ch == "{":
             depth += 1
         elif ch == "}":
@@ -1100,15 +1139,15 @@ def fix_static_lazy_cells(text: str) -> str:
         brace = text.index("{", m.end() - 1)
         depth = 0
         body_end = None
-        for i in range(brace, len(text)):
-            if text[i] == "{":
-                depth += 1
-            elif text[i] == "}":
-                depth -= 1
-                if depth == 0:
-                    body_end = i
-                    break
-        if body_end is None:
+        # The body is scanned by the same literal-aware walker the impl stripper
+        # uses: a `'{'` inside a quoted spelling is data, not a brace, and a
+        # static whose body registers a destructor carries a `"{ }"` -- the
+        # in-place construction of an empty class -- which a brace-counting scan
+        # would take for the end of the initialiser and then cut the static in
+        # half.
+        try:
+            body_end = find_block_end(text, brace) - 1
+        except ValueError:
             continue
         # consume the closing `);` of LazyCell::new(...) and any trailing `;`
         tail = text.index(";", body_end) + 1

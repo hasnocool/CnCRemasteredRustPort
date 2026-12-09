@@ -933,6 +933,42 @@ echo "==> compiling IPX95 (RA copy) differential harness"
 bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DWIN32 -Icpp/extracted/ipx95_ra -Icpp/win32shim cpp/harness/ipx95_ra_diff.cpp cpp/extracted/ipx95_ra/ipx95.cpp rust/target/release/libcnc_ipx95_ra.a -lpthread -ldl -lm -o /tmp/cnc_ipx95_ra_diff
 defer_run "==> running IPX95 (RA copy)" /tmp/cnc_ipx95_ra_diff
 
+# The COM initialiser's two ABI entry points are gated behind this feature so
+# the crate's own tests link without the stub's OLE symbols; the harness needs
+# them in the archive, so it gets its own feature-enabled build.
+(cd rust && cargo build --release --quiet -p cnc_cominit --features differential-harness)
+echo "==> compiling ComInit differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/cominit -Icpp/win32shim cpp/harness/cominit_diff.cpp cpp/extracted/cominit/cominit.cpp cpp/extracted/cominit/cominitstub.cpp rust/target/release/libcnc_cominit.a -lpthread -ldl -lm -o /tmp/cnc_cominit_diff
+defer_run "==> running ComInit" /tmp/cnc_cominit_diff
+
+echo "==> compiling WOL_GSUP differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/wol_gsup -Icpp/win32shim cpp/harness/wol_gsup_diff.cpp cpp/extracted/wol_gsup/wol_gsup.cpp rust/target/release/libcnc_wol_gsup.a -lpthread -ldl -lm -o /tmp/cnc_wol_gsup_diff
+defer_run "==> running WOL_GSUP" /tmp/cnc_wol_gsup_diff
+
+echo "==> compiling ADPCM (SOS ADPCM decoder) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/adpcm -Icpp/win32shim cpp/harness/adpcm_diff.cpp cpp/extracted/adpcm/adpcm.cpp rust/target/release/libcnc_adpcm.a -lpthread -ldl -lm -o /tmp/cnc_adpcm_diff
+defer_run "==> running ADPCM (SOS ADPCM decoder)" /tmp/cnc_adpcm_diff
+
+echo "==> compiling RandomClass differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/rand -Icpp/win32shim cpp/harness/rand_diff.cpp cpp/extracted/rand/rand.cpp rust/target/release/libcnc_rand.a -lpthread -ldl -lm -o /tmp/cnc_rand_diff
+defer_run "==> running RandomClass" /tmp/cnc_rand_diff
+
+echo "==> compiling RandomClass (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/rand_td -Icpp/win32shim cpp/harness/rand_td_diff.cpp cpp/extracted/rand_td/rand.cpp rust/target/release/libcnc_rand_td.a -lpthread -ldl -lm -o /tmp/cnc_rand_td_diff
+defer_run "==> running RandomClass (Tiberian Dawn)" /tmp/cnc_rand_td_diff
+
+echo "==> compiling the 2KEYFRAM differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/2keyfram -Icpp/win32shim cpp/harness/2keyfram_diff.cpp cpp/extracted/2keyfram/2keyfram.cpp cpp/extracted/2keyfram/2keyframstub.cpp rust/target/release/libcnc_2keyfram.a -lpthread -ldl -lm -o /tmp/cnc_2keyfram_diff
+defer_run "==> running 2KEYFRAM" /tmp/cnc_2keyfram_diff
+
+echo "==> compiling KeyFrame (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/keyframe_td -Icpp/win32shim cpp/harness/keyframe_td_diff.cpp cpp/extracted/keyframe_td/keyframe.cpp rust/target/release/libcnc_keyframe_td.a -lpthread -ldl -lm -o /tmp/cnc_keyframe_td_diff
+defer_run "==> running KeyFrame (Tiberian Dawn)" /tmp/cnc_keyframe_td_diff
+
+echo "==> compiling Profile (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/profile_td -Icpp/win32shim cpp/harness/profile_td_diff.cpp cpp/extracted/profile_td/profile.cpp rust/target/release/libcnc_profile_td.a -lpthread -ldl -lm -o /tmp/cnc_profile_td_diff
+defer_run "==> running Profile (Tiberian Dawn)" /tmp/cnc_profile_td_diff
+
 flush_runs
 
 # ---- the summary the contracts quote ---------------------------------------

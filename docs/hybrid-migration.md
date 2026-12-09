@@ -9,7 +9,7 @@ Rust. This document records the pipeline and the completed slices.
 
 | Piece | State |
 |---|---|
-| `rust/` workspace (58 crates: `cnc_support` plus the migrated modules, ending in `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`, `cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`) | working |
+| `rust/` workspace (74 crates: `cnc_support` plus the migrated modules, ending in `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`, `cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`) | working |
 | cpp2rust → standalone Rust (no `libcc2rs`) | working |
 | C ABI boundary + C++ differential harness | working |
 | Differential testing against real installed game assets | working |
@@ -1368,7 +1368,7 @@ TIBERIANDAWN 4) by what they actually
 | dead or trivial | `class` (comments only), `stub` (a `main()`), `_wsproto` (one global) |
 | **migrated** | `ini`, `buff`, `shape`, `mixfile`, `packet`, `ramfile`, `bfiofile`, `xstraw`/`xpipe`, `bmp8`, `flasher`, `facing`, `fuse`, `intro` (Red Alert **and** Tiberian Dawn), `ipx95`, `face`, `door`, `coord`, `fly`, and the 39 before them |
 
-So the honest count is the defined sentence, not a bare denominator: **65
+So the honest count is the defined sentence, not a bare denominator: **73
 migrated modules of 428 top-level translation units (271 Red Alert + 157
 Tiberian Dawn); a further 66 shipped units sit in `WIN32LIB/` (58) or carry
 mixed-case names (8) and are recorded, not attempted** (67 before todo 7

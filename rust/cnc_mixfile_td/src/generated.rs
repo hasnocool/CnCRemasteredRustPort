@@ -232,6 +232,7 @@ pub unsafe fn Free_All() {
             {
                 let mut __p = (*First_6_get_mut());
                 if !__p.is_null() {
+                    
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };

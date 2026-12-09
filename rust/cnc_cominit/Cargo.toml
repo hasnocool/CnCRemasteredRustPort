@@ -1,0 +1,21 @@
+[package]
+name = "cnc_cominit"
+version = "0.1.0"
+edition = "2021"
+description = "Scaffold for the cnc_cominit module translated from the C&C Remastered source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+
+[features]
+# The differential harness drives the file-scope instance through the two ABI
+# entry points (`cnc_cominit_construct`/`cnc_cominit_destruct`). They reach the
+# stub's `OleInitialize`/`OleUninitialize`, which only the harness links -- so
+# they are compiled only when the harness asks for them, and the crate's own
+# tests stay free of the two C symbols.
+differential-harness = []

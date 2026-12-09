@@ -174,6 +174,7 @@ impl GenericList {
             {
                 let mut __p = (unsafe { GenericNode::Next(&raw const (*this).FirstNode) });
                 if !__p.is_null() {
+                    
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -941,6 +942,7 @@ pub unsafe fn Free_All() {
             {
                 let mut __p = ptr;
                 if !__p.is_null() {
+                    
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
