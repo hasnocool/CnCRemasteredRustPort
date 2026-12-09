@@ -27,12 +27,12 @@ Collection C++ source to Rust.
 
 ## What works today
 
-One hundred and one crates — `cnc_support` plus 100 migrated modules — are translated into
+One hundred and forty-one crates — `cnc_support` plus 140 migrated modules — are translated into
 dependency-free Rust and checked against
 the original C++ with differential harnesses — including on **real asset bytes
 from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files)
 (superseded by `tools/gen_todo.py`'s `assert migrated-modules (crates minus
-cnc_support): 100` — the "fifty-eight modules" tally counted the workspace's
+cnc_support): 140` — the "fifty-eight modules" tally counted the workspace's
 crates):
 
 | Module | Differential result |
@@ -135,7 +135,7 @@ updated to match.
 ### What is left, and why
 
 `tools/categorize_modules.py` and `tools/trial_batch.py` survey the tree. The
-denominator, defined once and reused everywhere: **100 migrated modules of 428
+denominator, defined once and reused everywhere: **140 migrated modules of 428
 top-level translation units (271 Red Alert + 157 Tiberian Dawn); a further 66
 shipped units sit in `WIN32LIB/` (58) or carry mixed-case names (8) and are
 recorded, not attempted** (67 before todo 7 deleted the stray probe

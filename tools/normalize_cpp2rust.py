@@ -353,6 +353,7 @@ LIBC_SHIM_RENAMES = {
     "tolower": "cnc_tolower",
     "strcpy": "cnc_strcpy",
     "strcat": "cnc_strcat",
+    "strncat": "cnc_strncat",
     "strchr": "cnc_strchr",
     "strcmp": "cnc_strcmp",
     "strncmp": "cnc_strncmp",
