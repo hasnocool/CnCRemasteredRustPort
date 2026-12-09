@@ -1,1 +1,0 @@
-[{"directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/extracted/keyboard", "file": "keyboard.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-DWIN32","-I.","-isystem","/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/win32shim","-c","keyboard.cpp","-o","keyboard.o"]}]
