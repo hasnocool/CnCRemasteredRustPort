@@ -1,1 +1,0 @@
-[{"directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/extracted/wspipx", "file": "wspipx_translate.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-I.","-c","wspipx_translate.cpp","-o","wspipx_translate.o"]}]

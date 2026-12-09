@@ -1,1 +1,0 @@
-[{"directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/extracted/sounddlg_td", "file": "sounddlg.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-I.","-isystem","/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/win32shim","-c","sounddlg.cpp","-o","sounddlg.o"]}]

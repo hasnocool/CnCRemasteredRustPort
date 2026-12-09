@@ -32,7 +32,7 @@ subset, every time, and no contract has been made green by narrowing one.
 | Contract | Result |
 |---|---|
 | `cargo build --release` | ok |
-| `tools/reproduce_all.sh` | **139 scripts, 9,900 file comparisons in agreement, 0 differs, 0 failed — all 140 checked-in translations covered** |
+| `tools/reproduce_all.sh` | **152 scripts, 9,900 file comparisons in agreement, 0 differs, 0 failed — all 153 checked-in translations covered** |
 | `cargo test --release --workspace --tests` | **1363 passed, 0 failed** |
 | `cargo test --workspace --tests` | **1363 passed, 0 failed** |
 | `cpp/harness/run.sh` | **9,946,952 checks, 0 failures — 138 of 138 suites at 0** |
@@ -137,7 +137,7 @@ These units are **not in the queue above**. Their measurements establish the bou
 
 ## What is not queue
 
-* **44 compiled-out units** — every line is inside a build symbol this build never defines. `tools/categorize_modules.py` finds these with the preprocessor, and its verdicts agree with the compiler on every file both could answer.
+* **43 compiled-out units** — every line is inside a build symbol this build never defines. `tools/categorize_modules.py` finds these with the preprocessor, and its verdicts agree with the compiler on every file both could answer.
 * **`stub.cpp`, `_wsproto.cpp`, `int.cpp`** — no code to migrate, measured.
 * **The object model itself** — 277 units reach `function.h`, and the ones that reach a *class* are a different and much larger job than the closures above: they need the vendor headers' behaviour, not just their spellings. They are the bulk of the 288 that remain, and this file does not pretend otherwise.
 * **`goto` units** — 9 units / 26 live statements (24 at statement position and 2 as an `if` body, at `CDFILE.CPP:289` and `INIT.CPP:3505`; 39 including the compiled-out `DIBFILE.CPP`'s thirteen statement gotos, two of the 26 sitting inside `#ifdef NEVER` at `INIT.CPP:3467-3507`; 22 the Red-Alert-only subset — six of the nine are inside the `function.h` set). `DRIVE.CPP` carries 21 member-function definitions plus 16 static tables, and `Track13` is defined twice (`:2167` and `:2210`) — a duplicate-symbol defect.
@@ -151,4 +151,4 @@ These units are **not in the queue above**. Their measurements establish the bou
 > between the 494 `.cpp` files on disk (any case, any depth) and the 428 top-level
 > `.CPP` units -- and no bucket in this file counts them.
 
-<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 140, "crates": 141, "differential-harnesses": 137, "harness-checks": 9946952, "harness-failures": 0, "harness-suites": 138, "migrated-modules": 140, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 44, "red-alert": 271, "regen-scripts": 139, "remain": 288, "test-debug-passed": 1363, "test-release-passed": 1363, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
+<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 153, "crates": 141, "differential-harnesses": 150, "harness-checks": 9946952, "harness-failures": 0, "harness-suites": 138, "migrated-modules": 140, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 44, "red-alert": 271, "regen-scripts": 152, "remain": 288, "test-debug-passed": 1363, "test-release-passed": 1363, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
