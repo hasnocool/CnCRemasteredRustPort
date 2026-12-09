@@ -1,0 +1,13 @@
+[package]
+name = "cnc_combat"
+version = "0.1.0"
+edition = "2021"
+description = "The Red Alert combat damage model translated from REDALERT/COMBAT.CPP"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }

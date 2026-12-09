@@ -1,0 +1,14 @@
+[package]
+name = "cnc_jshell_td"
+version = "0.1.0"
+edition = "2021"
+description = "JShell (Tiberian Dawn) translated from the C&C Remastered source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+cnc_lcwuncmp = { path = "../cnc_lcwuncmp" }

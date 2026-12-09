@@ -1,0 +1,1196 @@
+use std::ffi::{c_char};
+pub unsafe fn Bound_1(mut original: i32, mut minval: i32, mut maxval: i32) -> i32 {
+    if ((minval) >= (maxval)) {
+        let mut temp: i32 = minval;
+        minval = maxval;
+        maxval = temp;
+    }
+    if ((original) < (minval)) {
+        return (minval);
+    }
+    if ((original) > (maxval)) {
+        return (maxval);
+    }
+    return (original);
+}
+pub unsafe fn Cardinal_To_Fixed_2(mut base: u32, mut cardinal: u32) -> u32 {
+    if ((base) == (0_u32)) {
+        return (65535_u32);
+    }
+    return (((cardinal) << (8)).wrapping_div(base));
+}
+pub unsafe fn Fixed_To_Cardinal_3(mut base: u32, mut fixed: u32) -> u32 {
+    let mut product: u32 = (base as u32).wrapping_mul((fixed as u32));
+    product = (product).wrapping_add((128_u32 as u32));
+    if (((product) & (4278190080_u32)) != 0) {
+        return (65535_u32);
+    }
+    return (((product) >> (8)) as u32);
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct GraphicViewPortClass {
+    pub Width: i32,
+    pub Height: i32,
+}
+impl GraphicViewPortClass {
+    pub unsafe fn Get_Width(this: *mut Self) -> i32 {
+        return (*this).Width;
+    }
+    pub unsafe fn Get_Height(this: *mut Self) -> i32 {
+        return (*this).Height;
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct SurfaceMonitorClass {
+    pub SurfacesRestored: i32,
+}
+pub type anon_6 = u32;
+pub const anon_6_MAX_SCROLL_SETTING: anon_6 = 7;
+pub const anon_6_MAX_SPEED_SETTING: anon_6 = 7;
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct OptionsClass {
+    pub GameSpeed: u32,
+    pub ScrollRate: i32,
+}
+impl OptionsClass {
+    pub unsafe fn Save_Settings(this: *mut Self) {
+        (unsafe { crate::rec_save_settings(((*this).GameSpeed as i32)) });
+    }
+}
+pub type EventClass_EventType = u8;
+pub const EventClass_EventType_EMPTY: EventClass_EventType = 0;
+pub const EventClass_EventType_ALLY: EventClass_EventType = 1;
+pub const EventClass_EventType_MEGAMISSION: EventClass_EventType = 2;
+pub const EventClass_EventType_IDLE: EventClass_EventType = 3;
+pub const EventClass_EventType_SCATTER: EventClass_EventType = 4;
+pub const EventClass_EventType_DESTRUCT: EventClass_EventType = 5;
+pub const EventClass_EventType_DEPLOY: EventClass_EventType = 6;
+pub const EventClass_EventType_PLACE: EventClass_EventType = 7;
+pub const EventClass_EventType_OPTIONS: EventClass_EventType = 8;
+pub const EventClass_EventType_GAMESPEED: EventClass_EventType = 9;
+pub const EventClass_EventType_PRODUCE: EventClass_EventType = 10;
+pub const EventClass_EventType_SUSPEND: EventClass_EventType = 11;
+pub const EventClass_EventType_ABANDON: EventClass_EventType = 12;
+pub const EventClass_EventType_PRIMARY: EventClass_EventType = 13;
+pub const EventClass_EventType_SPECIAL_PLACE: EventClass_EventType = 14;
+pub const EventClass_EventType_EXIT: EventClass_EventType = 15;
+pub const EventClass_EventType_ANIMATION: EventClass_EventType = 16;
+pub const EventClass_EventType_REPAIR: EventClass_EventType = 17;
+pub const EventClass_EventType_SELL: EventClass_EventType = 18;
+pub const EventClass_EventType_SPECIAL: EventClass_EventType = 19;
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct EventClass {
+    pub Type: EventClass_EventType,
+    pub Value: i32,
+}
+impl EventClass {
+    pub unsafe fn construct(this: *mut Self, mut type_: EventClass_EventType, mut val: i32) {
+        (&raw mut (*this).Type).write(0_u8);
+        (&raw mut (*this).Value).write(0_i32);
+        (*this).Type = type_;
+        (*this).Value = val;
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct EventQueueClass {}
+impl EventQueueClass {
+    pub unsafe fn Add(this: *mut Self, event: *const EventClass) {
+        (unsafe {
+            let _type_: i32 = ((*event).Type as i32);
+            let _value: i32 = (*event).Value;
+            crate::rec_event(_type_, _value)
+        });
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct VisualControlsClass {}
+impl VisualControlsClass {
+    pub unsafe fn Process(this: *mut Self) {
+        (unsafe { crate::rec_visual() });
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct SoundControlsClass {}
+impl SoundControlsClass {
+    pub unsafe fn Process(this: *mut Self) {
+        (unsafe { crate::rec_sound() });
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct CCMessageBox {
+    pub Caption: i32,
+}
+impl CCMessageBox {
+pub unsafe fn construct(this: *mut Self, mut caption: i32) {
+        (&raw mut (*this).Caption).write(0_i32);
+        (*this).Caption = caption;
+    }
+pub unsafe fn Process(this: *mut Self, mut msg: *const c_char) {
+        (unsafe { crate::rec_message_box(msg) });
+    }
+}
+impl Default for CCMessageBox {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: CCMessageBox = std::mem::zeroed();
+                CCMessageBox::construct(&raw mut __v, 0);
+                __v
+            }
+        }
+    }
+}
+
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct GadgetClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub Next: *mut GadgetClass,
+    pub Prev: *mut GadgetClass,
+    pub CNC_Kind: u32,
+    pub CNC_ID: u32,
+}
+impl GadgetClass {
+pub unsafe fn construct(
+        this: *mut Self,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut flags: u32,
+        mut sticky: i32,
+    ) {
+        (&raw mut (*this).X).write(0_i32);
+        (&raw mut (*this).Y).write(0_i32);
+        (&raw mut (*this).Width).write(0_i32);
+        (&raw mut (*this).Height).write(0_i32);
+        (&raw mut (*this).Flags).write(0_u32);
+        (&raw mut (*this).IsToRepaint).write(0_u32);
+        (&raw mut (*this).IsSticky).write(0_u32);
+        (&raw mut (*this).IsDisabled).write(0_u32);
+        (&raw mut (*this).Next).write(std::ptr::null_mut());
+        (&raw mut (*this).Prev).write(std::ptr::null_mut());
+        (&raw mut (*this).CNC_Kind).write(0_u32);
+        (&raw mut (*this).CNC_ID).write(0_u32);
+        (*this).X = x;
+        (*this).Y = y;
+        (*this).Width = w;
+        (*this).Height = h;
+        (*this).Flags = flags;
+        (*this).IsToRepaint = (false as u32);
+        (*this).IsSticky = (sticky as u32);
+        (*this).IsDisabled = (false as u32);
+        if ((*this).IsSticky != 0) {
+            (*this).Flags |= (((1) | (4)) as u32);
+        }
+        (*this).Next = std::ptr::null_mut();
+        (*this).Prev = std::ptr::null_mut();
+        (*this).CNC_Kind = 0_u32;
+        (*this).CNC_ID = 0_u32;
+    }
+pub unsafe fn Get_Next(this: *const Self) -> *mut GadgetClass {
+        return (*this).Next;
+    }
+pub unsafe fn Flag_To_Redraw(this: *mut Self) {
+        (*this).IsToRepaint = (true as u32);
+    }
+pub unsafe fn Add_Tail(this: *mut Self, object: *mut GadgetClass) -> *mut GadgetClass {
+        (unsafe {
+            let _this_kind: i32 = ((*this).CNC_Kind as i32);
+            let _this_id: i32 = ((*this).CNC_ID as i32);
+            let _this_x: i32 = (*this).X;
+            let _this_y: i32 = (*this).Y;
+            let _this_w: i32 = (*this).Width;
+            let _this_h: i32 = (*this).Height;
+            let _list_kind: i32 = ((*object).CNC_Kind as i32);
+            let _list_id: i32 = ((*object).CNC_ID as i32);
+            let _list_x: i32 = (*object).X;
+            let _list_y: i32 = (*object).Y;
+            let _list_w: i32 = (*object).Width;
+            let _list_h: i32 = (*object).Height;
+            crate::rec_add_tail(
+                _this_kind, _this_id, _this_x, _this_y, _this_w, _this_h, _list_kind, _list_id,
+                _list_x, _list_y, _list_w, _list_h,
+            )
+        });
+        let mut ptr: *mut GadgetClass = (object);
+        'loop_: while !((*ptr).Next).is_null() {
+            ptr = (*ptr).Next;
+        }
+        (*ptr).Next = this;
+        (*this).Prev = ptr;
+        (*this).Next = std::ptr::null_mut();
+        let mut link: *mut GadgetClass = this;
+        'loop_: while !((*link).Prev).is_null() {
+            link = (*link).Prev;
+        }
+        return &mut (*link);
+    }
+pub unsafe fn Draw_All(this: *mut Self, mut forced: bool) {
+        (unsafe { crate::rec_draw_all((forced as i32)) });
+        let mut gadget: *mut GadgetClass = this;
+        'loop_: while !((gadget).is_null()) {
+            let mut redrew: i32 =
+                (unsafe { GadgetClass::Draw_Me(&raw mut (*gadget), (forced as i32)) });
+            (unsafe {
+                let _kind: i32 = ((*gadget).CNC_Kind as i32);
+                let _id: i32 = ((*gadget).CNC_ID as i32);
+                let _x: i32 = (*gadget).X;
+                let _y: i32 = (*gadget).Y;
+                let _w: i32 = (*gadget).Width;
+                let _h: i32 = (*gadget).Height;
+                let _repaint: i32 = ((*gadget).IsToRepaint as i32);
+                crate::rec_draw_visit(_kind, _id, _x, _y, _w, _h, redrew, _repaint)
+            });
+            gadget = (unsafe { GadgetClass::Get_Next(&raw const (*(gadget).cast_const())) });
+        }
+    }
+pub unsafe fn Draw_Me(this: *mut Self, mut forced: i32) -> i32 {
+        if (forced != 0) || ((*this).IsToRepaint != 0) {
+            (*this).IsToRepaint = (false as u32);
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+pub unsafe fn Input(this: *mut Self) -> i32 {
+        let mut key: i32 = (unsafe { crate::next_input() });
+        (unsafe { crate::rec_input((key as i32)) });
+        return (key);
+    }
+}
+
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct ControlClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub Next: *mut GadgetClass,
+    pub Prev: *mut GadgetClass,
+    pub CNC_Kind: u32,
+    pub CNC_ID: u32,
+    pub ID: u32,
+    pub Peer: *mut GadgetClass,
+}
+impl ControlClass {
+    pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut flags: u32,
+        mut sticky: i32,
+    ) {
+        GadgetClass::construct(this as *mut ControlClass as *mut GadgetClass,
+            x, y, w, h, flags, sticky);
+        (&raw mut (*this).ID).write(id);
+        (&raw mut (*this).Peer).write(std::ptr::null_mut());
+        (*this).CNC_Kind = 1_u32;
+        (*this).CNC_ID = id;
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct ToggleClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub Next: *mut GadgetClass,
+    pub Prev: *mut GadgetClass,
+    pub CNC_Kind: u32,
+    pub CNC_ID: u32,
+    pub ID: u32,
+    pub Peer: *mut GadgetClass,
+    pub IsPressed: u32,
+    pub IsOn: u32,
+    pub IsToggleType: u32,
+}
+impl ToggleClass {
+pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+    ) {
+        ControlClass::construct(this as *mut ToggleClass as *mut ControlClass,
+            id, x, y, w, h, 5_u32, 1_i32);
+        (&raw mut (*this).IsPressed).write((false as u32));
+        (&raw mut (*this).IsOn).write((false as u32));
+        (&raw mut (*this).IsToggleType).write((false as u32));
+        (*this).CNC_Kind = 2_u32;
+    }
+pub unsafe fn Turn_On(this: *mut Self) {
+        (*this).IsOn = (true as u32);
+        (unsafe { GadgetClass::Flag_To_Redraw(this.cast::<GadgetClass>()) });
+        (unsafe { crate::rec_toggle(1, (*this).CNC_ID) });
+    }
+pub unsafe fn Turn_Off(this: *mut Self) {
+        (*this).IsOn = (false as u32);
+        (unsafe { GadgetClass::Flag_To_Redraw(this.cast::<GadgetClass>()) });
+        (unsafe { crate::rec_toggle(0, (*this).CNC_ID) });
+    }
+}
+
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct TextButtonClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub Next: *mut GadgetClass,
+    pub Prev: *mut GadgetClass,
+    pub CNC_Kind: u32,
+    pub CNC_ID: u32,
+    pub ID: u32,
+    pub Peer: *mut GadgetClass,
+    pub IsPressed: u32,
+    pub IsOn: u32,
+    pub IsToggleType: u32,
+    pub IsBlackBorder: u32,
+    pub String: *const c_char,
+    pub PrintFlags: u16,
+}
+impl TextButtonClass {
+pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut text: i32,
+        mut style: u16,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut blackborder: i32,
+    ) {
+        ToggleClass::construct(this as *mut TextButtonClass as *mut ToggleClass,
+            id, x, y, w, h);
+        (&raw mut (*this).IsBlackBorder).write((blackborder as u32));
+        (&raw mut (*this).String).write(std::ptr::null());
+        (&raw mut (*this).PrintFlags).write(0_u16);
+        (*this).PrintFlags = style;
+        (unsafe { TextButtonClass::Set_Text_2(this, text, false) });
+        if ((w) == (-1_i32)) || ((h) == (-1_i32)) {
+            (unsafe { crate::rec_fancy(0, 0_u32, 0_u32, 0_u32, 0_u32, (*this).PrintFlags) });
+            if ((w) == (-1_i32)) {
+                (*this).Width = ((unsafe { crate::string_pixel_width((*this).String) }) + (8));
+            }
+            if ((h) == (-1_i32)) {
+                (*this).Height =
+                    (((crate::FONT_HEIGHT)
+                        + (crate::FONT_Y_SPACING))
+                        + (2));
+            }
+        }
+        (*this).CNC_Kind = 3_u32;
+    }
+pub unsafe fn Set_Text_3(this: *mut Self, mut text: *const c_char, mut resize: bool) {
+        (*this).String = text;
+        (unsafe { GadgetClass::Flag_To_Redraw(this.cast::<GadgetClass>()) });
+        if (resize) && (!((*this).String).is_null()) {
+            (unsafe { crate::rec_fancy(0, 0_u32, 0_u32, 0_u32, 0_u32, (*this).PrintFlags) });
+            (*this).Width = ((unsafe { crate::string_pixel_width((*this).String) }) + (8));
+            (*this).Height = (((crate::FONT_HEIGHT)
+                + (crate::FONT_Y_SPACING))
+                + (2));
+        }
+    }
+pub unsafe fn Set_Text_2(this: *mut Self, mut text: i32, mut resize: bool) {
+        if ((text) != (0)) {
+            (unsafe {
+                TextButtonClass::Set_Text_3(this, (unsafe { crate::text_string(text) }), resize)
+            });
+        }
+    }
+}
+
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct GaugeClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub Next: *mut GadgetClass,
+    pub Prev: *mut GadgetClass,
+    pub CNC_Kind: u32,
+    pub CNC_ID: u32,
+    pub ID: u32,
+    pub Peer: *mut GadgetClass,
+    pub IsColorized: u32,
+    pub HasThumb: u32,
+    pub IsHorizontal: u32,
+    pub MaxValue: i32,
+    pub CurValue: i32,
+    pub ClickDiff: i32,
+}
+impl GaugeClass {
+pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+    ) {
+        ControlClass::construct(this as *mut GaugeClass as *mut ControlClass,
+            id, x, y, w, h, 7_u32, 1_i32);
+        (&raw mut (*this).IsColorized).write(0_u32);
+        (&raw mut (*this).HasThumb).write(0_u32);
+        (&raw mut (*this).IsHorizontal).write(0_u32);
+        (&raw mut (*this).MaxValue).write(0_i32);
+        (&raw mut (*this).CurValue).write(0_i32);
+        (&raw mut (*this).ClickDiff).write(0_i32);
+        (unsafe { GaugeClass::Set_Maximum(this.cast::<GaugeClass>(), 255) });
+        (unsafe { GaugeClass::Set_Value(this.cast::<GaugeClass>(), 0) });
+        (*this).HasThumb = (true as u32);
+        (*this).IsHorizontal = (((w) > (h)) as u32);
+        (*this).IsColorized = (true as u32);
+        (*this).ClickDiff = 0;
+    }
+pub unsafe fn Get_Value(this: *const Self) -> i32 {
+        return ((*this).CurValue);
+    }
+pub unsafe fn Set_Maximum(this: *mut Self, mut value: i32) -> i32 {
+        if ((value) != ((*this).MaxValue)) {
+            (*this).MaxValue = value;
+            (unsafe { GadgetClass::Flag_To_Redraw(this.cast::<GadgetClass>()) });
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+pub unsafe fn Set_Value(this: *mut Self, mut value: i32) -> i32 {
+        value = (unsafe { Bound_1(value, 0, (*this).MaxValue) });
+        if ((value) != ((*this).CurValue)) {
+            (*this).CurValue = value;
+            (unsafe { GadgetClass::Flag_To_Redraw(this.cast::<GadgetClass>()) });
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+}
+
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct SliderClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub Next: *mut GadgetClass,
+    pub Prev: *mut GadgetClass,
+    pub CNC_Kind: u32,
+    pub CNC_ID: u32,
+    pub ID: u32,
+    pub Peer: *mut GadgetClass,
+    pub IsColorized: u32,
+    pub HasThumb: u32,
+    pub IsHorizontal: u32,
+    pub MaxValue: i32,
+    pub CurValue: i32,
+    pub ClickDiff: i32,
+    pub Thumb: i32,
+    pub ThumbSize: i32,
+    pub ThumbStart: i32,
+    pub BelongToList: u32,
+}
+impl SliderClass {
+pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut belong_to_list: i32,
+    ) {
+        GaugeClass::construct(this as *mut SliderClass as *mut GaugeClass,
+            id, x, y, w, h);
+        (&raw mut (*this).Thumb).write(0_i32);
+        (&raw mut (*this).ThumbSize).write(0_i32);
+        (&raw mut (*this).ThumbStart).write(0_i32);
+        (&raw mut (*this).BelongToList).write(0_u32);
+        (*this).BelongToList = (if (belong_to_list != 0) { true } else { false } as u32);
+        (*this).Thumb = 0;
+        (*this).ThumbSize = 0;
+        (*this).ThumbStart = 0;
+        (unsafe { SliderClass::Set_Thumb_Size(this, 1) });
+        (unsafe { SliderClass::Recalc_Thumb(this) });
+        (*this).IsColorized = 0_u32;
+        (*this).CNC_Kind = 5_u32;
+    }
+pub unsafe fn Set_Maximum(this: *mut Self, mut value: i32) -> i32 {
+        if ((unsafe { GaugeClass::Set_Maximum(this.cast::<GaugeClass>(), value) }) != 0) {
+            (unsafe { SliderClass::Recalc_Thumb(this) });
+            (unsafe {
+                let _id: u32 = (*this).CNC_ID;
+                let _cur: i32 = (*this).CurValue;
+                let _max: i32 = (*this).MaxValue;
+                let _thumb: i32 = (*this).Thumb;
+                let _thumb_size: i32 = (*this).ThumbSize;
+                let _thumb_start: i32 = (*this).ThumbStart;
+                crate::rec_slider(1, _id, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
+            });
+            return ((true) as i32);
+        }
+        (unsafe {
+            let _id: u32 = (*this).CNC_ID;
+            let _cur: i32 = (*this).CurValue;
+            let _max: i32 = (*this).MaxValue;
+            let _thumb: i32 = (*this).Thumb;
+            let _thumb_size: i32 = (*this).ThumbSize;
+            let _thumb_start: i32 = (*this).ThumbStart;
+            crate::rec_slider(1, _id, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
+        });
+        return ((false) as i32);
+    }
+pub unsafe fn Set_Thumb_Size(this: *mut Self, mut value: i32) {
+        (*this).Thumb = (if ((value) < ((*this).MaxValue)) {
+            (value)
+        } else {
+            ((*this).MaxValue)
+        });
+        (*this).Thumb = (if (((*this).Thumb) > (1)) {
+            ((*this).Thumb)
+        } else {
+            (1)
+        });
+        (unsafe { GadgetClass::Flag_To_Redraw(this.cast::<GadgetClass>()) });
+        (unsafe { SliderClass::Recalc_Thumb(this) });
+        (unsafe {
+            let _id: u32 = (*this).CNC_ID;
+            let _cur: i32 = (*this).CurValue;
+            let _max: i32 = (*this).MaxValue;
+            let _thumb: i32 = (*this).Thumb;
+            let _thumb_size: i32 = (*this).ThumbSize;
+            let _thumb_start: i32 = (*this).ThumbStart;
+            crate::rec_slider(2, _id, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
+        });
+    }
+pub unsafe fn Set_Value(this: *mut Self, mut value: i32) -> i32 {
+        value = (if ((value) < (((*this).MaxValue) - ((*this).Thumb))) {
+            (value)
+        } else {
+            (((*this).MaxValue) - ((*this).Thumb))
+        });
+        if ((unsafe { GaugeClass::Set_Value(this.cast::<GaugeClass>(), value) }) != 0) {
+            (unsafe { SliderClass::Recalc_Thumb(this) });
+            (unsafe {
+                let _id: u32 = (*this).CNC_ID;
+                let _cur: i32 = (*this).CurValue;
+                let _max: i32 = (*this).MaxValue;
+                let _thumb: i32 = (*this).Thumb;
+                let _thumb_size: i32 = (*this).ThumbSize;
+                let _thumb_start: i32 = (*this).ThumbStart;
+                crate::rec_slider(3, _id, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
+            });
+            return ((true) as i32);
+        }
+        (unsafe {
+            let _id: u32 = (*this).CNC_ID;
+            let _cur: i32 = (*this).CurValue;
+            let _max: i32 = (*this).MaxValue;
+            let _thumb: i32 = (*this).Thumb;
+            let _thumb_size: i32 = (*this).ThumbSize;
+            let _thumb_start: i32 = (*this).ThumbStart;
+            crate::rec_slider(3, _id, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
+        });
+        return ((false) as i32);
+    }
+pub unsafe fn Recalc_Thumb(this: *mut Self) {
+        let mut length: i32 = if ((*this).IsHorizontal != 0) {
+            (*this).Width
+        } else {
+            (*this).Height
+        };
+        let mut size: i32 = ((unsafe {
+            Fixed_To_Cardinal_3(
+                (length as u32),
+                (unsafe {
+                    let _base: u32 = ((*this).MaxValue as u32);
+                    let _cardinal: u32 = ((*this).Thumb as u32);
+                    Cardinal_To_Fixed_2(_base, _cardinal)
+                }),
+            )
+        }) as i32);
+        (*this).ThumbSize = (if ((size) > (4)) { (size) } else { (4) });
+        let mut start: i32 = ((unsafe {
+            Fixed_To_Cardinal_3(
+                (length as u32),
+                (unsafe {
+                    let _base: u32 = ((*this).MaxValue as u32);
+                    let _cardinal: u32 = ((*this).CurValue as u32);
+                    Cardinal_To_Fixed_2(_base, _cardinal)
+                }),
+            )
+        }) as i32);
+        (*this).ThumbStart = (if ((start) < ((length) - ((*this).ThumbSize))) {
+            (start)
+        } else {
+            ((length) - ((*this).ThumbSize))
+        });
+    }
+pub unsafe fn Bump(this: *mut Self, mut up: i32) -> i32 {
+        if (up != 0) {
+            return (unsafe {
+                let _value: i32 = (((*this).CurValue) - ((*this).Thumb));
+                SliderClass::Set_Value(this, _value)
+            });
+        }
+        return (unsafe {
+            let _value: i32 = (((*this).CurValue) + ((*this).Thumb));
+            SliderClass::Set_Value(this, _value)
+        });
+    }
+pub unsafe fn Step(this: *mut Self, mut up: i32) -> i32 {
+        if (up != 0) {
+            return (unsafe {
+                let _value: i32 = (((*this).CurValue) - (1));
+                SliderClass::Set_Value(this, _value)
+            });
+        }
+        return (unsafe {
+            let _value: i32 = (((*this).CurValue) + (1));
+            SliderClass::Set_Value(this, _value)
+        });
+    }
+}
+
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct GameControlsClass {}
+impl Default for GameControlsClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: GameControlsClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+impl GameControlsClass {
+    pub unsafe fn Process(this: *mut Self) {
+        let mut factor: i32 = if ((unsafe {
+            GraphicViewPortClass::Get_Width(
+                crate::seen_buff(),
+            )
+        }) == (320))
+        {
+            1
+        } else {
+            2
+        };
+        let mut d_dialog_w: i32 = ((232) * (factor));
+        let mut d_dialog_h: i32 = ((141) * (factor));
+        let mut d_dialog_x: i32 = (((unsafe {
+            GraphicViewPortClass::Get_Width(
+                crate::seen_buff(),
+            )
+        }) - (d_dialog_w))
+            / (2));
+        let mut d_dialog_y: i32 = (((unsafe {
+            GraphicViewPortClass::Get_Height(
+                crate::seen_buff(),
+            )
+        }) - (d_dialog_h))
+            / (2));
+        let mut d_dialog_cx: i32 = ((d_dialog_x) + ((d_dialog_w) / (2)));
+        let mut d_top_margin: i32 = ((30) * (factor));
+        let mut d_txt6_h: i32 = ((7) * (factor));
+        let mut d_margin1: i32 = ((5) * (factor));
+        let mut d_margin2: i32 = ((2) * (factor));
+        let mut d_speed_w: i32 = ((d_dialog_w) - ((20) * (factor)));
+        let mut d_speed_h: i32 = ((6) * (factor));
+        let mut d_speed_x: i32 = ((d_dialog_x) + ((10) * (factor)));
+        let mut d_speed_y: i32 = ((((d_dialog_y) + (d_top_margin)) + (d_margin1)) + (d_txt6_h));
+        let mut d_scroll_w: i32 = ((d_dialog_w) - ((20) * (factor)));
+        let mut d_scroll_h: i32 = ((6) * (factor));
+        let mut d_scroll_x: i32 = ((d_dialog_x) + ((10) * (factor)));
+        let mut d_scroll_y: i32 =
+            (((((d_speed_y) + (d_speed_h)) + (d_txt6_h)) + ((d_margin1) * (2))) + (d_txt6_h));
+        let mut d_visual_w: i32 = ((d_dialog_w) - ((40) * (factor)));
+        let mut d_visual_h: i32 = ((9) * (factor));
+        let mut d_visual_x: i32 = ((d_dialog_x) + ((20) * (factor)));
+        let mut d_visual_y: i32 =
+            ((((d_scroll_y) + (d_scroll_h)) + (d_txt6_h)) + ((d_margin1) * (2)));
+        let mut d_sound_w: i32 = ((d_dialog_w) - ((40) * (factor)));
+        let mut d_sound_h: i32 = ((9) * (factor));
+        let mut d_sound_x: i32 = ((d_dialog_x) + ((20) * (factor)));
+        let mut d_sound_y: i32 = (((d_visual_y) + (d_visual_h)) + (d_margin1));
+        let mut d_ok_w: i32 = ((20) * (factor));
+        let mut d_ok_h: i32 = ((9) * (factor));
+        let mut d_ok_x: i32 = ((d_dialog_cx) - ((d_ok_w) / (2)));
+        let mut d_ok_y: i32 = ((((d_dialog_y) + (d_dialog_h)) - (d_ok_h)) - (d_margin1));
+        let mut input: i32 = 0_i32;
+        let mut gamespeed: i32 =
+            (crate::OPTIONS.GameSpeed as i32);
+        let mut scrollrate: i32 =
+            crate::OPTIONS.ScrollRate;
+        let mut selection: i32 = 0_i32;
+        let mut pressed: bool = false;
+        let mut curbutton: i32 = 0;
+        let mut buttons: [*mut TextButtonClass; 5] = [std::ptr::null_mut(); 5];
+        let mut style: u16 = 0_u16;
+        let mut commands: *mut GadgetClass = std::ptr::null_mut();
+        let mut gspeed_btn: SliderClass = std::mem::zeroed();
+    SliderClass::construct(&raw mut gspeed_btn, 
+                (anon_27_BUTTON_SPEED as u32),
+                d_speed_x,
+                d_speed_y,
+                d_speed_w,
+                d_speed_h,
+                (false as i32)
+            );
+        let mut scrate_btn: SliderClass = std::mem::zeroed();
+    SliderClass::construct(&raw mut scrate_btn, 
+                (anon_27_BUTTON_SCROLLRATE as u32),
+                d_scroll_x,
+                d_scroll_y,
+                d_scroll_w,
+                d_scroll_h,
+                (false as i32)
+            );
+        let mut visual_btn: TextButtonClass = std::mem::zeroed();
+    TextButtonClass::construct(&raw mut visual_btn, 
+                (anon_27_BUTTON_VISUAL as u32),
+                62,
+                (((((256) | (6)) | (16384)) | (16)) as u16),
+                d_visual_x,
+                d_visual_y,
+                d_visual_w,
+                d_visual_h,
+                (false as i32)
+            );
+        let mut sound_btn: TextButtonClass = std::mem::zeroed();
+    TextButtonClass::construct(&raw mut sound_btn, 
+                (anon_27_BUTTON_SOUND as u32),
+                60,
+                (((((256) | (6)) | (16384)) | (16)) as u16),
+                d_sound_x,
+                d_sound_y,
+                d_sound_w,
+                d_sound_h,
+                (false as i32)
+            );
+        let mut okbtn: TextButtonClass = std::mem::zeroed();
+    TextButtonClass::construct(&raw mut okbtn, 
+                (anon_27_BUTTON_OK as u32),
+                182,
+                (((((256) | (6)) | (16384)) | (16)) as u16),
+                d_ok_x,
+                d_ok_y,
+                -1_i32,
+                -1_i32,
+                (false as i32)
+            );
+        okbtn.X = (((unsafe {
+            GraphicViewPortClass::Get_Width(
+                crate::seen_buff(),
+            )
+        }) - (okbtn.Width))
+            / (2));
+        (unsafe {
+            crate::rec_set_logic_page(&mut (*crate::seen_buff()))
+        });
+        commands = (&mut okbtn as *mut TextButtonClass as *mut GadgetClass);
+        (unsafe { GadgetClass::Add_Tail((&raw mut gspeed_btn).cast::<GadgetClass>(), &mut (*commands)) });
+        (unsafe { GadgetClass::Add_Tail((&raw mut scrate_btn).cast::<GadgetClass>(), &mut (*commands)) });
+        (unsafe { GadgetClass::Add_Tail((&raw mut visual_btn).cast::<GadgetClass>(), &mut (*commands)) });
+        (unsafe { GadgetClass::Add_Tail((&raw mut sound_btn).cast::<GadgetClass>(), &mut (*commands)) });
+        (unsafe {
+            SliderClass::Set_Maximum(&raw mut gspeed_btn, (anon_6_MAX_SPEED_SETTING as i32))
+        });
+        (unsafe { SliderClass::Set_Thumb_Size(&raw mut gspeed_btn, 1) });
+        (unsafe {
+            SliderClass::Set_Value(
+                &raw mut gspeed_btn,
+                (((anon_6_MAX_SPEED_SETTING as i32) - (1)) - (gamespeed)),
+            )
+        });
+        (unsafe {
+            SliderClass::Set_Maximum(&raw mut scrate_btn, (anon_6_MAX_SCROLL_SETTING as i32))
+        });
+        (unsafe { SliderClass::Set_Thumb_Size(&raw mut scrate_btn, 1) });
+        (unsafe {
+            SliderClass::Set_Value(
+                &raw mut scrate_btn,
+                (((anon_6_MAX_SCROLL_SETTING as i32) - (1)) - (scrollrate)),
+            )
+        });
+        buttons[(0) as usize] = std::ptr::null_mut();
+        buttons[(1) as usize] = std::ptr::null_mut();
+        buttons[(2) as usize] = (&mut visual_btn as *mut TextButtonClass);
+        buttons[(3) as usize] = (&mut sound_btn as *mut TextButtonClass);
+        buttons[(4) as usize] = (&mut okbtn as *mut TextButtonClass);
+        let mut process: bool = true;
+        let mut display: bool = true;
+        let mut refresh: bool = true;
+        'loop_: while process {
+            if (crate::GAME_TO_PLAY == (0)) {
+                (unsafe { crate::rec_call_back() });
+            } else {
+                if ((unsafe { crate::main_loop() }) != 0) {
+                    process = false;
+                }
+            }
+            if (crate::ALL_SURFACES.SurfacesRestored
+                != 0)
+            {
+                crate::ALL_SURFACES.SurfacesRestored =
+                    0;
+                display = true;
+            }
+            if display {
+                (unsafe { crate::rec_hide_mouse() });
+                (unsafe { crate::rec_dialog_box(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
+                (unsafe { crate::rec_caption(59, d_dialog_x, d_dialog_y, d_dialog_w) });
+                (unsafe { crate::rec_show_mouse() });
+                display = false;
+                refresh = true;
+            }
+            if refresh {
+                (unsafe { crate::rec_hide_mouse() });
+                style = ((((6) | (16)) | (16384)) as u16);
+                if ((curbutton) == ((anon_27_BUTTON_SPEED as i32) - (anon_27_BUTTON_FIRST as i32)))
+                {
+                    style = (((style as i32) | (8192)) as u16);
+                }
+                (unsafe {
+                    crate::rec_fancy(
+                        77,
+                        (d_speed_x as u32),
+                        (((d_speed_y) - (d_txt6_h)) as u32),
+                        3_u32,
+                        0_u32,
+                        style,
+                    )
+                });
+                (unsafe {
+                    crate::rec_fancy(
+                        230,
+                        (d_speed_x as u32),
+                        ((((d_speed_y) + (d_speed_h)) + (1)) as u32),
+                        3_u32,
+                        0_u32,
+                        ((((6) | (16384)) | (16)) as u16),
+                    )
+                });
+                (unsafe {
+                    crate::rec_fancy(
+                        229,
+                        (((d_speed_x) + (d_speed_w)) as u32),
+                        ((((d_speed_y) + (d_speed_h)) + (1)) as u32),
+                        3_u32,
+                        0_u32,
+                        (((((6) | (16384)) | (16)) | (512)) as u16),
+                    )
+                });
+                style = ((((6) | (16)) | (16384)) as u16);
+                if ((curbutton)
+                    == ((anon_27_BUTTON_SCROLLRATE as i32) - (anon_27_BUTTON_FIRST as i32)))
+                {
+                    style = (((style as i32) | (8192)) as u16);
+                }
+                (unsafe {
+                    crate::rec_fancy(
+                        78,
+                        (d_scroll_x as u32),
+                        (((d_scroll_y) - (d_txt6_h)) as u32),
+                        3_u32,
+                        0_u32,
+                        style,
+                    )
+                });
+                (unsafe {
+                    crate::rec_fancy(
+                        230,
+                        (d_scroll_x as u32),
+                        ((((d_scroll_y) + (d_scroll_h)) + (1)) as u32),
+                        3_u32,
+                        0_u32,
+                        ((((6) | (16384)) | (16)) as u16),
+                    )
+                });
+                (unsafe {
+                    crate::rec_fancy(
+                        229,
+                        (((d_scroll_x) + (d_scroll_w)) as u32),
+                        ((((d_scroll_y) + (d_scroll_h)) + (1)) as u32),
+                        3_u32,
+                        0_u32,
+                        (((((6) | (16384)) | (16)) | (512)) as u16),
+                    )
+                });
+                (unsafe { GadgetClass::Draw_All(&raw mut (*commands), true) });
+                (unsafe { crate::rec_show_mouse() });
+                refresh = false;
+            }
+            input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
+            'switch: {
+                match { input } {
+                    __v if __v == ((anon_27_BUTTON_SPEED as i32) | (32768)) => {
+                        curbutton = ((anon_27_BUTTON_SPEED as i32) - (anon_27_BUTTON_FIRST as i32));
+                        refresh = true;
+                        break 'switch;
+                    }
+                    __v if __v == ((anon_27_BUTTON_SCROLLRATE as i32) | (32768)) => {
+                        curbutton =
+                            ((anon_27_BUTTON_SCROLLRATE as i32) - (anon_27_BUTTON_FIRST as i32));
+                        refresh = true;
+                        break 'switch;
+                    }
+                    __v if __v == ((anon_27_BUTTON_VISUAL as i32) | (32768)) => {
+                        selection = (anon_27_BUTTON_VISUAL as i32);
+                        pressed = true;
+                        break 'switch;
+                    }
+                    __v if __v == ((anon_27_BUTTON_SOUND as i32) | (32768)) => {
+                        selection = (anon_27_BUTTON_SOUND as i32);
+                        pressed = true;
+                        break 'switch;
+                    }
+                    __v if __v == ((anon_27_BUTTON_OK as i32) | (32768)) => {
+                        selection = (anon_27_BUTTON_OK as i32);
+                        pressed = true;
+                        break 'switch;
+                    }
+                    __v if __v == (4123) => {
+                        process = false;
+                        break 'switch;
+                    }
+                    __v if __v == (4133) => {
+                        if ((curbutton)
+                            == ((anon_27_BUTTON_SPEED as i32) - (anon_27_BUTTON_FIRST as i32)))
+                        {
+                            (unsafe { SliderClass::Bump(&raw mut gspeed_btn, 1) });
+                        } else if ((curbutton)
+                            == ((anon_27_BUTTON_SCROLLRATE as i32) - (anon_27_BUTTON_FIRST as i32)))
+                        {
+                            (unsafe { SliderClass::Bump(&raw mut scrate_btn, 1) });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (4135) => {
+                        if ((curbutton)
+                            == ((anon_27_BUTTON_SPEED as i32) - (anon_27_BUTTON_FIRST as i32)))
+                        {
+                            (unsafe { SliderClass::Bump(&raw mut gspeed_btn, 0) });
+                        } else if ((curbutton)
+                            == ((anon_27_BUTTON_SCROLLRATE as i32) - (anon_27_BUTTON_FIRST as i32)))
+                        {
+                            (unsafe { SliderClass::Bump(&raw mut scrate_btn, 0) });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (4134) => {
+                        if !(buttons[(curbutton) as usize]).is_null() {
+                            (unsafe {
+                                ToggleClass::Turn_Off((&raw mut (*buttons[(curbutton) as usize])).cast::<ToggleClass>())
+                            });
+                            (unsafe {
+                                GadgetClass::Flag_To_Redraw(
+                                    (&raw mut (*buttons[(curbutton) as usize])).cast::<GadgetClass>(),
+                                )
+                            });
+                        }
+                        curbutton.postfix_dec();
+                        if ((curbutton) < (0)) {
+                            curbutton = (((anon_27_BUTTON_COUNT as i32)
+                                - (anon_27_BUTTON_FIRST as i32))
+                                - (1));
+                        }
+                        if !(buttons[(curbutton) as usize]).is_null() {
+                            (unsafe {
+                                ToggleClass::Turn_On((&raw mut (*buttons[(curbutton) as usize])).cast::<ToggleClass>())
+                            });
+                            (unsafe {
+                                GadgetClass::Flag_To_Redraw(
+                                    (&raw mut (*buttons[(curbutton) as usize])).cast::<GadgetClass>(),
+                                )
+                            });
+                        }
+                        refresh = true;
+                        break 'switch;
+                    }
+                    __v if __v == (4136) => {
+                        if !(buttons[(curbutton) as usize]).is_null() {
+                            (unsafe {
+                                ToggleClass::Turn_Off((&raw mut (*buttons[(curbutton) as usize])).cast::<ToggleClass>())
+                            });
+                            (unsafe {
+                                GadgetClass::Flag_To_Redraw(
+                                    (&raw mut (*buttons[(curbutton) as usize])).cast::<GadgetClass>(),
+                                )
+                            });
+                        }
+                        curbutton.postfix_inc();
+                        if ((curbutton)
+                            > (((anon_27_BUTTON_COUNT as i32) - (anon_27_BUTTON_FIRST as i32))
+                                - (1)))
+                        {
+                            curbutton = 0;
+                        }
+                        if !(buttons[(curbutton) as usize]).is_null() {
+                            (unsafe {
+                                ToggleClass::Turn_On((&raw mut (*buttons[(curbutton) as usize])).cast::<ToggleClass>())
+                            });
+                            (unsafe {
+                                GadgetClass::Flag_To_Redraw(
+                                    (&raw mut (*buttons[(curbutton) as usize])).cast::<GadgetClass>(),
+                                )
+                            });
+                        }
+                        refresh = true;
+                        break 'switch;
+                    }
+                    __v if __v == (4109) => {
+                        selection = ((curbutton) + (anon_27_BUTTON_FIRST as i32));
+                        pressed = true;
+                        break 'switch;
+                    }
+                    _ => {
+                        break 'switch;
+                    }
+                }
+            };
+            if pressed {
+                if ((gamespeed)
+                    != (((anon_6_MAX_SPEED_SETTING as i32) - (1))
+                        - (unsafe { GaugeClass::Get_Value((&raw const gspeed_btn).cast::<GaugeClass>()) })))
+                {
+                    gamespeed = (((anon_6_MAX_SPEED_SETTING as i32) - (1))
+                        - (unsafe { GaugeClass::Get_Value((&raw const gspeed_btn).cast::<GaugeClass>()) }));
+                    (unsafe {
+                        let mut _event: EventClass = std::mem::zeroed();
+                        EventClass::construct(
+                            &raw mut _event,
+                            EventClass_EventType_GAMESPEED,
+                            gamespeed,
+                        );
+                        EventQueueClass::Add(
+                            &raw mut crate::OUT_LIST,
+                            &mut _event,
+                        )
+                    });
+                }
+                if ((scrollrate)
+                    != (((anon_6_MAX_SCROLL_SETTING as i32) - (1))
+                        - (unsafe { GaugeClass::Get_Value((&raw const scrate_btn).cast::<GaugeClass>()) })))
+                {
+                    scrollrate = (((anon_6_MAX_SCROLL_SETTING as i32) - (1))
+                        - (unsafe { GaugeClass::Get_Value((&raw const scrate_btn).cast::<GaugeClass>()) }));
+                    crate::OPTIONS.ScrollRate =
+                        scrollrate;
+                }
+                process = false;
+                let mut old: i32 =
+                    (crate::OPTIONS.GameSpeed as i32);
+                crate::OPTIONS.GameSpeed =
+                    (gamespeed as u32);
+                (unsafe {
+                    OptionsClass::Save_Settings(
+                        &raw mut crate::OPTIONS,
+                    )
+                });
+                crate::OPTIONS.GameSpeed =
+                    (old as u32);
+                'switch: {
+                    match { selection } {
+                        __v if __v == ((anon_27_BUTTON_VISUAL) as i32) => {
+                            (unsafe {
+                                VisualControlsClass::Process(&mut <VisualControlsClass>::default())
+                            });
+                            process = true;
+                            display = true;
+                            refresh = true;
+                            break 'switch;
+                        }
+                        __v if __v == ((anon_27_BUTTON_SOUND) as i32) => {
+                            if !(crate::SOUND_TYPE
+                                != 0)
+                            {
+                                {
+                                    let mut __tmp_0: CCMessageBox = std::mem::zeroed();
+                                    (unsafe {
+                                        CCMessageBox::Process(
+                                            &mut (*{
+                                                CCMessageBox::construct(&raw mut __tmp_0, 0);
+                                                &mut __tmp_0
+                                            }),
+                                            (unsafe { crate::text_string(690) }),
+                                        )
+                                    })
+                                };
+                                process = true;
+                                display = true;
+                                refresh = true;
+                            } else {
+                                (unsafe {
+                                    SoundControlsClass::Process(&mut <SoundControlsClass>::default())
+                                });
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == ((anon_27_BUTTON_OK) as i32) => {
+                            break 'switch;
+                        }
+                        _ => {}
+                    }
+                };
+                pressed = false;
+            }
+        }
+    }
+}
+pub type anon_27 = u32;
+pub const anon_27_BUTTON_SPEED: anon_27 = 100;
+pub const anon_27_BUTTON_SCROLLRATE: anon_27 = 101;
+pub const anon_27_BUTTON_VISUAL: anon_27 = 102;
+pub const anon_27_BUTTON_SOUND: anon_27 = 103;
+pub const anon_27_BUTTON_OK: anon_27 = 104;
+pub const anon_27_BUTTON_COUNT: anon_27 = 105;
+pub const anon_27_BUTTON_FIRST: anon_27 = 100;
+pub unsafe fn __cpp2rust_init_globals() {}
