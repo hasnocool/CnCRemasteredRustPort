@@ -980,6 +980,32 @@ defer_run "==> running GetCPU" /tmp/cnc_getcpu_diff
 echo "==> compiling Westwood Online string table differential harness"
 bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DENGLISH -Icpp/extracted/wolstrng -Icpp/win32shim cpp/harness/wolstrng_diff.cpp cpp/extracted/wolstrng/wolstrng.cpp rust/target/release/libcnc_wolstrng.a -lpthread -ldl -lm -o /tmp/cnc_wolstrng_diff
 defer_run "==> running Westwood Online string table" /tmp/cnc_wolstrng_diff
+echo "==> compiling WWKeyboardClass (KEY.CPP) differential harness"
+bg_compile clang++ -std=c++14 -O2 -fms-extensions -DTRUE_FALSE_DEFINED -DWIN32 -Icpp/extracted/key -isystem cpp/win32shim cpp/harness/key_diff.cpp cpp/extracted/key/key.cpp rust/target/release/libcnc_key.a -lpthread -ldl -lm -o /tmp/cnc_key_diff
+defer_run "==> running WWKeyboardClass (KEY.CPP)" /tmp/cnc_key_diff
+
+echo "==> compiling LZWStraw differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/lzwotraw cpp/harness/lzwotraw_diff.cpp cpp/extracted/lzwotraw/lzwotraw.cpp cpp/extracted/lzwotraw/lzo1x_c.cpp cpp/extracted/lzwotraw/lzo1x_d.cpp cpp/extracted/lzwotraw/straw.cpp rust/target/release/libcnc_lzwotraw.a -lpthread -ldl -lm -o /tmp/cnc_lzwotraw_diff
+defer_run "==> running LZWStraw" /tmp/cnc_lzwotraw_diff
+
+echo "==> compiling READLINE differential harness"
+bg_compile clang++ -std=c++14 -O2 -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/readline -isystem cpp/win32shim cpp/harness/readline_diff.cpp cpp/extracted/readline/readline.cpp cpp/extracted/readline/xstraw.cpp cpp/extracted/readline/straw.cpp rust/target/release/libcnc_readline.a -lpthread -ldl -lm -o /tmp/cnc_readline_diff
+defer_run "==> running READLINE" /tmp/cnc_readline_diff
+echo "==> compiling TextLabel (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -Wno-varargs -DTRUE_FALSE_DEFINED -Icpp/extracted/txtlabel_td cpp/harness/txtlabel_td_diff.cpp cpp/extracted/txtlabel_td/txtlabel.cpp rust/target/release/libcnc_txtlabel_td.a -lpthread -ldl -lm -o /tmp/cnc_txtlabel_td_diff
+defer_run "==> running TextLabel (Tiberian Dawn)" /tmp/cnc_txtlabel_td_diff
+echo "==> compiling the CheckBox (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/checkbox_td -Icpp/win32shim cpp/harness/checkbox_td_diff.cpp cpp/extracted/checkbox_td/checkbox.cpp cpp/extracted/checkbox_td/checkboxstub.cpp rust/target/release/libcnc_checkbox_td.a -lpthread -ldl -lm -o /tmp/cnc_checkbox_td_diff
+defer_run "==> running CheckBox (Tiberian Dawn)" /tmp/cnc_checkbox_td_diff
+echo "==> compiling UDPADDR differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/udpaddr -Icpp/win32shim cpp/harness/udpaddr_diff.cpp cpp/extracted/udpaddr/udpaddr.cpp rust/target/release/libcnc_udpaddr.a -lpthread -ldl -lm -o /tmp/cnc_udpaddr_diff
+defer_run "==> running UDPADDR" /tmp/cnc_udpaddr_diff
+echo "==> compiling the ENDING differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/ending -Icpp/win32shim cpp/harness/ending_diff.cpp cpp/extracted/ending/ending.cpp rust/target/release/libcnc_ending.a -lpthread -ldl -lm -o /tmp/cnc_ending_diff
+defer_run "==> running ENDING" /tmp/cnc_ending_diff
+echo "==> compiling Connect differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -DWWLIB32_H -Icpp/extracted/connect cpp/harness/connect_diff.cpp cpp/extracted/connect/connect.cpp cpp/extracted/connect/connectstub.cpp rust/target/release/libcnc_connect.a -lpthread -ldl -lm -o /tmp/cnc_connect_diff
+defer_run "==> running ConnectionClass" /tmp/cnc_connect_diff
 
 flush_runs
 

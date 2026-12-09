@@ -81,7 +81,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_checkbox_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_cominit"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_connect"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -149,6 +163,13 @@ dependencies = [
 
 [[package]]
 name = "cnc_dtable"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ending"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -292,6 +313,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_key"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_keyframe_td"
 version = "0.1.0"
 dependencies = [
@@ -354,6 +382,13 @@ name = "cnc_lzostraw"
 version = "0.1.0"
 dependencies = [
  "cnc_lzopipe",
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_lzwotraw"
+version = "0.1.0"
+dependencies = [
  "cnc_support",
 ]
 
@@ -466,6 +501,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_readline"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_rect"
 version = "0.1.0"
 dependencies = [
@@ -525,6 +567,20 @@ dependencies = [
 [[package]]
 name = "cnc_support"
 version = "0.1.0"
+
+[[package]]
+name = "cnc_txtlabel_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_udpaddr"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
 
 [[package]]
 name = "cnc_wol_gsup"
