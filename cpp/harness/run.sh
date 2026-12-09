@@ -969,6 +969,18 @@ echo "==> compiling Profile (Tiberian Dawn) differential harness"
 bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/profile_td -Icpp/win32shim cpp/harness/profile_td_diff.cpp cpp/extracted/profile_td/profile.cpp rust/target/release/libcnc_profile_td.a -lpthread -ldl -lm -o /tmp/cnc_profile_td_diff
 defer_run "==> running Profile (Tiberian Dawn)" /tmp/cnc_profile_td_diff
 
+echo "==> compiling CONST (game constant tables) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/const -Icpp/win32shim cpp/harness/const_diff.cpp cpp/extracted/const/const.cpp rust/target/release/libcnc_const.a -lpthread -ldl -lm -o /tmp/cnc_const_diff
+defer_run "==> running CONST (game constant tables)" /tmp/cnc_const_diff
+
+echo "==> compiling GetCPU differential harness"
+bg_compile bash -c 'clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/getcpu -Icpp/win32shim -DDetect_MMX_Availability=Ref_Detect_MMX_Availability -DCPUType=Ref_CPUType -DVendorID=Ref_VendorID -c cpp/extracted/getcpu/getcpu.cpp -o /tmp/getcpu_ref.o && clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/getcpu -Icpp/win32shim cpp/harness/getcpu_diff.cpp /tmp/getcpu_ref.o rust/target/release/libcnc_getcpu.a -lpthread -ldl -lm -o /tmp/cnc_getcpu_diff'
+defer_run "==> running GetCPU" /tmp/cnc_getcpu_diff
+
+echo "==> compiling Westwood Online string table differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DENGLISH -Icpp/extracted/wolstrng -Icpp/win32shim cpp/harness/wolstrng_diff.cpp cpp/extracted/wolstrng/wolstrng.cpp rust/target/release/libcnc_wolstrng.a -lpthread -ldl -lm -o /tmp/cnc_wolstrng_diff
+defer_run "==> running Westwood Online string table" /tmp/cnc_wolstrng_diff
+
 flush_runs
 
 # ---- the summary the contracts quote ---------------------------------------

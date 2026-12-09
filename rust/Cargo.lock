@@ -88,6 +88,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_const"
+version = "0.1.0"
+
+[[package]]
 name = "cnc_coord"
 version = "0.1.0"
 dependencies = [
@@ -227,6 +231,13 @@ name = "cnc_fuse_td"
 version = "0.1.0"
 dependencies = [
  "cnc_coord",
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_getcpu"
+version = "0.1.0"
+dependencies = [
  "cnc_support",
 ]
 
@@ -521,6 +532,10 @@ version = "0.1.0"
 dependencies = [
  "cnc_support",
 ]
+
+[[package]]
+name = "cnc_wolstrng"
+version = "0.1.0"
 
 [[package]]
 name = "cnc_xstraw"

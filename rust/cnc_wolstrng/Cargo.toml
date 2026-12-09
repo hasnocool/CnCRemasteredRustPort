@@ -1,0 +1,12 @@
+[package]
+name = "cnc_wolstrng"
+version = "0.1.0"
+edition = "2021"
+description = "The Westwood string table translated from the C&C Remastered source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]

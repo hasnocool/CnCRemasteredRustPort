@@ -1,0 +1,11 @@
+[package]
+name = "cnc_const"
+version = "0.1.0"
+edition = "2021"
+description = "The game constants translated from the C&C Remastered source"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+

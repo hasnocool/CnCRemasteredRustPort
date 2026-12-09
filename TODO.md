@@ -4,8 +4,8 @@ Every unit, with the measured disposition it has. This file is the plan; the
 evidence for each line is in `docs/hybrid-migration.md`, and the four contracts
 are what say whether the plan is holding.
 
-**Status: 73 migrated modules; 428 top-level translation units (271 Red Alert +
-157 Tiberian Dawn).** 355 remain. All five contracts are green for the migrated
+**Status: 76 migrated modules; 428 top-level translation units (271 Red Alert +
+157 Tiberian Dawn).** 352 remain. All five contracts are green for the migrated
 subset, every time, and no contract has been made green by narrowing one.
 
 > The counts in this file are generated and asserted: `python3 tools/gen_todo.py`
@@ -32,10 +32,10 @@ subset, every time, and no contract has been made green by narrowing one.
 | Contract | Result |
 |---|---|
 | `cargo build --release` | ok |
-| `tools/reproduce_all.sh` | **72 scripts, 3,192 file comparisons in agreement, 0 differs, 0 failed — all 73 checked-in translations covered** |
-| `cargo test --release --workspace --tests` | **569 passed, 0 failed** |
-| `cargo test --workspace --tests` | **569 passed, 0 failed** |
-| `cpp/harness/run.sh` | **7,768,638 checks, 0 failures — 71 of 71 suites at 0** |
+| `tools/reproduce_all.sh` | **75 scripts, 3,192 file comparisons in agreement, 0 differs, 0 failed — all 76 checked-in translations covered** |
+| `cargo test --release --workspace --tests` | **593 passed, 0 failed** |
+| `cargo test --workspace --tests` | **593 passed, 0 failed** |
+| `cpp/harness/run.sh` | **7,774,260 checks, 0 failures — 74 of 74 suites at 0** |
 
 > That reproduce row is new. The old loop derived one `generated.rs` path from
 > each script's *name*, and `tools/regen_lzo1x.sh` writes **two** — the LZO1X-1
@@ -139,10 +139,10 @@ These units are **not in the queue above**. Their measurements establish the bou
 
 * **44 compiled-out units** — every line is inside a build symbol this build never defines. `tools/categorize_modules.py` finds these with the preprocessor, and its verdicts agree with the compiler on every file both could answer.
 * **`stub.cpp`, `_wsproto.cpp`, `int.cpp`** — no code to migrate, measured.
-* **The object model itself** — 277 units reach `function.h`, and the ones that reach a *class* are a different and much larger job than the closures above: they need the vendor headers' behaviour, not just their spellings. They are the bulk of the 355 that remain, and this file does not pretend otherwise.
+* **The object model itself** — 277 units reach `function.h`, and the ones that reach a *class* are a different and much larger job than the closures above: they need the vendor headers' behaviour, not just their spellings. They are the bulk of the 352 that remain, and this file does not pretend otherwise.
 * **`goto` units** — 9 units / 26 live statements (24 at statement position and 2 as an `if` body, at `CDFILE.CPP:289` and `INIT.CPP:3505`; 39 including the compiled-out `DIBFILE.CPP`'s thirteen statement gotos, two of the 26 sitting inside `#ifdef NEVER` at `INIT.CPP:3467-3507`; 22 the Red-Alert-only subset — six of the nine are inside the `function.h` set). `DRIVE.CPP` carries 21 member-function definitions plus 16 static tables, and `Track13` is defined twice (`:2167` and `:2210`) — a duplicate-symbol defect.
 
-> The denominator, defined once (todo 5), rendered here from the census: **73
+> The denominator, defined once (todo 5), rendered here from the census: **76
 > migrated modules of 428 top-level translation units (271 Red Alert + 157
 > Tiberian Dawn); a further 66 shipped units sit in `WIN32LIB/` (58) or carry
 > mixed-case names (8) and are recorded, not attempted** (67 before todo 7 deleted
@@ -151,4 +151,4 @@ These units are **not in the queue above**. Their measurements establish the bou
 > between the 494 `.cpp` files on disk (any case, any depth) and the 428 top-level
 > `.CPP` units -- and no bucket in this file counts them.
 
-<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 73, "crates": 74, "differential-harnesses": 70, "harness-checks": 7768638, "harness-failures": 0, "harness-suites": 71, "migrated-modules": 73, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 44, "red-alert": 271, "regen-scripts": 72, "remain": 355, "test-debug-passed": 569, "test-release-passed": 569, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
+<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 76, "crates": 77, "differential-harnesses": 73, "harness-checks": 7774260, "harness-failures": 0, "harness-suites": 74, "migrated-modules": 76, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 44, "red-alert": 271, "regen-scripts": 75, "remain": 352, "test-debug-passed": 593, "test-release-passed": 593, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
