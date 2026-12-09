@@ -166,7 +166,7 @@ unsafe fn Put_To_5(&mut self, pipe: *mut Pipe) {
             }
         }
     }
-unsafe fn Put(&mut self, mut source: *const c_void, length: i32) -> i32 {
+unsafe fn Put(&mut self, mut source: *const c_void, mut length: i32) -> i32 {
         if !((self.ChainTo).is_null()) {
             return (unsafe { pipe_dispatch_Put((self.ChainTo), source, length) });
         }
@@ -246,11 +246,16 @@ pub unsafe fn XMP_Test_Bit_8(mut r: *const u32, mut bit: u32) -> bool {
 pub struct Int_64_ {
     reg: [u32; 64],
 }
-pub static Error_9: std::sync::OnceLock<i32> = std::sync::OnceLock::new();
 impl Int_64_ {
-pub unsafe fn construct_1(this: *mut Self, mut value: u32) {
+pub unsafe fn construct_1(this: *mut Self, mut value: u64) {
         (&raw mut (*this).reg).write([0_u32; 64]);
-        (unsafe { XMP_Init_13((&mut (*this).reg[(0) as usize] as *mut u32), value, 64) });
+        (unsafe {
+            XMP_Init_13(
+                (&mut (*this).reg[(0) as usize] as *mut u32),
+                (value as u32),
+                64,
+            )
+        });
     }
 pub unsafe fn DEREncode(this: *const Self, mut output: *mut u8) -> i32 {
         return (unsafe {
@@ -269,9 +274,7 @@ pub unsafe fn BitCount(this: *const Self) -> i32 {
     }
 pub unsafe fn exp_b_mod_c(this: *const Self, e: *const Int_64_, m: *const Int_64_) -> Int_64_ {
         let mut result: Int_64_ = std::mem::zeroed();
-        {
-        let _e = Error_9.get_or_init(|| 0_i32);
-        unsafe { *(&raw const *_e as *mut i32) = (unsafe {
+        (*Error_9_get_mut()) = (unsafe {
             let _exponent_ptr: *const u32 = (unsafe { Int_64_::to_pconstu32(&raw const (*e)) });
             let _modulus: *const u32 = (unsafe { Int_64_::to_pconstu32(&raw const (*m)) });
             xmp_exponent_mod_67(
@@ -280,9 +283,8 @@ pub unsafe fn exp_b_mod_c(this: *const Self, e: *const Int_64_, m: *const Int_64
                 _exponent_ptr,
                 _modulus,
                 64,
-            ) } );
-        }
-    }
+            )
+        });
         return result;
     }
 pub unsafe fn DERDecode(this: *mut Self, mut input: *const u8) {
@@ -373,7 +375,7 @@ pub unsafe fn Encrypt(
         'loop_: while ((slen) >= (unsafe { PKey::Plain_Block_Size(this) })) {
             let mut temp: Int_64_ = {
                 let mut __v: Int_64_ = std::mem::zeroed();
-                Int_64_::construct_1(&raw mut __v, 0_u32);
+                Int_64_::construct_1(&raw mut __v, 0_u64);
                 __v
             };
             {
@@ -419,7 +421,7 @@ pub unsafe fn Decrypt(
         'loop_: while ((slen) >= (unsafe { PKey::Crypt_Block_Size(this) })) {
             temp = {
                 let mut __v: Int_64_ = std::mem::zeroed();
-                Int_64_::construct_1(&raw mut __v, 0_u32);
+                Int_64_::construct_1(&raw mut __v, 0_u64);
                 __v
             };
             {
@@ -1213,11 +1215,11 @@ pub unsafe fn To_ASCII(
 pub unsafe fn As_ASCII(this: *const Self) -> *const c_char {
         (unsafe {
             let _buffer: *mut c_char =
-                (*buffer_128_get_mut()).as_mut_ptr();
+                (*buffer_131_get_mut()).as_mut_ptr();
             let _maxlen: i32 = (::std::mem::size_of::<[c_char; 32]>() as i32);
             fixed::To_ASCII(this, _buffer, _maxlen)
         });
-        return ((*buffer_128_get_mut()).as_mut_ptr())
+        return ((*buffer_131_get_mut()).as_mut_ptr())
             .cast_const();
     }
 }
@@ -1935,6 +1937,7 @@ pub unsafe fn Clear(
                         {
                             let mut __p = entptr;
                             if !__p.is_null() {
+                                
                                 ::std::mem::drop(Box::from_raw(__p))
                             }
                         };
@@ -1951,6 +1954,7 @@ pub unsafe fn Clear(
                     {
                         let mut __p = secptr;
                         if !__p.is_null() {
+                            
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -2048,6 +2052,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut Straw) -> bool {
                     {
                         let mut __p = secptr;
                         if !__p.is_null() {
+                            
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -2071,6 +2076,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut Straw) -> bool {
                 {
                     let mut __p = secptr;
                     if !__p.is_null() {
+                        
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
@@ -2584,6 +2590,7 @@ pub unsafe fn Put_String(
             {
                 let mut __p = entryptr;
                 if !__p.is_null() {
+                    
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -2744,7 +2751,7 @@ pub unsafe fn Get_PKey(this: *const Self, mut fast: bool) -> PKey {
         if fast {
             let mut exp: Int_64_ = {
                 let mut __v: Int_64_ = std::mem::zeroed();
-                Int_64_::construct_1(&raw mut __v, (unsafe { PKey::Fast_Exponent() }));
+                Int_64_::construct_1(&raw mut __v, ((unsafe { PKey::Fast_Exponent() }) as u64));
                 __v
             };
             (unsafe { Int_64_::DEREncode(&raw const exp, (buffer.as_mut_ptr() as *mut u8)) });
@@ -2844,7 +2851,7 @@ pub unsafe fn Get_Size(this: *const Self) -> i64 {
 pub unsafe fn Is_Valid(this: *const Self) -> bool {
         return (!(((*this).BufferPtr).is_null()));
     }
-pub unsafe fn construct_3(this: *mut Self, mut buffer: *mut c_char, mut size: i64) {
+pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_char, mut size: i64) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
@@ -2854,12 +2861,12 @@ pub unsafe fn construct_1(this: *mut Self, mut buffer: *mut c_void, mut size: i6
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_4(this: *mut Self, mut buffer: *const c_void, mut size: i64) {
+pub unsafe fn construct_3(this: *mut Self, mut buffer: *const c_void, mut size: i64) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_2(this: *mut Self, mut size: i64) {
+pub unsafe fn construct_4(this: *mut Self, mut size: i64) {
         (&raw mut (*this).BufferPtr).write(std::ptr::null_mut());
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
@@ -3326,90 +3333,6 @@ pub unsafe fn Read_Line_48(
     (unsafe { strtrim(buffer) });
     return ((cnc_strlen((buffer).cast_const())) as i32);
 }
-#[repr(C)]
-
-pub struct CacheStraw {
-    pub ChainTo: *mut Straw,
-    pub ChainFrom: *mut Straw,
-
-    /// Dispatch tag (base prefix): which implementation actually backs this segment.
-    pub Kind: StrawKind,
-
-    BufferPtr: Buffer,
-    Index: i32,
-    Length: i32,
-}
-impl CacheStraw {
-pub unsafe fn construct_1(this: *mut Self, mut buffer: *const Buffer) {
-        std::ptr::copy(buffer, &raw mut (*this).BufferPtr, 1);;
-        (&raw mut (*this).Index).write(0);
-        (&raw mut (*this).Length).write(0);
-    }
-pub unsafe fn construct_2(this: *mut Self, mut length: i32) {
-        Buffer::construct_2(&raw mut (*this).BufferPtr, (length as i64));
-        (&raw mut (*this).Index).write(0);
-        (&raw mut (*this).Length).write(0);
-    }
-pub unsafe fn Is_Valid(this: *mut Self) -> bool {
-        return (unsafe { Buffer::Is_Valid(&raw const (*this).BufferPtr) });
-    }
-pub unsafe fn Get(&mut self, mut source: *mut c_void, mut slen: i32) -> i32 {
-        let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
-        let mut total: i32 = 0;
-        if ((unsafe { CacheStraw::Is_Valid((self as *mut CacheStraw)) }) && (!((source).is_null())))
-            && ((slen) > (0))
-        {
-            'loop_: while ((slen) > (0)) {
-                if ((self.Length) > (0)) {
-                    let tocopy: i32 = if ((self.Length) < (slen)) {
-                        self.Length
-                    } else {
-                        slen
-                    };
-                    {
-                        let mut __tmp_2 = {
-                            (((unsafe { Buffer::Get_Buffer(&raw const self.BufferPtr) })
-                                as *mut c_char)
-                                .offset((self.Index) as isize)
-                                as *const c_void)
-                        };
-                        let mut __tmp_3 = { (tocopy as usize) };
-                        if __tmp_3 != 0 {
-                            ::std::ptr::copy_nonoverlapping(__tmp_2, source, __tmp_3)
-                        }
-                        source
-                    };
-                    slen -= tocopy;
-                    self.Index += tocopy;
-                    total += tocopy;
-                    self.Length -= tocopy;
-                    source = ((source as *mut c_char).offset((tocopy) as isize)
-                        as *mut c_void);
-                }
-                if ((slen) == (0)) {
-                    break;
-                }
-                self.Length = (unsafe {
-                    let _buffer: *mut c_void =
-                        (unsafe { Buffer::to_pmutlibcc_void(&raw const self.BufferPtr) });
-                    let _slen: i32 =
-                        ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) as i32);
-                    Straw::Get(&mut *chain, _buffer, _slen)
-                });
-                self.Index = 0;
-                if ((self.Length) == (0)) {
-                    break;
-                }
-            }
-        }
-        return (total);
-    }
-
-    /// Dispatch tag, installed by the wrapper's `new()`.
-    pub unsafe fn set_kind_shim(this: *mut Self) {
-        (&raw mut (*this).Kind).write(StrawKind::CacheStraw);
-    }}
 
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -3760,7 +3683,7 @@ pub unsafe fn operator_call_4(this: *mut Self, mut minval: i32, mut maxval: i32)
         'loop_: while (((magnitude) & ((1) << (highbit))) == (0)) && ((highbit) > (0)) {
             highbit.postfix_dec();
         }
-        let mut mask: i32 = !((!0) << ((highbit) + (1)));
+        let mut mask: i32 = (!((!0_i64) << ((highbit) + (1))) as i32);
         let mut pick: i32 = ((magnitude) + (1));
         'loop_: while ((pick) > (magnitude)) {
             pick = ((unsafe { RandomClass::operator_call_3(this) }) & (mask));
@@ -6363,6 +6286,557 @@ pub unsafe fn primeTable_0_get_mut() -> &'static mut [u16; 3511] {
     let cell = primeTable_0.get_or_init(|| unsafe { __static_init_primeTable_0() });
     &mut (*(cell as *const primeTable_0_SyncCell<[u16; 3511]> as *mut primeTable_0_SyncCell<[u16; 3511]>)).0
 }
+pub type anon_128 = u32;
+pub const anon_128_SA: anon_128 = 1732584193;
+pub const anon_128_SB: anon_128 = 4023233417;
+pub const anon_128_SC: anon_128 = 2562383102;
+pub const anon_128_SD: anon_128 = 271733878;
+pub const anon_128_SE: anon_128 = 3285377520;
+pub const anon_128_K1: anon_128 = 1518500249;
+pub const anon_128_K2: anon_128 = 1859775393;
+pub const anon_128_K3: anon_128 = 2400959708;
+pub const anon_128_K4: anon_128 = 3395469782;
+pub const anon_128_SRC_BLOCK_SIZE: anon_128 = 64;
+pub const anon_128_PROC_BLOCK_SIZE: anon_128 = 320;
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub union SHAEngine_SHADigest {
+    pub Long: [u32; 5],
+    pub Char: [u8; 20],
+}
+impl Default for SHAEngine_SHADigest {
+    fn default() -> Self {
+        unsafe { std::mem::zeroed() }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct SHAEngine {
+    IsCached: bool,
+    FinalResult: SHAEngine_SHADigest,
+    Acc: SHAEngine_SHADigest,
+    Length: i32,
+    PartialCount: i32,
+    Partial: [c_char; 64],
+}
+impl SHAEngine {
+pub unsafe fn Init(this: *mut Self) {
+        {
+            let mut __p: *mut SHAEngine = Box::leak(Box::new(std::mem::zeroed()));
+            
+            __p
+        };
+    }
+pub unsafe fn Digest_Size() -> i32 {
+        return ((::std::mem::size_of::<SHAEngine_SHADigest>()) as i32);
+    }
+unsafe fn Get_Constant(this: *const Self, mut index: i32) -> i32 {
+        if ((index) < (20)) {
+            return (anon_128_K1 as i32);
+        }
+        if ((index) < (40)) {
+            return (anon_128_K2 as i32);
+        }
+        if ((index) < (60)) {
+            return (anon_128_K3 as i32);
+        }
+        return (anon_128_K4 as i32);
+    }
+unsafe fn Function1(this: *const Self, mut X: i32, mut Y: i32, mut Z: i32) -> i32 {
+        return ((Z) ^ ((X) & ((Y) ^ (Z))));
+    }
+unsafe fn Function2(this: *const Self, mut X: i32, mut Y: i32, mut Z: i32) -> i32 {
+        return (((X) ^ (Y)) ^ (Z));
+    }
+unsafe fn Function3(this: *const Self, mut X: i32, mut Y: i32, mut Z: i32) -> i32 {
+        return (((X) & (Y)) | ((Z) & ((X) | (Y))));
+    }
+unsafe fn Function4(this: *const Self, mut X: i32, mut Y: i32, mut Z: i32) -> i32 {
+        return (((X) ^ (Y)) ^ (Z));
+    }
+unsafe fn Do_Function(
+        this: *const Self,
+        mut index: i32,
+        mut X: i32,
+        mut Y: i32,
+        mut Z: i32,
+    ) -> i32 {
+        if ((index) < (20)) {
+            return (unsafe { SHAEngine::Function1(this, X, Y, Z) });
+        }
+        if ((index) < (40)) {
+            return (unsafe { SHAEngine::Function2(this, X, Y, Z) });
+        }
+        if ((index) < (60)) {
+            return (unsafe { SHAEngine::Function3(this, X, Y, Z) });
+        }
+        return (unsafe { SHAEngine::Function4(this, X, Y, Z) });
+    }
+unsafe fn Process_Partial(this: *mut Self, mut data: *mut *const c_void, mut length: *mut i32) {
+        if ((*length) == (0)) || ((*data).is_null()) {
+            return;
+        }
+        if (((*this).PartialCount) == (0))
+            && (((*length) as u32) >= (anon_128_SRC_BLOCK_SIZE as u32))
+        {
+            return;
+        }
+        let mut add_count: i32 = (if ((((*length) as i32) as u32)
+            < ((anon_128_SRC_BLOCK_SIZE as u32).wrapping_sub(((*this).PartialCount as u32))))
+        {
+            (((*length) as i32) as u32)
+        } else {
+            ((anon_128_SRC_BLOCK_SIZE as u32).wrapping_sub(((*this).PartialCount as u32)))
+        } as i32);
+        {
+            let mut __tmp_0 = {
+                ((&mut (*this).Partial[((*this).PartialCount) as usize] as *mut c_char)
+                    as *mut c_void)
+            };
+            let mut __tmp_1 = { (add_count as usize) };
+            if __tmp_1 != 0 {
+                ::std::ptr::copy_nonoverlapping((*data), __tmp_0, __tmp_1)
+            }
+            __tmp_0
+        };
+        (*data) = ((*data).offset((add_count) as isize) as *const c_void);
+        (*this).PartialCount += add_count;
+        (*length) -= add_count;
+        if (((*this).PartialCount as u32) == (anon_128_SRC_BLOCK_SIZE as u32)) {
+            (unsafe {
+                let _source: *const c_void = ((&mut (*this).Partial[(0) as usize]
+                    as *mut c_char)
+                    as *const c_void);
+                let _acc: *mut SHAEngine_SHADigest = &mut (*this).Acc;
+                SHAEngine::Process_Block((this).cast_const(), _source, _acc)
+            });
+            (*this).Length += (anon_128_SRC_BLOCK_SIZE as i32);
+            (*this).PartialCount = 0;
+        }
+    }
+pub unsafe fn Hash(this: *mut Self, mut data: *const c_void, mut length: i32) {
+        (*this).IsCached = false;
+        (unsafe { SHAEngine::Process_Partial(this, &mut data, &mut length) });
+        if ((length) == (0)) {
+            return;
+        }
+        let mut blocks: i32 =
+            (((length as u32).wrapping_div((anon_128_SRC_BLOCK_SIZE as u32))) as i32);
+        let mut source: *const i32 = (data as *const i32);
+        {
+            let mut bcount: i32 = 0;
+            'loop_: while ((bcount) < (blocks)) {
+                'for_body: {
+                    (unsafe {
+                        let _acc: *mut SHAEngine_SHADigest = &mut (*this).Acc;
+                        SHAEngine::Process_Block(
+                            (this).cast_const(),
+                            (source as *const c_void),
+                            _acc,
+                        )
+                    });
+                    (*this).Length += (anon_128_SRC_BLOCK_SIZE as i32);
+                    source = (source).wrapping_add(
+                        ((anon_128_SRC_BLOCK_SIZE as usize)
+                            .wrapping_div((::std::mem::size_of::<i32>() as usize))
+                            as usize) as usize,
+                    );
+                    length -= (anon_128_SRC_BLOCK_SIZE as i32);
+                }
+                bcount.postfix_inc();
+            }
+        }
+        data = (source as *const c_void);
+        (unsafe { SHAEngine::Process_Partial(this, &mut data, &mut length) });
+    }
+pub unsafe fn Result(this: *const Self, mut result: *mut c_void) -> i32 {
+        if (*this).IsCached {
+            {
+                let mut __tmp_2 = {
+                    ((&(*this).FinalResult as *const SHAEngine_SHADigest) as *const c_void)
+                };
+                if ::std::mem::size_of::<SHAEngine_SHADigest>() != 0 {
+                    ::std::ptr::copy_nonoverlapping(
+                        __tmp_2,
+                        result,
+                        ::std::mem::size_of::<SHAEngine_SHADigest>(),
+                    )
+                }
+                result
+            };
+        }
+        let mut length: i32 = (((*this).Length) + ((*this).PartialCount));
+        let mut partialcount: i32 = (*this).PartialCount;
+        let mut partial: [c_char; 64] = [(0 as c_char); 64];
+        {
+            let mut __tmp_3 = { (partial.as_mut_ptr() as *mut c_void) };
+            let mut __tmp_4 = { ((*this).Partial.as_ptr() as *const c_void) };
+            if ::std::mem::size_of::<[c_char; 64]>() != 0 {
+                ::std::ptr::copy_nonoverlapping(
+                    __tmp_4,
+                    __tmp_3,
+                    ::std::mem::size_of::<[c_char; 64]>(),
+                )
+            }
+            __tmp_3
+        };
+        partial[(partialcount) as usize] = (-128 as c_char);
+        let mut acc: SHAEngine_SHADigest = (*this).Acc;
+        if (((anon_128_SRC_BLOCK_SIZE as u32).wrapping_sub((partialcount as u32))) < (9_u32)) {
+            if ((((partialcount) + (1)) as u32) < (anon_128_SRC_BLOCK_SIZE as u32)) {
+                {
+                    let mut __tmp_5 = {
+                        ((&mut partial[((partialcount) + (1)) as usize] as *mut c_char)
+                            as *mut c_void)
+                    };
+                    let mut byte_0 = __tmp_5 as *mut u8;
+                    for offset in 0..(((anon_128_SRC_BLOCK_SIZE as u32)
+                        .wrapping_sub((((partialcount) + (1)) as u32)))
+                        as usize)
+                    {
+                        *byte_0.offset(offset as isize) = (('\0' as c_char) as i32) as u8;
+                    }
+                    __tmp_5
+                };
+            }
+            (unsafe {
+                SHAEngine::Process_Block(
+                    this,
+                    ((&mut partial[(0) as usize] as *mut c_char) as *const c_void),
+                    &mut acc,
+                )
+            });
+            partialcount = 0;
+        } else {
+            partialcount.postfix_inc();
+        }
+        {
+            let mut __tmp_6 = {
+                ((&mut partial[(partialcount) as usize] as *mut c_char)
+                    as *mut c_void)
+            };
+            let mut byte_0 = __tmp_6 as *mut u8;
+            for offset in
+                0..(((anon_128_SRC_BLOCK_SIZE as u32).wrapping_sub((partialcount as u32))) as usize)
+            {
+                *byte_0.offset(offset as isize) = (('\0' as c_char) as i32) as u8;
+            }
+            __tmp_6
+        };
+        (*((&mut partial[((anon_128_SRC_BLOCK_SIZE as u32).wrapping_sub(4_u32)) as usize]
+            as *mut c_char) as *mut i32)) =
+            (((((((((length) * (8)) >> (24)) as i64) & (255_i64))
+                | (((((length) * (8)) >> (8)) as i64) & (65280_i64)))
+                | (((((length) * (8)) << (8)) as i64) & (16711680_i64)))
+                | (((((length) * (8)) << (24)) as i64) & (4278190080_i64))) as i32);
+        (unsafe {
+            SHAEngine::Process_Block(
+                this,
+                ((&mut partial[(0) as usize] as *mut c_char) as *const c_void),
+                &mut acc,
+            )
+        });
+        {
+            let mut __tmp_7 = {
+                (((&(*this).FinalResult as *const SHAEngine_SHADigest) as *mut c_char)
+                    as *mut c_void)
+            };
+            let mut __tmp_8 = { ((&mut acc as *mut SHAEngine_SHADigest) as *const c_void) };
+            if ::std::mem::size_of::<SHAEngine_SHADigest>() != 0 {
+                ::std::ptr::copy_nonoverlapping(
+                    __tmp_8,
+                    __tmp_7,
+                    ::std::mem::size_of::<SHAEngine_SHADigest>(),
+                )
+            }
+            __tmp_7
+        };
+        {
+            let mut index: i32 = 0;
+            'loop_: while ((index as usize)
+                < ((::std::mem::size_of::<SHAEngine_SHADigest>() as usize)
+                    .wrapping_div((::std::mem::size_of::<i32>() as usize))))
+            {
+                'for_body: {
+                    (*(this as *mut Self)).FinalResult.Long[(index) as usize] =
+                        (((((((((*this).FinalResult.Long[(index) as usize]) >> (24)) as i64)
+                            & (255_i64))
+                            | (((((*this).FinalResult.Long[(index) as usize]) >> (8)) as i64)
+                                & (65280_i64)))
+                            | (((((*this).FinalResult.Long[(index) as usize]) << (8)) as i64)
+                                & (16711680_i64)))
+                            | (((((*this).FinalResult.Long[(index) as usize]) << (24)) as i64)
+                                & (4278190080_i64))) as u32);
+                }
+                index.postfix_inc();
+            }
+        }
+        (*(&raw const (*this).IsCached).cast_mut()) = true;
+        {
+            let mut __tmp_9 =
+                { ((&(*this).FinalResult as *const SHAEngine_SHADigest) as *const c_void) };
+            if ::std::mem::size_of::<SHAEngine_SHADigest>() != 0 {
+                ::std::ptr::copy_nonoverlapping(
+                    __tmp_9,
+                    result,
+                    ::std::mem::size_of::<SHAEngine_SHADigest>(),
+                )
+            }
+            result
+        };
+        return ((::std::mem::size_of::<SHAEngine_SHADigest>()) as i32);
+    }
+unsafe fn Process_Block(
+        this: *const Self,
+        mut source: *const c_void,
+        acc: *mut SHAEngine_SHADigest,
+    ) {
+        let mut block: [i32; 80] = [0_i32; 80];
+        let mut data: *const i32 = (source as *const i32);
+        let mut index: i32 = 0_i32;
+        index = 0;
+        'loop_: while ((index as usize)
+            < ((anon_128_SRC_BLOCK_SIZE as usize)
+                .wrapping_div((::std::mem::size_of::<i32>() as usize))))
+        {
+            'for_body: {
+                block[(index) as usize] =
+                    ((((((((*data.offset((index) as isize)) >> (24)) as i64) & (255_i64))
+                        | ((((*data.offset((index) as isize)) >> (8)) as i64) & (65280_i64)))
+                        | ((((*data.offset((index) as isize)) << (8)) as i64) & (16711680_i64)))
+                        | ((((*data.offset((index) as isize)) << (24)) as i64) & (4278190080_i64)))
+                        as i32);
+            }
+            index.postfix_inc();
+        }
+        index = (((anon_128_SRC_BLOCK_SIZE as usize)
+            .wrapping_div((::std::mem::size_of::<i32>() as usize))) as i32);
+        'loop_: while ((index as usize)
+            < ((anon_128_PROC_BLOCK_SIZE as usize)
+                .wrapping_div((::std::mem::size_of::<i32>() as usize))))
+        {
+            'for_body: {
+                block[(index) as usize] = (unsafe {
+                    _rotl_129(
+                        ((((block[((index) - (3)) as usize]) ^ (block[((index) - (8)) as usize]))
+                            ^ (block[((index) - (14)) as usize]))
+                            ^ (block[((index) - (16)) as usize])),
+                        1,
+                    )
+                });
+            }
+            index.postfix_inc();
+        }
+        let mut alt: SHAEngine_SHADigest = (*acc);
+        index = 0;
+        'loop_: while ((index as usize)
+            < ((anon_128_PROC_BLOCK_SIZE as usize)
+                .wrapping_div((::std::mem::size_of::<i32>() as usize))))
+        {
+            'for_body: {
+                let mut temp: i32 = ((((((unsafe { _rotl_129((alt.Long[(0) as usize] as i32), 5) })
+                    .wrapping_add(
+                        ((unsafe {
+                            let _X: i32 = (alt.Long[(1) as usize] as i32);
+                            let _Y: i32 = (alt.Long[(2) as usize] as i32);
+                            let _Z: i32 = (alt.Long[(3) as usize] as i32);
+                            SHAEngine::Do_Function(this, index, _X, _Y, _Z)
+                        }) as i32),
+                    ))
+                .wrapping_add((alt.Long[(4) as usize] as i32)))
+                .wrapping_add((block[(index) as usize] as i32)))
+                .wrapping_add(((unsafe { SHAEngine::Get_Constant(this, index) }) as i32)))
+                    as i32);
+                alt.Long[(4) as usize] = alt.Long[(3) as usize];
+                alt.Long[(3) as usize] = alt.Long[(2) as usize];
+                alt.Long[(2) as usize] = (unsafe { _rotl_129((alt.Long[(1) as usize] as i32), 30) } as u32);
+                alt.Long[(1) as usize] = alt.Long[(0) as usize];
+                alt.Long[(0) as usize] = (temp as u32);
+            }
+            index.postfix_inc();
+        }
+        (*acc).Long[(0) as usize] =
+            ((*acc).Long[(0) as usize]).wrapping_add(alt.Long[(0) as usize]);
+        (*acc).Long[(1) as usize] =
+            ((*acc).Long[(1) as usize]).wrapping_add(alt.Long[(1) as usize]);
+        (*acc).Long[(2) as usize] =
+            ((*acc).Long[(2) as usize]).wrapping_add(alt.Long[(2) as usize]);
+        (*acc).Long[(3) as usize] =
+            ((*acc).Long[(3) as usize]).wrapping_add(alt.Long[(3) as usize]);
+        (*acc).Long[(4) as usize] =
+            ((*acc).Long[(4) as usize]).wrapping_add(alt.Long[(4) as usize]);
+    }
+}
+impl Default for SHAEngine {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SHAEngine = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+impl RandomStraw {
+pub unsafe fn Reset(this: *mut Self) {
+        (*this).SeedBits = 0;
+        (*this).Current = 0;
+        {
+            let mut __tmp_0 = { ((*this).Random.as_mut_ptr() as *mut c_void) };
+            let mut byte_0 = __tmp_0 as *mut u8;
+            for offset in 0..::std::mem::size_of::<[RandomClass; 32]>() {
+                *byte_0.offset(offset as isize) = (('\0' as c_char) as i32) as u8;
+            }
+            __tmp_0
+        };
+    }
+pub unsafe fn Seed_Bits_Needed(this: *const Self) -> i32 {
+        let mut total: i32 =
+            (((::std::mem::size_of::<[RandomClass; 32]>() as usize).wrapping_mul(8_usize)) as i32);
+        if (((*this).SeedBits) < (total)) {
+            return ((total) - ((*this).SeedBits));
+        }
+        return (0);
+    }
+pub unsafe fn Seed_Bit(this: *mut Self, mut seed: i32) {
+        let mut ptr: *mut c_char = ((&mut (*this).Random[(0) as usize] as *mut RandomClass)
+            as *mut RandomClass as *mut c_char)
+            .offset(
+                (((((*this).SeedBits) / (8)) as usize)
+                    .wrapping_rem((::std::mem::size_of::<[RandomClass; 32]>() as usize)))
+                    as isize,
+            );
+        let mut frac: c_char = (((1) << (((*this).SeedBits) & ((8) - (1)))) as c_char);
+        if (((seed) & (1)) != 0) {
+            (*ptr) = (((*ptr) as i32) ^ (frac as i32)) as c_char;
+        }
+        (*this).SeedBits.postfix_inc();
+        if (((*this).SeedBits as usize)
+            == ((::std::mem::size_of::<[RandomClass; 32]>() as usize).wrapping_mul(8_usize)))
+        {
+            (unsafe { RandomStraw::Scramble_Seed(this) });
+        }
+    }
+pub unsafe fn Seed_Byte(this: *mut Self, mut seed: c_char) {
+        {
+            let mut index: i32 = 0;
+            'loop_: while ((index) < (8)) {
+                'for_body: {
+                    (unsafe { RandomStraw::Seed_Bit(this, (seed as i32)) });
+                    seed = ((seed as i32) >> 1) as c_char;
+                }
+                index.postfix_inc();
+            }
+        }
+    }
+pub unsafe fn Seed_Short(this: *mut Self, mut seed: i16) {
+        {
+            let mut index: i32 = 0;
+            'loop_: while ((index as usize)
+                < ((::std::mem::size_of::<i16>() as usize).wrapping_mul(8_usize)))
+            {
+                'for_body: {
+                    (unsafe { RandomStraw::Seed_Bit(this, (seed as i32)) });
+                    seed = ((seed as i32) >> 1) as i16;
+                }
+                index.postfix_inc();
+            }
+        }
+    }
+pub unsafe fn Seed_Long(this: *mut Self, mut seed: i32) {
+        {
+            let mut index: i32 = 0;
+            'loop_: while ((index as usize)
+                < ((::std::mem::size_of::<i32>() as usize).wrapping_mul(8_usize)))
+            {
+                'for_body: {
+                    (unsafe { RandomStraw::Seed_Bit(this, seed) });
+                    seed >>= 1;
+                }
+                index.postfix_inc();
+            }
+        }
+    }
+unsafe fn Scramble_Seed(this: *mut Self) {
+        let mut sha: SHAEngine = std::mem::zeroed();
+        {
+            let mut index: i32 = 0;
+            'loop_: while ((index as usize) < (::std::mem::size_of::<[RandomClass; 32]>())) {
+                'for_body: {
+                    let mut digest: [c_char; 20] = [(0 as c_char); 20];
+                    (unsafe {
+                        let _data: *const c_void = ((&mut (*this).Random[(0) as usize]
+                            as *mut RandomClass)
+                            as *const c_void);
+                        let _length: i32 = (::std::mem::size_of::<[RandomClass; 32]>() as i32);
+                        SHAEngine::Hash(&raw mut sha, _data, _length)
+                    });
+                    (unsafe {
+                        SHAEngine::Result(
+                            &raw const sha,
+                            (digest.as_mut_ptr() as *mut c_void),
+                        )
+                    });
+                    let mut tocopy: i32 = (if ((::std::mem::size_of::<[c_char; 20]>())
+                        < ((::std::mem::size_of::<[RandomClass; 32]>() as usize)
+                            .wrapping_sub((index as usize))))
+                    {
+                        ::std::mem::size_of::<[c_char; 20]>()
+                    } else {
+                        ((::std::mem::size_of::<[RandomClass; 32]>() as usize)
+                            .wrapping_sub((index as usize)))
+                    } as i32);
+                    {
+                        let mut __tmp_1 = {
+                            (((&mut (*this).Random[(0) as usize] as *mut RandomClass)
+                                as *mut RandomClass
+                                as *mut c_char)
+                                .offset((index) as isize)
+                                as *mut c_void)
+                        };
+                        let mut __tmp_2 = { (digest.as_mut_ptr() as *const c_void) };
+                        let mut __tmp_3 = { (tocopy as usize) };
+                        if __tmp_3 != 0 {
+                            ::std::ptr::copy_nonoverlapping(__tmp_2, __tmp_1, __tmp_3)
+                        }
+                        __tmp_1
+                    };
+                }
+                index.postfix_inc();
+            }
+        }
+    }
+unsafe fn Get(&mut self, mut source: *mut c_void, mut slen: i32) -> i32 {
+        if ((source).is_null()) || ((slen) < (1)) {
+            return (unsafe { self.Get(source, slen) });
+        }
+        let mut total: i32 = 0;
+        'loop_: while ((slen) > (0)) {
+            (*(source as *mut c_char)) = ((unsafe {
+                RandomClass::to_i32(&raw mut self.Random[(self.Current.postfix_inc()) as usize])
+            }) as c_char);
+            self.Current = (((self.Current as usize).wrapping_rem(
+                (((::std::mem::size_of::<[RandomClass; 32]>() as usize)
+                    .wrapping_div((::std::mem::size_of::<RandomClass>() as usize)))
+                    as usize),
+            )) as i32);
+            source = ((source as *mut c_char)
+                .offset((::std::mem::size_of::<c_char>()) as isize)
+                as *mut c_void);
+            slen.postfix_dec();
+            total.postfix_inc();
+        }
+        return (total);
+    }
+}
+
+pub unsafe fn _rotl_129(mut X: i32, mut n: i32) -> i32 {
+    return (((((X) << (n)) as u32)
+        | ((X as u32)
+            >> ((((::std::mem::size_of::<i32>() as usize).wrapping_mul(8_usize)) as usize)
+                .wrapping_sub((n as usize))))) as i32);
+}
 
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -6563,36 +7037,221 @@ pub unsafe fn _2_3_42_get_mut() -> &'static mut fixed {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct buffer_128_SyncCell<T>(T);
-impl<T> std::ops::Deref for buffer_128_SyncCell<T> {
+struct buffer_131_SyncCell<T>(T);
+impl<T> std::ops::Deref for buffer_131_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for buffer_128_SyncCell<T> {}
-unsafe impl<T> Send for buffer_128_SyncCell<T> {}
+unsafe impl<T> Sync for buffer_131_SyncCell<T> {}
+unsafe impl<T> Send for buffer_131_SyncCell<T> {}
 
-unsafe fn __static_init_buffer_128() -> buffer_128_SyncCell<[c_char; 32]> {
-    buffer_128_SyncCell(unsafe {  [(0 as c_char); 32] 
+unsafe fn __static_init_buffer_131() -> buffer_131_SyncCell<[c_char; 32]> {
+    buffer_131_SyncCell(unsafe {  [(0 as c_char); 32] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static buffer_128: std::sync::OnceLock<buffer_128_SyncCell<[c_char; 32]>> = std::sync::OnceLock::new();
+pub static buffer_131: std::sync::OnceLock<buffer_131_SyncCell<[c_char; 32]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn buffer_128_get() -> &'static [c_char; 32] {
-    &buffer_128.get_or_init(|| unsafe { __static_init_buffer_128() }).0
+pub unsafe fn buffer_131_get() -> &'static [c_char; 32] {
+    &buffer_131.get_or_init(|| unsafe { __static_init_buffer_131() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn buffer_128_get_mut() -> &'static mut [c_char; 32] {
-    let cell = buffer_128.get_or_init(|| unsafe { __static_init_buffer_128() });
-    &mut (*(cell as *const buffer_128_SyncCell<[c_char; 32]> as *mut buffer_128_SyncCell<[c_char; 32]>)).0
+pub unsafe fn buffer_131_get_mut() -> &'static mut [c_char; 32] {
+    let cell = buffer_131.get_or_init(|| unsafe { __static_init_buffer_131() });
+    &mut (*(cell as *const buffer_131_SyncCell<[c_char; 32]> as *mut buffer_131_SyncCell<[c_char; 32]>)).0
 }
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct Error_9_SyncCell<T>(T);
+impl<T> std::ops::Deref for Error_9_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for Error_9_SyncCell<T> {}
+unsafe impl<T> Send for Error_9_SyncCell<T> {}
+
+unsafe fn __static_init_Error_9() -> Error_9_SyncCell<i32> {
+    Error_9_SyncCell(unsafe {  0 
+    })
+}
+
+/// The static, initialised exactly once.
+pub static Error_9: std::sync::OnceLock<Error_9_SyncCell<i32>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn Error_9_get() -> &'static i32 {
+    &Error_9.get_or_init(|| unsafe { __static_init_Error_9() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn Error_9_get_mut() -> &'static mut i32 {
+    let cell = Error_9.get_or_init(|| unsafe { __static_init_Error_9() });
+    &mut (*(cell as *const Error_9_SyncCell<i32> as *mut Error_9_SyncCell<i32>)).0
+}
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct Carry_10_SyncCell<T>(T);
+impl<T> std::ops::Deref for Carry_10_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for Carry_10_SyncCell<T> {}
+unsafe impl<T> Send for Carry_10_SyncCell<T> {}
+
+unsafe fn __static_init_Carry_10() -> Carry_10_SyncCell<bool> {
+    Carry_10_SyncCell(unsafe {  false 
+    })
+}
+
+/// The static, initialised exactly once.
+pub static Carry_10: std::sync::OnceLock<Carry_10_SyncCell<bool>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn Carry_10_get() -> &'static bool {
+    &Carry_10.get_or_init(|| unsafe { __static_init_Carry_10() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn Carry_10_get_mut() -> &'static mut bool {
+    let cell = Carry_10.get_or_init(|| unsafe { __static_init_Carry_10() });
+    &mut (*(cell as *const Carry_10_SyncCell<bool> as *mut Carry_10_SyncCell<bool>)).0
+}
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct Borrow_11_SyncCell<T>(T);
+impl<T> std::ops::Deref for Borrow_11_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for Borrow_11_SyncCell<T> {}
+unsafe impl<T> Send for Borrow_11_SyncCell<T> {}
+
+unsafe fn __static_init_Borrow_11() -> Borrow_11_SyncCell<bool> {
+    Borrow_11_SyncCell(unsafe {  false 
+    })
+}
+
+/// The static, initialised exactly once.
+pub static Borrow_11: std::sync::OnceLock<Borrow_11_SyncCell<bool>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn Borrow_11_get() -> &'static bool {
+    &Borrow_11.get_or_init(|| unsafe { __static_init_Borrow_11() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn Borrow_11_get_mut() -> &'static mut bool {
+    let cell = Borrow_11.get_or_init(|| unsafe { __static_init_Borrow_11() });
+    &mut (*(cell as *const Borrow_11_SyncCell<bool> as *mut Borrow_11_SyncCell<bool>)).0
+}
+
+#[repr(C)]
+
+pub struct CacheStraw {
+    pub ChainTo: *mut Straw,
+    pub ChainFrom: *mut Straw,
+
+    /// Dispatch tag (base prefix): which implementation actually backs this segment.
+    pub Kind: StrawKind,
+
+    BufferPtr: Buffer,
+    Index: i32,
+    Length: i32,
+}
+impl CacheStraw {
+pub unsafe fn construct_1(this: *mut Self, mut buffer: *const Buffer) {
+        std::ptr::copy(buffer, &raw mut (*this).BufferPtr, 1);;
+        (&raw mut (*this).Index).write(0);
+        (&raw mut (*this).Length).write(0);
+    }
+pub unsafe fn construct_2(this: *mut Self, mut length: i32) {
+        Buffer::construct_4(&raw mut (*this).BufferPtr, (length as i64));
+        (&raw mut (*this).Index).write(0);
+        (&raw mut (*this).Length).write(0);
+    }
+pub unsafe fn Is_Valid(this: *mut Self) -> bool {
+        return (unsafe { Buffer::Is_Valid(&raw const (*this).BufferPtr) });
+    }
+pub unsafe fn Get(&mut self, mut source: *mut c_void, mut slen: i32) -> i32 {
+        let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
+        
+        let mut total: i32 = 0;
+        if ((unsafe { CacheStraw::Is_Valid((self as *mut CacheStraw)) }) && (!((source).is_null())))
+            && ((slen) > (0))
+        {
+            'loop_: while ((slen) > (0)) {
+                if ((self.Length) > (0)) {
+                    let tocopy: i32 = if ((self.Length) < (slen)) {
+                        self.Length
+                    } else {
+                        slen
+                    };
+                    {
+                        let mut __tmp_2 = {
+                            (((unsafe { Buffer::Get_Buffer(&raw const self.BufferPtr) })
+                                as *mut c_char)
+                                .offset((self.Index) as isize)
+                                as *const c_void)
+                        };
+                        let mut __tmp_3 = { (tocopy as usize) };
+                        if __tmp_3 != 0 {
+                            ::std::ptr::copy_nonoverlapping(__tmp_2, source, __tmp_3)
+                        }
+                        source
+                    };
+                    slen -= tocopy;
+                    self.Index += tocopy;
+                    total += tocopy;
+                    self.Length -= tocopy;
+                    source = ((source as *mut c_char).offset((tocopy) as isize)
+                        as *mut c_void);
+                }
+                if ((slen) == (0)) {
+                    break;
+                }
+                self.Length = (unsafe {
+                    let _buffer: *mut c_void =
+                        (unsafe { Buffer::to_pmutlibcc_void(&raw const self.BufferPtr) });
+                    let _slen: i32 =
+                        ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) as i32);
+                    Straw::Get(&mut *chain, _buffer, _slen)
+                });
+                self.Index = 0;
+                if ((self.Length) == (0)) {
+                    break;
+                }
+            }
+        }
+        return (total);
+    }
+
+    /// Dispatch tag, installed by the wrapper's `new()`.
+    pub unsafe fn set_kind_shim(this: *mut Self) {
+        (&raw mut (*this).Kind).write(StrawKind::CacheStraw);
+    }}
 
 /// Which implementation a Straw segment actually runs. Generated from
 /// the derived types present in this closure; variant 0 is the base,
@@ -6675,6 +7334,9 @@ pub unsafe fn __cpp2rust_init_globals() {
     *_1_4_40_get();
     *_3_4_41_get();
     *_2_3_42_get();
+    *Error_9_get();
+    *Carry_10_get();
+    *Borrow_11_get();
 }
 
 impl List_INIClass_INISection_ {

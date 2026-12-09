@@ -1,0 +1,12 @@
+[package]
+name = "cnc_confdlg_td"
+version = "0.1.0"
+edition = "2021"
+description = " Tiberian Dawn confirmation dialog"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }

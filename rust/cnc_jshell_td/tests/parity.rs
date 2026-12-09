@@ -1,7 +1,10 @@
 // Minimal reference tests for the jshell_td translation.
 // All values are read off the shipped function, not guessed.
 
-use cnc_jshell_td::{SMALL_ICON_OFFSETS, translucent_table_size, set_window, window_entry, running_as_dll, set_running_as_dll};
+use cnc_jshell_td::{SMALL_ICON_OFFSETS, translucent_table_size, set_window, window_entry,
+    running_as_dll, set_running_as_dll, reset_window_list, WINDOWX, WINDOWY,
+    WINDOWWIDTH, WINDOWHEIGHT, TLucentType, build_translucent_table_alloc,
+    conquer_build_translucent_table_alloc};
 
 #[test]
 fn the_small_icon_offsets_are_the_shipped_nine() {
@@ -44,11 +47,11 @@ fn load_alloc_data_reads_whole_file() {
 
 #[test]
 fn the_allocation_path_for_translucent_tables() {
-    use cnc_jshell_td::{build_translucent_table, conquer_build_translucent_table, palette_t, TLucentType};
-    // These three checks are enough to verify the seam without re-implementing the full algorithm.
-    // With palette all zeros and Fading==0, the first fade table is identity.
-    let palette: Vec<u8> = vec![0u8; 768];
-    let mut controls = [
+    // These checks mirror the differential harness's pinned values.
+    // The palette is the identity map; the remap table stamps each control's
+    // SourceColor with its index and leaves the rest at 0xFF.
+    let palette: Vec<u8> = (0..768).map(|i| ((i * 5 + 1) & 0xFF) as u8).collect();
+    let controls = [
         TLucentType { SourceColor: 0, DestColor: 1, Fading: 0, reserved: 0 },
         TLucentType { SourceColor: 5, DestColor: 17, Fading: 255, reserved: 0 },
         TLucentType { SourceColor: 255, DestColor: 3, Fading: 128, reserved: 0 },
@@ -56,12 +59,16 @@ fn the_allocation_path_for_translucent_tables() {
     let built = build_translucent_table_alloc(&palette, &controls);
     assert_eq!(built.len(), translucent_table_size(controls.len() as i32) as usize);
     assert_eq!(built[0], 0);
-    assert_eq!(built[256 + 0], 0);
-    assert_eq!(built[256 + 1], 1);
+    assert_eq!(built[5], 1);
+    assert_eq!(built[255], 2);
+    assert_eq!(built[1], 0xFF);
 
+    // The first control's fading table lives at 256: black never remaps, the
+    // exception range is filled with itself, and with Fading 0 the sweep is a
+    // nearest-match over 240..255 (so low indices answer 240).
     let conquered = conquer_build_translucent_table_alloc(&palette, &controls);
-    assert_eq!(conquered[0], 0);
-    assert_eq!(conquered[1], 240);
-    assert_eq!(conquered[240], 240);
-    assert_eq!(conquered[255], 255);
+    assert_eq!(conquered[256], 0);
+    assert_eq!(conquered[256 + 240], 240);
+    assert_eq!(conquered[256 + 255], 255);
+    assert_eq!(conquered[256 + 1], 240);
 }

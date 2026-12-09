@@ -238,14 +238,15 @@ void case_build_tables() {
 		check(cp == c.data(), "the C++ Conquer builder answers the buffer", index++);
 		check(std::memcmp(c.data(), r.data(), (size_t)size) == 0,
 		      "the two Conquer tables agree", index++);
-		// The exception range is filled with itself, and black never remaps.
-		check_eq(c[0], 0, "the Conquer table keeps black at 0", index++);
-		check_eq(c[240], 240, "the Conquer filler starts at 240", index++);
-		check_eq(c[255], 255, "the Conquer filler ends at 255", index++);
+		// The fading table for the first control entry lives at 256: black
+		// never remaps, the exception range is filled with itself.
+		check_eq(c[256], 0, "the Conquer table keeps black at 0", index++);
+		check_eq(c[256 + 240], 240, "the Conquer filler starts at 240", index++);
+		check_eq(c[256 + 255], 255, "the Conquer filler ends at 255", index++);
 		// With Fading 0 the sweep is a nearest-match over 240..255, so a low
 		// source index answers 240, not itself. This is the measured value a
 		// "identity table" reading gets wrong.
-		check_eq(c[1], 240, "a low index in the Conquer sweep answers 240", index++);
+		check_eq(c[256 + 1], 240, "a low index in the Conquer sweep answers 240", index++);
 	}
 
 	// count == 0 leaves the buffer untouched on both sides.

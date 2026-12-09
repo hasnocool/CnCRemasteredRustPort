@@ -93,7 +93,7 @@ typedef enum {
 	WINDOWPADDING=0x1000
 } WindowIndexType;
 
-extern int32_t WindowList[][8];
+extern int32_t WindowList[16][8];
 
 /* `WIN32LIB/IFF.H:87-93`. `long Size` is the Win32 four-byte width. */
 typedef struct {

@@ -745,6 +745,101 @@ def fix_error_static(text: str) -> str:
     return text
 
 
+def fix_widened_closure_shapes(text: str) -> str:
+    """Repair the shapes the wider closure leaves unresolved.
+
+    The closure carries `sha.cpp`, `mp.cpp` and `cstraw.cpp`, so cpp2rust
+    reaches code the old, narrower extraction never translated:
+
+      * `SHAEngine::Result` rotates a 32-bit `Long` word through `i64`
+        temporaries and casts the result back to `i32`, but the union field is
+        `[u32; 5]`;
+      * the `_rotl` intrinsic is renamed per call site and only one definition
+        survives, so one call site names a function that was dropped;
+      * `CacheStraw(int length)` spells `Buffer(length)`, whose one-argument
+        constructor is `Buffer::construct_4`, but C++'s default arguments make
+        cpp2rust pick the three-argument `construct_1`.
+    """
+    anchor = text.find("(*this).FinalResult.Long[(index) as usize] =")
+    if anchor < 0:
+        raise SystemExit("patch_ini_output: SHA digest rotation not found")
+    sha_tail = "& (4278190080_i64))) as i32);"
+    tail = text.find(sha_tail, anchor)
+    if tail < 0:
+        raise SystemExit("patch_ini_output: SHA digest rotation tail not found")
+    text = (text[:tail] + "& (4278190080_i64))) as u32);"
+            + text[tail + len(sha_tail):])
+
+    defined = set(re.findall(r"^pub unsafe fn (_rotl_\d+)\(", text, re.M))
+    called = set(re.findall(r"\b(_rotl_\d+)\(", text))
+    missing = called - defined
+    if missing:
+        if len(defined) != 1:
+            raise SystemExit("patch_ini_output: _rotl definition is ambiguous")
+        real = next(iter(defined))
+        for name in sorted(missing):
+            text = text.replace(name + "(", real + "(")
+
+    # `_rotl` is typed from the C++ `int` helper; the SHA code feeds it the
+    # union's `u32` word and a `block` lane (`i32`), so the two `alt.Long`
+    # arguments and the `i32` temporary's additions are cast at the call site.
+    if len(defined) != 1:
+        raise SystemExit("patch_ini_output: _rotl definition is ambiguous")
+    rotl_name = next(iter(defined))
+    rotl_calls = (
+        (f"{rotl_name}(alt.Long[(0) as usize], 5)",
+         f"{rotl_name}((alt.Long[(0) as usize] as i32), 5)"),
+        (f"alt.Long[(2) as usize] = (unsafe {{ {rotl_name}(alt.Long[(1) as usize], 30) }});",
+         f"alt.Long[(2) as usize] = (unsafe {{ {rotl_name}("
+         "(alt.Long[(1) as usize] as i32), 30) } as u32);"),
+    )
+    for old, new in rotl_calls:
+        if old not in text:
+            raise SystemExit("patch_ini_output: SHA rotate site not found")
+        text = text.replace(old, new)
+    temp = text.find("let mut temp: i32 =", anchor)
+    if temp < 0:
+        raise SystemExit("patch_ini_output: SHA temporary not found")
+    # Find the statement's own semicolon: the additions' inner `unsafe` block
+    # carries its own `;` statements, so a plain text search would stop short.
+    depth = 0
+    end = None
+    for i in range(temp, len(text)):
+        c = text[i]
+        if c in "({[":
+            depth += 1
+        elif c in ")}]":
+            depth -= 1
+        elif c == ";" and depth == 0:
+            end = i + 1
+            break
+    if end is None:
+        raise SystemExit("patch_ini_output: SHA temporary is unterminated")
+    expr = text[temp:end].replace(" as u32", " as i32")
+    expr = expr.replace(".wrapping_add(alt.Long[(4) as usize])",
+                        ".wrapping_add((alt.Long[(4) as usize] as i32))")
+    text = text[:temp] + expr + text[end:]
+
+    # `Process_Block` is a const method in C++, but it rotates `FinalResult`
+    # through the `SHADigest &` reference; cpp2rust kept the write, so reach it
+    # through a mutable cast of the same object.
+    digest_assign = "(*this).FinalResult.Long[(index) as usize] ="
+    if text.count(digest_assign) != 1:
+        raise SystemExit("patch_ini_output: SHA digest write not found")
+    text = text.replace(
+        digest_assign,
+        "(*(this as *mut Self)).FinalResult.Long[(index) as usize] =")
+
+    buffer_call = ("Buffer::construct_1(&raw mut (*this).BufferPtr, "
+                   "(length as i64));")
+    if text.count(buffer_call) != 1:
+        raise SystemExit("patch_ini_output: CacheStraw Buffer call not found")
+    text = text.replace(
+        buffer_call,
+        "Buffer::construct_4(&raw mut (*this).BufferPtr, (length as i64));")
+    return text
+
+
 def restore_base_impl(text: str) -> str:
     """Put back the braces both dispatch splices dropped."""
     for base, spec in BASE_FAMILIES.items():
@@ -921,6 +1016,7 @@ def main() -> int:
     text = emit_destructors(text)
     text = fix_delete_array(text)
     text = fix_error_static(text)
+    text = fix_widened_closure_shapes(text)
     text = restore_base_impl(text)
     text = add_stub_segments(text)
     text = emit_shims(text)

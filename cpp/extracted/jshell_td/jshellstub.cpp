@@ -28,7 +28,7 @@
 #include <string.h>
 
 /* `WIN32LIB/IFF.H:76-83`, already visible. */
-uint32_t LCW_Uncompress(void *source, void *dest, uint32_t length);
+extern "C" uint32_t LCW_Uncompress(void *source, void *dest, uint32_t length);
 
 /* `GLOBALS.CPP:913`. */
 int32_t WindowList[16][8];
