@@ -1,0 +1,10 @@
+[package]
+name = "cnc_int"
+version = "0.1.0"
+edition = "2021"
+description = "The bignum static storage definitions from the Red Alert source (INT.CPP)"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]

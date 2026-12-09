@@ -1338,6 +1338,58 @@ echo "==> compiling Credits (Red Alert) differential harness"
 bg_compile clang++ -std=c++14 -O2 -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/credits cpp/harness/credits_diff.cpp cpp/extracted/credits/credits.cpp cpp/extracted/credits/creditsstub.cpp rust/target/release/libcnc_credits.a -lpthread -ldl -lm -o /tmp/cnc_credits_diff
 defer_run "==> running Credits (Red Alert)" /tmp/cnc_credits_diff
 
+echo "==> compiling Stub (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Dmain=cnc_stub_cpp_main -Icpp/extracted/stub cpp/harness/stub_diff.cpp cpp/extracted/stub/stub.cpp rust/target/release/libcnc_stub.a -lpthread -ldl -lm -o /tmp/cnc_stub_diff
+defer_run "==> running Stub (Red Alert)" /tmp/cnc_stub_diff
+
+echo "==> compiling Int (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/int cpp/harness/int_diff.cpp cpp/extracted/int/int.cpp rust/target/release/libcnc_int.a -lpthread -ldl -lm -o /tmp/cnc_int_diff
+defer_run "==> running Int (Red Alert)" /tmp/cnc_int_diff
+
+echo "==> compiling Stats (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/stats_td cpp/harness/stats_td_diff.cpp cpp/extracted/stats_td/stats.cpp cpp/extracted/stats_td/statsstub.cpp rust/target/release/libcnc_stats_td.a -lpthread -ldl -lm -o /tmp/cnc_stats_td_diff
+defer_run "==> running Stats (Tiberian Dawn)" /tmp/cnc_stats_td_diff
+
+echo "==> compiling Template (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/template_td cpp/harness/template_td_diff.cpp cpp/extracted/template_td/template.cpp cpp/extracted/template_td/templatestub.cpp rust/target/release/libcnc_template_td.a -lpthread -ldl -lm -o /tmp/cnc_template_td_diff
+defer_run "==> running Template (Tiberian Dawn)" /tmp/cnc_template_td_diff
+
+echo "==> compiling Overlay (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/overlay_td cpp/harness/overlay_td_diff.cpp cpp/extracted/overlay_td/overlay.cpp cpp/extracted/overlay_td/overlaystub.cpp rust/target/release/libcnc_overlay_td.a -lpthread -ldl -lm -o /tmp/cnc_overlay_td_diff
+defer_run "==> running Overlay (Tiberian Dawn)" /tmp/cnc_overlay_td_diff
+
+echo "==> compiling CC data (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/cdata_td cpp/harness/cdata_td_diff.cpp cpp/extracted/cdata_td/cdata.cpp cpp/extracted/cdata_td/cdatastub.cpp rust/target/release/libcnc_cdata_td.a -lpthread -ldl -lm -o /tmp/cnc_cdata_td_diff
+defer_run "==> running CC data (Tiberian Dawn)" /tmp/cnc_cdata_td_diff
+
+echo "==> compiling CC data (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/cdata cpp/harness/cdata_diff.cpp cpp/extracted/cdata/cdata.cpp cpp/extracted/cdata/cdatastub.cpp rust/target/release/libcnc_cdata.a -lpthread -ldl -lm -o /tmp/cnc_cdata_diff
+defer_run "==> running CC data (Red Alert)" /tmp/cnc_cdata_diff
+
+echo "==> compiling Anim data (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/adata_td cpp/harness/adata_td_diff.cpp cpp/extracted/adata_td/adata.cpp cpp/extracted/adata_td/adatastub.cpp rust/target/release/libcnc_adata_td.a -lpthread -ldl -lm -o /tmp/cnc_adata_td_diff
+defer_run "==> running Anim data (Tiberian Dawn)" /tmp/cnc_adata_td_diff
+
+echo "==> compiling Building data (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/bdata cpp/harness/bdata_diff.cpp cpp/extracted/bdata/bdata.cpp cpp/extracted/bdata/bdatastub.cpp rust/target/release/libcnc_bdata.a -lpthread -ldl -lm -o /tmp/cnc_bdata_diff
+defer_run "==> running Building data (Red Alert)" /tmp/cnc_bdata_diff
+
+echo "==> compiling Heap (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/heap cpp/harness/heap_diff.cpp cpp/extracted/heap/heap.cpp rust/target/release/libcnc_heap.a -lpthread -ldl -lm -o /tmp/cnc_heap_diff
+defer_run "==> running Heap (Red Alert)" /tmp/cnc_heap_diff
+
+echo "==> compiling Logic (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/logic cpp/harness/logic_diff.cpp cpp/extracted/logic/logic.cpp cpp/extracted/logic/logicstub.cpp rust/target/release/libcnc_logic.a -lpthread -ldl -lm -o /tmp/cnc_logic_diff
+defer_run "==> running Logic (Red Alert)" /tmp/cnc_logic_diff
+
+echo "==> compiling IPX global conn (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DWIN32 -Icpp/extracted/ipxgconn_td -Icpp/win32shim cpp/harness/ipxgconn_td_diff.cpp cpp/extracted/ipxgconn_td/ipxconn.cpp cpp/extracted/ipxgconn_td/ipxgconn.cpp cpp/extracted/ipxgconn_td/ipxgconnstub.cpp rust/target/release/libcnc_ipxgconn_td.a -lpthread -ldl -lm -o /tmp/cnc_ipxgconn_td_diff
+defer_run "==> running IPX global conn (Tiberian Dawn)" /tmp/cnc_ipxgconn_td_diff
+
+echo "==> compiling IPX global conn (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DWIN32 -Icpp/extracted/ipxgconn -Icpp/win32shim cpp/harness/ipxgconn_diff.cpp cpp/extracted/ipxgconn/ipxconn.cpp cpp/extracted/ipxgconn/ipxgconn.cpp cpp/extracted/ipxgconn/ipxgconnstub.cpp rust/target/release/libcnc_ipxgconn.a -lpthread -ldl -lm -o /tmp/cnc_ipxgconn_diff
+defer_run "==> running IPX global conn (Red Alert)" /tmp/cnc_ipxgconn_diff
+
 flush_runs
 
 # ---- the summary the contracts quote ---------------------------------------

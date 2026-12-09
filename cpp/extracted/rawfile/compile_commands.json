@@ -1,0 +1,20 @@
+[
+ {
+  "directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/extracted/rawfile",
+  "file": "rawfile.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-c",
+   "rawfile.cpp",
+   "-o",
+   "rawfile.cpp.o"
+  ]
+ }
+]

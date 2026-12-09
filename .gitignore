@@ -1,4 +1,5 @@
 # Rust build output
+/target/
 rust/target/
 
 # Compiled object files
@@ -10,6 +11,18 @@ __pycache__/
 
 # Session state evidence (deliberately not version-controlled)
 .omo/evidence/
+
+# Agent / harness state (local only, not part of the port)
+.omo/
+.harn/
+.autohand/
+skills/
+
+# Stray root-level scratch (superseded by the rust/ workspace)
+/Cargo.toml
+/Cargo.lock
+/src/
+/local
 
 # Scratch output
 /tmp/

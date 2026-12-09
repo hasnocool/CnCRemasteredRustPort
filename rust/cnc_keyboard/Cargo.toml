@@ -1,0 +1,13 @@
+[package]
+name = "cnc_keyboard"
+version = "0.1.0"
+edition = "2021"
+description = "WWKeyboardClass from the C&C Remastered Red Alert source (KEYBOARD.CPP twin)"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_key = { path = "../cnc_key" }

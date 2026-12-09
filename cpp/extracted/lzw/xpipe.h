@@ -36,7 +36,6 @@
 #define XPIPE_H
 
 #include	"pipe.h"
-#include	"wwfile.h"
 #include	"buff.h"
 
 /*
@@ -64,11 +63,6 @@ class BufferPipe : public Pipe
 };
 
 
-/*
-**	This is a store-to-file pipe terminator. Use it as the final link in a pipe process that
-**	needs to store the data to a file. This can only serve as the last link in the chain
-**	of pipe segments.
-*/
-;
+
 
 #endif

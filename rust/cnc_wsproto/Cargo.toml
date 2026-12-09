@@ -1,0 +1,14 @@
+[package]
+name = "cnc_wsproto"
+version = "0.1.0"
+edition = "2021"
+description = "WinsockInterfaceClass (Red Alert)"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+cnc_ipxaddr = { path = "../cnc_ipxaddr" }

@@ -38,7 +38,6 @@
 
 #include	"straw.h"
 #include	"buff.h"
-#include	"wwfile.h"
 #include	<stddef.h>
 
 /*
@@ -63,11 +62,7 @@ class BufferStraw : public Straw
 		BufferStraw & operator = (BufferStraw const & pipe);
 };
 
-/*
-**	This class is used to manage a file as a data source. Data requests will draw from the
-**	file until the file has been completely read.
-*/
-;
+
 
 
 #endif

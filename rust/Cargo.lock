@@ -25,7 +25,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_adata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_adata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_adpcm"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_audio"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_audio_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -53,9 +81,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_base"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_base64"
 version = "0.1.0"
 dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_base_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_profile_td",
  "cnc_support",
 ]
 
@@ -67,7 +110,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_bbdata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_bdata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_bfiofile"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_bigcheck"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -130,6 +194,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_ccfile"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ccfile_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ccini"
+version = "0.1.0"
+dependencies = [
+ "cnc_sha",
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_ccmpath"
 version = "0.1.0"
 dependencies = [
@@ -138,6 +224,41 @@ dependencies = [
 
 [[package]]
 name = "cnc_ccptr"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ccten"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_cdata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_cdata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_cdfile"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_cdfile_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -239,6 +360,10 @@ name = "cnc_const"
 version = "0.1.0"
 
 [[package]]
+name = "cnc_const_td"
+version = "0.1.0"
+
+[[package]]
 name = "cnc_control"
 version = "0.1.0"
 dependencies = [
@@ -316,6 +441,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_debug"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_debug_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_descdlg"
 version = "0.1.0"
 dependencies = [
@@ -338,6 +477,20 @@ dependencies = [
 
 [[package]]
 name = "cnc_dial8_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_dialog"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_dialog_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -372,6 +525,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_dynavec"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_edit"
 version = "0.1.0"
 dependencies = [
@@ -387,6 +547,34 @@ dependencies = [
 
 [[package]]
 name = "cnc_ending"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ending_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_event"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_event_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_expand"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -487,7 +675,42 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_gadget"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_gadget_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_gamedlg"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_gamedlg_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_gauge"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_gauge_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -501,7 +724,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_globals"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_globals_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_goptions"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_goptions_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_gscreen"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_gscreen_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_hdata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_hdata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_heap"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_heap_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -530,7 +816,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_iconlist"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_idata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_idata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_ini"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_inicode"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_int"
+version = "0.1.0"
+
+[[package]]
+name = "cnc_interpal"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_interpal_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -565,9 +897,59 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_ipxaddr"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ipxaddr_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ipxconn"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ipxconn_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ipxgconn"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ipxgconn_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_itable"
 version = "0.1.0"
 dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_jshell"
+version = "0.1.0"
+dependencies = [
+ "cnc_lcwuncmp",
  "cnc_support",
 ]
 
@@ -584,6 +966,13 @@ name = "cnc_key"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
+]
+
+[[package]]
+name = "cnc_keyboard"
+version = "0.1.0"
+dependencies = [
+ "cnc_key",
 ]
 
 [[package]]
@@ -647,6 +1036,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_list"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_list_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_loaddlg"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_loaddlg_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_logic"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_logic_td"
 version = "0.1.0"
 dependencies = [
@@ -685,6 +1109,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_lzw"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_lzwotraw"
 version = "0.1.0"
 dependencies = [
@@ -714,6 +1145,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_menus"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_menus_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_mission"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_mission_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_mixfile"
 version = "0.1.0"
 dependencies = [
@@ -723,6 +1182,20 @@ dependencies = [
 
 [[package]]
 name = "cnc_mixfile_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_monoc"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_monoc_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -750,6 +1223,55 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_mpmgrd"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_msgbox"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_msgbox_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_msglist"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_msglist_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_noseqcon"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_noseqcon_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_nullconn"
 version = "0.1.0"
 dependencies = [
@@ -757,7 +1279,42 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_odata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_odata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_options"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_options_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_overlay"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_overlay_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -787,7 +1344,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_palettec"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_pipe"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_pk"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -802,6 +1373,27 @@ dependencies = [
 
 [[package]]
 name = "cnc_pkstraw"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_power"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_power_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_profile"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -857,6 +1449,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_rawfile"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_rawfile_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_readline"
 version = "0.1.0"
 dependencies = [
@@ -886,6 +1492,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_rotbmp"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_rules"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_rules_td"
 version = "0.1.0"
 
@@ -898,6 +1518,27 @@ dependencies = [
 
 [[package]]
 name = "cnc_scroll_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_sdata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_sdata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_seqconn"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -967,7 +1608,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_sounddlg"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_sounddlg_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_special"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_special_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_sprite"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -981,11 +1650,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_stats"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_stats_td"
+version = "0.1.0"
+
+[[package]]
 name = "cnc_straw"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
 ]
+
+[[package]]
+name = "cnc_stub"
+version = "0.1.0"
 
 [[package]]
 name = "cnc_super"
@@ -1001,6 +1685,13 @@ version = "0.1.0"
 [[package]]
 name = "cnc_support"
 version = "0.1.0"
+
+[[package]]
+name = "cnc_surface"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
 
 [[package]]
 name = "cnc_tab"
@@ -1024,7 +1715,42 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_target"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_target_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_tdata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_tdata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_template"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_template_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -1045,6 +1771,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_theme"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_theme_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_toggle"
 version = "0.1.0"
 dependencies = [
@@ -1059,7 +1799,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_tooltip"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_tracker"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_trigger"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_trigger_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -1087,6 +1848,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_udata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_udata_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_udpaddr"
 version = "0.1.0"
 dependencies = [
@@ -1094,7 +1869,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_utracker"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_utracker_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_vdata"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_vector"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_vector_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -1138,6 +1941,14 @@ dependencies = [
 [[package]]
 name = "cnc_wolstrng"
 version = "0.1.0"
+
+[[package]]
+name = "cnc_wsproto"
+version = "0.1.0"
+dependencies = [
+ "cnc_ipxaddr",
+ "cnc_support",
+]
 
 [[package]]
 name = "cnc_wspudp"

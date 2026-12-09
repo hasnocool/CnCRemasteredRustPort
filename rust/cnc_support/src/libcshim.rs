@@ -634,6 +634,7 @@ pub unsafe extern "C" fn cnc_sprintf(
                     let text = unsafe { CStr::from_ptr(ptr) }
                         .to_string_lossy()
                         .into_owned();
+                    let text = truncate_precision(&spec, text);
                     out.push_str(&apply_spec(&spec, text, false))
                 }
                 _ => out.push_str("(null)"),
@@ -664,10 +665,24 @@ fn render(arg: CrtArg, spec: String, conversion: char) -> String {
             let text = unsafe { CStr::from_ptr(ptr) }
                 .to_string_lossy()
                 .into_owned();
+            let text = truncate_precision(&spec, text);
             apply_spec(&spec, text, false)
         }
         CrtArg::Str(_) => "(null)".to_string(),
     }
+}
+
+fn truncate_precision(spec: &str, text: String) -> String {
+    if let Some(dot) = spec.find('.') {
+        let digits: String = spec[dot + 1..]
+            .chars()
+            .take_while(|c| c.is_ascii_digit())
+            .collect();
+        if let Ok(precision) = digits.parse::<usize>() {
+            return text.chars().take(precision).collect();
+        }
+    }
+    text
 }
 
 fn apply_spec<S: std::fmt::Display>(spec: &str, text: S, upper: bool) -> String {

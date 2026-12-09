@@ -37,9 +37,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include	"buff.h"
 #include	"xstraw.h"
 #include	"xpipe.h"
+#include	"buff.h"
 #include	"lzw.h"
 
 

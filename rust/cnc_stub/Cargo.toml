@@ -1,0 +1,10 @@
+[package]
+name = "cnc_stub"
+version = "0.1.0"
+edition = "2021"
+description = "The Red Alert placeholder program (STUB.CPP): print and exit"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]

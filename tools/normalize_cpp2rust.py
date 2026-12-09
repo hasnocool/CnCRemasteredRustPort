@@ -1253,6 +1253,18 @@ def split_top_level_decls(text: str) -> str:
     brace depth zero, start a new line before the next item keyword.
     """
     keywords = ("impl", "pub ", "#[", "unsafe fn", "pub unsafe fn")
+
+    def at_keyword(pos: int) -> bool:
+        # A keyword must end on a token boundary: `_simple_76` contains
+        # `impl`, and splitting it in half produced `static mut _s` +
+        # `imple_76`, which does not compile.
+        for keyword in keywords:
+            if text.startswith(keyword, pos):
+                after = text[pos + len(keyword):pos + len(keyword) + 1]
+                if not (after.isalnum() or after == "_"):
+                    return True
+        return False
+
     out = []
     depth = 0
     i = 0
@@ -1278,7 +1290,7 @@ def split_top_level_decls(text: str) -> str:
         # fields onto one physical line, and the downstream passes want one
         # field per line.
         if (
-            any(text.startswith(k, i) for k in keywords)
+            at_keyword(i)
             and line_has_content
             and (
                 depth == 0
@@ -1303,7 +1315,7 @@ def split_top_level_decls(text: str) -> str:
             j = i
             while j < n and text[j] in " \t":
                 j += 1
-            if any(text.startswith(k, j) for k in keywords):
+            if at_keyword(j):
                 if text[j:j + 2] != "//" and not text[i:].startswith("\n"):
                     out.append("\n")
                     line_has_content = False
