@@ -30,7 +30,8 @@ pub unsafe fn operator_sub_3(mut f1: DirType, mut f2: i32) -> DirType {
     return ((((f1 as i32) - (f2)) & (255)) as DirType);
 }
 pub unsafe fn Facing_To_32_5(mut facing: DirType) -> i32 {
-    return (*Facing32_6_get())[(facing) as usize] as i32;
+    return ((*Facing32_4_get_mut())[(facing) as usize]
+        as i32);
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -131,16 +132,16 @@ impl Default for FacingClass {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Facing32_6_SyncCell<T>(T);
-impl<T> std::ops::Deref for Facing32_6_SyncCell<T> {
+struct Facing32_4_SyncCell<T>(T);
+impl<T> std::ops::Deref for Facing32_4_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Facing32_6_SyncCell<T> {}
-unsafe impl<T> Send for Facing32_6_SyncCell<T> {}
+unsafe impl<T> Sync for Facing32_4_SyncCell<T> {}
+unsafe impl<T> Send for Facing32_4_SyncCell<T> {}
 
-unsafe fn __static_init_Facing32_6() -> Facing32_6_SyncCell<[u8; 256]> {
-    Facing32_6_SyncCell(unsafe { 
+unsafe fn __static_init_Facing32_4() -> Facing32_4_SyncCell<[u8; 256]> {
+    Facing32_4_SyncCell(unsafe { 
     [
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8,
         2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
@@ -167,24 +168,24 @@ unsafe fn __static_init_Facing32_6() -> Facing32_6_SyncCell<[u8; 256]> {
 }
 
 /// The static, initialised exactly once.
-pub static Facing32_6: std::sync::OnceLock<Facing32_6_SyncCell<[u8; 256]>> = std::sync::OnceLock::new();
+pub static Facing32_4: std::sync::OnceLock<Facing32_4_SyncCell<[u8; 256]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Facing32_6_get() -> &'static [u8; 256] {
-    &Facing32_6.get_or_init(|| unsafe { __static_init_Facing32_6() }).0
+pub unsafe fn Facing32_4_get() -> &'static [u8; 256] {
+    &Facing32_4.get_or_init(|| unsafe { __static_init_Facing32_4() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Facing32_6_get_mut() -> &'static mut [u8; 256] {
-    let cell = Facing32_6.get_or_init(|| unsafe { __static_init_Facing32_6() });
-    &mut (*(cell as *const Facing32_6_SyncCell<[u8; 256]> as *mut Facing32_6_SyncCell<[u8; 256]>)).0
+pub unsafe fn Facing32_4_get_mut() -> &'static mut [u8; 256] {
+    let cell = Facing32_4.get_or_init(|| unsafe { __static_init_Facing32_4() });
+    &mut (*(cell as *const Facing32_4_SyncCell<[u8; 256]> as *mut Facing32_4_SyncCell<[u8; 256]>)).0
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    *Facing32_6_get();
+    *Facing32_4_get();
 }
 
 // `FacingClass(void)` from the shipped header: both facings start at `DIR_N`.

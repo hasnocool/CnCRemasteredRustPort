@@ -27,7 +27,7 @@ Collection C++ source to Rust.
 
 ## What works today
 
-Fifty-eight crates — `cnc_support` plus 57 migrated modules — are translated into
+Sixty-six crates — `cnc_support` plus 65 migrated modules — are translated into
 dependency-free Rust and checked against
 the original C++ with differential harnesses — including on **real asset bytes
 from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files)
@@ -118,8 +118,13 @@ updated to match.
 
 ### What is left, and why
 
-`tools/categorize_modules.py` and `tools/trial_batch.py` survey the tree. Of 428
-translation units, **44 are ready and 44 are compiled out entirely** (the 45 was
+`tools/categorize_modules.py` and `tools/trial_batch.py` survey the tree. The
+denominator, defined once and reused everywhere: **65 migrated modules of 428
+top-level translation units (271 Red Alert + 157 Tiberian Dawn); a further 66
+shipped units sit in `WIN32LIB/` (58) or carry mixed-case names (8) and are
+recorded, not attempted** (67 before todo 7 deleted the stray probe
+`REDALERT/ft.cpp`, one of the 9 mixed-case files). Of those, **44 are ready and
+44 are compiled out entirely** (the 45 was
 a stale hand-tally — superseded by `tools/gen_todo.py`'s `assert ready-units
 (per-row ok-needs-header-closure): 44`; the classifier's `hybrid-ready` bucket
 is a different, larger count — 57, REDALERT 53 + TIBERIANDAWN 4) — and

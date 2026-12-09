@@ -4,17 +4,17 @@ Every unit, with the measured disposition it has. This file is the plan; the
 evidence for each line is in `docs/hybrid-migration.md`, and the four contracts
 are what say whether the plan is holding.
 
-**Status: 57 migrated modules; 428 top-level translation units (271 Red Alert +
-157 Tiberian Dawn).** 371 remain. All five contracts are green for the migrated
+**Status: 65 migrated modules; 428 top-level translation units (271 Red Alert +
+157 Tiberian Dawn).** 363 remain. All five contracts are green for the migrated
 subset, every time, and no contract has been made green by narrowing one.
 
 > The counts in this file are generated and asserted: `python3 tools/gen_todo.py`
 > regenerates them from the sources of truth — the crate list, the on-disk unit
 > census, `tools/categorize_modules.py`'s classifier, the reproduce contract's
-> coverage and the two whole-workspace test runs — and *exits non-zero naming
-> the drift* if a hand-edited count disagrees. The narrative — the closed walls,
-> the corrections, the queue order — is what a generator cannot write, so it is
-> kept here by hand and marked as such.
+> coverage, the two whole-workspace test runs, and the differential harness run
+> — and *exits non-zero naming the drift* if a hand-edited count disagrees.
+> The narrative — the closed walls, the corrections, the queue order — is what
+> a generator cannot write, so it is kept here by hand and marked as such.
 
 ## How to read a line
 
@@ -32,10 +32,10 @@ subset, every time, and no contract has been made green by narrowing one.
 | Contract | Result |
 |---|---|
 | `cargo build --release` | ok |
-| `tools/reproduce_all.sh` | **56 scripts, 3,192 file comparisons in agreement, 0 differs, 0 failed — all 57 checked-in translations covered** |
-| `cargo test --release --workspace --tests` | **421 passed, 0 failed** |
-| `cargo test --workspace --tests` | **421 passed, 0 failed** |
-| `cpp/harness/run.sh` | **7,508,353 checks, 0 failures — 54 of 54 suites at 0** |
+| `tools/reproduce_all.sh` | **64 scripts, 3,192 file comparisons in agreement, 0 differs, 0 failed — all 65 checked-in translations covered** |
+| `cargo test --release --workspace --tests` | **522 passed, 0 failed** |
+| `cargo test --workspace --tests` | **522 passed, 0 failed** |
+| `cpp/harness/run.sh` | **7,762,245 checks, 0 failures — 63 of 63 suites at 0** |
 
 > That reproduce row is new. The old loop derived one `generated.rs` path from
 > each script's *name*, and `tools/regen_lzo1x.sh` writes **two** — the LZO1X-1
@@ -97,32 +97,58 @@ solves.
 
 ## The queue, in the order it will be worked
 
-1. **`turret`** — its wall is the `calcx`/`calcy` one, now closed; what remains is
-   `DriveClass`'s 2,338-line body, transcribed as a closure the way
-   `bfiostub.h` spells `RawFileClass`. Three trivial constructors make up the
-   whole unit, so this is one closure, not a module.
-2. **`stats`** — the `FTIMER.H` wall is closed; its closure additionally reaches
-   `tcpip.h`, `packet.h` and `ccdde.h`.
-3. **`rand`** — the `Fixed_To_Cardinal` MASM, by the same recipe as the `__asm`
-   wall: read the instruction, re-spell it, verify against the real thing.
-4. **`lzwotraw`** — three shipped typos, measured. The smallest of the recorded
-   walls by line count.
-5. **`getcpu`** — the MASM-only symbols.
+**(0) WIN32 and the denominator** — the preprocessor verdict that gates five Red Alert units (`ccdde`, `dde`, `internet`, `tcpip`, `stats`) and the defined denominator sentence (todo 5) that every count in this file refers to.
 
-Each of these gets the same evidence: a pre-pass, a post-pass, a differential
-harness, a regen script that reproduces its `generated.rs` byte for byte, and
-Rust tests whose expectations were read off the shipped function rather than
-guessed.
+**(1) The nine TD twins** — units whose recipe already exists from the Red Alert migration, differing only in constants or the game-specific half of a closure:
+- `coord` / `door` / `facing` / `flasher` / `fly` / `fuse` / `ini` / `mixfile` (Red Alert → Tiberian Dawn)
+- `ipx95` (Tiberian Dawn → Red Alert)
+
+**(2) The measured new-kind units** — each is a distinct wall kind this repo has not yet solved, with its measurement recorded:
+- `lzwotraw` — K4, **three shipped defects** (line 162 `stageing_buffer` / line 163 `staging_buffer`, line 166 `lz01x_decompress` → `lzo1x_decompress`, line 173 `lzo1x_1_compress` missing dictionary size arg); the shipped source does not compile.
+- `rand` (Red Alert + Tiberian Dawn) — K5, **six portable MASM instructions** in `JSHELL.H:297-306` (`mul edx`, `add eax,080h`, `test eax,0FF000000h`, `jz ok`, `mov eax,000FFFFFFh`, `shr eax,8`), same recipe as the `__asm` wall.
+- `getcpu` — a wall the classifier's buckets never counted: its closure is **four MASM symbols** (`Detect_MMX_Availability`, `CPUType`, `VendorID`, and the `Get_CPU_Clock` inline asm), all four defined in `CPUID.ASM`.
+- `cominit` — COM, both paths; 9 live lines (`ComInit::ComInit` calling `OleInitialize`; `ComInit::~ComInit` calling `OleUninitialize`).
+
+**(3) The nine unclaimed no-class units** — each gated by its own measurement todo that can reject it:
+`2KEYFRAM` (RA), `KEYFRAME` (TD), `CONST`, `PROFILE` (TD), `WOL_GSUP`, `WOLSTRNG`, `ADPCM`, and both `IPX` copies (`WSPPIPX.CPP` / `WSPIPX.CPP` and `WSPUDP.CPP` / `WSPUDP.CPP` — the two shipped IPX transports).
+
+**(4) The object-model boundary** — 277 units reach `function.h` (159 Red Alert + 118 Tiberian Dawn); the ones that reach a `*Class` need the vendor headers' behaviour, not just their spellings.
+
+> **Historical queue (superseded by todo 6's measured reorder).** The previous queue led with `turret` and `stats` (both band 3), mis-stated `rand` as item 3, and placed `lzwotraw` and `getcpu` at items 4–5 without the measured context above. It is preserved here for audit trail:
+> 1. `turret` — `DriveClass` 2,338-line closure, `calcx`/`calcy` wall closed
+> 2. `stats` — `FTIMER.H` wall closed, reaches `tcpip.h`/`packet.h`/`ccdde.h`
+> 3. `rand` — `Fixed_To_Cardinal` MASM
+> 4. `lzwotraw` — three shipped typos
+> 5. `getcpu` — MASM-only symbols
+
+Each of these gets the same evidence: a pre-pass, a post-pass, a differential harness, a regen script that reproduces its `generated.rs` byte for byte, and Rust tests whose expectations were read off the shipped function rather than guessed.
+
+## Band 3 — the object-model wall (measured, not queued)
+
+These units are **not in the queue above**. Their measurements establish the boundary the hybrid route cannot cross:
+
+| Unit | Measured count | Why it is band 3 |
+|---|---|---|
+| `turret` (Tiberian Dawn) | 10 live statements; 3,541-line umbrella-stripped closure (3,549 under shipped defines); one base constructor (`DriveClass(classid, house)`); two undefined `virtual`s; `FOOT.H` 38 `virtual` declarations | The `calcx`/`calcy` wall is closed, but what remains is transcribing `DriveClass`'s 2,338-line `FootClass`-derived movement — the whole `function.h` closure, not a migratable module |
+| `stats` (Red Alert) | 30 own live lines (shipped defines); reaches `Winsock`/`CPUType`; `FTIMER.H` defect same as `door` (19→0) | On the wrong side of the `WIN32` question — live only under shipped defines; reaches Windows APIs the tree does not have |
+| `tracker` (Red Alert) | 55 live lines walking global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` (provisional) | Every line walks the object model — the 277-file `function.h` blocker itself |
+| `ABSTRACT.CPP` (Red Alert) | 27 live lines (30 own + 5 with umbrella); hand-manipulates vtable pointer in `Delete_This` | Direct vtable manipulation — impossible to translate faithfully |
+| `FootClass` / `TechnoClass` core | The base hierarchy behind `turret`, `stats`, `tracker`, and 200+ other units | Concrete bases with data and inline virtuals; the whole `function.h` umbrella |
 
 ## What is not queue
 
-* **44 compiled-out units** — every line is inside a build symbol this build never
-  defines. `tools/categorize_modules.py` finds these with the preprocessor, and
-  its verdicts agree with the compiler on every file both could answer.
+* **44 compiled-out units** — every line is inside a build symbol this build never defines. `tools/categorize_modules.py` finds these with the preprocessor, and its verdicts agree with the compiler on every file both could answer.
 * **`stub.cpp`, `_wsproto.cpp`, `int.cpp`** — no code to migrate, measured.
-* **The object model itself** — 277 units reach `function.h`, and the ones that
-  reach a *class* are a different and much larger job than the closures above:
-  they need the vendor headers' behaviour, not just their spellings. They are the
-  bulk of the 371 that remain, and this file does not pretend otherwise.
+* **The object model itself** — 277 units reach `function.h`, and the ones that reach a *class* are a different and much larger job than the closures above: they need the vendor headers' behaviour, not just their spellings. They are the bulk of the 363 that remain, and this file does not pretend otherwise.
+* **`goto` units** — 9 units / 26 live statements (24 at statement position and 2 as an `if` body, at `CDFILE.CPP:289` and `INIT.CPP:3505`; 39 including the compiled-out `DIBFILE.CPP`'s thirteen statement gotos, two of the 26 sitting inside `#ifdef NEVER` at `INIT.CPP:3467-3507`; 22 the Red-Alert-only subset — six of the nine are inside the `function.h` set). `DRIVE.CPP` carries 21 member-function definitions plus 16 static tables, and `Track13` is defined twice (`:2167` and `:2210`) — a duplicate-symbol defect.
 
-<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 57, "crates": 58, "differential-harnesses": 54, "migrated-modules": 57, "mixed-case": 9, "never-seen": 67, "on-disk": 495, "ready-units": 44, "red-alert": 271, "regen-scripts": 56, "remain": 371, "test-debug-passed": 421, "test-release-passed": 421, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
+> The denominator, defined once (todo 5), rendered here from the census: **65
+> migrated modules of 428 top-level translation units (271 Red Alert + 157
+> Tiberian Dawn); a further 66 shipped units sit in `WIN32LIB/` (58) or carry
+> mixed-case names (8) and are recorded, not attempted** (67 before todo 7 deleted
+> the stray probe `REDALERT/ft.cpp`, one of the 9 mixed-case files). The
+> classifier's `glob("*.CPP")` never sees those 66 -- they are the difference
+> between the 494 `.cpp` files on disk (any case, any depth) and the 428 top-level
+> `.CPP` units -- and no bucket in this file counts them.
+
+<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 65, "crates": 66, "differential-harnesses": 62, "harness-checks": 7762245, "harness-failures": 0, "harness-suites": 63, "migrated-modules": 65, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 44, "red-alert": 271, "regen-scripts": 64, "remain": 363, "test-debug-passed": 522, "test-release-passed": 522, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->

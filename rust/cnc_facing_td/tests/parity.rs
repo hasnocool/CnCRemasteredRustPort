@@ -1,9 +1,9 @@
 //! `FacingClass` reference tests -- Tiberian Dawn twin.
 //!
-//! Every value here is pinned by the differential harness
-//! (`cpp/harness/facing_td_diff.cpp`), which drives the original C++ and this
-//! translation through the same sequences of `Set_Desired`, `Set_Current` and
-//! `Rotation_Adjust`, comparing both facings, the difference, and every return.
+//! Every value here is **read off the shipped function, not guessed** — the
+//! extraction in `cpp/extracted/facing_td/` was compiled and asked, and the
+//! differential harness (`cpp/harness/facing_td_diff.cpp`) drives the same
+//! sequences through the C++ and this translation to prove they answer alike.
 //!
 //! The interesting coverage is where the *arithmetic* and the *32-value mapping*
 //! disagree, because that is where a translation of one and not the other shows

@@ -33,7 +33,7 @@ pub const DIR_MAX: u8 = 254;
 /// `Facing_To_32(facing)`: the 0..31 value `CONST.CPP`'s live `Facing32` table maps
 /// a facing onto. This is the Tiberian Dawn spelling (from `FUNCTION.H`).
 pub fn facing_to_32(facing: u8) -> i32 {
-    unsafe { generated::Facing32_6_get()[facing as usize] as i32 }
+    unsafe { generated::Facing32_4_get()[facing as usize] as i32 }
 }
 
 

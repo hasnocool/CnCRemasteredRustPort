@@ -38,5 +38,5 @@ python3 tools/normalize_cpp2rust.py cpp/extracted/fly/fly.raw.rs /tmp/cnc_fly.1.
 python3 tools/patch_fly_output.py /tmp/cnc_fly.1.rs /tmp/cnc_fly.2.rs
 cp /tmp/cnc_fly.2.rs rust/cnc_fly/src/generated.rs
 cp cpp/extracted/fly/fly.raw.rs rust/cnc_fly/generated/fly.raw.rs
-rm -f cpp/extracted/fly/compile_commands.json cpp/extracted/fly/fly.raw.rs
+rm -f cpp/extracted/fly/compile_commands.json cpp/extracted/fly/fly.raw.rs fly.o
 echo "done"

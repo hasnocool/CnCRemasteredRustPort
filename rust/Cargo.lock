@@ -73,6 +73,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_coord_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_crc"
 version = "0.1.0"
 dependencies = [
@@ -108,6 +115,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_door_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_dtable"
 version = "0.1.0"
 dependencies = [
@@ -123,6 +137,13 @@ dependencies = [
 
 [[package]]
 name = "cnc_facing"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_facing_td"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -150,7 +171,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "cnc_flasher_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
 name = "cnc_fly"
+version = "0.1.0"
+dependencies = [
+ "cnc_coord",
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_fly_td"
 version = "0.1.0"
 dependencies = [
  "cnc_coord",
@@ -161,6 +197,14 @@ dependencies = [
 name = "cnc_fuse"
 version = "0.1.0"
 dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_fuse_td"
+version = "0.1.0"
+dependencies = [
+ "cnc_coord",
  "cnc_support",
 ]
 
@@ -195,6 +239,13 @@ dependencies = [
 
 [[package]]
 name = "cnc_ipx95"
+version = "0.1.0"
+dependencies = [
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_ipx95_ra"
 version = "0.1.0"
 dependencies = [
  "cnc_support",
@@ -286,6 +337,13 @@ name = "cnc_mixfile"
 version = "0.1.0"
 dependencies = [
  "cnc_crc",
+ "cnc_support",
+]
+
+[[package]]
+name = "cnc_mixfile_td"
+version = "0.1.0"
+dependencies = [
  "cnc_support",
 ]
 

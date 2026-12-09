@@ -26,6 +26,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,16 +58,37 @@ BLOCKQUOTE = """\
 > The counts in this file are generated and asserted: `python3 tools/gen_todo.py`
 > regenerates them from the sources of truth — the crate list, the on-disk unit
 > census, `tools/categorize_modules.py`'s classifier, the reproduce contract's
-> coverage and the two whole-workspace test runs — and *exits non-zero naming
-> the drift* if a hand-edited count disagrees. The narrative — the closed walls,
-> the corrections, the queue order — is what a generator cannot write, so it is
-> kept here by hand and marked as such."""
+> coverage, the two whole-workspace test runs, and the differential harness run
+> — and *exits non-zero naming the drift* if a hand-edited count disagrees.
+> The narrative — the closed walls, the corrections, the queue order — is what
+> a generator cannot write, so it is kept here by hand and marked as such."""
 
 # The status sentence the generator renders into TODO.md. "of the 428" is
 # spelled "of 428" nowhere — todo 5's grep must not find the bare phrase.
 STATUS_RE = (r"^\*\*Status: (\d+) migrated modules; (\d+) top-level translation "
              r"units \((\d+) Red Alert \+ (\d+) Tiberian Dawn\)\.\*\* (\d+) remain\.")
 STATUS_ANY_RE = r"^\*\*Status:.*?\*\*\s*(\d+) remain\.\s*(.*)$"
+
+# The defined denominator sentence (todo 5). The status paragraph (:7-9) is
+# budgeted at three lines and the plan pins TODO.md's line numbers above the
+# ledger, so the sentence's home in this file is the end, next to the floating
+# ledger comment -- the one place a generated paragraph can grow without
+# shifting a referenced line. It is stripped and re-appended exactly like the
+# ledger: found by its first line (this anchor), consumed to the end of the
+# ">" run. Every current figure below is a census placeholder; the 67 and the
+# 9 are history -- the values before todo 7 deleted `REDALERT/ft.cpp`, which
+# the disk can no longer yield -- and are literals on purpose.
+DENOMINATOR_ANCHOR = "> The denominator"
+DENOMINATOR = (
+    "The denominator, defined once (todo 5), rendered here from the census: "
+    "**%d migrated modules of %d top-level translation units (%d Red Alert + "
+    "%d Tiberian Dawn); a further %d shipped units sit in `WIN32LIB/` (%d) or "
+    "carry mixed-case names (%d) and are recorded, not attempted** (67 before "
+    "todo 7 deleted the stray probe `REDALERT/ft.cpp`, one of the 9 mixed-case "
+    "files). The classifier's `glob(\"*.CPP\")` never sees those %d -- they "
+    "are the difference between the %d `.cpp` files on disk (any case, any "
+    "depth) and the %d top-level `.CPP` units -- and no bucket in this file "
+    "counts them.")
 
 
 def disposition_rows() -> list:
@@ -155,9 +177,10 @@ def unit_census() -> dict:
 
     The classifier's glob is `*.CPP` (exact case, top level per game) -- that is
     the 428. Also on disk, and seen by no bucket: `WIN32LIB/` (58) and the
-    mixed-case top-level names (9). The mixed-case count is the CURRENT value
-    including `REDALERT/ft.cpp`, a stray probe todo 7 deletes -- the count is 66
-    after that deletion, and the generator follows the disk when it happens.
+    mixed-case top-level names. The mixed-case count follows the disk: 9 while
+    the stray probe `REDALERT/ft.cpp` existed, 8 after todo 7 deleted it
+    (never-seen 67 then, 66 now) -- the generator follows the disk, and the 67
+    and 9 survive only as history, in the denominator sentence below.
     """
     def cpp(path):
         return [p for p in Path(path).iterdir() if p.suffix == ".CPP"]
@@ -271,6 +294,35 @@ def ledger_cheap(ledger):
     return {k: v for k, v in ledger.items() if not k.startswith("test-")}
 
 
+def harness_counts(log: Path, tool: Path) -> dict:
+    """The whole-workspace differential run's totals, counted from its log.
+
+    `cpp/harness/run.sh` now prints the line `TODO.md`'s harness row quotes
+    (todo 9), and the counting rules are one shell tool, `tools/
+    harness_summary.sh`, that reads a log. The row is spliced from the same
+    counter, so the row cannot drift from the run: a hand-edited checks total
+    fails this script exactly like every other count in the file.
+
+    The totals are not derivable from the suites' sources -- a check count is a
+    runtime value a single suite's binary produces -- so the row's numbers come
+    from the run's own log, which the caller captures once and hands here.
+    """
+    r = subprocess.run(["bash", str(tool)], stdin=open(log, "rb"),
+                       capture_output=True, text=True, timeout=900)
+    line = ""
+    for candidate in r.stdout.split("\n"):
+        if candidate.startswith("==> "):
+            line = candidate
+    m = re.match(r"^==> (\d+) of (\d+) suites at 0, (\d+) checks$", line)
+    if not m:
+        raise SystemExit("gen_todo: %s printed no summary line on %s:\n%s%s"
+                         % (tool.name, log, r.stdout, r.stderr))
+    return {"trailers": int(m.group(1)), "suites": int(m.group(2)),
+            "checks": int(m.group(3)),
+            "failures": r.stderr and int(
+                re.search(r"(\d+) failures", r.stderr).group(1)) or 0}
+
+
 def main() -> int:
     rows = disposition_rows()
     cls_out = classifier_output()
@@ -282,6 +334,25 @@ def main() -> int:
     crate_list = crates()
     harness_list = suites()
     regen = regen_scripts()
+
+    # The whole-workspace differential run, run once, and its log kept for the
+    # counting pass below. It is the third contract, so it runs here exactly
+    # like the two cargo profiles do -- and it is the last slow thing, after
+    # the cheap assertions, so a drift in them fails without paying for it.
+    run_sh = ROOT / "cpp" / "harness" / "run.sh"
+    summary_tool = ROOT / "tools" / "harness_summary.sh"
+    with tempfile.TemporaryDirectory(prefix="gen_todo-") as tmp:
+        harness_log = Path(tmp) / "harness.log"
+        r = subprocess.run(["bash", str(run_sh)], cwd=ROOT, capture_output=True,
+                           text=True, timeout=7200)
+        harness_log.write_text(r.stdout + r.stderr)
+        if r.returncode != 0:
+            raise SystemExit("gen_todo: cpp/harness/run.sh failed (exit %d) -- "
+                             "the differential run is an assertion's input, so "
+                             "this is a failure, not a skip:\n%s"
+                             % (r.returncode,
+                                "\n".join((r.stdout + r.stderr).split("\n")[-30:])))
+        hc = harness_counts(harness_log, summary_tool)
 
     cen = unit_census()
     written, total = coverage()
@@ -332,6 +403,9 @@ def main() -> int:
     ok("on-disk-units", cen["on-disk"])
     ok("never-seen-by-the-classifier-glob", cen["never-seen"])
     ok("remain (top-level minus migrated modules)", remain)
+    ok("harness-suites", hc["suites"])
+    ok("harness-checks", hc["checks"])
+    ok("harness-failures", hc["failures"])
 
     # The cross-check the rest of the work rests on: the table must account for
     # every unit the classifier calls ready. A unit the classifier says is
@@ -382,7 +456,9 @@ def main() -> int:
                 "red-alert": cen["red-alert"], "tiberian-dawn": cen["tiberian-dawn"],
                 "win32lib": cen["win32lib"], "mixed-case": cen["mixed-case"],
                 "on-disk": cen["on-disk"], "never-seen": cen["never-seen"],
-                "remain": remain, "coverage": len(total)}
+                "remain": remain, "coverage": len(total),
+                "harness-suites": hc["suites"], "harness-checks": hc["checks"],
+                "harness-failures": hc["failures"]}
     generated = {}          # fresh values for the spliced fragments
     stale_file = ledger != {k: v for k, v in computed.items()}
 
@@ -497,20 +573,34 @@ def main() -> int:
                                "**%d passed, %d failed**" % (passed, failed),
                                todo_lines[i])
 
-    # The harness row: the suite count is generated; the checks total is
-    # cpp/harness/run.sh's own output and stays until todo 9 makes it generated.
+    # The harness row: the suite count, the checks total and the failures are
+    # all generated. The row used to be typed by hand -- the 7,508,353 was
+    # prose, and the only way the row could be right was that someone rebuilt
+    # and re-counted by hand. Now the generator runs the harness and asserts the
+    # row against the line it prints (todo 9).
     i = find_line(r"^\| `cpp/harness/run\.sh` \|", "the harness row")
     m = re.match(r"^\| `cpp/harness/run\.sh` \| \*\*(\d[\d,]*) checks, (\d+) failures "
                  r"— (\d+) of (\d+) suites at 0\*\* \|$", todo_lines[i])
     if not m:
         raise SystemExit("gen_todo: TODO.md:%d (the harness row) does not parse"
                          % (i + 1))
-    if not stale_file and int(m.group(3)) != len(harness_list):
-        drift("TODO.md:%d (harness suites)" % (i + 1), len(harness_list),
-              int(m.group(3)))
-    todo_lines[i] = re.sub(r"\d+ of \d+ suites at 0",
-                           "%d of %d suites at 0" % (len(harness_list), len(harness_list)),
-                           todo_lines[i])
+    if not stale_file:
+        if int(m.group(3)) != hc["suites"]:
+            drift("TODO.md:%d (harness suites)" % (i + 1), hc["suites"],
+                  int(m.group(3)))
+        if int(m.group(4)) != hc["suites"]:
+            drift("TODO.md:%d (harness suites)" % (i + 1), hc["suites"],
+                  int(m.group(4)))
+        if int(m.group(2)) != hc["failures"]:
+            drift("TODO.md:%d (harness failures)" % (i + 1), hc["failures"],
+                  int(m.group(2)))
+        if int(m.group(1).replace(",", "")) != hc["checks"]:
+            drift("TODO.md:%d (harness checks)" % (i + 1), hc["checks"],
+                  int(m.group(1).replace(",", "")))
+    todo_lines[i] = ("| `cpp/harness/run.sh` | **%s checks, %d failures — %d of %d "
+                     "suites at 0** |"
+                     % ("{:,}".format(hc["checks"]), hc["failures"],
+                        hc["suites"], hc["suites"]))
 
     # The two classifier counts the narrative names, and the remain they share.
     i = find_line(r"^\* \*\*\d+ compiled-out units\*\*", "the compiled-out bullet")
@@ -536,6 +626,81 @@ def main() -> int:
         drift("TODO.md:%d (remain)" % (i + 1), remain, int(m.group(1)))
     todo_lines[i] = todo_lines[i].replace("bulk of the %d that remain" % int(m.group(1)),
                                           "bulk of the %d that remain" % remain)
+    # ---- the denominator sentence (todo 5) ----------------------------------
+    # Find existing denominator anchor or append before ledger
+    i = None
+    for idx, line in enumerate(todo_lines):
+        if line.strip().startswith(DENOMINATOR_ANCHOR):
+            i = idx
+            break
+
+    denom = DENOMINATOR % (
+        modules,                          # migrated modules
+        cen["top-level-units"],           # top-level translation units
+        cen["red-alert"],                 # Red Alert
+        cen["tiberian-dawn"],             # Tiberian Dawn
+        cen["win32lib"] + cen["mixed-case"],  # shipped units (WIN32LIB + mixed-case)
+        cen["win32lib"],                  # WIN32LIB
+        cen["mixed-case"],                # mixed-case
+        cen["never-seen"],                # never-seen count
+        cen["on-disk"],                   # on-disk files
+        cen["top-level-units"],           # top-level .CPP units
+    )
+    denom_lines = wrap(denom)
+
+    if i is not None:
+        # Replace existing denominator block
+        j = i
+        while j < len(todo_lines) and todo_lines[j].startswith(">"):
+            j += 1
+        todo_lines[i:j] = ["> " + l for l in denom_lines]
+    else:
+        # Append before ledger
+        todo_lines.extend([""] + ["> " + l for l in denom_lines] + [""])
+
+    # ---- assert prose counts in README.md -----------------------------------
+    readme_path = ROOT / "README.md"
+    readme_text = readme_path.read_text()
+    readme_lines = readme_text.split("\n")
+    readme_joined = "\n".join(readme_lines)
+
+    # Prose counts that must match in README.md
+    readme_assertions = [
+        (r"cnc_support.*?plus (\d+) migrated modules", modules, "README.md migrated modules"),
+        (r"\*\*(\d+) migrated modules of (\d+)", modules, "README.md migrated modules (denominator)"),
+        (r"top-level translation units \((\d+) Red Alert \+ (\d+) Tiberian Dawn\)", cen["red-alert"], "README.md Red Alert units"),
+        (r"top-level translation units \(\d+ Red Alert \+ (\d+) Tiberian Dawn\)", cen["tiberian-dawn"], "README.md Tiberian Dawn units"),
+    ]
+    for pattern, expected, desc in readme_assertions:
+        found = None
+        m = re.search(pattern, readme_joined)
+        if m:
+            found = int(m.group(1))
+        if found is None:
+            raise SystemExit("gen_todo: %s: pattern %r not found" % (desc, pattern))
+        if found != expected:
+            drift("%s" % desc, expected, found)
+
+    # Prose counts that must match in docs/hybrid-migration.md
+    doc_text = DOC.read_text()
+    doc_lines = doc_text.split("\n")
+    doc_joined = "\n".join(doc_lines)
+    doc_assertions = [
+        (r"\*\*(\d+)\s+migrated modules of (\d+) top-level translation units", modules, "hybrid-migration.md migrated modules"),
+        (r"= (\d+) top-level \`\.CPP\` translation units", cen["top-level-units"], "hybrid-migration.md top-level units (decomposition)"),
+        (r"(\d+) top-level \`\.CPP\` translation units \+", cen["top-level-units"], "hybrid-migration.md top-level units (decomp alt)"),
+        (r"\((\d+) Red Alert \+ (\d+)\s+Tiberian Dawn\); a further", cen["red-alert"], "hybrid-migration.md Red Alert (decomp)"),
+        (r"Red Alert \+ (\d+)\s+Tiberian Dawn\); a further", cen["tiberian-dawn"], "hybrid-migration.md TD (decomp)"),
+    ]
+    for pattern, expected, desc in doc_assertions:
+        found = None
+        m = re.search(pattern, doc_joined)
+        if m:
+            found = int(m.group(1))
+        if found is None:
+            raise SystemExit("gen_todo: %s: pattern %r not found" % (desc, pattern))
+        if found != expected:
+            drift("%s" % desc, expected, found)
 
     # ---- regenerate, with the ledger --------------------------------------
     new_ledger = dict(computed)
@@ -555,10 +720,11 @@ def main() -> int:
     print("classifier: %d units called ok (needs header closure), %d in the "
           "hybrid-ready\nbucket, %d blocked by function.h, %d compiled out"
           % (len(ready), total_ready(counts), fn_h, comp_out))
+
     print("\ncrates: %d (including cnc_support), differential harnesses: %d, "
           "regen scripts: %d" % (len(crate_list), len(harness_list), len(regen)))
     print("\nEvery migrated crate carries a harness and a regen script -- that "
-          "is the\nassertion above, and it fails if one is missing. The two "
+          "is the assertion above, and it fails if one is missing. The two "
           "whole-workspace\ntest runs ran inside this invocation; their passed "
           "totals are asserted\nagainst TODO.md's contract rows.")
     print("\nThe narrative -- the closed walls, the corrections, the queue "

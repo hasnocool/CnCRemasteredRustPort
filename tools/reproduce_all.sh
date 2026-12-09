@@ -22,6 +22,7 @@
 set -uo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
+rm -f "$root"/coord.o "$root"/door.o "$root"/fly.o
 export PATH="$HOME/.cargo/bin:$PATH"
 
 ok=0
@@ -85,4 +86,5 @@ if [[ -n "$uncovered" ]]; then
     echo "$uncovered" | sed 's/^/    /' >&2
     exit 1
 fi
+rm -f "$root"/coord.o "$root"/door.o "$root"/fly.o
 echo "all regen scripts reproduce every checked-in generated.rs byte for byte"

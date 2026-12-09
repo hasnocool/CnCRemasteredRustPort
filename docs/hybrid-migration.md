@@ -1368,10 +1368,26 @@ TIBERIANDAWN 4) by what they actually
 | dead or trivial | `class` (comments only), `stub` (a `main()`), `_wsproto` (one global) |
 | **migrated** | `ini`, `buff`, `shape`, `mixfile`, `packet`, `ramfile`, `bfiofile`, `xstraw`/`xpipe`, `bmp8`, `flasher`, `facing`, `fuse`, `intro` (Red Alert **and** Tiberian Dawn), `ipx95`, `face`, `door`, `coord`, `fly`, and the 39 before them |
 
-So the honest count is: **58 of the 428 translation units are migrated, and of
-the rest, none of the remaining "hybrid-ready" ones is differential-testable
-without either the heap-allocation closure (`function.h`) or an operating system
-this project does not target.**
+So the honest count is the defined sentence, not a bare denominator: **65
+migrated modules of 428 top-level translation units (271 Red Alert + 157
+Tiberian Dawn); a further 66 shipped units sit in `WIN32LIB/` (58) or carry
+mixed-case names (8) and are recorded, not attempted** (67 before todo 7
+deleted the stray probe `REDALERT/ft.cpp`, one of the 9 mixed-case files),
+**and of the rest, none of the remaining "hybrid-ready" ones is
+differential-testable without either the heap-allocation closure
+(`function.h`) or an operating system this project does not target.** (The 58
+this paragraph previously paired with the bare denominator is kept as the
+record of that turn — the Done table's unit count, where the generator's
+`migrated-modules (crates minus cnc_support)` is 57; `TODO.md` carries both
+figures the same way.)
+
+The full decomposition, read off the disk rather than asserted: **494 `.cpp`
+files on disk (any case, any depth) = 428 top-level `.CPP` translation units +
+58 `WIN32LIB/` units + 8 mixed-case top-level names** — the 66 the classifier's
+`glob("*.CPP")` never sees, which is why the sentence above records them
+instead of counting them into a bucket. (Before todo 7's deletion the same
+decomposition was 495 = 428 + 58 + 9, with 67 never seen — the same
+`REDALERT/ft.cpp` deletion the sentence above names.)
 
 The bucket's own headline changed this turn, and not by migrating anything: the
 classifier was wrong about six units, and correcting it moved them out of the
@@ -2496,6 +2512,23 @@ heap-allocation closure (`function.h`) or an operating system this project does
 not target is done.
 
 What is next is therefore not a translation but a decision:
+## Band 3 — the object-model wall (measured, not queued)
+
+These five units are **not in the migration queue**. Their measurements establish the boundary the hybrid route cannot cross. The plan intends two non-migration routes for these units:
+
+1. **Reimplement under the object model** — push the OO layer into the C++ core and draw a C ABI around the remainder (the "stub/de-virtualise" route, three times proven on `cnc_flasher`, `cnc_facing`, `cnc_fuse`). This is the route for units whose closure reaches `function.h` but whose own logic could be wrapped behind a C ABI.
+
+2. **Declared impossible — VMT-dependent** — units that read and write C++ virtual-method tables by hand. These are impossible to translate faithfully with current tools and the plan says so with the measurement rather than quietly leaving them out.
+
+| Unit | Measured count | Why it is band 3 |
+|---|---|---|
+| `turret` (Tiberian Dawn) | 10 live statements; 3,541-line umbrella-stripped closure (3,549 under shipped defines); one base constructor (`DriveClass(classid, house)`); two undefined `virtual`s; `FOOT.H` 38 `virtual` declarations | The `calcx`/`calcy` wall is closed, but what remains is transcribing `DriveClass`'s 2,338-line `FootClass`-derived movement — the whole `function.h` closure, not a migratable module. Route: reimplement under object model. |
+| `stats` (Red Alert) | 30 own live lines (shipped defines); reaches `Winsock`/`CPUType`; `FTIMER.H` defect same as `door` (19→0) | On the wrong side of the `WIN32` question — live only under shipped defines; reaches Windows APIs the tree does not have. Route: reimplement under object model. |
+| `tracker` (Red Alert) | 55 live lines walking global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` (provisional) | Every line walks the object model — the 277-file `function.h` blocker itself. Route: reimplement under object model. |
+| `ABSTRACT.CPP` (Red Alert) | 27 live lines (30 own + 5 with umbrella); hand-manipulates vtable pointer in `Delete_This` | Direct vtable manipulation — impossible to translate faithfully. Route: declared impossible / VMT-dependent. |
+| `FootClass` / `TechnoClass` core | The base hierarchy behind `turret`, `stats`, `tracker`, and 200+ other units | Concrete bases with data and inline virtuals; the whole `function.h` umbrella. Route: declared impossible / VMT-dependent. |
+
+So the boundary is explicit: three units (`turret`, `stats`, `tracker`) could in principle be reimplemented by pushing their OO layer into the C++ core and drawing a C ABI around the remainder — the route `cnc_flasher`, `cnc_facing`, `cnc_fuse` proved three times. Two units (`ABSTRACT.CPP` and the `FootClass`/`TechnoClass` core) manipulate virtual-method tables by hand and are declared impossible to translate faithfully; no amount of stubbing can recover the vtable layout the original code depends on.
 
 1. **The `function.h` layer.** 159 Red Alert and 118 Tiberian Dawn files include
    the umbrella that pulls in the whole object model (the 168 was a stale tally —

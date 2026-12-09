@@ -47,5 +47,5 @@ python3 tools/normalize_cpp2rust.py cpp/extracted/door_td/door.raw.rs /tmp/cnc_d
 python3 tools/patch_door_td_output.py /tmp/cnc_door_td.1.rs /tmp/cnc_door_td.2.rs
 cp /tmp/cnc_door_td.2.rs rust/cnc_door_td/src/generated.rs
 cp cpp/extracted/door_td/door.raw.rs rust/cnc_door_td/generated/door.raw.rs
-rm -f cpp/extracted/door_td/compile_commands.json cpp/extracted/door_td/door.raw.rs
+rm -f cpp/extracted/door_td/compile_commands.json cpp/extracted/door_td/door.raw.rs door.o
 echo "done"

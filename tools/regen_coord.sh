@@ -47,5 +47,5 @@ python3 tools/normalize_cpp2rust.py cpp/extracted/coord/coord.raw.rs /tmp/cnc_co
 python3 tools/patch_coord_output.py /tmp/cnc_coord.1.rs /tmp/cnc_coord.2.rs
 cp /tmp/cnc_coord.2.rs rust/cnc_coord/src/generated.rs
 cp cpp/extracted/coord/coord.raw.rs rust/cnc_coord/generated/coord.raw.rs
-rm -f cpp/extracted/coord/compile_commands.json cpp/extracted/coord/coord.raw.rs
+rm -f cpp/extracted/coord/compile_commands.json cpp/extracted/coord/coord.raw.rs coord.o
 echo "done"

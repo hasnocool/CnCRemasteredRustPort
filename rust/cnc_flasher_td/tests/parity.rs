@@ -1,9 +1,9 @@
 //! `FlasherClass` reference tests -- Tiberian Dawn twin.
 //!
-//! Every value here is pinned by the differential harness
-//! (`cpp/harness/flasher_td_diff.cpp`), which drives the original C++ and this
-//! translation through the same sequences: the same `Process` ticks, the same
-//! `FlashCount` and per-player counts, and the same flag words.
+//! Every value here is **read off the shipped function, not guessed** — the
+//! extraction in `cpp/extracted/flasher_td/` was compiled and asked, and the
+//! differential harness (`cpp/harness/flasher_td_diff.cpp`) drives the same
+//! sequences through the C++ and this translation to prove they answer alike.
 //!
 //! **Constant sweep:** this test asserts the Tiberian Dawn constants directly.
 //! `HOUSE_COUNT` is the count of `DEFINES.H`'s `HousesType` enumerators and is
