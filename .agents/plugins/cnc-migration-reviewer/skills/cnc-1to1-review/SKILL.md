@@ -43,6 +43,9 @@ cargo build --manifest-path rust/Cargo.toml --release -p <crate>
 
 ### Verify `generated.rs` Reproducibility (when `cpp2rust` is present)
 
+Regen also overwrites extracted C++: the regen script runs the prepare script, which rewrites cpp/extracted sources in place. Restoring generated.rs alone does not recover those edits.
+Run regen in an isolated copy or worktree containing the changes under review, never in a checkout with uncommitted edits to lose. If in-place is unavoidable, snapshot the extracted directory alongside generated.rs and restore both afterwards.
+
 ```bash
 cp rust/<crate>/src/generated.rs /tmp/orig_generated.rs
 bash tools/regen_<mod>.sh
@@ -58,7 +61,7 @@ Find the exact `clang++` command for `<mod>` in `cpp/harness/run.sh`:
 rg -n "<mod>_diff" cpp/harness/run.sh -A 5 -B 2
 ```
 
-Run that exact `clang++` command (outputting to `/tmp/cnc_<mod>_diff`) and execute `/tmp/cnc_<mod>_diff`, confirming `0 failures`.
+First run any preparation commands in run.sh immediately preceding the module compile (e.g. prepare_hsv_reference.sh creates /tmp/patched_hsv.cpp). Then run the exact clang++ command and execute the binary, confirming 0 failures.
 
 ### Full Workspace CI Gate
 

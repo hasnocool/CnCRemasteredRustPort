@@ -85,7 +85,8 @@ Run per-crate (and workspace-wide when appropriate):
 
 ### B. Regeneration Reproducibility Check
 If `/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust` (or `CPP2RUST`) is available:
-- Snapshot `rust/cnc_<mod>/src/generated.rs` to `/tmp/`, run `bash tools/regen_<mod>.sh`, and `diff` the output against the checked-in `generated.rs` to verify byte-for-byte reproducibility (then restore the original file if needed so the working tree is untouched).
+- Run regen only in an isolated copy or worktree containing the changes under review.
+- Regen rewrites extracted C++ in place via prepare scripts; restoring generated.rs alone loses edits. Snapshot the extracted directory too if in-place is unavoidable.
 
 ### C. C++ Differential Harness Build & Execution
 1. Look up the module's exact `clang++` build line in `cpp/harness/run.sh` (note exact `-std=`, `-D...`, `-fms-extensions`, `-I...`, `-isystem cpp/win32shim`, extracted `.cpp` files, and `rust/target/release/libcnc_<mod>.a`).
