@@ -367,8 +367,8 @@ pub unsafe fn Submit_Key(this: *mut Self, mut key: *const c_void, mut length: i3
                 'for_body: {
                     {
                         let mut ss_index: i32 = 0;
-                        'loop_: while ((ss_index) < ((((127) * (2)) + (1)) + (1))) {
-                            'for_body: {
+                        'loop__2: while ((ss_index) < ((((127) * (2)) + (1)) + (1))) {
+                            'for_body_2: {
                                 (unsafe {
                                     BlowfishEngine::Sub_Key_Encrypt(this, &mut left, &mut right)
                                 });

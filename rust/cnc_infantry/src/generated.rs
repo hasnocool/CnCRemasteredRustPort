@@ -10559,7 +10559,7 @@ unsafe fn What_Action_26(&self, object: *const ObjectClass) -> ActionType {
                                 (((cell as i32) + ((*list.postfix_inc()) as i32)) as i16);
                             {
                                 let mut i: FacingType = FacingType_FACING_N;
-                                'loop_: while ((i as i32) < (FacingType_FACING_COUNT as i32)) {
+                                'loop__2: while ((i as i32) < (FacingType_FACING_COUNT as i32)) {
                                     'for_body: {
                                         let adjcell: i16 =
                                             ((unsafe { Adjacent_Cell_107((newcell as u32), i) })
@@ -10588,7 +10588,7 @@ unsafe fn What_Action_26(&self, object: *const ObjectClass) -> ActionType {
                                             == (targzone))
                                         {
                                             found = true;
-                                            break 'loop_;
+                                            break 'loop__2;
                                         }
                                     }
                                     (unsafe {

@@ -1697,7 +1697,7 @@ pub unsafe fn Execute(this: *mut Self) {
                                 )
                             });
                         }
-                        'switch: {
+                        'switch_2: {
                             match {
                                 ((unsafe {
                                     TechnoClass::What_Am_I(&raw const (*(techno).cast_const()))
@@ -1716,7 +1716,7 @@ pub unsafe fn Execute(this: *mut Self) {
                                             )
                                         });
                                     }
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 _ => {}
                             }

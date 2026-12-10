@@ -1411,8 +1411,8 @@ pub unsafe fn PNBubble_Sort(mut arr: *mut CCPtr_TeamTypeClass_, mut count: i32) 
             'for_body: {
                 {
                     let mut j: i32 = 0;
-                    'loop_: while (((j) + (1)) < ((count) - (i))) {
-                        'for_body: {
+                    'loop__2: while (((j) + (1)) < ((count) - (i))) {
+                        'for_body_2: {
                             let mut a: *const c_char = if !((*arr.offset((j) as isize)).Ptr)
                                 .is_null()
                             {
@@ -2357,14 +2357,14 @@ pub unsafe fn Team_Members(this: *mut Self, mut house: HousesType) -> i32 {
         'loop_: while ((i) < ((*(*this).CurTeam).ClassCount)) {
             'for_body: {
                 j = 0;
-                'loop_: while ((j) < (maxclasses)) {
-                    'for_body: {
+                'loop__3: while ((j) < (maxclasses)) {
+                    'for_body_3: {
                         if (((*(*this).CurTeam).Members[(i) as usize].Class)
                             == (*teamclass.offset((j) as isize)))
                         {
                             (*teamcount.offset((j) as isize)) =
                                 (*(*this).CurTeam).Members[(i) as usize].Quantity;
-                            break 'loop_;
+                            break 'loop__3;
                         }
                     }
                     j.postfix_inc();
@@ -2412,7 +2412,7 @@ pub unsafe fn Team_Members(this: *mut Self, mut house: HousesType) -> i32 {
                         )
                     });
                     i = 0;
-                    'loop_: while ((i) < (maxclasses)) {
+                    'loop__4: while ((i) < (maxclasses)) {
                         'for_body: {
                             (unsafe {
                                 let _ptr: *const TechnoTypeClass =

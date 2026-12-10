@@ -1223,8 +1223,8 @@ pub unsafe fn Presentation(this: *mut Self) {
                 if ((total) > (hallfame[(index) as usize].score as i64)) {
                     if ((index) < ((7) - (1))) {
                         i = ((7) - (1));
-                        'loop_: while ((i) > (index)) {
-                            'for_body: {
+                        'loop__2: while ((i) > (index)) {
+                            'for_body_2: {
                                 hallfame[(i) as usize] = hallfame[((i) - (1)) as usize];
                             }
                             i.postfix_dec();
@@ -2282,8 +2282,8 @@ unsafe fn Do_Nod_Casualties_Graph(this: *mut Self) {
             'for_body: {
                 {
                     let mut q: i32 = 0;
-                    'loop_: while ((q) < (3)) {
-                        'for_body: {
+                    'loop__3: while ((q) < (3)) {
+                        'for_body_3: {
                             (unsafe { Draw_InfantryMen_99() });
                             (unsafe { Draw_Bar_Graphs_100(i, gdikilled, nodkilled, civkilled) });
                             (unsafe {
@@ -2401,7 +2401,7 @@ unsafe fn Do_Nod_Casualties_Graph(this: *mut Self) {
                 k = 0;
                 k
             };
-            'loop_: while ((i) < (15)) {
+            'loop__4: while ((i) < (15)) {
                 'for_body: {
                     if (((*InfantryMan_48_get_mut())
                         [(i) as usize]
@@ -2705,7 +2705,7 @@ unsafe fn Input_Name(
             if (unsafe { crate::check_key() }) {
                 key = (unsafe { crate::get_key() });
                 if ((index) == ((12) - (2))) {
-                    'loop_: while (unsafe { crate::check_key() }) {
+                    'loop__5: while (unsafe { crate::check_key() }) {
                         (unsafe { crate::get_key() });
                     }
                 }
@@ -2844,7 +2844,7 @@ unsafe fn Input_Name(
                                 __p
                             })
                         });
-                        'loop_: while !((*ScoreObjs_39_get_mut())[(objindex) as usize])
+                        'loop__6: while !((*ScoreObjs_39_get_mut())[(objindex) as usize])
                             .is_null()
                         {
                             (unsafe { Call_Back_Delay_86(1) });
@@ -5267,7 +5267,7 @@ pub unsafe fn Cycle_Wait_Click_91() {
                 .offset((((233) * (3)) + (2)) as isize));
             {
                 let mut i: i32 = 233;
-                'loop_: while ((i) < (237)) {
+                'loop__7: while ((i) < (237)) {
                     'for_body: {
                         (*(*crate::palette())
                             .offset((((i) * (3)) + (0)) as isize)) =
@@ -6245,8 +6245,8 @@ pub unsafe fn Multi_Score_Presentation_118() {
         'loop_: while ((i) < (8)) {
             'for_body: {
                 k = 0;
-                'loop_: while ((k) < ((4) - (1))) {
-                    'for_body: {
+                'loop__8: while ((k) < ((4) - (1))) {
+                    'for_body_4: {
                         (*crate::mplayer_score())
                             [(i) as usize]
                             .Kills[(k) as usize] =
@@ -6317,7 +6317,7 @@ pub unsafe fn Multi_Score_Presentation_118() {
                 });
                 (unsafe { Call_Back_Delay_86(6) });
                 k = 0;
-                'loop_: while ((k)
+                'loop__9: while ((k)
                     <= (if ((*crate::mplayer_cur_game())
                         < ((4) - (2)))
                     {
@@ -6326,7 +6326,7 @@ pub unsafe fn Multi_Score_Presentation_118() {
                         ((4) - (2))
                     }))
                 {
-                    'for_body: {
+                    'for_body_5: {
                         if (((*crate::mplayer_score())
                             [(i) as usize]
                             .Kills[(k) as usize])

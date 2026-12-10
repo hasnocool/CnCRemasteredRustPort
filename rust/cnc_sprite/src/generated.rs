@@ -226,15 +226,15 @@ pub unsafe fn Scale_Rotate(
                 'for_body: {
                     temp = scrpos;
                     i = 0;
-                    'loop_: while ((i) < (f_deltax)) {
-                        'for_body: {
+                    'loop__2: while ((i) < (f_deltax)) {
+                        'for_body_2: {
                             pixel = (*(*bmp).Data.offset((pixpos) as isize));
                             if (pixel != 0) {
                                 (*(unsafe { GraphicBufferClass::Get_Buffer(this) })
                                     .offset((scrpos) as isize)) = pixel;
                             }
                             pxerror += (*bmp).Width;
-                            'loop_: while ((pxerror) > (f_deltax)) {
+                            'loop__3: while ((pxerror) > (f_deltax)) {
                                 pixpos.postfix_inc();
                                 pxerror -= f_deltax;
                             }
@@ -254,7 +254,7 @@ pub unsafe fn Scale_Rotate(
                     pxerror = 0;
                     pixpos -= (((*bmp).Width) - (1));
                     pyerror += (*bmp).Height;
-                    'loop_: while ((pyerror) > (s_deltay)) {
+                    'loop__4: while ((pyerror) > (s_deltay)) {
                         pixpos += (*bmp).Width;
                         pyerror -= s_deltay;
                     }
@@ -275,15 +275,15 @@ pub unsafe fn Scale_Rotate(
                 'for_body: {
                     temp = scrpos;
                     i = 0;
-                    'loop_: while ((i) < (f_deltay)) {
-                        'for_body: {
+                    'loop__5: while ((i) < (f_deltay)) {
+                        'for_body_3: {
                             pixel = (*(*bmp).Data.offset((pixpos) as isize));
                             if (pixel != 0) {
                                 (*(unsafe { GraphicBufferClass::Get_Buffer(this) })
                                     .offset((scrpos) as isize)) = pixel;
                             }
                             pxerror += (*bmp).Width;
-                            'loop_: while ((pxerror) > (f_deltay)) {
+                            'loop__6: while ((pxerror) > (f_deltay)) {
                                 pixpos.postfix_inc();
                                 pxerror -= f_deltay;
                             }
@@ -303,7 +303,7 @@ pub unsafe fn Scale_Rotate(
                     pxerror = 0;
                     pixpos -= (((*bmp).Width) - (1));
                     pyerror += (*bmp).Height;
-                    'loop_: while ((pyerror) > (s_deltax)) {
+                    'loop__7: while ((pyerror) > (s_deltax)) {
                         pixpos += (*bmp).Width;
                         pyerror -= s_deltax;
                     }

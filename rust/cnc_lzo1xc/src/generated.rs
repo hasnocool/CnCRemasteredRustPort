@@ -124,7 +124,7 @@ pub unsafe fn do_compress_0(
                             } else {
                                 let mut tt: u32 = (t).wrapping_sub(18_u32);
                                 (*op.postfix_inc()) = 0_u8;
-                                'loop_: while ((tt) > (255_u32)) {
+                                'loop__2: while ((tt) > (255_u32)) {
                                     tt = (tt).wrapping_sub(255_u32);
                                     (*op.postfix_inc()) = 0_u8;
                                 }
@@ -133,7 +133,7 @@ pub unsafe fn do_compress_0(
                             }
                         }
                         let mut __do_while = true;
-                        'loop_: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
+                        'loop__3: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
                             __do_while = false;
                             (*op.postfix_inc()) = (*ii.postfix_inc());
                         }
@@ -184,7 +184,7 @@ pub unsafe fn do_compress_0(
                     } else {
                         let mut end: *const u8 = std::ptr::null();
                         end = in_end;
-                        'loop_: while ((ip) < (end)) && (((*m_pos) as i32) == ((*ip) as i32)) {
+                        'loop__4: while ((ip) < (end)) && (((*m_pos) as i32) == ((*ip) as i32)) {
                             m_pos.postfix_inc();
                             ip.postfix_inc();
                         }
@@ -223,7 +223,7 @@ pub unsafe fn do_compress_0(
                     break 'switch;
                 }
                 __v if __v == (anon_1_S_M3_M4_LEN as i32) => {
-                    'loop_: while ((m_len) > (255_u32)) {
+                    'loop__5: while ((m_len) > (255_u32)) {
                         m_len = (m_len).wrapping_sub(255_u32);
                         (*op.postfix_inc()) = 0_u8;
                     }

@@ -524,8 +524,8 @@ impl TriggerHeap {
                     if (((*this).Pointers[(i) as usize] as *mut c_void) == (pointer)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while ((j) < (((*this).ActiveCount) - (1))) {
-                                'for_body: {
+                            'loop__2: while ((j) < (((*this).ActiveCount) - (1))) {
+                                'for_body_2: {
                                     (*this).Pointers[(j) as usize] =
                                         (*this).Pointers[((j) + (1)) as usize];
                                 }
@@ -698,8 +698,8 @@ impl TriggerList {
                     if (((*this).Items[(i) as usize]) == (trigger)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while ((j) < (((*this).ActiveCount) - (1))) {
-                                'for_body: {
+                            'loop__3: while ((j) < (((*this).ActiveCount) - (1))) {
+                                'for_body_3: {
                                     (*this).Items[(j) as usize] =
                                         (*this).Items[((j) + (1)) as usize];
                                 }
@@ -991,7 +991,7 @@ pub unsafe fn Spring_4(
                     break 'switch;
                 }
                 __v if __v == (TriggerClass_ActionType_ACTION_WINLOSE as i32) => {
-                    'switch: {
+                    'switch_2: {
                         match { (event as i32) } {
                             __v if __v == (EventType_EVENT_DESTROYED as i32) => {
                                 if (!((*(*std::cell::LazyCell::force_mut(
@@ -1014,7 +1014,7 @@ pub unsafe fn Spring_4(
                                     });
                                 }
                                 success = true;
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (EventType_EVENT_PLAYER_ENTERED as i32) => {
                                 if !((*(*std::cell::LazyCell::force_mut(
@@ -1032,11 +1032,11 @@ pub unsafe fn Spring_4(
                                     });
                                 }
                                 success = true;
-                                break 'switch;
+                                break 'switch_2;
                             }
                             _ => {
                                 success = false;
-                                break 'switch;
+                                break 'switch_2;
                             }
                         }
                     };

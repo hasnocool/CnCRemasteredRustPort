@@ -36,7 +36,7 @@ pub unsafe fn lzo1x_decompress_0(
                         }
                         if ((t) == (0_u32)) {
                             t = 15_u32;
-                            'loop_: while (((*ip) as i32) == (0)) {
+                            'loop__2: while (((*ip) as i32) == (0)) {
                                 {
                                     t = (t).wrapping_add(255_u32);
                                     ip.postfix_inc()
@@ -53,7 +53,7 @@ pub unsafe fn lzo1x_decompress_0(
                 }
                 __v if __v == (anon_1_S_FIRST_LITERAL_RUN as i32) => {
                     let mut __do_while = true;
-                    'loop_: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
+                    'loop__3: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
                         __do_while = false;
                         (*op.postfix_inc()) = (*ip.postfix_inc());
                     }
@@ -102,7 +102,7 @@ pub unsafe fn lzo1x_decompress_0(
                         t &= 31_u32;
                         if ((t) == (0_u32)) {
                             t = 31_u32;
-                            'loop_: while (((*ip) as i32) == (0)) {
+                            'loop__4: while (((*ip) as i32) == (0)) {
                                 {
                                     t = (t).wrapping_add(255_u32);
                                     ip.postfix_inc()
@@ -121,7 +121,7 @@ pub unsafe fn lzo1x_decompress_0(
                         t &= 7_u32;
                         if ((t) == (0_u32)) {
                             t = 7_u32;
-                            'loop_: while (((*ip) as i32) == (0)) {
+                            'loop__5: while (((*ip) as i32) == (0)) {
                                 {
                                     t = (t).wrapping_add(255_u32);
                                     ip.postfix_inc()
@@ -142,7 +142,7 @@ pub unsafe fn lzo1x_decompress_0(
                     (*op.postfix_inc()) = (*m_pos.postfix_inc());
                     (*op.postfix_inc()) = (*m_pos.postfix_inc());
                     let mut __do_while = true;
-                    'loop_: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
+                    'loop__6: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
                         __do_while = false;
                         (*op.postfix_inc()) = (*m_pos.postfix_inc());
                     }
@@ -156,7 +156,7 @@ pub unsafe fn lzo1x_decompress_0(
                         break 'switch;
                     }
                     let mut __do_while = true;
-                    'loop_: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
+                    'loop__7: while __do_while || (((t.prefix_dec_deref())) > (0_u32)) {
                         __do_while = false;
                         (*op.postfix_inc()) = (*ip.postfix_inc());
                     }

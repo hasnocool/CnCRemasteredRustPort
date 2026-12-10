@@ -2802,7 +2802,7 @@ pub unsafe fn Profile_FindSection_95(
             line_end
         };
         let mut e: *const c_char = line_end;
-        'loop_: while ((e) > (line))
+        'loop__2: while ((e) > (line))
             && (((((*e.offset((-1_i32) as isize)) as i32) == (('\r' as c_char) as i32))
                 || (((*e.offset((-1_i32) as isize)) as i32) == ((' ' as c_char) as i32)))
                 || (((*e.offset((-1_i32) as isize)) as i32) == (('\t' as c_char) as i32)))
@@ -2810,7 +2810,7 @@ pub unsafe fn Profile_FindSection_95(
             e.postfix_dec();
         }
         let mut s: *const c_char = line;
-        'loop_: while ((s) < (e))
+        'loop__3: while ((s) < (e))
             && ((((*s) as i32) == ((' ' as c_char) as i32))
                 || (((*s) as i32) == (('\t' as c_char) as i32)))
         {
@@ -2818,7 +2818,7 @@ pub unsafe fn Profile_FindSection_95(
         }
         if ((s) < (e)) && (((*s) as i32) == (('[' as c_char) as i32)) {
             let mut close: *const c_char = s.offset((1) as isize);
-            'loop_: while ((close) < (e)) && (((*close) as i32) != ((']' as c_char) as i32)) {
+            'loop__4: while ((close) < (e)) && (((*close) as i32) != ((']' as c_char) as i32)) {
                 close.postfix_inc();
             }
             if in_section {
@@ -2933,11 +2933,11 @@ pub unsafe fn WWGetPrivateProfileString_98(
             let mut eq: *const c_char = std::ptr::null();
             {
                 let mut q: *const c_char = p;
-                'loop_: while ((q) < (line_end)) {
+                'loop__5: while ((q) < (line_end)) {
                     'for_body: {
                         if (((*q) as i32) == (('=' as c_char) as i32)) {
                             eq = q;
-                            break 'loop_;
+                            break 'loop__5;
                         }
                     }
                     q.postfix_inc();
@@ -2945,7 +2945,7 @@ pub unsafe fn WWGetPrivateProfileString_98(
             }
             if (!(eq).is_null()) && ((eq) > (p)) {
                 let mut ke: *const c_char = eq;
-                'loop_: while ((ke) > (p))
+                'loop__6: while ((ke) > (p))
                     && (((((*ke.offset((-1_i32) as isize)) as i32)
                         == ((' ' as c_char) as i32))
                         || (((*ke.offset((-1_i32) as isize)) as i32)
@@ -3008,11 +3008,11 @@ pub unsafe fn WWGetPrivateProfileString_98(
             let mut eq: *const c_char = std::ptr::null();
             {
                 let mut q: *const c_char = p;
-                'loop_: while ((q) < (line_end)) {
+                'loop__7: while ((q) < (line_end)) {
                     'for_body: {
                         if (((*q) as i32) == (('=' as c_char) as i32)) {
                             eq = q;
-                            break 'loop_;
+                            break 'loop__7;
                         }
                     }
                     q.postfix_inc();
@@ -3020,7 +3020,7 @@ pub unsafe fn WWGetPrivateProfileString_98(
             }
             if !(eq).is_null() {
                 let mut ke: *const c_char = eq;
-                'loop_: while ((ke) > (p))
+                'loop__8: while ((ke) > (p))
                     && ((((*ke.offset((-1_i32) as isize)) as i32)
                         == ((' ' as c_char) as i32))
                         || (((*ke.offset((-1_i32) as isize)) as i32)
@@ -3034,14 +3034,14 @@ pub unsafe fn WWGetPrivateProfileString_98(
                     && ((unsafe { strncasecmp_96(p, entry, elen) }) == (0))
                 {
                     let mut vs: *const c_char = eq.offset((1) as isize);
-                    'loop_: while ((vs) < (line_end))
+                    'loop__9: while ((vs) < (line_end))
                         && ((((*vs) as i32) == ((' ' as c_char) as i32))
                             || (((*vs) as i32) == (('\t' as c_char) as i32)))
                     {
                         vs.postfix_inc();
                     }
                     let mut ve: *const c_char = line_end;
-                    'loop_: while ((ve) > (vs))
+                    'loop__10: while ((ve) > (vs))
                         && (((((*ve.offset((-1_i32) as isize)) as i32)
                             == (('\r' as c_char) as i32))
                             || (((*ve.offset((-1_i32) as isize)) as i32)
@@ -3169,11 +3169,11 @@ pub unsafe fn WWWritePrivateProfileString_101(
             let mut eq: *const c_char = std::ptr::null();
             {
                 let mut q: *const c_char = p;
-                'loop_: while ((q) < (line_end)) {
+                'loop__11: while ((q) < (line_end)) {
                     'for_body: {
                         if (((*q) as i32) == (('=' as c_char) as i32)) {
                             eq = q;
-                            break 'loop_;
+                            break 'loop__11;
                         }
                     }
                     q.postfix_inc();
@@ -3181,7 +3181,7 @@ pub unsafe fn WWWritePrivateProfileString_101(
             }
             if !(eq).is_null() {
                 let mut ke: *const c_char = eq;
-                'loop_: while ((ke) > (p))
+                'loop__12: while ((ke) > (p))
                     && ((((*ke.offset((-1_i32) as isize)) as i32)
                         == ((' ' as c_char) as i32))
                         || (((*ke.offset((-1_i32) as isize)) as i32)
@@ -3546,7 +3546,7 @@ pub unsafe fn DLL_Startup_107(mut command_line_in: *const c_char) -> i32 {
     {
         __do_while = false;
         let mut __do_while = true;
-        'loop_: while __do_while || ((command_char as i32) == ((' ' as c_char) as i32)) {
+        'loop__13: while __do_while || ((command_char as i32) == ((' ' as c_char) as i32)) {
             __do_while = false;
             command_char = (*(command_line
                 .as_mut_ptr()
@@ -3559,7 +3559,7 @@ pub unsafe fn DLL_Startup_107(mut command_line_in: *const c_char) -> i32 {
                 .offset(-((1) as isize));
             let mut in_quotes: bool = false;
             let mut __do_while = true;
-            'loop_: while __do_while
+            'loop__14: while __do_while
                 || ((((in_quotes) || ((command_char as i32) != ((' ' as c_char) as i32)))
                     && ((command_char as i32) != (0)))
                     && ((command_char as i32) != (13)))

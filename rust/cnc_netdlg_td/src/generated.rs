@@ -1102,8 +1102,8 @@ pub unsafe fn Remove_Item(this: *mut Self, mut text: *const c_char) {
                     if (((*this).Items[(i) as usize]) == (text)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1)) < ((*this).ItemCount)) {
-                                'for_body: {
+                            'loop__2: while (((j) + (1)) < ((*this).ItemCount)) {
+                                'for_body_2: {
                                     (*this).Items[(j) as usize] =
                                         (*this).Items[((j) + (1)) as usize];
                                 }
@@ -6708,10 +6708,10 @@ pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
                 (*housep).IsHuman = (false as u32);
                 (*housep).IsStarted = (true as u32);
                 j = i;
-                'loop_: while ((j)
+                'loop__3: while ((j)
                     < ((*MPlayerCount_56_get_mut()) - (1)))
                 {
-                    'for_body: {
+                    'for_body_3: {
                         (*MPlayerID_54_get_mut())
                             [(j) as usize] =
                             (*MPlayerID_54_get_mut())
@@ -7319,7 +7319,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
             }
             if ((display as i32) >= (RedrawType_REDRAW_COLORS as i32)) {
                 i = 0;
-                'loop_: while ((i) < (6)) {
+                'loop__4: while ((i) < (6)) {
                     'for_body: {
                         (unsafe {
                             let _sx: i32 = ((cbox_x[(i) as usize]) + (1));
@@ -7861,7 +7861,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         };
                     }
                     i = 0;
-                    'loop_: while ((i)
+                    'loop__5: while ((i)
                         < (unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Count(
                                 &raw const (*Players_81_get_mut()),
@@ -7944,7 +7944,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         )
                     });
                 }
-                'loop_: while ((unsafe {
+                'loop__6: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
                         &raw mut (*Ipx_29_get_mut()),
                     )
@@ -7985,7 +7985,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 }
                 found = 0;
                 i = 0;
-                'loop_: while ((i)
+                'loop__7: while ((i)
                     < (unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Count(
                             &raw const (*Games_80_get_mut()),
@@ -8022,7 +8022,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                 })
                             };
                             display = RedrawType_REDRAW_ALL;
-                            break 'loop_;
+                            break 'loop__7;
                         }
                     }
                     i.postfix_inc();
@@ -8141,7 +8141,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                     (message_length as i64),
                                 )
                             }) & (65535_i64)) as u16);
-                            'loop_: while ((sent_so_far) < (message_length)) {
+                            'loop__8: while ((sent_so_far) < (message_length)) {
                                 (*GPacket_47_get_mut())
                                     .Command = NetCommandType_NET_MESSAGE;
                                 (unsafe {
@@ -8188,7 +8188,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                         .Message
                                         .Buf
                                         .as_mut_ptr();
-                                'loop_: while (((((28) - (5)) as i64) - (actual_message_size))
+                                'loop__9: while (((((28) - (5)) as i64) - (actual_message_size))
                                     < (10_i64))
                                     && (((*the_string.offset((actual_message_size) as isize))
                                         as i32)
@@ -8201,7 +8201,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                 {
                                     {
                                         let mut i: i32 = 0;
-                                        'loop_: while ((i as i64)
+                                        'loop__10: while ((i as i64)
                                             < ((((28) - (5)) as i64) - (actual_message_size)))
                                         {
                                             'for_body: {
@@ -8258,7 +8258,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                 }) as u32);
                                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
                                     i = 1;
-                                    'loop_: while ((i)
+                                    'loop__11: while ((i)
                                         < (unsafe {
                                             DynamicVectorClass_NodeNameType_ptr_::Count(
                                                 &raw const (*Players_81_get_mut()),
@@ -8305,7 +8305,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                     });
                                 } else {
                                     i = 0;
-                                    'loop_: while ((i)
+                                    'loop__12: while ((i)
                                         < (unsafe {
                                             DynamicVectorClass_NodeNameType_ptr_::Count(
                                                 &raw const (*Players_81_get_mut()),
@@ -8511,7 +8511,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
             )
         });
         i = 0;
-        'loop_: while ((i)
+        'loop__13: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
                     &raw const (*Games_80_get_mut()),
@@ -8652,7 +8652,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 )
             });
             i = 0;
-            'loop_: while ((i)
+            'loop__14: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
                         &raw const (*Players_81_get_mut()),
@@ -8845,10 +8845,10 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     min_index = 0;
                     min_id = 255_u8;
                     j = 0;
-                    'loop_: while ((j)
+                    'loop__15: while ((j)
                         < (*MPlayerCount_56_get_mut()))
                     {
-                        'for_body: {
+                        'for_body_4: {
                             if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
                                 min_id = tmp_id[(j) as usize];
                                 min_index = j;
@@ -11330,7 +11330,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         60_u64,
                     )
                 }) as i32);
-                'loop_: while (((unsafe {
+                'loop__16: while (((unsafe {
                     TimerClass::Time(
                         &raw mut (*TickCount_17_get_mut()),
                     )
@@ -11437,7 +11437,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         std::ptr::null_mut(),
                     )
                 });
-                'loop_: while ((unsafe {
+                'loop__17: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
                         &raw mut (*Ipx_29_get_mut()),
                     )
@@ -11474,7 +11474,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         )
                     });
                 }
-                'loop_: while ((unsafe {
+                'loop__18: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
                         &raw mut (*Ipx_29_get_mut()),
                     )
@@ -11486,7 +11486,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     }) != (0))
                 {}
                 i = 0;
-                'loop_: while ((i)
+                'loop__19: while ((i)
                     < (unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Count(
                             &raw const (*Players_81_get_mut()),
@@ -11518,7 +11518,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     }
                     i.postfix_inc();
                 }
-                'loop_: while ((unsafe {
+                'loop__20: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
                         &raw mut (*Ipx_29_get_mut()),
                     )
@@ -11629,7 +11629,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                             (message_length as i64),
                         )
                     }) & (65535_i64)) as u16);
-                    'loop_: while ((sent_so_far) < (message_length)) {
+                    'loop__21: while ((sent_so_far) < (message_length)) {
                         {
                             let mut byte_0 = ((&raw mut (*GPacket_47_get_mut()) as *mut GlobalPacketType)
                                 as *mut c_void)
@@ -11687,7 +11687,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                             .Message
                             .Buf
                             .as_mut_ptr();
-                        'loop_: while (((((28) - (5)) as i64) - (actual_message_size)) < (10_i64))
+                        'loop__22: while (((((28) - (5)) as i64) - (actual_message_size)) < (10_i64))
                             && (((*the_string.offset((actual_message_size) as isize)) as i32)
                                 != ((' ' as c_char) as i32))
                         {
@@ -11698,7 +11698,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         {
                             {
                                 let mut i: i32 = 0;
-                                'loop_: while ((i as i64)
+                                'loop__23: while ((i as i64)
                                     < ((((28) - (5)) as i64) - (actual_message_size)))
                                 {
                                     'for_body: {
@@ -11752,7 +11752,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                             )
                         }) as u32);
                         i = 0;
-                        'loop_: while ((i)
+                        'loop__24: while ((i)
                             < (unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::Count(
                                     &raw const (*Players_81_get_mut()),
@@ -11857,7 +11857,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
         }
         if (transmit != 0) {
             i = 0;
-            'loop_: while ((i)
+            'loop__25: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
                         &raw const (*Players_81_get_mut()),
@@ -11982,7 +11982,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
             (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_PING;
             i = 0;
-            'loop_: while ((i)
+            'loop__26: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
                         &raw const (*Players_81_get_mut()),
@@ -12094,7 +12094,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         .Address) as *mut IPXAddressClass),
                     )
                 });
-                'loop_: while ((unsafe {
+                'loop__27: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
                         &raw mut (*Ipx_29_get_mut()),
                     )
@@ -12172,10 +12172,10 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 min_index = 0;
                 min_id = 255_u8;
                 j = 0;
-                'loop_: while ((j)
+                'loop__28: while ((j)
                     < (*MPlayerCount_56_get_mut()))
                 {
-                    'for_body: {
+                    'for_body_5: {
                         if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
                             min_id = tmp_id[(j) as usize];
                             min_index = j;
@@ -13434,7 +13434,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                             std::ptr::null_mut(),
                         )
                     });
-                    'loop_: while ((unsafe {
+                    'loop__29: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
                             &raw mut (*Ipx_29_get_mut()),
                         )
@@ -13445,7 +13445,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                             )
                         }) != (0))
                     {}
-                    'loop_: while ((unsafe {
+                    'loop__30: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
                             &raw mut (*Ipx_29_get_mut()),
                         )
@@ -13457,7 +13457,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                         }) != (0))
                     {}
                     i = 0;
-                    'loop_: while ((i)
+                    'loop__31: while ((i)
                         < (unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Count(
                                 &raw const (*Players_81_get_mut()),
@@ -13491,7 +13491,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                         }
                         i.postfix_inc();
                     }
-                    'loop_: while ((unsafe {
+                    'loop__32: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
                             &raw mut (*Ipx_29_get_mut()),
                         )
@@ -13554,7 +13554,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                                 120_u64,
                             )
                         }) as i32);
-                        'loop_: while (((unsafe {
+                        'loop__33: while (((unsafe {
                             TimerClass::Time(
                                 &raw mut (*TickCount_17_get_mut()),
                             )
@@ -13613,7 +13613,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
         }
         if (transmit != 0) {
             i = 0;
-            'loop_: while ((i)
+            'loop__34: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
                         &raw const (*Players_81_get_mut()),
@@ -13734,7 +13734,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
             (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_PING;
             i = 0;
-            'loop_: while ((i)
+            'loop__35: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
                         &raw const (*Players_81_get_mut()),
@@ -13863,7 +13863,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                         .Address) as *mut IPXAddressClass),
                     )
                 });
-                'loop_: while ((unsafe {
+                'loop__36: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
                         &raw mut (*Ipx_29_get_mut()),
                     )
@@ -13941,10 +13941,10 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                 min_index = 0;
                 min_id = 255_u8;
                 j = 0;
-                'loop_: while ((j)
+                'loop__37: while ((j)
                     < (*MPlayerCount_56_get_mut()))
                 {
-                    'for_body: {
+                    'for_body_6: {
                         if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
                             min_id = tmp_id[(j) as usize];
                             min_index = j;
@@ -14346,7 +14346,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                             }
                         };
                         i = 0;
-                        'loop_: while ((i)
+                        'loop__38: while ((i)
                             < (unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::Count(
                                     &raw const (*Players_81_get_mut()),
@@ -14425,7 +14425,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                             )
                         });
                     }
-                    'loop_: while ((unsafe {
+                    'loop__39: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
                             &raw mut (*Ipx_29_get_mut()),
                         )
@@ -14648,7 +14648,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
             )
         });
         i = 0;
-        'loop_: while ((i)
+        'loop__40: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
                     &raw const (*Games_80_get_mut()),
@@ -14784,7 +14784,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                 )
             });
             i = 0;
-            'loop_: while ((i)
+            'loop__41: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
                         &raw const (*Players_81_get_mut()),
@@ -14972,10 +14972,10 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                     min_index = 0;
                     min_id = 255_u8;
                     j = 0;
-                    'loop_: while ((j)
+                    'loop__42: while ((j)
                         < (*MPlayerCount_56_get_mut()))
                     {
-                        'for_body: {
+                        'for_body_7: {
                             if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
                                 min_id = tmp_id[(j) as usize];
                                 min_index = j;

@@ -3021,7 +3021,7 @@ pub unsafe fn Read_PCX_File_89(
         'loop_: while ((j) < (height)) {
             'for_body: {
                 i = 0;
-                'loop_: while ((i) < (width)) {
+                'loop__2: while ((i) < (width)) {
                     rle = ((*file_ptr.postfix_inc()) as u32);
                     if ((file_ptr) >= (pool.as_mut_ptr().add(2048))) {
                         (unsafe {

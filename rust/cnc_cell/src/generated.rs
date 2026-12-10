@@ -8369,8 +8369,8 @@ pub unsafe fn Wall_Update(this: *mut Self) {
                         let mut icon: i32 = 0;
                         {
                             let mut i: u32 = 0_u32;
-                            'loop_: while ((i) < (4_u32)) {
-                                'for_body: {
+                            'loop__2: while ((i) < (4_u32)) {
+                                'for_body_2: {
                                     let mut adjcell: *mut CellClass = (unsafe {
                                         CellClass::Adjacent_Cell_15(
                                             &raw mut (*newcell),
@@ -9095,8 +9095,8 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                             {
                                                 let mut j: i32 = 0_i32;
                                                 j = 0;
-                                                'loop_: while ((j) < (UnitType_UNIT_COUNT as i32)) {
-                                                    'for_body: {
+                                                'loop__3: while ((j) < (UnitType_UNIT_COUNT as i32)) {
+                                                    'for_body_3: {
                                                         ucount += (unsafe {
                                                             HouseClass::QuantityU(
                                                                 &raw const (*(hptr).cast_const()),
@@ -9107,10 +9107,10 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                                     j.postfix_inc();
                                                 }
                                                 j = 0;
-                                                'loop_: while ((j)
+                                                'loop__4: while ((j)
                                                     < (InfantryType_INFANTRY_COUNT as i32))
                                                 {
-                                                    'for_body: {
+                                                    'for_body_4: {
                                                         ucount += (unsafe {
                                                             HouseClass::QuantityI(
                                                                 &raw const (*(hptr).cast_const()),
@@ -9121,10 +9121,10 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                                     j.postfix_inc();
                                                 }
                                                 j = 0;
-                                                'loop_: while ((j)
+                                                'loop__5: while ((j)
                                                     < (AircraftType_AIRCRAFT_COUNT as i32))
                                                 {
-                                                    'for_body: {
+                                                    'for_body_5: {
                                                         ucount += (unsafe {
                                                             HouseClass::QuantityA(
                                                                 &raw const (*(hptr).cast_const()),
@@ -9135,10 +9135,10 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                                     j.postfix_inc();
                                                 }
                                                 j = 0;
-                                                'loop_: while ((j)
+                                                'loop__6: while ((j)
                                                     < (VesselType_VESSEL_COUNT as i32))
                                                 {
-                                                    'for_body: {
+                                                    'for_body_6: {
                                                         ucount += (unsafe {
                                                             HouseClass::QuantityV(
                                                                 &raw const (*(hptr).cast_const()),
@@ -9150,10 +9150,10 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                                 }
                                                 let mut bcount: i32 = 0;
                                                 j = 0;
-                                                'loop_: while ((j)
+                                                'loop__7: while ((j)
                                                     < (StructType_STRUCT_COUNT as i32))
                                                 {
-                                                    'for_body: {
+                                                    'for_body_7: {
                                                         bcount += (unsafe {
                                                             HouseClass::QuantityB(
                                                                 &raw const (*(hptr).cast_const()),

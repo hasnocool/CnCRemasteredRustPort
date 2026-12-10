@@ -2796,8 +2796,8 @@ pub unsafe fn XMP_Rabin_Miller_Test_78(
                 }
                 let mut j: i32 = 0_i32;
                 j = 1;
-                'loop_: while ((j) < (a as i32)) {
-                    'for_body: {
+                'loop__2: while ((j) < (a as i32)) {
+                    'for_body_2: {
                         let mut t2: [u32; 64] = [0_u32; 64];
                         (unsafe {
                             xmp_exponent_mod_22(
@@ -2816,7 +2816,7 @@ pub unsafe fn XMP_Rabin_Miller_Test_78(
                             )
                         }) == (0))
                         {
-                            break 'loop_;
+                            break 'loop__2;
                         }
                         if (unsafe {
                             XMP_Test_Eq_Int_5((z.as_mut_ptr()).cast_const(), 1, precision)
@@ -3478,8 +3478,8 @@ pub unsafe fn Submit_Key(this: *mut Self, mut key: *const c_void, mut length: i3
                 'for_body: {
                     {
                         let mut ss_index: i32 = 0;
-                        'loop_: while ((ss_index) < ((((127) * (2)) + (1)) + (1))) {
-                            'for_body: {
+                        'loop__3: while ((ss_index) < ((((127) * (2)) + (1)) + (1))) {
+                            'for_body_3: {
                                 (unsafe {
                                     BlowfishEngine::Sub_Key_Encrypt(this, &mut left, &mut right)
                                 });

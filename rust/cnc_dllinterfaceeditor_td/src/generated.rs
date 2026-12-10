@@ -3848,8 +3848,8 @@ pub unsafe fn CNC_Editor_Get_Cell_Texture_Buffer_109(
                             out_buffer.offset((((y) * (*out_width)) * (COLOR_SIZE)) as isize);
                         {
                             let mut x: i32 = 0;
-                            'loop_: while ((x) < (*out_width)) {
-                                'for_body: {
+                            'loop__2: while ((x) < (*out_width)) {
+                                'for_body_2: {
                                     let mut pallete_index_ptr: *mut u8 =
                                         scanline_ptr.offset((x) as isize);
                                     let mut out_buffer_ptr: *mut u8 =
@@ -4009,16 +4009,16 @@ pub unsafe fn CNC_Editor_Get_Scenario_Names_111(
             'for_body: {
                 {
                     let mut scenario_index: i32 = min_scenario_index;
-                    'loop_: while ((scenario_index) <= (max_scenario_index)) {
-                        'for_body: {
+                    'loop__3: while ((scenario_index) <= (max_scenario_index)) {
+                        'for_body_3: {
                             {
                                 let mut direction_index: i32 = 0;
-                                'loop_: while ((direction_index) < (direction_count)) {
-                                    'for_body: {
+                                'loop__4: while ((direction_index) < (direction_count)) {
+                                    'for_body_4: {
                                         {
                                             let mut variant_index: i32 = 0;
-                                            'loop_: while ((variant_index) < (variant_count)) {
-                                                'for_body: {
+                                            'loop__5: while ((variant_index) < (variant_count)) {
+                                                'for_body_5: {
                                                     (unsafe {
                                                         cnc_sprintf(
                                                             scenario_name.as_mut_ptr(),

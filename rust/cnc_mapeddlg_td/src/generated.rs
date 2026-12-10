@@ -325,11 +325,11 @@ pub unsafe fn Remove(this: *mut Self) {
                     {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1))
+                            'loop__2: while (((j) + (1))
                                 < ((*Triggers_23_get_mut())
                                     .Count_))
                             {
-                                'for_body: {
+                                'for_body_2: {
                                     (*Triggers_23_get_mut())
                                         .Items[(j) as usize] = (*Triggers_23_get_mut())
                                     .Items[((j) + (1)) as usize];
@@ -1008,8 +1008,8 @@ pub unsafe fn Remove_Item(this: *mut Self, mut item: *const c_char) {
                     if (((*this).Items[(i) as usize]) == (item)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1)) < ((*this).Count_)) {
-                                'for_body: {
+                            'loop__3: while (((j) + (1)) < ((*this).Count_)) {
+                                'for_body_3: {
                                     (*this).Items[(j) as usize] =
                                         (*this).Items[((j) + (1)) as usize];
                                 }
@@ -1148,8 +1148,8 @@ pub unsafe fn Remove_Item(this: *mut Self, mut item: *const c_char) {
                     if (((*this).Items[(i) as usize]) == (item)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1)) < ((*this).Count_)) {
-                                'for_body: {
+                            'loop__4: while (((j) + (1)) < ((*this).Count_)) {
+                                'for_body_4: {
                                     (*this).Items[(j) as usize] =
                                         (*this).Items[((j) + (1)) as usize];
                                 }
@@ -4381,7 +4381,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
                         )
                     });
                     index = (anon_119_D_BORD_X1 as u32);
-                    'loop_: while ((index) < (anon_119_D_BORD_X2 as u32)) {
+                    'loop__5: while ((index) < (anon_119_D_BORD_X2 as u32)) {
                         'for_body: {
                             (unsafe {
                                 GraphicViewPortClass::Put_Pixel(
@@ -4403,7 +4403,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
                         index = (index).wrapping_add((((320) / (24)) as u32));
                     }
                     index = (anon_119_D_BORD_Y1 as u32);
-                    'loop_: while ((index) < (((anon_119_D_BORD_Y2 as i32) - (8)) as u32)) {
+                    'loop__6: while ((index) < (((anon_119_D_BORD_Y2 as i32) - (8)) as u32)) {
                         'for_body: {
                             (unsafe {
                                 GraphicViewPortClass::Put_Pixel(
@@ -4568,7 +4568,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
                         )
                     });
                     cell = 0;
-                    'loop_: while ((cell) < (256)) {
+                    'loop__7: while ((cell) < (256)) {
                         'for_body: {
                             occupier = (unsafe {
                                 CellClass::Cell_Occupier(
@@ -4765,7 +4765,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
                         }
                     };
                     cell = 0;
-                    'loop_: while ((cell) < (256)) {
+                    'loop__8: while ((cell) < (256)) {
                         'for_body: {
                             occupier = (unsafe {
                                 CellClass::Cell_Occupier(
@@ -7282,7 +7282,7 @@ pub unsafe fn Import_Teams(this: *mut Self) -> i32 {
             item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..60_usize).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
             houseptr = (unsafe { strtok_133(buf.as_mut_ptr(), c",".as_ptr()) });
             i = 0;
-            'loop_: while ((i) < (9)) {
+            'loop__9: while ((i) < (9)) {
                 'for_body: {
                     (unsafe { strtok_133(std::ptr::null_mut(), c",".as_ptr()) });
                 }
@@ -7308,7 +7308,7 @@ pub unsafe fn Import_Teams(this: *mut Self) -> i32 {
             (unsafe { cnc_strcat(item, c"\t".as_ptr()) });
             classptr = (unsafe { strtok_133(std::ptr::null_mut(), c",".as_ptr()) });
             i = 0;
-            'loop_: while ((i) < (numclasses)) {
+            'loop__10: while ((i) < (numclasses)) {
                 'for_body: {
                     if (((cnc_strlen((item).cast_const()))
                         .wrapping_add(cnc_strlen((classptr).cast_const())))
@@ -7317,7 +7317,7 @@ pub unsafe fn Import_Teams(this: *mut Self) -> i32 {
                         (unsafe { cnc_strcat(item, (classptr).cast_const()) });
                         classptr = (unsafe { strtok_133(std::ptr::null_mut(), c",".as_ptr()) });
                     } else {
-                        break 'loop_;
+                        break 'loop__10;
                     }
                 }
                 i.postfix_inc();
@@ -7585,11 +7585,11 @@ pub unsafe fn WWGetPrivateProfileString(
             let mut eq: *const c_char = std::ptr::null();
             {
                 let mut q: *const c_char = p;
-                'loop_: while ((q) < (line_end)) {
+                'loop__11: while ((q) < (line_end)) {
                     'for_body: {
                         if (((*q) as i32) == (('=' as c_char) as i32)) {
                             eq = q;
-                            break 'loop_;
+                            break 'loop__11;
                         }
                     }
                     q.postfix_inc();
@@ -7597,7 +7597,7 @@ pub unsafe fn WWGetPrivateProfileString(
             }
             if !(eq).is_null() {
                 let mut ks: *const c_char = p;
-                'loop_: while ((ks) < (eq))
+                'loop__12: while ((ks) < (eq))
                     && (((((*ks) as i32) == ((' ' as c_char) as i32))
                         || (((*ks) as i32) == (('\t' as c_char) as i32)))
                         || (((*ks) as i32) == (('\r' as c_char) as i32)))
@@ -7605,7 +7605,7 @@ pub unsafe fn WWGetPrivateProfileString(
                     ks.postfix_inc();
                 }
                 let mut ke: *const c_char = eq;
-                'loop_: while ((ke) > (ks))
+                'loop__13: while ((ke) > (ks))
                     && (((((*ke.offset((-1_i32) as isize)) as i32)
                         == ((' ' as c_char) as i32))
                         || (((*ke.offset((-1_i32) as isize)) as i32)
@@ -7659,11 +7659,11 @@ pub unsafe fn WWGetPrivateProfileString(
         let mut eq: *const c_char = std::ptr::null();
         {
             let mut q: *const c_char = p;
-            'loop_: while ((q) < (line_end)) {
+            'loop__14: while ((q) < (line_end)) {
                 'for_body: {
                     if (((*q) as i32) == (('=' as c_char) as i32)) {
                         eq = q;
-                        break 'loop_;
+                        break 'loop__14;
                     }
                 }
                 q.postfix_inc();
@@ -7671,7 +7671,7 @@ pub unsafe fn WWGetPrivateProfileString(
         }
         if !(eq).is_null() {
             let mut ks: *const c_char = p;
-            'loop_: while ((ks) < (eq))
+            'loop__15: while ((ks) < (eq))
                 && (((((*ks) as i32) == ((' ' as c_char) as i32))
                     || (((*ks) as i32) == (('\t' as c_char) as i32)))
                     || (((*ks) as i32) == (('\r' as c_char) as i32)))
@@ -7679,7 +7679,7 @@ pub unsafe fn WWGetPrivateProfileString(
                 ks.postfix_inc();
             }
             let mut ke: *const c_char = eq;
-            'loop_: while ((ke) > (ks))
+            'loop__16: while ((ke) > (ks))
                 && (((((*ke.offset((-1_i32) as isize)) as i32) == ((' ' as c_char) as i32))
                     || (((*ke.offset((-1_i32) as isize)) as i32)
                         == (('\t' as c_char) as i32)))
@@ -7695,14 +7695,14 @@ pub unsafe fn WWGetPrivateProfileString(
                 && ((cnc_strncmp(ks, key, (klen as usize))) == (0))
             {
                 let mut vs: *const c_char = eq.offset((1) as isize);
-                'loop_: while ((vs) < (line_end))
+                'loop__17: while ((vs) < (line_end))
                     && ((((*vs) as i32) == ((' ' as c_char) as i32))
                         || (((*vs) as i32) == (('\t' as c_char) as i32)))
                 {
                     vs.postfix_inc();
                 }
                 let mut ve: *const c_char = line_end;
-                'loop_: while ((ve) > (vs))
+                'loop__18: while ((ve) > (vs))
                     && (((((*ve.offset((-1_i32) as isize)) as i32)
                         == ((' ' as c_char) as i32))
                         || (((*ve.offset((-1_i32) as isize)) as i32)

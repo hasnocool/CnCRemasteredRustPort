@@ -6433,7 +6433,7 @@ pub unsafe fn Read_INI(mut buffer: *mut c_char) {
                         if (cnc_strlen((buf.as_mut_ptr()).cast_const()) != 0) {
                             let mut tok: *mut c_char =
                                 (unsafe { strtok_113(buf.as_mut_ptr(), c", \t".as_ptr()) });
-                            'loop_: while !(tok).is_null() {
+                            'loop__2: while !(tok).is_null() {
                                 let mut h: HousesType =
                                     (unsafe { HouseTypeClass::From_Name((tok).cast_const()) });
                                 (unsafe { HouseClass::Make_Ally_22(&raw mut (*p), h) });
@@ -6511,8 +6511,8 @@ pub unsafe fn Write_INI(mut buffer: *mut c_char) {
                         let mut sbuffer: [c_char; 100] = [0 as c_char; 100];
                         {
                             let mut house: HousesType = HousesType_HOUSE_FIRST;
-                            'loop_: while ((house as i32) < (HousesType_HOUSE_COUNT as i32)) {
-                                'for_body: {
+                            'loop__3: while ((house as i32) < (HousesType_HOUSE_COUNT as i32)) {
+                                'for_body_2: {
                                     if (unsafe {
                                         HouseClass::Is_Ally_26(
                                             &raw const (*(p).cast_const()),
@@ -8014,9 +8014,9 @@ pub unsafe fn Suggest_New_Object(
                                     {
                                         {
                                             let mut subindex: i32 = 0;
-                                            'loop_: while ((subindex) < ((*team).ClassCount as i32))
+                                            'loop__4: while ((subindex) < ((*team).ClassCount as i32))
                                             {
-                                                'for_body: {
+                                                'for_body_3: {
                                                     if (((unsafe {
                                                         AbstractTypeClass::What_Am_I(&raw const (*((*team).Class[(subindex) as usize] as *const AbstractTypeClass)))
                                                     })
@@ -8066,9 +8066,9 @@ pub unsafe fn Suggest_New_Object(
                                     {
                                         {
                                             let mut subindex: i32 = 0;
-                                            'loop_: while ((subindex) < ((*team).ClassCount as i32))
+                                            'loop__5: while ((subindex) < ((*team).ClassCount as i32))
                                             {
-                                                'for_body: {
+                                                'for_body_4: {
                                                     if (((unsafe {
                                                         AbstractTypeClass::What_Am_I(&raw const (*((*team).Class[(subindex) as usize] as *const AbstractTypeClass)))
                                                     })
@@ -8259,9 +8259,9 @@ pub unsafe fn Suggest_New_Object(
                                     {
                                         {
                                             let mut subindex: i32 = 0;
-                                            'loop_: while ((subindex) < ((*team).ClassCount as i32))
+                                            'loop__6: while ((subindex) < ((*team).ClassCount as i32))
                                             {
-                                                'for_body: {
+                                                'for_body_5: {
                                                     if (((unsafe {
                                                         AbstractTypeClass::What_Am_I(&raw const (*((*team).Class[(subindex) as usize] as *const AbstractTypeClass)))
                                                     })
@@ -8314,9 +8314,9 @@ pub unsafe fn Suggest_New_Object(
                                     {
                                         {
                                             let mut subindex: i32 = 0;
-                                            'loop_: while ((subindex) < ((*team).ClassCount as i32))
+                                            'loop__7: while ((subindex) < ((*team).ClassCount as i32))
                                             {
-                                                'for_body: {
+                                                'for_body_6: {
                                                     if (((unsafe {
                                                         AbstractTypeClass::What_Am_I(&raw const (*((*team).Class[(subindex) as usize] as *const AbstractTypeClass)))
                                                     })
@@ -8556,8 +8556,8 @@ pub unsafe fn Flag_Attach_14(this: *mut Self, mut cell: i16, mut set_home: bool)
                                     )
                                 }) as FacingType);
                                 fcounter = FacingType_FACING_N;
-                                'loop_: while ((fcounter as i32) <= (FacingType_FACING_NW as i32)) {
-                                    'for_body: {
+                                'loop__8: while ((fcounter as i32) <= (FacingType_FACING_NW as i32)) {
+                                    'for_body_7: {
                                         newcell = (unsafe {
                                             Coord_Cell_84(
                                                 (unsafe {
@@ -8592,7 +8592,7 @@ pub unsafe fn Flag_Attach_14(this: *mut Self, mut cell: i16, mut set_home: bool)
                                         }) {
                                             dist = 32;
                                             rc = true;
-                                            break 'loop_;
+                                            break 'loop__8;
                                         }
                                         (unsafe {
                                             let _value: *mut FacingType = &mut rot;
@@ -8615,8 +8615,8 @@ pub unsafe fn Flag_Attach_14(this: *mut Self, mut cell: i16, mut set_home: bool)
                                     )
                                 }) as FacingType);
                                 fcounter = FacingType_FACING_NW;
-                                'loop_: while ((fcounter as i32) >= (FacingType_FACING_N as i32)) {
-                                    'for_body: {
+                                'loop__9: while ((fcounter as i32) >= (FacingType_FACING_N as i32)) {
+                                    'for_body_8: {
                                         newcell = (unsafe {
                                             Coord_Cell_84(
                                                 (unsafe {
@@ -8651,7 +8651,7 @@ pub unsafe fn Flag_Attach_14(this: *mut Self, mut cell: i16, mut set_home: bool)
                                         }) {
                                             dist = 32;
                                             rc = true;
-                                            break 'loop_;
+                                            break 'loop__9;
                                         }
                                         (unsafe {
                                             let _value: *mut FacingType = &mut rot;
@@ -8877,17 +8877,17 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                     break 'for_body;
                 }
                 j = 0;
-                'loop_: while ((j)
+                'loop__10: while ((j)
                     < (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMax_45)))
                 {
-                    'for_body: {
+                    'for_body_9: {
                         hptr2 = (unsafe {
                             HouseClass::As_Pointer(
                                 (((HousesType_HOUSE_MULTI1 as i32) + (j)) as HousesType),
                             )
                         });
                         if !(!(hptr2).is_null()) {
-                            break 'for_body;
+                            break 'for_body_9;
                         }
                         if (!((*hptr2).IsDefeated != 0))
                             && (!(unsafe {
@@ -8898,7 +8898,7 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                             }))
                         {
                             all_allies = 0;
-                            break 'loop_;
+                            break 'loop__10;
                         }
                     }
                     j.postfix_inc();
@@ -8924,10 +8924,10 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                 'for_body: {
                     score_index[(i) as usize] = -1_i32;
                     j = 0;
-                    'loop_: while ((j)
+                    'loop__11: while ((j)
                         < (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerNumScores_49)))
                     {
-                        'for_body: {
+                        'for_body_10: {
                             if !((unsafe {
                                 stricmp_136(
                                     ((*std::cell::LazyCell::force_mut(
@@ -8945,7 +8945,7 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                             }) != 0)
                             {
                                 score_index[(i) as usize] = j;
-                                break 'loop_;
+                                break 'loop__11;
                             }
                         }
                         j.postfix_inc();
@@ -8963,18 +8963,18 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                             max_index = 0;
                             max_count = 0;
                             j = 0;
-                            'loop_: while ((j)
+                            'loop__12: while ((j)
                                 < (*std::cell::LazyCell::force_mut(
                                     &mut *&raw mut MPlayerNumScores_49,
                                 )))
                             {
-                                'for_body: {
+                                'for_body_11: {
                                     count = 0;
                                     k = ((*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut MPlayerNumScores_49,
                                     )) - (1));
-                                    'loop_: while ((k) >= (0)) {
-                                        'for_body: {
+                                    'loop__13: while ((k) >= (0)) {
+                                        'for_body_12: {
                                             if (((*std::cell::LazyCell::force_mut(
                                                 &mut *&raw mut MPlayerScore_55,
                                             ))[(j) as usize]
@@ -8984,7 +8984,7 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                                             {
                                                 count.postfix_inc();
                                             } else {
-                                                break 'loop_;
+                                                break 'loop__13;
                                             }
                                         }
                                         k.postfix_dec();
@@ -9015,8 +9015,8 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                             cnc_strcpy(___dest, ___src)
                         });
                         j = 0;
-                        'loop_: while ((j) < (4)) {
-                            'for_body: {
+                        'loop__14: while ((j) < (4)) {
+                            'for_body_13: {
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerScore_55))
                                     [(score_index[(i) as usize]) as usize]
                                     .Kills[(j) as usize] = -1_i32;
@@ -9059,8 +9059,8 @@ pub unsafe fn MPlayer_Defeated(this: *mut Self) {
                             score_index[(i) as usize];
                     }
                     house = HousesType_HOUSE_FIRST;
-                    'loop_: while ((house as i32) < (HousesType_HOUSE_COUNT as i32)) {
-                        'for_body: {
+                    'loop__15: while ((house as i32) < (HousesType_HOUSE_COUNT as i32)) {
+                        'for_body_14: {
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerScore_55))
                                 [(score_index[(i) as usize]) as usize]
                                 .Kills[(*std::cell::LazyCell::force_mut(
@@ -9168,7 +9168,7 @@ pub unsafe fn Blowup_All(this: *mut Self) {
                         )
                     }));
                     count = 0;
-                    'loop_: while ((*(unsafe {
+                    'loop__16: while ((*(unsafe {
                         DynamicVectorClass_UnitClass_ptr_::Ptr_6(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Units_29)),
                             i,
@@ -9285,7 +9285,7 @@ pub unsafe fn Blowup_All(this: *mut Self) {
                     }));
                     count = 0;
                     (*bptr).IsSurvivorless = (true as u32);
-                    'loop_: while ((*(unsafe {
+                    'loop__17: while ((*(unsafe {
                         DynamicVectorClass_BuildingClass_ptr_::Ptr_6(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Buildings_28)),
                             i,
@@ -9351,7 +9351,7 @@ pub unsafe fn Blowup_All(this: *mut Self) {
                         )
                     }));
                     count = 0;
-                    'loop_: while ((*(unsafe {
+                    'loop__18: while ((*(unsafe {
                         DynamicVectorClass_InfantryClass_ptr_::Ptr_6(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Infantry_30)),
                             i,
@@ -10215,8 +10215,8 @@ pub unsafe fn Recalc_Center(this: *mut Self) {
                                 + (1));
                         {
                             let mut i: i32 = 0;
-                            'loop_: while ((i) < (weight)) {
-                                'for_body: {
+                            'loop__19: while ((i) < (weight)) {
+                                'for_body_15: {
                                     x += (unsafe {
                                         Coord_X_77(
                                             (unsafe { ObjectClass::Center_Coord(&raw const (*(b as *const ObjectClass))) }),
@@ -10535,8 +10535,8 @@ pub unsafe fn Expert_AI(this: *mut Self) -> i32 {
                 'for_body: {
                     let mut acted: bool = false;
                     strat = StrategyType_STRATEGY_FIRST;
-                    'loop_: while ((strat as i32) < (StrategyType_STRATEGY_COUNT as i32)) {
-                        'for_body: {
+                    'loop__20: while ((strat as i32) < (StrategyType_STRATEGY_COUNT as i32)) {
+                        'for_body_16: {
                             if ((urgency[(strat) as usize] as i32) == (u as i32)) {
                                 'switch: {
                                     match { (strat as i32) } {
@@ -11675,8 +11675,8 @@ pub unsafe fn AI_Unit(this: *mut Self) -> i32 {
                     {
                         {
                             let mut subindex: i32 = 0;
-                            'loop_: while ((subindex) < ((*team).ClassCount as i32)) {
-                                'for_body: {
+                            'loop__21: while ((subindex) < ((*team).ClassCount as i32)) {
+                                'for_body_17: {
                                     let mut memtype: *const TechnoTypeClass =
                                         (*team).Class[(subindex) as usize];
                                     if (((unsafe {
@@ -11719,8 +11719,8 @@ pub unsafe fn AI_Unit(this: *mut Self) -> i32 {
                 {
                     {
                         let mut subindex: i32 = 0;
-                        'loop_: while ((subindex) < ((*team).ClassCount as i32)) {
-                            'for_body: {
+                        'loop__22: while ((subindex) < ((*team).ClassCount as i32)) {
+                            'for_body_18: {
                                 let mut memtype: *const TechnoTypeClass =
                                     (*team).Class[(subindex) as usize];
                                 if (((unsafe {
@@ -12830,8 +12830,8 @@ pub unsafe fn Computer_Paranoid() {
                             (*hptr).IsParanoid = (true as u32);
                             {
                                 let mut house2: HousesType = HousesType_HOUSE_MULTI1;
-                                'loop_: while ((house2 as i32) < (HousesType_HOUSE_COUNT as i32)) {
-                                    'for_body: {
+                                'loop__23: while ((house2 as i32) < (HousesType_HOUSE_COUNT as i32)) {
+                                    'for_body_19: {
                                         let mut hptr2: *mut HouseClass =
                                             (unsafe { HouseClass::As_Pointer(house2) });
                                         if ((!((hptr2).is_null())) && ((*hptr2).IsActive != 0))

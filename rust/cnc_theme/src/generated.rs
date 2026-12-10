@@ -148,7 +148,7 @@ pub unsafe fn CNC_strstr_12(
     'loop_: while ((*text) != 0) {
         let mut a: *const c_char = text;
         let mut b: *const c_char = sub;
-        'loop_: while (((*a) != 0) && ((*b) != 0)) && (((*a) as i32) == ((*b) as i32)) {
+        'loop__2: while (((*a) != 0) && ((*b) != 0)) && (((*a) as i32) == ((*b) as i32)) {
             a.postfix_inc();
             b.postfix_inc();
         }

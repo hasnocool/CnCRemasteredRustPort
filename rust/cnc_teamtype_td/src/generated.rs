@@ -663,8 +663,8 @@ pub unsafe fn Write_INI(mut buffer: *mut c_char, mut refresh: bool) {
                     )
                 });
                 i = 0;
-                'loop_: while ((i) < ((*team).ClassCount as i32)) {
-                    'for_body: {
+                'loop__2: while ((i) < ((*team).ClassCount as i32)) {
+                    'for_body_2: {
                         (unsafe {
                             cnc_sprintf(
                                 buf.as_mut_ptr().offset(
@@ -689,8 +689,8 @@ pub unsafe fn Write_INI(mut buffer: *mut c_char, mut refresh: bool) {
                     )
                 });
                 i = 0;
-                'loop_: while ((i) < ((*team).MissionCount)) {
-                    'for_body: {
+                'loop__3: while ((i) < ((*team).MissionCount)) {
+                    'for_body_3: {
                         (unsafe {
                             cnc_sprintf(
                                 buf.as_mut_ptr().offset(
@@ -810,7 +810,7 @@ pub unsafe fn Read_Old_INI(mut buffer: *mut c_char) {
             index = 0;
             p1 = (unsafe { strtok_17(std::ptr::null_mut(), c",:".as_ptr()) });
             p2 = (unsafe { strtok_17(std::ptr::null_mut(), c",:".as_ptr()) });
-            'loop_: while (!(p1).is_null()) && (!(p2).is_null()) {
+            'loop__4: while (!(p1).is_null()) && (!(p2).is_null()) {
                 otype = std::ptr::null();
                 i_id = (unsafe { InfantryTypeClass::From_Name((p1).cast_const()) });
                 if ((i_id as i32) != (InfantryType_INFANTRY_NONE as i32)) {
@@ -1074,8 +1074,8 @@ pub unsafe fn Suggested_New_Team(
                         let mut ineeded: i64 = 0_i64;
                         {
                             let mut ctype: i32 = 0;
-                            'loop_: while ((ctype) < ((*ttype).ClassCount as i32)) {
-                                'for_body: {
+                            'loop__5: while ((ctype) < ((*ttype).ClassCount as i32)) {
+                                'for_body_4: {
                                     'switch: {
                                         match {
                                             ((unsafe {

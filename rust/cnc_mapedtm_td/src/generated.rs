@@ -298,8 +298,8 @@ pub unsafe fn Remove_Item(this: *mut Self, mut item: *const c_char) {
                     if (((*this).Items[(i) as usize]) == (item)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1)) < ((*this).Count_)) {
-                                'for_body: {
+                            'loop__2: while (((j) + (1)) < ((*this).Count_)) {
+                                'for_body_2: {
                                     (*this).Items[(j) as usize] =
                                         (*this).Items[((j) + (1)) as usize];
                                 }
@@ -1658,11 +1658,11 @@ pub unsafe fn Remove(this: *mut Self) {
                             i;
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1))
+                            'loop__3: while (((j) + (1))
                                 < ((*TeamTypes_3_get_mut())
                                     .Count_))
                             {
-                                'for_body: {
+                                'for_body_3: {
                                     (*TeamTypes_3_get_mut())
                                         .Items[(j) as usize] = (*TeamTypes_3_get_mut())
                                     .Items[((j) + (1)) as usize];
@@ -2199,7 +2199,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
                 });
                 (unsafe { cnc_strcat(teamtext[(i) as usize], c"\t".as_ptr()) });
                 j = 0;
-                'loop_: while ((j)
+                'loop__4: while ((j)
                     < ((*(unsafe {
                         TeamTypesClass::Ptr(
                             &raw mut (*TeamTypes_3_get_mut()),
@@ -2208,7 +2208,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
                     }))
                     .ClassCount))
                 {
-                    'for_body: {
+                    'for_body_4: {
                         (unsafe {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
@@ -2247,7 +2247,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
                             });
                         } else {
                             (unsafe { cnc_strcat(teamtext[(i) as usize], c"...".as_ptr()) });
-                            break 'loop_;
+                            break 'loop__4;
                         }
                     }
                     j.postfix_inc();
@@ -3177,7 +3177,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                                 }
                             }
                             j = missioncount;
-                            'loop_: while ((j) > (i)) {
+                            'loop__5: while ((j) > (i)) {
                                 'for_body: {
                                     missions[(j) as usize] = missions[((j) - (1)) as usize];
                                 }
@@ -3226,7 +3226,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                                 break 'switch;
                             }
                             j = i;
-                            'loop_: while ((j) < ((missioncount) - (1))) {
+                            'loop__6: while ((j) < ((missioncount) - (1))) {
                                 'for_body: {
                                     missions[(j) as usize] = missions[((j) + (1)) as usize];
                                 }
@@ -3452,14 +3452,14 @@ pub unsafe fn Team_Members(this: *mut Self, mut house: HousesType) -> i32 {
         'loop_: while ((i) < ((*(*this).CurTeam).ClassCount)) {
             'for_body: {
                 j = 0;
-                'loop_: while ((j) < (maxclasses)) {
-                    'for_body: {
+                'loop__7: while ((j) < (maxclasses)) {
+                    'for_body_5: {
                         if (((*(*this).CurTeam).Class[(i) as usize])
                             == (*teamclass.offset((j) as isize)))
                         {
                             (*teamcount.offset((j) as isize)) =
                                 (*(*this).CurTeam).DesiredNum[(i) as usize];
-                            break 'loop_;
+                            break 'loop__7;
                         }
                     }
                     j.postfix_inc();
@@ -3550,7 +3550,7 @@ pub unsafe fn Team_Members(this: *mut Self, mut house: HousesType) -> i32 {
                         )
                     });
                     i = 0;
-                    'loop_: while ((i) < (maxclasses)) {
+                    'loop__8: while ((i) < (maxclasses)) {
                         'for_body: {
                             (unsafe {
                                 let _ptr: *const TechnoTypeClass =

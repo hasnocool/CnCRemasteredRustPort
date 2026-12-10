@@ -3179,8 +3179,8 @@ impl ObjectVector {
                     if (((*this).P[(i) as usize]) == (o)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while ((j) < (((*this).N) - (1))) {
-                                'for_body: {
+                            'loop__2: while ((j) < (((*this).N) - (1))) {
+                                'for_body_2: {
                                     (*this).P[(j) as usize] = (*this).P[((j) + (1)) as usize];
                                 }
                                 j.postfix_inc();
@@ -4113,7 +4113,7 @@ pub unsafe fn Main_Game_221(mut argc: i32, mut argv: *mut *mut c_char) {
             });
         }
         (*InMainLoop_220_get_mut()) = true;
-        'loop_: while true {
+        'loop__3: while true {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut TotalLocks_184)) = 0;
             if (unsafe { Main_Loop_229() }) {
                 break;
@@ -6039,8 +6039,8 @@ pub unsafe fn Rebuild_Interpolated_Palette_277(mut interpal: *mut u8) {
             'for_body: {
                 {
                     let mut x: i32 = ((y) + (1));
-                    'loop_: while ((x) < (256)) {
-                        'for_body: {
+                    'loop__4: while ((x) < (256)) {
+                        'for_body_3: {
                             (*(interpal.offset((((y) * (256)) + (x)) as isize))) =
                                 (*(interpal.offset((((x) * (256)) + (y)) as isize)));
                         }
@@ -6219,8 +6219,8 @@ pub unsafe fn Load_Interpolated_Palettes_281(
             };
             {
                 let mut y: i32 = 0;
-                'loop_: while ((y) < (256)) {
-                    'for_body: {
+                'loop__5: while ((y) < (256)) {
+                    'for_body_4: {
                         (unsafe {
                             let _arg0: *mut c_void = ((*InterpolatedPalettes_278_get_mut())[((i) + (start_palette)) as usize]
                                 .offset(((y) * (256)) as isize)
@@ -6510,20 +6510,20 @@ pub unsafe fn Get_Radar_Icon_291(
                 ptr = (unsafe { Get_Shape_Header_Data_298(ptr) });
                 {
                     let mut icony: i32 = 0;
-                    'loop_: while ((icony) < (icon_height)) {
-                        'for_body: {
+                    'loop__6: while ((icony) < (icon_height)) {
+                        'for_body_5: {
                             {
                                 let mut iconx: i32 = 0;
-                                'loop_: while ((iconx) < (icon_width)) {
-                                    'for_body: {
+                                'loop__7: while ((iconx) < (icon_width)) {
+                                    'for_body_6: {
                                         {
                                             let mut y: i32 = 0;
-                                            'loop_: while ((y) < (zoomfactor)) {
-                                                'for_body: {
+                                            'loop__8: while ((y) < (zoomfactor)) {
+                                                'for_body_7: {
                                                     {
                                                         let mut x: i32 = 0;
-                                                        'loop_: while ((x) < (zoomfactor)) {
-                                                            'for_body: {
+                                                        'loop__9: while ((x) < (zoomfactor)) {
+                                                            'for_body_8: {
                                                                 let mut getx: i32 = ((((iconx)
                                                                     * (24))
                                                                     + ((x) * (val)))
@@ -6536,8 +6536,8 @@ pub unsafe fn Get_Radar_Icon_291(
                                                                     && ((gety) < (pixel_height))
                                                                 {
                                                                     lp = 0;
-                                                                    'loop_: while ((lp) < (9)) {
-                                                                        'for_body: {
+                                                                    'loop__10: while ((lp) < (9)) {
+                                                                        'for_body_9: {
                                                                             pixel = ( * ( ( ( ( unsafe { Add_Long_To_Pointer_90 ( ptr , ( ( ( ( ( ( ( ( ( ( ( ( gety ) - ( (*_offy_293_get_mut()) [ ( lp ) as usize ] ) ) ) ) * ( pixel_width ) ) ) ) + ( getx ) ) ) - ( (*_offx_292_get_mut()) [ ( lp ) as usize ] ) ) ) as i64 ) , ) } ) ) as *mut c_char ) ) ) ;
                                                                             if ((pixel as i32)
                                                                                 == (4))
@@ -6545,7 +6545,7 @@ pub unsafe fn Get_Radar_Icon_291(
                                                                                 pixel = (0 as c_char) ;
                                                                             }
                                                                             if (pixel != 0) {
-                                                                                break 'loop_;
+                                                                                break 'loop__10;
                                                                             }
                                                                         }
                                                                         lp.postfix_inc();
@@ -8089,7 +8089,7 @@ pub unsafe fn Get_CD_Index_318(mut cd_drive: i32, mut timeout: i32) -> i32 {
                 (unsafe { CloseHandle_323(handle) });
                 {
                     let mut i: i32 = 0;
-                    'loop_: while ((i)
+                    'loop__11: while ((i)
                         < (*num_volumes_320_get_mut()))
                     {
                         'for_body: {

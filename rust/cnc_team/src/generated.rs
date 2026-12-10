@@ -3256,7 +3256,7 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
                                             let mut f: *mut FootClass = (unsafe {
                                                 FootClass::Attached_Object(&raw const (*(best as *const FootClass)))
                                             });
-                                            'loop_: while !(f).is_null() {
+                                            'loop__2: while !(f).is_null() {
                                                 (unsafe { TeamClass::Add(this, f) });
                                                 f = (((*f).Next as *mut ObjectClass)
                                                     as *mut FootClass);
@@ -3334,7 +3334,7 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
                                             let mut f: *mut FootClass = (unsafe {
                                                 FootClass::Attached_Object(&raw const (*(best as *const FootClass)))
                                             });
-                                            'loop_: while !(f).is_null() {
+                                            'loop__3: while !(f).is_null() {
                                                 (unsafe { TeamClass::Add(this, f) });
                                                 f = (((*f).Next as *mut ObjectClass)
                                                     as *mut FootClass);
@@ -4353,7 +4353,7 @@ pub unsafe fn Suspend_Teams(mut priority: i32, mut house: *const HouseClass) {
                         let mut unit: *mut FootClass = (unsafe {
                             SmartPtr_FootClass_::to_pmutFootClass(&raw const (*team).Member)
                         });
-                        'loop_: while !(unsafe {
+                        'loop__4: while !(unsafe {
                             SmartPtr_FootClass_::to_pmutFootClass(&raw const (*team).Member)
                         })
                         .is_null()

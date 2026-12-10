@@ -1276,8 +1276,8 @@ pub unsafe fn Remove_Item(this: *mut Self, mut item: *mut c_void) {
                 if (((*this).Items[(i) as usize]) == (item)) {
                     let mut j: i32 = 0_i32;
                     j = i;
-                    'loop_: while (((j) + (1)) < ((*this).ItemCount)) {
-                        'for_body: {
+                    'loop__2: while (((j) + (1)) < ((*this).ItemCount)) {
+                        'for_body_2: {
                             (*this).Items[(j) as usize] = (*this).Items[((j) + (1)) as usize];
                         }
                         j.postfix_inc();

@@ -1126,7 +1126,7 @@ pub unsafe fn Process(this: *mut Self) {
                             )
                         });
                         let mut __do_while = true;
-                        'loop_: while __do_while
+                        'loop__2: while __do_while
                             || (!(!(buttonsel[((curbutton) - (1)) as usize]).is_null()))
                         {
                             __do_while = false;
@@ -1159,7 +1159,7 @@ pub unsafe fn Process(this: *mut Self) {
                             )
                         });
                         let mut __do_while = true;
-                        'loop_: while __do_while
+                        'loop__3: while __do_while
                             || (!(!(buttonsel[((curbutton) - (1)) as usize]).is_null()))
                         {
                             __do_while = false;
@@ -1423,7 +1423,7 @@ pub unsafe fn Process(this: *mut Self) {
                             if (((*crate::session()).Type)
                                 == (anon_0_GAME_NORMAL as i32))
                             {
-                                'switch: {
+                                'switch_2: {
                                     match {
                                         (unsafe {
                                             crate::message_box_process(
@@ -1437,17 +1437,17 @@ pub unsafe fn Process(this: *mut Self) {
                                     } {
                                         __v if __v == 1 => {
                                             display = true;
-                                            break 'switch;
+                                            break 'switch_2;
                                         }
                                         __v if __v == 0 => {
                                             process = false;
                                             (unsafe { crate::queue_exit() });
-                                            break 'switch;
+                                            break 'switch_2;
                                         }
                                         __v if __v == 2 => {
                                             (*crate::player_restarts()) = true;
                                             process = false;
-                                            break 'switch;
+                                            break 'switch_2;
                                         }
                                         _ => {}
                                     }

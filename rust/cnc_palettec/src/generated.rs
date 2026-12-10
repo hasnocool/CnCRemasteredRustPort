@@ -368,7 +368,7 @@ pub unsafe fn Set(this: *const Self, mut time: i32, mut callback: Option<unsafe 
             if !(callback).is_none() {
                 (unsafe { (callback).unwrap()() });
             }
-            'loop_: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) })
+            'loop__2: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) })
                 == (holdtime as u64))
                 && ((holdtime) != (0_i64))
             {

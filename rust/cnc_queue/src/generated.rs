@@ -1885,7 +1885,7 @@ pub unsafe fn Wait_For_Players_69(
                         cnc_queue_fprintf(fp as *mut c_void, c"   My Frame #: %d\n".as_ptr() as *const c_char, Box::new([((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_25))).into()]))
                     });
                     i = 0;
-                    'loop_: while ((i)
+                    'loop__2: while ((i)
                         < (unsafe {
                             ConnManClass::Num_Connections(&raw const (*(net).cast_const()))
                         }))
@@ -1974,7 +1974,7 @@ pub unsafe fn Wait_For_Players_69(
         {
             message_limit = 9999;
         }
-        'loop_: while ((messages_this_loop.postfix_inc()) < (message_limit))
+        'loop__3: while ((messages_this_loop.postfix_inc()) < (message_limit))
             && ((unsafe {
                 ConnManClass::Get_Private_Message(
                     &raw mut (*net),
@@ -2018,7 +2018,7 @@ pub unsafe fn Wait_For_Players_69(
                             (timeout as u64),
                         )
                     });
-                    continue 'loop_;
+                    continue 'loop__3;
                 } else if ((rc as i32) == (RetcodeEnum_RC_PLAYER_LEFT as i32)) {
                     if (first_time != 0) {
                         num_ready.postfix_inc();
@@ -3758,7 +3758,7 @@ pub unsafe fn Extract_Compressed_Events_97(mut buf: *mut c_void, mut bufsize: i3
                                 )),
                             )) as i32;
                             datasize = (::std::mem::size_of::<xTargetClass>() as i32);
-                            'loop_: while (numunits != 0) {
+                            'loop__4: while (numunits != 0) {
                                 (unsafe {
                                     KeyboardClass::Check(
                                         &raw const (*(*std::cell::LazyCell::force_mut(
@@ -3917,10 +3917,10 @@ pub unsafe fn Execute_DoList_67(
                 break 'for_body;
             }
             j = 0;
-            'loop_: while ((j)
+            'loop__5: while ((j)
                 < ((*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_51)).Count))
             {
-                'for_body: {
+                'for_body_2: {
                     if !(net).is_null() {
                         (unsafe { Update_Queue_Mono_70(net, 6) });
                     }
@@ -4128,14 +4128,14 @@ pub unsafe fn Execute_DoList_67(
                                     });
                                     if ((index) != (-1_i32)) {
                                         k = index;
-                                        'loop_: while ((k)
+                                        'loop__6: while ((k)
                                             < ((unsafe {
                                                 ConnManClass::Num_Connections(
                                                     &raw const (*(net).cast_const()),
                                                 )
                                             }) - (1)))
                                         {
-                                            'for_body: {
+                                            'for_body_3: {
                                                 (*their_frame.offset((k) as isize)) =
                                                     (*their_frame.offset(((k) + (1)) as isize));
                                                 (*their_sent.offset((k) as isize)) =
@@ -4823,7 +4823,7 @@ pub unsafe fn Compute_Game_CRC_107() {
     'loop_: while ((i) < (4)) {
         'for_body: {
             j = 0;
-            'loop_: while ((j)
+            'loop__7: while ((j)
                 < (unsafe {
                     LayerClass::Count(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_18)).Layer
@@ -4831,7 +4831,7 @@ pub unsafe fn Compute_Game_CRC_107() {
                     )
                 }))
             {
-                'for_body: {
+                'for_body_4: {
                     objp = (unsafe {
                         LayerClass::operator_index(
                             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_18))
@@ -4988,7 +4988,7 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                         })) as *const c_char)]))
                 });
                 i = 0;
-                'loop_: while ((i)
+                'loop__8: while ((i)
                     < (unsafe {
                         StubHeapClass_InfantryClass_::Count(
                             &raw const (*std::cell::LazyCell::force_mut(
@@ -4997,7 +4997,7 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                         )
                     }))
                 {
-                    'for_body: {
+                    'for_body_5: {
                         infp = ((unsafe {
                             StubHeapClass_InfantryClass_::Active_Ptr(
                                 &raw const (*std::cell::LazyCell::force_mut(
@@ -5067,14 +5067,14 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                         })) as *const c_char)]))
                 });
                 i = 0;
-                'loop_: while ((i)
+                'loop__9: while ((i)
                     < (unsafe {
                         StubHeapClass_UnitClass_::Count(
                             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Units_13)),
                         )
                     }))
                 {
-                    'for_body: {
+                    'for_body_6: {
                         unitp = ((unsafe {
                             StubHeapClass_UnitClass_::Active_Ptr(
                                 &raw const (*std::cell::LazyCell::force_mut(
@@ -5133,14 +5133,14 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                         })) as *const c_char)]))
                 });
                 i = 0;
-                'loop_: while ((i)
+                'loop__10: while ((i)
                     < (unsafe {
                         StubHeapClass_VesselClass_::Count(
                             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Vessels_14)),
                         )
                     }))
                 {
-                    'for_body: {
+                    'for_body_7: {
                         vesselp = ((unsafe {
                             StubHeapClass_VesselClass_::Active_Ptr(
                                 &raw const (*std::cell::LazyCell::force_mut(
@@ -5217,7 +5217,7 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                         })) as *const c_char)]))
                 });
                 i = 0;
-                'loop_: while ((i)
+                'loop__11: while ((i)
                     < (unsafe {
                         StubHeapClass_BuildingClass_::Count(
                             &raw const (*std::cell::LazyCell::force_mut(
@@ -5226,7 +5226,7 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                         )
                     }))
                 {
-                    'for_body: {
+                    'for_body_8: {
                         bldgp = ((unsafe {
                             StubHeapClass_BuildingClass_::Active_Ptr(
                                 &raw const (*std::cell::LazyCell::force_mut(
@@ -5313,7 +5313,7 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                 cnc_queue_fprintf(fp as *mut c_void, c">>>> MAP LAYER %d <<<<\n".as_ptr() as *const c_char, Box::new([((i)).into()]))
             });
             j = 0;
-            'loop_: while ((j)
+            'loop__12: while ((j)
                 < (unsafe {
                     LayerClass::Count(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_18)).Layer
@@ -5321,7 +5321,7 @@ pub unsafe fn Print_CRCs_102(mut ev: *mut EventClass) {
                     )
                 }))
             {
-                'for_body: {
+                'for_body_9: {
                     objp = (unsafe {
                         LayerClass::operator_index(
                             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_18))

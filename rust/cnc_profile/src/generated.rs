@@ -477,7 +477,7 @@ pub unsafe fn WWGetPrivateProfileString(
             && ((c as i32) == (('\n' as c_char) as i32))
         {
             workptr = (workptr).wrapping_add(len as usize);
-            'loop_: while ((unsafe { cnc_isspace(((*workptr) as i32)) }) != 0) {
+            'loop__2: while ((unsafe { cnc_isspace(((*workptr) as i32)) }) != 0) {
                 workptr.postfix_inc();
             }
             if ((((workptr as usize - profile as usize) / ::std::mem::size_of::<c_char>())
@@ -494,7 +494,7 @@ pub unsafe fn WWGetPrivateProfileString(
             }
             next = ((cnc_strchr(workptr, (('[' as c_char) as i32)) as *const c_char)
                 as *mut c_char);
-            'loop_: while true {
+            'loop__3: while true {
                 if !(next).is_null() {
                     c = (*(next.offset(-((1) as isize))));
                     if ((c as i32) == (('\n' as c_char) as i32)) {
@@ -520,7 +520,7 @@ pub unsafe fn WWGetPrivateProfileString(
             if !(entry).is_null() {
                 retval = workptr;
                 entrylen = ((cnc_strlen(entry)) as i32);
-                'loop_: while true {
+                'loop__4: while true {
                     workptr = (cnc_strchr(workptr, ((*entry) as i32)) as *const c_char);
                     if (!(!(workptr).is_null())) || ((workptr) >= ((next).cast_const())) {
                         return std::ptr::null_mut();
@@ -551,7 +551,7 @@ pub unsafe fn WWGetPrivateProfileString(
                             return (retval as *mut c_char);
                         }
                         workptr.postfix_inc();
-                        'loop_: while ((unsafe { cnc_isspace(((*workptr) as i32)) }) != 0) {
+                        'loop__5: while ((unsafe { cnc_isspace(((*workptr) as i32)) }) != 0) {
                             if ((workptr) >= ((altworkptr).cast_const())) {
                                 return (retval as *mut c_char);
                             }
@@ -583,7 +583,7 @@ pub unsafe fn WWGetPrivateProfileString(
             } else {
                 retval = workptr;
                 if !(retbuffer).is_null() {
-                    'loop_: while (!(workptr).is_null()) && ((workptr) < ((next).cast_const())) {
+                    'loop__6: while (!(workptr).is_null()) && ((workptr) < ((next).cast_const())) {
                         altworkptr = ((cnc_strchr(workptr, (('=' as c_char) as i32))
                             as *const c_char)
                             as *mut c_char);

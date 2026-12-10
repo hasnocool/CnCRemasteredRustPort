@@ -6942,14 +6942,14 @@ pub unsafe fn Area_Modify(this: *const Self, __return: *mut fixed, mut cell: i16
                 'for_body: {
                     {
                         let mut x: i32 = -radius;
-                        'loop_: while ((x) <= (radius)) {
-                            'for_body: {
+                        'loop__2: while ((x) <= (radius)) {
+                            'for_body_2: {
                                 let mut newcell: i16 = 0_i16;
                                 if (((unsafe { Cell_X_147(cell) }) + (x))
                                     < ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86))
                                         .MapCellX))
                                 {
-                                    break 'for_body;
+                                    break 'for_body_2;
                                 }
                                 if (((unsafe { Cell_X_147(cell) }) + (x))
                                     >= (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86))
@@ -6959,7 +6959,7 @@ pub unsafe fn Area_Modify(this: *const Self, __return: *mut fixed, mut cell: i16
                                         ))
                                         .MapCellWidth)))
                                 {
-                                    break 'for_body;
+                                    break 'for_body_2;
                                 }
                                 if (((unsafe { Cell_Y_148(cell) }) - (radius))
                                     >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86))
@@ -7051,14 +7051,14 @@ pub unsafe fn Area_Modify(this: *const Self, __return: *mut fixed, mut cell: i16
                     }
                     {
                         let mut y: i32 = -((radius) - (1));
-                        'loop_: while ((y) < (radius)) {
-                            'for_body: {
+                        'loop__3: while ((y) < (radius)) {
+                            'for_body_3: {
                                 let mut newcell: i16 = 0_i16;
                                 if (((unsafe { Cell_Y_148(cell) }) + (y))
                                     < ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86))
                                         .MapCellY))
                                 {
-                                    break 'for_body;
+                                    break 'for_body_3;
                                 }
                                 if (((unsafe { Cell_Y_148(cell) }) + (y))
                                     >= (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86))
@@ -7068,7 +7068,7 @@ pub unsafe fn Area_Modify(this: *const Self, __return: *mut fixed, mut cell: i16
                                         ))
                                         .MapCellHeight)))
                                 {
-                                    break 'for_body;
+                                    break 'for_body_3;
                                 }
                                 if (((unsafe { Cell_X_147(cell) }) - (radius))
                                     >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86))
@@ -8035,8 +8035,8 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
                     'for_body: {
                         {
                             let mut x: i32 = -radius;
-                            'loop_: while ((x) <= (radius)) {
-                                'for_body: {
+                            'loop__4: while ((x) <= (radius)) {
+                                'for_body_4: {
                                     let mut newcell: i16 = 0_i16;
                                     if (((unsafe { Cell_X_147(cell) }) + (x))
                                         < ((*std::cell::LazyCell::force_mut(
@@ -8044,7 +8044,7 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
                                         ))
                                         .MapCellX))
                                     {
-                                        break 'for_body;
+                                        break 'for_body_4;
                                     }
                                     if (((unsafe { Cell_X_147(cell) }) + (x))
                                         >= (((*std::cell::LazyCell::force_mut(
@@ -8056,7 +8056,7 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
                                             ))
                                             .MapCellWidth)))
                                     {
-                                        break 'for_body;
+                                        break 'for_body_4;
                                     }
                                     if (((unsafe { Cell_Y_148(cell) }) - (radius))
                                         >= ((*std::cell::LazyCell::force_mut(
@@ -8142,8 +8142,8 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
                         }
                         {
                             let mut y: i32 = -((radius) - (1));
-                            'loop_: while ((y) < (radius)) {
-                                'for_body: {
+                            'loop__5: while ((y) < (radius)) {
+                                'for_body_5: {
                                     let mut newcell: i16 = 0_i16;
                                     if (((unsafe { Cell_Y_148(cell) }) + (y))
                                         < ((*std::cell::LazyCell::force_mut(
@@ -8151,7 +8151,7 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
                                         ))
                                         .MapCellY))
                                     {
-                                        break 'for_body;
+                                        break 'for_body_5;
                                     }
                                     if (((unsafe { Cell_Y_148(cell) }) + (y))
                                         >= (((*std::cell::LazyCell::force_mut(
@@ -8163,7 +8163,7 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
                                             ))
                                             .MapCellHeight)))
                                     {
-                                        break 'for_body;
+                                        break 'for_body_5;
                                     }
                                     if (((unsafe { Cell_X_147(cell) }) - (radius))
                                         >= ((*std::cell::LazyCell::force_mut(
@@ -8569,7 +8569,7 @@ pub unsafe fn Cloaking_AI(this: *mut Self) {
                                     StageClass::Set_Rate(&raw mut (*this).CloakingDevice, 1)
                                 });
                             }
-                            'switch: {
+                            'switch_2: {
                                 match {
                                     ((unsafe {
                                         TechnoClass::Visual_Character((this).cast_const(), true)
@@ -8595,7 +8595,7 @@ pub unsafe fn Cloaking_AI(this: *mut Self) {
                                         {
                                             (*this).Cloak = CloakType_UNCLOAKING;
                                         }
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == (VisualType_VISUAL_HIDDEN as i32) => {
                                         (*this).Cloak = CloakType_CLOAKED;
@@ -8651,7 +8651,7 @@ pub unsafe fn Cloaking_AI(this: *mut Self) {
                                         {
                                             (unsafe { ObjectClass::Scatter_28(this as *mut ObjectClass, 0_u32, true) });
                                         }
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     _ => {}
                                 }
@@ -8907,7 +8907,7 @@ pub unsafe fn Electric_Zap(
                         x = savex;
                         y = savey;
                         let mut lastfacing: i32 = 0;
-                        'loop_: while ((unsafe { Distance_48(x, y, x1, y1) }) > (8)) {
+                        'loop__6: while ((unsafe { Distance_48(x, y, x1, y1) }) > (8)) {
                             let mut facing: i32 = (unsafe {
                                 Dir_Facing_174((unsafe { Desired_Facing8_175(x, y, x1, y1) }))
                             });
@@ -10905,12 +10905,12 @@ pub unsafe fn Base_Is_Attacked(this: *mut Self, mut enemy: *const TechnoClass) {
                             let mut newweakest: i32 = threat;
                             {
                                 let mut lp: i32 = 0;
-                                'loop_: while ((lp) < (count)) {
-                                    'for_body: {
+                                'loop__7: while ((lp) < (count)) {
+                                    'for_body_6: {
                                         if ((value[(lp) as usize]) == (weakest)) {
                                             value[(lp) as usize] = threat;
                                             defender[(lp) as usize] = (infantry as *mut FootClass);
-                                            break 'for_body;
+                                            break 'for_body_6;
                                         }
                                         if ((value[(lp) as usize]) < (newweakest)) {
                                             newweakest = value[(lp) as usize];
@@ -11020,12 +11020,12 @@ pub unsafe fn Base_Is_Attacked(this: *mut Self, mut enemy: *const TechnoClass) {
                             let mut newweakest: i32 = threat;
                             {
                                 let mut lp: i32 = 0;
-                                'loop_: while ((lp) < (count)) {
-                                    'for_body: {
+                                'loop__8: while ((lp) < (count)) {
+                                    'for_body_7: {
                                         if ((value[(lp) as usize]) == (weakest)) {
                                             value[(lp) as usize] = threat;
                                             defender[(lp) as usize] = (unit as *mut FootClass);
-                                            break 'for_body;
+                                            break 'for_body_7;
                                         }
                                         if ((value[(lp) as usize]) < (newweakest)) {
                                             newweakest = value[(lp) as usize];
@@ -11048,8 +11048,8 @@ pub unsafe fn Base_Is_Attacked(this: *mut Self, mut enemy: *const TechnoClass) {
                     'for_body: {
                         {
                             let mut lp2: i32 = ((lp) + (1));
-                            'loop_: while ((lp2) < (count)) {
-                                'for_body: {
+                            'loop__9: while ((lp2) < (count)) {
+                                'for_body_8: {
                                     if ((value[(lp) as usize]) < (value[(lp2) as usize])) {
                                         value[(lp) as usize] ^= value[(lp2) as usize];
                                         value[(lp2) as usize] ^= value[(lp) as usize];

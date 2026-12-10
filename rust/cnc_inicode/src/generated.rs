@@ -891,7 +891,7 @@ pub unsafe fn ini_find_value(
         } else {
             ((cnc_strlen(p)) as i32)
         };
-        'loop_: while ((linelen) > (0))
+        'loop__2: while ((linelen) > (0))
             && (((((*p.offset(((linelen) - (1)) as isize)) as i32)
                 == (('\r' as c_char) as i32))
                 || (((*p.offset(((linelen) - (1)) as isize)) as i32)
@@ -902,7 +902,7 @@ pub unsafe fn ini_find_value(
             linelen.postfix_dec();
         }
         let mut s: *const c_char = p;
-        'loop_: while ((s) < (p.offset((linelen) as isize)))
+        'loop__3: while ((s) < (p.offset((linelen) as isize)))
             && ((((*s) as i32) == ((' ' as c_char) as i32))
                 || (((*s) as i32) == (('\t' as c_char) as i32)))
         {
@@ -919,11 +919,11 @@ pub unsafe fn ini_find_value(
             let mut eq: *const c_char = std::ptr::null();
             {
                 let mut i: i32 = 0;
-                'loop_: while ((i) < (slen)) {
+                'loop__4: while ((i) < (slen)) {
                     'for_body: {
                         if (((*s.offset((i) as isize)) as i32) == (('=' as c_char) as i32)) {
                             eq = s.offset((i) as isize);
-                            break 'loop_;
+                            break 'loop__4;
                         }
                     }
                     i.postfix_inc();
@@ -931,7 +931,7 @@ pub unsafe fn ini_find_value(
             }
             if !(eq).is_null() {
                 let mut ke: *const c_char = eq;
-                'loop_: while ((ke) > (s))
+                'loop__5: while ((ke) > (s))
                     && ((((*ke.offset((-1_i32) as isize)) as i32)
                         == ((' ' as c_char) as i32))
                         || (((*ke.offset((-1_i32) as isize)) as i32)
@@ -946,7 +946,7 @@ pub unsafe fn ini_find_value(
                     && (unsafe { ci_equal(s, key, klen) })
                 {
                     let mut v: *const c_char = eq.offset((1) as isize);
-                    'loop_: while ((v) < (s.offset((slen) as isize)))
+                    'loop__6: while ((v) < (s.offset((slen) as isize)))
                         && ((((*v) as i32) == ((' ' as c_char) as i32))
                             || (((*v) as i32) == (('\t' as c_char) as i32)))
                     {
@@ -1011,7 +1011,7 @@ pub unsafe fn WWGetPrivateProfileString(
                 } else {
                     ((cnc_strlen(p)) as i32)
                 };
-                'loop_: while ((linelen) > (0))
+                'loop__7: while ((linelen) > (0))
                     && (((((*p.offset(((linelen) - (1)) as isize)) as i32)
                         == (('\r' as c_char) as i32))
                         || (((*p.offset(((linelen) - (1)) as isize)) as i32)
@@ -1022,7 +1022,7 @@ pub unsafe fn WWGetPrivateProfileString(
                     linelen.postfix_dec();
                 }
                 let mut s: *const c_char = p;
-                'loop_: while ((s) < (p.offset((linelen) as isize)))
+                'loop__8: while ((s) < (p.offset((linelen) as isize)))
                     && ((((*s) as i32) == ((' ' as c_char) as i32))
                         || (((*s) as i32) == (('\t' as c_char) as i32)))
                 {
@@ -1040,13 +1040,13 @@ pub unsafe fn WWGetPrivateProfileString(
                     let mut eq: *const c_char = std::ptr::null();
                     {
                         let mut i: i32 = 0;
-                        'loop_: while ((i) < (slen)) {
+                        'loop__9: while ((i) < (slen)) {
                             'for_body: {
                                 if (((*s.offset((i) as isize)) as i32)
                                     == (('=' as c_char) as i32))
                                 {
                                     eq = s.offset((i) as isize);
-                                    break 'loop_;
+                                    break 'loop__9;
                                 }
                             }
                             i.postfix_inc();
@@ -1054,7 +1054,7 @@ pub unsafe fn WWGetPrivateProfileString(
                     }
                     if !(eq).is_null() {
                         let mut ke: *const c_char = eq;
-                        'loop_: while ((ke) > (s))
+                        'loop__10: while ((ke) > (s))
                             && ((((*ke.offset((-1_i32) as isize)) as i32)
                                 == ((' ' as c_char) as i32))
                                 || (((*ke.offset((-1_i32) as isize)) as i32)

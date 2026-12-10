@@ -2099,7 +2099,7 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
                                     added.postfix_inc();
                                     let mut f: *mut FootClass =
                                         (unsafe { FootClass::Attached_Object(&raw const (*(unit as *const FootClass))) });
-                                    'loop_: while !(f).is_null() {
+                                    'loop__2: while !(f).is_null() {
                                         (unsafe { TeamClass::Add(this, f, -1_i32) });
                                         f = ((*f).Next as *mut FootClass);
                                     }
@@ -2519,7 +2519,7 @@ pub unsafe fn Suspend_Teams(mut priority: i32) {
                     });
                     if (!(team).is_null()) && (((*(*team).Class).RecruitPriority) < (priority)) {
                         let mut unit: *mut FootClass = (*team).Member;
-                        'loop_: while !((*team).Member).is_null() {
+                        'loop__3: while !((*team).Member).is_null() {
                             (unsafe {
                                 let _obj: *mut FootClass = (*team).Member;
                                 TeamClass::Remove(&raw mut (*team), _obj, -1_i32)

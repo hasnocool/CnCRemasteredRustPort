@@ -3013,7 +3013,7 @@ pub unsafe fn DLL_Startup_83(mut command_line_in: *const c_char) -> i32 {
     {
         __do_while = false;
         let mut __do_while = true;
-        'loop_: while __do_while || ((command_char as i32) == ((' ' as c_char) as i32)) {
+        'loop__2: while __do_while || ((command_char as i32) == ((' ' as c_char) as i32)) {
             __do_while = false;
             command_char = (*(command_line
                 .as_mut_ptr()
@@ -3026,7 +3026,7 @@ pub unsafe fn DLL_Startup_83(mut command_line_in: *const c_char) -> i32 {
                 .offset(-((1) as isize));
             let mut in_quotes: bool = false;
             let mut __do_while = true;
-            'loop_: while __do_while
+            'loop__3: while __do_while
                 || ((((in_quotes) || ((command_char as i32) != ((' ' as c_char) as i32)))
                     && ((command_char as i32) != (0)))
                     && ((command_char as i32) != (13)))

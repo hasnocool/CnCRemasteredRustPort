@@ -1618,8 +1618,8 @@ impl LogicStub {
                     if (((*this).Items[(i) as usize]) == (obj)) {
                         {
                             let mut j: i32 = ((i) + (1));
-                            'loop_: while ((j) < ((*this).CountVal)) {
-                                'for_body: {
+                            'loop__2: while ((j) < ((*this).CountVal)) {
+                                'for_body_2: {
                                     (*this).Items[((j) - (1)) as usize] =
                                         (*this).Items[(j) as usize];
                                 }
@@ -3483,15 +3483,15 @@ pub unsafe fn Middle(this: *mut Self) {
                     'for_body: {
                         {
                             let mut y: i32 = -radius;
-                            'loop_: while ((y) <= (radius)) {
-                                'for_body: {
+                            'loop__3: while ((y) <= (radius)) {
+                                'for_body_3: {
                                     let mut xpos: i32 = ((unsafe { Cell_X_20(cell) }) + (x));
                                     let mut ypos: i32 = ((unsafe { Cell_Y_21(cell) }) + (y));
                                     if ((xpos as u32) > (64_u32)) {
-                                        break 'for_body;
+                                        break 'for_body_3;
                                     }
                                     if ((ypos as u32) > (64_u32)) {
-                                        break 'for_body;
+                                        break 'for_body_3;
                                     }
                                     let mut tcell: i16 = (unsafe { XY_Cell_26(xpos, ypos) });
                                     if !(unsafe {
@@ -3500,7 +3500,7 @@ pub unsafe fn Middle(this: *mut Self) {
                                             tcell,
                                         )
                                     }) {
-                                        break 'for_body;
+                                        break 'for_body_3;
                                     }
                                     let mut damage: i32 = ((rawdamage)
                                         / (((if ((radius) < (0)) {
@@ -6184,10 +6184,10 @@ pub unsafe fn Stub_UnregisterObject_138(mut obj: *mut ObjectClass) {
                 {
                     {
                         let mut j: i32 = ((i) + (1));
-                        'loop_: while ((j)
+                        'loop__4: while ((j)
                             < (*FixtureRegistryCount_135_get_mut()))
                         {
-                            'for_body: {
+                            'for_body_4: {
                                 (*FixtureRegistry_134_get_mut())[((j) - (1)) as usize] = (*FixtureRegistry_134_get_mut())[(j) as usize];
                             }
                             j.postfix_inc();

@@ -10393,7 +10393,7 @@ pub unsafe fn Init_Game_306(mut _a0: i32, mut _a1: *mut *mut c_char) -> bool {
                 });
                 if ((file_handle) != ((-1_i32 as i64) as *mut c_void)) {
                     let mut __do_while = true;
-                    'loop_: while __do_while
+                    'loop__2: while __do_while
                         || ((unsafe {
                             FindNextFile_231(file_handle, (&mut find_data as *mut WIN32_FIND_DATA))
                         }) != 0)
@@ -10436,7 +10436,7 @@ pub unsafe fn Init_Game_306(mut _a0: i32, mut _a1: *mut *mut c_char) -> bool {
                 });
                 if ((file_handle) != ((-1_i32 as i64) as *mut c_void)) {
                     let mut __do_while = true;
-                    'loop_: while __do_while
+                    'loop__3: while __do_while
                         || ((unsafe {
                             FindNextFile_231(file_handle, (&mut find_data as *mut WIN32_FIND_DATA))
                         }) != 0)
@@ -10639,8 +10639,8 @@ pub unsafe fn Init_Game_306(mut _a0: i32, mut _a1: *mut *mut c_char) -> bool {
                     .Wins = 0;
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j) < (4)) {
-                        'for_body: {
+                    'loop__4: while ((j) < (4)) {
+                        'for_body_2: {
                             (*MPlayerScore_208_get_mut())
                                 [(i) as usize]
                                 .Kills[(j) as usize] = -1_i32;
@@ -11215,7 +11215,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                         break 'switch;
                     }
                     __v if __v == (anon_316_SEL_MULTIPLAYER_GAME as i32) => {
-                        'switch: {
+                        'switch_2: {
                             match {
                                 ((*GameToPlay_173_get_mut())
                                     as i32)
@@ -11228,17 +11228,17 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                                         display = true;
                                         selection = (anon_316_SEL_NONE as i32);
                                     }
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == (GameType_GAME_NULL_MODEM as i32)
                                     || __v == (GameType_GAME_MODEM as i32) =>
                                 {
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 _ => {}
                             }
                         };
-                        'switch: {
+                        'switch_3: {
                             match {
                                 ((*GameToPlay_173_get_mut())
                                     as i32)
@@ -11258,7 +11258,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                                     process = false;
                                     (*Options_68_get_mut())
                                         .ScoreVolume = 0;
-                                    break 'switch;
+                                    break 'switch_3;
                                 }
                                 __v if __v == (GameType_GAME_IPX as i32) => {
                                     if (unsafe { Init_Network_256() })
@@ -11279,7 +11279,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                                         display = true;
                                         selection = (anon_316_SEL_NONE as i32);
                                     }
-                                    break 'switch;
+                                    break 'switch_3;
                                 }
                                 _ => {}
                             }
@@ -11385,7 +11385,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                             }
                             (unsafe { Clear_KeyBuffer_283() });
                             (unsafe { CountDownTimerClass::Set_5(&raw mut count, ((60) * (3))) });
-                            'loop_: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
+                            'loop__5: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
                                 (unsafe { Call_Back_238() });
                             }
                             (unsafe {
@@ -11481,7 +11481,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                             }
                             (unsafe { Clear_KeyBuffer_283() });
                             (unsafe { CountDownTimerClass::Set_5(&raw mut count, ((60) * (3))) });
-                            'loop_: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
+                            'loop__6: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
                                 (unsafe { Call_Back_238() });
                             }
                             (unsafe {
@@ -11577,7 +11577,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                             }
                             (unsafe { Clear_KeyBuffer_283() });
                             (unsafe { CountDownTimerClass::Set_5(&raw mut count, ((60) * (3))) });
-                            'loop_: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
+                            'loop__7: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
                                 (unsafe { Call_Back_238() });
                             }
                             (unsafe {
@@ -11659,7 +11659,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                         }
                         (unsafe { Clear_KeyBuffer_283() });
                         (unsafe { CountDownTimerClass::Set_5(&raw mut count, ((60) * (3))) });
-                        'loop_: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
+                        'loop__8: while (unsafe { CountDownTimerClass::Time(&raw mut count) }) {
                             (unsafe { Call_Back_238() });
                         }
                         (unsafe {
@@ -12161,8 +12161,8 @@ pub unsafe fn Parse_Command_Line_324(mut argc: i32, mut argv: *mut *mut c_char) 
                 let mut dest: *mut c_char = arg_string.as_mut_ptr();
                 {
                     let mut i: i32 = 0;
-                    'loop_: while ((i) < (str_len)) {
-                        'for_body: {
+                    'loop__9: while ((i) < (str_len)) {
+                        'for_body_3: {
                             if (((*src) as i32) == (('\"' as c_char) as i32)) {
                                 src.postfix_inc();
                             } else {
@@ -12240,7 +12240,7 @@ pub unsafe fn Parse_Command_Line_324(mut argc: i32, mut argv: *mut *mut c_char) 
                     let mut i: i32 = 0;
                     let mut p: *mut c_char =
                         (unsafe { strtok_326(string.offset((8) as isize), c".".as_ptr()) });
-                    'loop_: while !(p).is_null() {
+                    'loop__10: while !(p).is_null() {
                         let mut x: i32 = 0_i32;
                         (unsafe {
                             sscanf_327(
@@ -12331,7 +12331,7 @@ pub unsafe fn Parse_Command_Line_324(mut argc: i32, mut argv: *mut *mut c_char) 
                 }) == (0))
                 {
                     string = (string).wrapping_add(cnc_strlen(c"-X".as_ptr()) as usize);
-                    'loop_: while ((*string) != 0) {
+                    'loop__11: while ((*string) != 0) {
                         let mut code: c_char = (*string.postfix_inc());
                         'switch: {
                             match {

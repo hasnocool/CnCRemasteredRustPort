@@ -770,7 +770,7 @@ pub unsafe fn Special_Dialog_21() {
                 crate::rec_caption(600, (((320) - (236)) / (2)), (((200) - (162)) / (2)), 236)
             });
             index = 0;
-            'loop_: while ((index as usize)
+            'loop__2: while ((index as usize)
                 < ((::std::mem::size_of::<[anon_22; 10]>() as usize)
                     .wrapping_div((::std::mem::size_of::<anon_22>() as usize))))
             {
@@ -820,12 +820,12 @@ pub unsafe fn Special_Dialog_21() {
                 __v if __v == 4123 || __v == ((200) | (32768)) => {
                     process = false;
                     index = 0;
-                    'loop_: while ((index as usize)
+                    'loop__3: while ((index as usize)
                         < ((::std::mem::size_of::<[anon_22; 10]>() as usize)
                             .wrapping_div((::std::mem::size_of::<anon_22>() as usize))))
                     {
                         'for_body: {
-                            'switch: {
+                            'switch_2: {
                                 match {
                                     (*_options_23_get_mut())
                                         [(index) as usize]
@@ -835,82 +835,82 @@ pub unsafe fn Special_Dialog_21() {
                                         oldspecial.IsSeparate = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 654 => {
                                         oldspecial.IsNamed = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 653 => {
                                         oldspecial.IsDefenderAdvantage =
                                             ((*_options_23_get_mut())[(index) as usize]
                                                 .Setting
                                                 as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 601 => {
                                         oldspecial.IsVisibleTarget =
                                             ((*_options_23_get_mut())[(index) as usize]
                                                 .Setting
                                                 as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 602 => {
                                         oldspecial.IsTreeTarget = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 603 => {
                                         oldspecial.IsMCVDeploy = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 604 => {
                                         oldspecial.IsSmartDefense =
                                             ((*_options_23_get_mut())[(index) as usize]
                                                 .Setting
                                                 as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 606 => {
                                         oldspecial.IsThreePoint = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 607 => {
                                         oldspecial.IsTGrowth = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 608 => {
                                         oldspecial.IsTSpread = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 678 => {
                                         oldspecial.IsTFast = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 609 => {
                                         oldspecial.IsRoad = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     __v if __v == 610 => {
                                         oldspecial.IsScatter = ((*_options_23_get_mut())[(index) as usize]
                                             .Setting
                                             as u32);
-                                        break 'switch;
+                                        break 'switch_2;
                                     }
                                     _ => {}
                                 }

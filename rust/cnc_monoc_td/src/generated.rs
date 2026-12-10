@@ -261,8 +261,8 @@ pub unsafe fn Clear(this: *mut Self) {
                 'for_body: {
                     {
                         let mut x: i32 = 0;
-                        'loop_: while ((x) < (MonoClass_MonoClassPortEnums_COLUMNS as i32)) {
-                            'for_body: {
+                        'loop__2: while ((x) < (MonoClass_MonoClassPortEnums_COLUMNS as i32)) {
+                            'for_body_2: {
                                 (unsafe { MonoClass::Store_Cell(this, &mut cell, x, y) });
                             }
                             x.postfix_inc();
@@ -310,8 +310,8 @@ pub unsafe fn Scroll(this: *mut Self, mut lines: i32) {
                 'for_body: {
                     {
                         let mut index: i32 = 0;
-                        'loop_: while ((index) < (MonoClass_MonoClassPortEnums_COLUMNS as i32)) {
-                            'for_body: {
+                        'loop__3: while ((index) < (MonoClass_MonoClassPortEnums_COLUMNS as i32)) {
+                            'for_body_3: {
                                 (unsafe { MonoClass::Store_Cell(this, &mut cell, index, l) });
                             }
                             index.postfix_inc();

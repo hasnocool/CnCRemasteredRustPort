@@ -386,13 +386,13 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
     'loop_: while (!(p).is_null()) && ((*p) != 0) {
         let mut line_end: *const c_char = p;
         let mut q: *const c_char = std::ptr::null();
-        'loop_: while ((*line_end) != 0)
+        'loop__2: while ((*line_end) != 0)
             && (((*line_end) as i32) != (('\n' as c_char) as i32))
         {
             line_end.postfix_inc();
         }
         q = p;
-        'loop_: while ((q) < (line_end))
+        'loop__3: while ((q) < (line_end))
             && ((((*q) as i32) == ((' ' as c_char) as i32))
                 || (((*q) as i32) == (('\t' as c_char) as i32)))
         {
@@ -400,7 +400,7 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
         }
         if ((q) < (line_end)) && (((*q) as i32) == (('[' as c_char) as i32)) {
             let mut close: *const c_char = q.offset((1) as isize);
-            'loop_: while ((close) < (line_end))
+            'loop__4: while ((close) < (line_end))
                 && (((*close) as i32) != ((']' as c_char) as i32))
             {
                 close.postfix_inc();
@@ -415,7 +415,7 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
                     len = 63;
                 }
                 i = 0;
-                'loop_: while ((i) < (len)) {
+                'loop__5: while ((i) < (len)) {
                     'for_body: {
                         name[(i) as usize] = (*q.offset(((1) + (i)) as isize));
                     }
@@ -427,7 +427,7 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
             }
         } else if (in_section) && ((q) < (line_end)) {
             let mut eq: *const c_char = q;
-            'loop_: while ((eq) < (line_end)) && (((*eq) as i32) != (('=' as c_char) as i32))
+            'loop__6: while ((eq) < (line_end)) && (((*eq) as i32) != (('=' as c_char) as i32))
             {
                 eq.postfix_inc();
             }
@@ -437,7 +437,7 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
                     as i64) as i32);
                 let mut kname: [c_char; 64] = [(0 as c_char); 64];
                 let mut i: i32 = 0_i32;
-                'loop_: while ((klen) > (0))
+                'loop__7: while ((klen) > (0))
                     && ((((*q.offset(((klen) - (1)) as isize)) as i32)
                         == ((' ' as c_char) as i32))
                         || (((*q.offset(((klen) - (1)) as isize)) as i32)
@@ -449,7 +449,7 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
                     klen = 63;
                 }
                 i = 0;
-                'loop_: while ((i) < (klen)) {
+                'loop__8: while ((i) < (klen)) {
                     'for_body: {
                         kname[(i) as usize] = (*q.offset((i) as isize));
                     }
@@ -459,7 +459,7 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
                 if ((unsafe { _stricmp_18((kname.as_mut_ptr()).cast_const(), key) }) == (0)) {
                     let mut v: *const c_char = eq.offset((1) as isize);
                     let mut vlen: i32 = 0_i32;
-                    'loop_: while ((v) < (line_end))
+                    'loop__9: while ((v) < (line_end))
                         && ((((*v) as i32) == ((' ' as c_char) as i32))
                             || (((*v) as i32) == (('\t' as c_char) as i32)))
                     {
@@ -468,7 +468,7 @@ pub unsafe fn CNC_Ini_ProfileFind_67(
                     vlen = ((((line_end as usize - v as usize)
                         / ::std::mem::size_of::<c_char>())
                         as i64) as i32);
-                    'loop_: while ((vlen) > (0))
+                    'loop__10: while ((vlen) > (0))
                         && (((*v.offset(((vlen) - (1)) as isize)) as i32)
                             == (('\r' as c_char) as i32))
                     {
@@ -626,14 +626,14 @@ pub unsafe fn WWWritePrivateProfileString_71(
             let mut p: *const c_char = (buffer).cast_const();
             'loop_: while ((*p) != 0) {
                 let mut le: *const c_char = p;
-                'loop_: while ((*le) != 0) && (((*le) as i32) != (('\n' as c_char) as i32)) {
+                'loop__11: while ((*le) != 0) && (((*le) as i32) != (('\n' as c_char) as i32)) {
                     le.postfix_inc();
                 }
                 if (((*p) as i32) == (('[' as c_char) as i32)) {
                     let mut name: [c_char; 64] = [(0 as c_char); 64];
                     let mut len: i32 = 0;
                     let mut q: *const c_char = p.offset((1) as isize);
-                    'loop_: while (((q) < (le))
+                    'loop__12: while (((q) < (le))
                         && (((*q) as i32) != ((']' as c_char) as i32)))
                         && ((len) < (63))
                     {
@@ -3551,7 +3551,7 @@ pub unsafe fn Assign_Houses_147() {
                 house = (((i) + (HousesType_HOUSE_MULTI1 as i32)) as HousesType);
                 pref_house = (((unsafe { IRandom_21(0, 1) }) + (HousesType_HOUSE_GOOD as i32))
                     as HousesType);
-                'loop_: while true {
+                'loop__13: while true {
                     color = (unsafe {
                         Random_Pick_23(PlayerColorType_REMAP_FIRST, PlayerColorType_REMAP_LAST)
                     });
@@ -3586,14 +3586,14 @@ pub unsafe fn Assign_Houses_147() {
                 break 'for_body;
             }
             house2 = HousesType_HOUSE_MULTI1;
-            'loop_: while ((house2 as i32)
+            'loop__14: while ((house2 as i32)
                 < ((HousesType_HOUSE_MULTI1 as i32)
                     + (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMax_118))))
             {
-                'for_body: {
+                'for_body_2: {
                     housep2 = (unsafe { HouseClass::As_Pointer(house2) });
                     if (*housep2).IsHuman {
-                        break 'for_body;
+                        break 'for_body_2;
                     }
                     (unsafe { HouseClass::Make_Ally(&raw mut (*housep), house2) });
                 }
@@ -3930,23 +3930,23 @@ pub unsafe fn Create_Units_143() {
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerUnitCount_124))
                     * (scaleval));
             i = 0;
-            'loop_: while ((i) <= (u_limit)) {
-                'for_body: {
+            'loop__15: while ((i) <= (u_limit)) {
+                'for_body_3: {
                     centerpt = (unsafe { Clip_Scatter_161(centroid, 4) });
                     j = 0;
-                    'loop_: while ((j)
+                    'loop__16: while ((j)
                         < (((*num_units_156_get_mut())
                             [(i) as usize])
                             * (scaleval)))
                     {
-                        'for_body: {
+                        'for_body_4: {
                             if (((*hptr).ActLike as i32) == (HousesType_HOUSE_GOOD as i32)) {
                                 k = 0;
-                                'loop_: while ((k)
+                                'loop__17: while ((k)
                                     < ((*utable_155_get_mut())[(i) as usize]
                                         .GDICount))
                                 {
-                                    'for_body: {
+                                    'for_body_5: {
                                         (unsafe { Reserve_Unit_152() });
                                         obj = {
                                             let mut __p: *mut UnitClass =
@@ -3983,11 +3983,11 @@ pub unsafe fn Create_Units_143() {
                                 }
                             } else {
                                 k = 0;
-                                'loop_: while ((k)
+                                'loop__18: while ((k)
                                     < ((*utable_155_get_mut())[(i) as usize]
                                         .NODCount))
                                 {
-                                    'for_body: {
+                                    'for_body_6: {
                                         (unsafe { Reserve_Unit_152() });
                                         obj = {
                                             let mut __p: *mut UnitClass =
@@ -4030,23 +4030,23 @@ pub unsafe fn Create_Units_143() {
                 i.postfix_inc();
             }
             i = 0;
-            'loop_: while ((i) <= (i_limit)) {
-                'for_body: {
+            'loop__19: while ((i) <= (i_limit)) {
+                'for_body_7: {
                     centerpt = (unsafe { Clip_Scatter_161(centroid, 4) });
                     j = 0;
-                    'loop_: while ((j)
+                    'loop__20: while ((j)
                         < (((*num_infantry_159_get_mut())
                             [(i) as usize])
                             * (scaleval)))
                     {
-                        'for_body: {
+                        'for_body_8: {
                             if (((*hptr).ActLike as i32) == (HousesType_HOUSE_GOOD as i32)) {
                                 k = 0;
-                                'loop_: while ((k)
+                                'loop__21: while ((k)
                                     < ((*itable_158_get_mut())[(i) as usize]
                                         .GDICount))
                                 {
-                                    'for_body: {
+                                    'for_body_9: {
                                         (unsafe { Reserve_Infantry_150() });
                                         obj = {
                                             let mut __p: *mut InfantryClass =
@@ -4083,11 +4083,11 @@ pub unsafe fn Create_Units_143() {
                                 }
                             } else {
                                 k = 0;
-                                'loop_: while ((k)
+                                'loop__22: while ((k)
                                     < ((*itable_158_get_mut())[(i) as usize]
                                         .NODCount))
                                 {
-                                    'for_body: {
+                                    'for_body_10: {
                                         (unsafe { Reserve_Infantry_150() });
                                         obj = {
                                             let mut __p: *mut InfantryClass =
@@ -4433,11 +4433,11 @@ pub unsafe fn Scan_Place_Object_160(mut obj: *mut ObjectClass, mut cell: i16) ->
                 IRandom_21((FacingType_FACING_N as i32), (FacingType_FACING_NW as i32))
             }) as FacingType);
             tryval = 0;
-            'loop_: while ((tryval) < (2)) {
-                'for_body: {
+            'loop__23: while ((tryval) < (2)) {
+                'for_body_11: {
                     fcounter = FacingType_FACING_N;
-                    'loop_: while ((fcounter as i32) <= (FacingType_FACING_NW as i32)) {
-                        'for_body: {
+                    'loop__24: while ((fcounter as i32) <= (FacingType_FACING_NW as i32)) {
+                        'for_body_12: {
                             skipit = (false as i32);
                             newcell = (unsafe { Clip_Move_162(cell, rot, dist) });
                             if ((tryval) > (0)) {
@@ -4523,8 +4523,8 @@ pub unsafe fn Sort_Cells_163(mut cells: *mut i16, mut numcells: i32, mut outcell
             (*outcells.offset((num_sorted) as isize)) = (*cells.offset((j) as isize));
             num_sorted.postfix_inc();
             k = j;
-            'loop_: while ((k) < ((num_unsorted) - (1))) {
-                'for_body: {
+            'loop__25: while ((k) < ((num_unsorted) - (1))) {
+                'for_body_13: {
                     (*cells.offset((k) as isize)) = (*cells.offset(((k) + (1)) as isize));
                 }
                 k.postfix_inc();
@@ -4553,8 +4553,8 @@ pub unsafe fn Furthest_Cell_164(
         'for_body: {
             mindist = 65535;
             j = 0;
-            'loop_: while ((j) < (numcells)) {
-                'for_body: {
+            'loop__26: while ((j) < (numcells)) {
+                'for_body_14: {
                     dist = (unsafe {
                         Distance_11(
                             (*tcells.offset((i) as isize)),
