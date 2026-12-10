@@ -1384,7 +1384,7 @@ TIBERIANDAWN 4) by what they actually
 | dead or trivial | `class` (comments only), `stub` (a `main()`), `_wsproto` (one global) |
 | **migrated** | `ini`, `buff`, `shape`, `mixfile`, `packet`, `ramfile`, `bfiofile`, `xstraw`/`xpipe`, `bmp8`, `flasher`, `facing`, `fuse`, `intro` (Red Alert **and** Tiberian Dawn), `ipx95`, `face`, `door`, `coord`, `fly`, and the 39 before them |
 
-So the honest count is the defined sentence, not a bare denominator: **347
+So the honest count is the defined sentence, not a bare denominator: **433
 migrated modules of 428 top-level translation units (271 Red Alert + 157
 Tiberian Dawn); a further 66 shipped units sit in `WIN32LIB/` (58) or carry
 mixed-case names (8) and are recorded, not attempted** (67 before todo 7

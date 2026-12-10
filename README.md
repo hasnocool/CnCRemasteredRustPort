@@ -27,7 +27,7 @@ to Rust (348-crate workspace; see "What works today").
 
 ## What works today
 
-Three hundred and forty-eight crates — `cnc_support` plus 347 migrated modules — are translated into
+Four hundred and thirty-four crates — `cnc_support` plus 433 migrated modules — are translated into
 dependency-free Rust and checked against
 the original C++ with differential harnesses — including on **real asset bytes
 from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files)
@@ -133,7 +133,7 @@ updated to match.
 ### What is left, and why
 
 `tools/categorize_modules.py` and `tools/trial_batch.py` survey the tree. The
-denominator, defined once and reused everywhere: **347 migrated modules of 428
+denominator, defined once and reused everywhere: **433 migrated modules of 428
 top-level translation units (271 Red Alert + 157 Tiberian Dawn); a further 66
 shipped units sit in `WIN32LIB/` (58) or carry mixed-case names (8) and are
 recorded, not attempted** (67 before todo 7 deleted the stray probe
