@@ -72,7 +72,7 @@
  *   Update_Queue_Mono -- updates mono display                             *
  *   Print_Framesync_Values -- displays frame-sync variables               *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#include	"function.h"
+#include	"queue.h"
 #include 	"tcpip.h"
 
 /********************************** Defines *********************************/

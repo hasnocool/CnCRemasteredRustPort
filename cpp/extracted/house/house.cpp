@@ -130,33 +130,29 @@
  *   HouseClass::Random_Cell_In_Zone -- Find a (technically) legal cell in the zone specified. *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#include	"function.h"
-#include	"vortex.h"
-
+#include "house.h"
 //#include "WolDebug.h"
 
 /*
 ** New sidebar for GlyphX multiplayer. ST - 8/7/2019 10:10AM
 */
-#include "SidebarGlyphx.h"
-
 TFixedIHeapClass<HouseClass::BuildChoiceClass> HouseClass::BuildChoice;
 
-int TFixedIHeapClass<HouseClass::BuildChoiceClass>::Save(Pipe &) const
+template<> int TFixedIHeapClass<HouseClass::BuildChoiceClass>::Save(Pipe &) const
 {
 	return(true);
 }
 
-int TFixedIHeapClass<HouseClass::BuildChoiceClass>::Load(Straw &)
+template<> int TFixedIHeapClass<HouseClass::BuildChoiceClass>::Load(Straw &)
 {
 	return(0);
 }
 
-void TFixedIHeapClass<HouseClass::BuildChoiceClass>::Code_Pointers(void)
+template<> void TFixedIHeapClass<HouseClass::BuildChoiceClass>::Code_Pointers(void)
 {
 }
 
-void TFixedIHeapClass<HouseClass::BuildChoiceClass>::Decode_Pointers(void)
+template<> void TFixedIHeapClass<HouseClass::BuildChoiceClass>::Decode_Pointers(void)
 {
 }
 

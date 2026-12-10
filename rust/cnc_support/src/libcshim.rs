@@ -629,27 +629,35 @@ pub unsafe extern "C" fn cnc_sprintf(
         match conversion {
             '%' => out.push('%'),
             'd' | 'i' => match arg {
-                Some(CrtArg::Signed(v)) => out.push_str(&apply_spec(&spec, format!("{v}"), false)),
+                Some(CrtArg::Signed(v)) => out.push_str(&apply_spec(
+                    &spec,
+                    apply_precision(&spec, format!("{v}")),
+                    false,
+                )),
                 Some(other) => out.push_str(&render(other, spec, 'd')),
                 None => out.push('0'),
             },
             'u' => match arg {
-                Some(CrtArg::Unsigned(v)) => {
-                    out.push_str(&apply_spec(&spec, format!("{v}"), false))
-                }
-                Some(CrtArg::Signed(v)) => {
-                    out.push_str(&apply_spec(&spec, format!("{}", v as u64), false))
-                }
+                Some(CrtArg::Unsigned(v)) => out.push_str(&apply_spec(
+                    &spec,
+                    apply_precision(&spec, format!("{v}")),
+                    false,
+                )),
+                Some(CrtArg::Signed(v)) => out.push_str(&apply_spec(
+                    &spec,
+                    apply_precision(&spec, format!("{}", v as u64)),
+                    false,
+                )),
                 Some(other) => out.push_str(&render(other, spec, 'u')),
                 None => out.push('0'),
             },
             'x' | 'X' => match arg {
                 Some(CrtArg::Unsigned(v)) => {
-                    let text = format!("{:x}", v);
+                    let text = apply_precision(&spec, format!("{:x}", v));
                     out.push_str(&apply_spec(&spec, text, conversion == 'X'))
                 }
                 Some(CrtArg::Signed(v)) => {
-                    let text = format!("{:x}", v as u64);
+                    let text = apply_precision(&spec, format!("{:x}", v as u64));
                     out.push_str(&apply_spec(&spec, text, conversion == 'X'))
                 }
                 _ => out.push('0'),
@@ -712,6 +720,34 @@ fn truncate_precision(spec: &str, text: String) -> String {
         }
     }
     text
+}
+
+/// Integer precision (`.N` in `%d`/`%u`/`%x`): the minimum digit count,
+/// zero-padded after any sign (`%.2d` of 1 is `01`). `%.0d` of 0 is empty.
+/// `%s` precision is a maximum length instead (see `truncate_precision`).
+fn apply_precision(spec: &str, text: String) -> String {
+    let Some(dot) = spec.find('.') else {
+        return text;
+    };
+    let digits: String = spec[dot + 1..]
+        .chars()
+        .take_while(|c| c.is_ascii_digit())
+        .collect();
+    let Ok(precision) = digits.parse::<usize>() else {
+        return text;
+    };
+    let (sign, body) = match text.strip_prefix('-') {
+        Some(rest) => ("-", rest),
+        None => ("", text.as_str()),
+    };
+    if precision == 0 && body == "0" {
+        return String::new();
+    }
+    if precision <= body.len() {
+        text
+    } else {
+        format!("{}{}{}", sign, "0".repeat(precision - body.len()), body)
+    }
 }
 
 fn apply_spec<S: std::fmt::Display>(spec: &str, text: S, upper: bool) -> String {

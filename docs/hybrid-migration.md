@@ -2576,7 +2576,7 @@ translation cannot remove:
 | `lzw.cpp` | translated **inside** `cnc_lzwpipe`/`cnc_lzwstraw`: their closures compile it, so the engine they drive is already verified (18 checks each). A standalone `cnc_lzw` would be a second copy of code that already exists. |
 | `packet.cpp` (Tiberian Dawn) | migrated as `cnc_packet`: the class has no inheritance and no virtuals, and its closure is the `field` one plus the shipped list surgery. |
 | `packet.cpp` (Red Alert) | the whole body is inside `#if (0)`, so there is nothing to translate. |
-| `xstraw.cpp` / `xpipe.cpp` | migrated as `cnc_xstraw`, which carries both the straws and the pipes: one crate per *family*, the way `cnc_lzwstraw` and `cnc_lzwpipe` are two crates over one shared closure. The `Buffer` halves were already inside every straw/pipe closure; the `File` halves are what the `xstub.h` pre-pass reopened. |
+| `xstraw.cpp` / `xpipe.cpp` | migrated as `cnc_xstraw`, which carries both the straws and the pipes: one crate per *family*, the way `cnc_lzwstraw` and `cnc_lzwpipe` are two crates over one shared closure. The `Buffer` halves were already inside every straw/pipe closure; the `File` halves are what the `xstub.h` pre-pass reopened. The pipes also stand alone as `cnc_xpipe`, with a crate, a harness and a regen script. |
 | `fuse.cpp` | migrated as `cnc_fuse`. Nine of the ten closure names come from headers that are in the tree; the tenth, `FileClass`, is the non-virtual POSIX spelling `xstub.h` uses. `Distance` is carved out of `COORD.CPP`, whose assembler half is left alone. |
 | `face.cpp` | migrated as `cnc_face`. The umbrella contributed **nothing** the unit uses — the 67 live lines reach only what `FACE.H` declares — so the pre-pass drops it and adds the module's own header. No stub, because there is nothing to stub. Its harness caught an ABI defect (`extern "C" fn -> u8` leaving the upper return bits unguaranteed) that the Rust tests could not. |
 | `ccten.cpp` | **not reachable, and measured**: 35 live lines, 8 functions, all trivial — but the file declares none of them, and `Init_TEN`/`Connect_TEN`/`Destroy_TEN_Connection` are declared nowhere in the tree. A stub would have to supply the declarations. |
@@ -2590,7 +2590,7 @@ translation cannot remove:
 | `ccmpath.cpp` | **not reachable, and measured**: 16 live lines and *no header of its own* — `Init_MPATH` is declared in `FUNCTION.H:783` and the other three functions are declared nowhere in the tree. A stub would have to supply declarations the shipped tree does not. |
 | `udpaddr.cpp` | **not reachable, and measured**: 4 live lines, one function returning false, declared nowhere. |
 | `nulldlg.cpp` | **not reachable, and measured**: 1 live line, returns `GAME_NORMAL`, and neither the function nor `GameType` is declared in the tree. |
-| `debug.cpp` | 2 live lines, both `typedef`s of `__builtin_va_list`. |
+| `debug.cpp` (Red Alert) | **compiled out**: 0 own live lines under the shipped defines — the whole body sits under `#ifdef CHEAT_KEYS`, which `DEFINES.H` enables only for `INTERNAL_VERSION`/`PLAYTEST_VERSION`, neither shipped; the Tiberian Dawn twin is live as `cnc_debug_td`. |
 | `fly.cpp` | **measured, and the wall is gone**: its closure was `Coord_Move` -> `Move_Point` -> `calcx`/`calcy`, recorded as "raw MSVC `__asm`, no route that does not reach the assembler". That was wrong about the cause -- the two functions are a **pure integer expression**, re-spelled and verified against the real instructions over 67,708,864 pairs. `COORD.CPP` itself is migrated as `cnc_coord`, so the wall is closed and what remains is `fly`'s own `FlyClass` plus `DriveClass`. |
 | `door.cpp` | migrated as `cnc_door`. Its wall was **solvable in two parts**: `FTIMER.H` carries a genuine C++ defect -- `TTimerClass<T>` and `CDTimerClass<T>` reach their dependent base's `Started`/`Timer` unqualified, which no conforming compiler accepts, 19 errors -- repaired by qualifying exactly the 16 sites the compiler names (measured, 19 to 0); and `JSHELL.H` reaches `<conio.h>`, the DOS console header, for `getch`/`kbhit` the module never uses, which `doorstub.h` supplies instead. And there *was* a `FTIMER.CPP`: the six bodies live inline in `ftimer.h`, so they were never missing -- only the translator was skipping every member-init list that names a base, which the post-pass restores. |
 | `tracker.cpp` | **blocked by the object model itself**: 55 live lines, and every one of them walks the global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` -- the whole object model, which is what the 277-file blocker is (the 286 was a stale tally — superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277`). |
@@ -2605,17 +2605,74 @@ translation cannot remove:
 | `sprite.cpp` | `#include <wwlib32.h>` — a vendor library that is not in the tree (nor anywhere on disk). |
 | `carry.cpp` | 64 live lines, and `BuildingTypeClass`, `CarryoverClass`, `InfantryTypeClass`, `UnitTypeClass` and `VesselTypeClass` in tow — the object model, i.e. the 277-file blocker (the 286 was a stale tally — superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277`). |
 | `key.cpp` / `keyboard.cpp` | `key.h` includes `<windows.h>` *and* `..\wwflat32\include\keyboard.h`; the keyboard buffer is filled from the Windows message loop. |
-| `w95trace.cpp` | `::OutputDebugStringW` — Windows. |
+| `w95trace.cpp` | migrated as `cnc_w95trace`, with a crate, a harness and a regen script. |
 | `cominit.cpp` | live, and reachable: nine lines survive the preprocessor, `ComInit::ComInit` calling `OleInitialize`. Blocked on COM, not on translation. |
 | `dde.cpp` / `ccdde.cpp` (Red Alert) | **live under shipped defines; unqueued this plan**: `#ifdef WIN32` from line 44/52 to the end, and the shipped `RedAlert.vcxproj:71` defines `WIN32` on the command line — so under the shipped flags `dde.cpp` measures 83 and `ccdde.cpp` 130 own live lines (both 0 under `-DTRUE_FALSE_DEFINED` alone; GAP-10 verdict below). The earlier "compiled out" reading was a premise about where `WIN32` comes from, corrected below. |
 | `internet.cpp` / `tcpip.cpp` (Red Alert) | **live under shipped defines; unqueued this plan**: `#ifdef WIN32` from line 50/56; 198 and 382 own live lines under the shipped flags (both 0 under `-DTRUE_FALSE_DEFINED` alone) — GAP-10 measurements. |
 | `rawolapi.cpp`, `wolapiob.cpp`, `woledit.cpp` | **compiled out**: the same `#ifdef WOLAPI_INTEGRATION`, from the first conditional to the last, with no `#else` to fall back on. Each preprocesses to zero lines — 1,911, 3,065 and 137 lines of source, none of it live. |
-| `mplib.cpp`, `mpmgrd.cpp` | DOS DPMI: `<i86.h>`, `magic.h`, `rtq.h`. |
+| `mplib.cpp` | migrated as `cnc_mplib`, with a crate, a harness and a regen script. |
+| `mpmgrd.cpp` | DOS DPMI: `<i86.h>`, `magic.h`, `rtq.h`. |
 | `getcpu.cpp` | the routines it calls (`Detect_MMX_Availability`, `CPUType`, `VendorID`) live in `.ASM`. |
 | `bmp8.cpp` | migrated as `cnc_bmp8`, the way `mixfile` was: the module's own logic is the read and the palette transform, and `bmp8stub.h` spells the GDI surface over stdio and a recorder — `ReadFile` records each request and its bytes, `CreatePalette` records the 256 entries it is handed, `CreateDIBitmap` records the info header. What is *not* here: `drawBmp`, which is GDI end to end, and the shipped `~BMP8`, which spells `hBitmap` where the class declares `hBMP` — so the file as shipped does not compile at all, and the pre-pass corrects it (see the case study below). |
 | `dibfile.cpp` / `dibutil.cpp` | their bodies are inside `#if (0)` ("ST - 5/8/2019"), and what they *would* call is `dibapi.h`'s GDI layer. |
 | `mpu.cpp` | `Get_CPU_Clock` is inline assembly (`db 0fh,031h`) under a `__BORLANDC__` guard that is never defined. |
 | `bench.cpp`, `alloc.cpp` | compiled out (`#if (0)`) from top to bottom; `bench`'s only use of `mpu.h` dies with it. |
+| `ccdde.cpp` (Tiberian Dawn) | migrated as `cnc_ccdde_td`, with a crate, a harness and a regen script. |
+| `dde.cpp` (Tiberian Dawn) | migrated as `cnc_dde_td`, with a crate, a harness and a regen script. |
+| `tcpip.cpp` (Tiberian Dawn) | migrated as `cnc_tcpip_td`, with a crate, a harness and a regen script. |
+| `ipx.cpp` (Tiberian Dawn) | migrated as `cnc_ipx_td`, with a crate, a harness and a regen script. |
+| `winstub.cpp` (Tiberian Dawn) | migrated as `cnc_winstub_td`, with a crate, a harness and a regen script. |
+| `terrain.cpp` (Tiberian Dawn) | migrated as `cnc_terrain_td`, with a crate, a harness and a regen script. |
+| `reinf.cpp` (Tiberian Dawn) | migrated as `cnc_reinf_td`, with a crate, a harness and a regen script. |
+| `scenario.cpp` (Tiberian Dawn) | migrated as `cnc_scenario_td`, with a crate, a harness and a regen script. |
+| `startup.cpp` (Tiberian Dawn) | migrated as `cnc_startup_td`, with a crate, a harness and a regen script. |
+| `combuf.cpp` (Tiberian Dawn) | migrated as `cnc_combuf_td`, with a crate, a harness and a regen script. |
+| `iomap.cpp` (Tiberian Dawn) | migrated as `cnc_iomap_td`, with a crate, a harness and a regen script. |
+| `internet.cpp` (Tiberian Dawn) | migrated as `cnc_internet_td`, with a crate, a harness and a regen script. |
+| `teamtype.cpp` (Red Alert) | migrated as `cnc_teamtype`, with a crate, a harness and a regen script. |
+| `saveload.cpp` (Red Alert) | migrated as `cnc_saveload`, with a crate, a harness and a regen script. |
+| `score.cpp` (Red Alert) | migrated as `cnc_score`, with a crate, a harness and a regen script. |
+| `sidebarglyphx.cpp` (Tiberian Dawn) | migrated as `cnc_sidebarglyphx_td`, with a crate, a harness and a regen script. |
+| `sidebar.cpp` (Tiberian Dawn) | migrated as `cnc_sidebar_td`, with a crate, a harness and a regen script. |
+| `ioobj.cpp` (Tiberian Dawn) | migrated as `cnc_ioobj_td`, with a crate, a harness and a regen script. |
+| `init.cpp` (Tiberian Dawn) | migrated as `cnc_init_td`, with a crate, a harness and a regen script. |
+| `display.cpp` (Tiberian Dawn) | migrated as `cnc_display_td`, with a crate, a harness and a regen script. |
+| `nulldlg.cpp` (Tiberian Dawn) | migrated as `cnc_nulldlg_td`, with a crate, a harness and a regen script. |
+| `netdlg.cpp` (Tiberian Dawn) | migrated as `cnc_netdlg_td`, with a crate, a harness and a regen script. |
+| `mplayer.cpp` (Tiberian Dawn) | migrated as `cnc_mplayer_td`, with a crate, a harness and a regen script. |
+| `findpath.cpp` (Tiberian Dawn) | migrated as `cnc_findpath_td`, with a crate, a harness and a regen script. |
+| `map.cpp` (Tiberian Dawn) | migrated as `cnc_map_td`, with a crate, a harness and a regen script. |
+| `radar.cpp` (Tiberian Dawn) | migrated as `cnc_radar_td`, with a crate, a harness and a regen script. |
+| `anim.cpp` (Tiberian Dawn) | migrated as `cnc_anim_td`, with a crate, a harness and a regen script. |
+| `team.cpp` (Tiberian Dawn) | migrated as `cnc_team_td`, with a crate, a harness and a regen script. |
+| `ipxmgr.cpp` (Tiberian Dawn) | migrated as `cnc_ipxmgr_td`, with a crate, a harness and a regen script. |
+| `queue.cpp` (Red Alert) | migrated as `cnc_queue`, with a crate, a harness and a regen script. |
+| `queue.cpp` (Tiberian Dawn) | migrated as `cnc_queue_td`, with a crate, a harness and a regen script. |
+| `house.cpp` (Red Alert) | migrated as `cnc_house`, with a crate, a harness and a regen script. |
+| `conquer.cpp` (Red Alert) | migrated as `cnc_conquer`, with a crate, a harness and a regen script. |
+| `conquer.cpp` (Tiberian Dawn) | migrated as `cnc_conquer_td`, with a crate, a harness and a regen script. |
+| `mapedsel.cpp` (Red Alert) | migrated as `cnc_mapedsel`, with a crate, a harness and a regen script. |
+| `mpgset.cpp` | migrated as `cnc_mpgset`, with a crate, a harness and a regen script. |
+| `mapedtm.cpp` (Red Alert) | migrated as `cnc_mapedtm`, with a crate, a harness and a regen script. |
+| `tenmgr.cpp` | migrated as `cnc_tenmgr`, with a crate, a harness and a regen script. |
+| `wspipx.cpp` | migrated as `cnc_wspipx`, with a crate, a harness and a regen script. |
+| `tevent.cpp` | migrated as `cnc_tevent`, with a crate, a harness and a regen script. |
+| `taction.cpp` | migrated as `cnc_taction`, with a crate, a harness and a regen script. |
+| `vortex.cpp` | migrated as `cnc_vortex`, with a crate, a harness and a regen script. |
+| `mcimovie.cpp` | migrated as `cnc_mcimovie`, with a crate, a harness and a regen script. |
+| `mci.cpp` | migrated as `cnc_mci`, with a crate, a harness and a regen script. |
+| `inicode.cpp` | migrated as `cnc_inicode`, with a crate, a harness and a regen script. |
+| `bullet.cpp` (Tiberian Dawn) | migrated as `cnc_bullet_td`, with a crate, a harness and a regen script. |
+| `foot.cpp` (Tiberian Dawn) | migrated as `cnc_foot_td`, with a crate, a harness and a regen script. |
+| `session.cpp` (Red Alert) | migrated as `cnc_session`, with a crate, a harness and a regen script. |
+| `mapedplc.cpp` (Red Alert) | migrated as `cnc_mapedplc`, with a crate, a harness and a regen script. |
+| `mapedplc.cpp` (Tiberian Dawn) | migrated as `cnc_mapedplc_td`, with a crate, a harness and a regen script. |
+| `mapedsel.cpp` (Tiberian Dawn) | migrated as `cnc_mapedsel_td`, with a crate, a harness and a regen script. |
+| `mapedit.cpp` (Red Alert) | migrated as `cnc_mapedit`, with a crate, a harness and a regen script. |
+| `mapedit.cpp` (Tiberian Dawn) | migrated as `cnc_mapedit_td`, with a crate, a harness and a regen script. |
+| `mapedtm.cpp` (Tiberian Dawn) | migrated as `cnc_mapedtm_td`, with a crate, a harness and a regen script. |
+| `mapeddlg.cpp` (Red Alert) | migrated as `cnc_mapeddlg`, with a crate, a harness and a regen script. |
+| `mapeddlg.cpp` (Tiberian Dawn) | migrated as `cnc_mapeddlg_td`, with a crate, a harness and a regen script. |
 
 **GAP-10 verdict (measured 2026-12-07; re-run with `python3 tools/measure_units.py --defines shipped REDALERT/STATS.CPP`):** the shipped build supports reading (b) — `WIN32` rides the command line (`RedAlert.vcxproj:71`), so of the five contested units `ccdde.cpp`/`dde.cpp`/`internet.cpp`/`tcpip.cpp`/`stats.cpp`, all read 0 own live lines under `-DTRUE_FALSE_DEFINED` alone but under the shipped defines measure 130/83/198/382/30 own live lines, and branch (b) was taken: `dde`, `ccdde`, `internet` and `tcpip` are recorded above as `live under shipped defines; unqueued this plan` (no migration rows; the next plan owns them), while `stats.cpp`'s existing live rows stand. Supporting facts, all grepped/measured: live `#define WIN32` exists at exactly `REDALERT/WIN32LIB/RAWFILE.H:42`, `REDALERT/WIN32LIB/TIMER.H:39`, `REDALERT/WIN32LIB/wwstd.h:46`, `REDALERT/WIN32LIB/MODEMREG.H:18`, `TIBERIANDAWN/REAL.H:124`, `TIBERIANDAWN/WIN32LIB/RAWFILE.H:42`, `TIBERIANDAWN/WIN32LIB/TIMER.H:39`, `TIBERIANDAWN/WIN32LIB/MODEMREG.H:18` (plus `WIN32_LEAN_AND_MEAN` spellings and two commented-out lines the grep also surfaces); no game unit's include chain reaches `REAL.H` — no source file `#include`s it anywhere in the tree, it is referenced only by `TiberianDawn.vcxproj:273`'s `ClInclude` list — and the four WIN32LIB sites are `#ifndef WIN32` fallbacks that cannot fire once the command line defines the symbol, so no header hands any of the five units `WIN32` under bare protocol flags (their `#ifdef WIN32` guards sit before every include and each unit's full expansion is 0 lines under flag set (a)). Evidence: `.omo/evidence/task-1-migrate-remaining-units.md`.
 
