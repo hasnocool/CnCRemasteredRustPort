@@ -1,6 +1,6 @@
 # Remote CI Workflow
 
-Remote CI is defined in `.github/workflows/ci.yml`. It runs the exact
+Remote CI is defined in `.github/workflows/gate.yml`. It runs the exact
 same gate as local development: `bash scripts/ci-local.sh`
 (AGENTS.md §4.2, §4.3). Local usage, stages, options, logging, and exit
 codes are documented in `docs/development/LOCAL_CI.md`.

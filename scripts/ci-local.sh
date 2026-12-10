@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ci-local.sh -- central local CI gate (see docs/hybrid-migration.md + TODO.md).
 #
-# Remote CI (.github/workflows/ci.yml) runs this same script, so local and
+# Remote CI (.github/workflows/gate.yml) runs this same script, so local and
 # remote validation cannot diverge: change the checks here, not in the
 # workflow. See docs/development/LOCAL_CI.md and
 # docs/development/CI_WORKFLOW.md.
