@@ -326,6 +326,66 @@ pub fn set_theme_variation(index: i32, value: bool) {
     }
 }
 
+/// Restore every row's mutable fields to the shipped `_themes` initializer
+/// (`THEME.CPP:56-96`): Scenario/Normal/Variation/Repeat per row, Available
+/// true. Name/Fullname/Duration have no setters and are left untouched.
+/// Test/harness shim: the shipped code never resets the table, but the
+/// parity tests mutate rows through the setters above and `Scan`, and a
+/// polluted table (e.g. every row unavailable) makes the shipped
+/// `Next_Song` do-while spin forever.
+pub fn reset_theme_table_to_shipped() {
+    // (Scenario, Normal, Variation, Repeat) per row, `THEME.CPP:56-96`.
+    const SHIPPED: [(i32, bool, bool, bool); 37] = [
+        (0, false, false, false),
+        (0, false, false, false),
+        (0, true, false, false),
+        (0, true, false, false),
+        (0, true, false, false),
+        (0, true, false, false),
+        (0, true, false, false),
+        (0, true, false, false),
+        (0, true, false, false),
+        (0, true, false, false),
+        (4, true, false, false),
+        (5, true, false, false),
+        (6, true, false, false),
+        (7, true, false, false),
+        (0, true, true, false),
+        (12, true, false, false),
+        (11, false, false, false),
+        (10, true, false, false),
+        (1, true, false, false),
+        (1, true, false, false),
+        (9, true, false, false),
+        (8, true, false, false),
+        (7, true, false, false),
+        (0, true, false, false),
+        (2, true, false, false),
+        (3, true, false, false),
+        (4, true, false, false),
+        (12, false, true, false),
+        (5, false, true, false),
+        (0, true, false, false),
+        (6, true, true, false),
+        (0, true, false, false),
+        (13, false, true, false),
+        (6, false, false, false),
+        (0, false, true, true),
+        (0, false, false, true),
+        (0, false, false, true),
+    ];
+    unsafe {
+        let themes = generated::_themes_18_get_mut();
+        for (row, &(scenario, normal, variation, repeat)) in themes.iter_mut().zip(SHIPPED.iter()) {
+            row.Scenario = scenario;
+            row.Normal = normal;
+            row.Variation = variation;
+            row.Repeat = repeat;
+            row.Available = true;
+        }
+    }
+}
+
 /// The score engine: the three shipped fields and the shipped members.
 pub struct Theme {
     raw: generated::ThemeClass,

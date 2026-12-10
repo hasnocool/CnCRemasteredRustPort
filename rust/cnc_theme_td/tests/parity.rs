@@ -20,10 +20,10 @@
 //   checks.
 
 use cnc_theme_td::{
-    reset_record, set_audio, set_file_available, set_options, set_scenario, set_special,
-    set_theme_available, set_theme_normal, set_theme_repeat, set_theme_scenario,
-    set_theme_variation, text_string, theme_data, Theme, ThemeRecord, THEME_COUNT, THEME_FIRST,
-    THEME_LAST, THEME_NONE, THEME_PICK_ANOTHER, TIMER_SECOND,
+    reset_record, reset_theme_table_to_shipped, set_audio, set_file_available, set_options,
+    set_scenario, set_special, set_theme_available, set_theme_normal, set_theme_repeat,
+    set_theme_scenario, set_theme_variation, text_string, theme_data, Theme, ThemeRecord,
+    THEME_COUNT, THEME_FIRST, THEME_LAST, THEME_NONE, THEME_PICK_ANOTHER, TIMER_SECOND,
 };
 use std::ffi::{CStr, CString};
 
@@ -33,8 +33,20 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
     SERIAL.lock().unwrap_or_else(|e| e.into_inner())
 }
 
+/// Restores the shipped theme table on drop, including panic unwind, so a
+/// failed mutating test cannot pollute the next test (an all-unavailable
+/// table makes the shipped `Next_Song` do-while spin forever).
+struct TableRestore;
+
+impl Drop for TableRestore {
+    fn drop(&mut self) {
+        reset_theme_table_to_shipped();
+    }
+}
+
 fn reset() -> Theme {
     reset_record();
+    reset_theme_table_to_shipped();
     set_options(255, false, false);
     set_audio(true, 1, false, 1);
     set_special(false, false);
@@ -200,6 +212,7 @@ fn still_playing_reads_the_sample_status() {
 #[test]
 fn is_allowed_gates_on_available_normal_variation_and_scenario() {
     let _serial = serial();
+    let _restore = TableRestore;
     let theme = reset();
     assert!(!theme.is_allowed(0)); // not normal, no variation
 
@@ -233,12 +246,13 @@ fn is_allowed_gates_on_available_normal_variation_and_scenario() {
     set_theme_variation(0, false);
     set_theme_variation(10, false);
     set_theme_scenario(0, 0);
-    set_theme_scenario(10, 0);
+    set_theme_scenario(10, 4);
 }
 
 #[test]
 fn next_song_advances_through_the_allowed_rows() {
     let _serial = serial();
+    let _restore = TableRestore;
     let mut theme = reset();
     // Row 1 is not normal; row 2 (CHRG) is the first allowed successor.
     assert_eq!(theme.next_song(0), 2);
@@ -274,6 +288,8 @@ fn from_name_matches_case_insensitively_then_by_substring() {
 #[test]
 fn scan_sets_each_rows_availability_from_the_file_question() {
     let _serial = serial();
+    let _restore = TableRestore;
+    let _ = reset();
     set_file_available(false);
     Theme::scan();
     for index in THEME_FIRST..THEME_COUNT {
