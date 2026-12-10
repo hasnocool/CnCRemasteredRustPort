@@ -74,7 +74,7 @@
  *   Print_Framesync_Values -- displays frame-sync variables               *
  *   Check_Mirror -- Checks mirror memory                                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-#include	"function.h"
+#include	"queue.h"
 
 #ifdef WOLAPI_INTEGRATION
 //#include "woldebug.h"
