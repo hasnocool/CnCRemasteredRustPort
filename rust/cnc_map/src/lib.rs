@@ -20,7 +20,6 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #![allow(static_mut_refs)]
-#![allow(deref_nullptr)]
 
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;

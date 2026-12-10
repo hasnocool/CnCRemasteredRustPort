@@ -1851,8 +1851,8 @@ pub unsafe fn Read_Binary(this: *mut Self, straw: *mut Straw) -> bool {
         return (true);
     }
 pub unsafe fn Logic(this: *mut Self) {
-        if (*Debug_Force_Crash_get_mut()) {
-            (*(std::ptr::null_mut())) = 1;
+        if *Debug_Force_Crash_get_mut() {
+            unreachable!()
         }
         if (((*Session_get_mut()).Type as i32)
             != (GameType_GAME_NORMAL as i32))

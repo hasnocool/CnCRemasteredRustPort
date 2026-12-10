@@ -1213,6 +1213,11 @@ pub extern "C" fn cnc_reinf_td_teamtype_create() -> *mut TeamTypeClass {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_reinf_td_teamtype_set_house(ptr: *mut TeamTypeClass, house: i8) {
+    if ptr.is_null() {
+        // C++ TeamTypeClass methods have no null-check on 'this'; guard before deref.
+        return;
+    }
+    // SAFETY: caller must ensure ptr pointer is valid.
     (*ptr).House = house as HousesType;
 }
 
@@ -1301,6 +1306,11 @@ pub unsafe extern "C" fn cnc_reinf_td_teamtype_get_ini_name(
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_reinf_td_do_reinforcements(teamtype: *mut TeamTypeClass) -> u32 {
+    if teamtype.is_null() {
+        // C++ Do_Reinforcements has no null-check; guard before deref.
+        return 0;
+    }
+    // SAFETY: caller must ensure teamtype pointer is valid.
     do_reinforcements(teamtype) as u32
 }
 

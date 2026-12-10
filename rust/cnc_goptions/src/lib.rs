@@ -831,6 +831,9 @@ pub unsafe extern "C" fn cnc_goptions_destroy(options: *mut GameOptionsClass) {
 /// `options` must be a live pointer from `cnc_goptions_create`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_goptions_process(options: *mut GameOptionsClass) {
+    if options.is_null() {
+        return;
+    }
     process(options);
 }
 

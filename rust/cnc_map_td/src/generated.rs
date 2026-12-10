@@ -2101,8 +2101,8 @@ pub unsafe fn Write_Binary(this: *mut Self, mut root: *const c_char) -> bool {
         return (true);
     }
 pub unsafe fn Logic(this: *mut Self) {
-        if (*Debug_Force_Crash_get_mut()) {
-            (*(std::ptr::null_mut())) = 1;
+        if *Debug_Force_Crash_get_mut() {
+            unreachable!()
         }
         if (!((*Special_get_mut()).IsTGrowth))
             && (!((*Special_get_mut()).IsTSpread))

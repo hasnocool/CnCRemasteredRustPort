@@ -540,6 +540,9 @@ pub unsafe extern "C" fn cnc_trigger_get(pointer: *const TriggerClass, field: i3
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_set(pointer: *mut TriggerClass, field: i32, value: i32) {
+    if pointer.is_null() {
+        return;
+    }
     match field {
         0 => (*pointer).ID = value,
         1 => (*pointer).IsActive = value as u32,
@@ -567,6 +570,10 @@ pub unsafe extern "C" fn cnc_trigger_as_target(pointer: *const TriggerClass) -> 
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_detach(pointer: *mut TriggerClass, target: i32, all: i32) {
+    if pointer.is_null() {
+        // C++ TriggerClass::Detach has no null-check on 'this'; guard before deref.
+        return;
+    }
     detach(pointer, target, all != 0)
 }
 
