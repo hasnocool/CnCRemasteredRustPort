@@ -552,11 +552,51 @@ def strip_runtime_macros(text: str) -> str:
             f"{type_name}::{ctor}(&raw mut {name}, {args});"
         )
 
-    text = re.sub(
-        r"object_unsafe!\(\s*(\w+)\s*,\s*([\w:]+)\(([^;]*?)\)\s*\)\s*;",
-        construct_call,
-        text,
-    )
+    # Balanced scan (args may contain nested calls with parens).
+    def _expand_object_unsafe(s):
+        out = []
+        i = 0
+        needle = "object_unsafe!("
+        while True:
+            j = s.find(needle, i)
+            if j < 0:
+                out.append(s[i:])
+                break
+            k = j + len(needle)
+            m = re.match(r"\s*(\w+)\s*,\s*([\w:]+)\(", s[k:])
+            if not m:
+                out.append(s[i:j + len(needle)])
+                i = j + len(needle)
+                continue
+            name, path = m.group(1), m.group(2)
+            args_start = k + m.end()
+            depth = 1
+            q = args_start
+            while q < len(s) and depth > 0:
+                if s[q] == "(":
+                    depth += 1
+                elif s[q] == ")":
+                    depth -= 1
+                q += 1
+            # q is past the ctor-call close; expect macro close + semicolon.
+            args = s[args_start:q - 1]
+            r = q
+            while r < len(s) and s[r] in " \t\n\r":
+                r += 1
+            if r >= len(s) or s[r] != ")":
+                out.append(s[i:j + len(needle)])
+                i = j + len(needle)
+                continue
+            r += 1
+            while r < len(s) and s[r] in " \t\n\r":
+                r += 1
+            if r < len(s) and s[r] == ";":
+                r += 1
+            out.append(s[i:j])
+            out.append(construct_call(type("M", (), {"group": lambda self, n, _n=name, _p=path, _a=args: (_n, _p, _a)[n - 1]})()))
+            i = r
+        return "".join(out)
+    text = _expand_object_unsafe(text)
     # `object_unsafe!(name, Type)` (no initialiser) is a zero-initialised local.
     # The type must be a bare name: a qualified `Type::method(...)` is handled
     # by the rule above, and matching it here would mangle it.
@@ -739,6 +779,7 @@ def split_impl_members(body: str) -> list[tuple[str, str]]:
         if match:
             start = i
             depth = 0
+            bdepth = 0
             j = i
             while j < n:
                 c = body[j]
@@ -751,13 +792,17 @@ def split_impl_members(body: str) -> list[tuple[str, str]]:
                 if c == "/" and j + 1 < n and body[j + 1] == "*":
                     j = _skip_block_comment(body, j)
                     continue
-                if c == "{":
+                if c == "[":
+                    bdepth += 1
+                elif c == "]":
+                    bdepth -= 1
+                elif c == "{":
                     depth += 1
                 elif c == "}":
                     depth -= 1
                     if depth == 0:
                         break
-                elif c == ";" and depth == 0:
+                elif c == ";" and depth == 0 and bdepth == 0:
                     break  # a declaration with no body
                 j += 1
             members.append((match.group(1), body[start:j + 1]))
