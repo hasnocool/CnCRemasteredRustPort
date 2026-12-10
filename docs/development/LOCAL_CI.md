@@ -1,9 +1,11 @@
 # Local CI
 
-`scripts/ci-local.sh` is the sole validation gate for this
-repository (AGENTS.md §4, §5.2, §14.3, §14.6). Validation is
-local-only: run `bash scripts/ci-local.sh` before commit/push and
-push only on exit 0. See `docs/development/CI_WORKFLOW.md`.
+`scripts/ci-local.sh` is the sole validation gate definition for this
+repository (AGENTS.md §4, §5.2, §14.3, §14.6). The same script also
+runs remotely on free-tier GitHub Actions (`.github/workflows/gate.yml`),
+but the local gate is authoritative: run `bash scripts/ci-local.sh`
+before commit/push and push only on exit 0, regardless of remote
+status. See `docs/development/CI_WORKFLOW.md`.
 
 The script resolves the repository root from its own location, so it
 works from any current directory. It always uses the workspace manifest
