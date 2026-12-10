@@ -16,14 +16,21 @@ fn composite(exponent: i32, mantissa: i32) -> i32 {
     (exponent << 24) | (mantissa & 0xFF_FFFF)
 }
 
+fn serial() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 #[test]
 fn default_is_empty() {
+    let _guard = serial();
     let e = Event::new_empty();
     assert_eq!(e.event_type(), 0); // EMPTY
 }
 
 #[test]
 fn constructors_stamp_id_type_frame() {
+    let _guard = serial();
     set_player_id(7);
     set_frame(12345);
     let e = Event::new_type(EventClass_EventType_IDLE);
@@ -36,6 +43,7 @@ fn constructors_stamp_id_type_frame() {
 
 #[test]
 fn id_and_frame_bitfields_truncate() {
+    let _guard = serial();
     set_player_id(63);
     set_frame(-1);
     let e = Event::new_type(EventClass_EventType_IDLE);
@@ -50,6 +58,7 @@ fn id_and_frame_bitfields_truncate() {
 
 #[test]
 fn general_and_sellcell_payloads() {
+    let _guard = serial();
     set_player_id(1);
     set_frame(0);
     let g = Event::new_general(EventClass_EventType_GAMESPEED, -12345);
@@ -61,6 +70,7 @@ fn general_and_sellcell_payloads() {
 
 #[test]
 fn target_whom_keeps_composite() {
+    let _guard = serial();
     // RTTI_CELL = 9, mantissa 4660.
     let comp = composite(9, 4660);
     let e = Event::new_target(EventClass_EventType_REPAIR, comp);
@@ -69,6 +79,7 @@ fn target_whom_keeps_composite() {
 
 #[test]
 fn navcom_and_megamission_fields() {
+    let _guard = serial();
     let (src, dst) = (composite(28, 42), composite(9, 777));
     let n = Event::new_navcom(EventClass_EventType_ARCHIVE, src, dst);
     assert_eq!(n.navcom(), (src, dst));
@@ -85,6 +96,7 @@ fn navcom_and_megamission_fields() {
 
 #[test]
 fn anim_specific_place_special_payloads() {
+    let _guard = serial();
     let a = Event::new_anim(1, 1, 0xDEAD_BEEF, -7);
     assert_eq!(a.event_type(), EventClass_EventType_ANIMATION);
     assert_eq!(a.anim(), (1, 1, 0xDEAD_BEEF, -7));
@@ -101,6 +113,7 @@ fn anim_specific_place_special_payloads() {
 
 #[test]
 fn special_flags_round_trip() {
+    let _guard = serial();
     let mut padding = [0u8; 128];
     for (i, b) in padding.iter_mut().enumerate() {
         *b = (i as u8).wrapping_mul(3).wrapping_add(1);
@@ -113,6 +126,7 @@ fn special_flags_round_trip() {
 
 #[test]
 fn variable_keeps_pointer_and_size() {
+    let _guard = serial();
     let mut payload = [0u8; 64];
     let e = Event::new_variable(
         28, // ADDPLAYER
@@ -126,6 +140,7 @@ fn variable_keeps_pointer_and_size() {
 
 #[test]
 fn static_tables() {
+    let _guard = serial();
     assert_eq!(EventClass_EventType_LAST_EVENT, 31);
     // size_of the used union arm (`EVENT.CPP:60-96`); host `long` is 8
     // bytes here, so FRAMEINFO/ADDPLAYER follow the host ABI on both
