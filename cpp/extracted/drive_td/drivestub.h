@@ -1,0 +1,3712 @@
+// The closure `drive.cpp` (Tiberian Dawn) needs from the object model:
+// `cpp/extracted/foot_td/footstub.h` with its narrowed stub `DriveClass`
+// replaced by the shipped `DRIVE.H` (included below at the foot.h cut), the
+// narrowed derived classes re-added under it, the type-class region moved
+// ahead of the cut, and the `drive_td` completions the shipped `DRIVE.CPP`
+// reaches. Recorder-backed reaches live in `drivestub.cpp`.
+// The closure `foot.cpp` (Tiberian Dawn) needs from the object model:
+// `cpp/extracted/techno_td/technostub.h` with its narrowed stub `FootClass`
+// replaced by the shipped `FOOT.H` (included below at the cut), the narrowed
+// derived classes re-added under it, and the `drive_td` completions the shipped
+// `FOOT.CPP` reaches. Recorder-backed reaches live in `drivestub.cpp`.
+// The closure `house.cpp` needs from the object model -- the Tiberian Dawn
+// copy.
+//
+// `TIBERIANDAWN/HOUSE.CPP` includes `function.h`, the umbrella that pulls in
+// the whole object model, plus `SidebarGlyphx.h` and `defines.h`. Measured
+// with `tools/measure_units.py --defines shipped TIBERIANDAWN/HOUSE.CPP`:
+// **3592 own live lines**, reaching HouseClass plus Building/Unit/Infantry/
+// Aircraft/Vessel type classes, Techno/Foot objects, Team/Factory, Cell/Map,
+// Sidebar, Trigger, Anim and Bullet. Everything foreign is de-virtualised
+// here to the exact members the live bodies use, as recorders: methods answer
+// fixed defaults (0 / false / null / HOUSE_NONE) on both sides of the
+// differential harness, and fields carry the shipped widths.
+//
+// The shipped defines the unit's guards read are restored here, verbatim
+// from `DEFINES.H`: USE_RA_AI (line 58), CHEAT_KEYS (line 88), NEWMENU
+// (lines 70-75, DEMO undefined in the shipped set), BONUS_MISSIONS (65).
+#ifndef DRIVESTUB_H
+#define DRIVESTUB_H
+
+#define USE_RA_AI
+#define CHEAT_KEYS
+#ifndef DEMO
+#define NEWMENU
+#endif
+#define BONUS_MISSIONS
+
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <type_traits>
+
+/* `DEFINES.H:1648-1651`, the Win32 widths. */
+typedef uint32_t COORDINATE;
+typedef int16_t CELL;
+typedef unsigned short TARGET;
+
+/* `DEFINES.H` shipped constants the unit's own header and bodies spell. */
+#define HOUSE_MAX 12
+#define MPLAYER_NAME_MAX 12
+#define TEAMTYPE_MAX 60
+#define CONQUER_PATH_MAX 9
+#define MAP_CELL_MAX_X_BITS 6
+#define MAP_CELL_MAX_Y_BITS 6
+#define MAP_CELL_W (1<<MAP_CELL_MAX_X_BITS)
+#define MAP_CELL_H (1<<MAP_CELL_MAX_Y_BITS)
+#define MAP_CELL_TOTAL (MAP_CELL_W*MAP_CELL_H)
+#define REGION_WIDTH 4
+#define REGION_HEIGHT 4
+#define MAP_REGION_WIDTH (((MAP_CELL_W + (REGION_WIDTH -1)) / REGION_WIDTH)+2)
+#define MAP_REGION_HEIGHT (((MAP_CELL_H + (REGION_HEIGHT -1)) / REGION_HEIGHT)+2)
+#define MAP_TOTAL_REGIONS (MAP_REGION_WIDTH * MAP_REGION_HEIGHT)
+#define TICKS_PER_SECOND 15
+#define TICKS_PER_MINUTE (TICKS_PER_SECOND * 60)
+#define MAX_TEAM_MISSIONS 20
+#define MAX_TEAM_CLASSCOUNT 5
+#define COLUMNS 2
+
+#define MAX_PLAYERS 6
+#define MAX_MULTI_NAMES 8
+#define MAX_MULTI_GAMES 4
+#define UNIT_MAX 500
+#define BUILDING_MAX 500
+#define EACH_UNIT_MAX (UNIT_MAX/4)
+#define EACH_BUILDING_MAX (BUILDING_MAX/4)
+#define TOTAL_CRATE_TYPES 15
+#define TARGET_NONE ((TARGET)0)
+#define NUKE_GONE_TIME (14*TICKS_PER_MINUTE)
+#define ION_CANNON_GONE_TIME (10*TICKS_PER_MINUTE)
+#define AIR_CANNON_GONE_TIME (8*TICKS_PER_MINUTE)
+#define ICON_LEPTON_W 256
+#define ICON_LEPTON_H 256
+#define CELL_LEPTON_W ICON_LEPTON_W
+#define CELL_LEPTON_H ICON_LEPTON_H
+#define TXT_AT_WAR 674
+#define TXT_HAS_ALLIED 673
+#define TXT_INSUFFICIENT_FUNDS 756
+#define TXT_LOW_POWER 755
+#define TXT_PLAYER_DEFEATED 298
+#define TXT_UNKNOWN 691
+#define STRUCTF_NONE 0L
+#define STRUCTF_ADVANCED_POWER (1L << STRUCT_ADVANCED_POWER)
+#define STRUCTF_REPAIR (1L << STRUCT_REPAIR)
+#define STRUCTF_EYE (1L << STRUCT_EYE)
+#define STRUCTF_TEMPLE (1L << STRUCT_TEMPLE)
+#define STRUCTF_HAND (1L << STRUCT_HAND)
+#define STRUCTF_BIO_LAB (1L << STRUCT_BIO_LAB)
+#define STRUCTF_OBELISK (1L << STRUCT_OBELISK)
+#define STRUCTF_ATOWER (1L << STRUCT_ATOWER)
+#define STRUCTF_WEAP (1L << STRUCT_WEAP)
+#define STRUCTF_GTOWER (1L << STRUCT_GTOWER)
+#define STRUCTF_RADAR (1L << STRUCT_RADAR)
+#define STRUCTF_TURRET (1L << STRUCT_TURRET)
+#define STRUCTF_CIV1 (1L << STRUCT_CIV1)
+#define STRUCTF_CIV2 (1L << STRUCT_CIV2)
+#define STRUCTF_CIV3 (1L << STRUCT_CIV3)
+#define STRUCTF_CONST (1L << STRUCT_CONST)
+#define STRUCTF_REFINERY (1L << STRUCT_REFINERY)
+#define STRUCTF_STORAGE (1L << STRUCT_STORAGE)
+#define STRUCTF_HELIPAD (1L << STRUCT_HELIPAD)
+#define STRUCTF_SAM (1L << STRUCT_SAM)
+#define STRUCTF_AIRSTRIP (1L << STRUCT_AIRSTRIP)
+#define STRUCTF_POWER (1L << STRUCT_POWER)
+#define STRUCTF_HOSPITAL (1L << STRUCT_HOSPITAL)
+#define STRUCTF_BARRACKS (1L << STRUCT_BARRACKS)
+#define STRUCTF_TANKER (1L << STRUCT_TANKER)
+#define STRUCTF_MISSION (1L << STRUCT_MISSION)
+#define UNITF_HTANK (1L<<UNIT_HTANK)
+#define UNITF_MTANK (1L<<UNIT_MTANK)
+#define UNITF_LTANK (1L<<UNIT_LTANK)
+#define UNITF_STANK (1L<<UNIT_STANK)
+#define UNITF_FTANK (1L<<UNIT_FTANK)
+#define UNITF_APC (1L<<UNIT_APC)
+#define UNITF_MLRS (1L<<UNIT_MLRS)
+#define UNITF_JEEP (1L<<UNIT_JEEP)
+#define UNITF_BUGGY (1L<<UNIT_BUGGY)
+#define UNITF_HARVESTER (1L<<UNIT_HARVESTER)
+#define UNITF_ARTY (1L<<UNIT_ARTY)
+#define UNITF_MSAM (1L<<UNIT_MSAM)
+#define UNITF_HOVER (1L<<UNIT_HOVER)
+#define UNITF_MHQ (1L<<UNIT_MHQ)
+#define UNITF_GUNBOAT (1L<<UNIT_GUNBOAT)
+#define UNITF_MCV (1L<<UNIT_MCV)
+#define UNITF_BIKE (1L<<UNIT_BIKE)
+#define UNITF_VICE (1L<<UNIT_VICE)
+#define UNITF_TRIC (1L<<UNIT_TRIC)
+#define UNITF_TREX (1L<<UNIT_TREX)
+#define UNITF_RAPT (1L<<UNIT_RAPT)
+#define UNITF_STEG (1L<<UNIT_STEG)
+#define AIRCRAFTF_TRANSPORT (1L << AIRCRAFT_TRANSPORT)
+#define AIRCRAFTF_A10 (1L << AIRCRAFT_A10)
+#define AIRCRAFTF_HELICOPTER (1L << AIRCRAFT_HELICOPTER)
+#define AIRCRAFTF_CARGO (1L << AIRCRAFT_CARGO)
+#define AIRCRAFTF_ORCA (1L << AIRCRAFT_ORCA)
+
+/* `TARGET.H:43-82`, verbatim: the target encoding. */
+typedef enum KindType : unsigned char {
+	KIND_NONE,
+	KIND_CELL,
+	KIND_UNIT,
+	KIND_INFANTRY,
+	KIND_BUILDING,
+	KIND_TERRAIN,
+	KIND_AIRCRAFT,
+	KIND_TEMPLATE,
+	KIND_BULLET,
+	KIND_ANIMATION,
+	KIND_TRIGGER,
+	KIND_TEAM,
+	KIND_TEAMTYPE
+} KindType;
+
+#define TARGET_MANTISSA 12
+#define TARGET_MANTISSA_MASK (~((~0) << TARGET_MANTISSA))
+
+inline KindType Target_Kind(TARGET a)
+{
+	return((KindType)(((unsigned)a) >> TARGET_MANTISSA));
+}
+
+inline TARGET Build_Target(KindType kind, int value)
+{
+	return((TARGET)((((unsigned)kind) << TARGET_MANTISSA) | (unsigned)value));
+}
+
+typedef enum RTTIType : unsigned char {
+	RTTI_NONE=0,
+	RTTI_INFANTRY,
+	RTTI_INFANTRYTYPE,
+	RTTI_UNIT,
+	RTTI_UNITTYPE,
+	RTTI_AIRCRAFT,
+	RTTI_AIRCRAFTTYPE,
+	RTTI_BUILDING,
+	RTTI_BUILDINGTYPE,
+
+	RTTI_TERRAIN,
+	RTTI_ABSTRACTTYPE,
+	RTTI_ANIM,
+	RTTI_ANIMTYPE,
+	RTTI_BULLET,
+	RTTI_BULLETTYPE,
+	RTTI_OVERLAY,
+	RTTI_OVERLAYTYPE,
+	RTTI_SMUDGE,
+	RTTI_SMUDGETYPE,
+	RTTI_TEAM,
+	RTTI_TEMPLATE,
+	RTTI_TEMPLATETYPE,
+	RTTI_TERRAINTYPE,
+	RTTI_OBJECT,
+	RTTI_SPECIAL
+} RTTIType;
+
+typedef enum DiffType : unsigned char {
+	DIFF_EASY,
+	DIFF_NORMAL,
+	DIFF_HARD,
+
+	DIFF_COUNT,
+	DIFF_FIRST = 0
+} DiffType;
+
+typedef enum ProdFailType : unsigned char {
+	PROD_OK,						//	Production request successful.
+	PROD_LIMIT,					//	Failed with production capacity limit reached.
+	PROD_ILLEGAL,				//	Failed because of illegal request.
+	PROD_CANT,					//	Faile because unable to comply (busy or occupied).
+} ProdFailType;
+
+typedef enum SpecialWeaponType : unsigned char {
+	SPC_NONE,
+	SPC_ION_CANNON,			//	Partical beam from satalite (Akira effect).
+	SPC_NUCLEAR_BOMB,			//	Tactical nuclear weapon.
+	SPC_AIR_STRIKE				//	Conventional air strike.
+} SpecialWeaponType;
+
+typedef enum MissionType : char {
+	MISSION_NONE=-1,
+
+	MISSION_SLEEP,				// Do nothing whatsoever.
+	MISSION_ATTACK,			// Attack nearest enemy.
+	MISSION_MOVE,				// Guard location or unit.
+	MISSION_RETREAT,			// Return home for R & R.
+	MISSION_GUARD,				// Stay still.
+	MISSION_STICKY,			// Stay still -- never recruit.
+	MISSION_ENTER,				// Move into object cooperatively.
+	MISSION_CAPTURE,			//	Move into in order to capture.
+	MISSION_HARVEST,			// Hunt for and collect nearby Tiberium.
+	MISSION_GUARD_AREA,		// Active guard of area.
+	MISSION_RETURN,			// Head back to refinery.
+	MISSION_STOP,				// Sit still.
+	MISSION_AMBUSH,			// Wait until discovered.
+	MISSION_HUNT,				// Active search and destroy.
+	MISSION_TIMED_HUNT,		// Wait a while, then go into HUNT (multiplayer AI)
+	MISSION_UNLOAD,			// Search for and deliver cargo.
+	MISSION_SABOTAGE,			//	Move into in order to destroy.
+	MISSION_CONSTRUCTION,	// Building buildup operation.
+	MISSION_DECONSTRUCTION,	// Building builddown operation.
+	MISSION_REPAIR,			// Repair process mission.
+	MISSION_RESCUE,
+	MISSION_MISSILE,
+
+	MISSION_COUNT,
+	MISSION_FIRST=0
+} MissionType;
+
+typedef enum HousesType : char {
+	HOUSE_NONE=-1,
+	HOUSE_GOOD,					// Global Defense Initiative
+	HOUSE_BAD,					// Brotherhood of Nod
+	HOUSE_NEUTRAL,				// Civilians
+	HOUSE_JP,					// Disaster Containment Team
+	HOUSE_MULTI1,				// Multi-Player house #1
+	HOUSE_MULTI2,				// Multi-Player house #2
+	HOUSE_MULTI3,				// Multi-Player house #3
+	HOUSE_MULTI4,				// Multi-Player house #4
+	HOUSE_MULTI5,				// Multi-Player house #5
+	HOUSE_MULTI6,				// Multi-Player house #6
+
+	HOUSE_COUNT,
+	HOUSE_FIRST=HOUSE_GOOD
+} HousesType;
+
+/* `DEFINES.H:674-683`, verbatim. */
+#define HOUSEF_GOOD		(1<<HOUSE_GOOD)
+#define HOUSEF_BAD		(1<<HOUSE_BAD)
+#define HOUSEF_NEUTRAL	(1<<HOUSE_NEUTRAL)
+#define HOUSEF_JP		(1<<HOUSE_JP)
+#define HOUSEF_MULTI1	(1<<HOUSE_MULTI1)
+#define HOUSEF_MULTI2	(1<<HOUSE_MULTI2)
+#define HOUSEF_MULTI3	(1<<HOUSE_MULTI3)
+#define HOUSEF_MULTI4	(1<<HOUSE_MULTI4)
+#define HOUSEF_MULTI5	(1<<HOUSE_MULTI5)
+#define HOUSEF_MULTI6	(1<<HOUSE_MULTI6)
+
+typedef enum PlayerColorType : char {
+	REMAP_NONE = -1,
+	REMAP_GOLD,
+	REMAP_FIRST=REMAP_GOLD,
+	REMAP_LTBLUE,
+	REMAP_RED,
+	REMAP_GREEN,
+	REMAP_ORANGE,
+	REMAP_BLUE,
+	REMAP_LAST=REMAP_BLUE,
+
+	REMAP_COUNT
+} PlayerColorType;
+
+typedef enum StructType : char {
+	STRUCT_NONE=-1,
+	STRUCT_WEAP,
+	STRUCT_GTOWER,
+	STRUCT_ATOWER,
+	STRUCT_OBELISK,
+	STRUCT_RADAR,
+	STRUCT_TURRET,
+	STRUCT_CONST,
+	STRUCT_REFINERY,
+	STRUCT_STORAGE,
+	STRUCT_HELIPAD,
+	STRUCT_SAM,
+	STRUCT_AIRSTRIP,
+	STRUCT_POWER,
+	STRUCT_ADVANCED_POWER,
+	STRUCT_HOSPITAL,
+	STRUCT_BARRACKS,
+	STRUCT_TANKER,
+	STRUCT_REPAIR,
+	STRUCT_BIO_LAB,
+	STRUCT_HAND,
+	STRUCT_TEMPLE,
+	STRUCT_EYE,
+	STRUCT_MISSION,
+
+	/*
+	**	All buildings that are never used as a prerequisite
+	**	for construction, follow this point. Typically, this is
+	**	limited to civilian structures.
+	*/
+	STRUCT_V01,
+	STRUCT_V02,
+	STRUCT_V03,
+	STRUCT_V04,
+	STRUCT_V05,
+	STRUCT_V06,
+	STRUCT_V07,
+	STRUCT_V08,
+	STRUCT_V09,
+	STRUCT_V10,
+	STRUCT_V11,
+	STRUCT_V12,
+	STRUCT_V13,
+	STRUCT_V14,
+	STRUCT_V15,
+	STRUCT_V16,
+	STRUCT_V17,
+	STRUCT_V18,
+	STRUCT_PUMP,
+	STRUCT_V20,
+	STRUCT_V21,
+	STRUCT_V22,
+	STRUCT_V23,
+	STRUCT_V24,
+	STRUCT_V25,
+	STRUCT_V26,
+	STRUCT_V27,
+	STRUCT_V28,
+	STRUCT_V29,
+	STRUCT_V30,
+	STRUCT_V31,
+	STRUCT_V32,
+	STRUCT_V33,
+	STRUCT_V34,
+	STRUCT_V35,
+	STRUCT_V36,
+	STRUCT_V37,
+#ifdef OBSOLETE
+	STRUCT_ROAD,
+#endif
+	STRUCT_SANDBAG_WALL,
+	STRUCT_CYCLONE_WALL,
+	STRUCT_BRICK_WALL,
+	STRUCT_BARBWIRE_WALL,
+	STRUCT_WOOD_WALL,
+
+	STRUCT_COUNT,
+	STRUCT_FIRST=0
+} StructType;
+
+typedef enum OverlayType : char {
+	OVERLAY_NONE=-1,
+	OVERLAY_CONCRETE,			// Concrete.
+	OVERLAY_SANDBAG_WALL,	// Piled sandbags.
+	OVERLAY_CYCLONE_WALL,	// Chain-link fence.
+	OVERLAY_BRICK_WALL,		// Solid concrete wall.
+	OVERLAY_BARBWIRE_WALL,	// Barbed-wire wall.
+	OVERLAY_WOOD_WALL,		// Wooden fence.
+	OVERLAY_TIBERIUM1,		// Tiberium patch.
+	OVERLAY_TIBERIUM2,		// Tiberium patch.
+	OVERLAY_TIBERIUM3,		// Tiberium patch.
+	OVERLAY_TIBERIUM4,		// Tiberium patch.
+	OVERLAY_TIBERIUM5,		// Tiberium patch.
+	OVERLAY_TIBERIUM6,		// Tiberium patch.
+	OVERLAY_TIBERIUM7,		// Tiberium patch.
+	OVERLAY_TIBERIUM8,		// Tiberium patch.
+	OVERLAY_TIBERIUM9,		// Tiberium patch.
+	OVERLAY_TIBERIUM10,		// Tiberium patch.
+	OVERLAY_TIBERIUM11,		// Tiberium patch.
+	OVERLAY_TIBERIUM12,		// Tiberium patch.
+	OVERLAY_ROAD,				// Road/concrete piece.
+	OVERLAY_SQUISH,			// Squish mark for overran infantry.
+	OVERLAY_V12,				// Haystacks
+	OVERLAY_V13,				// Haystack
+	OVERLAY_V14,				// Wheat field
+	OVERLAY_V15,				// Fallow field
+	OVERLAY_V16,				//	Corn field
+	OVERLAY_V17,				// Celery field
+	OVERLAY_V18,				// Potato field
+	OVERLAY_FLAG_SPOT,		// Flag start location.
+	OVERLAY_WOOD_CRATE,		// Wooden goodie crate.
+	OVERLAY_STEEL_CRATE,		//	Steel goodie crate.
+
+	OVERLAY_COUNT,
+	OVERLAY_FIRST=0
+} OverlayType;
+
+typedef enum InfantryType : char {
+	INFANTRY_NONE=-1,
+	INFANTRY_E1,				// Mini-gun armed.
+	INFANTRY_E2,				// Grenade thrower.
+	INFANTRY_E3,				// Rocket launcher.
+	INFANTRY_E4,				// Flame thrower equipped.
+	INFANTRY_E5,				// Chemical thrower equipped.
+	INFANTRY_E7,				// Engineer.
+	INFANTRY_RAMBO,			// Commando.
+
+	INFANTRY_C1,				// Civilian
+	INFANTRY_C2,				// Civilian
+	INFANTRY_C3,				// Civilian
+	INFANTRY_C4,				// Civilian
+	INFANTRY_C5,				// Civilian
+	INFANTRY_C6,				// Civilian
+	INFANTRY_C7,				// Civilian
+	INFANTRY_C8,				// Civilian
+	INFANTRY_C9,				// Civilian
+	INFANTRY_C10,				// Nikumba
+	INFANTRY_MOEBIUS,			// Dr. Moebius
+	INFANTRY_DELPHI,			// Agent "Delphi"
+	INFANTRY_CHAN,				// Dr. Chan
+
+	INFANTRY_COUNT,
+	INFANTRY_FIRST=0
+} InfantryType;
+
+typedef enum UnitType : char{
+	UNIT_NONE=-1,
+	UNIT_HTANK,					// Heavy tank (Mammoth).
+	UNIT_MTANK,					// Medium tank (M1).
+	UNIT_LTANK,					// Light tank ('Bradly').
+	UNIT_STANK,					// Stealth tank (Romulan).
+	UNIT_FTANK,					// Flame thrower tank.
+	UNIT_VICE,					// Visceroid
+	UNIT_APC,					// APC.
+	UNIT_MLRS,					// MLRS rocket launcher.
+	UNIT_JEEP,					// 4x4 jeep replacement.
+	UNIT_BUGGY,					// Rat patrol dune buggy type.
+	UNIT_HARVESTER,			// Resource gathering vehicle.
+	UNIT_ARTY,					// Artillery unit.
+	UNIT_MSAM,					// Anti-Aircraft vehicle.
+	UNIT_HOVER,					// Hovercraft.
+	UNIT_MHQ,					// Mobile Head Quarters.
+	UNIT_GUNBOAT,				// Gunboat
+	UNIT_MCV,					// Mobile construction vehicle.
+	UNIT_BIKE,					// Nod recon motor-bike.
+	UNIT_TRIC,					// Triceratops
+	UNIT_TREX,					//	Tyranosaurus Rex
+	UNIT_RAPT,					//	Velociraptor
+	UNIT_STEG,					//	Stegasaurus
+
+#ifdef PETROGLYPH_EXAMPLE_MOD
+	UNIT_NUKE_TANK,			// Mammoth with a nuke
+#endif			
+
+	UNIT_COUNT,
+	UNIT_FIRST=0
+} UnitType;
+
+typedef enum AircraftType : char {
+	AIRCRAFT_TRANSPORT,			// Transport helicopter.
+	AIRCRAFT_A10,					// Ground attack plane.
+	AIRCRAFT_HELICOPTER,			// Apache gunship.
+	AIRCRAFT_CARGO,				// Cargo plane.
+	AIRCRAFT_ORCA,					// Nod attack helicopter.
+
+	AIRCRAFT_COUNT,
+	AIRCRAFT_NONE=-1,
+	AIRCRAFT_FIRST=0
+} AircraftType;
+
+typedef enum RadarEnum : unsigned char
+{
+	RADAR_NONE,	// Radar map doesn't exist at all
+	RADAR_OFF,	// Radar map is present, but displayed as off and non-interactive
+	RADAR_ON	// Radar map is present, visible, and fully interactive
+} RadarEnum;
+
+typedef enum ArmorType : unsigned char {
+	ARMOR_NONE,			// Vulnerable to SA and HE.
+	ARMOR_WOOD,			// Vulnerable to HE and Fire.
+	ARMOR_ALUMINUM,	// Vulnerable to AP and SA.
+	ARMOR_STEEL,		// Vulnerable to AP.
+	ARMOR_CONCRETE,	// Vulnerable to HE and AP.
+
+	ARMOR_COUNT
+} ArmorType;
+
+typedef enum VoxType : char{
+	VOX_NONE=-1,
+	VOX_ACCOMPLISHED,					//	mission accomplished
+	VOX_FAIL,							//	your mission has failed
+	VOX_NO_FACTORY,					//	unable to comply, building in progress
+	VOX_CONSTRUCTION,					//	construction complete
+	VOX_UNIT_READY,					// unit ready
+	VOX_NEW_CONSTRUCT,				//	new construction options
+	VOX_DEPLOY,							//	cannot deploy here
+	VOX_DEAD_GDI,						//	GDI unit destroyed
+	VOX_DEAD_NOD,						//	Nod unit destroyed
+	VOX_DEAD_CIV,						//	civilian killed
+//	VOX_AFFIRMATIVE,					//	affirmative
+//	VOX_NEGATIVE,						//	negative
+//	VOX_UPGRADE_UNIT,					//	upgrade complete, new unit available
+//	VOX_UPGRADE_STRUCT,				//	upgrade complete, new structure available
+	VOX_NO_CASH,						//	insufficient funds
+	VOX_CONTROL_EXIT,					//	battle control terminated
+	VOX_REINFORCEMENTS,				//	reinforcements have arrived
+	VOX_CANCELED,						//	canceled
+	VOX_BUILDING,						//	building
+	VOX_LOW_POWER,						//	low power
+	VOX_NO_POWER,						//	insufficient power
+	VOX_NEED_MO_MONEY,				//	need more funds
+	VOX_BASE_UNDER_ATTACK,			//	our base is under attack
+	VOX_INCOMING_MISSILE,			//	incoming missile
+	VOX_ENEMY_PLANES,					//	enemy planes approaching
+	VOX_INCOMING_NUKE,				//	nuclear warhead approaching - "NUKE1"
+//	VOX_RADIATION_OK,					//	radiation levels are acceptable
+//	VOX_RADIATION_FATAL,				//	radiation levels are fatal
+	VOX_UNABLE_TO_BUILD,				//	unable to build more
+	VOX_PRIMARY_SELECTED,			//	primary building selected
+//	VOX_REPAIRS_COMPLETE,			//	repairs completed
+	VOX_NOD_CAPTURED,					//	Nod building captured
+	VOX_GDI_CAPTURED,					//	GDI building captured
+//	VOX_STRUCTURE_SOLD,				//	structure sold
+	VOX_ION_CHARGING,					//	ion cannon charging
+	VOX_ION_READY,						//	ion cannon ready
+	VOX_NUKE_AVAILABLE,				//	nuclear weapon available
+	VOX_NUKE_LAUNCHED,				//	nuclear weapon launched - "NUKLNCH1"
+	VOX_UNIT_LOST,						//	unit lost
+	VOX_STRUCTURE_LOST,				// structure lost
+	VOX_NEED_HARVESTER,				// need harvester
+	VOX_SELECT_TARGET,				// select target
+	VOX_AIRSTRIKE_READY,				// airstrike ready
+	VOX_NOT_READY,						//	not ready
+	VOX_TRANSPORT_SIGHTED,			// Nod transport sighted
+	VOX_TRANSPORT_LOADED,			// Nod transport loaded
+	VOX_PREPARE,						//	enemy approaching
+	VOX_NEED_MO_CAPACITY,			//	silos needed
+	VOX_SUSPENDED,						//	on hold
+	VOX_REPAIRING,						//	repairing
+	VOX_ENEMY_STRUCTURE,				//	enemy structure destroyed
+	VOX_GDI_STRUCTURE,				//	GDI structure destroyed
+	VOX_NOD_STRUCTURE,				//	NOD structure destroyed
+	VOX_ENEMY_UNIT,					// Enemy unit destroyed.
+//	VOX_GOLD_UNIT,						//	gold unit destroyed
+//	VOX_GOLD_STRUCTURE,				//	gold structure destroyed
+//	VOX_GOLD_ONLINE,					//	gold player online
+//	VOX_GOLD_OFFLINE,					//	gold player has departed
+//	VOX_GOLD_LOST,						//	gold player destroyed
+//	VOX_GOLD_WON,						//	gold player is victorious
+//	VOX_RED_UNIT,						//	red unit destroyed
+//	VOX_RED_STRUCTURE,				//	red structure destroyed
+//	VOX_RED_ONLINE,					//	red player online
+//	VOX_RED_OFFLINE,					//	red player has departed
+//	VOX_RED_LOST,						//	red player destroyed
+//	VOX_RED_WON,						//	red player is victorious
+//	VOX_GREY_UNIT,						//	grey unit destroyed
+//	VOX_GREY_STRUCTURE,				//	grey structure destroyed
+//	VOX_GREY_ONLINE,					//	grey player online
+//	VOX_GREY_OFFLINE,					//	grey player has departed
+//	VOX_GREY_LOST,						//	grey player destroyed
+//	VOX_GREY_WON,						//	grey player is victorious
+//	VOX_ORANGE_UNIT,					//	orange unit destroyed
+//	VOX_ORANGE_STRUCTURE,			//	orange structure destroyed
+//	VOX_ORANGE_ONLINE,				//	orange player online
+//	VOX_ORANGE_OFFLINE,				//	orange player has departed
+//	VOX_ORANGE_LOST,					//	orange player destroyed
+//	VOX_ORANGE_WON,					//	orange player is victorious
+//	VOX_GREEN_UNIT,					//	green unit destroyed
+//	VOX_GREEN_STRUCTURE,				//	green structure destroyed
+//	VOX_GREEN_ONLINE,					//	green player online
+//	VOX_GREEN_OFFLINE,				//	green player has departed
+//	VOX_GREEN_LOST,					//	green player destroyed
+//	VOX_GREEN_WON,						//	green player is victorious
+//	VOX_BLUE_UNIT,						//	blue unit destroyed
+//	VOX_BLUE_STRUCTURE,				//	blue structure destroyed
+//	VOX_BLUE_ONLINE,					//	blue player online
+//	VOX_BLUE_OFFLINE,					//	blue player has departed
+//	VOX_BLUE_LOST,						//	blue player destroyed
+//	VOX_BLUE_WON,						//	blue player is victorious
+
+	VOX_COUNT,
+//	VOX_MULTI_UNIT			= VOX_GOLD_UNIT,
+//	VOX_MULTI_STRUCTURE	= VOX_GOLD_STRUCTURE,
+//	VOX_MULTI_ONLINE		= VOX_GOLD_ONLINE,
+//	VOX_MULTI_OFFLINE		= VOX_GOLD_OFFLINE,
+//	VOX_MULTI_LOST			= VOX_GOLD_LOST,
+//	VOX_MULTI_WON			= VOX_GOLD_WON,
+
+	VOX_FIRST=0
+} VoxType;
+
+typedef enum SourceType : char {
+	SOURCE_NONE=-1,				// No defined source (error condition).
+	SOURCE_FIRST=0,
+
+	SOURCE_NORTH=SOURCE_FIRST,	// From north edge.
+	SOURCE_EAST,					// From east edge.
+	SOURCE_SOUTH,					// From south edge.
+	SOURCE_WEST,					// From west edge.
+	SOURCE_SHIPPING,				// Shipping lane.
+	SOURCE_BEACH,					// Selects beach to land upon.
+	SOURCE_AIR,						// Dropped by air (someplace).
+	SOURCE_VISIBLE,				// Dropped where player can see.
+	SOURCE_ENEMYBASE,				// Dropped at enemy base.
+	SOURCE_HOMEBASE,				// Dropped at friendly base.
+	SOURCE_OCEAN,					// Enters from ocean map edge.
+
+	SOURCE_COUNT
+} SourceType;
+
+typedef enum ZoneType : char {
+	ZONE_CORE,			// Center of base.
+	ZONE_NORTH,			// North section.
+	ZONE_EAST,			// East section.
+	ZONE_SOUTH,			// South section.
+	ZONE_WEST,			// West section.
+
+	ZONE_COUNT,
+	ZONE_FIRST=0,
+	ZONE_NONE=-1
+} ZoneType;
+
+typedef enum StateType : unsigned char {
+	STATE_BUILDUP,			// Base is building up (defensive buildup stage).
+	STATE_BROKE,			// Low on money, need cash or income source.
+	STATE_THREATENED,		// Enemy units are designated to move close by.
+	STATE_ATTACKED,		// Base is under direct attack.
+	STATE_ENDGAME			//	Resistance is futile.
+} StateType;
+
+typedef enum UrgencyType : unsigned char {
+	URGENCY_NONE,				// No action on this matter is needed or desired.
+	URGENCY_LOW,				// Minimal attention requested.
+	URGENCY_MEDIUM,			//	Normal attention requested.
+	URGENCY_HIGH,				// High attention requested.
+	URGENCY_CRITICAL,			// This matter must be addressed immediately.
+
+	URGENCY_COUNT,
+	URGENCY_FIRST=URGENCY_CRITICAL
+} UrgencyType;
+
+typedef enum FireErrorType : unsigned char {
+	FIRE_OK,				// Weapon is allowed to fire.
+	FIRE_AMMO,			// No ammo available to fire?
+	FIRE_FACING,		// Not correctly facing target?
+	FIRE_REARM,			// It is busy rearming?
+	FIRE_ROTATING,		// Is it in process of rotating?
+	FIRE_ILLEGAL,		// Is it targeting something illegal?
+	FIRE_CANT,			// Is this unit one that cannot fire anything?
+	FIRE_MOVING,		// Is it moving and not allowed to fire while moving?
+	FIRE_RANGE,			// Is the target out of range?
+	FIRE_CLOAKED,		// Is the shooter currently cloaked?
+	FIRE_BUSY			// Is shooter currently doing something else?
+} FireErrorType;
+
+typedef enum MoveType : unsigned char {
+	MOVE_OK, 				// No blockage.
+	MOVE_CLOAK,				// A cloaked blocking enemy object.
+	MOVE_MOVING_BLOCK,	// Blocked, but only temporarily.
+	MOVE_DESTROYABLE,		// Enemy unit or building is blocking.
+	MOVE_TEMP,  			// Blocked by friendly unit.
+	MOVE_NO,					// Strictly prohibited terrain.
+
+	MOVE_COUNT
+} MoveType;
+
+typedef enum LandType : unsigned char {
+	LAND_CLEAR,		// "Clear" terrain.
+	LAND_ROAD,		// Road terrain.
+	LAND_WATER,		// Water.
+	LAND_ROCK,		// Impassable rock.
+	LAND_WALL,		// Wall (blocks movement).
+	LAND_TIBERIUM,	// Tiberium field.
+	LAND_BEACH,		//	Beach terrain.
+
+	LAND_COUNT
+} LandType;
+
+typedef enum TheaterType : char {
+	THEATER_NONE=-1,
+	THEATER_DESERT,
+	THEATER_JUNGLE,
+	THEATER_TEMPERATE,
+	THEATER_WINTER,
+
+	THEATER_COUNT,
+	THEATER_FIRST=0
+} TheaterType;
+
+/* `DEFINES.H:402`, verbatim. */
+typedef enum ThreatType : unsigned short {
+	THREAT_NORMAL=0x0000,
+	THREAT_RANGE=0x0001,
+	THREAT_AREA=0x0002,
+	THREAT_AIR=0x0004,
+	THREAT_INFANTRY=0x0008,
+	THREAT_VEHICLES=0x0010,
+	THREAT_BUILDINGS=0x0020,
+	THREAT_TIBERIUM=0x0040,
+	THREAT_BOATS=0x0080,
+	THREAT_CIVILIANS=0x0100,
+	THREAT_CAPTURE=0x0200,
+} ThreatType;
+
+/* `DEFINES.H:541`, verbatim. */
+typedef enum ActionType : unsigned char {
+	ACTION_NONE,
+	ACTION_MOVE,
+	ACTION_NOMOVE,
+	ACTION_ENTER,
+	ACTION_SELF,
+	ACTION_ATTACK,
+	ACTION_HARVEST,
+	ACTION_SELECT,
+	ACTION_TOGGLE_SELECT,
+	ACTION_CAPTURE,
+	ACTION_REPAIR,
+	ACTION_SELL,
+	ACTION_SELL_UNIT,
+	ACTION_NO_SELL,
+	ACTION_NO_REPAIR,
+	ACTION_SABOTAGE,
+	ACTION_ION,
+	ACTION_NUKE_BOMB,
+	ACTION_AIR_STRIKE,
+	ACTION_GUARD_AREA,
+	ACTION_TOGGLE_PRIMARY,
+	ACTION_NO_DEPLOY,
+	ACTION_COUNT
+} ActionType;
+
+/* `DEFINES.H:573`, verbatim. */
+typedef enum ResultType : unsigned char {
+	RESULT_NONE,
+	RESULT_LIGHT,
+	RESULT_HALF,
+	RESULT_MAJOR,
+	RESULT_DESTROYED,
+} ResultType;
+
+/* `DEFINES.H:2055`, verbatim. */
+/* `WIN32LIB/KEYBOARD.H`'s key enum, narrowed to the reached keys. */
+typedef enum KeyNumType : unsigned short {
+	KN_NONE=0,
+	KN_LALT,
+	KN_LCTRL,
+	KN_LSHIFT,
+	KN_RCTRL,
+	KN_RALT
+} KeyNumType;
+
+typedef enum WindowNumberType : unsigned char {
+	WINDOW_MAIN,
+	WINDOW_ERROR,
+	WINDOW_TACTICAL,
+	WINDOW_MENU,
+	WINDOW_SIDEBAR,
+	WINDOW_EDITOR,
+	WINDOW_CUSTOM,
+	WINDOW_VIRTUAL
+} WindowNumberType;
+
+/* `WIN32LIB/SHAPE.H:65`, verbatim values. */
+typedef enum {
+	SHAPE_NORMAL = 0x0000,
+	SHAPE_HORZ_REV = 0x0001,
+	SHAPE_VERT_REV = 0x0002,
+	SHAPE_SCALING = 0x0004,
+	SHAPE_VIEWPORT_REL = 0x0010,
+	SHAPE_WIN_REL = 0x0010,
+	SHAPE_CENTER = 0x0020,
+	SHAPE_BOTTOM = 0x0040,
+	SHAPE_FADING = 0x0100,
+	SHAPE_PREDATOR = 0x0200,
+	SHAPE_COMPACT = 0x0400,
+	SHAPE_PRIORITY = 0x0800,
+	SHAPE_GHOST = 0x1000,
+	SHAPE_SHADOW = 0x2000,
+	SHAPE_PARTIAL = 0x4000,
+	SHAPE_COLOR = 0x8000
+} ShapeFlags_Type;
+
+inline ShapeFlags_Type operator|(ShapeFlags_Type a, ShapeFlags_Type b)
+{return static_cast<ShapeFlags_Type>(static_cast<int>(a) | static_cast<int>(b));}
+
+inline ShapeFlags_Type operator&(ShapeFlags_Type a, ShapeFlags_Type b)
+{return static_cast<ShapeFlags_Type>(static_cast<int>(a) & static_cast<int>(b));}
+
+/* `DEFINES.H:1679-1680`, `DEFINES.H:760`, `WWSTD.H:218`, verbatim. */
+typedef enum PipEnum : unsigned char {
+	PIP_EMPTY,
+	PIP_FULL,
+	PIP_PRIMARY,
+	PIP_READY,
+	PIP_HOLDING,
+	PIP_ENGINEER,
+	PIP_CIVILIAN,
+	PIP_COMMANDO
+} PipEnum;
+#define REFRESH_EOL 32767
+#define LAYER_GROUND 0
+#define WHITE 15
+#define BLACK 0
+#define YELLOW 14
+#define RED 12
+#define LTGREEN 10
+
+/* `WW_WIN.H:61`, narrowed to the reached indices. */
+typedef enum {
+	WINDOWX,
+	WINDOWY,
+	WINDOWWIDTH,
+	WINDOWHEIGHT,
+	WINDOWFCOL,
+	WINDOWBCOL,
+	WINDOWCURSORX,
+	WINDOWCURSORY,
+	WINDOWPADDING=0x1000
+} WindowIndexType;
+
+extern int WindowList[][8];
+
+
+typedef enum BSizeType : char {
+	BSIZE_NONE=-1,
+	BSIZE_11=0,
+	BSIZE_21,
+	BSIZE_12,
+	BSIZE_22,
+	BSIZE_23,
+	BSIZE_32,
+	BSIZE_33,
+	BSIZE_42,
+	BSIZE_55,
+
+	BSIZE_COUNT
+} BSizeType;
+
+typedef enum MarkType : unsigned char {
+	MARK_UP,					//	Removed from the map.
+	MARK_DOWN,				//	Placed on the map.
+	MARK_CHANGE,			//	Altered in place on the map.
+	MARK_OVERLAP_DOWN,	// Mark overlap cells on the map
+	MARK_OVERLAP_UP,		// Clear overlap cells on the map
+} MarkType;
+
+typedef enum FacingType : char {
+	FACING_NONE=-1,
+	FACING_N,			// North
+	FACING_NE,			// North-East
+	FACING_E,			// East
+	FACING_SE,			// South-East
+	FACING_S,			// South
+	FACING_SW,			// South-West
+	FACING_W,			// West
+	FACING_NW,			// North-West
+
+	FACING_COUNT,			// Total of 8 directions (0..7).
+	FACING_FIRST=0
+} FacingType;
+
+typedef enum SpeedType : char {
+	SPEED_NONE=-1,
+
+	SPEED_FOOT=0,					// Bipedal.
+	SPEED_TRACK,				// Tracked locomotion.
+	SPEED_HARVESTER,			// Harvester speed rating.
+	SPEED_WHEEL,				// Balloon tires.
+	SPEED_WINGED,				// Lifter's, 'thopters, and rockets.
+	SPEED_HOVER,				// Typical hovercraft logic.
+	SPEED_FLOAT,				// Ships.
+
+	SPEED_COUNT,
+	SPEED_FIRST=SPEED_FOOT
+} SpeedType;
+
+typedef enum AnimType : char {
+	ANIM_NONE=-1,
+	ANIM_FBALL1=0,					// Large fireball explosion (bulges rightward).
+	ANIM_GRENADE,					// Genade (dirt type) explosion.
+	ANIM_FRAG1,						// Medium fragment throwing explosion -- short decay.
+	ANIM_FRAG2,						// Medium fragment throwing explosion -- long decay.
+	ANIM_VEH_HIT1,					//	Small fireball explosion (bulges rightward).
+	ANIM_VEH_HIT2,					//	Small fragment throwing explosion -- pop & sparkles.
+	ANIM_VEH_HIT3,					// Small fragment throwing explosion -- burn/exp mix.
+	ANIM_ART_EXP1,					// Large fragment throwing explosion -- many sparkles.
+	ANIM_NAPALM1,					// Small napalm burn.
+	ANIM_NAPALM2,					// Medium napalm burn.
+	ANIM_NAPALM3,					// Large napalm burn.
+	ANIM_SMOKE_PUFF,				// Small rocket smoke trail puff.
+	ANIM_PIFF,						// Machine gun impact piffs.
+	ANIM_PIFFPIFF,					// Chaingun impact piffs.
+	ANIM_FLAME_N,					// Flame thrower firing north.
+	ANIM_FLAME_NE,					//	Flame thrower firing north east.
+	ANIM_FLAME_E,					// Flame thrower firing east.
+	ANIM_FLAME_SE,					// Flame thrower firing south east.
+	ANIM_FLAME_S,					// Flame thrower firing south.
+	ANIM_FLAME_SW,					// Flame thrower firing south west.
+	ANIM_FLAME_W,					// Flame thrower firing west.
+	ANIM_FLAME_NW,					// Flame thrower firing north west.
+	ANIM_CHEM_N,					// Chem sprayer firing north.
+	ANIM_CHEM_NE,					//	Chem sprayer firing north east.
+	ANIM_CHEM_E,					// Chem sprayer firing east.
+	ANIM_CHEM_SE,					// Chem sprayer firing south east.
+	ANIM_CHEM_S,					// Chem sprayer firing south.
+	ANIM_CHEM_SW,					// Chem sprayer firing south west.
+	ANIM_CHEM_W,					// Chem sprayer firing west.
+	ANIM_CHEM_NW,					// Chem sprayer firing north west.
+	ANIM_FIRE_SMALL,				// Small flame animation.
+	ANIM_FIRE_MED,					// Medium flame animation.
+	ANIM_FIRE_MED2,				// Medium flame animation (oranger).
+	ANIM_FIRE_TINY,				// Very tiny flames.
+	ANIM_MUZZLE_FLASH,			// Big cannon flash (with translucency).
+#ifdef NEVER
+	ANIM_E1_ROT_FIRE,				// Infantry decay animations.
+	ANIM_E1_ROT_GRENADE,
+	ANIM_E1_ROT_GUN,
+	ANIM_E1_ROT_EXP,
+	ANIM_E2_ROT_FIRE,
+	ANIM_E2_ROT_GRENADE,
+	ANIM_E2_ROT_GUN,
+	ANIM_E2_ROT_EXP,
+	ANIM_E3_ROT_FIRE,
+	ANIM_E3_ROT_GRENADE,
+	ANIM_E3_ROT_GUN,
+	ANIM_E3_ROT_EXP,
+	ANIM_E4_ROT_FIRE,
+	ANIM_E4_ROT_GRENADE,
+	ANIM_E4_ROT_GUN,
+	ANIM_E4_ROT_EXP,
+#endif
+	ANIM_SMOKE_M,					// Smoke rising from ground.
+	ANIM_BURN_SMALL,				// Small combustable fire effect (with trail off).
+	ANIM_BURN_MED,					// Medium combustable fire effect (with trail off).
+	ANIM_BURN_BIG,					// Large combustable fire effect (with trail off).
+	ANIM_ON_FIRE_SMALL,			// Burning effect for buildings.
+	ANIM_ON_FIRE_MED,				// Burning effect for buildings.
+	ANIM_ON_FIRE_BIG,				// Burning effect for buildings.
+	ANIM_SAM_N,
+	ANIM_SAM_NE,
+	ANIM_SAM_E,
+	ANIM_SAM_SE,
+	ANIM_SAM_S,
+	ANIM_SAM_SW,
+	ANIM_SAM_W,
+	ANIM_SAM_NW,
+	ANIM_GUN_N,
+	ANIM_GUN_NE,
+	ANIM_GUN_E,
+	ANIM_GUN_SE,
+	ANIM_GUN_S,
+	ANIM_GUN_SW,
+	ANIM_GUN_W,
+	ANIM_GUN_NW,
+	ANIM_LZ_SMOKE,
+	ANIM_ION_CANNON,
+	ANIM_ATOM_BLAST,
+	ANIM_CRATE_DEVIATOR,			// Red finned missile.
+	ANIM_CRATE_DOLLAR,			// Dollar sign.
+	ANIM_CRATE_EARTH,				// Cracked Earth.
+	ANIM_CRATE_EMPULSE,			// Plasma ball.
+	ANIM_CRATE_INVUN,				// Orange sphere with green rings.
+	ANIM_CRATE_MINE,				// Spiked mine.
+	ANIM_CRATE_RAPID,				// Red skull.
+	ANIM_CRATE_STEALTH,			// Cloaking sphere.
+	ANIM_CRATE_MISSILE,			// Green finned missile.
+	ANIM_ATOM_DOOR,
+	ANIM_MOVE_FLASH,
+	ANIM_OILFIELD_BURN,
+	ANIM_TRIC_DIE,
+	ANIM_TREX_DIE,
+	ANIM_STEG_DIE,
+	ANIM_RAPT_DIE,
+	ANIM_CHEM_BALL,				// Chemical warrior explosion.
+	ANIM_FLAG,					// CTF flag.
+	ANIM_BEACON,				// Beacon.
+
+	ANIM_FIRE_SMALL_VIRTUAL,		// Small flame animation (virtual).
+	ANIM_FIRE_MED_VIRTUAL,			// Medium flame animation (virtual).
+	ANIM_FIRE_MED2_VIRTUAL,			// Medium flame animation (oranger) (virtual).
+	ANIM_FIRE_TINY_VIRTUAL,			// Very tiny flames (virtual).
+	ANIM_BEACON_VIRTUAL,			// Beacon (virtual).
+
+	ANIM_COUNT,
+	ANIM_FIRST=0
+} AnimType;
+
+typedef enum BulletType : char {
+	BULLET_NONE=-1,
+	BULLET_SNIPER,			// Sniper bullet.
+	BULLET_BULLET,			// Small arms
+	BULLET_APDS,			// Armor piercing projectile.
+	BULLET_HE,			 	// High explosive shell.
+	BULLET_SSM,				// Surface to surface small missile type.
+	BULLET_SSM2,			// MLRS missile.
+	BULLET_SAM,				// Fast homing anti-aircraft missile.
+	BULLET_TOW,				// TOW anti-vehicle short range missile.
+	BULLET_FLAME,			// Flame thrower flame.
+	BULLET_CHEMSPRAY,		// Chemical weapon spray.
+	BULLET_NAPALM,			// Napalm bomblet.
+	BULLET_GRENADE,		// Hand tossed grenade.
+	BULLET_LASER,			// Laser beam from obelisk
+	BULLET_NUKE_UP,  		// Nuclear Missile on its way down
+	BULLET_NUKE_DOWN,		// Nuclear Missile on its way up
+	BULLET_HONEST_JOHN,	// SSM with napalm warhead.
+	BULLET_SPREADFIRE,	// Chain gun bullets.
+	BULLET_HEADBUTT,		// Stegosaurus, Triceratops head butt
+	BULLET_TREXBITE,		// Tyrannosaurus Rex's bite - especially bad for infantry
+
+#ifdef PETROGLYPH_EXAMPLE_MOD
+	BULLET_NUKE_LOB,		// Nuke projectile
+#endif //PETROGLYPH_EXAMPLE_MOD
+
+	BULLET_COUNT,
+	BULLET_FIRST=0
+} BulletType;
+
+typedef enum TerrainType : char {
+	TERRAIN_NONE=-1,
+	TERRAIN_TREE1,
+	TERRAIN_TREE2,
+	TERRAIN_TREE3,
+	TERRAIN_TREE4,
+	TERRAIN_TREE5,
+	TERRAIN_TREE6,
+	TERRAIN_TREE7,
+	TERRAIN_TREE8,
+	TERRAIN_TREE9,
+	TERRAIN_TREE10,
+	TERRAIN_TREE11,
+	TERRAIN_TREE12,
+	TERRAIN_TREE13,
+	TERRAIN_TREE14,
+	TERRAIN_TREE15,
+	TERRAIN_TREE16,
+	TERRAIN_TREE17,
+	TERRAIN_TREE18,
+	TERRAIN_BLOSSOMTREE1,
+	TERRAIN_BLOSSOMTREE2,
+	TERRAIN_CLUMP1,
+	TERRAIN_CLUMP2,
+	TERRAIN_CLUMP3,
+	TERRAIN_CLUMP4,
+	TERRAIN_CLUMP5,
+	TERRAIN_ROCK1,
+	TERRAIN_ROCK2,
+	TERRAIN_ROCK3,
+	TERRAIN_ROCK4,
+	TERRAIN_ROCK5,
+	TERRAIN_ROCK6,
+	TERRAIN_ROCK7,
+
+	TERRAIN_COUNT,
+	TERRAIN_FIRST=0
+} TerrainType;
+
+typedef enum SmudgeType : char {
+	SMUDGE_NONE=-1,
+	SMUDGE_CRATER1,
+	SMUDGE_CRATER2,
+	SMUDGE_CRATER3,
+	SMUDGE_CRATER4,
+	SMUDGE_CRATER5,
+	SMUDGE_CRATER6,
+	SMUDGE_SCORCH1,
+	SMUDGE_SCORCH2,
+	SMUDGE_SCORCH3,
+	SMUDGE_SCORCH4,
+	SMUDGE_SCORCH5,
+	SMUDGE_SCORCH6,
+	SMUDGE_BIB1,
+	SMUDGE_BIB2,
+	SMUDGE_BIB3,
+
+	SMUDGE_COUNT,
+	SMUDGE_FIRST=0
+} SmudgeType;
+
+typedef enum TemplateType : unsigned char {
+	TEMPLATE_CLEAR1,
+	TEMPLATE_WATER,			// This must be the first non-clear template.
+	TEMPLATE_WATER2,
+	TEMPLATE_SHORE1,
+	TEMPLATE_SHORE2,
+	TEMPLATE_SHORE3,
+	TEMPLATE_SHORE4,
+	TEMPLATE_SHORE5,
+	TEMPLATE_SHORE11,
+	TEMPLATE_SHORE12,
+	TEMPLATE_SHORE13,
+	TEMPLATE_SHORE14,
+	TEMPLATE_SHORE15,
+	TEMPLATE_SLOPE1,
+	TEMPLATE_SLOPE2,
+	TEMPLATE_SLOPE3,
+	TEMPLATE_SLOPE4,
+	TEMPLATE_SLOPE5,
+	TEMPLATE_SLOPE6,
+	TEMPLATE_SLOPE7,
+	TEMPLATE_SLOPE8,
+	TEMPLATE_SLOPE9,
+	TEMPLATE_SLOPE10,
+	TEMPLATE_SLOPE11,
+	TEMPLATE_SLOPE12,
+	TEMPLATE_SLOPE13,
+	TEMPLATE_SLOPE14,
+	TEMPLATE_SLOPE15,
+	TEMPLATE_SLOPE16,
+	TEMPLATE_SLOPE17,
+	TEMPLATE_SLOPE18,
+	TEMPLATE_SLOPE19,
+	TEMPLATE_SLOPE20,
+	TEMPLATE_SLOPE21,
+	TEMPLATE_SLOPE22,
+	TEMPLATE_SLOPE23,
+	TEMPLATE_SLOPE24,
+	TEMPLATE_SLOPE25,
+	TEMPLATE_SLOPE26,
+	TEMPLATE_SLOPE27,
+	TEMPLATE_SLOPE28,
+	TEMPLATE_SLOPE29,
+	TEMPLATE_SLOPE30,
+	TEMPLATE_SLOPE31,
+	TEMPLATE_SLOPE32,
+	TEMPLATE_SLOPE33,
+	TEMPLATE_SLOPE34,
+	TEMPLATE_SLOPE35,
+	TEMPLATE_SLOPE36,
+	TEMPLATE_SLOPE37,
+	TEMPLATE_SLOPE38,
+	TEMPLATE_SHORE32,
+	TEMPLATE_SHORE33,
+	TEMPLATE_SHORE20,
+	TEMPLATE_SHORE21,
+	TEMPLATE_SHORE22,
+	TEMPLATE_SHORE23,
+	TEMPLATE_BRUSH1,
+	TEMPLATE_BRUSH2,
+	TEMPLATE_BRUSH3,
+	TEMPLATE_BRUSH4,
+	TEMPLATE_BRUSH5,
+	TEMPLATE_BRUSH6,
+	TEMPLATE_BRUSH7,
+	TEMPLATE_BRUSH8,
+	TEMPLATE_BRUSH9,
+	TEMPLATE_BRUSH10,
+	TEMPLATE_PATCH1,
+	TEMPLATE_PATCH2,
+	TEMPLATE_PATCH3,
+	TEMPLATE_PATCH4,
+	TEMPLATE_PATCH5,
+	TEMPLATE_PATCH6,
+	TEMPLATE_PATCH7,
+	TEMPLATE_PATCH8,
+	TEMPLATE_SHORE16,
+	TEMPLATE_SHORE17,
+	TEMPLATE_SHORE18,
+	TEMPLATE_SHORE19,
+	TEMPLATE_PATCH13,
+	TEMPLATE_PATCH14,
+	TEMPLATE_PATCH15,
+	TEMPLATE_BOULDER1,
+	TEMPLATE_BOULDER2,
+	TEMPLATE_BOULDER3,
+	TEMPLATE_BOULDER4,
+	TEMPLATE_BOULDER5,
+	TEMPLATE_BOULDER6,
+	TEMPLATE_SHORE6,
+	TEMPLATE_SHORE7,
+	TEMPLATE_SHORE8,
+	TEMPLATE_SHORE9,
+	TEMPLATE_SHORE10,
+
+	TEMPLATE_ROAD1,
+	TEMPLATE_ROAD2,
+	TEMPLATE_ROAD3,
+	TEMPLATE_ROAD4,
+	TEMPLATE_ROAD5,
+	TEMPLATE_ROAD6,
+	TEMPLATE_ROAD7,
+	TEMPLATE_ROAD8,
+	TEMPLATE_ROAD9,
+	TEMPLATE_ROAD10,
+	TEMPLATE_ROAD11,
+	TEMPLATE_ROAD12,
+	TEMPLATE_ROAD13,
+	TEMPLATE_ROAD14,
+	TEMPLATE_ROAD15,
+	TEMPLATE_ROAD16,
+	TEMPLATE_ROAD17,
+	TEMPLATE_ROAD18,
+	TEMPLATE_ROAD19,
+	TEMPLATE_ROAD20,
+	TEMPLATE_ROAD21,
+	TEMPLATE_ROAD22,
+	TEMPLATE_ROAD23,
+	TEMPLATE_ROAD24,
+	TEMPLATE_ROAD25,
+	TEMPLATE_ROAD26,
+	TEMPLATE_ROAD27,
+	TEMPLATE_ROAD28,
+	TEMPLATE_ROAD29,
+	TEMPLATE_ROAD30,
+	TEMPLATE_ROAD31,
+	TEMPLATE_ROAD32,
+	TEMPLATE_ROAD33,
+	TEMPLATE_ROAD34,
+	TEMPLATE_ROAD35,
+	TEMPLATE_ROAD36,
+	TEMPLATE_ROAD37,
+	TEMPLATE_ROAD38,
+	TEMPLATE_ROAD39,
+	TEMPLATE_ROAD40,
+	TEMPLATE_ROAD41,
+	TEMPLATE_ROAD42,
+	TEMPLATE_ROAD43,
+
+	TEMPLATE_RIVER1,
+	TEMPLATE_RIVER2,
+	TEMPLATE_RIVER3,
+	TEMPLATE_RIVER4,
+	TEMPLATE_RIVER5,
+	TEMPLATE_RIVER6,
+	TEMPLATE_RIVER7,
+	TEMPLATE_RIVER8,
+	TEMPLATE_RIVER9,
+	TEMPLATE_RIVER10,
+	TEMPLATE_RIVER11,
+	TEMPLATE_RIVER12,
+	TEMPLATE_RIVER13,
+
+	TEMPLATE_RIVER14,
+	TEMPLATE_RIVER15,
+	TEMPLATE_RIVER16,
+	TEMPLATE_RIVER17,
+	TEMPLATE_RIVER18,
+	TEMPLATE_RIVER19,
+	TEMPLATE_RIVER20,
+	TEMPLATE_RIVER21,
+	TEMPLATE_RIVER22,
+	TEMPLATE_RIVER23,
+	TEMPLATE_RIVER24,
+	TEMPLATE_RIVER25,
+	TEMPLATE_FORD1,
+	TEMPLATE_FORD2,
+	TEMPLATE_FALLS1,
+	TEMPLATE_FALLS2,
+
+	TEMPLATE_BRIDGE1,
+	TEMPLATE_BRIDGE1D,
+	TEMPLATE_BRIDGE2,
+	TEMPLATE_BRIDGE2D,
+	TEMPLATE_BRIDGE3,
+	TEMPLATE_BRIDGE3D,
+	TEMPLATE_BRIDGE4,
+	TEMPLATE_BRIDGE4D,
+
+	TEMPLATE_SHORE24,
+	TEMPLATE_SHORE25,
+	TEMPLATE_SHORE26,
+	TEMPLATE_SHORE27,
+	TEMPLATE_SHORE28,
+	TEMPLATE_SHORE29,
+	TEMPLATE_SHORE30,
+	TEMPLATE_SHORE31,
+
+	TEMPLATE_PATCH16,
+	TEMPLATE_PATCH17,
+	TEMPLATE_PATCH18,
+	TEMPLATE_PATCH19,
+	TEMPLATE_PATCH20,
+
+	TEMPLATE_SHORE34,
+	TEMPLATE_SHORE35,
+	TEMPLATE_SHORE36,
+	TEMPLATE_SHORE37,
+	TEMPLATE_SHORE38,
+	TEMPLATE_SHORE39,
+	TEMPLATE_SHORE40,
+	TEMPLATE_SHORE41,
+	TEMPLATE_SHORE42,
+	TEMPLATE_SHORE43,
+	TEMPLATE_SHORE44,
+	TEMPLATE_SHORE45,
+
+	TEMPLATE_SHORE46,
+	TEMPLATE_SHORE47,
+	TEMPLATE_SHORE48,
+	TEMPLATE_SHORE49,
+	TEMPLATE_SHORE50,
+	TEMPLATE_SHORE51,
+	TEMPLATE_SHORE52,
+	TEMPLATE_SHORE53,
+	TEMPLATE_SHORE54,
+	TEMPLATE_SHORE55,
+	TEMPLATE_SHORE56,
+	TEMPLATE_SHORE57,
+	TEMPLATE_SHORE58,
+	TEMPLATE_SHORE59,
+	TEMPLATE_SHORE60,
+	TEMPLATE_SHORE61,
+
+	TEMPLATE_SHORE62,
+	TEMPLATE_SHORE63,
+
+	TEMPLATE_COUNT,
+	TEMPLATE_NONE=255,
+	TEMPLATE_FIRST=0
+} TemplateType;
+
+typedef enum WarheadType : char{
+	WARHEAD_NONE=-1,
+
+	WARHEAD_SA,					// Small arms -- good against infantry.
+	WARHEAD_HE,					//	High explosive -- good against buildings & infantry.
+	WARHEAD_AP,					// Amor piercing -- good against armor.
+	WARHEAD_FIRE,				// Incendiary -- Good against flammables.
+	WARHEAD_LASER,				// Light Amplification of Stimulated Emission of Radiation.
+	WARHEAD_PB,					// Particle beam (neutron beam).
+	WARHEAD_FIST,				// punching in hand-to-hand combat
+	WARHEAD_FOOT,				// kicking in hand-to-hand combat
+	WARHEAD_HOLLOW_POINT,	// Sniper bullet type.
+	WARHEAD_SPORE,				// Spores from blossom tree - affect infantry only
+	WARHEAD_HEADBUTT,			// Other dinosaurs butt into people
+	WARHEAD_FEEDME,			// T-Rex eats people, hurts vehicles/buildings
+
+	WARHEAD_COUNT
+} WarheadType;
+
+typedef enum WeaponType : char {
+	WEAPON_NONE=-1,
+
+	WEAPON_RIFLE,
+	WEAPON_CHAIN_GUN,
+	WEAPON_PISTOL,
+	WEAPON_M16,
+	WEAPON_DRAGON,
+	WEAPON_FLAMETHROWER,
+	WEAPON_FLAME_TONGUE,
+	WEAPON_CHEMSPRAY,
+	WEAPON_GRENADE,
+	WEAPON_75MM,
+	WEAPON_105MM,
+	WEAPON_120MM,
+	WEAPON_TURRET_GUN,
+	WEAPON_MAMMOTH_TUSK,
+	WEAPON_MLRS,
+	WEAPON_155MM,
+	WEAPON_M60MG,
+	WEAPON_TOMAHAWK,
+	WEAPON_TOW_TWO,
+	WEAPON_NAPALM,
+	WEAPON_OBELISK_LASER,
+	WEAPON_NIKE,
+	WEAPON_HONEST_JOHN,
+	WEAPON_STEG,
+	WEAPON_TREX,
+
+#ifdef PETROGLYPH_EXAMPLE_MOD
+	WEAPON_NUKE_LOB,
+#endif PETROGLYPH_EXAMPLE_MOD
+			
+	WEAPON_COUNT
+} WeaponType;
+
+typedef enum VisualType : unsigned char {
+	VISUAL_NORMAL,				// Completely visible -- normal.
+	VISUAL_INDISTINCT,		// The edges shimmer and become indistinct.
+	VISUAL_DARKEN,				// Color and texture is muted along with shimmering.
+	VISUAL_SHADOWY,			// Body is translucent in addition to shimmering.
+	VISUAL_RIPPLE,				// Just a ripple (true predator effect).
+	VISUAL_HIDDEN,				// Nothing at all is visible.
+} VisualType;
+
+typedef enum CloakType : unsigned char {
+	UNCLOAKED,			// Completely visible (normal state).
+	CLOAKING,			// In process of claoking.
+	CLOAKED,				// Completely cloaked (invisible).
+	UNCLOAKING			// In process of uncloaking.
+} CloakType;
+
+typedef enum DirType : unsigned char {
+	DIR_MIN=0,
+	DIR_N=0,
+	DIR_NE=1<<5,
+	DIR_E=2<<5,
+	DIR_SE=3<<5,
+	DIR_S=4<<5,
+	DIR_SW=5<<5,
+	DIR_SW_X1=(5<<5)-8,		// Direction of harvester while unloading.
+	DIR_SW_X2=(5<<5)-16,		// Direction of harvester while unloading.
+	DIR_W=6<<5,
+	DIR_NW=7<<5,
+	DIR_MAX=254
+} DirType;
+typedef enum MPHType: unsigned char {
+	MPH_IMMOBILE=0,
+	MPH_VERY_SLOW=5,
+	MPH_KINDA_SLOW=6,
+	MPH_SLOW=8,
+	MPH_SLOW_ISH=10,
+	MPH_MEDIUM_SLOW=12,
+	MPH_MEDIUM=18,
+	MPH_MEDIUM_FAST=30,
+	MPH_MEDIUM_FASTER=35,
+	MPH_FAST=40,
+	MPH_ROCKET=60,
+	MPH_VERY_FAST=100,
+	MPH_LIGHT_SPEED=255
+} MPHType;
+typedef enum RadioMessageType : unsigned char {
+	RADIO_STATIC,				// "hisssss" -- non-message
+	RADIO_ROGER,				// "Roger."
+	RADIO_HELLO,				// "Come in. I wish to talk."
+	RADIO_OVER_OUT,			// "Something came up, bye."
+	RADIO_PICK_UP,				// "Please pick me up."
+	RADIO_ATTACH,				// "Attach to transport."
+	RADIO_DELIVERY,			// "I've got a delivery for you."
+	RADIO_HOLD_STILL,			// "I'm performing load/unload maneuver. Be careful."
+	RADIO_UNLOADED,			// "I'm clear."
+	RADIO_UNLOAD,				// "You are clear to unload. Please start driving off now."
+	RADIO_NEGATIVE,			// "Am unable to comply."
+	RADIO_BUILDING,			// "I'm starting construction now... act busy."
+	RADIO_COMPLETE,			// "I've finished construction. You are free."
+	RADIO_REDRAW,				// "Oops, sorry. I might have bumped you a little."
+	RADIO_DOCKING,				// "I'm trying to load up now."
+	RADIO_CAN_LOAD,			// "May I become a passenger?"
+	RADIO_ARE_REFINERY,		// "Are you a refinery ready to take shipment?"
+	RADIO_TRYING_TO_LOAD,	// "Are you trying to become a passenger?"
+	RADIO_MOVE_HERE,			// "Move to location X."
+	RADIO_NEED_TO_MOVE,		// "Do you need to move somewhere?"
+	RADIO_YEA_NOW_WHAT,		// "All right already. Now what?"
+	RADIO_IM_IN,				// "I'm a passenger now."
+	RADIO_BACKUP_NOW,			// "Begin backup into refinery now."
+	RADIO_RUN_AWAY,			// "Run away! Run away!"
+	RADIO_TETHER,				// "Establish tether contact."
+	RADIO_UNTETHER,			// "Break tether contact."
+	RADIO_REPAIR,				// "Repair one step."
+	RADIO_PREPARED,			// "Are you prepared to fight?"
+	RADIO_ATTACK_THIS,		// "Attack this target please."
+	RADIO_RELOAD,				// "Reload one step please."
+
+	// Hand to hand combat messages (yelled rather than radioed).
+	RADIO_KICK,				// "Take this kick, you.. you.."
+	RADIO_PUNCH,			// "Take this punch, you.. you.."
+	RADIO_PREPARE_TO_BOX,//	"Fancy a little fisticuffs, eh?"
+
+	RADIO_NEED_REPAIR,		// "Are you in need of service depot work?"
+	RADIO_ON_DEPOT,			// "Are you sitting on a service depot?"
+
+	RADIO_COUNT
+} RadioMessageType;
+typedef enum DoType : char {
+	DO_NOTHING=-1,				// Not performing any choreographed sequence.
+	DO_STAND_READY=0,
+	DO_STAND_GUARD,
+	DO_PRONE,
+	DO_WALK,
+	DO_FIRE_WEAPON,
+	DO_LIE_DOWN,
+	DO_CRAWL,
+	DO_GET_UP,
+	DO_FIRE_PRONE,
+	DO_IDLE1,
+	DO_IDLE2,
+	DO_ON_GUARD,
+	DO_FIGHT_READY,
+	DO_PUNCH,
+	DO_KICK,
+	DO_PUNCH_HIT1,
+	DO_PUNCH_HIT2,
+	DO_PUNCH_DEATH,
+	DO_KICK_HIT1,
+	DO_KICK_HIT2,
+	DO_KICK_DEATH,
+	DO_READY_WEAPON,
+	DO_GUN_DEATH,
+	DO_EXPLOSION_DEATH,
+	DO_EXPLOSION2_DEATH,
+	DO_GRENADE_DEATH,
+	DO_FIRE_DEATH,
+	DO_GESTURE1,
+	DO_SALUTE1,
+	DO_GESTURE2,
+	DO_SALUTE2,
+// Civilian actions
+	DO_PULL_GUN,
+	DO_PLEAD,
+	DO_PLEAD_DEATH,
+
+	DO_COUNT,
+	DO_FIRST=0
+} DoType;
+typedef enum BStateType : char {
+	BSTATE_NONE=-1,
+	BSTATE_CONSTRUCTION,		// Construction animation.
+	BSTATE_IDLE,				// Idle animation.
+	BSTATE_ACTIVE,				// Animation when building is "doing its thing".
+	BSTATE_FULL,				// Special alternate active state.
+	BSTATE_AUX1,				// Auxiliary animation.
+	BSTATE_AUX2,				// Auxiliary animation.
+
+	BSTATE_COUNT
+} BStateType;
+
+
+/* `DEFINES.H:2503-2511`, verbatim (the enum is named `GameType`). */
+typedef enum GameEnum : unsigned char {
+	GAME_NORMAL,
+	GAME_MODEM,
+	GAME_NULL_MODEM,
+	GAME_IPX,
+	GAME_INTERNET,
+	GAME_GLYPHX_MULTIPLAYER
+} GameType;
+
+typedef enum VocType : char{
+	VOC_NONE=-1,
+
+	VOC_RAMBO_PRESENT,//	"I've got a present for	ya"
+	VOC_RAMBO_CMON,	//	"c'mon"
+	VOC_RAMBO_UGOTIT,	//	"you got it"
+	VOC_RAMBO_COMIN,	//	"keep 'em commin'"
+	VOC_RAMBO_LAUGH,	//	"hahaha"
+	VOC_RAMBO_LEFTY,	//	"that was left handed"
+	VOC_RAMBO_NOPROB,	//	"no problem"
+//	VOC_RAMBO_OHSH,	//	"oh shiiiiii...."
+	VOC_RAMBO_ONIT,	//	"I'm on it"
+	VOC_RAMBO_YELL,	//	"ahhhhhhh"
+	VOC_RAMBO_ROCK,	//	"time to rock and roll"
+	VOC_RAMBO_TUFF,	//	"real tuff guy"
+	VOC_RAMBO_YEA,		//	"yea"
+	VOC_RAMBO_YES,		//	"yes"
+	VOC_RAMBO_YO,		//	"yo"
+
+	VOC_GIRL_OKAY,		// "okay"
+	VOC_GIRL_YEAH,		// "yeah?"
+	VOC_GUY_OKAY,		//	"okay"
+	VOC_GUY_YEAH,		// "yeah?"
+
+	VOC_2DANGER,		//	"negative, too dangerous"
+	VOC_ACKNOWL,		//	"acknowledged"
+	VOC_AFFIRM,			//	"affirmative"
+	VOC_AWAIT,			//	"awaiting orders"
+//	VOC_BACKUP,			//	"send backup"
+//	VOC_HELP,			//	"send help"
+	VOC_MOVEOUT,		//	"movin' out"
+	VOC_NEGATIVE,		//	"negative"
+	VOC_NO_PROB,		//	"not a problem"
+	VOC_READY,			//	"ready and waiting"
+	VOC_REPORT,			//	"reporting"
+	VOC_RIGHT_AWAY,	//	"right away sir"
+	VOC_ROGER,			//	"roger"
+//	VOC_SIR,				//	"sir?"
+//	VOC_SQUAD,			//	"squad reporting"
+//	VOC_PRACTICE,		//	"target practice"
+	VOC_UGOTIT,			//	"you got it"
+	VOC_UNIT,			//	"unit reporting"
+	VOC_VEHIC,			//	"vehicle reporting"
+	VOC_YESSIR,			//	"yes sir"
+
+	VOC_BAZOOKA,		//	Gunfire
+	VOC_BLEEP,			//	Clean metal bing
+	VOC_BOMB1,			//	Crunchy parachute bomb type explosion
+	VOC_BUTTON,			//	Dungeon Master button click
+	VOC_RADAR_ON,		//	Elecronic static with beeps
+	VOC_CONSTRUCTION,	//	construction sounds
+	VOC_CRUMBLE,		//	muffled crumble sound
+	VOC_FLAMER1,		//	flame thrower
+	VOC_RIFLE,			//	rifle shot
+	VOC_M60,				//	machine gun burst -- 6 rounds
+	VOC_GUN20,			//	bat hitting heavy metal door
+	VOC_M60A,			//	medium machine gun burst
+	VOC_MINI,			//	mini gun burst
+	VOC_RELOAD,			//	gun clip reload
+	VOC_SLAM,			//	metal plates slamming together
+	VOC_HVYGUN10,		//	loud sharp cannon
+	VOC_ION_CANNON,	//	partical beam
+	VOC_MGUN11,			//	alternate tripple burst
+	VOC_MGUN2,			//	M-16 tripple burst
+	VOC_NUKE_FIRE,		//	long missile sound
+	VOC_NUKE_EXPLODE,	//	long but not loud explosion
+	VOC_LASER,			//	humming laser beam
+	VOC_LASER_POWER,	//	warming up sound of laser beam
+	VOC_RADAR_OFF,		//	doom door slide
+	VOC_SNIPER,			//	silenced rifle fire
+	VOC_ROCKET1,		//	rocket launch variation #1
+	VOC_ROCKET2,		//	rocket launch variation #2
+	VOC_MOTOR,			//	dentists drill
+	VOC_SCOLD,			//	cannot perform action feedback tone
+	VOC_SIDEBAR_OPEN,	//	xylophone clink
+	VOC_SIDEBAR_CLOSE,//	xylophone clink
+	VOC_SQUISH2,		//	crushing infantry
+	VOC_TANK1,			//	sharp tank fire with recoil
+	VOC_TANK2,			//	sharp tank fire
+	VOC_TANK3,			//	sharp tank fire
+	VOC_TANK4,			//	big gun tank fire
+	VOC_UP,				//	credits counting up
+	VOC_DOWN,			//	credits counting down
+	VOC_TARGET,			//	target sound
+	VOC_SONAR,			//	sonar echo
+	VOC_TOSS,			//	air swish
+	VOC_CLOAK,			//	stealth tank
+	VOC_BURN,			//	burning crackle
+	VOC_TURRET,			//	muffled gunfire
+	VOC_XPLOBIG4,		//	very long muffled explosion
+	VOC_XPLOBIG6,		//	very long muffled explosion
+	VOC_XPLOBIG7,		//	very long muffled explosion
+	VOC_XPLODE,			//	long soft muffled explosion
+	VOC_XPLOS,			//	short crunchy explosion
+	VOC_XPLOSML2,		//	muffled mechanical explosion
+
+	VOC_SCREAM1,		//	short infantry scream
+	VOC_SCREAM3,		//	short infantry scream
+	VOC_SCREAM4,		//	short infantry scream
+	VOC_SCREAM5,		//	short infantry scream
+	VOC_SCREAM6,		//	short infantry scream
+	VOC_SCREAM7,		//	short infantry scream
+	VOC_SCREAM10,		//	short infantry scream
+	VOC_SCREAM11,		//	short infantry scream
+	VOC_SCREAM12,		//	short infantry scream
+	VOC_YELL1,			//	long infantry scream
+
+	VOC_YES,				//	"Yes?"
+	VOC_COMMANDER,		//	"Commander?"
+	VOC_HELLO,			//	"Hello?"
+	VOC_HMMM,			//	"Hmmm?"
+//	VOC_PROCEED1,		//	"I will proceed, post haste."
+//	VOC_PROCEED2,		//	"I will proceed, at once."
+//	VOC_PROCEED3,		//	"I will proceed, immediately."
+//	VOC_EXCELLENT1,	//	"That is an excellent plan."
+//	VOC_EXCELLENT2,	//	"Yes, that is an excellent plan."
+	VOC_EXCELLENT3,	//	"A wonderful plan."
+//	VOC_EXCELLENT4,	//	"Asounding plan of action commander."
+//	VOC_EXCELLENT5,	//	"Remarkable contrivance."
+	VOC_OF_COURSE,		//	"Of course."
+	VOC_YESYES,			//	"Yes yes yes."
+	VOC_QUIP1,			//	"Mind the Tiberium."
+//	VOC_QUIP2,			//	"A most remarkable  Metasequoia Glyptostroboides."
+	VOC_THANKS,			//	"Thank you."
+
+	VOC_CASHTURN,		// Sound of money being piled up.
+	VOC_BLEEPY3,		// Clean computer bleep sound.
+
+	VOC_DINOMOUT,		// Movin' out in dino-speak.
+	VOC_DINOYES,		// Yes Sir in dino-speak.
+	VOC_DINOATK1,		// Dino attack sound.
+	VOC_DINODIE1,		// Dino die sound.
+
+	VOC_BEACON,			// Beacon sound.
+
+#ifdef PETROGLYPH_EXAMPLE_MOD
+	VOC_NUKE_LOB,		// Modded unit firing sound
+#endif
+			
+	VOC_COUNT,
+	VOC_BUILD_SELECT=VOC_TARGET,
+	VOC_FIRST=0
+} VocType;
+
+typedef enum TextPrintType : unsigned short {
+	TPF_LASTPOINT		=0x0000,		// Use previous font point value.
+	TPF_6POINT			=0x0001,		// Use 6 point font.
+	TPF_8POINT			=0x0002,		// Use 8 point font.
+	TPF_3POINT			=0x0003,		// Use 3 point font.
+	TPF_LED				=0x0004,		// Use LED font.
+	TPF_VCR				=0x0005,		// Use VCR font.
+	TPF_6PT_GRAD		=0x0006,		// Use 6 point gradient font.
+	TPF_MAP				=0x0007,		// Use 6 point gradient font.
+	TPF_GREEN12			=0x0008,		// Use green tab font
+	TPF_GREEN12_GRAD	=0x0009,		// Use graduated green tab font
+	TPF_LASTSHADOW		=0x0000,		// Use previous font palette.
+	TPF_NOSHADOW		=0x0010,		// Don't have any shadow.
+	TPF_DROPSHADOW		=0x0020,		//	Use a simple drop shadow.
+	TPF_FULLSHADOW		=0x0040,		// Use a full outline shadow.
+	TPF_LIGHTSHADOW	=0x0080,		// Use engraved drop 'shadow' color.
+	TPF_CENTER			=0x0100,		// Center about the X axis.
+	TPF_RIGHT			=0x0200,		// Right justify text.
+	TPF_MEDIUM_COLOR	=0x1000,		// Use medium color for all text gradient
+	TPF_BRIGHT_COLOR	=0x2000,		// Use bright color for all text gradient
+	TPF_USE_GRAD_PAL	=0x4000		// Use a gradient palette based on fore color
+} TextPrintType;
+
+typedef enum StrategyType : unsigned char {
+	STRATEGY_BUILD_POWER,			// Power is low, build more.
+	STRATEGY_BUILD_DEFENSE,			// Defense needs boosting.
+	STRATEGY_BUILD_INCOME,			// Income is low or in jeopardy, raise it.
+	STRATEGY_FIRE_SALE,				// Situation hopeless, sell and attack.
+	STRATEGY_BUILD_ENGINEER,		// An engineer is needed.
+	STRATEGY_BUILD_OFFENSE,			// Offensive weapons are needed.
+	STRATEGY_RAISE_MONEY,			// Money is low, emergency raise cash.
+	STRATEGY_RAISE_POWER,			// Money is low, raise power by selling.
+	STRATEGY_LOWER_POWER,			// Too much power, sell power plants.
+	STRATEGY_ATTACK,					// General charge the enemy attack logic.
+
+	STRATEGY_COUNT,
+	STRATEGY_FIRST=STRATEGY_BUILD_POWER
+} StrategyType;
+
+/* `TRIGGER.H:40`'s `EventType`, verbatim. */
+typedef enum EventType : char  {
+	EVENT_NONE=-1,
+	EVENT_PLAYER_ENTERED,
+	EVENT_CELLFIRST = EVENT_PLAYER_ENTERED,
+	EVENT_DISCOVERED,
+	EVENT_OBJECTFIRST = EVENT_DISCOVERED,
+	EVENT_ATTACKED,
+	EVENT_DESTROYED,
+	EVENT_ANY,
+	EVENT_HOUSE_DISCOVERED,
+	EVENT_HOUSEFIRST = EVENT_HOUSE_DISCOVERED,
+	EVENT_UNITS_DESTROYED,
+	EVENT_BUILDINGS_DESTROYED,
+	EVENT_ALL_DESTROYED,
+	EVENT_CREDITS,
+	EVENT_TIME,
+	EVENT_NBUILDINGS_DESTROYED,
+	EVENT_NUNITS_DESTROYED,
+	EVENT_NOFACTORIES,
+	EVENT_EVAC_CIVILIAN,
+	EVENT_BUILD,
+	EVENT_COUNT,
+	EVENT_FIRST=0
+} EventType;
+
+
+/* Postfix increment/decrement for the shipped enums (`DEFINES.H` spells
+** these beside each enumeration; the live bodies loop with them). */
+inline HousesType & operator ++ (HousesType & value, int) { value = (HousesType)((int)value + 1); return(value); }
+inline StructType & operator ++ (StructType & value, int) { value = (StructType)((int)value + 1); return(value); }
+inline UnitType & operator ++ (UnitType & value, int) { value = (UnitType)((int)value + 1); return(value); }
+inline InfantryType & operator ++ (InfantryType & value, int) { value = (InfantryType)((int)value + 1); return(value); }
+inline AircraftType & operator ++ (AircraftType & value, int) { value = (AircraftType)((int)value + 1); return(value); }
+inline ZoneType & operator ++ (ZoneType & value, int) { value = (ZoneType)((int)value + 1); return(value); }
+inline UrgencyType & operator ++ (UrgencyType & value, int) { value = (UrgencyType)((int)value + 1); return(value); }
+inline FacingType & operator ++ (FacingType & value, int) { value = (FacingType)((int)value + 1); return(value); }
+inline FacingType & operator -- (FacingType & value, int) { value = (FacingType)((int)value - 1); return(value); }
+inline UrgencyType & operator -- (UrgencyType & value, int) { value = (UrgencyType)((int)value - 1); return(value); }
+inline StrategyType & operator ++ (StrategyType & value, int) { value = (StrategyType)((int)value + 1); return(value); }
+inline DiffType & operator ++ (DiffType & value, int) { value = (DiffType)((int)value + 1); return(value); }
+
+/* Forward declarations for every foreign class the shipped header names. */
+class HouseClass;
+class HouseTypeClass;
+class ObjectClass;
+class TechnoClass;
+class FootClass;
+class BuildingClass;
+class UnitClass;
+class InfantryClass;
+class AircraftClass;
+class AnimClass;
+class BulletClass;
+class TeamClass;
+class TeamTypeClass;
+class TriggerClass;
+class FactoryClass;
+class CellClass;
+class MapClass;
+class SidebarClass;
+class FileClass;
+class CCINIClass;
+class MonoClass;
+class UnitTrackerClass;
+class TechnoTypeClass;
+class BuildingTypeClass;
+class UnitTypeClass;
+class InfantryTypeClass;
+class AircraftTypeClass;
+class AnimTypeClass;
+class BulletTypeClass;
+class OverlayTypeClass;
+class ObjectTypeClass;
+class AbstractTypeClass;
+class AbstractClass;
+
+extern long Frame;
+
+/* `FTIMER.H:43-87`, verbatim bodies against the shipped frame clock. */
+class TCountDownTimerClass {
+	public:
+		TCountDownTimerClass(long set=0) { Set(set); };
+		~TCountDownTimerClass(void) {}
+		operator long(void) const {return Time();};
+		void Set(long set) { Started = Frame; DelayTime = set; };
+		void Clear(void) { Started = -1; DelayTime = 0; };
+		long Get_Start(void) const { return(Started); };
+		long Get_Delay(void) const { return(DelayTime); };
+		bool Active(void) const { return(Started != -1); };
+		int Expired(void) const {return (Time() == 0);};
+		long Time(void) const {
+			long remain = DelayTime - (Frame-Started);
+			if (remain < 0) remain = 0;
+			return(remain);
+		};
+		long Started;
+		long DelayTime;
+};
+
+/* `SUPER.H:40-85`, narrowed to the reached surface. */
+class SuperClass {
+	public:
+		SuperClass(int recharge=0, VoxType charging=VOX_NONE, VoxType ready=VOX_NONE, VoxType impatient=VOX_NONE, VoxType suspend=VOX_NONE);
+		bool Suspend(bool on);
+		bool Enable(bool onetime = false, bool player=false, bool quiet=false);
+		void Forced_Charge(bool player=false);
+		bool AI(bool player=false);
+		bool Remove(bool forced=false);
+		void Impatient_Click(void) const;
+		int Anim_Stage(void) const;
+		bool Discharged(bool player);
+		bool Is_Ready(void) const {return(IsReady);};
+		bool Is_Present(void) const {return(IsPresent);};
+		bool Is_One_Time(void) const {return(IsOneTime && IsPresent);};
+		int Get_Recharge_Time(void) const { return(RechargeTime); };
+		enum { ANIMATION_STAGES=102 };
+		unsigned IsPresent:1;
+		unsigned IsOneTime:1;
+		unsigned IsReady:1;
+		unsigned IsSuspended:1;
+		TCountDownTimerClass Control;
+		int OldStage;
+		int SuspendTime;
+		VoxType VoxRecharge;
+		VoxType VoxCharging;
+		VoxType VoxImpatient;
+		VoxType VoxSuspend;
+		int RechargeTime;
+};
+
+/* `CREDITS.H:44-68`, narrowed. */
+class CreditClass {
+	public:
+		CreditClass(void);
+		void Update(bool forced=false, bool redraw=false);
+		void Graphic_Logic(bool forced=false);
+		void AI(bool forced=false, HouseClass *player_ptr = 0, bool logic_only = false);
+		long Credits;
+		long Current;
+		unsigned IsToRedraw:1;
+		unsigned IsUp:1;
+		unsigned IsAudible:1;
+	private:
+		int Countdown;
+};
+
+/* `REGION.H:39`, narrowed to the reached field. */
+class RegionClass {
+	public:
+		RegionClass(void) : Threat(0) {};
+		long Threat;
+		void Clear(void) { Threat = 0; };
+		void Adjust_Threat(int threat, bool negative);
+};
+
+/* `WWFILE.H:54`, de-virtualised to the in-memory stream (the `base_td`
+** narrowing): the shipped short-read/short-write contract. */
+class FileClass {
+	public:
+		unsigned char * Data;
+		int32_t DataSize;
+		int32_t Length;
+		int32_t Position;
+		FileClass(void) : Data(0), DataSize(0), Length(0), Position(0) {};
+		int32_t Read(void * buffer, int32_t size) {
+			int32_t avail = Length - Position;
+			if (avail < 0) avail = 0;
+			if (size > avail) size = avail;
+			if (size > 0 && Data) memcpy(buffer, Data + Position, (size_t)size);
+			Position += size;
+			return(size);
+		};
+		int32_t Write(void const * buffer, int32_t size) {
+			if (!Data || size < 0 || Position < 0) return(0);
+			if (Position + size > DataSize) return(0);
+			if (size > 0) memcpy(Data + Position, buffer, (size_t)size);
+			Position += size;
+			if (Position > Length) Length = Position;
+			return(size);
+		};
+};
+
+/* `CCINI.H`'s INI reader, narrowed to the reached surface. */
+class CCINIClass {
+	public:
+		int Get_Int(char const * section, char const * key, int def);
+		bool Get_Bool(char const * section, char const * key, bool def);
+		char const * Get_String(char const * section, char const * key, char const * def);
+		void Put_Int(char const * section, char const * key, int value);
+		void Put_Bool(char const * section, char const * key, bool value);
+		void Put_String(char const * section, char const * key, char const * value);
+};
+
+/* `MONO.H`'s debug display, narrowed to the one reached call. */
+class MonoClass {
+	public:
+		void Print(char const * fmt, ...);
+		void Set_Cursor(int x, int y);
+		void Printf(char const * fmt, ...);
+		void Text_Print(char const * text, int x, int y);
+};
+
+/* `FACING.H:44`, narrowed to the two stored directions and the reached
+** conversions. */
+class FacingClass {
+	public:
+		FacingClass(void) : CurrentFacing((DirType)0), DesiredFacing((DirType)0) {};
+		FacingClass(DirType dir) {CurrentFacing = DesiredFacing = dir;};
+		operator DirType(void) const {return CurrentFacing;};
+		DirType Current(void) const {return CurrentFacing;};
+		DirType Desired(void) const {return DesiredFacing;};
+		int Set_Desired(DirType facing) { DesiredFacing = facing; return(0); };
+		int Set_Current(DirType facing) { CurrentFacing = facing; return(0); };
+		void Set(DirType facing) { Set_Current(facing); Set_Desired(facing); };
+		DirType Get(void) const { return CurrentFacing; }
+		int Is_Rotating(void) const {return (DesiredFacing != CurrentFacing);};
+		int Difference(void) const {return (signed char)(*((unsigned char*)&DesiredFacing) - *((unsigned char*)&CurrentFacing));};
+		int Difference(DirType facing) const {return (signed char)(*((signed char*)&facing) - *((signed char*)&CurrentFacing));};
+		int Rotation_Adjust(int rate);
+		DirType CurrentFacing;
+		DirType DesiredFacing;
+};
+
+/* `STAGE.H`'s stage counter, narrowed to its three stored fields. */
+class StageClass {
+	public:
+		StageClass(void) : Stage(0), StageTimer(0), Rate(0) {};
+		int Fetch_Stage(void) const {return Stage;};
+		int Fetch_Rate(void) const {return Rate;};
+		void Set_Stage(int stage) {Stage = stage;};
+		void Set_Rate(unsigned char rate) {Rate = StageTimer = rate;};
+		void AI(void) {};
+		bool Graphic_Logic(void) {
+			if (Rate) {
+				StageTimer--;
+				if (!StageTimer) {
+					Stage++;
+					StageTimer = Rate;
+					return true;
+				}
+			}
+			return false;
+		};
+		void Debug_Dump(MonoClass *mono) const;
+		unsigned short Stage;
+		unsigned char StageTimer;
+		unsigned char Rate;
+};
+
+/* `DO.H`'s per-state control rows, narrowed to opaque storage. */
+struct DoInfoStruct {
+	int Field[4];
+};
+struct DoStruct {
+	int Field[4];
+};
+typedef enum AnimControlType : char {
+	ANIMCONTROL_NONE=-1,
+	ANIMCONTROL_FIRST,
+	ANIMCONTROL_COUNT
+} AnimControlType;
+
+/* `TEAMTYPE.H:70-76`'s mission row. */
+typedef struct {
+	MissionType Mission;
+	int Param1;
+	int Param2;
+	int Param3;
+} TeamMissionStruct;
+
+/* `ABSTRACT.H:46`, narrowed to the reached fields. `RTTI`/`Id` are the
+** recorder's observation of the shipped virtual `What_Am_I` answer. */
+class AbstractClass {
+	public:
+		AbstractClass(void) : Coord(0), IsActive(0), IsRecentlyCreated(0), RTTI(RTTI_NONE), Id(0) {};
+		RTTIType What_Am_I(void) const { return(RTTI); };
+		virtual HousesType Owner(void) const {return HOUSE_NONE;};
+		COORDINATE Coord;
+		unsigned IsActive:1;
+		unsigned IsRecentlyCreated:1;
+		unsigned char SaveLoadPadding[8];
+		RTTIType RTTI;
+		int Id;
+};
+
+/* `DEFINES.H:2858`, verbatim. */
+typedef struct {
+	COORDINATE Center;
+	int Distance;
+} FireDataType;
+
+/* `OBJECT.H:58`, de-virtualised. */
+class ObjectClass : public AbstractClass {
+	public:
+		ObjectClass(void) : Next(0), Trigger(0), Strength(0), ClassOf(0) {};
+		COORDINATE Center_Coord(void) const;
+		TARGET As_Target(void) const;
+		bool Unlimbo(COORDINATE coord);
+		bool Unlimbo(COORDINATE coord, DirType dir);
+		static void Detach_This_From_All(TARGET target, bool all);
+		bool IsInLimboFlag(void) const { return(IsInLimbo); };
+		ObjectTypeClass const & Class_Of(void) const { return(*ClassOf); };
+		ResultType Take_Damage(int & damage, int distance, WarheadType warhead, TechnoClass * source);
+		void Detach(TARGET target, bool all);
+		bool Mark(MarkType mark);
+		short const * Overlap_List(void) const;
+		void Record_The_Kill(TechnoClass * source);
+		bool Limbo(void);
+		bool Revealed(HouseClass * house);
+		bool Select(bool allow_mixed = false);
+		void Look(bool incremental = false);
+		FireDataType Fire_Data(int which) const;
+		COORDINATE Fire_Coord(int which) const;
+		unsigned Health_Ratio(void) const;
+		void Detach_All(bool all = true);
+		void Unselect_All_Players(void);
+		bool Commence(void);
+		COORDINATE Target_Coord(void) const;
+		COORDINATE Docking_Coord(void) const;
+		bool Is_Selected_By_Player(void) const;
+		bool Can_Capture(void) const;
+		MoveType Can_Enter_Cell(CELL cell, FacingType facing = FACING_NONE) const;
+		bool Is_Techno(void) const;
+		int Weapon_Range(int which) const;
+		int Distance(TARGET target) const;
+		int Distance(COORDINATE coord) const;
+		int Distance(CELL cell) const;
+		int Distance(AbstractClass const * object) const;
+		unsigned IsDown:1;
+		unsigned IsToDamage:1;
+		unsigned IsToDisplay:1;
+		unsigned IsInLimbo:1;
+		unsigned IsSelected:1;
+		unsigned short IsSelectedMask;
+		unsigned IsAnimAttached:1;
+		ObjectClass * Next;
+		TriggerClass * Trigger;
+		short Strength;
+		ObjectTypeClass const * ClassOf;
+		unsigned char SaveLoadPadding[16];
+};
+
+/* `MISSION.H:45`, narrowed. */
+class MissionClass : public ObjectClass {
+	public:
+		MissionClass(void) : Mission(MISSION_NONE), SuspendedMission(MISSION_NONE), MissionQueue(MISSION_NONE), Status(0) {};
+		void Assign_Mission(MissionType mission);
+		void Set_Mission(MissionType mission);
+		void AI(void);
+		void Override_Mission(MissionType mission, TARGET tarcom, TARGET navcom);
+		bool Restore_Mission(void);
+		MissionType Mission;
+		MissionType SuspendedMission;
+		MissionType MissionQueue;
+		char Status;
+		TCountDownTimerClass Timer;
+};
+
+/* `RADIO.H:51`, narrowed. */
+class RadioClass : public MissionClass {
+	public:
+		RadioClass(void) : LastMessage((RadioMessageType)0), Radio(0) {};
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
+		RadioMessageType Transmit_Message(RadioMessageType message, long & param, RadioClass * to);
+		RadioMessageType Transmit_Message(RadioMessageType message, RadioClass * to);
+		RadioMessageType Transmit_Message(RadioMessageType message);
+		bool In_Radio_Contact(void) const {return (Radio != 0);};
+		TechnoClass * Contact_With_Whom(void) const {return (TechnoClass*)Radio;};
+		void Debug_Dump(MonoClass *mono) const;
+		RadioMessageType LastMessage;
+		RadioClass * Radio;
+};
+
+/* `FLASHER.H:38`, de-virtualised. */
+class FlasherClass {
+	public:
+		FlasherClass(void) : FlashCount(0), IsBlushing(0) {};
+		bool Process(void);
+		void Debug_Dump(MonoClass *mono) const;
+		void Code_Pointers(void);
+		void Decode_Pointers(void);
+		unsigned int Get_Flashing_Flags(void) const;
+		unsigned FlashCount:7;
+		unsigned IsBlushing:1;
+		unsigned int FlashCountPerPlayer[HOUSE_COUNT];
+};
+
+/* `CARGO.H:43`, de-virtualised. */
+class CargoClass {
+	public:
+		CargoClass(void) : Quantity(0), CargoHold(0) {};
+		void Debug_Dump(MonoClass *mono) const;
+		void AI(void) {};
+		int How_Many(void) const {return Quantity;};
+		bool Is_Something_Attached(void) const {return (CargoHold != 0);};
+		FootClass * Attached_Object(void) const;
+		FootClass * Detach_Object(void);
+		void Attach(FootClass * object);
+		void Code_Pointers(void);
+		void Decode_Pointers(void);
+		unsigned char Quantity;
+		FootClass * CargoHold;
+};
+
+/* `DOOR.H:38`, de-virtualised. */
+class DoorClass {
+	public:
+		DoorClass(void);
+		bool Time_To_Redraw(void) {return(IsToRedraw);};
+		void Clear_Redraw_Flag(void) {IsToRedraw = false;};
+		void AI(void);
+		int Door_Stage(void) const;
+		bool Is_Door_Opening(void) {return(State == IS_OPENING);};
+		bool Is_Door_Closing(void) {return(State == IS_CLOSING);};
+		bool Open_Door(int rate, int stages);
+		bool Close_Door(int rate, int stages);
+		bool Is_Door_Open(void) {return(State == IS_OPEN);};
+		bool Is_Door_Closed(void) {return(State == IS_CLOSED);};
+		bool Is_Ready_To_Open(void);
+		void Code_Pointers(void) { return; }
+		void Decode_Pointers(void) { return; }
+		StageClass Control;
+		unsigned char Stages;
+		enum { IS_CLOSED, IS_OPENING, IS_OPEN, IS_CLOSING } State;
+		unsigned IsToRedraw:1;
+};
+
+/* `CREW.H:38`, de-virtualised. */
+class CrewClass {
+	public:
+		CrewClass(void) : Kills(0) {};
+		int Made_A_Kill(void) {Kills++;return(Kills);};
+		unsigned short Kills;
+};
+
+/* `HOUSE.H:58`, narrowed to the surface `TECHNO.CPP` reaches. */
+class HouseClass {
+	public:
+		static HouseClass * As_Pointer(HousesType house);
+		bool Is_Ally(HousesType house) const;
+		bool Is_Ally(HouseClass const * house) const;
+		bool Is_Ally(ObjectClass const * object) const;
+		unsigned char const * Remap_Table(bool blushing = false, bool unit = false) const;
+		long Available_Money(void) const;
+		void Spend_Money(unsigned money);
+		int Power_Fraction(void) const;
+		void Tracking_Remove(TechnoClass const * techno);
+		void Tracking_Add(TechnoClass const * techno);
+		void Refund_Money(unsigned money);
+		HouseTypeClass const * Class;
+		float FirepowerBias;
+		float ArmorBias;
+		float ROFBias;
+		float GroundspeedBias;
+		unsigned CurUnits;
+		unsigned MaxUnit;
+		TCountDownTimerClass BlitzTime;
+		unsigned IsHuman:1;
+		unsigned IsDiscovered:1;
+		unsigned IsActive:1;
+		UnitTrackerClass *DestroyedAircraft;
+		UnitTrackerClass *DestroyedInfantry;
+		UnitTrackerClass *DestroyedUnits;
+		UnitTrackerClass *DestroyedBuildings;
+		int Power;
+		int Drain;
+		unsigned UnitsKilled[HOUSE_COUNT];
+		unsigned UnitsLost;
+		unsigned BuildingsKilled[HOUSE_COUNT];
+		unsigned BuildingsLost;
+		HousesType WhoLastHurtMe;
+		HousesType Enemy;
+		int IQ;
+		DiffType Difficulty;
+		HousesType ActLike;
+		unsigned long BScan;
+		float CostBias;
+};
+
+/* `TECHNO.H:51`, de-virtualised: the shipped bodies stay in `techno.cpp`. */
+class TechnoClass :	public RadioClass,
+						public FlasherClass,
+						public StageClass,
+						public CargoClass,
+						public DoorClass,
+						public CrewClass
+{
+	public:
+		unsigned IsTickedOff:1;
+		unsigned IsCloakable:1;
+		unsigned IsLeader:1;
+		unsigned IsALoaner:1;
+		unsigned IsLocked:1;
+		unsigned IsInRecoilState:1;
+		unsigned IsTethered:1;
+		unsigned IsOwnedByPlayer:1;
+		unsigned IsDiscoveredByPlayer:1;
+		unsigned IsDiscoveredByComputer:1;
+		unsigned IsALemon:1;
+		unsigned IsSecondShot:1;
+		TARGET ArchiveTarget;
+		HouseClass * House;
+		CloakType Cloak;
+		StageClass CloakingDevice;
+		TARGET TarCom;
+		TARGET SuspendedTarCom;
+		FacingClass PrimaryFacing;
+		unsigned char Arm;
+		int Ammo;
+		int Lines[3][5];
+		int LineCount;
+		int LineFrame;
+		int LineMaxFrames;
+		int PurchasePrice;
+		unsigned int IsDiscoveredByPlayerMask;
+		unsigned char SaveLoadPadding[16];
+		TechnoClass(void);
+		TechnoClass(HousesType house);
+		~TechnoClass(void) {};
+		int Refund_Amount(void) const;
+		CELL Find_Exit_Cell(TechnoClass const * techno) const;
+		BuildingClass * Find_Docking_Bay(StructType b, bool friendly) const;
+		int Threat_Range(int control) const;
+		InfantryType Crew_Type(void) const;
+		TechnoTypeClass const * Techno_Type_Class(void) const {return((TechnoTypeClass const *)&Class_Of());};
+		CELL  Nearby_Location(TechnoClass const * from=NULL) const;
+		unsigned char Get_Ownable(void) const;
+		bool Can_Player_Fire(void) const;
+		bool Can_Player_Move(void) const;
+		bool Is_Weapon_Equipped(void) const;
+		bool Can_Repair(void) const;
+		bool Is_Techno(void) const;
+		HousesType Owner(void) const;
+		int Risk(void) const;
+		int Value(void) const;
+		int Rearm_Delay(bool second=true) const;
+		ActionType What_Action(ObjectClass * target) const;
+		ActionType What_Action(CELL cell) const;
+		int Tiberium_Load(void) const;
+		DirType Desired_Load_Dir(ObjectClass * , CELL & moveto) const;
+		int Pip_Count(void) const;
+		DirType Fire_Direction(void) const;
+		void Clicked_As_Target(HousesType house, int count=7);
+		bool Select(bool allow_mixed = false);
+		void Response_Select(void);
+		void Response_Move(void);
+		void Response_Attack(void);
+		void Player_Assign_Mission(MissionType order, TARGET target=TARGET_NONE, TARGET destination=TARGET_NONE);
+		void  Base_Is_Attacked(TechnoClass const *enemy);
+		void  Kill_Cargo(TechnoClass * source);
+		void Record_The_Kill(TechnoClass * source);
+		bool Target_Something_Nearby(ThreatType threat=THREAT_NORMAL);
+		void Stun(void);
+		bool In_Range(COORDINATE coord, int which=0) const;
+		bool In_Range(TARGET target, int which=0, bool reciprocal_check = true) const;
+		bool In_Range(ObjectClass const * target, int which=0, bool reciprocal_check = true) const;
+		void Death_Announcement(TechnoClass const * source=0) const;
+		FireErrorType Can_Fire(TARGET target, int which=0) const;
+		TARGET Greatest_Threat(ThreatType threat) const;
+		bool Limbo(void);
+		bool Can_Demolish(void) const;
+		void Delete_This(void);
+		void Assign_Target(TARGET target);
+		void Override_Mission(MissionType mission, TARGET tarcom, TARGET navcom);
+		bool Restore_Mission(void);
+		BulletClass * Fire_At(TARGET target, int which=0);
+		int Weapon_Range(int which) const;
+		bool Captured(HouseClass * newowner);
+		ResultType Take_Damage(int & damage, int distance, WarheadType warhead, TechnoClass * source);
+		bool Evaluate_Cell(ThreatType method, int mask, CELL cell, int range, TechnoClass const ** object, int & value) const;
+		bool Evaluate_Object(ThreatType method, int mask, int range, TechnoClass const * object, int & value) const;
+		bool Is_Cloaked(HousesType house) const;
+		bool Is_Cloaked(HouseClass const * house) const;
+		bool Is_Cloaked(ObjectClass const * object) const;
+		void AI(void);
+		bool Revealed(HouseClass * house);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
+		void Debug_Dump(MonoClass *mono) const;
+		void Code_Pointers(void);
+		void Decode_Pointers(void);
+		void const * Remap_Table(void);
+		VisualType  Visual_Character(bool raw = false);
+		void  Techno_Draw_Object(void const * shapefile, int shapenum, int x, int y, WindowNumberType window);
+		void  Techno_Draw_Object_Virtual(void const * shapefile, int shapenum, int x, int y, WindowNumberType window, const char *shape_name);
+		void Draw_It(int x, int y, WindowNumberType window);
+		void Draw_Pips(int x, int y, WindowNumberType window);
+		void Hidden(void);
+		bool Mark(MarkType mark);
+		int Exit_Object(TechnoClass *);
+		void Do_Uncloak(void);
+		void Do_Cloak(void);
+		void Do_Shimmer(void);
+		void Random_Animate(void);
+		void Assign_Destination(TARGET target);
+		void Scatter(COORDINATE source = NULL, bool forced=false, bool nokidding=false);
+		void Per_Cell_Process(bool);
+		void Enter_Idle_Mode(bool initial=false);
+		bool Unlimbo(COORDINATE , DirType facing=DIR_N);
+		void Detach(TARGET target, bool all);
+		bool Is_Discovered_By_Player(HouseClass *player = NULL) const;
+		bool Is_Selected_By_Player(void) const;
+		void Set_Discovered_By_Player(HouseClass *player = NULL);
+		void Clear_Discovered_By_Players();
+		bool Is_Owned_By_Player(HouseClass *player = NULL) const;
+		bool Is_Infantry(void) const {return (What_Am_I() == RTTI_INFANTRY);};
+		int Anti_Air(void) const;
+		int Anti_Armor(void) const;
+		int Anti_Infantry(void) const;
+		int Cost_Of(void) const;
+		TechnoClass * Who_Can_Build_Me(bool must_have_frame, bool must_have_power);
+		short const * Occupy_List(bool standing = false) const;
+		static int const BodyShape[32];
+};
+
+
+/* `TYPE.H:232`'s `AbstractTypeClass`, narrowed. */
+class AbstractTypeClass {
+	public:
+		AbstractTypeClass(void) : Name(0), RTTI(RTTI_NONE) {};
+		AbstractTypeClass(int name, char const * ini);
+		RTTIType What_Am_I(void) const { return(RTTI); };
+		char IniName[9];
+		int Name;
+		RTTIType RTTI;
+};
+
+/* `TYPE.H`'s `ObjectTypeClass`, narrowed. */
+class ObjectTypeClass : public AbstractTypeClass {
+	public:
+		ObjectTypeClass(bool is_sentient, bool is_flammable, bool is_crushable, bool is_stealthy, bool is_selectable, bool is_legal_target, bool is_insignificant, bool is_immune, int fullname, char const *name, ArmorType armor, unsigned short strength);
+		int Max_Pips(void) const;
+		void Dimensions(int &width, int &height) const;
+		int Cost_Of(void) const;
+		int Time_To_Build(HousesType house) const;
+		short const * Occupy_List(bool placement=false) const;
+		short const * Overlap_List(void) const;
+		BuildingClass * Who_Can_Build_Me(bool, bool, HousesType) const;
+		void const * Get_Cameo_Data(void) const;
+		void const * Get_Image_Data(void) const {return ImageData;};
+		void const * Get_Radar_Data(void) const {return RadarIcon;};
+		static void const * PipShapes;
+		unsigned IsCrushable:1;
+		unsigned IsStealthy:1;
+		unsigned IsSelectable:1;
+		unsigned IsLegalTarget:1;
+		unsigned IsInsignificant:1;
+		unsigned IsImmune:1;
+		unsigned IsFlammable:1;
+		unsigned IsSentient:1;
+		ArmorType Armor;
+		unsigned short MaxStrength;
+		void const * ImageData;
+		void const * RadarIcon;
+};
+
+/* `TYPE.H:50`, narrowed to the reached fields. */
+class WeaponTypeClass {
+	public:
+		WeaponTypeClass(void) : Fires((BulletType)0), Attack(0), ROF(0), Range(0), Sound((VocType)0), Anim((AnimType)0) {};
+		BulletType Fires;
+		unsigned char Attack;
+		unsigned char ROF;
+		int Range;
+		VocType Sound;
+		AnimType Anim;
+};
+
+extern WeaponTypeClass const Weapons[WEAPON_COUNT];
+
+/* `TYPE.H:99`, narrowed to the reached fields. */
+class WarheadTypeClass {
+	public:
+		int SpreadFactor;
+		bool IsWallDestroyer;
+		bool IsWoodDestroyer;
+		bool IsTiberiumDestroyer;
+		unsigned Modifier[ARMOR_COUNT];
+};
+
+extern WarheadTypeClass const Warheads[WARHEAD_COUNT];
+
+/* `TYPE.H:395`, de-virtualised: the shipped bodies stay in `techno.cpp`. */
+class TechnoTypeClass : public ObjectTypeClass {
+	public:
+		TechnoTypeClass(
+				int name,
+				char const *ininame,
+				unsigned char level,
+				long pre,
+				bool is_leader,
+				bool is_scanner,
+				bool is_nominal,
+				bool is_transporter,
+				bool is_flammable,
+				bool is_crushable,
+				bool is_stealthy,
+				bool is_selectable,
+				bool is_legal_target,
+				bool is_insignificant,
+				bool is_immune,
+				bool is_theater,
+				bool is_twoshooter,
+				bool is_turret_equipped,
+				bool is_repairable,
+				bool is_buildable,
+				bool is_crew,
+				int ammo,
+				unsigned short strength,
+				MPHType maxspeed,
+				int sightrange,
+				int cost,
+				int scenario,
+				int risk,
+				int reward,
+				int ownable,
+				WeaponType primary,
+				WeaponType secondary,
+				ArmorType armor);
+		int Raw_Cost(void) const;
+		int Max_Passengers(void) const;
+		int Repair_Cost(void) const;
+		int Repair_Step(void) const;
+		void const * Get_Cameo_Data(void) const;
+		int Cost_Of(void) const;
+		int Time_To_Build(HousesType house) const;
+		unsigned short Get_Ownable(void) const;
+		int Legal_Placement(CELL pos) const;
+		short const * Occupy_List(bool standing) const;
+		unsigned IsLeader:1;
+		unsigned IsScanner:1;
+		unsigned IsNominal:1;
+		unsigned IsTheater:1;
+		unsigned IsTurretEquipped:1;
+		unsigned IsTwoShooter:1;
+		unsigned IsRepairable:1;
+		unsigned IsBuildable:1;
+		unsigned IsCrew:1;
+		unsigned IsTransporter:1;
+		int SightRange;
+		int Cost;
+		unsigned char Scenario;
+		unsigned char Level;
+		long Pre;
+		int Risk;
+		int Reward;
+		MPHType MaxSpeed;
+		int MaxAmmo;
+		unsigned short Ownable;
+		void const * CameoData;
+		WeaponType Primary;
+		WeaponType Secondary;
+};
+
+/* `TYPE.H:587`'s `BuildingTypeClass`, narrowed. */
+class BuildingTypeClass : public TechnoTypeClass {
+	public:
+		BuildingTypeClass(void) : TechnoTypeClass(0, "", 0, 0, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, 0, 0, (MPHType)0, 0, 0, 0, 0, 0, 0, WEAPON_NONE, WEAPON_NONE, ARMOR_NONE) {};
+		static StructType From_Name(char const * name);
+		static BuildingTypeClass const & As_Reference(StructType type);
+		ObjectClass * Create_One_Of(HouseClass * house) const;
+		int Legal_Placement(CELL pos) const;
+		unsigned IsBibbed:1;
+		unsigned IsWall:1;
+		unsigned IsWooden:1;
+		unsigned IsFactory:1;
+		unsigned IsSimpleDamage:1;
+		unsigned IsSturdy:1;
+		unsigned IsCaptureable:1;
+		unsigned IsRegulated:1;
+		unsigned IsUnsellable:1;
+		RTTIType ToBuild;
+		COORDINATE ExitPoint;
+		short const *ExitList;
+		StructType Type;
+		unsigned long CanEnter;
+		DirType StartFace;
+		unsigned Capacity;
+		int Power;
+		int Drain;
+		BSizeType Size;
+		AnimControlType Anims[BSTATE_COUNT];
+		short const *OccupyList;
+		short const *OverlapList;
+		void const * BuildupData;
+		int Width(void) const;
+		int Height(void) const;
+};
+
+/* `TYPE.H`'s `UnitTypeClass`, narrowed. */
+class UnitTypeClass : public TechnoTypeClass {
+	public:
+		UnitTypeClass(void) : TechnoTypeClass(0, "", 0, 0, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, 0, 0, (MPHType)0, 0, 0, 0, 0, 0, 0, WEAPON_NONE, WEAPON_NONE, ARMOR_NONE) {};
+		static UnitType From_Name(char const * name);
+		static UnitTypeClass const & As_Reference(UnitType type);
+		ObjectClass * Create_One_Of(HouseClass * house) const;
+		unsigned IsCrateGoodie:1;
+		unsigned IsPieceOfEight:1;
+		unsigned IsCrusher:1;
+		unsigned IsToHarvest:1;
+		unsigned IsChunkyShape:1;
+		unsigned IsRadarEquipped:1;
+		unsigned IsFireAnim:1;
+		unsigned IsLockTurret:1;
+		unsigned IsTracked:1;
+		unsigned IsGigundo:1;
+		unsigned IsCloakable:1;
+		unsigned IsAnimating:1;
+		UnitType Type;
+		SpeedType Speed;
+		enum UnitTypeClassRepairEnums { TIBERIUM_STEP=25, STEP_COUNT=28, FULL_LOAD_CREDITS=(TIBERIUM_STEP*STEP_COUNT), REPAIR_PERCENT=102, REPAIR_STEP=4 };
+		unsigned char ROT;
+		signed char TurretOffset;
+		MissionType Mission;
+		AnimType Explosion;
+		int MaxSize;
+};
+
+/* `TYPE.H`'s `InfantryTypeClass`, narrowed. */
+class InfantryTypeClass : public TechnoTypeClass {
+	public:
+		InfantryTypeClass(void) : TechnoTypeClass(0, "", 0, 0, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, 0, 0, (MPHType)0, 0, 0, 0, 0, 0, 0, WEAPON_NONE, WEAPON_NONE, ARMOR_NONE) {};
+		static InfantryType From_Name(char const * name);
+		static InfantryTypeClass const & As_Reference(InfantryType type);
+		ObjectClass * Create_One_Of(HouseClass * house) const;
+		unsigned IsFemale:1;
+		unsigned IsCrawling:1;
+		unsigned IsCapture:1;
+		unsigned IsFraidyCat:1;
+		unsigned IsCivilian:1;
+		unsigned IsAvoidingTiberium:1;
+		InfantryType Type;
+		DoInfoStruct DoControls[DO_COUNT];
+		char FireLaunch;
+		char ProneLaunch;
+};
+
+/* `TYPE.H`'s `AircraftTypeClass`, narrowed. */
+class AircraftTypeClass : public TechnoTypeClass {
+	public:
+		AircraftTypeClass(void) : TechnoTypeClass(0, "", 0, 0, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, 0, 0, (MPHType)0, 0, 0, 0, 0, 0, 0, WEAPON_NONE, WEAPON_NONE, ARMOR_NONE) {};
+		static AircraftType From_Name(char const * name);
+		static AircraftTypeClass const & As_Reference(AircraftType type);
+		ObjectClass * Create_One_Of(HouseClass * house) const;
+		unsigned IsFixedWing:1;
+		unsigned IsLandable:1;
+		unsigned IsRotorEquipped:1;
+		unsigned IsRotorCustom:1;
+		AircraftType Type;
+		unsigned char ROT;
+		MissionType Mission;
+};
+
+/* ---- drive_td completions over the technostub closure -------------------
+** `ABS` (WWLIB spellings), `PathType` (`DEFINES.H:2471`), `AdjacentCell`
+** (`CONST.CPP:144`), `Coord_Add`/`Adjacent_Cell`/`Direction256`
+** (`FUNCTION.H:753,761,768`), `Desired_Facing256` (`FACE.CPP:147-224`, as
+** in `turretstub.h`), `THREAT_GROUND` (`DEFINES.H:429`), `Is_Target_Cell`
+** (`TARGET.H:74`), `Random_Picky` (`FUNCTION.H:784`). Globals and the
+** `EventClass`/`OutList` face are recorder-backed in `drivestub.cpp`. */
+#ifndef ABS
+#define ABS(x) (((x) < 0) ? -(x) : (x))
+#endif
+template<class T> inline T Max(T a, T b) { return (a > b ? a : b); }
+template<class T> inline T Min(T a, T b) { return (a < b ? a : b); }
+
+typedef struct {
+	CELL Start;
+	int Cost;
+	int Length;
+	FacingType *Command;
+	unsigned long *Overlap;
+	CELL LastOverlap;
+	CELL LastFixup;
+} PathType;
+
+static CELL const AdjacentCell[FACING_COUNT] = {
+	-(MAP_CELL_W), -(MAP_CELL_W-1), 1, MAP_CELL_W+1,
+	MAP_CELL_W, MAP_CELL_W-1, -1, -(MAP_CELL_W+1)
+};
+
+inline COORDINATE Coord_Add(COORDINATE coord1, COORDINATE coord2)
+{
+	uint32_t lo = (uint32_t)(uint16_t)((int16_t)(coord1 & 0xFFFFu) + (int16_t)(coord2 & 0xFFFFu));
+	uint32_t hi = (uint32_t)(uint16_t)((int16_t)((coord1 >> 16) & 0xFFFFu) + (int16_t)((coord2 >> 16) & 0xFFFFu));
+	return (COORDINATE)((hi << 16) | lo);
+}
+inline CELL Adjacent_Cell(CELL cell, FacingType dir) { return (CELL)(cell + AdjacentCell[dir]); }
+
+inline DirType Desired_Facing256(int srcx, int srcy, int dstx, int dsty)
+{
+	int composite=0;
+	int xdiff = dstx - srcx;
+	if (xdiff < 0) {
+		composite |= 0x00C0;
+		xdiff = -xdiff;
+	}
+	int ydiff = srcy - dsty;
+	if (ydiff < 0) {
+		composite ^= 0x0040;
+		ydiff = -ydiff;
+	}
+	if (xdiff == 0 && ydiff == 0) return(DirType(0xFF));
+	unsigned bigger;
+	unsigned smaller;
+	if (xdiff < ydiff) {
+		smaller = xdiff;
+		bigger = ydiff;
+	} else {
+		smaller = ydiff;
+		bigger = xdiff;
+	}
+	int frac = (smaller * 32U) / bigger;
+	int adder = (composite & 0x0040);
+	if (xdiff > ydiff) {
+		adder ^= 0x0040;
+	}
+	if (adder) {
+		frac = (adder - frac)-1;
+	}
+	composite += frac;
+	return(DirType(composite & 0x00FF));
+}
+
+#define THREAT_GROUND (THREAT_VEHICLES|THREAT_BUILDINGS|THREAT_INFANTRY)
+inline MoveType & operator++(MoveType & m) { m = (MoveType)(m + 1); return m; }
+inline MoveType operator++(MoveType & m, int) { MoveType old = m; m = (MoveType)(m + 1); return old; }
+
+extern bool GameActive;
+extern bool SpecialFlag;
+extern int MPlayerBlitz;
+extern int MPlayerBases;
+int Get_Mouse_X(void);
+int Get_Mouse_Y(void);
+
+class EventClass {
+	public:
+		EventClass(void) : Type(ANIM_MOVE_FLASH), House(HOUSE_NONE), Coord(0), Data(0) {};
+		EventClass(AnimType type, HousesType house, COORDINATE coord, long data = 0) : Type(type), House(house), Coord(coord), Data(data) {};
+		AnimType Type;
+		HousesType House;
+		COORDINATE Coord;
+		long Data;
+};
+class FootOutList {
+	public:
+		void Add(EventClass const & event);
+};
+extern FootOutList OutList;
+
+#include "foot.h"
+
+#include "drive.h"
+
+class TurretClass : public DriveClass {
+	public:
+		TCountDownTimerClass Reload;
+		FacingClass SecondaryFacing;
+};
+
+/* `TARCOM.H`'s `TarComClass : TurretClass`, narrowed to no added fields. */
+class TarComClass : public TurretClass {
+};
+
+/* `UNIT.H:50`, de-virtualised. */
+class UnitClass : public TarComClass {
+	public:
+		UnitClass(void) : Class(0), Flagged(HOUSE_NONE), TiberiumUnloadRefinery(0) { RTTI = RTTI_UNIT; };
+		operator UnitType(void) const;
+		UnitClass(UnitType type, HousesType house);
+		bool Enter_Idle_Mode(void);
+		bool Exit_Object(void);
+		bool operator==(UnitType type) const;
+		bool operator!=(UnitType type) const;
+		bool Mark(MarkType mark);
+		bool Flag_Attach(HousesType house);
+		bool Flag_Remove(void);
+		UnitTypeClass const * Class;
+		HousesType Flagged;
+		TCountDownTimerClass HarvestTimer;
+		BuildingClass* TiberiumUnloadRefinery;
+		unsigned char SaveLoadPadding[28];
+};
+
+/* `INFANTRY.H:49`, de-virtualised. */
+class InfantryClass : public FootClass {
+	public:
+		InfantryClass(void) : Class(0), Doing((DoType)0), StopDriverFrame(0), Fear(0) { RTTI = RTTI_INFANTRY; };
+		bool operator==(InfantryType type) const;
+		bool operator!=(InfantryType type) const;
+		InfantryTypeClass const * Class;
+		DoType Doing;
+		TCountDownTimerClass Comment;
+		unsigned IsTechnician:1;
+		unsigned IsStoked:1;
+		unsigned IsProne:1;
+		unsigned IsBoxing:1;
+		long StopDriverFrame;
+		unsigned char Fear;
+		unsigned char SaveLoadPadding[32];
+};
+
+/* `AIRCRAFT.H:43`, de-virtualised over Foot plus the reached Fly fields. */
+class AircraftClass : public FootClass {
+	public:
+		AircraftClass(void) : Class(0), Jitter(0), Altitude(0), AttacksRemaining(0), ReinforcementStart(0), SpeedAccum(0), SpeedAdd((MPHType)0) { RTTI = RTTI_AIRCRAFT; };
+		operator AircraftType(void) const;
+		bool operator==(AircraftType type) const;
+		bool operator!=(AircraftType type) const;
+		AircraftTypeClass const * Class;
+		FacingClass SecondaryFacing;
+		unsigned IsLanding:1;
+		unsigned IsTakingOff:1;
+		unsigned IsHoming:1;
+		unsigned IsHovering:1;
+		unsigned char Jitter;
+		int Altitude;
+		TCountDownTimerClass SightTimer;
+		char AttacksRemaining;
+		long ReinforcementStart;
+		unsigned SpeedAccum;
+		MPHType SpeedAdd;
+		unsigned char SaveLoadPadding[28];
+};
+
+/* `BUILDING.H:55`, de-virtualised. */
+class BuildingClass : public TechnoClass {
+	public:
+		BuildingClass(void) : Class(0), Factory(0), ActLike(HOUSE_NONE), BState((BStateType)0), QueueBState((BStateType)0), WhoLastHurtMe(HOUSE_NONE), WhomToRepay(0), LastStrength(0) { RTTI = RTTI_BUILDING; };
+		bool Sell_Back(int flag);
+		bool operator==(StructType type) const;
+		bool operator!=(StructType type) const;
+		int Anti_Air(void) const;
+		int Anti_Armor(void) const;
+		int Anti_Infantry(void) const;
+		bool Mark(MarkType mark);
+		int Value(void) const;
+		bool Commence(void);
+		int Health_Ratio(void) const;
+		bool Passes_Proximity_Check(CELL cell);
+		void Update_Specials(void);
+		void Update_Buildables(void);
+		void Wall_Update(void);
+		bool Is_Building(void) const { return(true); };
+		BuildingTypeClass const * Class;
+		FactoryClass * Factory;
+		HousesType ActLike;
+		unsigned IsReadyToCommence:1;
+		unsigned IsRepairing:1;
+		unsigned IsWrenchVisible:1;
+		unsigned IsGoingToBlow:1;
+		unsigned IsSurvivorless:1;
+		unsigned IsCharging:1;
+		unsigned IsCharged:1;
+		unsigned IsCaptured:1;
+		TCountDownTimerClass CountDown;
+		BStateType BState;
+		BStateType QueueBState;
+		HousesType WhoLastHurtMe;
+		TARGET WhomToRepay;
+		int LastStrength;
+		TCountDownTimerClass PlacementDelay;
+		unsigned char SaveLoadPadding[32];
+};
+
+/* `ANIM.H:45`, de-virtualised over Object. */
+class AnimClass : public ObjectClass {
+	public:
+		AnimClass(void) : Object(0), SortTarget(0), OwnerHouse(HOUSE_NONE), Loops(0), VisibleFlags(0), Class(0), Delay(0), Accum(0), VirtualAnim(0), KillTime(0) { RTTI = RTTI_ANIM; };
+		AnimClass(AnimType type, COORDINATE coord);
+		void Set_Owner(HousesType house);
+		void Attach_To(ObjectClass *obj);
+		ObjectClass * Object;
+		TARGET SortTarget;
+		HousesType OwnerHouse;
+		char Loops;
+		unsigned IsToDelete:1;
+		unsigned IsBrandNew:1;
+		unsigned IsAlternate:1;
+		unsigned IsInvisible:1;
+		unsigned VisibleFlags;
+		AnimTypeClass const * Class;
+		unsigned char Delay;
+		unsigned char Accum;
+		AnimClass * VirtualAnim;
+		unsigned long long KillTime;
+		unsigned char SaveLoadPadding[24];
+};
+
+/* `BULLET.H:43`, de-virtualised over Object. */
+class BulletClass : public ObjectClass {
+	public:
+		BulletClass(void) : Class(0), Payback(0), Altitude(0), Riser(0), TarCom(0) { RTTI = RTTI_BULLET; };
+		BulletClass(BulletType type);
+		void Assign_Target(TARGET target);
+		BulletTypeClass const * Class;
+		TechnoClass * Payback;
+		FacingClass PrimaryFacing;
+		unsigned IsInaccurate:1;
+		unsigned IsToAnimate:1;
+		int Altitude;
+		signed char Riser;
+		TARGET TarCom;
+		unsigned IsLocked:1;
+		unsigned char SaveLoadPadding[32];
+};
+
+/* `FACTORY.H:40`, de-virtualised over its Stage fields. */
+class FactoryClass {
+	public:
+		FactoryClass(void) : Balance(0), OriginalBalance(0), Object(0), SpecialItem(0), House(0) {};
+		bool Abandon(void);
+		bool Completed(void);
+		bool Has_Completed(void);
+		bool Is_Building(void) const {return(false);};
+		bool Set(TechnoTypeClass const & object, HouseClass & house);
+		bool Set(int const & type, HouseClass & house);
+		bool Start(void);
+		bool Suspend(void);
+		int Completion(void);
+		TechnoClass * Get_Object(void) const;
+		int Get_Special_Item(void) const;
+		void AI(void);
+		void Set(TechnoClass & object);
+		bool Is_Blocked(void) {return IsBlocked;};
+		void Set_Is_Blocked(bool set) {IsBlocked = set;};
+		int Cost_Per_Tick(void);
+		void Force_Complete(void);
+		unsigned IsActive:1;
+		unsigned IsSuspended:1;
+		unsigned IsDifferent:1;
+		unsigned IsBlocked:1;
+		int Balance;
+		int OriginalBalance;
+		TechnoClass * Object;
+		int SpecialItem;
+		HouseClass * House;
+		unsigned short Stage;
+		unsigned char StageTimer;
+		unsigned char Rate;
+		unsigned char SaveLoadPadding[32];
+};
+
+/* `TEAM.H:49`, de-virtualised over Abstract. */
+class TeamClass : public AbstractClass {
+	public:
+		TeamClass(void) : Class(0), House(0), Center(0), ObjectiveCenter(0), MissionTarget(0), Target(0), Total(0), Risk(0), CurrentMission(0), Member(0) { RTTI = RTTI_TEAM; };
+		void Remove(UnitClass * unit);
+		void Remove(FootClass * foot, int typeindex = -1);
+		void Took_Damage(FootClass * obj, ResultType result, TechnoClass * source);
+		static void Suspend_Teams(int priority);
+		void Remove(InfantryClass * infantry);
+		void Remove(AircraftClass * aircraft);
+		void Assign_Mission(MissionType mission, TARGET target);
+		TeamTypeClass const * Class;
+		HouseClass * const House;
+		unsigned IsForcedActive:1;
+		unsigned IsHasBeen:1;
+		unsigned IsFullStrength:1;
+		unsigned IsUnderStrength:1;
+		unsigned IsReforming:1;
+		unsigned IsLagging:1;
+		unsigned IsAltered:1;
+		unsigned IsMoving:1;
+		unsigned IsNextMission:1;
+		unsigned Suspended:1;
+		CELL Center;
+		CELL ObjectiveCenter;
+		TARGET MissionTarget;
+		TARGET Target;
+		int Total;
+		int Risk;
+		TCountDownTimerClass SuspendTimer;
+		int CurrentMission;
+		TCountDownTimerClass TimeOut;
+		FootClass * Member;
+		unsigned char SaveLoadPadding[32];
+};
+
+/* `TRIGGER.H:77`'s foreign face: the reached field and the `Spring` the
+** house AI fires. */
+class TriggerClass {
+	public:
+		TriggerClass(void) : House(HOUSE_NONE), Event(EVENT_NONE), Action((char)0) {};
+		bool Spring(HouseClass * house);
+		bool Spring(EventType event, HousesType house);
+		bool Spring(EventType event, ObjectClass * object);
+		bool Spring(EventType event, HousesType house, int value);
+		bool Spring(EventType event, CELL cell);
+		HousesType House;
+		EventType Event;
+		char Action;
+		char Name[20];
+};
+
+
+
+/* `TYPE.H`'s `AnimTypeClass`, narrowed. */
+class AnimTypeClass : public ObjectTypeClass {
+	public:
+		AnimType Type;
+};
+
+/* `TYPE.H`'s `BulletTypeClass`, narrowed. */
+class BulletTypeClass : public ObjectTypeClass {
+	public:
+		BulletTypeClass(void) : ObjectTypeClass(false, false, false, false, false, false, false, false, 0, "", ARMOR_NONE, 0) {};
+		static BulletTypeClass const & As_Reference(BulletType type);
+		unsigned IsHigh:1;
+		unsigned IsArcing:1;
+		unsigned IsHoming:1;
+		unsigned IsDropping:1;
+		unsigned IsInvisible:1;
+		unsigned IsProximityArmed:1;
+		unsigned IsFlameEquipped:1;
+		unsigned IsFueled:1;
+		unsigned IsFaceless:1;
+		unsigned IsInaccurate:1;
+		unsigned IsTranslucent:1;
+		unsigned IsAntiAircraft:1;
+		BulletType Type;
+		MPHType MaxSpeed;
+		WarheadType Warhead;
+};
+
+/* `TYPE.H:1832`'s `OverlayTypeClass`, narrowed. */
+class OverlayTypeClass : public ObjectTypeClass {
+	public:
+		OverlayTypeClass(void) : ObjectTypeClass(false, false, false, false, false, false, false, false, 0, "", ARMOR_NONE, 0) {};
+		static OverlayType From_Name(char const * name);
+		static OverlayTypeClass const & As_Reference(OverlayType type);
+		unsigned IsWall:1;
+		unsigned IsWooden:1;
+		OverlayType Type;
+		int FullName;
+		LandType Land;
+		int DamageLevels;
+		int DamagePoints;
+};
+
+/* `TYPE.H:137`'s `HouseTypeClass`, narrowed. */
+class HouseTypeClass {
+	public:
+		static HousesType From_Name(char const * name);
+		static HouseTypeClass const & As_Reference(HousesType house);
+		HousesType House;
+		char const *IniName;
+		int FullName;
+		char Suffix[4];
+		unsigned Lemon;
+		unsigned char Color;
+		unsigned char BrightColor;
+		unsigned char const * RemapTable;
+		PlayerColorType RemapColor;
+		char Prefix;
+		float FirepowerBias;
+		float GroundspeedBias;
+		float AirspeedBias;
+		float ArmorBias;
+		float ROFBias;
+		float CostBias;
+		float BuildSpeedBias;
+};
+
+/* `TEAMTYPE.H:81`, narrowed. */
+class TeamTypeClass : public AbstractTypeClass {
+	public:
+		static TeamTypeClass *As_Pointer(char *name);
+		static TeamTypeClass const * Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck);
+		TeamClass * Create_One_Of(void) const;
+		void Destroy_All_Of(void) const;
+		unsigned IsActive:1;
+		unsigned IsRoundAbout:1;
+		unsigned IsLearning:1;
+		unsigned IsSuicide:1;
+		unsigned IsAutocreate:1;
+		unsigned IsMercenary:1;
+		unsigned IsPrebuilt:1;
+		unsigned IsReinforcable:1;
+		unsigned IsTransient:1;
+		int RecruitPriority;
+		unsigned char InitNum;
+		unsigned char MaxAllowed;
+		unsigned char Fear;
+		HousesType House;
+		int MissionCount;
+		TeamMissionStruct MissionList[MAX_TEAM_MISSIONS];
+		unsigned char ClassCount;
+		TechnoTypeClass const * Class[MAX_TEAM_CLASSCOUNT];
+		unsigned char DesiredNum[MAX_TEAM_CLASSCOUNT];
+		unsigned char SaveLoadPadding[32];
+};
+
+/* `UTRACKER.H`'s `UnitTrackerClass`, narrowed to the reached surface. */
+class UnitTrackerClass {
+	public:
+		UnitTrackerClass(void) : UnitTotals(0), UnitCount(0), InNetworkFormat(0) {};
+		UnitTrackerClass(int count) : UnitTotals(0), UnitCount(count), InNetworkFormat(0) {};
+		void Increment_Unit_Total(int id, int total);
+		void Increment_Unit_Total(int unit_type);
+		void Increment_Captured_Unit_Total(int id, int total);
+		long *UnitTotals;
+		int UnitCount;
+		int InNetworkFormat;
+};
+
+/* `VECTOR.H:125`'s `DynamicVectorClass<T>`, narrowed to the reached
+** surface: a fixed 1024-slot inline array (the shipped vector grows). */
+template<class T> class DynamicVectorClass {
+	public:
+		DynamicVectorClass(void) : ActiveCount(0) {};
+		int Add(T const & object) {
+			if (ActiveCount >= 1024) return(-1);
+			Items[ActiveCount] = object;
+			return(ActiveCount++);
+		};
+		int Count(void) const { return(ActiveCount); };
+		void Clear(void) { ActiveCount = 0; };
+		void Free_All(void) { ActiveCount = 0; };
+		T & Ptr(int index) { return(Items[index]); };
+		T const & Ptr(int index) const { return(Items[index]); };
+		T * Raw_Ptr(int index) { return(&Items[index]); };
+		T const * Raw_Ptr(int index) const { return(&Items[index]); };
+		int ID(void const * object) const {
+			for (int i = 0; i < ActiveCount; i++) if ((void const *)&Items[i] == object) return(i);
+			return(-1);
+		};
+		T * Allocate(void) {
+			if (ActiveCount >= 1024) return(0);
+			void * mem = malloc(sizeof(typename std::remove_pointer<T>::type));
+			Items[ActiveCount] = (T)mem;
+			ActiveCount++;
+			return((T *)mem);
+		};
+		void Free(T object) {
+			for (int i = 0; i < ActiveCount; i++) if (Items[i] == object) { Items[i] = Items[ActiveCount - 1]; ActiveCount--; return; }
+		};
+		T & operator[](int index) { return(Items[index]); };
+		T const & operator[](int index) const { return(Items[index]); };
+	private:
+		T Items[1024];
+		int ActiveCount;
+};
+
+/* `HEAP.H`'s `TFixedIHeapClass<T>`, narrowed to the reached surface. */
+template<class T> class TFixedIHeapClass {
+	public:
+		TFixedIHeapClass(void) : ActiveCount(0) {};
+		T * Alloc(void) {
+			if (ActiveCount >= 64) return(0);
+			T * slot = (T *)(Storage + ActiveCount * sizeof(T));
+			ActiveCount++;
+			return(slot);
+		};
+		void Free(T * ptr) { (void)ptr; };
+		int Count(void) const { return(ActiveCount); };
+		void Clear(void) { ActiveCount = 0; };
+		void Set_Heap(int size) { (void)size; };
+		void Free_All(void) { ActiveCount = 0; };
+		T * Ptr(int index) { return((T *)(Storage + index * sizeof(T))); };
+		T const * Ptr(int index) const { return((T const *)(Storage + index * sizeof(T))); };
+	private:
+		unsigned char Storage[64 * 64];
+		int ActiveCount;
+};
+
+/* `SIDEBAR.H:42`'s `SidebarClass`, narrowed; `MapClass` derives from it in
+** the shipped tree, which is how `Map.SidebarClass::Column` is spelled. */
+class SidebarClass {
+	public:
+		SidebarClass(void) : SideX(0), SideY(0), SideBarWidth(0), SideWidth(0), SideHeight(0), TopHeight(0), MaxVisible(0), ButtonOneWidth(0), ButtonTwoWidth(0), ButtonThreeWidth(0), ButtonHeight(0), IsSidebarActive(0), IsToRedraw(0), IsRepairActive(0), IsUpgradeActive(0), IsDemolishActive(0) {
+			Column[0].IsToRedraw = 0;
+			Column[1].IsToRedraw = 0;
+		};
+		struct SidebarColumn {
+			void Flag_To_Redraw(void) { IsToRedraw = 1; };
+			unsigned IsToRedraw:1;
+		};
+		int SideX;
+		int SideY;
+		int SideBarWidth;
+		int SideWidth;
+		int SideHeight;
+		int TopHeight;
+		int MaxVisible;
+		int ButtonOneWidth;
+		int ButtonTwoWidth;
+		int ButtonThreeWidth;
+		int ButtonHeight;
+		SidebarColumn Column[COLUMNS];
+		unsigned IsSidebarActive:1;
+		unsigned IsToRedraw:1;
+		unsigned IsRepairActive:1;
+		unsigned IsUpgradeActive:1;
+		unsigned IsDemolishActive:1;
+};
+
+/* `CELL.H:46`, narrowed to the reached fields and methods. */
+class CellClass {
+	public:
+		CellClass(void) : TType((TemplateType)0), TIcon(0), Overlay((OverlayType)0), OverlayData(0), Smudge((SmudgeType)0), SmudgeData(0), Owner(HOUSE_NONE), InfType(HOUSE_NONE), OccupierPtr(0), IsMappedByPlayerMask(0), IsVisibleByPlayerMask(0), Land((LandType)0), OverrideLand((LandType)0), CTFFlag(0) {
+			Overlapper[0] = 0; Overlapper[1] = 0; Overlapper[2] = 0;
+			Flag.Occupy.Center = 0; Flag.Occupy.NW = 0; Flag.Occupy.NE = 0; Flag.Occupy.SW = 0; Flag.Occupy.SE = 0; Flag.Occupy.Vehicle = 0; Flag.Occupy.Monolith = 0; Flag.Occupy.Building = 0;
+		};
+		bool Is_Spot_Free(int spot_index) const {return (!(Flag.Composite & (1 << spot_index))); };
+		bool Flag_Place(HousesType house);
+		bool Flag_Remove(void);
+		void Flag_Update(void);
+		void Flag_Create(void);
+		void Flag_Destroy(void);
+		TechnoClass * Cell_Techno(void) const;
+		BuildingClass * Cell_Building(void) const;
+		void Wall_Update(void);
+		CellClass * Adjacent_Cell(FacingType facing);
+		void Redraw_Objects(void);
+		void Recalc_Attributes(void);
+		bool Is_Visible(HousesType house) const;
+		bool Is_Visible(HouseClass *player) const;
+		bool Is_Generally_Clear(bool ignore_cloaked = false) const;
+		bool Is_Clear_To_Move(bool ignoreinfantry, bool ignorevehicles) const;
+		bool Goodie_Check(FootClass * object, bool check_steel = false);
+		LandType Land_Type(void) const {return((OverrideLand != LAND_COUNT) ? OverrideLand : Land);};
+		ObjectClass * Cell_Object(int x=0, int y=0) const;
+		void Shimmer(void);
+		void Incoming(COORDINATE threat=0, bool forced = false, bool nokidding = false);
+		TriggerClass * Get_Trigger(void) const;
+		ObjectClass * Cell_Occupier(void) const;
+		bool Is_Mapped(HousesType house) const;
+		bool Is_Mapped(HouseClass *player) const;
+		unsigned IsPlot:1;
+		unsigned IsCursorHere:1;
+		unsigned IsMapped:1;
+		unsigned IsVisible:1;
+		unsigned IsTrigger:1;
+		unsigned IsWaypoint:1;
+		unsigned IsRadarCursor:1;
+		unsigned IsFlagged:1;
+		TemplateType TType;
+		unsigned char TIcon;
+		OverlayType Overlay;
+		unsigned char OverlayData;
+		SmudgeType Smudge;
+		unsigned char SmudgeData;
+		HousesType Owner;
+		HousesType InfType;
+		ObjectClass *OccupierPtr;
+		ObjectClass *Overlapper[3];
+		unsigned int IsMappedByPlayerMask;
+		unsigned int IsVisibleByPlayerMask;
+		union {
+			struct {
+				unsigned Center:1;
+				unsigned NW:1;
+				unsigned NE:1;
+				unsigned SW:1;
+				unsigned SE:1;
+				unsigned Vehicle:1;
+				unsigned Monolith:1;
+				unsigned Building:1;
+			} Occupy;
+			unsigned char Composite;
+		} Flag;
+		LandType Land;
+		LandType OverrideLand;
+		AnimClass* CTFFlag;
+		unsigned char SaveLoadPadding[28];
+};
+
+/* `MAP.H:43`'s `MapClass`, de-virtualised over `SidebarClass` and narrowed
+** to the reached surface. */
+class SmudgeTypeClass : public ObjectTypeClass {
+	public:
+		SmudgeType Type;
+};
+
+class SmudgeClass : public ObjectClass {
+	public:
+		SmudgeClass(SmudgeType type, COORDINATE pos = -1, HousesType house = HOUSE_NONE);
+		SmudgeClass(void) : Class(0) {};
+		operator SmudgeType(void) const {return Class->Type;};
+		SmudgeTypeClass const * Class;
+};
+
+class GraphicViewPortClass {
+	public:
+		GraphicViewPortClass(void) : Buffer(0), XPos(0), YPos(0), Width(0), Height(0) {};
+		GraphicViewPortClass(void * buffer, int x, int y, int width, int height) : Buffer(buffer), XPos(x), YPos(y), Width(width), Height(height) {};
+		void * Get_Graphic_Buffer(void) const {return Buffer;};
+		int Get_XPos(void) const {return XPos;};
+		int Get_YPos(void) const {return YPos;};
+		void Remap(int x1, int y1, int x2, int y2, unsigned char const * remap);
+		void Draw_Rect(int x1, int y1, int x2, int y2, int color);
+		void Draw_Line(int x1, int y1, int x2, int y2, int color);
+		void Fill_Rect(int x1, int y1, int x2, int y2, int color);
+		void * Buffer;
+		int XPos;
+		int YPos;
+		int Width;
+		int Height;
+};
+
+extern GraphicViewPortClass * LogicPage;
+void CC_Draw_Line(int x, int y, int x1, int y1, unsigned char color, int frame, WindowNumberType window);
+void CC_Draw_Pip(ObjectClass *object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata=0, void const * ghostdata=0);
+inline ThreatType operator|(ThreatType a, ThreatType b) { return (ThreatType)((unsigned short)a | (unsigned short)b); }
+inline ThreatType operator&(ThreatType a, ThreatType b) { return (ThreatType)((unsigned short)a & (unsigned short)b); }
+inline ThreatType operator~(ThreatType a) { return (ThreatType)~(unsigned short)a; }
+void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata=0, void const * ghostdata=0);
+void CC_Draw_Shape(ObjectClass *object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata=0, void const * ghostdata=0, int scale=0x100, int width=0, int height=0);
+void CC_Draw_Shape(ObjectClass *object, const char *shape_file_name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0, char override_owner = HOUSE_NONE);
+
+class MapClass : public SidebarClass {
+	public:
+		MapClass(void) : MapCellX(0), MapCellY(0), MapCellWidth(0), MapCellHeight(0), TotalValue(0), XSize(0), YSize(0), Size(0), TiberiumGrowthCount(0), TiberiumSpreadCount(0), TiberiumScan(0), PendingObjectPtr(0), PendingObject(0), PendingHouse(HOUSE_NONE), IsTargettingMode(0), IsSellMode(0), FadingShade(0), TacPixelX(0), TacPixelY(0), IsPlayerNames(false), PlayerNames(0), UnitShadow(0) {
+			for (int i = 0; i < 4096; i++) Cells[i] = CellClass();
+		};
+		CellClass & operator[](CELL cell) { return(Cells[(unsigned short)cell]); };
+		CellClass const & operator[](CELL cell) const { return(Cells[(unsigned short)cell]); };
+		CellClass & operator[](int cell) { return(Cells[cell]); };
+		CellClass const & operator[](int cell) const { return(Cells[cell]); };
+		int Add(TechnoClass * techno, CELL cell, bool head);
+		int Add(TechnoClass * techno, COORDINATE coord, bool head);
+		bool In_Radar(void) const;
+		bool In_Radar(CELL cell) const;
+		bool In_Radar(COORDINATE coord) const;
+		void Flag_To_Redraw(bool redraw = true);
+		void Recalc(void);
+		bool Radar_Activate(int houseid);
+		void Add(RTTIType type, int id);
+		void Set_Cursor_Shape(int shape);
+		void Set_Cursor_Shape(short const * list);
+		void Set_Cursor_Pos(COORDINATE coord);
+		bool Is_Radar_Active(void) const;
+		bool Is_Radar_Existing(void) const;
+		bool Is_Radar_Activating(void) const;
+		void Sell_Mode_Control(int mode);
+		void Repair_Mode_Control(int mode);
+		void Factory_Link(int factory, RTTIType type, int id);
+		void Abandon_Production(RTTIType type, int factory);
+		void Flag_Cell(CELL cell);
+		void Pick_Up(CELL cell, ObjectClass * object);
+		void Place_Down(CELL cell, ObjectClass * object);
+		void Refresh_Cells(CELL cell, short const * list);
+		COORDINATE Pixel_To_Coord(int x, int y);
+		COORDINATE Nearby_Location(COORDINATE coord, bool force);
+		COORDINATE Nearby_Location(CELL cell);
+		bool Passes_Proximity_Check(TechnoTypeClass const * type, HousesType house, short const * list, CELL cell);
+		bool Legal_Placement(COORDINATE coord, TechnoTypeClass const * type);
+		void Recalculate_Placement_Distances(void);
+		int MapCellX;
+		int MapCellY;
+		int MapCellWidth;
+		int MapCellHeight;
+		long TotalValue;
+		int XSize;
+		int YSize;
+		int Size;
+		CELL TiberiumGrowth[50];
+		int TiberiumGrowthCount;
+		CELL TiberiumSpread[50];
+		int TiberiumSpreadCount;
+		CELL TiberiumScan;
+		unsigned IsForwardScan:1;
+		TechnoClass * PendingObjectPtr;
+		TechnoTypeClass const * PendingObject;
+		HousesType PendingHouse;
+		void Coord_To_Pixel(COORDINATE coord, int & x, int & y) const;
+		void Player_Names(bool redraw);
+		bool Is_Player_Names(void) const;
+		void Sight_From(HouseClass *house, CELL cell, int sightrange, bool incremental = false);
+		unsigned char * FadingShade;
+		int TacPixelX;
+		int TacPixelY;
+		bool IsPlayerNames;
+		void * PlayerNames;
+		void * UnitShadow;
+		struct LayerClass { DynamicVectorClass<ObjectClass *> Vectors[8]; DynamicVectorClass<ObjectClass *> & operator[](int index) { return Vectors[index]; } int Count(void) const { return 0; } }; LayerClass Layer;
+		unsigned IsTargettingMode:1;
+		unsigned IsSellMode:1;
+		unsigned char FadingLight[256];
+		CellClass Cells[4096];
+		unsigned char SaveLoadPadding[1024];
+};
+
+/* `RULES.H:39`'s `DifficultyClass`, verbatim fields. */
+class DifficultyClass {
+	public:
+		DifficultyClass(void) : FirepowerBias(0), GroundspeedBias(0), AirspeedBias(0), ArmorBias(0), ROFBias(0), CostBias(0), BuildSpeedBias(0), RepairDelay(0), BuildDelay(0), IsBuildSlowdown(0), IsWallDestroyer(0), IsContentScan(0) {};
+		float FirepowerBias;
+		float GroundspeedBias;
+		float AirspeedBias;
+		float ArmorBias;
+		float ROFBias;
+		float CostBias;
+		float BuildSpeedBias;
+		float RepairDelay;
+		float BuildDelay;
+		unsigned IsBuildSlowdown:1;
+		unsigned IsWallDestroyer:1;
+		unsigned IsContentScan:1;
+};
+
+/* `RULES.H:60`'s `RulesClass`, narrowed to the fields the house AI reads. */
+class RulesClass {
+	public:
+		RulesClass(void) : BaseSizeAdd(0), PowerSurplus(0), AttackInterval(0), PowerEmergencyFraction(0), RefineryLimit(0), RefineryRatio(0), BarracksLimit(0), BarracksRatio(0), WarLimit(0), WarRatio(0), DefenseLimit(0), DefenseRatio(0), AALimit(0), AARatio(0), TeslaLimit(0), TeslaRatio(0), HelipadLimit(0), HelipadRatio(0), AirstripLimit(0), AirstripRatio(0), MaxIQ(0), IQProduction(0), IQAircraft(0), IQHarvester(0), InfantryReserve(0), InfantryBaseMult(0), IsComputerParanoid(false), AllowSuperWeapons(false) {};
+		int BaseSizeAdd;
+		int PowerSurplus;
+		int AttackInterval;
+		unsigned short PowerEmergencyFraction;
+		int RefineryLimit;
+		unsigned short RefineryRatio;
+		int BarracksLimit;
+		unsigned short BarracksRatio;
+		int WarLimit;
+		unsigned short WarRatio;
+		int DefenseLimit;
+		unsigned short DefenseRatio;
+		int AALimit;
+		unsigned short AARatio;
+		int TeslaLimit;
+		unsigned short TeslaRatio;
+		int HelipadLimit;
+		unsigned short HelipadRatio;
+		int AirstripLimit;
+		unsigned short AirstripRatio;
+		int MaxIQ;
+		int IQProduction;
+		int IQAircraft;
+		int IQHarvester;
+		int InfantryReserve;
+		int InfantryBaseMult;
+		bool IsComputerParanoid;
+		bool AllowSuperWeapons;
+		DifficultyClass Diff[DIFF_COUNT];
+};
+
+/* `SESSION.H`'s `SessionClass`, narrowed to the reached field. */
+class SessionClass {
+	public:
+		SessionClass(void) : Type(GAME_NORMAL) {};
+		GameType Type;
+};
+
+/* `SCENARIO.H`'s `ScenarioClass`, narrowed to the reached field. */
+class ScenarioClass {
+	public:
+		ScenarioClass(void) : Scenario(0) {};
+		long Scenario;
+		int Waypoint[26];
+};
+
+extern MapClass Map;
+extern DynamicVectorClass<HouseClass *> Houses;
+extern HouseClass * PlayerPtr;
+extern unsigned BuildLevel;
+extern int ScenarioInit;
+extern RulesClass Rule;
+extern SessionClass Session;
+extern ScenarioClass Scen;
+extern DynamicVectorClass<TeamClass *> Teams;
+extern DynamicVectorClass<TriggerClass *> Triggers;
+extern DynamicVectorClass<BuildingClass *> Buildings;
+extern DynamicVectorClass<UnitClass *> Units;
+extern DynamicVectorClass<InfantryClass *> Infantry;
+extern DynamicVectorClass<AircraftClass *> Aircraft;
+extern GameType GameToPlay;
+extern bool Debug_Cheat;
+extern bool Debug_Flag;
+extern bool IsV107;
+extern bool PlayerWins;
+extern bool PlayerLoses;
+extern int EndCountDown;
+extern int AreThingiesEnabled;
+extern int MPlayerTColors[MAX_PLAYERS];
+extern unsigned char MPlayerID[MAX_PLAYERS];
+extern HousesType MPlayerHouses[MAX_PLAYERS];
+extern char MPlayerNames[MAX_PLAYERS][MPLAYER_NAME_MAX];
+extern char MPlayerName[MPLAYER_NAME_MAX];
+extern int MPlayerMax;
+extern int MPlayerCount;
+extern int MPlayerUnitCount;
+extern int MPlayerObiWan;
+extern int MPlayerNumScores;
+extern int MPlayerWinner;
+extern int MPlayerCurGame;
+extern DynamicVectorClass<FactoryClass> Factories;
+extern DynamicVectorClass<TriggerClass *> HouseTriggers[HOUSE_COUNT];
+extern DynamicVectorClass<ObjectClass *> Logic;
+
+typedef struct {
+	char Name[MPLAYER_NAME_MAX];
+	int Wins;
+	int Kills[MAX_MULTI_GAMES];
+	int Color;
+} MPlayerScoreType;
+extern MPlayerScoreType MPlayerScore[MAX_MULTI_NAMES];
+
+class GameOptionsClass {
+	public:
+		int Normalize_Delay(int delay);
+		unsigned IsDeathAnnounce:1;
+};
+extern GameOptionsClass Options;
+
+class SpecialClass {
+	public:
+		SpecialClass(void) : IsJurassic(0), IsCaptureTheFlag(0), IsVisceroids(0), IsEarlyWin(0), IsSmartDefense(0), IsScatter(0), IsThreePoint(0) {};
+		unsigned IsJurassic:1;
+		unsigned IsCaptureTheFlag:1;
+		unsigned IsVisceroids:1;
+		unsigned IsEarlyWin:1;
+		unsigned IsSmartDefense:1;
+		unsigned IsScatter:1;
+		unsigned IsThreePoint:1;
+		enum eHealthBarDisplayMode { HB_DAMAGED = 0, HB_ALWAYS, HB_SELECTED } HealthBarDisplayMode;
+		enum eResourceBarDisplayMode { RB_SELECTED = 0, RB_ALWAYS } ResourceBarDisplayMode;
+		unsigned IsDefenderAdvantage:1;
+		unsigned IsTreeTarget:1;
+};
+extern SpecialClass Special;
+
+class IPXManagerClass {
+	public:
+		int Num_Connections(void);
+		int Connection_ID(int index);
+		void Delete_Connection(int id);
+};
+extern IPXManagerClass Ipx;
+
+class GraphicBufferClass {
+	public:
+		void Clear(void);
+};
+extern GraphicBufferClass HiddenPage;
+
+extern unsigned char const RemapRed[256];
+extern unsigned char const RemapLtBlue[256];
+extern unsigned char const RemapGreen[256];
+extern unsigned char const RemapGold[256];
+extern unsigned char const RemapBlue[256];
+extern unsigned char const RemapOrange[256];
+
+class BaseNodeClass {
+	public:
+		BaseNodeClass(void) : Type(STRUCT_NONE), Coord(0) {};
+		StructType Type;
+		COORDINATE Coord;
+};
+class BaseClass {
+	public:
+		BaseNodeClass * Next_Buildable(void);
+};
+extern BaseClass Base;
+
+class MessagesClass {
+	public:
+		void Add_Message(char const * message, int color, int flags, int duration, int x, int y);
+};
+extern MessagesClass Messages;
+extern DynamicVectorClass<AnimClass *> Anims;
+extern DynamicVectorClass<BulletClass *> Bullets;
+
+extern HouseTypeClass HouseTypes[HOUSE_COUNT];
+extern BuildingTypeClass BuildingTypes[STRUCT_COUNT];
+extern UnitTypeClass UnitTypes[UNIT_COUNT];
+extern InfantryTypeClass InfantryTypes[INFANTRY_COUNT];
+extern AircraftTypeClass AircraftTypes[AIRCRAFT_COUNT];
+extern DynamicVectorClass<TeamTypeClass *> TeamTypes;
+extern OverlayTypeClass OverlayTypes[OVERLAY_COUNT];
+
+/* Coordinate helpers (`DEFINES.H` / `MISC.H` inline spellings). */
+inline int Coord_X(COORDINATE coord) { return((coord >> 16) & 0xFFFF); };
+inline int Coord_Y(COORDINATE coord) { return((coord >> 0) & 0xFFFF); };
+inline int Cell_X(CELL cell) { return(((unsigned short)cell) & 0x3F); };
+inline int Cell_Y(CELL cell) { return((((unsigned short)cell) >> 6) & 0x3F); };
+inline CELL XY_Cell(int x, int y) { return((CELL)(((y & 0x3F) << 6) | (x & 0x3F))); };
+inline COORDINATE XY_Coord(int x, int y) { return(((COORDINATE)(x & 0xFFFF) << 16) | (COORDINATE)(y & 0xFFFF)); };
+inline COORDINATE Cell_Coord(CELL cell) { return(XY_Coord(Cell_X(cell), Cell_Y(cell))); };
+inline CELL Coord_Cell(COORDINATE coord)
+{
+	uint32_t value = coord;
+	return((CELL)(((value >> 8) & 0xFF) | ((value >> 26) & 0x3F)));
+}
+inline COORDINATE Coord_Move(COORDINATE coord, int x, int y) { return(XY_Coord(Coord_X(coord) + x, Coord_Y(coord) + y)); };
+COORDINATE Coord_Scatter(COORDINATE coord, int scatter, bool follow);
+inline int Cell_To_Lepton(CELL cell) { return((int)cell); };
+int Distance(COORDINATE from, COORDINATE to);
+DirType Direction(COORDINATE from, COORDINATE to);
+DirType Facing_Dir(int facing);
+
+/* Free-function recorders the shipped bodies spell. */
+void Speak(VoxType vox);
+void Speak(VoxType vox, HouseClass * house, COORDINATE coord);
+void Speak(VoxType vox, HouseClass * house);
+char const * Text_String(int string);
+TechnoTypeClass const * Fetch_Techno_Type(RTTIType type, int id);
+bool Scan_Place_Object(ObjectClass * object, CELL cell);
+void Unselect_All(void);
+bool Target_Legal(TARGET target);
+void On_Achievement_Event(HouseClass * house, char const * event, char const * value);
+template<class T> inline T Random_Pick(T low, T high) { (void)high; return(low); }
+inline int Random_Pick(int low, int high) { (void)high; return(low); }
+unsigned Fixed_To_Cardinal(unsigned base, unsigned fixed);
+FacingType Dir_Facing(DirType facing);
+int Distance(COORDINATE coord1, COORDINATE coord2);
+int Distance(CELL coord1, CELL coord2);
+TARGET As_Target(CELL cell);
+TARGET As_Target(COORDINATE coord);
+TechnoClass * As_Techno(TARGET target);
+COORDINATE As_Coord(TARGET target);
+ObjectClass * As_Object(TARGET target, bool check_active = true);
+BuildingClass * As_Building(TARGET target);
+UnitClass * As_Unit(TARGET target);
+CELL As_Cell(TARGET target);
+void Sound_Effect(int sound);
+void Sound_Effect(int sound, COORDINATE coord);
+void Validate_Error(char const * name);
+int IRandom(int min, int max);
+int Normalize_Delay(int delay);
+unsigned Cardinal_To_Fixed(unsigned base, unsigned cardinal);
+int Bound(int value, int low, int high);
+COORDINATE Nearby_Location(COORDINATE coord, bool force);
+int Explosion_Damage(COORDINATE coord, int damage, HouseClass * source, WarheadType warhead);
+int MPlayerID_To_ColorIndex(int id);
+void Logic_Switch_Player_Context(HouseClass * house);
+void On_Message(char const * text, float x, long long y);
+void On_Ping(HouseClass const * house, COORDINATE coord);
+void On_Defeated_Message(char const * text, float timeout);
+void Recalculate_Placement_Distances(void);
+void Sidebar_Glyphx_Add(RTTIType type, int id, HouseClass * house);
+void Sidebar_Glyphx_Factory_Link(int factory, RTTIType type, int id, HouseClass * house);
+void Sidebar_Glyphx_Abandon_Production(RTTIType type, int factory, HouseClass * house);
+bool Create_Air_Reinforcement(HouseClass * house, AircraftType aircraft, int strike, MissionType mission, TARGET target, TARGET dest);
+bool Create_Special_Reinforcement(HouseClass * house, TechnoTypeClass const * type, HouseClass * source);
+char const * Get_SourceType(SourceType source);
+SourceType Source_From_Name(char const * name);
+char const * Name_From_Source(SourceType source);
+int stricmp(char const * a, char const * b);
+int WWGetPrivateProfileInt(char const * section, char const * entry, int def, char * profile);
+char * WWGetPrivateProfileString(char const * section, char const * entry, char const * def, char * retbuffer, int retlen, char * profile);
+bool WWWritePrivateProfileInt(char const * section, char const * entry, int value, char * profile);
+bool WWWritePrivateProfileString(char const * section, char const * entry, char const * string, char * profile);
+void Text_Print(char const * string, int x, int y);
+
+#define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
+#define min(a,b) ((a) < (b) ? (a) : (b))
+#define max(a,b) ((a) > (b) ? (a) : (b))
+#define MIN(a,b) ((a) < (b) ? (a) : (b))
+#define MAX(a,b) ((a) > (b) ? (a) : (b))
+
+
+/* The type-table slots (`TYPE.H`'s `As_Reference` bodies). */
+inline BuildingTypeClass const & BuildingTypeClass::As_Reference(StructType type)
+{
+	return(BuildingTypes[(int)type]);
+}
+inline UnitTypeClass const & UnitTypeClass::As_Reference(UnitType type)
+{
+	return(UnitTypes[(int)type]);
+}
+inline InfantryTypeClass const & InfantryTypeClass::As_Reference(InfantryType type)
+{
+	return(InfantryTypes[(int)type]);
+}
+inline AircraftTypeClass const & AircraftTypeClass::As_Reference(AircraftType type)
+{
+	return(AircraftTypes[(int)type]);
+}
+inline HouseTypeClass const & HouseTypeClass::As_Reference(HousesType house)
+{
+	return(HouseTypes[(int)house]);
+}
+inline bool BuildingClass::operator==(StructType type) const { return(Class && Class->Type == type); }
+inline bool BuildingClass::operator!=(StructType type) const { return !(*this == type); }
+inline bool UnitClass::operator==(UnitType type) const { return(Class && Class->Type == type); }
+inline bool UnitClass::operator!=(UnitType type) const { return !(*this == type); }
+inline bool InfantryClass::operator==(InfantryType type) const { return(Class && Class->Type == type); }
+inline bool InfantryClass::operator!=(InfantryType type) const { return !(*this == type); }
+inline bool AircraftClass::operator==(AircraftType type) const { return(Class && Class->Type == type); }
+inline bool AircraftClass::operator!=(AircraftType type) const { return !(*this == type); }
+inline OverlayTypeClass const & OverlayTypeClass::As_Reference(OverlayType type)
+{
+	return(OverlayTypes[(int)type]);
+}
+
+
+/* `EXTERNS.H:61,94,161`, narrowed. */
+class KeyboardClass {
+	public:
+		static bool Down(KeyNumType key);
+};
+
+class Keyboard {
+	public:
+		static bool Down(KeyNumType key);
+};
+
+extern bool Debug_Map;
+extern bool AllowVoice;
+extern bool Debug_Unshroud;
+typedef DynamicVectorClass<ObjectClass *> SelectedObjectsType;
+extern SelectedObjectsType CurrentObject;
+typedef enum {
+	SDLG_NONE,
+	SDLG_OPTIONS,
+	SDLG_SURRENDER,
+	SDLG_SPECIAL,
+} SpecialDialogType;
+extern SpecialDialogType SpecialDialog;
+bool Queue_Mission(TARGET whom, MissionType mission);
+bool Queue_Mission(TARGET whom, MissionType mission, TARGET target, TARGET destination);
+
+
+/* `Direction256`/`Adjacent_Cell(DirType)`/`Is_Target_Cell`/`Random_Picky`
+** (`FUNCTION.H:761,769,784`, `TARGET.H:74`); placed after the stub's
+** coordinate helpers and `IRandom` declaration. */
+inline DirType Direction256(COORDINATE coord1, COORDINATE coord2) { return ((DirType)Desired_Facing256(Coord_X(coord1), Coord_Y(coord1), Coord_X(coord2), Coord_Y(coord2))); }
+inline CELL Adjacent_Cell(CELL cell, DirType dir) { return (CELL)(cell + AdjacentCell[Dir_Facing(dir)]); }
+inline bool Is_Target_Cell(TARGET a) { return (Target_Kind(a) == KIND_CELL); }
+template<class T> inline T Random_Picky(T a, T b, char *sfile, int line)
+{
+	(void)sfile; (void)line;
+	return (T)IRandom((int)a, (int)b);
+}
+
+
+    /* ---- drive_td completions over the footstub closure ----------------------
+    ** `DISPLAY.H:44-52` lepton/pixel constants, `XYP_COORD`
+    ** (`FUNCTION.H:738`), `Lepton_To_Cell`/`Lepton_To_Pixel`/
+    ** `Pixel_To_Lepton` (`FUNCTION.H:742,769-770`), `FacingType` operators
+    ** (`DEFINES.H:2088-2110`), `movmem` (WWLIB), `Is_Target_Unit`/
+    ** `Is_Target_Infantry` (`TARGET.H:71,75`), `GroundType`/`Ground`
+    ** (`DEFINES.H:2460`, `EXTERNS.H:348`), `Scenario` (`EXTERNS.H:201`) and
+    ** the `OverlayClass` face (`OVERLAY.H:46`), recorder-backed below. */
+    #define ICON_PIXEL_W 24
+    #define ICON_PIXEL_H 24
+    #define ICON_LEPTON_W 256
+    #define ICON_LEPTON_H 256
+    #define CELL_PIXEL_W ICON_PIXEL_W
+    #define CELL_PIXEL_H ICON_PIXEL_H
+    #define CELL_LEPTON_W ICON_LEPTON_W
+    #define CELL_LEPTON_H ICON_LEPTON_H
+    #define PIXEL_LEPTON_W (ICON_LEPTON_W/ICON_PIXEL_W)
+    #define PIXEL_LEPTON_H (ICON_LEPTON_H/ICON_PIXEL_H)
+    #define XYP_COORD(x,y) (unsigned long)(((x)*ICON_LEPTON_W)/CELL_PIXEL_W + ((((y)*ICON_LEPTON_H)/CELL_PIXEL_H)<<16))
+    inline int Lepton_To_Cell(int lepton) {return ((unsigned)(lepton + 0x0080))>>8;}
+    inline int Lepton_To_Pixel(int lepton) {return ((lepton * ICON_PIXEL_W) + (ICON_LEPTON_W / 2) - ((lepton < 0) ? (ICON_LEPTON_W - 1) : 0)) / ICON_LEPTON_W;}
+    inline int Pixel_To_Lepton(int pixel) {return ((pixel * ICON_LEPTON_W) + (ICON_PIXEL_W / 2) - ((pixel < 0) ? (ICON_PIXEL_W - 1) : 0)) / ICON_LEPTON_W;}
+    inline FacingType operator + (FacingType f1, FacingType f2)
+    {
+    	return (FacingType)(((int)f1 + (int)f2) & 0x07);
+    }
+    inline FacingType operator + (FacingType f1, int f2)
+    {
+    	return (FacingType)(((int)f1 + (int)f2) & 0x07);
+    }
+    inline FacingType operator - (FacingType f1, FacingType f2)
+    {
+    	return (FacingType)(((int)f1 - (int)f2) & 0x07);
+    }
+    inline FacingType operator - (FacingType f1, int f2)
+    {
+    	return (FacingType)(((int)f1 - (int)f2) & 0x07);
+    }
+    inline FacingType operator += (FacingType & f1, FacingType f2)
+    {
+    	f1 = (FacingType)(((int)f1 + (int)f2) & 0x07);
+    	return(f1);
+    }
+    inline void movmem(void *dst, void const *src, unsigned int n) { memmove(dst, src, n); }
+    inline bool Is_Target_Infantry(TARGET a) {return (Target_Kind(a) == KIND_INFANTRY);}
+    inline bool Is_Target_Unit(TARGET a) {return (Target_Kind(a) == KIND_UNIT);}
+
+    typedef struct {
+    	int Color;
+    	unsigned char Cost[SPEED_COUNT];
+    	bool Build;
+    } GroundType;
+    extern GroundType const Ground[LAND_COUNT];
+    extern unsigned Scenario;
+
+    class OverlayClass : public ObjectClass {
+    	public:
+    		OverlayClass(OverlayType type, CELL pos=-1, HousesType house = HOUSE_NONE);
+    		~OverlayClass(void) {};
+    		operator OverlayType(void) const {return ((OverlayTypeClass const &)Class_Of()).Type;};
+    };
+
+    #endif
