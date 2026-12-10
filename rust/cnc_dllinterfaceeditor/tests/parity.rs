@@ -416,7 +416,15 @@ fn load_map_pins() {
         // SPAIN 15 -> CD2 (COUNTERSTRIKE), HOUSE_GOOD (8), player SPAIN (0),
         // dir WEST (1), variant B (1); LoadScenario succeeds off the script.
         assert_eq!(
-            unsafe { load_map(dir.as_ptr().cast_mut(), house.as_ptr().cast_mut(), 15, west.as_ptr().cast_mut(), varb.as_ptr().cast_mut()) },
+            unsafe {
+                load_map(
+                    dir.as_ptr().cast_mut(),
+                    house.as_ptr().cast_mut(),
+                    15,
+                    west.as_ptr().cast_mut(),
+                    varb.as_ptr().cast_mut(),
+                )
+            },
             0
         );
         assert_eq!(stub_get_whom(), 8);
@@ -447,7 +455,15 @@ fn load_map_pins() {
         let east = cstr("e");
         let varx = cstr("x");
         assert_eq!(
-            unsafe { load_map(dir.as_ptr().cast_mut(), house.as_ptr().cast_mut(), 40, east.as_ptr().cast_mut(), varx.as_ptr().cast_mut()) },
+            unsafe {
+                load_map(
+                    dir.as_ptr().cast_mut(),
+                    house.as_ptr().cast_mut(),
+                    40,
+                    east.as_ptr().cast_mut(),
+                    varx.as_ptr().cast_mut(),
+                )
+            },
             0
         );
         assert_eq!(stub_get_whom(), 9);
@@ -466,7 +482,15 @@ fn load_map_pins() {
         unsafe { stub_set_scen_name_script(b"scm25ea\0".as_ptr().cast()) };
         let house = cstr("MULTI");
         assert_eq!(
-            unsafe { load_map(dir.as_ptr().cast_mut(), house.as_ptr().cast_mut(), 25, east.as_ptr().cast_mut(), varx.as_ptr().cast_mut()) },
+            unsafe {
+                load_map(
+                    dir.as_ptr().cast_mut(),
+                    house.as_ptr().cast_mut(),
+                    25,
+                    east.as_ptr().cast_mut(),
+                    varx.as_ptr().cast_mut(),
+                )
+            },
             0
         );
         assert_eq!(stub_get_whom(), 12);
@@ -483,7 +507,15 @@ fn load_map_pins() {
         unsafe { stub_set_scen_name_script(b"scg14ea\0".as_ptr().cast()) };
         let house = cstr("GREECE");
         assert_eq!(
-            unsafe { load_map(dir.as_ptr().cast_mut(), house.as_ptr().cast_mut(), 14, east.as_ptr().cast_mut(), varx.as_ptr().cast_mut()) },
+            unsafe {
+                load_map(
+                    dir.as_ptr().cast_mut(),
+                    house.as_ptr().cast_mut(),
+                    14,
+                    east.as_ptr().cast_mut(),
+                    varx.as_ptr().cast_mut(),
+                )
+            },
             0
         );
         assert_eq!(stub_get_whom(), 8);

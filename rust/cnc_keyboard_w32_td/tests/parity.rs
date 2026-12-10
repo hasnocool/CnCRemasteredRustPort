@@ -95,7 +95,9 @@ fn down_split_to_ascii_and_conversions() {
     // Split unpacks meta bits.
     let mut key = 97 | SHIFT_BIT | 0x200 | RLS_BIT | 0x2000;
     let (mut shift, mut ctrl, mut alt, mut rls, mut dbl) = (0, 0, 0, 0, 0);
-    kbd_split(k, &mut key, &mut shift, &mut ctrl, &mut alt, &mut rls, &mut dbl);
+    kbd_split(
+        k, &mut key, &mut shift, &mut ctrl, &mut alt, &mut rls, &mut dbl,
+    );
     assert_eq!((key, shift, ctrl, alt, rls, dbl), (97, 1, 1, 0, 1, 1));
     // To_ASCII shipped quirk: constant bit test is always true for nonzero.
     assert_eq!(kbd_to_ascii(k, 65), 0);

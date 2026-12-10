@@ -3,13 +3,17 @@ use std::ffi::{c_char, c_void};
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 fn widths() -> &'static [u8; 256] {
     static W: std::sync::OnceLock<Box<[u8; 256]>> = std::sync::OnceLock::new();
     W.get_or_init(|| {
         let mut a = Box::new([0u8; 256]);
-        for i in 0..256 { a[i] = ((i % 13) + 1) as u8; }
+        for i in 0..256 {
+            a[i] = ((i % 13) + 1) as u8;
+        }
         a
     })
 }
@@ -20,8 +24,12 @@ fn setup() {
     recorder_set_logic_page(vp as *mut c_void);
     set_more_on();
     // WindowList[0] = X0 Y0 W40 H25 FCOL15 BCOL0 CURX0 CURY0
-    for (i, v) in [0, 0, 40, 25, 15, 0, 0, 0, 0].iter().enumerate() { window_list_set(0, i, *v); }
-    for (i, v) in [5, 10, 20, 16, 7, 3, 0, 0, 0].iter().enumerate() { window_list_set(1, i, *v); }
+    for (i, v) in [0, 0, 40, 25, 15, 0, 0, 0, 0].iter().enumerate() {
+        window_list_set(0, i, *v);
+    }
+    for (i, v) in [5, 10, 20, 16, 7, 3, 0, 0, 0].iter().enumerate() {
+        window_list_set(1, i, *v);
+    }
     change_window(0);
 }
 

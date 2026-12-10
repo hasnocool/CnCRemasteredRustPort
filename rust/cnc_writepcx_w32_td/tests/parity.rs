@@ -4,10 +4,16 @@ use std::path::PathBuf;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 fn tmp(name: &str) -> PathBuf {
-    std::env::temp_dir().join(format!("cnc_writepcx_w32_td_{}_{}", std::process::id(), name))
+    std::env::temp_dir().join(format!(
+        "cnc_writepcx_w32_td_{}_{}",
+        std::process::id(),
+        name
+    ))
 }
 fn picture() -> Vec<u8> {
     // width=8 height=3 xpos=1 ypos=1 xadd=4 => scanline stride 12, first
@@ -31,9 +37,21 @@ fn write_pcx_file_bytes_match_shipped_layout() {
     let mut pic_buf = picture();
     let pal = palette();
     let pal_orig = pal.clone();
-    let vp = new_viewport(pic_buf.as_mut_ptr() as *mut std::ffi::c_void, 64, 8, 3, 1, 1, 4);
+    let vp = new_viewport(
+        pic_buf.as_mut_ptr() as *mut std::ffi::c_void,
+        64,
+        8,
+        3,
+        1,
+        1,
+        4,
+    );
     let name = CString::new(path.to_str().unwrap()).unwrap();
-    let rc = write_pcx_file(name.as_ptr() as *mut std::ffi::c_char, vp, pal.as_ptr() as *mut u8);
+    let rc = write_pcx_file(
+        name.as_ptr() as *mut std::ffi::c_char,
+        vp,
+        pal.as_ptr() as *mut u8,
+    );
     assert_eq!(rc, 0);
     assert_eq!(recorder_memcopy_calls(), 1);
     assert_eq!(recorder_open_calls(), 1);
@@ -57,7 +75,10 @@ fn write_pcx_file_bytes_match_shipped_layout() {
     assert_eq!(bytes[65], 1); // color_planes
     assert_eq!(rd16(66), 8); // byte_per_line = width
     assert_eq!(rd16(68), 1); // palette_type
-    assert_eq!(&bytes[128..141], &[0xC3, 1, 0xC2, 2, 3, 0xC2, 4, 0xC8, 0xAB, 0xC2, 0xC0, 0xC6, 1]);
+    assert_eq!(
+        &bytes[128..141],
+        &[0xC3, 1, 0xC2, 2, 3, 0xC2, 4, 0xC8, 0xAB, 0xC2, 0xC0, 0xC6, 1]
+    );
     assert_eq!(bytes[141], 0x0C);
     for i in 0..768 {
         assert_eq!(bytes[142 + i], pal_orig[i] << 2, "palette byte {i}");
@@ -71,10 +92,25 @@ fn write_pcx_file_open_failure_returns_false_and_creates_nothing() {
     recorder_reset();
     let mut pic_buf = picture();
     let pal = palette();
-    let vp = new_viewport(pic_buf.as_mut_ptr() as *mut std::ffi::c_void, 64, 8, 3, 1, 1, 4);
+    let vp = new_viewport(
+        pic_buf.as_mut_ptr() as *mut std::ffi::c_void,
+        64,
+        8,
+        3,
+        1,
+        1,
+        4,
+    );
     let name = CString::new("/nonexistent-dir-cnc-writepcx/x.pcx").unwrap();
     // Shipped quirk: failure returns FALSE (0), the same value as success.
-    assert_eq!(write_pcx_file(name.as_ptr() as *mut std::ffi::c_char, vp, pal.as_ptr() as *mut u8), 0);
+    assert_eq!(
+        write_pcx_file(
+            name.as_ptr() as *mut std::ffi::c_char,
+            vp,
+            pal.as_ptr() as *mut u8
+        ),
+        0
+    );
     assert_eq!(recorder_open_calls(), 1);
     assert_eq!(recorder_memcopy_calls(), 0);
 }

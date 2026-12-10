@@ -135,9 +135,7 @@ pub unsafe fn cnc_editor_snprintf_d(
     value: i32,
 ) -> i32 {
     let mut temp = [0 as c_char; 4096];
-    let n = unsafe {
-        format_into_temp(fmt, Box::new([libcshim::CrtArg::from(value)]), &mut temp)
-    };
+    let n = unsafe { format_into_temp(fmt, Box::new([libcshim::CrtArg::from(value)]), &mut temp) };
     unsafe { copy_truncated(dst, size, &temp, n) }
 }
 
@@ -150,9 +148,7 @@ pub unsafe fn cnc_editor_fprintf_s(
     arg: *const c_char,
 ) -> i32 {
     let mut temp = [0 as c_char; 4096];
-    let n = unsafe {
-        format_into_temp(fmt, Box::new([libcshim::CrtArg::Str(arg)]), &mut temp)
-    };
+    let n = unsafe { format_into_temp(fmt, Box::new([libcshim::CrtArg::Str(arg)]), &mut temp) };
     if n > 0 {
         unsafe {
             libcshim::cnc_fwrite(temp.as_ptr().cast::<c_void>(), 1, n as usize, stream);
@@ -174,10 +170,7 @@ pub unsafe fn cnc_editor_fprintf_ss(
     let n = unsafe {
         format_into_temp(
             fmt,
-            Box::new([
-                libcshim::CrtArg::Str(arg1),
-                libcshim::CrtArg::Str(arg2),
-            ]),
+            Box::new([libcshim::CrtArg::Str(arg1), libcshim::CrtArg::Str(arg2)]),
             &mut temp,
         )
     };
@@ -194,9 +187,7 @@ pub unsafe fn cnc_editor_fprintf_ss(
 #[allow(clippy::missing_safety_doc)]
 pub unsafe fn cnc_editor_fprintf_0(stream: *mut c_void, fmt: *const c_char) -> i32 {
     let mut temp = [0 as c_char; 4096];
-    let n = unsafe {
-        format_into_temp(fmt, Box::new([] as [libcshim::CrtArg; 0]), &mut temp)
-    };
+    let n = unsafe { format_into_temp(fmt, Box::new([] as [libcshim::CrtArg; 0]), &mut temp) };
     if n > 0 {
         unsafe {
             libcshim::cnc_fwrite(temp.as_ptr().cast::<c_void>(), 1, n as usize, stream);
@@ -260,10 +251,7 @@ pub unsafe fn setup_content_directory_named(
     unsafe { CNC_Editor_Setup_Content_Directory_100(cncdata_directory, cd_directory) }
 }
 /// # Safety: `cncdata_directory` NUL-terminated.
-pub unsafe fn setup_content_directory(
-    cncdata_directory: *mut c_char,
-    cd_index: i32,
-) {
+pub unsafe fn setup_content_directory(cncdata_directory: *mut c_char, cd_index: i32) {
     unsafe { CNC_Editor_Setup_Content_Directory_102(cncdata_directory, cd_index) }
 }
 /// # Safety: all string arguments NUL-terminated.
@@ -295,11 +283,7 @@ pub fn clear_map() -> i32 {
     unsafe { CNC_Editor_Clear_Map_104() }
 }
 /// # Safety: the three out-pointers valid.
-pub unsafe fn get_map_stats(
-    map_width: *mut i32,
-    map_height: *mut i32,
-    theater: *mut i32,
-) -> i32 {
+pub unsafe fn get_map_stats(map_width: *mut i32, map_height: *mut i32, theater: *mut i32) -> i32 {
     unsafe { CNC_Editor_Get_Map_Stats_106(map_width, map_height, theater) }
 }
 /// # Safety: `cell_name` valid for `cell_name_size` bytes; out-pointers valid.
@@ -349,13 +333,7 @@ pub unsafe fn get_cell_texture_buffer(
     out_texture_array: *mut *mut tagSAFEARRAY,
 ) -> i32 {
     unsafe {
-        CNC_Editor_Get_Cell_Texture_Buffer_109(
-            x,
-            y,
-            out_width,
-            out_height,
-            out_texture_array,
-        )
+        CNC_Editor_Get_Cell_Texture_Buffer_109(x, y, out_width, out_height, out_texture_array)
     }
 }
 /// # Safety: `template_points` slot valid.
@@ -545,37 +523,65 @@ pub unsafe fn stub_get_scenario_name(dst: *mut c_char, cap: usize) {
 }
 pub fn stub_get_theater_data_null() -> i32 {
     unsafe {
-        if (*TheaterData_39_get()).is_null() { 1 } else { 0 }
+        if (*TheaterData_39_get()).is_null() {
+            1
+        } else {
+            0
+        }
     }
 }
 pub fn stub_get_low_theater_data_null() -> i32 {
     unsafe {
-        if (*LowTheaterData_40_get()).is_null() { 1 } else { 0 }
+        if (*LowTheaterData_40_get()).is_null() {
+            1
+        } else {
+            0
+        }
     }
 }
 pub fn stub_get_theater_icons_null() -> i32 {
     unsafe {
-        if (*TheaterIcons_41_get()).is_null() { 1 } else { 0 }
+        if (*TheaterIcons_41_get()).is_null() {
+            1
+        } else {
+            0
+        }
     }
 }
 pub fn stub_get_black_palette_null() -> i32 {
     unsafe {
-        if (*BlackPalette_1_get()).is_null() { 1 } else { 0 }
+        if (*BlackPalette_1_get()).is_null() {
+            1
+        } else {
+            0
+        }
     }
 }
 pub fn stub_get_game_palette_null() -> i32 {
     unsafe {
-        if (*GamePalette_2_get()).is_null() { 1 } else { 0 }
+        if (*GamePalette_2_get()).is_null() {
+            1
+        } else {
+            0
+        }
     }
 }
 pub fn stub_get_original_palette_null() -> i32 {
     unsafe {
-        if (*OriginalPalette_3_get()).is_null() { 1 } else { 0 }
+        if (*OriginalPalette_3_get()).is_null() {
+            1
+        } else {
+            0
+        }
     }
 }
 pub fn stub_get_white_palette_null() -> i32 {
     unsafe {
-        if (*WhitePalette_4_get()).is_null() { 1 } else { 0 }
+        if (*WhitePalette_4_get()).is_null() {
+            1
+        } else {
+            0
+        }
     }
 }
 pub fn stub_get_white_palette_byte(index: usize) -> i32 {
@@ -614,10 +620,19 @@ macro_rules! counter_getter {
 }
 
 counter_getter!(stub_get_ccfile_ctor_count, Stub_CCFileCtorCount_24_get);
-counter_getter!(stub_get_ccfile_is_available_count, Stub_CCFileIsAvailableCount_28_get);
-counter_getter!(stub_get_clear_search_drives_count, Stub_ClearSearchDrivesCount_29_get);
+counter_getter!(
+    stub_get_ccfile_is_available_count,
+    Stub_CCFileIsAvailableCount_28_get
+);
+counter_getter!(
+    stub_get_clear_search_drives_count,
+    Stub_ClearSearchDrivesCount_29_get
+);
 counter_getter!(stub_get_reset_raw_path_count, Stub_ResetRawPathCount_30_get);
-counter_getter!(stub_get_set_search_drives_count, Stub_SetSearchDrivesCount_31_get);
+counter_getter!(
+    stub_get_set_search_drives_count,
+    Stub_SetSearchDrivesCount_31_get
+);
 counter_getter!(stub_get_file_read_count, Stub_FileReadCount_35_get);
 counter_getter!(stub_get_file_read_last_size, Stub_FileReadLastSize_36_get);
 counter_getter!(stub_get_mixfile_ctor_count, Stub_MixFileCtorCount_37_get);
@@ -625,26 +640,65 @@ counter_getter!(stub_get_mixfile_cache_count, Stub_MixFileCacheCount_42_get);
 counter_getter!(stub_get_mixfile_free_count, Stub_MixFileFreeCount_43_get);
 counter_getter!(stub_get_template_ref_count, Stub_TemplateRefCount_46_get);
 counter_getter!(stub_get_template_last_index, Stub_TemplateLastIndex_47_get);
-counter_getter!(stub_get_map_one_time_editor_count, Stub_MapOneTimeEditorCount_49_get);
+counter_getter!(
+    stub_get_map_one_time_editor_count,
+    Stub_MapOneTimeEditorCount_49_get
+);
 counter_getter!(stub_get_map_init_clear_count, Stub_MapInitClearCount_50_get);
 counter_getter!(stub_get_map_read_ini_count, Stub_MapReadINICount_51_get);
-counter_getter!(stub_get_map_read_binary_count, Stub_MapReadBinaryCount_53_get);
-counter_getter!(stub_get_set_scenario_name_count, Stub_SetScenarioNameCount_57_get);
-counter_getter!(stub_get_set_scenario_name_last_scenario, Stub_SetScenarioNameLastScenario_58_get);
-counter_getter!(stub_get_set_scenario_name_last_player, Stub_SetScenarioNameLastPlayer_59_get);
-counter_getter!(stub_get_set_scenario_name_last_dir, Stub_SetScenarioNameLastDir_60_get);
-counter_getter!(stub_get_set_scenario_name_last_var, Stub_SetScenarioNameLastVar_61_get);
+counter_getter!(
+    stub_get_map_read_binary_count,
+    Stub_MapReadBinaryCount_53_get
+);
+counter_getter!(
+    stub_get_set_scenario_name_count,
+    Stub_SetScenarioNameCount_57_get
+);
+counter_getter!(
+    stub_get_set_scenario_name_last_scenario,
+    Stub_SetScenarioNameLastScenario_58_get
+);
+counter_getter!(
+    stub_get_set_scenario_name_last_player,
+    Stub_SetScenarioNameLastPlayer_59_get
+);
+counter_getter!(
+    stub_get_set_scenario_name_last_dir,
+    Stub_SetScenarioNameLastDir_60_get
+);
+counter_getter!(
+    stub_get_set_scenario_name_last_var,
+    Stub_SetScenarioNameLastVar_61_get
+);
 counter_getter!(stub_get_set_palette_count, Stub_SetPaletteCount_63_get);
-counter_getter!(stub_get_set_shape_buffer_count, Stub_SetShapeBufferCount_65_get);
-counter_getter!(stub_get_set_shape_buffer_last_size, Stub_SetShapeBufferLastSize_66_get);
+counter_getter!(
+    stub_get_set_shape_buffer_count,
+    Stub_SetShapeBufferCount_65_get
+);
+counter_getter!(
+    stub_get_set_shape_buffer_last_size,
+    Stub_SetShapeBufferLastSize_66_get
+);
 counter_getter!(stub_get_read_movies_count, Stub_ReadMoviesCount_67_get);
-counter_getter!(stub_get_read_movies_last_fresh, Stub_ReadMoviesLastFresh_70_get);
+counter_getter!(
+    stub_get_read_movies_last_fresh,
+    Stub_ReadMoviesLastFresh_70_get
+);
 counter_getter!(stub_get_draw_stamp_count, Stub_DrawStampCount_71_get);
 counter_getter!(stub_get_draw_stamp_last_icon, Stub_DrawStampLastIcon_72_get);
-counter_getter!(stub_get_safe_array_create_count, Stub_SafeArrayCreateCount_18_get);
+counter_getter!(
+    stub_get_safe_array_create_count,
+    Stub_SafeArrayCreateCount_18_get
+);
 counter_getter!(stub_get_safe_array_last_vt, Stub_SafeArrayLastVT_19_get);
-counter_getter!(stub_get_safe_array_access_count, Stub_SafeArrayAccessCount_21_get);
-counter_getter!(stub_get_safe_array_unaccess_count, Stub_SafeArrayUnaccessCount_22_get);
+counter_getter!(
+    stub_get_safe_array_access_count,
+    Stub_SafeArrayAccessCount_21_get
+);
+counter_getter!(
+    stub_get_safe_array_unaccess_count,
+    Stub_SafeArrayUnaccessCount_22_get
+);
 
 pub fn stub_get_safe_array_last_elements() -> u64 {
     unsafe { *Stub_SafeArrayLastElements_20_get() }
@@ -763,7 +817,15 @@ pub unsafe extern "C" fn cnc_dllinterfaceeditor_td_load_map(
     east_west: *mut c_char,
     variant: *mut c_char,
 ) -> i32 {
-    unsafe { load_map(cncdata_directory, house_name, scenario_index, east_west, variant) }
+    unsafe {
+        load_map(
+            cncdata_directory,
+            house_name,
+            scenario_index,
+            east_west,
+            variant,
+        )
+    }
 }
 /// # Safety: see `load_map_by_scenario_name`.
 #[no_mangle]
@@ -815,7 +877,16 @@ pub unsafe extern "C" fn cnc_dllinterfaceeditor_td_get_cell_data(
     template_type: *mut i32,
     template_icon_index: *mut i32,
 ) -> i32 {
-    unsafe { get_cell_data(x, y, cell_name, cell_name_size, template_type, template_icon_index) }
+    unsafe {
+        get_cell_data(
+            x,
+            y,
+            cell_name,
+            cell_name_size,
+            template_type,
+            template_icon_index,
+        )
+    }
 }
 /// # Safety: see `get_cell_texture_buffer`.
 #[no_mangle]
@@ -942,7 +1013,10 @@ pub unsafe extern "C" fn cnc_dllinterfaceeditor_td_stub_set_scen_name_script(s: 
 }
 /// # Safety: see `stub_set_movie_name`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dllinterfaceeditor_td_stub_set_movie_name(which: i32, s: *const c_char) {
+pub unsafe extern "C" fn cnc_dllinterfaceeditor_td_stub_set_movie_name(
+    which: i32,
+    s: *const c_char,
+) {
     unsafe { stub_set_movie_name(which, s) }
 }
 
@@ -1023,7 +1097,10 @@ pub extern "C" fn cnc_dllinterfaceeditor_td_stub_get_game_palette_byte(index: us
     stub_get_game_palette_byte(index)
 }
 #[no_mangle]
-pub extern "C" fn cnc_dllinterfaceeditor_td_stub_get_window_list(window: usize, index: usize) -> i32 {
+pub extern "C" fn cnc_dllinterfaceeditor_td_stub_get_window_list(
+    window: usize,
+    index: usize,
+) -> i32 {
     stub_get_window_list(window, index)
 }
 #[no_mangle]
@@ -1031,7 +1108,11 @@ pub extern "C" fn cnc_dllinterfaceeditor_td_stub_get_ccfile_ctor_count() -> i32 
     stub_get_ccfile_ctor_count()
 }
 #[no_mangle]
-pub extern "C" fn cnc_dllinterfaceeditor_td_stub_set_window_list(window: usize, index: usize, v: i32) {
+pub extern "C" fn cnc_dllinterfaceeditor_td_stub_set_window_list(
+    window: usize,
+    index: usize,
+    v: i32,
+) {
     stub_set_window_list(window, index, v)
 }
 /// # Safety: `dst` valid for `cap` bytes.

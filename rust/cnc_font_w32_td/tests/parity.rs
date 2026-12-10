@@ -3,7 +3,9 @@ use std::ffi::{c_char, c_void};
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 fn widths() -> Vec<u8> {
     (0..256).map(|i| ((i % 13) + 1) as u8).collect()
@@ -32,7 +34,10 @@ fn string_pixel_width_lines_and_largest() {
     let w = widths();
     recorder_set_width_block(w.as_ptr() as *mut c_void);
     assert_eq!(string_pixel_width(b"AB\0".as_ptr() as *const c_char), 3);
-    assert_eq!(string_pixel_width(b"AB\rCDEF\0".as_ptr() as *const c_char), 18);
+    assert_eq!(
+        string_pixel_width(b"AB\rCDEF\0".as_ptr() as *const c_char),
+        18
+    );
     assert_eq!(string_pixel_width(b"\0".as_ptr() as *const c_char), 0);
     assert_eq!(string_pixel_width(b"\r\0".as_ptr() as *const c_char), 0);
     assert_eq!(string_pixel_width(std::ptr::null()), 0);

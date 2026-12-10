@@ -310,7 +310,11 @@ pub unsafe fn set_palette_range(palette: *mut c_void) {
 /// # Safety
 /// Same contract as [`mem_copy`].
 #[no_mangle]
-pub unsafe extern "C" fn cnc_miscasm_td_mem_copy(source: *const c_void, dest: *mut c_void, bytes_to_copy: u32) {
+pub unsafe extern "C" fn cnc_miscasm_td_mem_copy(
+    source: *const c_void,
+    dest: *mut c_void,
+    bytes_to_copy: u32,
+) {
     mem_copy(source, dest, bytes_to_copy)
 }
 
@@ -324,7 +328,12 @@ pub unsafe extern "C" fn cnc_miscasm_td_distance_coord(coord1: u32, coord2: u32)
 /// # Safety
 /// None: pure integer arithmetic.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_miscasm_td_desired_facing16(x1: i32, y1: i32, x2: i32, y2: i32) -> i32 {
+pub unsafe extern "C" fn cnc_miscasm_td_desired_facing16(
+    x1: i32,
+    y1: i32,
+    x2: i32,
+    y2: i32,
+) -> i32 {
     desired_facing16(x1, y1, x2, y2)
 }
 
@@ -332,7 +341,12 @@ pub unsafe extern "C" fn cnc_miscasm_td_desired_facing16(x1: i32, y1: i32, x2: i
 /// None: pure integer arithmetic (the shipped divide faults only on inputs
 /// whose quotient overflows 32 bits, which game coordinates never produce).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_miscasm_td_desired_facing256(srcx: i32, srcy: i32, dstx: i32, dsty: i32) -> i32 {
+pub unsafe extern "C" fn cnc_miscasm_td_desired_facing256(
+    srcx: i32,
+    srcy: i32,
+    dstx: i32,
+    dsty: i32,
+) -> i32 {
     desired_facing256(srcx, srcy, dstx, dsty)
 }
 

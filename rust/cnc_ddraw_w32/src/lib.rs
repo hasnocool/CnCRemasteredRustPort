@@ -3,9 +3,38 @@
 //! surface monitor list, translated. DirectDraw objects/surfaces/palettes
 //! and MessageBox are recorder stubs (ddrawstub.cpp / generated stub TU);
 //! CNC_DDRAW_W32_* controls drive both sides identically.
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code, clippy::all)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code,
+    clippy::all
+)]
 pub use cnc_support::postfix;
-#[allow(unused_parens, unused_mut, unused_unsafe, unused_labels, unused_variables, unused_assignments, unused_must_use, redundant_semicolons, unreachable_code, non_upper_case_globals, non_snake_case, non_camel_case_types, dead_code, private_interfaces, while_true, unused_imports, unreachable_patterns, static_mut_refs, path_statements, unconditional_recursion, repeated_reprs, clippy::all)]
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -26,44 +55,78 @@ pub const DDERR_SURFACELOST: i64 = make_ddhr(450);
 pub const DDERR_WASSTILLDRAWING: i64 = make_ddhr(540);
 
 pub fn process_dd_result(result: i64, display_ok_msg: i32) {
-    unsafe { generated::Process_DD_Result_67(result, display_ok_msg); }
+    unsafe {
+        generated::Process_DD_Result_67(result, display_ok_msg);
+    }
 }
 pub fn check_overlapped_blit_capability() {
-    unsafe { generated::Check_Overlapped_Blit_Capability_69(); }
+    unsafe {
+        generated::Check_Overlapped_Blit_Capability_69();
+    }
 }
 pub fn set_video_mode(hwnd: *mut c_void, w: i32, h: i32, bits_per_pixel: i32) -> i32 {
     unsafe { generated::Set_Video_Mode_70(hwnd, w, h, bits_per_pixel) }
 }
-pub fn reset_video_mode() { unsafe { generated::Reset_Video_Mode_71(); } }
-pub fn get_free_video_memory() -> u32 { unsafe { generated::Get_Free_Video_Memory_72() } }
+pub fn reset_video_mode() {
+    unsafe {
+        generated::Reset_Video_Mode_71();
+    }
+}
+pub fn get_free_video_memory() -> u32 {
+    unsafe { generated::Get_Free_Video_Memory_72() }
+}
 pub fn get_video_hardware_capabilities() -> u32 {
     unsafe { generated::Get_Video_Hardware_Capabilities_73() }
 }
-pub fn wait_vert_blank() { unsafe { generated::Wait_Vert_Blank_74(); } }
-pub fn set_dd_palette(palette: *mut c_void) { unsafe { generated::Set_DD_Palette_75(palette); } }
-pub fn wait_blit() { unsafe { generated::Wait_Blit_76(); } }
+pub fn wait_vert_blank() {
+    unsafe {
+        generated::Wait_Vert_Blank_74();
+    }
+}
+pub fn set_dd_palette(palette: *mut c_void) {
+    unsafe {
+        generated::Set_DD_Palette_75(palette);
+    }
+}
+pub fn wait_blit() {
+    unsafe {
+        generated::Wait_Blit_76();
+    }
+}
 
 pub fn direct_draw_object() -> *mut DirectDrawStub {
     unsafe { *generated::DirectDrawObject_52_get() }
 }
 pub fn set_direct_draw_object(p: *mut DirectDrawStub) {
-    unsafe { *generated::DirectDrawObject_52_get_mut() = p; }
+    unsafe {
+        *generated::DirectDrawObject_52_get_mut() = p;
+    }
 }
 pub fn palette_surface() -> *mut DirectDrawSurfaceStub {
     unsafe { *generated::PaletteSurface_58_get() }
 }
 pub fn set_palette_surface(p: *mut DirectDrawSurfaceStub) {
-    unsafe { *generated::PaletteSurface_58_get_mut() = p; }
+    unsafe {
+        *generated::PaletteSurface_58_get_mut() = p;
+    }
 }
 pub fn palette_ptr() -> *mut DirectDrawPaletteStub {
     unsafe { *generated::PalettePtr_56_get() }
 }
 pub fn set_palette_ptr(p: *mut DirectDrawPaletteStub) {
-    unsafe { *generated::PalettePtr_56_get_mut() = p; }
+    unsafe {
+        *generated::PalettePtr_56_get_mut() = p;
+    }
 }
-pub fn first_palette_set() -> i32 { unsafe { *generated::FirstPaletteSet_57_get() } }
-pub fn can_vblank_sync() -> i32 { unsafe { *generated::CanVblankSync_60_get() } }
-pub fn overlapped_video_blits() -> i32 { unsafe { *generated::OverlappedVideoBlits_64_get() } }
+pub fn first_palette_set() -> i32 {
+    unsafe { *generated::FirstPaletteSet_57_get() }
+}
+pub fn can_vblank_sync() -> i32 {
+    unsafe { *generated::CanVblankSync_60_get() }
+}
+pub fn overlapped_video_blits() -> i32 {
+    unsafe { *generated::OverlappedVideoBlits_64_get() }
+}
 pub fn all_surfaces() -> *mut SurfaceMonitorClass {
     unsafe { generated::AllSurfaces_59_get_mut() }
 }
@@ -98,77 +161,139 @@ pub fn reset_state() {
     reset_all_surfaces();
 }
 pub fn set_focus_loss_fn(f: Option<unsafe fn()>) {
-    unsafe { *generated::Misc_Focus_Loss_Function_65_get_mut() = f; }
+    unsafe {
+        *generated::Misc_Focus_Loss_Function_65_get_mut() = f;
+    }
 }
 pub fn set_focus_restore_fn(f: Option<unsafe fn()>) {
-    unsafe { *generated::Misc_Focus_Restore_Function_66_get_mut() = f; }
+    unsafe {
+        *generated::Misc_Focus_Restore_Function_66_get_mut() = f;
+    }
 }
 pub fn palette_entries() -> [PALETTEENTRY; 256] {
     unsafe { *generated::PaletteEntries_55_get() }
 }
 pub fn current_palette_set(bytes: [u8; 768]) {
-    unsafe { *generated::CurrentPalette_0_get_mut() = bytes; }
+    unsafe {
+        *generated::CurrentPalette_0_get_mut() = bytes;
+    }
 }
 
 // SurfaceMonitorClass methods on the AllSurfaces global.
 pub fn monitor_add(p: *mut DirectDrawSurfaceStub) {
-    unsafe { SurfaceMonitorClass::Add_DD_Surface(all_surfaces(), p); }
+    unsafe {
+        SurfaceMonitorClass::Add_DD_Surface(all_surfaces(), p);
+    }
 }
 pub fn monitor_remove(p: *mut DirectDrawSurfaceStub) {
-    unsafe { SurfaceMonitorClass::Remove_DD_Surface(all_surfaces(), p); }
+    unsafe {
+        SurfaceMonitorClass::Remove_DD_Surface(all_surfaces(), p);
+    }
 }
 pub fn monitor_got(p: *mut DirectDrawSurfaceStub) -> i32 {
     unsafe { SurfaceMonitorClass::Got_Surface_Already(all_surfaces(), p) }
 }
-pub fn monitor_restore() { unsafe { SurfaceMonitorClass::Restore_Surfaces(all_surfaces()); } }
-pub fn monitor_set_focus(v: i32) {
-    unsafe { SurfaceMonitorClass::Set_Surface_Focus(all_surfaces(), v); }
+pub fn monitor_restore() {
+    unsafe {
+        SurfaceMonitorClass::Restore_Surfaces(all_surfaces());
+    }
 }
-pub fn monitor_release() { unsafe { SurfaceMonitorClass::Release(all_surfaces()); } }
-pub fn monitor_in_focus() -> i32 { unsafe { (*all_surfaces()).InFocus } }
-pub fn monitor_restored() -> i32 { unsafe { (*all_surfaces()).SurfacesRestored } }
+pub fn monitor_set_focus(v: i32) {
+    unsafe {
+        SurfaceMonitorClass::Set_Surface_Focus(all_surfaces(), v);
+    }
+}
+pub fn monitor_release() {
+    unsafe {
+        SurfaceMonitorClass::Release(all_surfaces());
+    }
+}
+pub fn monitor_in_focus() -> i32 {
+    unsafe { (*all_surfaces()).InFocus }
+}
+pub fn monitor_restored() -> i32 {
+    unsafe { (*all_surfaces()).SurfacesRestored }
+}
 pub fn monitor_slot(i: usize) -> *mut DirectDrawSurfaceStub {
     unsafe { (*all_surfaces()).Surface[i] }
 }
 pub fn monitor_count() -> usize {
     unsafe {
-        (*all_surfaces()).Surface.iter().filter(|p| !p.is_null()).count()
+        (*all_surfaces())
+            .Surface
+            .iter()
+            .filter(|p| !p.is_null())
+            .count()
     }
 }
 
 // Recorder controls (generated stub TU).
-pub fn recorder_reset() { unsafe { generated::CNC_DDRAW_W32_Reset_29(); } }
+pub fn recorder_reset() {
+    unsafe {
+        generated::CNC_DDRAW_W32_Reset_29();
+    }
+}
 pub fn recorder_new_surface() -> *mut DirectDrawSurfaceStub {
     unsafe { generated::CNC_DDRAW_W32_NewSurface_30() }
 }
 pub fn recorder_new_palette() -> *mut DirectDrawPaletteStub {
     unsafe { Box::leak(Box::new(DirectDrawPaletteStub { StubId: 22 })) }
 }
-pub fn recorder_dd() -> *mut DirectDrawStub { unsafe { generated::CNC_DDRAW_W32_GetDD_31() } }
+pub fn recorder_dd() -> *mut DirectDrawStub {
+    unsafe { generated::CNC_DDRAW_W32_GetDD_31() }
+}
 pub fn recorder_set_get_caps_result(v: i64) {
-    unsafe { generated::CNC_DDRAW_W32_SetGetCapsResult_32(v); }
+    unsafe {
+        generated::CNC_DDRAW_W32_SetGetCapsResult_32(v);
+    }
 }
 pub fn recorder_set_caps(caps: u64, vid_mem_free: u64) {
-    unsafe { generated::CNC_DDRAW_W32_SetCaps_33(caps, vid_mem_free); }
+    unsafe {
+        generated::CNC_DDRAW_W32_SetCaps_33(caps, vid_mem_free);
+    }
 }
-pub fn recorder_set_wait_result(v: i64) { unsafe { generated::CNC_DDRAW_W32_SetWaitResult_34(v); } }
+pub fn recorder_set_wait_result(v: i64) {
+    unsafe {
+        generated::CNC_DDRAW_W32_SetWaitResult_34(v);
+    }
+}
 pub fn recorder_set_restore_result(v: i64) {
-    unsafe { generated::CNC_DDRAW_W32_SetRestoreResult_35(v); }
+    unsafe {
+        generated::CNC_DDRAW_W32_SetRestoreResult_35(v);
+    }
 }
-pub fn recorder_set_blt_busy(v: i64) { unsafe { generated::CNC_DDRAW_W32_SetBltStatusBusy_36(v); } }
-pub fn recorder_set_blt_lost(v: i32) { unsafe { generated::CNC_DDRAW_W32_SetBltStatusLost_37(v); } }
-pub fn recorder_set_blit_smear(v: i32) { unsafe { generated::CNC_DDRAW_W32_SetBlitSmear_38(v); } }
+pub fn recorder_set_blt_busy(v: i64) {
+    unsafe {
+        generated::CNC_DDRAW_W32_SetBltStatusBusy_36(v);
+    }
+}
+pub fn recorder_set_blt_lost(v: i32) {
+    unsafe {
+        generated::CNC_DDRAW_W32_SetBltStatusLost_37(v);
+    }
+}
+pub fn recorder_set_blit_smear(v: i32) {
+    unsafe {
+        generated::CNC_DDRAW_W32_SetBlitSmear_38(v);
+    }
+}
 pub fn recorder_set_screen_width(v: i32) {
-    unsafe { generated::CNC_DDRAW_W32_SetScreenWidth_39(v); }
+    unsafe {
+        generated::CNC_DDRAW_W32_SetScreenWidth_39(v);
+    }
 }
 pub fn recorder_message_box_calls() -> i32 {
     unsafe { generated::CNC_DDRAW_W32_MessageBoxCalls_40() }
 }
 pub fn recorder_message_box_text(buf: *mut c_char, cap: i32) {
-    unsafe { generated::CNC_DDRAW_W32_MessageBoxLastText_41(buf, cap); }
+    unsafe {
+        generated::CNC_DDRAW_W32_MessageBoxLastText_41(buf, cap);
+    }
 }
 pub fn recorder_message_box_caption(buf: *mut c_char, cap: i32) {
-    unsafe { generated::CNC_DDRAW_W32_MessageBoxLastCaption_42(buf, cap); }
+    unsafe {
+        generated::CNC_DDRAW_W32_MessageBoxLastCaption_42(buf, cap);
+    }
 }
 pub fn recorder_message_box_type() -> u32 {
     unsafe { generated::CNC_DDRAW_W32_MessageBoxLastType_43() }
@@ -176,10 +301,18 @@ pub fn recorder_message_box_type() -> u32 {
 pub fn recorder_restore_display_mode_calls() -> i32 {
     unsafe { generated::CNC_DDRAW_W32_RestoreDisplayModeCalls_44() }
 }
-pub fn recorder_release_calls() -> i32 { unsafe { generated::CNC_DDRAW_W32_ReleaseCalls_45() } }
-pub fn recorder_get_caps_calls() -> i32 { unsafe { generated::CNC_DDRAW_W32_GetCapsCalls_46() } }
-pub fn recorder_wait_calls() -> i32 { unsafe { generated::CNC_DDRAW_W32_WaitCalls_47() } }
-pub fn recorder_wait_flags() -> u64 { unsafe { generated::CNC_DDRAW_W32_WaitFlags_48() } }
+pub fn recorder_release_calls() -> i32 {
+    unsafe { generated::CNC_DDRAW_W32_ReleaseCalls_45() }
+}
+pub fn recorder_get_caps_calls() -> i32 {
+    unsafe { generated::CNC_DDRAW_W32_GetCapsCalls_46() }
+}
+pub fn recorder_wait_calls() -> i32 {
+    unsafe { generated::CNC_DDRAW_W32_WaitCalls_47() }
+}
+pub fn recorder_wait_flags() -> u64 {
+    unsafe { generated::CNC_DDRAW_W32_WaitFlags_48() }
+}
 pub fn recorder_set_palette_calls() -> i32 {
     unsafe { generated::CNC_DDRAW_W32_SetPaletteCalls_49() }
 }
@@ -187,36 +320,54 @@ pub fn recorder_set_entries_calls() -> i32 {
     unsafe { generated::CNC_DDRAW_W32_SetEntriesCalls_50() }
 }
 pub fn recorder_set_entries_last(out: *mut PALETTEENTRY) {
-    unsafe { generated::CNC_DDRAW_W32_SetEntriesLast_51(out); }
+    unsafe {
+        generated::CNC_DDRAW_W32_SetEntriesLast_51(out);
+    }
 }
-pub fn recorder_blt_status_calls() -> i64 { unsafe { *generated::BltStatusCalls_7_get() } }
+pub fn recorder_blt_status_calls() -> i64 {
+    unsafe { *generated::BltStatusCalls_7_get() }
+}
 
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_reset_state() { reset_state(); }
+pub extern "C" fn cnc_ddraw_w32_reset_state() {
+    reset_state();
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_process_dd_result(result: i64, display_ok_msg: i32) {
     process_dd_result(result, display_ok_msg);
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_check_overlapped() { check_overlapped_blit_capability(); }
+pub extern "C" fn cnc_ddraw_w32_check_overlapped() {
+    check_overlapped_blit_capability();
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_set_video_mode(hwnd: *mut c_void, w: i32, h: i32, bpp: i32) -> i32 {
     set_video_mode(hwnd, w, h, bpp)
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_reset_video_mode() { reset_video_mode(); }
+pub extern "C" fn cnc_ddraw_w32_reset_video_mode() {
+    reset_video_mode();
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_get_free_video_memory() -> u32 { get_free_video_memory() }
+pub extern "C" fn cnc_ddraw_w32_get_free_video_memory() -> u32 {
+    get_free_video_memory()
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_get_video_hardware_capabilities() -> u32 {
     get_video_hardware_capabilities()
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_wait_vert_blank() { wait_vert_blank(); }
+pub extern "C" fn cnc_ddraw_w32_wait_vert_blank() {
+    wait_vert_blank();
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_dd_palette(palette: *mut c_void) { set_dd_palette(palette); }
+pub extern "C" fn cnc_ddraw_w32_set_dd_palette(palette: *mut c_void) {
+    set_dd_palette(palette);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_wait_blit() { wait_blit(); }
+pub extern "C" fn cnc_ddraw_w32_wait_blit() {
+    wait_blit();
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_set_direct_draw_object(p: *mut DirectDrawStub) {
     set_direct_draw_object(p);
@@ -234,13 +385,21 @@ pub extern "C" fn cnc_ddraw_w32_set_palette_ptr(p: *mut DirectDrawPaletteStub) {
     set_palette_ptr(p);
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_first_palette_set() -> i32 { first_palette_set() }
+pub extern "C" fn cnc_ddraw_w32_first_palette_set() -> i32 {
+    first_palette_set()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_can_vblank_sync() -> i32 { can_vblank_sync() }
+pub extern "C" fn cnc_ddraw_w32_can_vblank_sync() -> i32 {
+    can_vblank_sync()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_overlapped() -> i32 { overlapped_video_blits() }
+pub extern "C" fn cnc_ddraw_w32_overlapped() -> i32 {
+    overlapped_video_blits()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_monitor_add(p: *mut DirectDrawSurfaceStub) { monitor_add(p); }
+pub extern "C" fn cnc_ddraw_w32_monitor_add(p: *mut DirectDrawSurfaceStub) {
+    monitor_add(p);
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_monitor_remove(p: *mut DirectDrawSurfaceStub) {
     monitor_remove(p);
@@ -250,23 +409,37 @@ pub extern "C" fn cnc_ddraw_w32_monitor_got(p: *mut DirectDrawSurfaceStub) -> i3
     monitor_got(p)
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_monitor_restore() { monitor_restore(); }
+pub extern "C" fn cnc_ddraw_w32_monitor_restore() {
+    monitor_restore();
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_monitor_set_focus(v: i32) { monitor_set_focus(v); }
+pub extern "C" fn cnc_ddraw_w32_monitor_set_focus(v: i32) {
+    monitor_set_focus(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_monitor_release() { monitor_release(); }
+pub extern "C" fn cnc_ddraw_w32_monitor_release() {
+    monitor_release();
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_monitor_in_focus() -> i32 { monitor_in_focus() }
+pub extern "C" fn cnc_ddraw_w32_monitor_in_focus() -> i32 {
+    monitor_in_focus()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_monitor_restored() -> i32 { monitor_restored() }
+pub extern "C" fn cnc_ddraw_w32_monitor_restored() -> i32 {
+    monitor_restored()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_monitor_count() -> usize { monitor_count() }
+pub extern "C" fn cnc_ddraw_w32_monitor_count() -> usize {
+    monitor_count()
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_monitor_slot(i: usize) -> *mut DirectDrawSurfaceStub {
     monitor_slot(i)
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_recorder_reset() { recorder_reset(); }
+pub extern "C" fn cnc_ddraw_w32_recorder_reset() {
+    recorder_reset();
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_new_surface() -> *mut DirectDrawSurfaceStub {
     recorder_new_surface()
@@ -276,25 +449,45 @@ pub extern "C" fn cnc_ddraw_w32_new_palette() -> *mut DirectDrawPaletteStub {
     recorder_new_palette()
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_dd() -> *mut DirectDrawStub { recorder_dd() }
+pub extern "C" fn cnc_ddraw_w32_dd() -> *mut DirectDrawStub {
+    recorder_dd()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_get_caps_result(v: i64) { recorder_set_get_caps_result(v); }
+pub extern "C" fn cnc_ddraw_w32_set_get_caps_result(v: i64) {
+    recorder_set_get_caps_result(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_caps(caps: u64, vid: u64) { recorder_set_caps(caps, vid); }
+pub extern "C" fn cnc_ddraw_w32_set_caps(caps: u64, vid: u64) {
+    recorder_set_caps(caps, vid);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_wait_result(v: i64) { recorder_set_wait_result(v); }
+pub extern "C" fn cnc_ddraw_w32_set_wait_result(v: i64) {
+    recorder_set_wait_result(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_restore_result(v: i64) { recorder_set_restore_result(v); }
+pub extern "C" fn cnc_ddraw_w32_set_restore_result(v: i64) {
+    recorder_set_restore_result(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_blt_busy(v: i64) { recorder_set_blt_busy(v); }
+pub extern "C" fn cnc_ddraw_w32_set_blt_busy(v: i64) {
+    recorder_set_blt_busy(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_blt_lost(v: i32) { recorder_set_blt_lost(v); }
+pub extern "C" fn cnc_ddraw_w32_set_blt_lost(v: i32) {
+    recorder_set_blt_lost(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_blit_smear(v: i32) { recorder_set_blit_smear(v); }
+pub extern "C" fn cnc_ddraw_w32_set_blit_smear(v: i32) {
+    recorder_set_blit_smear(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_screen_width(v: i32) { recorder_set_screen_width(v); }
+pub extern "C" fn cnc_ddraw_w32_set_screen_width(v: i32) {
+    recorder_set_screen_width(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_message_box_calls() -> i32 { recorder_message_box_calls() }
+pub extern "C" fn cnc_ddraw_w32_message_box_calls() -> i32 {
+    recorder_message_box_calls()
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_message_box_text(buf: *mut c_char, cap: i32) {
     recorder_message_box_text(buf, cap);
@@ -304,29 +497,45 @@ pub extern "C" fn cnc_ddraw_w32_message_box_caption(buf: *mut c_char, cap: i32) 
     recorder_message_box_caption(buf, cap);
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_message_box_type() -> u32 { recorder_message_box_type() }
+pub extern "C" fn cnc_ddraw_w32_message_box_type() -> u32 {
+    recorder_message_box_type()
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_restore_display_mode_calls() -> i32 {
     recorder_restore_display_mode_calls()
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_release_calls() -> i32 { recorder_release_calls() }
+pub extern "C" fn cnc_ddraw_w32_release_calls() -> i32 {
+    recorder_release_calls()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_get_caps_calls() -> i32 { recorder_get_caps_calls() }
+pub extern "C" fn cnc_ddraw_w32_get_caps_calls() -> i32 {
+    recorder_get_caps_calls()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_wait_calls() -> i32 { recorder_wait_calls() }
+pub extern "C" fn cnc_ddraw_w32_wait_calls() -> i32 {
+    recorder_wait_calls()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_wait_flags() -> u64 { recorder_wait_flags() }
+pub extern "C" fn cnc_ddraw_w32_wait_flags() -> u64 {
+    recorder_wait_flags()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_palette_calls() -> i32 { recorder_set_palette_calls() }
+pub extern "C" fn cnc_ddraw_w32_set_palette_calls() -> i32 {
+    recorder_set_palette_calls()
+}
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_set_entries_calls() -> i32 { recorder_set_entries_calls() }
+pub extern "C" fn cnc_ddraw_w32_set_entries_calls() -> i32 {
+    recorder_set_entries_calls()
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_set_entries_last(out: *mut PALETTEENTRY) {
     recorder_set_entries_last(out);
 }
 #[no_mangle]
-pub extern "C" fn cnc_ddraw_w32_blt_status_calls() -> i64 { recorder_blt_status_calls() }
+pub extern "C" fn cnc_ddraw_w32_blt_status_calls() -> i64 {
+    recorder_blt_status_calls()
+}
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_palette_entry(i: usize) -> PALETTEENTRY {
     palette_entries()[i]

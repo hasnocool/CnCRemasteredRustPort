@@ -71,7 +71,7 @@ fn cardinal_fixed_pins() {
     assert_eq!(cardinal_to_fixed(1, 1), 0x0001_0000);
     assert_eq!(cardinal_to_fixed(3, 1), 0x5555);
     assert_eq!(cardinal_to_fixed(65536, 65536), 0); // (65536 << 16) truncates to 0
-    // The dividend is truncated to 32 bits before the divide.
+                                                    // The dividend is truncated to 32 bits before the divide.
     assert_eq!(cardinal_to_fixed(100000, 100000), 22586);
     assert_eq!(fixed_to_cardinal(1, 0x0001_0000), 1);
     assert_eq!(fixed_to_cardinal(0, 0xFFFF), 0);
@@ -164,7 +164,12 @@ fn strtrim_pins() {
         unsafe { strtrim(buf.as_mut_ptr().cast::<std::ffi::c_char>()) };
         // Bytes past the new NUL are whatever the input left there (the
         // shipped code does not clear them); compare through the NUL.
-        let nul = |v: &[u8]| v.iter().position(|&b| b == 0).map(|i| i + 1).unwrap_or(v.len());
+        let nul = |v: &[u8]| {
+            v.iter()
+                .position(|&b| b == 0)
+                .map(|i| i + 1)
+                .unwrap_or(v.len())
+        };
         assert_eq!(&buf[..nul(&buf)], &expect[..nul(expect)]);
     }
     // Null is a no-op.
@@ -189,12 +194,7 @@ fn fading_table_pins() {
         let pal: Vec<u8> = (0..768).map(|i| ((i * 37 + 11) & 0xFF) as u8).collect();
         let mut out = [0xEEu8; 256];
         let ret = unsafe {
-            conquer_build_fading_table(
-                pal.as_ptr().cast(),
-                out.as_mut_ptr().cast(),
-                5,
-                128,
-            )
+            conquer_build_fading_table(pal.as_ptr().cast(), out.as_mut_ptr().cast(), 5, 128)
         };
         assert_eq!(ret, out.as_mut_ptr().cast::<c_void>());
         assert_eq!(out[0], 0);
@@ -267,7 +267,10 @@ fn fat_put_pixel_pins() {
         )
     };
     assert!(!page.is_null() && page as usize != usize::MAX);
-    assert!((page as usize) < 0x1_0000_0000, "page not in 32-bit space: {page:p}");
+    assert!(
+        (page as usize) < 0x1_0000_0000,
+        "page not in 32-bit space: {page:p}"
+    );
     let mut gvp = GraphicViewPortClass {
         Offset: page as usize as i32,
         Width: 8,
@@ -293,7 +296,9 @@ fn fat_put_pixel_pins() {
         fat_put_pixel(8, 0, 9, 2, &mut gvp);
     }
     assert_eq!(expect(2, 3), 0xAB);
-    let nines = (0..64).filter(|&i| unsafe { *(page as *const u8).add(i) } == 9).count();
+    let nines = (0..64)
+        .filter(|&i| unsafe { *(page as *const u8).add(i) } == 9)
+        .count();
     assert_eq!(nines, 0);
     unsafe { munmap(page, 4096) };
 }

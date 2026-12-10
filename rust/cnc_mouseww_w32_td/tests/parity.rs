@@ -3,15 +3,26 @@ use std::ffi::c_void;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
-fn setup(maxw: i32, maxh: i32) -> (*mut GraphicBufferClass, *mut GraphicViewPortClass, *mut WWMouseClass) {
+fn setup(
+    maxw: i32,
+    maxh: i32,
+) -> (
+    *mut GraphicBufferClass,
+    *mut GraphicViewPortClass,
+    *mut WWMouseClass,
+) {
     recorder_reset();
     let gb = new_graphic_buffer();
     let vp = new_viewport(gb, 200, 200);
     let m = new_mouse(vp, maxw, maxh);
     // Shipped ctor never initializes TimerHandle; pin it for the dtor test.
-    unsafe { (*m).TimerHandle = 0; }
+    unsafe {
+        (*m).TimerHandle = 0;
+    }
     (gb, vp, m)
 }
 fn field(m: *mut WWMouseClass) -> &'static mut WWMouseClass {
@@ -114,7 +125,9 @@ fn cursor_pos_and_force_mouse() {
     assert_eq!(get_mouse_x(), 33);
     assert_eq!(get_mouse_y(), 44);
     let (mut x, mut y) = (0i32, 0i32);
-    unsafe { WWMouseClass::Get_Mouse_XY(m, &mut x, &mut y); }
+    unsafe {
+        WWMouseClass::Get_Mouse_XY(m, &mut x, &mut y);
+    }
     assert_eq!((x, y), (33, 44));
     recorder_set_force_x(77);
     assert_eq!(get_mouse_x(), 77);

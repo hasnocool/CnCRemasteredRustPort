@@ -4,13 +4,19 @@ use std::path::PathBuf;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 fn tmp(name: &str) -> PathBuf {
     std::env::temp_dir().join(format!("cnc_iff_w32_{}_{}", std::process::id(), name))
 }
-fn cstr(p: &PathBuf) -> CString { CString::new(p.to_str().unwrap()).unwrap() }
-fn be32(v: u32) -> [u8; 4] { v.to_be_bytes() }
+fn cstr(p: &PathBuf) -> CString {
+    CString::new(p.to_str().unwrap()).unwrap()
+}
+fn be32(v: u32) -> [u8; 4] {
+    v.to_be_bytes()
+}
 
 fn sample_iff() -> Vec<u8> {
     let mut b = Vec::new();
@@ -39,17 +45,44 @@ fn open_validates_form_and_chunk_search_reads() {
     let fh = open_iff_file(cstr(&path).as_ptr());
     assert!(fh >= 0);
     // BODY size via search (first iteration consumes the ILBM type).
-    assert_eq!(get_iff_chunk_size(fh, make_id(BODY[0], BODY[1], BODY[2], BODY[3])), 5);
+    assert_eq!(
+        get_iff_chunk_size(fh, make_id(BODY[0], BODY[1], BODY[2], BODY[3])),
+        5
+    );
     // Position is back at the BODY chunk start; read it fully.
     let mut buf = [0u8; 64];
-    assert_eq!(read_iff_chunk(fh, make_id(BODY[0], BODY[1], BODY[2], BODY[3]), buf.as_mut_ptr() as *mut c_void, 64), 5);
+    assert_eq!(
+        read_iff_chunk(
+            fh,
+            make_id(BODY[0], BODY[1], BODY[2], BODY[3]),
+            buf.as_mut_ptr() as *mut c_void,
+            64
+        ),
+        5
+    );
     assert_eq!(&buf[..5], b"HELLO");
     // DATA chunk (search from after BODY, first-iteration seek still applies).
-    assert_eq!(read_iff_chunk(fh, make_id(DATA[0], DATA[1], DATA[2], DATA[3]), buf.as_mut_ptr() as *mut c_void, 64), 3);
+    assert_eq!(
+        read_iff_chunk(
+            fh,
+            make_id(DATA[0], DATA[1], DATA[2], DATA[3]),
+            buf.as_mut_ptr() as *mut c_void,
+            64
+        ),
+        3
+    );
     assert_eq!(&buf[..3], b"abc");
     // Not found.
     assert_eq!(get_iff_chunk_size(fh, make_id(b'X', b'X', b'X', b'X')), 0);
-    assert_eq!(read_iff_chunk(fh, make_id(b'X', b'X', b'X', b'X'), buf.as_mut_ptr() as *mut c_void, 64), 0);
+    assert_eq!(
+        read_iff_chunk(
+            fh,
+            make_id(b'X', b'X', b'X', b'X'),
+            buf.as_mut_ptr() as *mut c_void,
+            64
+        ),
+        0
+    );
     close_iff_file(fh);
     let _ = std::fs::remove_file(&path);
 }
@@ -64,9 +97,15 @@ fn ilbm_type_matches_on_first_iteration_quirk() {
     assert!(fh >= 0);
     // First iteration reads form="ILBM" and chunksize from the "BODY" id
     // bytes reversed: LE long of BODY is 0x59444F42, reversed 0x424F4459.
-    assert_eq!(get_iff_chunk_size(fh, make_id(ILBM[0], ILBM[1], ILBM[2], ILBM[3])), 0x424F4459);
+    assert_eq!(
+        get_iff_chunk_size(fh, make_id(ILBM[0], ILBM[1], ILBM[2], ILBM[3])),
+        0x424F4459
+    );
     // Position rewound to byte 8; BODY search still works from there.
-    assert_eq!(get_iff_chunk_size(fh, make_id(BODY[0], BODY[1], BODY[2], BODY[3])), 5);
+    assert_eq!(
+        get_iff_chunk_size(fh, make_id(BODY[0], BODY[1], BODY[2], BODY[3])),
+        5
+    );
     close_iff_file(fh);
     let _ = std::fs::remove_file(&path);
 }
@@ -79,7 +118,15 @@ fn read_chunk_truncates_to_maxsize_and_skips_rest() {
     std::fs::write(&path, sample_iff()).unwrap();
     let fh = open_iff_file(cstr(&path).as_ptr());
     let mut buf = [0u8; 8];
-    assert_eq!(read_iff_chunk(fh, make_id(DATA[0], DATA[1], DATA[2], DATA[3]), buf.as_mut_ptr() as *mut c_void, 2), 2);
+    assert_eq!(
+        read_iff_chunk(
+            fh,
+            make_id(DATA[0], DATA[1], DATA[2], DATA[3]),
+            buf.as_mut_ptr() as *mut c_void,
+            2
+        ),
+        2
+    );
     assert_eq!(&buf[..2], b"ab");
     close_iff_file(fh);
     let _ = std::fs::remove_file(&path);
@@ -114,11 +161,26 @@ fn write_iff_chunk_appends_and_updates_sizes() {
     assert!(fh >= 0);
     assert_eq!(seek_file(fh, 0, SEEK_END), 12);
     let mut data = *b"abc";
-    write_iff_chunk(fh, make_id(BODY[0], BODY[1], BODY[2], BODY[3]), data.as_mut_ptr() as *mut c_void, 3);
+    write_iff_chunk(
+        fh,
+        make_id(BODY[0], BODY[1], BODY[2], BODY[3]),
+        data.as_mut_ptr() as *mut c_void,
+        3,
+    );
     let mut data2 = *b"xy";
-    write_iff_chunk(fh, make_id(DATA[0], DATA[1], DATA[2], DATA[3]), data2.as_mut_ptr() as *mut c_void, 2);
+    write_iff_chunk(
+        fh,
+        make_id(DATA[0], DATA[1], DATA[2], DATA[3]),
+        data2.as_mut_ptr() as *mut c_void,
+        2,
+    );
     // Zero-length write is a no-op.
-    write_iff_chunk(fh, make_id(b'Z', b'Z', b'Z', b'Z'), data.as_mut_ptr() as *mut c_void, 0);
+    write_iff_chunk(
+        fh,
+        make_id(b'Z', b'Z', b'Z', b'Z'),
+        data.as_mut_ptr() as *mut c_void,
+        0,
+    );
     close_file(fh);
 
     let bytes = std::fs::read(&path).unwrap();
@@ -156,7 +218,12 @@ fn write_iff_chunk_overwrite_does_not_update_form_size() {
     assert!(fh >= 0);
     assert_eq!(seek_file(fh, 12, SEEK_SET), 12);
     let mut data = *b"zz";
-    write_iff_chunk(fh, make_id(BODY[0], BODY[1], BODY[2], BODY[3]), data.as_mut_ptr() as *mut c_void, 2);
+    write_iff_chunk(
+        fh,
+        make_id(BODY[0], BODY[1], BODY[2], BODY[3]),
+        data.as_mut_ptr() as *mut c_void,
+        2,
+    );
     close_file(fh);
     let bytes = std::fs::read(&path).unwrap();
     assert_eq!(bytes.len(), 34);

@@ -3,12 +3,22 @@ use std::ffi::c_void;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
-fn gb(p: *mut GraphicBufferClass) -> &'static mut GraphicBufferClass { unsafe { &mut *p } }
-fn vp(p: *mut GraphicViewPortClass) -> &'static mut GraphicViewPortClass { unsafe { &mut *p } }
+fn gb(p: *mut GraphicBufferClass) -> &'static mut GraphicBufferClass {
+    unsafe { &mut *p }
+}
+fn vp(p: *mut GraphicViewPortClass) -> &'static mut GraphicViewPortClass {
+    unsafe { &mut *p }
+}
 static mut FOCUS_CALLS: i64 = 0;
-unsafe fn count_focus() { unsafe { FOCUS_CALLS += 1; } }
+unsafe fn count_focus() {
+    unsafe {
+        FOCUS_CALLS += 1;
+    }
+}
 const DDERR_SURFACELOST: i64 = (1i64 << 31) | (0x876i64 << 16) | 450;
 
 #[test]
@@ -26,7 +36,10 @@ fn user_and_alloc_init() {
     assert_eq!(gb(g).IsDirectDraw, 0);
     assert_eq!(gb(g).Pitch, 0);
     assert_eq!(gb(g).GraphicBuff, g);
-    assert_eq!(unsafe { GraphicViewPortClass::Get_Width(g as *mut GraphicViewPortClass) }, 320);
+    assert_eq!(
+        unsafe { GraphicViewPortClass::Get_Width(g as *mut GraphicViewPortClass) },
+        320
+    );
 
     let g2 = new_graphic_buffer(16, 16, std::ptr::null_mut());
     assert_eq!(gb(g2).Size, 256);
@@ -57,7 +70,10 @@ fn attach_clamps_and_change() {
     assert_eq!(vp(v2).Height, 1);
 
     // Change on the buffer itself is refused (this == GraphicBuff).
-    assert_eq!(viewport_change(g as *mut GraphicViewPortClass, 1, 1, 10, 10), 0);
+    assert_eq!(
+        viewport_change(g as *mut GraphicViewPortClass, 1, 1, 10, 10),
+        0
+    );
     assert_eq!(gb(g).Width, 320);
     // Change on a viewport re-attaches.
     assert_eq!(viewport_change(v, 5, 5, 100, 100), 1);
@@ -162,7 +178,9 @@ fn lock_failures_focus_and_surface_lost() {
     assert_eq!(gb_lock(g), 0);
     gb(g).VideoSurfacePtr = saved;
     // Surface lost twice: focus callback + restore each attempt, then FALSE.
-    unsafe { FOCUS_CALLS = 0; }
+    unsafe {
+        FOCUS_CALLS = 0;
+    }
     set_focus_loss_function(Some(count_focus));
     recorder_set_lock_result(DDERR_SURFACELOST);
     let restores = recorder_restore_calls();
@@ -216,5 +234,11 @@ fn globals_and_default_ctor() {
     assert_eq!(gb(g).Width, 0);
 }
 
-trait CapsCheck { fn dwCaps_check(&self) -> u64; }
-impl CapsCheck for DDSURFACEDESC { fn dwCaps_check(&self) -> u64 { self.ddsCaps.dwCaps } }
+trait CapsCheck {
+    fn dwCaps_check(&self) -> u64;
+}
+impl CapsCheck for DDSURFACEDESC {
+    fn dwCaps_check(&self) -> u64 {
+        self.ddsCaps.dwCaps
+    }
+}

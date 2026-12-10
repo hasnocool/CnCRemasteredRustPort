@@ -4,13 +4,23 @@ use std::path::PathBuf;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 fn tmp(name: &str) -> PathBuf {
-    std::env::temp_dir().join(format!("cnc_iconset_w32_td_{}_{}", std::process::id(), name))
+    std::env::temp_dir().join(format!(
+        "cnc_iconset_w32_td_{}_{}",
+        std::process::id(),
+        name
+    ))
 }
-fn cstr(p: &PathBuf) -> CString { CString::new(p.to_str().unwrap()).unwrap() }
-fn be32(v: u32) -> [u8; 4] { v.to_be_bytes() }
+fn cstr(p: &PathBuf) -> CString {
+    CString::new(p.to_str().unwrap()).unwrap()
+}
+fn be32(v: u32) -> [u8; 4] {
+    v.to_be_bytes()
+}
 
 // Host-width fixture: Load_Icon_Set reads the file type with
 // Read_File(&id, sizeof(long)) -- 4 bytes on the shipped 32-bit target,
@@ -46,7 +56,9 @@ fn iconset_file(with_map: bool) -> Vec<u8> {
     b[4..8].copy_from_slice(&be32(total - 8));
     b
 }
-fn hdr() -> usize { std::mem::size_of::<IControl_Type>() }
+fn hdr() -> usize {
+    std::mem::size_of::<IControl_Type>()
+}
 
 #[test]
 fn load_alloc_with_map_populates_header_and_data() {
@@ -73,8 +85,14 @@ fn load_alloc_with_map_populates_header_and_data() {
     assert_eq!(icon_set_trans(base) as usize - base as usize, h + 96 + 5);
     // Icondata/Map getters double-add the absolute base (shipped quirk):
     // Icons field stores (long)base + sizeof, getter adds base again.
-    assert_eq!(icon_set_icondata(base) as usize - base as usize, base as usize + h);
-    assert_eq!(icon_set_map(base) as usize - base as usize, base as usize + h + 96);
+    assert_eq!(
+        icon_set_icondata(base) as usize - base as usize,
+        base as usize + h
+    );
+    assert_eq!(
+        icon_set_map(base) as usize - base as usize,
+        base as usize + h + 96
+    );
     free_icon_set(base);
     let _ = std::fs::remove_file(&path);
 }

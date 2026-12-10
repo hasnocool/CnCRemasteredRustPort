@@ -3,10 +3,16 @@ use std::ffi::c_void;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 static mut ERROR_CALLS: i64 = 0;
-unsafe fn count_error() { unsafe { ERROR_CALLS += 1; } }
+unsafe fn count_error() {
+    unsafe {
+        ERROR_CALLS += 1;
+    }
+}
 
 #[test]
 fn ram_queries_are_shipped_64mib() {
@@ -57,7 +63,9 @@ fn alloc_normal_writable_and_resize_preserves_prefix() {
 fn failed_alloc_invokes_memory_error_and_returns_null() {
     let _g = lock();
     reset_globals();
-    unsafe { ERROR_CALLS = 0; }
+    unsafe {
+        ERROR_CALLS = 0;
+    }
     set_memory_error(Some(count_error));
     let p = alloc(u64::MAX, MEM_NORMAL);
     assert!(p.is_null());

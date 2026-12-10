@@ -13,12 +13,18 @@ fn raw_bytes(buf: &[u8]) -> Vec<u8> {
 #[test]
 fn dip_the_and_hello_match_shipped_tables() {
     let mut dest = [0u8; 32];
-    let n = dip_text(b"the\0".as_ptr() as *const c_char, dest.as_mut_ptr() as *mut c_char);
+    let n = dip_text(
+        b"the\0".as_ptr() as *const c_char,
+        dest.as_mut_ptr() as *mut c_char,
+    );
     assert_eq!(n, 2);
     assert_eq!(raw_bytes(&dest), vec![0x90, b'e']);
 
     let mut dest2 = [0u8; 32];
-    let n2 = dip_text(b"hello\0".as_ptr() as *const c_char, dest2.as_mut_ptr() as *mut c_char);
+    let n2 = dip_text(
+        b"hello\0".as_ptr() as *const c_char,
+        dest2.as_mut_ptr() as *mut c_char,
+    );
     assert_eq!(n2, 3);
     assert_eq!(raw_bytes(&dest2), vec![0xD0, 0xC9, b'o']);
 }
@@ -26,20 +32,38 @@ fn dip_the_and_hello_match_shipped_tables() {
 #[test]
 fn undip_roundtrips_dipped_text() {
     let mut dipped = [0u8; 32];
-    dip_text(b"hello\0".as_ptr() as *const c_char, dipped.as_mut_ptr() as *mut c_char);
+    dip_text(
+        b"hello\0".as_ptr() as *const c_char,
+        dipped.as_mut_ptr() as *mut c_char,
+    );
     let mut out = [0u8; 32];
-    let n = undip_text(dipped.as_ptr() as *const c_char, out.as_mut_ptr() as *mut c_char);
+    let n = undip_text(
+        dipped.as_ptr() as *const c_char,
+        out.as_mut_ptr() as *mut c_char,
+    );
     assert_eq!(n, 5);
     assert_eq!(bytes_to_cstr(&out), "hello");
 
     let mut out2 = [0u8; 32];
-    assert_eq!(undip_text(b"abc\0".as_ptr() as *const c_char, out2.as_mut_ptr() as *mut c_char), 3);
+    assert_eq!(
+        undip_text(
+            b"abc\0".as_ptr() as *const c_char,
+            out2.as_mut_ptr() as *mut c_char
+        ),
+        3
+    );
     assert_eq!(bytes_to_cstr(&out2), "abc");
 
     // 0xFF: common 15 ('m'), dipthong[15][7] ('m') -> "mm".
     let src = [0xFFu8, 0];
     let mut out3 = [0u8; 8];
-    assert_eq!(undip_text(src.as_ptr() as *const c_char, out3.as_mut_ptr() as *mut c_char), 2);
+    assert_eq!(
+        undip_text(
+            src.as_ptr() as *const c_char,
+            out3.as_mut_ptr() as *mut c_char
+        ),
+        2
+    );
     assert_eq!(bytes_to_cstr(&out3), "mm");
 }
 
@@ -48,7 +72,10 @@ fn dip_high_bytes_emit_extend_prefix() {
     // Byte 200 > 127: emits (char)KA_EXTEND = 0x1B, then 200-127 = 73.
     let src = [200u8, 0, 0];
     let mut dest = [0u8; 8];
-    let n = dip_text(src.as_ptr() as *const c_char, dest.as_mut_ptr() as *mut c_char);
+    let n = dip_text(
+        src.as_ptr() as *const c_char,
+        dest.as_mut_ptr() as *mut c_char,
+    );
     assert_eq!(n, 2);
     assert_eq!(raw_bytes(&dest), vec![0x1B, 73]);
 }
@@ -57,7 +84,13 @@ fn dip_high_bytes_emit_extend_prefix() {
 fn dip_empty_string_returns_zero() {
     let src = [0u8, 0];
     let mut dest = [0xEEu8; 4];
-    assert_eq!(dip_text(src.as_ptr() as *const c_char, dest.as_mut_ptr() as *mut c_char), 0);
+    assert_eq!(
+        dip_text(
+            src.as_ptr() as *const c_char,
+            dest.as_mut_ptr() as *mut c_char
+        ),
+        0
+    );
     assert_eq!(dest[0], 0);
 }
 
@@ -67,11 +100,17 @@ fn fixup_text_dead_extend_branch_and_null_guards() {
     // extend branch is dead shipped code: 0x1B passes through unchanged.
     let src = [0x1Bu8, 65, 0];
     let mut dest = [0u8; 8];
-    fixup_text(src.as_ptr() as *const c_char, dest.as_mut_ptr() as *mut c_char);
+    fixup_text(
+        src.as_ptr() as *const c_char,
+        dest.as_mut_ptr() as *mut c_char,
+    );
     assert_eq!(raw_bytes(&dest), vec![0x1B, 65]);
 
     let mut dest2 = [0u8; 8];
-    fixup_text(b"hello\0".as_ptr() as *const c_char, dest2.as_mut_ptr() as *mut c_char);
+    fixup_text(
+        b"hello\0".as_ptr() as *const c_char,
+        dest2.as_mut_ptr() as *mut c_char,
+    );
     assert_eq!(bytes_to_cstr(&dest2), "hello");
 
     // NULL guards: dest untouched (sentinel stays, no NUL written).
@@ -97,7 +136,12 @@ fn string_block() -> Vec<u8> {
 fn extract_string_from_block_and_internet_table() {
     let block = string_block();
     let p = block.as_ptr() as *const std::ffi::c_void;
-    let get = |i: i32| unsafe { CStr::from_ptr(extract_string(p, i)).to_str().unwrap().to_owned() };
+    let get = |i: i32| unsafe {
+        CStr::from_ptr(extract_string(p, i))
+            .to_str()
+            .unwrap()
+            .to_owned()
+    };
     assert_eq!(get(0), "abc");
     assert_eq!(get(1), "de");
     assert_eq!(get(2), "f");
@@ -105,7 +149,12 @@ fn extract_string_from_block_and_internet_table() {
     assert!(extract_string(std::ptr::null(), 0).is_null());
     assert!(extract_string(std::ptr::null(), 4567).is_null());
 
-    let geti = |i: i32| unsafe { CStr::from_ptr(extract_string(p, i)).to_str().unwrap().to_owned() };
+    let geti = |i: i32| unsafe {
+        CStr::from_ptr(extract_string(p, i))
+            .to_str()
+            .unwrap()
+            .to_owned()
+    };
     assert_eq!(geti(4567), "Internet H2H");
     assert_eq!(geti(4567 + 3), "Guest");
     assert_eq!(geti(4567 + 21), "Resolving address of host...");

@@ -17,7 +17,9 @@ fn scalar_new_forwards_size_and_mem_new() {
     assert_eq!(last_alloc_flags(), 1); // MEM_NEW
     assert_eq!(last_alloc_ptr(), p);
     // Writable.
-    unsafe { *(p as *mut u8) = 0xAB; }
+    unsafe {
+        *(p as *mut u8) = 0xAB;
+    }
     assert_eq!(unsafe { *(p as *const u8) }, 0xAB);
     op_delete(p);
     assert_eq!(free_count(), 1);

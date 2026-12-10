@@ -114,9 +114,7 @@ pub unsafe fn cnc_editor_snprintf_s(
     arg: *const c_char,
 ) -> i32 {
     let mut temp = [0 as c_char; 4096];
-    let n = unsafe {
-        format_into_temp(fmt, Box::new([libcshim::CrtArg::Str(arg)]), &mut temp)
-    };
+    let n = unsafe { format_into_temp(fmt, Box::new([libcshim::CrtArg::Str(arg)]), &mut temp) };
     unsafe { copy_truncated(dst, size, &temp, n) }
 }
 
@@ -150,17 +148,10 @@ pub unsafe fn cnc_editor_fprintf_s(
     arg: *const c_char,
 ) -> i32 {
     let mut temp = [0 as c_char; 4096];
-    let n = unsafe {
-        format_into_temp(fmt, Box::new([libcshim::CrtArg::Str(arg)]), &mut temp)
-    };
+    let n = unsafe { format_into_temp(fmt, Box::new([libcshim::CrtArg::Str(arg)]), &mut temp) };
     if n > 0 {
         unsafe {
-            libcshim::cnc_fwrite(
-                temp.as_ptr().cast::<c_void>(),
-                1,
-                n as usize,
-                stream,
-            );
+            libcshim::cnc_fwrite(temp.as_ptr().cast::<c_void>(), 1, n as usize, stream);
         }
     }
     n
@@ -213,17 +204,9 @@ pub fn load_mix_files() {
     unsafe { CNC_Editor_Load_Mix_Files_76() }
 }
 /// # Safety: `cncdata_directory` NUL-terminated; `out` valid for 260 bytes.
-pub unsafe fn setup_content_directory(
-    cncdata_directory: *mut c_char,
-    cd: i32,
-    out: *mut c_char,
-) {
+pub unsafe fn setup_content_directory(cncdata_directory: *mut c_char, cd: i32, out: *mut c_char) {
     unsafe {
-        CNC_Editor_Setup_Content_Directory_77(
-            cncdata_directory,
-            cd,
-            out.cast::<[c_char; 260]>(),
-        )
+        CNC_Editor_Setup_Content_Directory_77(cncdata_directory, cd, out.cast::<[c_char; 260]>())
     }
 }
 /// # Safety: all string arguments NUL-terminated.
@@ -258,11 +241,7 @@ pub fn clear_map() -> i32 {
     unsafe { CNC_Editor_Clear_Map_80() }
 }
 /// # Safety: the three out-pointers valid.
-pub unsafe fn get_map_stats(
-    map_width: *mut i32,
-    map_height: *mut i32,
-    theater: *mut i32,
-) -> i32 {
+pub unsafe fn get_map_stats(map_width: *mut i32, map_height: *mut i32, theater: *mut i32) -> i32 {
     unsafe { CNC_Editor_Get_Map_Stats_83(map_width, map_height, theater) }
 }
 /// # Safety: `cell_name` valid for `cell_name_size` bytes; out-pointers valid.
@@ -311,15 +290,7 @@ pub unsafe fn get_cell_texture_buffer(
     out_height: *mut i32,
     out_texture_array: *mut *mut tagSAFEARRAY,
 ) -> i32 {
-    unsafe {
-        CNC_Editor_Get_Cell_Texture_Buffer_86(
-            x,
-            y,
-            out_width,
-            out_height,
-            out_texture_array,
-        )
-    }
+    unsafe { CNC_Editor_Get_Cell_Texture_Buffer_86(x, y, out_width, out_height, out_texture_array) }
 }
 /// # Safety: `template_points` slot valid.
 pub unsafe fn get_template_data(
@@ -539,10 +510,19 @@ macro_rules! counter_getter {
 }
 
 counter_getter!(stub_get_ccfile_ctor_count, Stub_CCFileCtorCount_12_get);
-counter_getter!(stub_get_ccfile_is_available_count, Stub_CCFileIsAvailableCount_16_get);
-counter_getter!(stub_get_clear_search_drives_count, Stub_ClearSearchDrivesCount_17_get);
+counter_getter!(
+    stub_get_ccfile_is_available_count,
+    Stub_CCFileIsAvailableCount_16_get
+);
+counter_getter!(
+    stub_get_clear_search_drives_count,
+    Stub_ClearSearchDrivesCount_17_get
+);
 counter_getter!(stub_get_reset_raw_path_count, Stub_ResetRawPathCount_18_get);
-counter_getter!(stub_get_set_search_drives_count, Stub_SetSearchDrivesCount_19_get);
+counter_getter!(
+    stub_get_set_search_drives_count,
+    Stub_SetSearchDrivesCount_19_get
+);
 counter_getter!(stub_get_ini_load_count, Stub_INILoadCount_23_get);
 counter_getter!(stub_get_ini_get_int_count, Stub_INIGetIntCount_24_get);
 counter_getter!(stub_get_ini_get_int_last_def, Stub_INIGetIntLastDef_28_get);
@@ -555,17 +535,38 @@ counter_getter!(stub_get_map_one_time_count, Stub_MapOneTimeCount_38_get);
 counter_getter!(stub_get_map_init_clear_count, Stub_MapInitClearCount_39_get);
 counter_getter!(stub_get_map_read_ini_count, Stub_MapReadINICount_40_get);
 counter_getter!(stub_get_scen_set_name_count, Stub_ScenSetNameCount_42_get);
-counter_getter!(stub_get_scen_set_name_last_scenario, Stub_ScenSetNameLastScenario_43_get);
-counter_getter!(stub_get_scen_set_name_last_player, Stub_ScenSetNameLastPlayer_44_get);
-counter_getter!(stub_get_scen_set_name_last_dir, Stub_ScenSetNameLastDir_45_get);
-counter_getter!(stub_get_scen_set_name_last_var, Stub_ScenSetNameLastVar_46_get);
+counter_getter!(
+    stub_get_scen_set_name_last_scenario,
+    Stub_ScenSetNameLastScenario_43_get
+);
+counter_getter!(
+    stub_get_scen_set_name_last_player,
+    Stub_ScenSetNameLastPlayer_44_get
+);
+counter_getter!(
+    stub_get_scen_set_name_last_dir,
+    Stub_ScenSetNameLastDir_45_get
+);
+counter_getter!(
+    stub_get_scen_set_name_last_var,
+    Stub_ScenSetNameLastVar_46_get
+);
 counter_getter!(stub_get_draw_stamp_count, Stub_DrawStampCount_48_get);
 counter_getter!(stub_get_draw_stamp_last_icon, Stub_DrawStampLastIcon_49_get);
 counter_getter!(stub_get_dll_startup_count, Stub_DLLStartupCount_51_get);
-counter_getter!(stub_get_safe_array_create_count, Stub_SafeArrayCreateCount_6_get);
+counter_getter!(
+    stub_get_safe_array_create_count,
+    Stub_SafeArrayCreateCount_6_get
+);
 counter_getter!(stub_get_safe_array_last_vt, Stub_SafeArrayLastVT_7_get);
-counter_getter!(stub_get_safe_array_access_count, Stub_SafeArrayAccessCount_9_get);
-counter_getter!(stub_get_safe_array_unaccess_count, Stub_SafeArrayUnaccessCount_10_get);
+counter_getter!(
+    stub_get_safe_array_access_count,
+    Stub_SafeArrayAccessCount_9_get
+);
+counter_getter!(
+    stub_get_safe_array_unaccess_count,
+    Stub_SafeArrayUnaccessCount_10_get
+);
 
 pub fn stub_get_safe_array_last_elements() -> u64 {
     unsafe { *Stub_SafeArrayLastElements_8_get() }
@@ -682,7 +683,15 @@ pub unsafe extern "C" fn cnc_dllinterfaceeditor_load_map(
     east_west: *mut c_char,
     variant: *mut c_char,
 ) -> i32 {
-    unsafe { load_map(cncdata_directory, house_name, scenario_index, east_west, variant) }
+    unsafe {
+        load_map(
+            cncdata_directory,
+            house_name,
+            scenario_index,
+            east_west,
+            variant,
+        )
+    }
 }
 /// # Safety: see `load_map_by_scenario_name`.
 #[no_mangle]
@@ -738,7 +747,16 @@ pub unsafe extern "C" fn cnc_dllinterfaceeditor_get_cell_data(
     template_type: *mut i32,
     template_icon_index: *mut i32,
 ) -> i32 {
-    unsafe { get_cell_data(x, y, cell_name, cell_name_size, template_type, template_icon_index) }
+    unsafe {
+        get_cell_data(
+            x,
+            y,
+            cell_name,
+            cell_name_size,
+            template_type,
+            template_icon_index,
+        )
+    }
 }
 /// # Safety: see `get_cell_texture_buffer`.
 #[no_mangle]
@@ -904,10 +922,7 @@ pub extern "C" fn cnc_dllinterfaceeditor_stub_get_scen_theater() -> i32 {
 }
 /// # Safety: `dst` valid for `cap` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dllinterfaceeditor_stub_get_scen_name(
-    dst: *mut c_char,
-    cap: usize,
-) {
+pub unsafe extern "C" fn cnc_dllinterfaceeditor_stub_get_scen_name(dst: *mut c_char, cap: usize) {
     unsafe { stub_get_scen_name(dst, cap) }
 }
 /// # Safety: `dst` valid for `cap` bytes.

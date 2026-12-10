@@ -4,9 +4,38 @@
 //! tick source advancing by one per Get_Ticks call; CNC_TIMERDWN_W32_TD_*
 //! controls drive both sides identically. The patch restores the shipped
 //! base-class layout (cpp2rust flattens the private base away).
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code, clippy::all)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code,
+    clippy::all
+)]
 pub use cnc_support::postfix;
-#[allow(unused_parens, unused_mut, unused_unsafe, unused_labels, unused_variables, unused_assignments, unused_must_use, redundant_semicolons, unreachable_code, non_upper_case_globals, non_snake_case, non_camel_case_types, dead_code, private_interfaces, while_true, unused_imports, unreachable_patterns, static_mut_refs, path_statements, unconditional_recursion, repeated_reprs, clippy::all)]
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -15,16 +44,22 @@ mod generated {
 pub use generated::*;
 
 fn alloc() -> *mut CountDownTimerClass {
-    Box::leak(Box::new(unsafe { std::mem::zeroed::<CountDownTimerClass>() }))
+    Box::leak(Box::new(unsafe {
+        std::mem::zeroed::<CountDownTimerClass>()
+    }))
 }
 pub fn new_countdown_set(timer: BaseTimerEnum, set: i64, on: i32) -> *mut CountDownTimerClass {
     let p = alloc();
-    unsafe { CountDownTimerClass::construct_1(p, timer, set, on); }
+    unsafe {
+        CountDownTimerClass::construct_1(p, timer, set, on);
+    }
     p
 }
 pub fn new_countdown(timer: BaseTimerEnum, on: i32) -> *mut CountDownTimerClass {
     let p = alloc();
-    unsafe { CountDownTimerClass::construct_2(p, timer, on); }
+    unsafe {
+        CountDownTimerClass::construct_2(p, timer, on);
+    }
     p
 }
 pub fn countdown_time(this: *mut CountDownTimerClass) -> i64 {
@@ -42,27 +77,65 @@ pub fn countdown_start(this: *mut CountDownTimerClass) -> i64 {
 pub fn countdown_stop(this: *mut CountDownTimerClass) -> i64 {
     unsafe { CountDownTimerClass::Stop(this) }
 }
-pub fn recorder_reset() { unsafe { generated::CNC_TIMERDWN_W32_TD_Reset(); } }
-pub fn recorder_set_tick(v: i64) { unsafe { generated::CNC_TIMERDWN_W32_TD_SetTick(v); } }
-pub fn recorder_tick() -> i64 { unsafe { generated::CNC_TIMERDWN_W32_TD_Tick() } }
+pub fn recorder_reset() {
+    unsafe {
+        generated::CNC_TIMERDWN_W32_TD_Reset();
+    }
+}
+pub fn recorder_set_tick(v: i64) {
+    unsafe {
+        generated::CNC_TIMERDWN_W32_TD_SetTick(v);
+    }
+}
+pub fn recorder_tick() -> i64 {
+    unsafe { generated::CNC_TIMERDWN_W32_TD_Tick() }
+}
 
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_new_set(timer: u32, set: i64, on: i32) -> *mut CountDownTimerClass { new_countdown_set(timer, set, on) }
+pub extern "C" fn cnc_timerdwn_w32_td_new_set(
+    timer: u32,
+    set: i64,
+    on: i32,
+) -> *mut CountDownTimerClass {
+    new_countdown_set(timer, set, on)
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_new(timer: u32, on: i32) -> *mut CountDownTimerClass { new_countdown(timer, on) }
+pub extern "C" fn cnc_timerdwn_w32_td_new(timer: u32, on: i32) -> *mut CountDownTimerClass {
+    new_countdown(timer, on)
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_time(this: *mut CountDownTimerClass) -> i64 { countdown_time(this) }
+pub extern "C" fn cnc_timerdwn_w32_td_time(this: *mut CountDownTimerClass) -> i64 {
+    countdown_time(this)
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_set(this: *mut CountDownTimerClass, set: i64, start: i32) -> i64 { countdown_set(this, set, start) }
+pub extern "C" fn cnc_timerdwn_w32_td_set(
+    this: *mut CountDownTimerClass,
+    set: i64,
+    start: i32,
+) -> i64 {
+    countdown_set(this, set, start)
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_reset_obj(this: *mut CountDownTimerClass, start: i32) -> i64 { countdown_reset(this, start) }
+pub extern "C" fn cnc_timerdwn_w32_td_reset_obj(this: *mut CountDownTimerClass, start: i32) -> i64 {
+    countdown_reset(this, start)
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_start(this: *mut CountDownTimerClass) -> i64 { countdown_start(this) }
+pub extern "C" fn cnc_timerdwn_w32_td_start(this: *mut CountDownTimerClass) -> i64 {
+    countdown_start(this)
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_stop(this: *mut CountDownTimerClass) -> i64 { countdown_stop(this) }
+pub extern "C" fn cnc_timerdwn_w32_td_stop(this: *mut CountDownTimerClass) -> i64 {
+    countdown_stop(this)
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_reset() { recorder_reset(); }
+pub extern "C" fn cnc_timerdwn_w32_td_reset() {
+    recorder_reset();
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_set_tick(v: i64) { recorder_set_tick(v); }
+pub extern "C" fn cnc_timerdwn_w32_td_set_tick(v: i64) {
+    recorder_set_tick(v);
+}
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_tick() -> i64 { recorder_tick() }
+pub extern "C" fn cnc_timerdwn_w32_td_tick() -> i64 {
+    recorder_tick()
+}

@@ -3,12 +3,17 @@ use std::ffi::{c_char, CStr};
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 fn debug_string() -> String {
     let mut buf = vec![0u8; 256];
     recorder_debug_string(buf.as_mut_ptr() as *mut c_char, 256);
-    unsafe { CStr::from_ptr(buf.as_ptr() as *const c_char) }.to_str().unwrap().to_owned()
+    unsafe { CStr::from_ptr(buf.as_ptr() as *const c_char) }
+        .to_str()
+        .unwrap()
+        .to_owned()
 }
 
 #[test]
@@ -68,7 +73,10 @@ fn ctor_failure_reports_via_debug_string() {
     assert_eq!(timer_system_on(), 0);
     assert!(windows_timer().is_null());
     assert_eq!(recorder_start_calls(), 0);
-    assert_eq!(debug_string(), "Error - timer system failed to start. Error code 123\n");
+    assert_eq!(
+        debug_string(),
+        "Error - timer system failed to start. Error code 123\n"
+    );
     // TimerHandle is 0: destroy skips timeKillEvent but still ends period.
     destroy_wintimer(w);
     assert_eq!(recorder_kill_calls(), 0);

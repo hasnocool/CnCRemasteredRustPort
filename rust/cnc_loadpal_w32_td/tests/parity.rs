@@ -8,8 +8,12 @@ fn lock() -> std::sync::MutexGuard<'static, ()> {
 }
 
 fn name_str(p: *const c_char) -> String {
-    if p.is_null() { return String::new(); }
-    unsafe { std::ffi::CStr::from_ptr(p) }.to_string_lossy().into_owned()
+    if p.is_null() {
+        return String::new();
+    }
+    unsafe { std::ffi::CStr::from_ptr(p) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 #[test]

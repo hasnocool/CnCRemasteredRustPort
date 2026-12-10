@@ -46,7 +46,8 @@ fn make_file(palette: bool) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
         }
     }
     let mut file = vec![0u8; len];
-    let put16 = |f: &mut Vec<u8>, at: usize, v: u16| f[at..at + 2].copy_from_slice(&v.to_le_bytes());
+    let put16 =
+        |f: &mut Vec<u8>, at: usize, v: u16| f[at..at + 2].copy_from_slice(&v.to_le_bytes());
     put16(&mut file, 0, 2); // total_frames
     put16(&mut file, 2, 3); // pixel_x
     put16(&mut file, 4, 4); // pixel_y
@@ -54,7 +55,8 @@ fn make_file(palette: bool) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
     put16(&mut file, 8, 2); // pixel_height
     put16(&mut file, 10, 1022); // largest_frame_size
     put16(&mut file, 12, header_flags);
-    let put32 = |f: &mut Vec<u8>, at: usize, v: u32| f[at..at + 4].copy_from_slice(&v.to_le_bytes());
+    let put32 =
+        |f: &mut Vec<u8>, at: usize, v: u32| f[at..at + 4].copy_from_slice(&v.to_le_bytes());
     put32(&mut file, 16, 32);
     put32(&mut file, 24, off2 as u32);
     put32(&mut file, 32, off4 as u32);
@@ -72,9 +74,15 @@ fn make_file(palette: bool) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
 
 fn register(file: &[u8]) {
     let name = CString::new("test.wsa").unwrap();
-    set_file(name.as_ptr(), file.as_ptr() as *const std::ffi::c_void, file.len() as i64);
+    set_file(
+        name.as_ptr(),
+        file.as_ptr() as *const std::ffi::c_void,
+        file.len() as i64,
+    );
 }
-fn name_ptr() -> CString { CString::new("test.wsa").unwrap() }
+fn name_ptr() -> CString {
+    CString::new("test.wsa").unwrap()
+}
 
 fn make_view(page: &mut Vec<u8>) -> GraphicViewPortClass {
     let mut view = GraphicViewPortClass::default();
@@ -95,7 +103,13 @@ fn sys_alloc_resident_open_getters_close() {
     let name = name_ptr();
     let (_, _, _, delta_size) = geometry();
     let expected_size = (8 + delta_size + 48) as i64;
-    let handle = open_animation(name.as_ptr(), std::ptr::null_mut(), 0, 0, std::ptr::null_mut());
+    let handle = open_animation(
+        name.as_ptr(),
+        std::ptr::null_mut(),
+        0,
+        0,
+        std::ptr::null_mut(),
+    );
     assert!(!handle.is_null());
     assert_eq!(alloc_count(), 1);
     assert_eq!(last_alloc_size(), expected_size as u64);
@@ -122,14 +136,26 @@ fn small_user_buffer_and_no_ram_fail() {
     reset();
     register(&file);
     let mut buf = vec![0u8; 100];
-    let h = open_animation(name.as_ptr(), buf.as_mut_ptr() as *mut c_char, 100, 0, std::ptr::null_mut());
+    let h = open_animation(
+        name.as_ptr(),
+        buf.as_mut_ptr() as *mut c_char,
+        100,
+        0,
+        std::ptr::null_mut(),
+    );
     assert!(h.is_null());
     assert_eq!(alloc_count(), 0);
     assert_eq!(close_count(), 1);
     reset();
     register(&file);
     set_ram_free(0);
-    let h = open_animation(name.as_ptr(), std::ptr::null_mut(), 0, 0, std::ptr::null_mut());
+    let h = open_animation(
+        name.as_ptr(),
+        std::ptr::null_mut(),
+        0,
+        0,
+        std::ptr::null_mut(),
+    );
     assert!(h.is_null());
     assert_eq!(alloc_count(), 0);
     assert_eq!(close_count(), 1);
@@ -143,7 +169,13 @@ fn animate_target_in_buffer_resident() {
     register(&file);
     let name = name_ptr();
     let mut buf = vec![0u8; 65536];
-    let handle = open_animation(name.as_ptr(), buf.as_mut_ptr() as *mut c_char, 65536, 0, std::ptr::null_mut());
+    let handle = open_animation(
+        name.as_ptr(),
+        buf.as_mut_ptr() as *mut c_char,
+        65536,
+        0,
+        std::ptr::null_mut(),
+    );
     assert!(!handle.is_null());
     assert_eq!(handle, buf.as_mut_ptr() as *mut std::ffi::c_void);
     set_frame_pixels(8);
@@ -184,7 +216,13 @@ fn animate_direct_to_page() {
     register(&file);
     let name = name_ptr();
     let mut buf = vec![0u8; 65536];
-    let handle = open_animation(name.as_ptr(), buf.as_mut_ptr() as *mut c_char, 65536, WSAOpenType_WSA_OPEN_DIRECT, std::ptr::null_mut());
+    let handle = open_animation(
+        name.as_ptr(),
+        buf.as_mut_ptr() as *mut c_char,
+        65536,
+        WSAOpenType_WSA_OPEN_DIRECT,
+        std::ptr::null_mut(),
+    );
     assert!(!handle.is_null());
     set_frame_pixels(8);
     let mut page = vec![0u8; 4096];
@@ -197,7 +235,11 @@ fn animate_direct_to_page() {
     assert_eq!(animate_frame(handle, &mut view, 1, 1, 1, 0, null, null), 1);
     assert_eq!(xor_page_count(), 2);
     assert_eq!(last_xor_copy(), 0); // DO_XOR for deltas
-    let expected: Vec<u8> = frame0[0..8].iter().zip(frame1[0..8].iter()).map(|(a, b)| a ^ b).collect();
+    let expected: Vec<u8> = frame0[0..8]
+        .iter()
+        .zip(frame1[0..8].iter())
+        .map(|(a, b)| a ^ b)
+        .collect();
     assert_eq!(&page[104..112], &expected[..]);
     close_animation(handle);
 }
@@ -210,7 +252,13 @@ fn disk_based_file_path() {
     register(&file);
     let name = name_ptr();
     let mut buf = vec![0u8; 65536];
-    let handle = open_animation(name.as_ptr(), buf.as_mut_ptr() as *mut c_char, 65536, WSAOpenType_WSA_OPEN_FROM_DISK, std::ptr::null_mut());
+    let handle = open_animation(
+        name.as_ptr(),
+        buf.as_mut_ptr() as *mut c_char,
+        65536,
+        WSAOpenType_WSA_OPEN_FROM_DISK,
+        std::ptr::null_mut(),
+    );
     assert!(!handle.is_null());
     let (_, _, _, delta_size) = geometry();
     assert_eq!(anim_size(handle as *const _), (8 + delta_size) as u64); // min size

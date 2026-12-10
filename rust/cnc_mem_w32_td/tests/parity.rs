@@ -7,9 +7,15 @@ fn lock() -> std::sync::MutexGuard<'static, ()> {
     LOCK.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-fn pool() -> Vec<u64> { vec![0u64; 8192] }
-fn ptr(v: &[u64]) -> *mut c_void { v.as_ptr() as *mut c_void }
-fn off(base: *const u8, p: *const c_void) -> usize { (p as usize) - (base as usize) }
+fn pool() -> Vec<u64> {
+    vec![0u64; 8192]
+}
+fn ptr(v: &[u64]) -> *mut c_void {
+    v.as_ptr() as *mut c_void
+}
+fn off(base: *const u8, p: *const c_void) -> usize {
+    (p as usize) - (base as usize)
+}
 
 const POOL_SIZE: i64 = 65536;
 
@@ -44,11 +50,16 @@ fn alloc_find_free_cycle_reuses_block() {
     let p = mem_alloc(poolptr, 100, 42);
     assert!(!p.is_null());
     // First block sits right past the pool header and its chain node.
-    assert_eq!(off(base, p), std::mem::size_of::<MemPool>() + std::mem::size_of::<MemChain>());
+    assert_eq!(
+        off(base, p),
+        std::mem::size_of::<MemPool>() + std::mem::size_of::<MemChain>()
+    );
     assert_eq!(mem_get_id(p), 42);
     assert_eq!(mem_find(poolptr, 42), p);
     assert!(mem_find(poolptr, 43).is_null());
-    unsafe { std::ptr::write_bytes(p as *mut u8, 0x5A, 100); }
+    unsafe {
+        std::ptr::write_bytes(p as *mut u8, 0x5A, 100);
+    }
     assert_eq!(unsafe { *(p as *const u8) }, 0x5A);
     // 100 bytes + 40 header rounded to paragraphs = 144 bytes consumed.
     assert_eq!(before - mem_avail(poolptr), 144);
@@ -115,8 +126,12 @@ fn cleanup_coalesces_and_moves_blocks_down() {
     let a = mem_alloc(poolptr, 100, 1);
     let b = mem_alloc(poolptr, 100, 2);
     let c = mem_alloc(poolptr, 100, 3);
-    unsafe { std::ptr::write_bytes(a as *mut u8, 0xA1, 100); }
-    unsafe { std::ptr::write_bytes(c as *mut u8, 0xC3, 100); }
+    unsafe {
+        std::ptr::write_bytes(a as *mut u8, 0xA1, 100);
+    }
+    unsafe {
+        std::ptr::write_bytes(c as *mut u8, 0xC3, 100);
+    }
     assert_eq!(mem_free(poolptr, b), 1);
     mem_cleanup(poolptr);
     let c2 = mem_find(poolptr, 3);
@@ -137,7 +152,9 @@ fn cleanup_does_not_move_locked_block() {
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
     let a = mem_alloc(poolptr, 100, 1);
     let b = mem_alloc(poolptr, 100, 2);
-    unsafe { std::ptr::write_bytes(b as *mut u8, 0xB2, 100); }
+    unsafe {
+        std::ptr::write_bytes(b as *mut u8, 0xB2, 100);
+    }
     mem_lock_block(b);
     assert_eq!(mem_free(poolptr, a), 1);
     mem_cleanup(poolptr);

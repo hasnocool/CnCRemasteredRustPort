@@ -5,7 +5,9 @@ use std::sync::MutexGuard;
 
 fn lock() -> MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 fn setup() {
     reset_state();
@@ -13,17 +15,25 @@ fn setup() {
 fn mb_text() -> String {
     let mut buf = [0 as c_char; 512];
     recorder_message_box_text(buf.as_mut_ptr(), 512);
-    unsafe { CStr::from_ptr(buf.as_ptr()) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(buf.as_ptr()) }
+        .to_string_lossy()
+        .into_owned()
 }
 fn mb_caption() -> String {
     let mut buf = [0 as c_char; 128];
     recorder_message_box_caption(buf.as_mut_ptr(), 128);
-    unsafe { CStr::from_ptr(buf.as_ptr()) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(buf.as_ptr()) }
+        .to_string_lossy()
+        .into_owned()
 }
 static LOSS_CALLS: AtomicUsize = AtomicUsize::new(0);
 static RESTORE_CALLS: AtomicUsize = AtomicUsize::new(0);
-unsafe fn on_loss() { LOSS_CALLS.fetch_add(1, Ordering::SeqCst); }
-unsafe fn on_restore() { RESTORE_CALLS.fetch_add(1, Ordering::SeqCst); }
+unsafe fn on_loss() {
+    LOSS_CALLS.fetch_add(1, Ordering::SeqCst);
+}
+unsafe fn on_restore() {
+    RESTORE_CALLS.fetch_add(1, Ordering::SeqCst);
+}
 
 #[test]
 fn process_ok_silent_and_shown() {
@@ -47,7 +57,10 @@ fn process_named_codes() {
     process_dd_result(make_ddhr(5), 0);
     assert_eq!(mb_text(), "This object is already initialized ");
     process_dd_result(make_ddhr(100), 0);
-    assert_eq!(mb_text(), "One or more of the caps bits passed to the callback are incorrect.");
+    assert_eq!(
+        mb_text(),
+        "One or more of the caps bits passed to the callback are incorrect."
+    );
     assert_eq!(recorder_message_box_calls(), 3);
 }
 
@@ -79,7 +92,10 @@ fn caps_and_free_memory() {
     assert_eq!(get_free_video_memory(), 0);
     assert_eq!(recorder_get_caps_calls(), 0);
     set_direct_draw_object(recorder_dd());
-    recorder_set_caps(0x40 | 0x80 | 0x10000 | 0x0800_0000 | 0x0400_0000 | 0x0200_0000, 777);
+    recorder_set_caps(
+        0x40 | 0x80 | 0x10000 | 0x0800_0000 | 0x0400_0000 | 0x0200_0000,
+        777,
+    );
     assert_eq!(get_video_hardware_capabilities(), 63);
     assert_eq!(get_free_video_memory(), 777);
     assert_eq!(recorder_get_caps_calls(), 2);
@@ -158,7 +174,10 @@ fn set_dd_palette_paths() {
     assert_eq!((e[255].peRed, e[255].peGreen, e[255].peBlue), (252, 0, 252));
     let mut last = [PALETTEENTRY::default(); 256];
     recorder_set_entries_last(last.as_mut_ptr());
-    assert_eq!((last[0].peRed, last[0].peGreen, last[0].peBlue), (40, 80, 120));
+    assert_eq!(
+        (last[0].peRed, last[0].peGreen, last[0].peBlue),
+        (40, 80, 120)
+    );
     set_dd_palette(pal.as_mut_ptr() as *mut std::ffi::c_void);
     assert_eq!(recorder_set_palette_calls(), 1);
     assert_eq!(recorder_set_entries_calls(), 2);

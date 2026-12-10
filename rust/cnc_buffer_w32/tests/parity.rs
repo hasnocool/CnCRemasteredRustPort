@@ -24,7 +24,9 @@ fn size_ctor_allocates_and_marks_allocated() {
     // Contents roundtrip through the allocated buffer.
     unsafe {
         let bytes = std::slice::from_raw_parts_mut(buffer_ptr(b) as *mut u8, 16);
-        for (i, v) in bytes.iter_mut().enumerate() { *v = (i as u8) + 1; }
+        for (i, v) in bytes.iter_mut().enumerate() {
+            *v = (i as u8) + 1;
+        }
         assert_eq!(bytes[0], 1);
         assert_eq!(bytes[15], 16);
     }

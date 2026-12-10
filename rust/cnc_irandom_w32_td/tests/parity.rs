@@ -2,7 +2,9 @@ use cnc_irandom_w32_td::*;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap_or_else(|e| e.into_inner())
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
 }
 
 #[test]
@@ -32,8 +34,14 @@ fn random_sequence_from_shipped_seed() {
     assert_eq!(randnumb(), 0x1234_9876);
     // Verified against the shipped x86 sequence via GNU assembly.
     let want: [(u8, u32); 8] = [
-        (0x8b, 0x1269_30bb), (0x3d, 0x12d3_605d), (0x6f, 0x12a6_c1ae), (0x54, 0x124d_83d7),
-        (0x6d, 0x129b_066b), (0x38, 0x1237_0d35), (0x80, 0x126e_1a9a), (0xf9, 0x12dd_34cd),
+        (0x8b, 0x1269_30bb),
+        (0x3d, 0x12d3_605d),
+        (0x6f, 0x12a6_c1ae),
+        (0x54, 0x124d_83d7),
+        (0x6d, 0x129b_066b),
+        (0x38, 0x1237_0d35),
+        (0x80, 0x126e_1a9a),
+        (0xf9, 0x12dd_34cd),
     ];
     for (ret, state) in want {
         assert_eq!(random_byte(), ret);
