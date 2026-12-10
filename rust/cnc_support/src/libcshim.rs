@@ -707,6 +707,14 @@ fn apply_spec<S: std::fmt::Display>(spec: &str, text: S, upper: bool) -> String 
                 text
             }
         }
+        (false, false) => {
+            let w: usize = width.parse().unwrap_or(0);
+            if w > text.len() {
+                format!("{}{}", " ".repeat(w - text.len()), text)
+            } else {
+                text
+            }
+        }
         _ => text,
     }
 }

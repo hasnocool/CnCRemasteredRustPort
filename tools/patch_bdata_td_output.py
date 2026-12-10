@@ -397,7 +397,7 @@ def restore_casts(text: str) -> str:
 
 def fix_sprintf(text: str) -> str:
     pattern = re.compile(
-        r"Box::new\(\[\(\((\*\(\w+\)\.IniName\.as_ptr\(\))\)\.into\(\)\]\)")
+        r"Box::new\(\[\((.+?\.IniName\.as_ptr\(\))\)\.into\(\)\]\)")
 
     def replace(match: "re.Match") -> str:
         return "Box::new([CrtArg::Str(%s as *const c_char)])" % match.group(1)

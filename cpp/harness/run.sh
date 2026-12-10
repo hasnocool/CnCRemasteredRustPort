@@ -1390,6 +1390,78 @@ echo "==> compiling IPX global conn (Red Alert) differential harness"
 bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -DWIN32 -Icpp/extracted/ipxgconn -Icpp/win32shim cpp/harness/ipxgconn_diff.cpp cpp/extracted/ipxgconn/ipxconn.cpp cpp/extracted/ipxgconn/ipxgconn.cpp cpp/extracted/ipxgconn/ipxgconnstub.cpp rust/target/release/libcnc_ipxgconn.a -lpthread -ldl -lm -o /tmp/cnc_ipxgconn_diff
 defer_run "==> running IPX global conn (Red Alert)" /tmp/cnc_ipxgconn_diff
 
+echo "==> compiling Target (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/target_td cpp/harness/target_td_diff.cpp cpp/extracted/target_td/target.cpp cpp/extracted/target_td/targetstub.cpp rust/target/release/libcnc_target_td.a -lpthread -ldl -lm -o /tmp/cnc_target_td_diff
+defer_run "==> running Target (Tiberian Dawn)" /tmp/cnc_target_td_diff
+
+echo "==> compiling Base (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/base cpp/harness/base_diff.cpp cpp/extracted/base/base.cpp cpp/extracted/base/basestub.cpp rust/target/release/libcnc_base.a -lpthread -ldl -lm -o /tmp/cnc_base_diff
+defer_run "==> running Base (Red Alert)" /tmp/cnc_base_diff
+
+echo "==> compiling Base (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/base_td -Icpp/extracted/profile_td -Icpp/win32shim cpp/harness/base_td_diff.cpp cpp/extracted/base_td/base.cpp cpp/extracted/base_td/basestub.cpp cpp/extracted/profile_td/profile.cpp rust/target/release/libcnc_base_td.a -lpthread -ldl -lm -o /tmp/cnc_base_td_diff
+defer_run "==> running Base (Tiberian Dawn)" /tmp/cnc_base_td_diff
+
+echo "==> compiling Building data (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/bdata_td cpp/harness/bdata_td_diff.cpp cpp/extracted/bdata_td/bdata.cpp cpp/extracted/bdata_td/bdatastub.cpp rust/target/release/libcnc_bdata_td.a -lpthread -ldl -lm -o /tmp/cnc_bdata_td_diff
+defer_run "==> running Building data (Tiberian Dawn)" /tmp/cnc_bdata_td_diff
+
+echo "==> compiling Factory (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/factory cpp/harness/factory_diff.cpp cpp/extracted/factory/factory.cpp cpp/extracted/factory/factorystub.cpp rust/target/release/libcnc_factory.a -lpthread -ldl -lm -o /tmp/cnc_factory_diff
+defer_run "==> running Factory (Red Alert)" /tmp/cnc_factory_diff
+
+echo "==> compiling TriggerType (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/trigtype cpp/harness/trigtype_diff.cpp cpp/extracted/trigtype/trigtype.cpp cpp/extracted/trigtype/trigtypestub.cpp rust/target/release/libcnc_trigtype.a -lpthread -ldl -lm -o /tmp/cnc_trigtype_diff
+defer_run "==> running TriggerType (Red Alert)" /tmp/cnc_trigtype_diff
+
+echo "==> compiling House (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/house_td cpp/harness/house_td_diff.cpp cpp/extracted/house_td/house.cpp cpp/extracted/house_td/housestub.cpp rust/target/release/libcnc_house_td.a -lpthread -ldl -lm -o /tmp/cnc_house_td_diff
+defer_run "==> running House (Tiberian Dawn)" /tmp/cnc_house_td_diff
+
+echo "==> compiling the score screen (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/score_td -Icpp/win32shim cpp/harness/score_td_diff.cpp cpp/extracted/score_td/score.cpp cpp/extracted/score_td/scorestub.cpp rust/target/release/libcnc_score_td.a -lpthread -ldl -lm -o /tmp/cnc_score_td_diff
+defer_run "==> running the score screen (Tiberian Dawn)" /tmp/cnc_score_td_diff
+
+echo "==> compiling Techno (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/techno_td cpp/harness/techno_td_diff.cpp cpp/extracted/techno_td/techno.cpp cpp/extracted/techno_td/technostub.cpp rust/target/release/libcnc_techno_td.a -lpthread -ldl -lm -o /tmp/cnc_techno_td_diff
+defer_run "==> running Techno (Tiberian Dawn)" /tmp/cnc_techno_td_diff
+
+echo "==> compiling Building (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/building_td cpp/harness/building_td_diff.cpp cpp/extracted/building_td/building.cpp cpp/extracted/building_td/buildingstub.cpp rust/target/release/libcnc_building_td.a -lpthread -ldl -lm -o /tmp/cnc_building_td_diff
+defer_run "==> running Building (Tiberian Dawn)" /tmp/cnc_building_td_diff
+
+echo "==> compiling Techno (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -Wno-non-pod-varargs -DTRUE_FALSE_DEFINED -Icpp/extracted/techno cpp/harness/techno_diff.cpp cpp/extracted/techno/techno.cpp cpp/extracted/techno/technostub.cpp rust/target/release/libcnc_techno.a -lpthread -ldl -lm -o /tmp/cnc_techno_diff
+defer_run "==> running Techno (Red Alert)" /tmp/cnc_techno_diff
+
+echo "==> compiling Unit (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/unit_td -Icpp/win32shim cpp/harness/unit_td_diff.cpp cpp/extracted/unit_td/unit.cpp cpp/extracted/unit_td/unitstub.cpp rust/target/release/libcnc_unit_td.a -lpthread -ldl -lm -o /tmp/cnc_unit_td_diff
+defer_run "==> running Unit (Tiberian Dawn)" /tmp/cnc_unit_td_diff
+
+echo "==> compiling Aircraft (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/aircraft_td cpp/harness/aircraft_td_diff.cpp cpp/extracted/aircraft_td/aircraft.cpp cpp/extracted/aircraft_td/aircraftstub.cpp rust/target/release/libcnc_aircraft_td.a -lpthread -ldl -lm -o /tmp/cnc_aircraft_td_diff
+defer_run "==> running Aircraft (Tiberian Dawn)" /tmp/cnc_aircraft_td_diff
+
+echo "==> compiling Unit (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -Wno-non-pod-varargs -DTRUE_FALSE_DEFINED -Icpp/extracted/unit -Icpp/win32shim cpp/harness/unit_diff.cpp cpp/extracted/unit/unit.cpp cpp/extracted/unit/unitstub.cpp rust/target/release/libcnc_unit.a -lpthread -ldl -lm -o /tmp/cnc_unit_diff
+defer_run "==> running Unit (Red Alert)" /tmp/cnc_unit_diff
+
+echo "==> compiling Infantry (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/infantry_td -Icpp/win32shim cpp/harness/infantry_td_diff.cpp cpp/extracted/infantry_td/infantry.cpp cpp/extracted/infantry_td/infantrystub.cpp rust/target/release/libcnc_infantry_td.a -lpthread -ldl -lm -o /tmp/cnc_infantry_td_diff
+defer_run "==> running Infantry (Tiberian Dawn)" /tmp/cnc_infantry_td_diff
+
+echo "==> compiling Cell (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/cell_td cpp/harness/cell_td_diff.cpp cpp/extracted/cell_td/cell.cpp cpp/extracted/cell_td/cellstub.cpp rust/target/release/libcnc_cell_td.a -lpthread -ldl -lm -o /tmp/cnc_cell_td_diff
+defer_run "==> running Cell (Tiberian Dawn)" /tmp/cnc_cell_td_diff
+
+echo "==> compiling Aircraft (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -Wno-non-pod-varargs -DTRUE_FALSE_DEFINED -Icpp/extracted/aircraft -Icpp/win32shim cpp/harness/aircraft_diff.cpp cpp/extracted/aircraft/aircraft.cpp cpp/extracted/aircraft/aircraftstub.cpp rust/target/release/libcnc_aircraft.a -lpthread -ldl -lm -o /tmp/cnc_aircraft_diff
+defer_run "==> running Aircraft (Red Alert)" /tmp/cnc_aircraft_diff
+
+echo "==> compiling Infantry (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -Wno-non-pod-varargs -DTRUE_FALSE_DEFINED -Icpp/extracted/infantry -Icpp/win32shim cpp/harness/infantry_diff.cpp cpp/extracted/infantry/infantry.cpp cpp/extracted/infantry/infantrystub.cpp rust/target/release/libcnc_infantry.a -lpthread -ldl -lm -o /tmp/cnc_infantry_diff
+defer_run "==> running Infantry (Red Alert)" /tmp/cnc_infantry_diff
+
 echo "==> compiling Profile (Red Alert) differential harness"
 bg_compile clang++ -std=c++14 -O2 -Wall -Wextra -DTRUE_FALSE_DEFINED -Icpp/extracted/profile -Icpp/win32shim cpp/harness/profile_diff.cpp cpp/extracted/profile/profile.cpp rust/target/release/libcnc_profile.a -lpthread -ldl -lm -o /tmp/cnc_profile_diff
 defer_run "==> running Profile (Red Alert)" /tmp/cnc_profile_diff
