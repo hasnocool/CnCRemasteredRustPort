@@ -73,6 +73,19 @@ def fix_operator_index_bounds(text: str) -> str:
     text = text.replace(old7, new7)
     return text
 
+def fix_debug_force_crash(text: str) -> str:
+    # Deliberate null-deref crash in Logic() when Debug_Force_Crash set.
+    # Replace UB null write with unreachable!() — same crash intent, no UB.
+    old = """        if (*Debug_Force_Crash_get_mut()) {
+            (*(std::ptr::null_mut())) = 1;
+        }"""
+    new = """        if *Debug_Force_Crash_get_mut() {
+            unreachable!()
+        }"""
+    if old not in text:
+        raise SystemExit("patch: Debug_Force_Crash pattern not found")
+    return text.replace(old, new)
+
 
 def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
@@ -284,6 +297,7 @@ def main():
     text += "\n// Stable globals (patch_map_output).\n" + "".join(accessor_lines)
 
     text = fix_operator_index_bounds(text)
+    text = fix_debug_force_crash(text)
     dst.write_text(text)
     return 0
 
