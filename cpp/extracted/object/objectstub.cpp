@@ -1,0 +1,416 @@
+// The recorder definitions and global state for `house.cpp` -- the Tiberian
+// Dawn copy. This translation unit is the harness's second TU and is not
+// translated; the Rust side carries the same recorders in `lib.rs`.
+#include "objectstub.h"
+#include "object.h"
+
+long Frame = 0;
+MapClass Map;
+DynamicVectorClass<HouseClass *> Houses;
+HouseClass * PlayerPtr = 0;
+unsigned BuildLevel = 0;
+int ScenarioInit = 0;
+RulesClass Rule;
+SessionClass Session;
+ScenarioClass Scen;
+DynamicVectorClass<TeamClass *> Teams;
+DynamicVectorClass<TriggerClass *> Triggers;
+DynamicVectorClass<BuildingClass *> Buildings;
+DynamicVectorClass<UnitClass *> Units;
+DynamicVectorClass<InfantryClass *> Infantry;
+DynamicVectorClass<AircraftClass *> Aircraft;
+GameType GameToPlay = GAME_NORMAL;
+bool Debug_Cheat = false;
+bool Debug_Flag = false;
+bool IsV107 = false;
+bool PlayerWins = false;
+bool PlayerLoses = false;
+int EndCountDown = 0;
+int AreThingiesEnabled = 0;
+int MPlayerTColors[MAX_PLAYERS];
+unsigned char MPlayerID[MAX_PLAYERS];
+HousesType MPlayerHouses[MAX_PLAYERS];
+char MPlayerNames[MAX_PLAYERS][MPLAYER_NAME_MAX];
+char MPlayerName[MPLAYER_NAME_MAX];
+int MPlayerMax = 0;
+int MPlayerCount = 0;
+int MPlayerUnitCount = 0;
+int MPlayerObiWan = 0;
+int MPlayerNumScores = 0;
+int MPlayerWinner = 0;
+int MPlayerCurGame = 0;
+DynamicVectorClass<FactoryClass> Factories;
+DynamicVectorClass<TriggerClass *> HouseTriggers[HOUSE_COUNT];
+LogicTrackerClass Logic;
+bool GameActive = false;
+MPlayerScoreType MPlayerScore[MAX_MULTI_NAMES];
+GameOptionsClass Options;
+SpecialClass Special;
+IPXManagerClass Ipx;
+GraphicBufferClass HiddenPage;
+unsigned char const RemapRed[256] = {0};
+unsigned char const RemapLtBlue[256] = {0};
+unsigned char const RemapGreen[256] = {0};
+unsigned char const RemapGold[256] = {0};
+unsigned char const RemapBlue[256] = {0};
+unsigned char const RemapOrange[256] = {0};
+BaseClass Base;
+MessagesClass Messages;
+DynamicVectorClass<AnimClass *> Anims;
+DynamicVectorClass<BulletClass *> Bullets;
+
+HouseTypeClass HouseTypes[HOUSE_COUNT];
+BuildingTypeClass BuildingTypes[STRUCT_COUNT];
+UnitTypeClass UnitTypes[UNIT_COUNT];
+InfantryTypeClass InfantryTypes[INFANTRY_COUNT];
+AircraftTypeClass AircraftTypes[AIRCRAFT_COUNT];
+DynamicVectorClass<TeamTypeClass *> TeamTypes;
+OverlayTypeClass OverlayTypes[OVERLAY_COUNT];
+
+SuperClass::SuperClass(int recharge, VoxType charging, VoxType ready, VoxType impatient, VoxType suspend)
+	: IsPresent(0), IsOneTime(0), IsReady(0), IsSuspended(0), OldStage(0), SuspendTime(0),
+	  VoxRecharge(VOX_NONE), VoxCharging(charging), VoxImpatient(impatient), VoxSuspend(suspend), RechargeTime(recharge) {}
+bool SuperClass::Suspend(bool on) { IsSuspended = on ? 1 : 0; return(on); }
+bool SuperClass::Enable(bool onetime, bool player, bool quiet) { (void)onetime; (void)player; (void)quiet; IsPresent = 1; return(true); }
+void SuperClass::Forced_Charge(bool player) { (void)player; }
+bool SuperClass::AI(bool player) { (void)player; return(false); }
+bool SuperClass::Remove(bool forced) { (void)forced; IsPresent = 0; return(false); }
+void SuperClass::Impatient_Click(void) const {}
+int SuperClass::Anim_Stage(void) const { return(0); }
+bool SuperClass::Discharged(bool player) { (void)player; return(false); }
+
+CreditClass::CreditClass(void) : Credits(0), Current(0), IsToRedraw(0), IsUp(0), IsAudible(0), Countdown(0) {}
+void CreditClass::Update(bool forced, bool redraw) { (void)forced; (void)redraw; }
+void CreditClass::Graphic_Logic(bool forced) { (void)forced; }
+void CreditClass::AI(bool forced, HouseClass *player_ptr, bool logic_only) { (void)forced; (void)player_ptr; (void)logic_only; }
+
+int CCINIClass::Get_Int(char const * section, char const * key, int def) { (void)section; (void)key; return(def); }
+bool CCINIClass::Get_Bool(char const * section, char const * key, bool def) { (void)section; (void)key; return(def); }
+char const * CCINIClass::Get_String(char const * section, char const * key, char const * def) { (void)section; (void)key; return(def); }
+void CCINIClass::Put_Int(char const * section, char const * key, int value) { (void)section; (void)key; (void)value; }
+void CCINIClass::Put_Bool(char const * section, char const * key, bool value) { (void)section; (void)key; (void)value; }
+void CCINIClass::Put_String(char const * section, char const * key, char const * value) { (void)section; (void)key; (void)value; }
+
+void MonoClass::Print(char const * fmt, ...) { (void)fmt; }
+
+int FacingClass::Rotation_Adjust(int rate) { (void)rate; return(0); }
+
+
+
+
+
+
+
+bool FactoryClass::Abandon(void) { IsActive = 0; return(false); }
+bool FactoryClass::Completed(void) { return(false); }
+bool FactoryClass::Has_Completed(void) { return(false); }
+bool FactoryClass::Set(TechnoTypeClass const & object, HouseClass & house) { (void)object; (void)&house; return(false); }
+bool FactoryClass::Start(void) { IsActive = 1; return(false); }
+bool FactoryClass::Suspend(void) { return(false); }
+int FactoryClass::Completion(void) { return(0); }
+TechnoClass * FactoryClass::Get_Object(void) const { return(Object); }
+int FactoryClass::Get_Special_Item(void) const { return(SpecialItem); }
+void FactoryClass::AI(void) {}
+void FactoryClass::Set(TechnoClass & object) { Object = &object; }
+int FactoryClass::Cost_Per_Tick(void) { return(0); }
+void FactoryClass::Force_Complete(void) {}
+
+void TeamClass::Remove(UnitClass * unit) { (void)unit; }
+void TeamClass::Remove(InfantryClass * infantry) { (void)infantry; }
+void TeamClass::Assign_Mission(MissionType mission, TARGET target) { (void)mission; (void)target; }
+
+bool TriggerClass::Spring(HouseClass * house) { (void)house; return(false); }
+
+bool TechnoTypeClass::Who_Can_Build_Me(HousesType house, bool must_have_frame, bool must_have_power) const { (void)house; (void)must_have_frame; (void)must_have_power; return(false); }
+
+ObjectClass * BuildingTypeClass::Create_One_Of(HouseClass * house) const { (void)house; return(0); }
+ObjectClass * UnitTypeClass::Create_One_Of(HouseClass * house) const { (void)house; return(0); }
+ObjectClass * InfantryTypeClass::Create_One_Of(HouseClass * house) const { (void)house; return(0); }
+ObjectClass * AircraftTypeClass::Create_One_Of(HouseClass * house) const { (void)house; return(0); }
+
+StructType BuildingTypeClass::From_Name(char const * name) { (void)name; return(STRUCT_NONE); }
+UnitType UnitTypeClass::From_Name(char const * name) { (void)name; return((UnitType)-1); }
+InfantryType InfantryTypeClass::From_Name(char const * name) { (void)name; return((InfantryType)-1); }
+AircraftType AircraftTypeClass::From_Name(char const * name) { (void)name; return((AircraftType)-1); }
+OverlayType OverlayTypeClass::From_Name(char const * name) { (void)name; return((OverlayType)-1); }
+HousesType HouseTypeClass::From_Name(char const * name) { (void)name; return(HOUSE_NONE); }
+
+TeamTypeClass * TeamTypeClass::As_Pointer(char *name) { (void)name; return(0); }
+TeamClass * TeamTypeClass::Create_One_Of(void) const { return(0); }
+void TeamTypeClass::Destroy_All_Of(void) const {}
+
+void UnitTrackerClass::Increment_Unit_Total(int id, int total) { (void)id; (void)total; }
+void UnitTrackerClass::Increment_Captured_Unit_Total(int id, int total) { (void)id; (void)total; }
+
+bool CellClass::Flag_Place(HousesType house) { (void)house; return(false); }
+bool CellClass::Flag_Remove(void) { return(false); }
+void CellClass::Flag_Update(void) {}
+void CellClass::Flag_Create(void) {}
+void CellClass::Flag_Destroy(void) {}
+TechnoClass * CellClass::Cell_Techno(void) const { return((TechnoClass *)OccupierPtr); }
+BuildingClass * CellClass::Cell_Building(void) const { return((BuildingClass *)OccupierPtr); }
+
+int MapClass::Add(TechnoClass * techno, CELL cell, bool head) { (void)techno; (void)cell; (void)head; return(0); }
+int MapClass::Add(TechnoClass * techno, COORDINATE coord, bool head) { (void)techno; (void)coord; (void)head; return(0); }
+bool MapClass::In_Radar(void) const { return(false); }
+bool MapClass::In_Radar(CELL cell) const { (void)cell; return(false); }
+bool MapClass::In_Radar(COORDINATE coord) const { (void)coord; return(false); }
+void MapClass::Flag_To_Redraw(bool redraw) { (void)redraw; }
+void MapClass::Recalc(void) {}
+bool MapClass::Radar_Activate(int houseid) { (void)houseid; return(false); }
+void MapClass::Set_Cursor_Shape(int shape) { (void)shape; }
+void MapClass::Set_Cursor_Pos(COORDINATE coord) { (void)coord; }
+bool MapClass::Is_Radar_Active(void) const { return(false); }
+bool MapClass::Is_Radar_Existing(void) const { return(false); }
+bool MapClass::Is_Radar_Activating(void) const { return(false); }
+void MapClass::Sell_Mode_Control(int mode) { (void)mode; }
+void MapClass::Repair_Mode_Control(int mode) { (void)mode; }
+void MapClass::Flag_Cell(CELL cell) { (void)cell; }
+COORDINATE MapClass::Nearby_Location(COORDINATE coord, bool force) { (void)force; return(coord); }
+bool MapClass::Legal_Placement(COORDINATE coord, TechnoTypeClass const * type) { (void)coord; (void)type; return(false); }
+void MapClass::Recalculate_Placement_Distances(void) {}
+
+COORDINATE Coord_Scatter(COORDINATE coord, int scatter, bool follow) { (void)scatter; (void)follow; return(coord); }
+int Distance(COORDINATE from, COORDINATE to) { (void)from; (void)to; return(0); }
+DirType Direction(COORDINATE from, COORDINATE to) { (void)from; (void)to; return((DirType)0); }
+DirType Facing_Dir(int facing) { return((DirType)facing); }
+
+void Speak(VoxType vox) { (void)vox; }
+void Sound_Effect(int sound) { (void)sound; }
+void Validate_Error(char const * name) { (void)name; }
+int IRandom(int min, int max) { (void)min; (void)max; return(0); }
+int Normalize_Delay(int delay) { return(delay); }
+unsigned Cardinal_To_Fixed(unsigned base, unsigned cardinal) { if (base == 0) return(cardinal); return((cardinal << 8) / base); }
+int Bound(int value, int low, int high) { return(value < low ? low : (value > high ? high : value)); }
+COORDINATE Nearby_Location(COORDINATE coord, bool force) { (void)force; return(coord); }
+int Explosion_Damage(COORDINATE coord, int damage, HouseClass * source, WarheadType warhead) { (void)coord; (void)damage; (void)source; (void)warhead; return(0); }
+int MPlayerID_To_ColorIndex(int id) { (void)id; return(0); }
+void Logic_Switch_Player_Context(HouseClass * house) { (void)house; }
+void On_Message(char const * text, float x, long long y) { (void)text; (void)x; (void)y; }
+void On_Ping(HouseClass const * house, COORDINATE coord) { (void)house; (void)coord; }
+void On_Defeated_Message(char const * text, float timeout) { (void)text; (void)timeout; }
+void Recalculate_Placement_Distances(void) {}
+void Sidebar_Glyphx_Add(RTTIType type, int id, HouseClass * house) { (void)type; (void)id; (void)house; }
+void Sidebar_Glyphx_Factory_Link(int factory, RTTIType type, int id, HouseClass * house) { (void)factory; (void)type; (void)id; (void)house; }
+void Sidebar_Glyphx_Abandon_Production(RTTIType type, int factory, HouseClass * house) { (void)type; (void)factory; (void)house; }
+bool Create_Air_Reinforcement(HouseClass * house, AircraftType aircraft, int strike, MissionType mission, TARGET target, TARGET dest) { (void)house; (void)aircraft; (void)strike; (void)mission; (void)target; (void)dest; return(false); }
+bool Create_Special_Reinforcement(HouseClass * house, TechnoTypeClass const * type, HouseClass * source) { (void)house; (void)type; (void)source; return(false); }
+char const * Get_SourceType(SourceType source) { (void)source; return(""); }
+SourceType Source_From_Name(char const * name) { (void)name; return((SourceType)0); }
+char const * Name_From_Source(SourceType source) { (void)source; return(""); }
+int stricmp(char const * a, char const * b) { return(strcasecmp(a, b)); }
+int WWGetPrivateProfileInt(char const * section, char const * entry, int def, char * profile) { (void)section; (void)entry; (void)profile; return(def); }
+char * WWGetPrivateProfileString(char const * section, char const * entry, char const * def, char * retbuffer, int retlen, char * profile) { (void)section; (void)entry; (void)profile; if (retbuffer && retlen > 0) { strncpy(retbuffer, def ? def : "", (size_t)retlen - 1); retbuffer[retlen - 1] = 0; } return(retbuffer); }
+bool WWWritePrivateProfileInt(char const * section, char const * entry, int value, char * profile) { (void)section; (void)entry; (void)value; (void)profile; return(true); }
+bool WWWritePrivateProfileString(char const * section, char const * entry, char const * string, char * profile) { (void)section; (void)entry; (void)string; (void)profile; return(true); }
+void Text_Print(char const * string, int x, int y) { (void)string; (void)x; (void)y; }
+
+
+
+
+
+
+void CellClass::Wall_Update(void) {}
+CellClass * CellClass::Adjacent_Cell(FacingType facing) { (void)facing; return(this); }
+void CellClass::Redraw_Objects(void) {}
+void CellClass::Recalc_Attributes(void) {}
+
+void MapClass::Add(RTTIType type, int id) { (void)type; (void)id; }
+void MapClass::Factory_Link(int factory, RTTIType type, int id) { (void)factory; (void)type; (void)id; }
+void MapClass::Abandon_Production(RTTIType type, int factory) { (void)type; (void)factory; }
+COORDINATE MapClass::Nearby_Location(CELL cell) { return(Cell_Coord(cell)); }
+bool MapClass::Passes_Proximity_Check(TechnoTypeClass const * type, HousesType house, short const * list, CELL cell) { (void)type; (void)house; (void)list; (void)cell; return(false); }
+
+
+TeamTypeClass const * TeamTypeClass::Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck) { (void)house; (void)uscan; (void)iscan; (void)alertcheck; return(0); }
+
+int GameOptionsClass::Normalize_Delay(int delay) { return(delay); }
+int IPXManagerClass::Num_Connections(void) { return(0); }
+int IPXManagerClass::Connection_ID(int index) { (void)index; return(0); }
+void IPXManagerClass::Delete_Connection(int id) { (void)id; }
+void GraphicBufferClass::Clear(void) {}
+BaseNodeClass * BaseClass::Next_Buildable(void) { return(0); }
+void MessagesClass::Add_Message(char const * message, int color, int flags, int duration, int x, int y) { (void)message; (void)color; (void)flags; (void)duration; (void)x; (void)y; }
+
+void Speak(VoxType vox, HouseClass * house, COORDINATE coord) { (void)vox; (void)house; (void)coord; }
+char const * Text_String(int string) { (void)string; return(""); }
+TechnoTypeClass const * Fetch_Techno_Type(RTTIType type, int id) { (void)type; (void)id; return(0); }
+bool Scan_Place_Object(ObjectClass * object, CELL cell) { (void)object; (void)cell; return(false); }
+void Unselect_All(void) {}
+bool Target_Legal(TARGET target) { (void)target; return(false); }
+void On_Achievement_Event(HouseClass * house, char const * event, char const * value) { (void)house; (void)event; (void)value; }
+TARGET As_Target(CELL cell) { return(Build_Target(KIND_CELL, cell)); }
+TARGET As_Target(COORDINATE coord) { return(Build_Target(KIND_CELL, Coord_Cell(coord))); }
+TechnoClass * As_Techno(TARGET target) { (void)target; return(0); }
+UnitClass * As_Unit(TARGET target) { (void)target; return(0); }
+CELL As_Cell(TARGET target) { (void)target; return(0); }
+
+
+bool TriggerClass::Spring(EventType event, HousesType house) { (void)event; (void)house; return(false); }
+bool TriggerClass::Spring(EventType event, HousesType house, int value) { (void)event; (void)house; (void)value; return(false); }
+void Speak(VoxType vox, HouseClass * house) { (void)vox; (void)house; }
+void Sound_Effect(int sound, COORDINATE coord) { (void)sound; (void)coord; }
+
+void MapClass::Set_Cursor_Shape(short const * list) { (void)list; }
+void TeamClass::Remove(AircraftClass * aircraft) { (void)aircraft; }
+void RegionClass::Adjust_Threat(int threat, bool negative) { Threat += negative ? -threat : threat; }
+bool FactoryClass::Set(int const & type, HouseClass & house) { (void)type; (void)&house; return(false); }
+
+
+// --- techno recorders (RA) ---
+bool FormMove = false;
+SpeedType FormSpeed = (SpeedType)0;
+MPHType FormMaxSpeed = (MPHType)0;
+TeamFormDataStruct TeamFormData[32];
+GraphicViewPortClass * LogicPage = 0;
+int WindowList[8][8];
+void const * LightningShapes = 0;
+bool Debug_Unshroud = false;
+bool Debug_Map = false;
+bool AllowVoice = false;
+int TargetScan = 0;
+int SpecialDialog = 0;
+int PlayingAgainstVersion = 0;
+bool NewUnitsEnabled = false;
+SelectedObjectsClass CurrentObject;
+MissionControlEntry MissionControl[64];
+ColorRemapEntry ColorRemaps[16];
+void const * DisplayClass::FadingRed = 0;
+DisplayClass * DisplayClass::Instance(void) { static DisplayClass inst; return(&inst); }
+DisplayClass * Display = 0;
+TARGET TargetClass(TechnoClass * techno) { return(techno ? techno->As_Target() : TARGET_NONE); }
+void Queue_Mission(TARGET target, MissionType mission, TARGET tarcom, TARGET destination, SpeedType speed, MPHType maxspeed) { (void)target; (void)mission; (void)tarcom; (void)destination; (void)speed; (void)maxspeed; }
+void Queue_Mission(TARGET target, MissionType mission, TARGET tarcom, TARGET destination) { (void)target; (void)mission; (void)tarcom; (void)destination; }
+void Disable_Uncompressed_Shapes(void) {}
+void Enable_Uncompressed_Shapes(void) {}
+bool Can_Enter_Cell(TechnoClass const * techno, CELL cell) { (void)techno; (void)cell; return(false); }
+AnimType Combat_Anim(int damage, WarheadType warhead, LandType land) { (void)damage; (void)warhead; (void)land; return(ANIM_NONE); }
+void Wide_Area_Damage(COORDINATE coord, int radius, int damage, TechnoClass * source, WarheadType warhead) { (void)coord; (void)radius; (void)damage; (void)source; (void)warhead; }
+void CC_Draw_Pip(int x, int y, PipEnum pip) { (void)x; (void)y; (void)pip; }
+void CC_Draw_Pip(TechnoClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags) { (void)object; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; }
+bool Percent_Chance(int percent) { (void)percent; return(false); }
+int Sim_Random_Pick(int min, int max) { (void)min; (void)max; return(0); }
+int Desired_Facing8(int x1, int y1, int x2, int y2) { (void)x1; (void)y1; (void)x2; (void)y2; return(0); }
+void Unselect_All_Players(void) {}
+bool Is_Target_Object(TARGET target) { (void)target; return(false); }
+ObjectClass * As_Object(TARGET target) { (void)target; return(0); }
+BuildingClass * As_Building(TARGET target) { (void)target; return(0); }
+InfantryClass * As_Infantry(TARGET target) { (void)target; return(0); }
+AircraftClass * As_Aircraft(TARGET target) { (void)target; return(0); }
+VesselClass * As_Vessel(TARGET target) { (void)target; return(0); }
+COORDINATE As_Coord(TARGET target) { (void)target; return(0); }
+int Dir_Facing(DirType dir) { return((int)dir); }
+int Dir_Facing(int facing) { return(facing); }
+bool Is_Target_Aircraft(TARGET target) { (void)target; return(false); }
+bool Is_Target_Cell(TARGET target) { (void)target; return(false); }
+void CC_Draw_Shape(TechnoClass const * object, char const * name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags, unsigned char * remap) { (void)object; (void)name; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; (void)remap; }
+void CC_Draw_Shape(TechnoClass const * object, char const * name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags) { (void)object; (void)name; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; }
+void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags) { (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; }
+void CC_Draw_Shape(TechnoClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags, unsigned char * remap) { (void)object; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; (void)remap; }
+void CC_Draw_Shape(TechnoClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags, void const * remap, void const * shadow, DirType rotation, int scale) { (void)object; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; (void)remap; (void)shadow; (void)rotation; (void)scale; }
+void CC_Draw_Shape(TechnoClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags, void const * remap, unsigned char shade, DirType rotation, int scale) { (void)object; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; (void)remap; (void)shade; (void)rotation; (void)scale; }
+void CC_Draw_Shape(TechnoClass const * object, char const * name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags, void const * remap, void const * shadow, DirType rotation, int scale) { (void)object; (void)name; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; (void)remap; (void)shadow; (void)rotation; (void)scale; }
+void CC_Draw_Shape(TechnoClass const * object, char const * name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, int flags, void const * remap, unsigned char shade, DirType rotation, int scale) { (void)object; (void)name; (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; (void)flags; (void)remap; (void)shade; (void)rotation; (void)scale; }
+HouseClass * HouseClass::As_Pointer(HousesType house) { (void)house; return(PlayerPtr); }
+HouseClass::operator HousesType(void) const { return(Class ? Class->House : HOUSE_NONE); }
+bool HouseClass::Is_Ally(HouseClass const * house) const { (void)house; return(false); }
+bool HouseClass::Is_Ally(TechnoClass const * techno) const { (void)techno; return(false); }
+bool HouseClass::Is_Ally(ObjectClass const * object) const { (void)object; return(false); }
+bool HouseClass::Is_Ally(HousesType house) const { (void)house; return(false); }
+long HouseClass::Available_Money(void) const { return(0); }
+void HouseClass::Spend_Money(unsigned money) { (void)money; }
+ZoneType HouseClass::Which_Zone(TechnoClass const * techno) const { (void)techno; return(ZONE_NONE); }
+void HouseClass::Tracking_Remove(TechnoClass * techno) { (void)techno; }
+void HouseClass::Tracking_Add(TechnoClass * techno) { (void)techno; }
+void const * HouseClass::Remap_Table(bool blushing, RemapType remap) const { (void)blushing; (void)remap; return(0); }
+void const * HouseClass::Remap_Table(void) const { return(0); }
+int HouseClass::Power_Fraction(void) const { return(0); }
+int HouseClass::Get_Quantity(StructType btype) const { (void)btype; return(0); }
+int HouseClass::Factory_Count(RTTIType type) const { (void)type; return(0); }
+WeaponTypeClass * WeaponTypeClass::As_Pointer(WeaponType weapon) { (void)weapon; return(0); }
+bool CCINIClass::Is_Present(char const * section) { (void)section; return(false); }
+int CCINIClass::Get_Lepton(char const * section, char const * key, int def) { (void)section; (void)key; return(def); }
+WeaponType CCINIClass::Get_WeaponType(char const * section, char const * key, WeaponType def) { (void)section; (void)key; return(def); }
+ArmorType CCINIClass::Get_ArmorType(char const * section, char const * key, ArmorType def) { (void)section; (void)key; return(def); }
+long CCINIClass::Get_Buildings(char const * section, char const * key, long def) { (void)section; (void)key; return(def); }
+long CCINIClass::Get_Owners(char const * section, char const * key, long def) { (void)section; (void)key; return(def); }
+char const * CCINIClass::Get_String(char const * section, char const * key, char const * def, char * buffer, int size) { (void)section; (void)key; if (buffer && size > 0) { strncpy(buffer, def ? def : "", (size_t)size - 1); buffer[size - 1] = 0; } return(buffer); }
+int BuildingTypeClass::Width(void) const { return(0); }
+int BuildingTypeClass::Height(void) const { return(0); }
+bool CellClass::Is_Clear_To_Move(SpeedType speed, bool zone_check, bool vehicle_check, int passable, MZoneType mzone) const { (void)speed; (void)zone_check; (void)vehicle_check; (void)passable; (void)mzone; return(false); }
+bool CellClass::Is_Clear_To_Move(SpeedType speed, bool zone_check, bool vehicle_check) const { (void)speed; (void)zone_check; (void)vehicle_check; return(false); }
+bool CellClass::Is_Clear_To_Build(SpeedType speed) const { (void)speed; return(false); }
+bool CellClass::Is_Mapped(HouseClass * house) const { (void)house; return(false); }
+bool CellClass::Is_Visible(HouseClass * house) const { (void)house; return(false); }
+void CellClass::Redraw_Objects(bool forced) { (void)forced; }
+ObjectClass * CellClass::Cell_Occupier(void) const { return(OccupierPtr); }
+void MapClass::Sight_From(CELL cell, int range, HouseClass * house, bool friendly) { (void)cell; (void)range; (void)house; (void)friendly; }
+void MapClass::AI(void) {}
+void MapClass::AI(KeyNumType input, int dummy1, int dummy2) { (void)input; (void)dummy1; (void)dummy2; }
+bool MapClass::Is_Player_Names(void) const { return(false); }
+char const * MapClass::Player_Names(int index) const { (void)index; return(""); }
+COORDINATE MapClass::Nearby_Location(CELL cell, SpeedType speed, int zone, MZoneType mzone, bool force, int locationmod) { (void)speed; (void)zone; (void)mzone; (void)force; (void)locationmod; return(Cell_Coord(cell)); }
+void RadarClass::Flag_To_Redraw(bool redraw) { (void)redraw; }
+void TeamClass::Suspend_Teams(int priority, HouseClass * house) { (void)priority; (void)house; }
+void UnitTrackerClass::Increment_Unit_Total(int id) { (void)id; }
+void UnitTrackerClass::Increment_Captured_Unit_Total(int id) { (void)id; }
+bool TriggerClass::Spring(TEventType event, ObjectClass * object) { (void)event; (void)object; return(false); }
+
+// fixed point (FIXED.CPP narrowed)
+const fixed fixed::_1_2(1, 2);
+const fixed fixed::_1_3(1, 3);
+const fixed fixed::_1_4(1, 4);
+const fixed fixed::_3_4(3, 4);
+const fixed fixed::_2_3(2, 3);
+fixed::fixed(int numerator, int denominator) { if (denominator == 0) Data.Raw = 0U; else Data.Raw = (unsigned int)(((unsigned long long)numerator * PRECISION) / denominator); }
+fixed::fixed(char const * ascii) { (void)ascii; Data.Raw = 0U; }
+int fixed::To_ASCII(char * buffer, int maxlen) const { (void)maxlen; if (buffer) buffer[0] = 0; return(0); }
+char const * fixed::As_ASCII(void) const { return(""); }
+int UnitBuildPenalty = 0;
+bool DLL_Export_Get_Input_Key_State(KeyNumType key) { (void)key; return(false); }
+AbstractTypeClass::AbstractTypeClass(RTTIType rtti, int id, int name, char const * ini) : RTTI(rtti), ID(id), FullName(name) { strncpy(IniName, ini ? ini : "", sizeof(IniName)-1); IniName[sizeof(IniName)-1] = 0; }
+
+// --- object recorders (RA) ---
+static ObjectTypeClass const * ObjectTestClassOf = 0;
+void Object_Test_SetClassOf(ObjectTypeClass const * type) { ObjectTestClassOf = type; }
+static int ObjectTestDrawItCount = 0;
+int Object_Test_DrawItCount(void) { return(ObjectTestDrawItCount); }
+void Object_Test_ResetDrawItCount(void) { ObjectTestDrawItCount = 0; }
+ObjectTypeClass const & ObjectClass::Class_Of(void) const { static ObjectTypeClass inst; return(ObjectTestClassOf ? *ObjectTestClassOf : inst); }
+void ObjectClass::Draw_It(int x, int y, WindowNumberType window) const { (void)x; (void)y; (void)window; ObjectTestDrawItCount++; }
+#ifdef CHEAT_KEYS
+void AbstractClass::Debug_Dump(MonoClass * mono) const
+{
+	mono->Set_Cursor(11, 5); mono->Printf("%08X", As_Target());
+	mono->Set_Cursor(20, 1); mono->Printf("%08X", Coord);
+	mono->Set_Cursor(29, 1); mono->Printf("%3d", Height);
+}
+#endif
+COORDINATE AbstractTypeClass::Coord_Fixup(COORDINATE coord) const { return(coord); }
+int AbstractTypeClass::Full_Name(void) const { return(FullName); }
+int AbstractTypeClass::Get_Ownable(void) const { return(HOUSEF_ALLIES | HOUSEF_SOVIET | HOUSEF_OTHERS); }
+HousesType TechnoClass::Owner(void) const { return(House.Is_Valid() && House->Class ? House->Class->House : HOUSE_NONE); }
+int TechnoClass::Risk(void) const { return(0); }
+AnimClass::AnimClass(AnimType type, COORDINATE coord) : ObjectClass(RTTI_ANIM, 0), Object(0) { (void)type; Coord = coord; }
+void AnimClass::Attach_To(ObjectClass * object) { Object = object; }
+void MapClass::Remove(ObjectClass * object, LayerType layer) { (void)object; (void)layer; }
+void MapClass::Submit(ObjectClass * object, LayerType layer) { (void)object; (void)layer; }
+void MapClass::Place_Down(CELL cell, ObjectClass * object) { (void)cell; (void)object; }
+void MapClass::Pick_Up(CELL cell, ObjectClass * object) { (void)cell; (void)object; }
+void MapClass::Detach(ObjectClass * object) { (void)object; }
+void MapClass::Overlap_Up(CELL cell, ObjectClass * object) { (void)cell; (void)object; }
+void MapClass::Overlap_Down(CELL cell, ObjectClass * object) { (void)cell; (void)object; }
+bool MapClass::Coord_To_Pixel(COORDINATE coord, int & x, int & y) const { x = (int)Coord_X(coord); y = (int)Coord_Y(coord); return(true); }
+void CellClass::Adjust_Threat(HousesType house, int threat) { (void)house; (void)threat; }
+bool HouseClass::Can_Build(ObjectTypeClass const * type, HousesType house) const { (void)type; (void)house; return(false); }
+void MonoClass::Printf(char const * fmt, ...) { (void)fmt; PrintCount++; }
+void MonoClass::Set_Cursor(int x, int y) { CursorX = x; CursorY = y; }
+void MonoClass::Text_Print(char const * text, int x, int y) { (void)text; CursorX = x; CursorY = y; PrintCount++; }
+void MonoClass::Fill_Attrib(int x, int y, int width, int height, int attrib) { (void)x; (void)y; (void)width; (void)height; FillCount++; LastAttrib = attrib; }
+void Shorten_Attached_Anims(ObjectClass * obj) { (void)obj; }
+void Detach_This_From_All(TARGET target, bool all) { (void)target; (void)all; }
+bool Is_Target_Trigger(TARGET target) { return(Target_Kind(target) == KIND_TRIGGER); }
+int Modify_Damage(int damage, WarheadType warhead, ArmorType armor, int distance) { (void)armor; (void)distance; if (!damage || warhead == WARHEAD_NONE) return(0); return(damage); }
+COORDINATE Adjacent_Cell(COORDINATE coord, FacingType dir) { (void)dir; return(coord); }
+void const * MFCD::Retrieve(char const * name) { (void)name; return(0); }
+void const * Load_Alloc_Data(RawFileClass & file) { (void)file; return(0); }

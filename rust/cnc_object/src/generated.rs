@@ -3743,8 +3743,8 @@ impl Default for UnitTrackerClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct DynamicVectorClass_BuildingClass_ptr_ {
-    Items: [*mut BuildingClass; 1024],
-    ActiveCount: i32,
+    pub Items: [*mut BuildingClass; 1024],
+    pub ActiveCount: i32,
 }
 impl DynamicVectorClass_BuildingClass_ptr_ {
     pub unsafe fn Count(this: *const Self) -> i32 {
@@ -3767,8 +3767,8 @@ impl Default for DynamicVectorClass_BuildingClass_ptr_ {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct DynamicVectorClass_AircraftClass_ptr_ {
-    Items: [*mut AircraftClass; 1024],
-    ActiveCount: i32,
+    pub Items: [*mut AircraftClass; 1024],
+    pub ActiveCount: i32,
 }
 impl DynamicVectorClass_AircraftClass_ptr_ {
     pub unsafe fn Count(this: *const Self) -> i32 {
@@ -4688,7 +4688,7 @@ pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_2(&raw mut (*this).Trigger, std::ptr::null_mut());
         (&raw mut (*this).Strength).write(255_i16);
-        (&raw mut (*this).SaveLoadPadding).write([0_u8; 8]);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
     }
 pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).IsDown).write(0_u32);
@@ -4703,7 +4703,7 @@ pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_1(&raw mut (*this).Trigger, x);
         (&raw mut (*this).Strength).write(0_i16);
-        (&raw mut (*this).SaveLoadPadding).write([0_u8; 8]);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
     }
 pub unsafe fn operator_lt(this: *const Self, object: *const ObjectClass) -> i32 {
         return (((unsafe { ObjectClass::Sort_Y(this as *mut ObjectClass) })
@@ -4740,7 +4740,7 @@ pub unsafe fn Get_Image_Data(this: *const Self) -> *const c_void {
     }
 pub unsafe fn Name(this: *const Self) -> *const c_char {
         return (unsafe {
-            AbstractTypeClass::Name(&raw const (*(unsafe { ObjectClass::Class_Of(this as *mut ObjectClass) })))
+            AbstractTypeClass::Name(&raw const (*(unsafe { ObjectClass::Class_Of(this as *mut ObjectClass) } as *const AbstractTypeClass)))
         });
     }
 pub unsafe fn Exit_Coord(this: *const Self) -> u32 {
@@ -5169,7 +5169,7 @@ pub unsafe fn Select(this: *mut Self, mut allow_mixed: bool) -> bool {
                                                 )),
                                                 i,
                                             )
-                                        }))),
+                                        }) as *const AbstractClass)),
                                     )
                                 }),
                             )
@@ -5210,7 +5210,7 @@ pub unsafe fn Render(this: *const Self, mut forced: bool) -> bool {
             || ((((forced) || ((*this).IsToDisplay != 0)) && ((*this).IsDown != 0))
                 && (!((*this).IsInLimbo != 0)))
         {
-            (*this).IsToDisplay = (false as u32);
+            (*(this as *mut ObjectClass)).IsToDisplay = (false as u32);
             if (unsafe {
                 MapClass::Coord_To_Pixel(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_84)),
@@ -5243,7 +5243,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                     &raw mut (*mono),
                     c"%08X".as_ptr(),
                     Box::new([
-                        ((unsafe { AbstractClass::As_Target(&raw const (*(*this).Next)) }) as i32)
+                        ((unsafe { AbstractClass::As_Target(&raw const (*((*this).Next as *const AbstractClass))) }) as i32)
                             .into(),
                     ]),
                 )
@@ -5378,7 +5378,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 } as i32),
             )
         });
-        (unsafe { AbstractClass::Debug_Dump((this).cast_const(), mono) });
+        (unsafe { AbstractClass::Debug_Dump(this as *const AbstractClass, mono) });
     }
 unsafe fn Mark_For_Redraw(this: *mut Self) {
         assert!(!((this).is_null()));
@@ -5416,7 +5416,7 @@ pub unsafe fn Limbo(this: *mut Self) -> bool {
                 (unsafe {
                     LogicTrackerClass::Delete(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Logic_120)),
-                        (this as *const ObjectClass),
+                        (this as *mut ObjectClass),
                     )
                 });
             }
@@ -5446,8 +5446,7 @@ pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut _a1: DirType) -> bool
                 (*this).IsInLimbo = (false as u32);
                 (*this).IsToDisplay = (false as u32);
                 (*this).Coord = (unsafe {
-                    AbstractTypeClass::Coord_Fixup(
-                        &raw const (*(unsafe { ObjectClass::Class_Of((this).cast_const()) })),
+                    AbstractTypeClass::Coord_Fixup(&raw const (*(unsafe { ObjectClass::Class_Of((this).cast_const()) } as *const AbstractTypeClass)),
                         coord,
                     )
                 });
@@ -5830,7 +5829,7 @@ pub unsafe fn Set_Selected_By_Player(this: *mut Self, mut player: *mut HouseClas
             player = (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_86));
         }
         let mut house: HousesType = (*(*player).Class).House;
-        if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsLeader != 0) {
+        if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) } as *const TechnoTypeClass)).IsLeader != 0) {
             (unsafe {
                 SelectedObjectsClass::Add_Head(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut CurrentObject_80)),
@@ -6007,7 +6006,7 @@ pub unsafe fn Health_Ratio(this: *const Self, __return: *mut fixed) {
     }
 pub unsafe fn Full_Name(this: *const Self) -> i32 {
         return (unsafe {
-            AbstractTypeClass::Full_Name(&raw const (*(unsafe { ObjectClass::Class_Of(this as *mut ObjectClass) })))
+            AbstractTypeClass::Full_Name(&raw const (*(unsafe { ObjectClass::Class_Of(this as *mut ObjectClass) } as *const AbstractTypeClass)))
         });
     }
 }

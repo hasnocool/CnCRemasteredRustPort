@@ -1,5 +1,85 @@
 use std::ffi::{c_char, c_void};
 
+pub static mut Frame_69: std::cell::LazyCell<i64> =
+    std::cell::LazyCell::new(|| 0);
+pub static mut LastTheater_3: std::cell::LazyCell<TheaterType> =
+    std::cell::LazyCell::new(|| TheaterType_THEATER_TEMPERATE);
+pub static mut Debug_Map_60: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| false);
+pub static mut Debug_Icon_61: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| false);
+pub static mut Debug_Threat_62: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| false);
+pub static mut TimeQuake_63: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| false);
+pub static mut FontXSpacing_64: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| 0);
+pub static mut IsTheaterShape_65: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| false);
+pub static mut CellCount_66: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| 0);
+pub static mut LogicPage_84: std::cell::LazyCell<*mut GraphicBufferClass> =
+    std::cell::LazyCell::new(|| std::ptr::null_mut());
+pub static mut WindowList_85: std::cell::LazyCell<[[i32; 8]; 8]> =
+    std::cell::LazyCell::new(|| [[0; 8]; 8]);
+pub static mut UnitShadow_96: std::cell::LazyCell<*const c_void> =
+    std::cell::LazyCell::new(|| std::ptr::null());
+pub static mut TransIconset_97: std::cell::LazyCell<*const c_void> =
+    std::cell::LazyCell::new(|| std::ptr::null());
+pub static mut Layer_98: std::cell::LazyCell<[DisplayClass_LayerRecorder; 8]> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut ColorRemaps_100: std::cell::LazyCell<[RemapControlType; 11]> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut GreyScheme_101: std::cell::LazyCell<RemapControlType> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut StoppingCoordAbs_114: std::cell::LazyCell<[u32; 5]> =
+    std::cell::LazyCell::new(|| [0x00800080, 0x00400040, 0x004000C0, 0x00C00040, 0x00C000C0]);
+pub static mut Ground_134: std::cell::LazyCell<GroundTypeRecorder> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut MPSuperWeaponDisable_137: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| false);
+pub static mut CrateShares_142: std::cell::LazyCell<[i32; 18]> =
+    std::cell::LazyCell::new(|| [0; 18]);
+pub static mut CrateData_143: std::cell::LazyCell<[i32; 18]> =
+    std::cell::LazyCell::new(|| [0; 18]);
+pub static mut CrateAnims_144: std::cell::LazyCell<[AnimType; 18]> =
+    std::cell::LazyCell::new(|| [AnimType_ANIM_NONE; 18]);
+pub static mut ChronalVortex_146: std::cell::LazyCell<ChronalVortexClass> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut GroundColor_147: std::cell::LazyCell<[i32; 9]> =
+    std::cell::LazyCell::new(|| [0; 9]);
+pub static mut SnowColor_148: std::cell::LazyCell<[i32; 9]> =
+    std::cell::LazyCell::new(|| [0; 9]);
+pub static mut Score_153: std::cell::LazyCell<ScoreClass> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut Map_156: std::cell::LazyCell<MapClass> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut Houses_157: std::cell::LazyCell<DynamicVectorClass_HouseClass_ptr_> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut PlayerPtr_158: std::cell::LazyCell<*mut HouseClass> =
+    std::cell::LazyCell::new(|| std::ptr::null_mut());
+pub static mut ScenarioInit_160: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| 0);
+pub static mut Rule_161: std::cell::LazyCell<RulesClass> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut Session_162: std::cell::LazyCell<SessionClass> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut Logic_192: std::cell::LazyCell<DynamicVectorClass_ObjectClass_ptr_> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut Anims_207: std::cell::LazyCell<DynamicVectorClass_AnimClass_ptr_> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut HouseTypes_209: std::cell::LazyCell<[HouseTypeClass; 20]> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut BuildingTypes_210: std::cell::LazyCell<[BuildingTypeClass; 87]> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut UnitTypes_211: std::cell::LazyCell<TFixedIHeapClass_UnitTypeClass_> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut InfantryTypes_212: std::cell::LazyCell<TFixedIHeapClass_InfantryTypeClass_> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut AircraftTypes_213: std::cell::LazyCell<[AircraftTypeClass; 7]> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut OverlayTypes_215: std::cell::LazyCell<[OverlayTypeClass; 25]> =
+    std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub unsafe fn swap_0(value1: *mut *mut ObjectClass, value2: *mut *mut ObjectClass) {
     let mut temp: *mut ObjectClass = (*value1);
     (*value1) = (*value2);
@@ -4578,7 +4658,7 @@ impl ObjectTypeClass {
         if (((*this).GraphicName[(0) as usize] as i32) != (('\0' as c_char) as i32)) {
             return ((*this).GraphicName).as_ptr();
         }
-        return (unsafe { AbstractTypeClass::Name(this) });
+        return (unsafe { AbstractTypeClass::Name(this as *const AbstractTypeClass) });
     }
 }
 impl Default for ObjectTypeClass {
@@ -7223,7 +7303,7 @@ pub unsafe fn Cell_Find_Object(this: *const Self, mut rtti: RTTIType) -> *mut Ob
         assert!(((rtti as i32) != (RTTIType_RTTI_NONE as i32)));
         let mut object: *mut ObjectClass = (unsafe { CellClass::Cell_Occupier(this) });
         'loop_: while (!((object).is_null())) && ((*object).IsActive != 0) {
-            if (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32)
+            if (((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32)
                 == (rtti as i32))
             {
                 return (object);
@@ -7258,11 +7338,11 @@ pub unsafe fn Cell_Object(this: *const Self, mut x: i32, mut y: i32) -> *mut Obj
         if !(ptr).is_null() {
             return (ptr);
         }
-        ptr = (unsafe { CellClass::Cell_Techno(this, x, y) });
+        ptr = (unsafe { CellClass::Cell_Techno(this, x, y) }) as *mut ObjectClass;
         if !(ptr).is_null() {
             return (ptr);
         }
-        ptr = (unsafe { CellClass::Cell_Terrain(this) });
+        ptr = (unsafe { CellClass::Cell_Terrain(this) }) as *mut ObjectClass;
         if !(ptr).is_null() {
             return (ptr);
         }
@@ -7396,7 +7476,7 @@ pub unsafe fn Is_Clear_To_Build(this: *const Self, mut loco: SpeedType) -> bool 
                             ((unsafe { CellClass::Land_Type(this) }) as i32),
                         )
                     }))
-                    .Cost[(loco) as usize)) == ((*(mut _rvalue)))
+                    .Cost[(loco) as usize] == _rvalue)
             }) {
                 return (false);
             }
@@ -7447,7 +7527,7 @@ pub unsafe fn Occupy_Down(this: *mut Self, mut object: *mut ObjectClass) {
         if (object).is_null() {
             return;
         }
-        if (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32)
+        if (((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32)
             == (RTTIType_RTTI_BUILDING as i32))
             && (!(unsafe { CellClass::Cell_Occupier((this).cast_const()) }).is_null())
         {
@@ -7455,7 +7535,7 @@ pub unsafe fn Occupy_Down(this: *mut Self, mut object: *mut ObjectClass) {
             'loop_: while !(((*optr).Next).is_null()) {
                 assert!(((optr) != (object)));
                 assert!(
-                    (((unsafe { AbstractClass::What_Am_I(&raw const (*optr),) }) as i32)
+                    (((unsafe { AbstractClass::What_Am_I(&raw const (*(optr as *const AbstractClass)),) }) as i32)
                         != (RTTIType_RTTI_BUILDING as i32))
                 );
                 optr = (*optr).Next;
@@ -7512,7 +7592,7 @@ pub unsafe fn Occupy_Down(this: *mut Self, mut object: *mut ObjectClass) {
             }
         }
         'switch: {
-            match { ((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32) } {
+            match { ((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32) } {
                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
                     (*this).Flag.Occupy.Building = (true as u32);
                     break 'switch;
@@ -7566,7 +7646,7 @@ pub unsafe fn Occupy_Up(this: *mut Self, mut object: *mut ObjectClass) {
             )
         });
         'switch: {
-            match { ((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32) } {
+            match { ((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32) } {
                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
                     (*this).Flag.Occupy.Building = (false as u32);
                     break 'switch;
@@ -7615,7 +7695,7 @@ pub unsafe fn Overlap_Down(this: *mut Self, mut object: *mut ObjectClass) {
             index.postfix_inc();
         }
         if (!(!(ptr).is_null()))
-            && (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32)
+            && (((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32)
                 == (RTTIType_RTTI_BUILDING as i32))
         {
             index = 0;
@@ -7628,7 +7708,7 @@ pub unsafe fn Overlap_Down(this: *mut Self, mut object: *mut ObjectClass) {
                         match {
                             ((unsafe {
                                 AbstractClass::What_Am_I(
-                                    &raw const (*(*this).Overlapper[(index) as usize]),
+                                    &raw const (*((*this).Overlapper[(index) as usize] as *const AbstractClass)),
                                 )
                             }) as i32)
                         } {
@@ -7898,10 +7978,7 @@ pub unsafe fn Draw_It(this: *const Self, mut x: i32, mut y: i32, mut objects: bo
                     {
                         if (((unsafe {
                             AbstractClass::What_Am_I(
-                                &raw const (*(*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut Map_156,
-                                ))
-                                .PendingObjectPtr),
+                                &raw const (*((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)).PendingObjectPtr as *const AbstractClass)),
                             )
                         }) as i32)
                             == (RTTIType_RTTI_BUILDING as i32))
@@ -8553,7 +8630,7 @@ pub unsafe fn Closest_Free_Spot(this: *const Self, mut coord: u32, mut any: bool
         let mut spot_index: i32 = (unsafe { CellClass::Spot_Index(coord) });
         coord = (unsafe { Coord_Whole_112(coord) });
         if (!(any)) && (((*this).Flag.Occupy.Vehicle != 0) || ((*this).Flag.Occupy.Monolith != 0)) {
-            return ((Default::default()) as u32);
+            return (0_u32);
         }
         if (any) || (unsafe { CellClass::Is_Spot_Free(this, spot_index) }) {
             return (unsafe {
@@ -8912,7 +8989,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                         }
                         __v if __v == (CrateType_CRATE_SPEED as i32) => {
                             if (unsafe { fixed::operator_ne_39(&raw const (*object).SpeedBias, 1) })
-                                || (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) })
+                                || (((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) })
                                     as i32)
                                     == (RTTIType_RTTI_AIRCRAFT as i32))
                             {
@@ -8924,7 +9001,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                             if (unsafe {
                                 fixed::operator_ne_39(&raw const (*object).FirepowerBias, 1)
                             }) || (!(unsafe {
-                                TechnoClass::Is_Weapon_Equipped(&raw const (*object))
+                                TechnoClass::Is_Weapon_Equipped(&raw const (*(object as *const TechnoClass)))
                             })) {
                                 powerup = CrateType_CRATE_MONEY;
                             }
@@ -9446,8 +9523,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                     as *mut UnitClass);
                                 if !((goodie_unit).is_null()) {
                                     if (unsafe {
-                                        FootClass::Unlimbo(
-                                            &raw mut (*goodie_unit),
+                                        FootClass::Unlimbo(&raw mut (*(goodie_unit as *mut FootClass)),
                                             (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
                                             DirType_DIR_N,
                                         )
@@ -9471,8 +9547,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                         )
                                     });
                                     if (unsafe {
-                                        FootClass::Unlimbo(
-                                            &raw mut (*goodie_unit),
+                                        FootClass::Unlimbo(&raw mut (*(goodie_unit as *mut FootClass)),
                                             (unsafe { Cell_Coord_219(cell) }),
                                             DirType_DIR_N,
                                         )
@@ -9485,7 +9560,40 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                             ::std::mem::drop(Box::from_raw(__p))
                                         }
                                     };
-                                    crate::goto!('crate_money);
+                                    
+                        if ((force_money) > (0)) {
+                            (unsafe {
+                                HouseClass::Refund_Money(
+                                    &raw mut (*(unsafe {
+                                        CCPtr_HouseClass_::operator_arrow(
+                                            &raw const (*object).House,
+                                        )
+                                    })),
+                                    (force_money as u32),
+                                )
+                            });
+                        } else {
+                            (unsafe {
+                                HouseClass::Refund_Money(
+                                    &raw mut (*(unsafe {
+                                        CCPtr_HouseClass_::operator_arrow(
+                                            &raw const (*object).House,
+                                        )
+                                    })),
+                                    ((unsafe {
+                                        let _low: i32 = (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut CrateData_143,
+                                        ))[(powerup) as usize];
+                                        let _high: i32 = (((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut CrateData_143,
+                                        ))[(powerup) as usize])
+                                            + (900));
+                                        Random_Pick_225(_low, _high)
+                                    }) as u32),
+                                )
+                            });
+                        };
+                        break 'switch;
                                 }
                             }
                         }
@@ -9531,7 +9639,40 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                         )
                                     }) {
                                         if ((index) == (0)) {
-                                            crate::goto!('crate_money);
+                                            
+                        if ((force_money) > (0)) {
+                            (unsafe {
+                                HouseClass::Refund_Money(
+                                    &raw mut (*(unsafe {
+                                        CCPtr_HouseClass_::operator_arrow(
+                                            &raw const (*object).House,
+                                        )
+                                    })),
+                                    (force_money as u32),
+                                )
+                            });
+                        } else {
+                            (unsafe {
+                                HouseClass::Refund_Money(
+                                    &raw mut (*(unsafe {
+                                        CCPtr_HouseClass_::operator_arrow(
+                                            &raw const (*object).House,
+                                        )
+                                    })),
+                                    ((unsafe {
+                                        let _low: i32 = (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut CrateData_143,
+                                        ))[(powerup) as usize];
+                                        let _high: i32 = (((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut CrateData_143,
+                                        ))[(powerup) as usize])
+                                            + (900));
+                                        Random_Pick_225(_low, _high)
+                                    }) as u32),
+                                )
+                            });
+                        };
+                        break 'switch;
                                         }
                                     }
                                 }
@@ -9717,7 +9858,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                         coord = (unsafe {
                             Coord_Mid_152(
                                 (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
-                                (unsafe { ObjectClass::Center_Coord(&raw const (*object)) }),
+                                (unsafe { ObjectClass::Center_Coord(&raw const (*(object as *const ObjectClass))) }),
                             )
                         });
                         {
@@ -9808,7 +9949,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                             (unsafe {
                                 Sound_Effect_227(
                                     VocType_VOC_HEAL,
-                                    (unsafe { ObjectClass::Center_Coord(&raw const (*object)) }),
+                                    (unsafe { ObjectClass::Center_Coord(&raw const (*(object as *const ObjectClass))) }),
                                     1,
                                     HousesType_HOUSE_NONE,
                                 )
@@ -9836,7 +9977,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                     }));
                                     if ((!(obj).is_null())
                                         && (unsafe {
-                                            ObjectClass::Is_Techno(&raw const (*object))
+                                            ObjectClass::Is_Techno(&raw const (*(object as *const ObjectClass)))
                                         }))
                                         && (((*(*(unsafe {
                                             CCPtr_HouseClass_::operator_arrow(
@@ -10066,7 +10207,7 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                             )
                                         }))
                                         && (((unsafe {
-                                            AbstractClass::What_Am_I(&raw const (*obj))
+                                            AbstractClass::What_Am_I(&raw const (*(obj as *const AbstractClass)))
                                         }) as i32)
                                             != (RTTIType_RTTI_AIRCRAFT as i32))
                                     {
@@ -10291,14 +10432,13 @@ pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool 
                                 ChronalVortexClass::Set_Target(
                                     &raw mut (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut ChronalVortex_146,
-                                    )),
-                                    object,
+                                    )),object as *mut ObjectClass,
                                 )
                             });
                             (unsafe {
                                 Sound_Effect_227(
                                     VocType_VOC_TESLA_ZAP,
-                                    (unsafe { ObjectClass::Center_Coord(&raw const (*object)) }),
+                                    (unsafe { ObjectClass::Center_Coord(&raw const (*(object as *const ObjectClass))) }),
                                     1,
                                     HousesType_HOUSE_NONE,
                                 )
