@@ -1,0 +1,198 @@
+extern crate libc;
+use libc::*;
+extern crate libcc2rs;
+use libcc2rs::*;
+use std::collections::BTreeMap;
+use std::io::{Read, Seek, Write};
+use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
+use std::rc::Rc;
+pub static mut Common_0: std::cell::LazyCell<[libc::c_char; 16]> =
+    std::cell::LazyCell::new(|| unsafe {
+        [
+            (' ' as libc::c_char),
+            ('e' as libc::c_char),
+            ('t' as libc::c_char),
+            ('a' as libc::c_char),
+            ('i' as libc::c_char),
+            ('n' as libc::c_char),
+            ('o' as libc::c_char),
+            ('s' as libc::c_char),
+            ('r' as libc::c_char),
+            ('l' as libc::c_char),
+            ('h' as libc::c_char),
+            ('c' as libc::c_char),
+            ('d' as libc::c_char),
+            ('u' as libc::c_char),
+            ('p' as libc::c_char),
+            ('m' as libc::c_char),
+        ]
+    });
+pub static mut Dipthong_1: std::cell::LazyCell<[[libc::c_char; 8]; 16]> =
+    std::cell::LazyCell::new(|| unsafe {
+        [
+            [
+                ('t' as libc::c_char),
+                ('a' as libc::c_char),
+                ('s' as libc::c_char),
+                ('i' as libc::c_char),
+                ('o' as libc::c_char),
+                (' ' as libc::c_char),
+                ('w' as libc::c_char),
+                ('b' as libc::c_char),
+            ],
+            [
+                (' ' as libc::c_char),
+                ('r' as libc::c_char),
+                ('n' as libc::c_char),
+                ('s' as libc::c_char),
+                ('d' as libc::c_char),
+                ('a' as libc::c_char),
+                ('l' as libc::c_char),
+                ('m' as libc::c_char),
+            ],
+            [
+                ('h' as libc::c_char),
+                (' ' as libc::c_char),
+                ('i' as libc::c_char),
+                ('e' as libc::c_char),
+                ('o' as libc::c_char),
+                ('r' as libc::c_char),
+                ('a' as libc::c_char),
+                ('s' as libc::c_char),
+            ],
+            [
+                ('n' as libc::c_char),
+                ('r' as libc::c_char),
+                ('t' as libc::c_char),
+                ('l' as libc::c_char),
+                ('c' as libc::c_char),
+                (' ' as libc::c_char),
+                ('s' as libc::c_char),
+                ('y' as libc::c_char),
+            ],
+            [
+                ('n' as libc::c_char),
+                ('s' as libc::c_char),
+                ('t' as libc::c_char),
+                ('c' as libc::c_char),
+                ('l' as libc::c_char),
+                ('o' as libc::c_char),
+                ('e' as libc::c_char),
+                ('r' as libc::c_char),
+            ],
+            [
+                (' ' as libc::c_char),
+                ('d' as libc::c_char),
+                ('t' as libc::c_char),
+                ('g' as libc::c_char),
+                ('e' as libc::c_char),
+                ('s' as libc::c_char),
+                ('i' as libc::c_char),
+                ('o' as libc::c_char),
+            ],
+            [
+                ('n' as libc::c_char),
+                ('r' as libc::c_char),
+                (' ' as libc::c_char),
+                ('u' as libc::c_char),
+                ('f' as libc::c_char),
+                ('m' as libc::c_char),
+                ('s' as libc::c_char),
+                ('w' as libc::c_char),
+            ],
+            [
+                (' ' as libc::c_char),
+                ('t' as libc::c_char),
+                ('e' as libc::c_char),
+                ('p' as libc::c_char),
+                ('.' as libc::c_char),
+                ('i' as libc::c_char),
+                ('c' as libc::c_char),
+                ('a' as libc::c_char),
+            ],
+            [
+                ('e' as libc::c_char),
+                (' ' as libc::c_char),
+                ('o' as libc::c_char),
+                ('i' as libc::c_char),
+                ('a' as libc::c_char),
+                ('d' as libc::c_char),
+                ('u' as libc::c_char),
+                ('r' as libc::c_char),
+            ],
+            [
+                (' ' as libc::c_char),
+                ('l' as libc::c_char),
+                ('a' as libc::c_char),
+                ('e' as libc::c_char),
+                ('i' as libc::c_char),
+                ('y' as libc::c_char),
+                ('o' as libc::c_char),
+                ('d' as libc::c_char),
+            ],
+            [
+                ('e' as libc::c_char),
+                ('i' as libc::c_char),
+                ('a' as libc::c_char),
+                (' ' as libc::c_char),
+                ('o' as libc::c_char),
+                ('t' as libc::c_char),
+                ('r' as libc::c_char),
+                ('u' as libc::c_char),
+            ],
+            [
+                ('e' as libc::c_char),
+                ('t' as libc::c_char),
+                ('o' as libc::c_char),
+                ('a' as libc::c_char),
+                ('k' as libc::c_char),
+                ('h' as libc::c_char),
+                ('l' as libc::c_char),
+                ('r' as libc::c_char),
+            ],
+            [
+                (' ' as libc::c_char),
+                ('e' as libc::c_char),
+                ('i' as libc::c_char),
+                ('u' as libc::c_char),
+                (',' as libc::c_char),
+                ('.' as libc::c_char),
+                ('o' as libc::c_char),
+                ('a' as libc::c_char),
+            ],
+            [
+                ('n' as libc::c_char),
+                ('s' as libc::c_char),
+                ('r' as libc::c_char),
+                ('c' as libc::c_char),
+                ('t' as libc::c_char),
+                ('l' as libc::c_char),
+                ('a' as libc::c_char),
+                ('i' as libc::c_char),
+            ],
+            [
+                ('l' as libc::c_char),
+                ('e' as libc::c_char),
+                ('o' as libc::c_char),
+                ('i' as libc::c_char),
+                ('r' as libc::c_char),
+                ('a' as libc::c_char),
+                ('t' as libc::c_char),
+                ('p' as libc::c_char),
+            ],
+            [
+                ('e' as libc::c_char),
+                ('a' as libc::c_char),
+                ('o' as libc::c_char),
+                ('i' as libc::c_char),
+                ('p' as libc::c_char),
+                (' ' as libc::c_char),
+                ('b' as libc::c_char),
+                ('m' as libc::c_char),
+            ],
+        ]
+    });
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const Common_0);
+    std::cell::LazyCell::force(&*&raw const Dipthong_1);
+}

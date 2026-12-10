@@ -1,0 +1,84 @@
+// Closure REDALERT/WIN32LIB/TIMERINI.CPP needs, narrowed to the reached slice
+// with shipped spellings (TIMER.H TimerClass/CountDownTimerClass/
+// WinTimerClass, WWSTD.H WW_ERROR). TimerClass/CountDownTimerClass are
+// recorder stubs in timerinistub.cpp (identical semantics in the generated
+// stub TU); the mmsystem functions are recorders there too (see mmsystem.h).
+// CNC_TIMERINI_W32_* controls drive both sides identically.
+#ifndef TIMERINI_W32_H
+#define TIMERINI_W32_H
+#include <windows.h>
+#include <mmsystem.h>
+typedef void VOID;
+#ifndef TRUE
+#define TRUE 1
+#endif
+#ifndef FALSE
+#define FALSE 0
+#endif
+#define WW_ERROR -1
+
+DWORD GetLastError(void);
+void OutputDebugString(char const *str);
+
+typedef enum BaseTimerEnum {
+	BT_SYSTEM,
+	BT_USER
+} BaseTimerEnum;
+
+class TimerClass {
+	public:
+		TimerClass(BaseTimerEnum timer = BT_SYSTEM, BOOL start = FALSE);
+		~TimerClass(void) {}
+		long Start(void);
+		long Time(void);
+		long Started;
+		long Accumulated;
+		BaseTimerEnum TickType;
+};
+
+class CountDownTimerClass {
+	public:
+		CountDownTimerClass(BaseTimerEnum timer = BT_SYSTEM, int on = FALSE);
+		~CountDownTimerClass(void) {}
+		long DelayTime;
+		TimerClass Base;
+};
+
+class WinTimerClass {
+	public:
+		WinTimerClass(UINT freq = 60, BOOL partial = 0);
+		~WinTimerClass();
+		void Update_Tick_Count(void);
+		unsigned Get_System_Tick_Count(void);
+		unsigned Get_User_Tick_Count(void);
+		unsigned TimerHandle;
+		unsigned Frequency;
+		unsigned TrueRate;
+		unsigned SysTicks;
+		unsigned UserTicks;
+		unsigned UserRate;
+};
+extern WinTimerClass *WindowsTimer;
+extern BOOL TimerSystemOn;
+extern TimerClass TickCount;
+extern CountDownTimerClass CountDown;
+extern HANDLE TimerThreadHandle;
+extern int InTimerCallback;
+
+void CNC_TIMERINI_W32_Reset(void);
+int CNC_TIMERINI_W32_BeginCalls(void);
+unsigned CNC_TIMERINI_W32_BeginPeriod(void);
+int CNC_TIMERINI_W32_EndCalls(void);
+unsigned CNC_TIMERINI_W32_EndPeriod(void);
+int CNC_TIMERINI_W32_SetCalls(void);
+unsigned CNC_TIMERINI_W32_SetDelay(void);
+unsigned CNC_TIMERINI_W32_SetResolution(void);
+unsigned CNC_TIMERINI_W32_SetEvent(void);
+int CNC_TIMERINI_W32_KillCalls(void);
+unsigned CNC_TIMERINI_W32_KillId(void);
+void CNC_TIMERINI_W32_SetNextTimerId(unsigned value);
+void CNC_TIMERINI_W32_SetLastError(unsigned long value);
+int CNC_TIMERINI_W32_StartCalls(void);
+void CNC_TIMERINI_W32_DebugString(char *buf, int cap);
+
+#endif
