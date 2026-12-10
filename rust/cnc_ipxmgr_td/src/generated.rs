@@ -1307,8 +1307,8 @@ pub unsafe fn Delete_Connection(this: *mut Self, mut id: i32) -> bool {
                         }
                     };
                     j = i;
-                    'loop_: while ((j) < (((*this).NumConnections) - (1))) {
-                        'for_body: {
+                    'loop__2: while ((j) < (((*this).NumConnections) - (1))) {
+                        'for_body_2: {
                             (*this).Connection[(j) as usize] =
                                 (*this).Connection[((j) + (1)) as usize];
                         }
@@ -1590,7 +1590,7 @@ pub unsafe fn Service(this: *mut Self) -> i32 {
                 } else {
                     if (((*packet).MagicNumber as i32) == ((*this).ProductID as i32)) {
                         i = 0;
-                        'loop_: while ((i) < ((*this).NumConnections)) {
+                        'loop__3: while ((i) < ((*this).NumConnections)) {
                             'for_body: {
                                 if ((unsafe {
                                     IPXAddressClass::operator_eq(
@@ -1609,7 +1609,7 @@ pub unsafe fn Service(this: *mut Self) -> i32 {
                                     {
                                         (*this).ReceiveOverflows.postfix_inc();
                                     }
-                                    break 'loop_;
+                                    break 'loop__3;
                                 }
                             }
                             i.postfix_inc();
@@ -1653,7 +1653,7 @@ pub unsafe fn Service(this: *mut Self) -> i32 {
                 } else {
                     if (((*packet).MagicNumber as i32) == ((*this).ProductID as i32)) {
                         i = 0;
-                        'loop_: while ((i) < ((*this).NumConnections)) {
+                        'loop__4: while ((i) < ((*this).NumConnections)) {
                             'for_body: {
                                 if ((unsafe {
                                     IPXAddressClass::operator_eq(
@@ -1672,7 +1672,7 @@ pub unsafe fn Service(this: *mut Self) -> i32 {
                                     {
                                         (*this).ReceiveOverflows.postfix_inc();
                                     }
-                                    break 'loop_;
+                                    break 'loop__4;
                                 }
                             }
                             i.postfix_inc();
@@ -1879,14 +1879,14 @@ pub unsafe fn Oldest_Send(this: *mut Self) -> *mut c_void {
             'for_body: {
                 send_entry = std::ptr::null_mut();
                 j = 0;
-                'loop_: while ((j)
+                'loop__5: while ((j)
                     < (unsafe {
                         CommBufferClass::Num_Send(
                             &raw mut (*(*(*this).Connection[(i) as usize]).Queue),
                         )
                     }))
                 {
-                    'for_body: {
+                    'for_body_3: {
                         send_entry = (unsafe {
                             CommBufferClass::Get_Send(
                                 &raw mut (*(*(*this).Connection[(i) as usize]).Queue),
@@ -1899,7 +1899,7 @@ pub unsafe fn Oldest_Send(this: *mut Self) -> *mut c_void {
                                 == (ConnectionClass_ConnectionEnum_PACKET_DATA_ACK as i32))
                                 && (((*send_entry).IsACK) == (0_u32))
                             {
-                                break 'loop_;
+                                break 'loop__5;
                             } else {
                                 send_entry = std::ptr::null_mut();
                             }

@@ -179,7 +179,7 @@ pub unsafe fn Delay(mut duration: i32) {
     TimerClass::construct(&raw mut timer, BaseTimerEnum_BT_SYSTEM, 1);
     'loop_: while (duration.postfix_dec() != 0) {
         count = (((unsafe { TimerClass::Time(&raw mut timer) }) + (1_i64)) as u64);
-        'loop_: while ((count) >= (((unsafe { TimerClass::Time(&raw mut timer) }) as u32) as u64)) {
+        'loop__2: while ((count) >= (((unsafe { TimerClass::Time(&raw mut timer) }) as u32) as u64)) {
         }
     }
 }

@@ -814,7 +814,7 @@ pub unsafe fn Manage(this: *mut Self) -> i32 {
                 (*this).MessageList =
                     ((unsafe { GadgetClass::Remove((&raw mut (*txtlabel)) as *mut GadgetClass) }) as *mut TextLabelClass);
                 i = 0;
-                'loop_: while ((i) < (14)) {
+                'loop__2: while ((i) < (14)) {
                     'for_body: {
                         if (((*txtlabel).Text)
                             == ((*this).MessageBuffers[(i) as usize].as_mut_ptr()))

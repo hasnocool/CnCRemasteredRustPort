@@ -1380,6 +1380,24 @@ def join_pub_item(text: str) -> str:
         text,
     )
 
+def uniqueify_shadowed_labels(text: str) -> str:
+    """Final pass: rename shadowed loop/block labels to unique names.
+
+    cpp2rust reuses `'loop_`/`'for_body`/`'switch` for every nested construct,
+    so inner declarations shadow outer ones. `tools/fix_label_shadows.py`
+    holds the scope-aware implementation (brace-stack binding of
+    break/continue/goto! references); load it from this directory so the
+    standalone fixer and this pipeline can never drift apart.
+    """
+    import importlib.util
+
+    path = Path(__file__).with_name("fix_label_shadows.py")
+    spec = importlib.util.spec_from_file_location("fix_label_shadows", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    new_text, _stats = module.uniqueify_labels(text)
+    return new_text
+
 
 def normalize(text: str) -> str:
     text = PRELUDE_RE.sub("", text, count=1)
@@ -1418,6 +1436,8 @@ def normalize(text: str) -> str:
     text = strip_runtime_macros(text)
     text = strip_libc_calls(text)
     text = re.sub(r"<[^<>]+>::zero_init\(\)", "std::mem::zeroed()", text)
+    # Final pass: unique-ify shadowed labels (see uniqueify_shadowed_labels).
+    text = uniqueify_shadowed_labels(text)
 
     # Only import the FFI aliases the module actually uses.
     imports = [name for name in ("c_char", "c_void") if re.search(rf"\b{name}\b", text)]

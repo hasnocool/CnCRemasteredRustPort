@@ -1037,12 +1037,12 @@ pub unsafe fn WWGetPrivateProfileString_42(
         'loop_: while ((*p) != 0) {
             let mut line: *const c_char = (unsafe { skip_spaces_40(p) });
             let mut eol: *const c_char = p;
-            'loop_: while ((*eol) != 0) && (((*eol) as i32) != (('\n' as c_char) as i32)) {
+            'loop__2: while ((*eol) != 0) && (((*eol) as i32) != (('\n' as c_char) as i32)) {
                 eol.postfix_inc();
             }
             if ((line) < (eol)) && (((*line) as i32) == (('[' as c_char) as i32)) {
                 let mut close: *const c_char = line.offset((1) as isize);
-                'loop_: while ((close) < (eol))
+                'loop__3: while ((close) < (eol))
                     && (((*close) as i32) != ((']' as c_char) as i32))
                 {
                     close.postfix_inc();
@@ -1056,12 +1056,12 @@ pub unsafe fn WWGetPrivateProfileString_42(
                 });
             } else if (in_section != 0) && ((line) < (eol)) {
                 let mut eq: *const c_char = line;
-                'loop_: while ((eq) < (eol)) && (((*eq) as i32) != (('=' as c_char) as i32)) {
+                'loop__4: while ((eq) < (eol)) && (((*eq) as i32) != (('=' as c_char) as i32)) {
                     eq.postfix_inc();
                 }
                 if ((eq) < (eol)) {
                     let mut name_end: *const c_char = eq;
-                    'loop_: while ((name_end) > (line))
+                    'loop__5: while ((name_end) > (line))
                         && ((((*name_end.offset((-1_i32) as isize)) as i32)
                             == ((' ' as c_char) as i32))
                             || (((*name_end.offset((-1_i32) as isize)) as i32)
@@ -1080,12 +1080,12 @@ pub unsafe fn WWGetPrivateProfileString_42(
                         let mut value: *const c_char =
                             (unsafe { skip_spaces_40(eq.offset((1) as isize)) });
                         let mut value_end: *const c_char = value;
-                        'loop_: while ((value_end) < (eol))
+                        'loop__6: while ((value_end) < (eol))
                             && (((*value_end) as i32) != (('\r' as c_char) as i32))
                         {
                             value_end.postfix_inc();
                         }
-                        'loop_: while ((value_end) > (value))
+                        'loop__7: while ((value_end) > (value))
                             && ((((*value_end.offset((-1_i32) as isize)) as i32)
                                 == ((' ' as c_char) as i32))
                                 || (((*value_end.offset((-1_i32) as isize)) as i32)

@@ -1869,7 +1869,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                     Pipe::Put(&raw mut (*pipe), _buf, _size)
                 });
                 index = 0;
-                'loop_: while ((index)
+                'loop__2: while ((index)
                     < (unsafe {
                         DynamicVectorClass_TriggerClass_ptr_::Count(
                             &raw const (*std::cell::LazyCell::force_mut(
@@ -1878,7 +1878,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                         )
                     }))
                 {
-                    'for_body: {
+                    'for_body_2: {
                         let mut target: i64 = (unsafe {
                             TriggerClass::As_Target(
                                 &raw const (*(*(unsafe {
@@ -2648,8 +2648,8 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
                     )
                 });
                 index = 0;
-                'loop_: while ((index) < (count)) {
-                    'for_body: {
+                'loop__3: while ((index) < (count)) {
+                    'for_body_3: {
                         let mut target: i64 = 0_i64;
                         (unsafe {
                             let _buf: *mut c_void =
@@ -3164,8 +3164,8 @@ pub unsafe fn Save_Misc_Values_64(file: *mut Pipe) -> bool {
                 Pipe::Put(&raw mut (*file), _buf, _size)
             });
             j = 0;
-            'loop_: while ((j) < (count)) {
-                'for_body: {
+            'loop__4: while ((j) < (count)) {
+                'for_body_4: {
                     ptr = (*(unsafe {
                         DynamicVectorClass_ObjectClass_ptr_::operator_index_3(
                             &raw mut (*selection),
@@ -3242,8 +3242,8 @@ pub unsafe fn Load_Misc_Values_82(file: *mut Straw) -> bool {
                 });
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j) < (count)) {
-                        'for_body: {
+                    'loop__5: while ((j) < (count)) {
+                        'for_body_5: {
                             (unsafe {
                                 let _buf: *mut c_void =
                                     ((&mut ptr as *mut *mut ObjectClass) as *mut c_void);
@@ -3502,10 +3502,10 @@ pub unsafe fn Code_All_Pointers_70() {
                 )
             });
             j = 0;
-            'loop_: while ((j)
+            'loop__6: while ((j)
                 < (unsafe { DynamicVectorClass_ObjectClass_ptr_::Count(&raw const (*selection)) }))
             {
-                'for_body: {
+                'for_body_6: {
                     (*(unsafe {
                         DynamicVectorClass_ObjectClass_ptr_::operator_index_3(
                             &raw mut (*selection),
@@ -3664,12 +3664,12 @@ pub unsafe fn Decode_All_Pointers_72() {
                 });
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j)
+                    'loop__7: while ((j)
                         < (unsafe {
                             DynamicVectorClass_ObjectClass_ptr_::Count(&raw const (*selection))
                         }))
                     {
-                        'for_body: {
+                        'for_body_7: {
                             (*(unsafe {
                                 DynamicVectorClass_ObjectClass_ptr_::operator_index_3(
                                     &raw mut (*selection),
@@ -3901,14 +3901,14 @@ pub unsafe fn Reconcile_Players_90() -> i32 {
         'for_body: {
             found = 0;
             house = HousesType_HOUSE_MULTI1;
-            'loop_: while ((house as i32)
+            'loop__8: while ((house as i32)
                 < ((HousesType_HOUSE_MULTI1 as i32)
                     + ((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_44)).MaxPlayers)))
             {
-                'for_body: {
+                'for_body_8: {
                     housep = (unsafe { HouseClass::As_Pointer(house) });
                     if !(!(housep).is_null()) {
-                        break 'for_body;
+                        break 'for_body_8;
                     }
                     if !((unsafe {
                         stricmp_0(
@@ -3929,7 +3929,7 @@ pub unsafe fn Reconcile_Players_90() -> i32 {
                     }) != 0)
                     {
                         found = 1;
-                        break 'loop_;
+                        break 'loop__8;
                     }
                 }
                 (unsafe {
@@ -3958,7 +3958,7 @@ pub unsafe fn Reconcile_Players_90() -> i32 {
             }
             found = 0;
             i = 0;
-            'loop_: while ((i)
+            'loop__9: while ((i)
                 < (unsafe {
                     DynamicVectorClass_PlayerClass_ptr_::Count(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_44))
@@ -3966,7 +3966,7 @@ pub unsafe fn Reconcile_Players_90() -> i32 {
                     )
                 }))
             {
-                'for_body: {
+                'for_body_9: {
                     if !((unsafe {
                         stricmp_0(
                             ((*(*(unsafe {
@@ -3997,7 +3997,7 @@ pub unsafe fn Reconcile_Players_90() -> i32 {
                         })))
                         .Player
                         .ID = house;
-                        break 'loop_;
+                        break 'loop__9;
                     }
                 }
                 i.postfix_inc();

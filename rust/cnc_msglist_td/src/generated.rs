@@ -589,8 +589,8 @@ pub unsafe fn Add_Message(
                         }
                         if !(raw_string.postfix_inc()).is_null() {
                             j = 0;
-                            'loop_: while ((j) < (3)) {
-                                'for_body: {
+                            'loop__2: while ((j) < (3)) {
+                                'for_body_2: {
                                     if !(((magic_number as i32) - (j)) == (64206)) {
                                         {
                                             let mut __tmp_3 = {
@@ -703,7 +703,7 @@ pub unsafe fn Manage(this: *mut Self) -> i32 {
                 (*this).MessageList =
                     ((unsafe { GadgetClass::Remove((&raw mut (*txtlabel)) as *mut GadgetClass) }) as *mut TextLabelClass);
                 i = 0;
-                'loop_: while ((i) < (10)) {
+                'loop__3: while ((i) < (10)) {
                     'for_body: {
                         if (((*txtlabel).Text)
                             == ((*MessageBuffers_2_get_mut())

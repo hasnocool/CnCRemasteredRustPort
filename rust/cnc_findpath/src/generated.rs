@@ -491,7 +491,7 @@ pub unsafe fn Find_Path(
                     < (maxlen))
                 {
                     crate::goto_block!({
-                        '__entry: {}
+                        '__entry_2: {}
                         'top_of_list: loop {
                             if ((startcell as i32) == (dest as i32)) {
                                 break 'findpath_outer;
@@ -523,7 +523,7 @@ pub unsafe fn Find_Path(
                                     let mut limiter: i32 = 0;
                                     'loop_: while ((limiter) < (5)) {
                                         'for_body: {
-                                            'loop_: while true {
+                                            'loop__2: while true {
                                                 newdir = (unsafe {
                                                     Dir_Facing_31(
                                                         (unsafe { Direction_30((next), (dest)) }),
@@ -687,7 +687,7 @@ pub unsafe fn Find_Path(
                                                 break 'loop_;
                                             }
                                             let mut __do_while = true;
-                                            'loop_: while __do_while
+                                            'loop__3: while __do_while
                                                 || ((unsafe {
                                                     FootClass::Passable_Cell(
                                                         this, next, newdir, threat, threshhold,
@@ -877,7 +877,7 @@ pub unsafe fn Follow_Edge(
         newcell = (unsafe { Adjacent_Cell_32(oldcell, newdir) });
         'loop_: while (((*path).Length) < (max_cells)) {
             newdir = olddir;
-            'loop_: while true {
+            'loop__4: while true {
                 let mut forcefail: bool = false;
                 forcefail = false;
                 newdir = (unsafe { Next_Direction_36(newdir, search) });
@@ -1019,7 +1019,7 @@ pub unsafe fn Optimize_Moves(
             cmd2 = (*path).Command.offset((1) as isize);
             'loop_: while (((*cmd2) as i32) != (FacingType_FACING_NONE as i32)) {
                 cmd1 = cmd2.offset(-((1) as isize));
-                'loop_: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
+                'loop__5: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
                     && ((cmd1) != ((*path).Command))
                 {
                     cmd1.postfix_dec();
@@ -1081,7 +1081,7 @@ pub unsafe fn Optimize_Moves(
                     }
                     (*cmd2) = newdir;
                     (*cmd1) = ((-2_i32) as FacingType);
-                    'loop_: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
+                    'loop__6: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
                         && ((cmd1) != ((*path).Command))
                     {
                         cmd1.postfix_dec();
@@ -1143,16 +1143,16 @@ pub unsafe fn Safety_Point(
                 'for_body: {
                     next = dst;
                     lp = 0;
-                    'loop_: while ((lp) < (dist)) {
-                        'for_body: {
+                    'loop__7: while ((lp) < (dist)) {
+                        'for_body_2: {
                             next = (unsafe { Adjacent_Cell_32(next, dir) });
                         }
                         lp.postfix_inc();
                     }
                     if (((dir as i32) & (1)) != 0) {
                         lp = 0;
-                        'loop_: while ((lp) < ((dist) << (1))) {
-                            'for_body: {
+                        'loop__8: while ((lp) < ((dist) << (1))) {
+                            'for_body_3: {
                                 next = (unsafe {
                                     Adjacent_Cell_32(
                                         next,
@@ -1177,8 +1177,8 @@ pub unsafe fn Safety_Point(
                         }
                     } else {
                         lp = 0;
-                        'loop_: while ((lp) < (dist)) {
-                            'for_body: {
+                        'loop__9: while ((lp) < (dist)) {
+                            'for_body_4: {
                                 next = (unsafe {
                                     Adjacent_Cell_32(
                                         next,
@@ -1202,8 +1202,8 @@ pub unsafe fn Safety_Point(
                             lp.postfix_inc();
                         }
                         lp = 0;
-                        'loop_: while ((lp) < (dist)) {
-                            'for_body: {
+                        'loop__10: while ((lp) < (dist)) {
+                            'for_body_5: {
                                 next = (unsafe {
                                     Adjacent_Cell_32(
                                         next,

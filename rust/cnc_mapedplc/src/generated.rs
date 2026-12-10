@@ -2890,7 +2890,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                     )
                 });
                 occupy = (unsafe { ObjectTypeClass::Occupy_List(&raw const (*curobj)) });
-                'loop_: while (((*occupy) as i32) != (-1_i32)) {
+                'loop__2: while (((*occupy) as i32) != (-1_i32)) {
                     cell = ((*occupy) as i32);
                     occupy.postfix_inc();
                     x = ((anon_95_D_GRID_X as i32)
@@ -2913,11 +2913,11 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                     });
                 }
                 y = 0;
-                'loop_: while ((y) <= (anon_95_GRIDSIZE as i32)) {
+                'loop__3: while ((y) <= (anon_95_GRIDSIZE as i32)) {
                     'for_body: {
                         x = 0;
-                        'loop_: while ((x) <= (anon_95_GRIDSIZE as i32)) {
-                            'for_body: {
+                        'loop__4: while ((x) <= (anon_95_GRIDSIZE as i32)) {
+                            'for_body_2: {
                                 (unsafe {
                                     let _x1: i32 = ((anon_95_D_GRID_X as i32)
                                         + ((x) * (anon_95_GRIDBLOCK_W as i32)));
@@ -2975,11 +2975,11 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 });
                 i = 0;
                 typeindex = 0;
-                'loop_: while ((typeindex) < (9)) {
+                'loop__5: while ((typeindex) < (9)) {
                     'for_body: {
                         i += (*this).NumType[(typeindex) as usize];
                         if (((*this).LastChoice) < (i)) {
-                            break 'loop_;
+                            break 'loop__5;
                         }
                     }
                     typeindex.postfix_inc();
@@ -3989,8 +3989,8 @@ pub unsafe fn CNC_MAPEDPLC_Record_Reset() {
                     .TemplateIdx = i;
                 {
                     let mut k: i32 = 0;
-                    'loop_: while ((k) < (16)) {
-                        'for_body: {
+                    'loop__6: while ((k) < (16)) {
+                        'for_body_3: {
                             (*ObjectTable_34_get_mut())
                                 [(i) as usize]
                                 .Occupy[(k) as usize] = ((-1_i32) as i16);

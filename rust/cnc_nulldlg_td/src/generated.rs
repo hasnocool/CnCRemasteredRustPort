@@ -43,7 +43,7 @@ pub unsafe fn Hex_Dump_Data_6(mut buffer: *mut c_char, mut length: i32) {
             )
         });
         i = 0;
-        'loop_: while ((i) < (16)) {
+        'loop__2: while ((i) < (16)) {
             'for_body: {
                 c = ptr[(i) as usize];
                 (unsafe { itoh_7((c as i32), buff.as_mut_ptr()) });
@@ -61,7 +61,7 @@ pub unsafe fn Hex_Dump_Data_6(mut buffer: *mut c_char, mut length: i32) {
         }
         (unsafe { Smart_Printf_3((c"  ".as_ptr()).cast_mut(), Box::new([])) });
         i = 0;
-        'loop_: while ((i) < (16)) {
+        'loop__3: while ((i) < (16)) {
             'for_body: {
                 c = ptr[(i) as usize];
                 if ((c != 0) && (((c as i32) < (7)) || ((c as i32) > (11)))) && ((c as i32) != (13))

@@ -1201,7 +1201,7 @@ pub unsafe fn Process(this: *mut Self) -> i32 {
                                 )
                             });
                             rc = (unsafe { Load_Game_37(game_num) });
-                            'loop_: while ((unsafe {
+                            'loop__2: while ((unsafe {
                                 CDTimerClass_SystemTimerClass_::to_u64(&raw mut timer)
                             }) > (0_u64))
                             {
@@ -1230,7 +1230,7 @@ pub unsafe fn Process(this: *mut Self) -> i32 {
                                 };
                             } else {
                                 (unsafe { Speak_38(1) });
-                                'loop_: while (unsafe { Is_Speaking_39() }) {
+                                'loop__3: while (unsafe { Is_Speaking_39() }) {
                                     (unsafe { Call_Back_30() });
                                 }
                                 (unsafe { Hide_Mouse_32() });
@@ -1337,7 +1337,7 @@ pub unsafe fn Process(this: *mut Self) -> i32 {
                             };
                         } else {
                             (unsafe { Speak_38(0) });
-                            'loop_: while (unsafe { Is_Speaking_39() }) {
+                            'loop__4: while (unsafe { Is_Speaking_39() }) {
                                 (unsafe { Call_Back_30() });
                             }
                             let mut timer: CDTimerClass_SystemTimerClass_ = std::mem::zeroed();
@@ -1363,7 +1363,7 @@ pub unsafe fn Process(this: *mut Self) -> i32 {
                                     )
                                 })
                             };
-                            'loop_: while ((unsafe {
+                            'loop__5: while ((unsafe {
                                 CDTimerClass_SystemTimerClass_::to_u64(&raw mut timer)
                             }) > (0_u64))
                             {

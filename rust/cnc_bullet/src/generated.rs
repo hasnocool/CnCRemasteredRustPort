@@ -2285,8 +2285,8 @@ impl LogicStub {
                     if (((*this).Items[(i) as usize]) == (obj)) {
                         {
                             let mut j: i32 = ((i) + (1));
-                            'loop_: while ((j) < ((*this).CountVal)) {
-                                'for_body: {
+                            'loop__2: while ((j) < ((*this).CountVal)) {
+                                'for_body_2: {
                                     (*this).Items[((j) - (1)) as usize] =
                                         (*this).Items[(j) as usize];
                                 }
@@ -7024,10 +7024,10 @@ pub unsafe fn Stub_UnregisterObject_140(mut obj: *mut ObjectClass) {
                 {
                     {
                         let mut j: i32 = ((i) + (1));
-                        'loop_: while ((j)
+                        'loop__3: while ((j)
                             < (*FixtureRegistryCount_134_get_mut()))
                         {
-                            'for_body: {
+                            'for_body_3: {
                                 (*FixtureRegistry_133_get_mut())[((j) - (1)) as usize] = (*FixtureRegistry_133_get_mut())[(j) as usize];
                             }
                             j.postfix_inc();

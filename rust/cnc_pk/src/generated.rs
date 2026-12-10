@@ -2390,8 +2390,8 @@ pub unsafe fn XMP_Rabin_Miller_Test_73(
                 }
                 let mut j: i32 = 0_i32;
                 j = 1;
-                'loop_: while ((j) < (a as i32)) {
-                    'for_body: {
+                'loop__2: while ((j) < (a as i32)) {
+                    'for_body_2: {
                         let mut t2: [u32; 64] = [0_u32; 64];
                         (unsafe {
                             xmp_exponent_mod_15(
@@ -2410,7 +2410,7 @@ pub unsafe fn XMP_Rabin_Miller_Test_73(
                             )
                         }) == (0))
                         {
-                            break 'loop_;
+                            break 'loop__2;
                         }
                         if (unsafe {
                             XMP_Test_Eq_Int_5((z.as_mut_ptr()).cast_const(), 1, precision)

@@ -466,7 +466,7 @@ pub unsafe fn Uncompress(this: *mut Self, input: *const Buffer, output: *const B
                 }) as u32);
             }
             character = ((*this).decode_stack[((count).wrapping_sub(1_u32)) as usize] as u8);
-            'loop_: while ((count) > (0_u32)) {
+            'loop__2: while ((count) > (0_u32)) {
                 count.prefix_dec();
                 outcount += (unsafe {
                     let _source: *const c_void =

@@ -6844,7 +6844,7 @@ pub unsafe fn Do_Win_156() {
         (*CountDownTimer_58_get_mut()) = ((60) * (3));
         'loop_: while (unsafe { Is_Speaking_76() }) {}
         (unsafe { Speak_77(VoxType_VOX_ACCOMPLISHED) });
-        'loop_: while ((*CountDownTimer_58_get_mut()) != 0)
+        'loop__2: while ((*CountDownTimer_58_get_mut()) != 0)
             || (unsafe { Is_Speaking_76() })
         {
             (unsafe { Call_Back_50() });
@@ -7213,7 +7213,7 @@ pub unsafe fn Do_Lose_157() {
     (*CountDownTimer_58_get_mut()) = ((60) * (3));
     'loop_: while (unsafe { Is_Speaking_76() }) {}
     (unsafe { Speak_77(VoxType_VOX_FAIL) });
-    'loop_: while ((*CountDownTimer_58_get_mut()) != 0)
+    'loop__3: while ((*CountDownTimer_58_get_mut()) != 0)
         || (unsafe { Is_Speaking_76() })
     {
         (unsafe { Call_Back_50() });
@@ -7771,7 +7771,7 @@ pub unsafe fn BGMessageBox_160(mut msg: *const c_char, mut btn1: i32, mut btn2: 
             let mut cd: CDTimerClass_SystemTimerClass_ = std::mem::zeroed();
             (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_3(&raw mut cd, 5) });
             let mut __do_while = true;
-            'loop_: while __do_while
+            'loop__4: while __do_while
                 || ((!(unsafe {
                     KeyboardClass::Check(
                         &raw mut (*(*Keyboard_49_get_mut())),
@@ -9088,7 +9088,7 @@ pub unsafe fn Assign_Houses_165() {
             index = 0;
             lowest_color = 255;
             j = 0;
-            'loop_: while ((j)
+            'loop__5: while ((j)
                 < (unsafe {
                     HeapStub_SessionPlayerPtr_ptr_::Count(
                         &raw mut (*Session_116_get_mut())
@@ -9096,9 +9096,9 @@ pub unsafe fn Assign_Houses_165() {
                     )
                 }))
             {
-                'for_body: {
+                'for_body_2: {
                     if (assigned[(j) as usize] != 0) {
-                        break 'for_body;
+                        break 'for_body_2;
                     }
                     if (((*(unsafe {
                         HeapStub_SessionPlayerPtr_ptr_::operator_index(
@@ -9230,7 +9230,7 @@ pub unsafe fn Assign_Houses_165() {
             } else {
                 pref_house = HousesType_HOUSE_USSR;
             }
-            'loop_: while true {
+            'loop__6: while true {
                 color = (unsafe { Random_Pick_125(0, 7) });
                 if ((color_used[(color) as usize]) == (false as i32)) {
                     break;
@@ -9662,13 +9662,13 @@ pub unsafe fn Create_Units_163(mut official: bool) {
                         };
                         {
                             let mut index: i32 = 0;
-                            'loop_: while ((index) < (num_waypts)) {
-                                'for_body: {
+                            'loop__7: while ((index) < (num_waypts)) {
+                                'for_body_3: {
                                     if !(taken[(index) as usize]) {
                                         {
                                             let mut trypoint: i32 = 0;
-                                            'loop_: while ((trypoint) < (num_waypts)) {
-                                                'for_body: {
+                                            'loop__8: while ((trypoint) < (num_waypts)) {
+                                                'for_body_4: {
                                                     if taken[(trypoint) as usize] {
                                                         score[(index) as usize] += (unsafe {
                                                             let _a: i32 = ((unsafe {
@@ -9699,8 +9699,8 @@ pub unsafe fn Create_Units_163(mut official: bool) {
                         let mut bestvalue: i32 = 0;
                         {
                             let mut searchindex: i32 = 0;
-                            'loop_: while ((searchindex) < (num_waypts)) {
-                                'for_body: {
+                            'loop__9: while ((searchindex) < (num_waypts)) {
+                                'for_body_5: {
                                     if ((score[(searchindex) as usize]) > (bestvalue))
                                         || ((bestvalue) == (0))
                                     {
@@ -9768,23 +9768,23 @@ pub unsafe fn Create_Units_163(mut official: bool) {
                     scaleval = 1;
                 }
                 i = 0;
-                'loop_: while ((i) < (u_limit)) {
-                    'for_body: {
+                'loop__10: while ((i) < (u_limit)) {
+                    'for_body_6: {
                         centerpt = (unsafe { Clip_Scatter_177(centroid, 4) });
                         j = 0;
-                        'loop_: while ((j)
+                        'loop__11: while ((j)
                             < (((*num_units_172_get_mut())
                                 [(i) as usize])
                                 * (scaleval)))
                         {
-                            'for_body: {
+                            'for_body_7: {
                                 if (((*hptr).ActLike as i32) != (HousesType_HOUSE_USSR as i32))
                                     && (((*hptr).ActLike as i32)
                                         != (HousesType_HOUSE_UKRAINE as i32))
                                 {
                                     k = 0;
-                                    'loop_: while ((k) < (2)) {
-                                        'for_body: {
+                                    'loop__12: while ((k) < (2)) {
+                                        'for_body_8: {
                                             if (((*utable_171_get_mut())[(i) as usize]
                                                 .AllyType
                                                 [(k) as usize]
@@ -9839,8 +9839,8 @@ pub unsafe fn Create_Units_163(mut official: bool) {
                                     }
                                 } else {
                                     k = 0;
-                                    'loop_: while ((k) < (2)) {
-                                        'for_body: {
+                                    'loop__13: while ((k) < (2)) {
+                                        'for_body_9: {
                                             if (((*utable_171_get_mut())[(i) as usize]
                                                 .SovietType
                                                 [(k) as usize]
@@ -9901,25 +9901,25 @@ pub unsafe fn Create_Units_163(mut official: bool) {
                     i.postfix_inc();
                 }
                 i = 0;
-                'loop_: while ((i) < (i_limit)) {
-                    'for_body: {
+                'loop__14: while ((i) < (i_limit)) {
+                    'for_body_10: {
                         centerpt = (unsafe { Clip_Scatter_177(centroid, 4) });
                         j = 0;
-                        'loop_: while ((j)
+                        'loop__15: while ((j)
                             < (((*num_infantry_175_get_mut())[(i) as usize])
                                 * (scaleval)))
                         {
-                            'for_body: {
+                            'for_body_11: {
                                 if (((*hptr).ActLike as i32) != (HousesType_HOUSE_USSR as i32))
                                     && (((*hptr).ActLike as i32)
                                         != (HousesType_HOUSE_UKRAINE as i32))
                                 {
                                     k = 0;
-                                    'loop_: while ((k)
+                                    'loop__16: while ((k)
                                         < ((*itable_174_get_mut())[(i) as usize]
                                             .AllyCount))
                                     {
-                                        'for_body: {
+                                        'for_body_12: {
                                             (unsafe { Reserve_Infantry_167() });
                                             obj = {
                                                 let mut __p: *mut InfantryClass = Box::leak(Box::new(
@@ -9965,11 +9965,11 @@ pub unsafe fn Create_Units_163(mut official: bool) {
                                     }
                                 } else {
                                     k = 0;
-                                    'loop_: while ((k)
+                                    'loop__17: while ((k)
                                         < ((*itable_174_get_mut())[(i) as usize]
                                             .SovietCount))
                                     {
-                                        'for_body: {
+                                        'for_body_13: {
                                             (unsafe { Reserve_Infantry_167() });
                                             obj = {
                                                 let mut __p: *mut InfantryClass = Box::leak(Box::new(
@@ -10269,11 +10269,11 @@ pub unsafe fn Scan_Place_Object_176(mut obj: *mut ObjectClass, mut cell: i16) ->
         'for_body: {
             rot = (unsafe { Random_Pick_126(FacingType_FACING_N, FacingType_FACING_NW) });
             tryval = 0;
-            'loop_: while ((tryval) < (2)) {
-                'for_body: {
+            'loop__18: while ((tryval) < (2)) {
+                'for_body_14: {
                     fcounter = FacingType_FACING_N;
-                    'loop_: while ((fcounter as i32) <= (FacingType_FACING_NW as i32)) {
-                        'for_body: {
+                    'loop__19: while ((fcounter as i32) <= (FacingType_FACING_NW as i32)) {
+                        'for_body_15: {
                             skipit = (false as i32);
                             newcell = (unsafe { Clip_Move_178(cell, rot, dist) });
                             if ((tryval) > (0)) {

@@ -3238,11 +3238,11 @@ pub unsafe fn Approach_Target(&mut self) {
                         'for_body: {
                             {
                                 let mut index: i32 = 0;
-                                'loop_: while ((index as usize)
+                                'loop__2: while ((index as usize)
                                     < ((::std::mem::size_of::<[i32; 13]>() as usize)
                                         .wrapping_div((::std::mem::size_of::<i32>() as usize))))
                                 {
-                                    'for_body: {
+                                    'for_body_2: {
                                         trycoord = (unsafe {
                                             Coord_Move_67(
                                                 tcoord,
@@ -3266,7 +3266,7 @@ pub unsafe fn Approach_Target(&mut self) {
                                                 })
                                             {
                                                 found = true;
-                                                break 'loop_;
+                                                break 'loop__2;
                                             }
                                         }
                                     }

@@ -5555,8 +5555,8 @@ pub unsafe fn Wall_Update(this: *mut Self) {
                         let mut icon: i32 = 0;
                         {
                             let mut i: u32 = 0_u32;
-                            'loop_: while ((i) < (4_u32)) {
-                                'for_body: {
+                            'loop__2: while ((i) < (4_u32)) {
+                                'for_body_2: {
                                     let mut adjcell: *mut CellClass = (unsafe {
                                         CellClass::Adjacent_Cell_13(
                                             &raw mut (*newcell),

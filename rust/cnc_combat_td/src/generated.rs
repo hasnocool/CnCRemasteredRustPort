@@ -560,7 +560,7 @@ pub unsafe fn Explosion_Damage_15(
                 }
                 object =
                     (unsafe { CellClass::Cell_Occupier(&raw const (*(cellptr).cast_const())) });
-                'loop_: while !(object).is_null() {
+                'loop__2: while !(object).is_null() {
                     if (!((*object).IsToDamage != 0)) && ((object as *mut TechnoClass) != (source)) {
                         (*object).IsToDamage = (true as u32);
                         objects[(count.postfix_inc()) as usize] = object;

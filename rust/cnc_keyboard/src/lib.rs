@@ -42,7 +42,15 @@
     clippy::all
 )]
 
+#[allow(ambiguous_glob_reexports)]
 pub use cnc_key::*;
+pub use cnc_key::{
+    DispatchMessage, GetAsyncKeyState, GetKeyState, GetMessage, MapVirtualKey, PeekMessage,
+    Stop_Execution, ToAscii, TranslateMessage, WWKeyboardClass, cnc_script_get_len,
+    cnc_script_last, cnc_script_pump, cnc_script_reset, cnc_script_set_ascii,
+    cnc_script_set_async, cnc_script_set_key, cnc_script_set_map, cnc_script_set_message,
+    cnc_script_set_queue,
+};
 
 // The Win32 message and virtual-key values `KEYBOARD.CPP:381-466` switches on,
 // from `cpp/win32shim/windows.h` (the same declarations the shipped build uses).
@@ -260,3 +268,33 @@ pub unsafe extern "C" fn cnc_keyboard_mouse_x(handle: *mut KeyboardHandle) -> i3
 pub unsafe extern "C" fn cnc_keyboard_mouse_y(handle: *mut KeyboardHandle) -> i32 {
     (*handle).0.MouseQY
 }
+
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
+mod generated {
+    use crate::postfix::*;
+    include!("generated.rs");
+}
+pub use generated::*;

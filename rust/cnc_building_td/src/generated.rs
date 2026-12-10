@@ -4326,7 +4326,7 @@ unsafe fn Receive_Message(
                     {
                         return (RadioMessageType_RADIO_NEGATIVE);
                     }
-                    'switch: {
+                    'switch_2: {
                         match { ((*self.Class).Type as i32) } {
                             __v if __v == (StructType_STRUCT_AIRSTRIP as i32) => {
                                 if (((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
@@ -4341,7 +4341,7 @@ unsafe fn Receive_Message(
                                 {
                                     return (RadioMessageType_RADIO_ROGER);
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (StructType_STRUCT_HELIPAD as i32) => {
                                 if (((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
@@ -4352,7 +4352,7 @@ unsafe fn Receive_Message(
                                 {
                                     return (RadioMessageType_RADIO_ROGER);
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (StructType_STRUCT_REPAIR as i32) => {
                                 if (((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
@@ -4394,10 +4394,10 @@ unsafe fn Receive_Message(
                                         RadioMessageType_RADIO_NEGATIVE
                                     });
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             _ => {
-                                break 'switch;
+                                break 'switch_2;
                             }
                         }
                     };
@@ -4407,7 +4407,7 @@ unsafe fn Receive_Message(
                     if ((self.Mission as i32) == (MissionType_MISSION_DECONSTRUCTION as i32)) {
                         return (RadioMessageType_RADIO_NEGATIVE);
                     }
-                    'switch: {
+                    'switch_3: {
                         match { ((*self.Class).Type as i32) } {
                             __v if __v == (StructType_STRUCT_REPAIR as i32) => {
                                 self.IsReadyToCommence = (true as u32);
@@ -5163,7 +5163,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                     }
                     __v if __v == (MarkType_MARK_DOWN as i32) => {
                         if ((*self.Class).IsWall != 0) {
-                            'switch: {
+                            'switch_4: {
                                 match { ((*self.Class).Type as i32) } {
                                     __v if __v == (StructType_STRUCT_BRICK_WALL as i32) => {
                                         {
@@ -5177,7 +5177,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_4;
                                     }
                                     __v if __v == (StructType_STRUCT_BARBWIRE_WALL as i32) => {
                                         {
@@ -5191,7 +5191,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_4;
                                     }
                                     __v if __v == (StructType_STRUCT_SANDBAG_WALL as i32) => {
                                         {
@@ -5205,7 +5205,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_4;
                                     }
                                     __v if __v == (StructType_STRUCT_WOOD_WALL as i32) => {
                                         {
@@ -5219,7 +5219,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_4;
                                     }
                                     __v if __v == (StructType_STRUCT_CYCLONE_WALL as i32) => {
                                         {
@@ -5233,7 +5233,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_4;
                                     }
                                     _ => {}
                                 }
@@ -6887,7 +6887,7 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                 __v if __v == (RTTIType_RTTI_INFANTRY as i32)
                     || __v == (RTTIType_RTTI_UNIT as i32) =>
                 {
-                    'switch: {
+                    'switch_5: {
                         match { ((*self.Class).Type as i32) } {
                             __v if __v == (StructType_STRUCT_REFINERY as i32) => {
                                 if (((unsafe { AbstractClass::What_Am_I(&raw const (*(base as *const AbstractClass))) })
@@ -6956,7 +6956,7 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                 } else {
                                     (unsafe { TechnoClass::Scatter_45(&raw mut (*(base as *mut TechnoClass)), true) });
                                 }
-                                break 'switch;
+                                break 'switch_5;
                             }
                             __v if __v == (StructType_STRUCT_AIRSTRIP as i32) => {
                                 if (unsafe {
@@ -7036,7 +7036,7 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                 }
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_30))
                                     .postfix_dec();
-                                break 'switch;
+                                break 'switch_5;
                             }
                             __v if __v == (StructType_STRUCT_BARRACKS as i32)
                                 || __v == (StructType_STRUCT_HAND as i32) =>
@@ -7099,7 +7099,7 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                     ))
                                     .postfix_dec();
                                 }
-                                break 'switch;
+                                break 'switch_5;
                             }
                             _ => {}
                         }
@@ -8867,7 +8867,7 @@ pub unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                             count = (unsafe { Bound_129(count, 1, 5) });
                             'loop_: while (count != 0) {
                                 let mut typ: InfantryType = (unsafe { self.Crew_Type() });
-                                'loop_: while ((typ as i32) == (InfantryType_INFANTRY_E7 as i32))
+                                'loop__2: while ((typ as i32) == (InfantryType_INFANTRY_E7 as i32))
                                     && (engine)
                                 {
                                     typ = (unsafe { self.Crew_Type() });
@@ -10584,7 +10584,7 @@ pub unsafe fn Passes_Proximity_Check(this: *mut Self, mut homecell: i16) -> bool
             }
             {
                 let mut facing: FacingType = FacingType_FACING_N;
-                'loop_: while ((facing as i32) < (FacingType_FACING_COUNT as i32)) {
+                'loop__3: while ((facing as i32) < (FacingType_FACING_COUNT as i32)) {
                     'for_body: {
                         let mut newcell: i16 = (unsafe { Adjacent_Cell_121(cell, facing) });
                         let mut base: *mut BuildingClass = (unsafe {

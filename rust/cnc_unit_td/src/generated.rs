@@ -6818,15 +6818,15 @@ pub unsafe fn Goto_Tiberium(this: *mut Self) -> bool {
                             let mut besttiberium: i32 = 0;
                             {
                                 let mut x: i32 = -radius;
-                                'loop_: while ((x) <= (radius)) {
-                                    'for_body: {
+                                'loop__2: while ((x) <= (radius)) {
+                                    'for_body_2: {
                                         let mut corner: [i32; 2] = [0_i32; 2];
                                         let mut corners: [[i32; 2]; 4] =
                                             [[x, -radius], [x, radius], [-radius, x], [radius, x]];
                                         {
                                             let mut i: i32 = 0;
-                                            'loop_: while ((i) < (3)) {
-                                                'for_body: {
+                                            'loop__3: while ((i) < (3)) {
+                                                'for_body_3: {
                                                     let mut j: i32 = ((i)
                                                         + ((unsafe { rand_169() })
                                                             / (((2147483647) / ((4) - (i)))
@@ -7036,7 +7036,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
         'switch: {
             match { ((*self.Class).Type as i32) } {
                 __v if __v == (UnitType_UNIT_APC as i32) => {
-                    'switch: {
+                    'switch_2: {
                         match { (self.Status as i32) } {
                             __v if __v == (UnitMissionUnloadState_INITIAL_CHECK as i32) => {
                                 dir = (unsafe {
@@ -7056,7 +7056,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                         )
                                     });
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (UnitMissionUnloadState_MANEUVERING as i32) => {
                                 if !(self.IsRotating != 0) {
@@ -7069,7 +7069,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                         return (1);
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (UnitMissionUnloadState_OPENING_DOOR as i32) => {
                                 if (unsafe { TechnoClass::Is_Door_Open((self as *mut UnitClass as *mut TechnoClass)) })
@@ -7085,7 +7085,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                             (UnitMissionUnloadState_INITIAL_CHECK as c_char);
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (UnitMissionUnloadState_UNLOADING as i32) => {
                                 if ((unsafe { FootClass::How_Many((self as *mut UnitClass as *mut FootClass)) }) != 0)
@@ -7184,7 +7184,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                     self.Status =
                                         (UnitMissionUnloadState_CLOSING_DOOR as c_char);
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (UnitMissionUnloadState_CLOSING_DOOR as i32) => {
                                 if (unsafe { TechnoClass::Is_Door_Open((self as *mut UnitClass as *mut TechnoClass)) })
@@ -7202,7 +7202,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                         )
                                     });
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             _ => {}
                         }
@@ -7210,12 +7210,12 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                     break 'switch;
                 }
                 __v if __v == (UnitType_UNIT_MCV as i32) => {
-                    'switch: {
+                    'switch_3: {
                         match { (self.Status as i32) } {
                             __v if __v == 0 => {
                                 self.Path[(0) as usize] = FacingType_FACING_NONE;
                                 self.Status = (1 as c_char);
-                                break 'switch;
+                                break 'switch_3;
                             }
                             __v if __v == 1 => {
                                 if !(self.IsDriving != 0) {
@@ -7244,7 +7244,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                         }
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_3;
                             }
                             __v if __v == 2 => {
                                 if (((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_55))
@@ -7259,7 +7259,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                         });
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_3;
                             }
                             _ => {}
                         }
@@ -7267,7 +7267,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                     return (1);
                 }
                 __v if __v == (UnitType_UNIT_HOVER as i32) => {
-                    'switch: {
+                    'switch_4: {
                         match { (self.Status as i32) } {
                             __v if __v == 0 => {
                                 if (unsafe {
@@ -7275,7 +7275,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                 }) {
                                     self.Status = (1 as c_char);
                                 }
-                                break 'switch;
+                                break 'switch_4;
                             }
                             __v if __v == 1 => {
                                 if !(self.Team).is_null() {
@@ -7285,7 +7285,7 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                     });
                                 }
                                 (unsafe { FootClass::Exit_Map((self as *mut UnitClass as *mut FootClass)) });
-                                break 'switch;
+                                break 'switch_4;
                             }
                             _ => {}
                         }

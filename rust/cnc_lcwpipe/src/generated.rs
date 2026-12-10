@@ -370,7 +370,7 @@ pub unsafe fn LCW_Uncomp_2(
                     .wrapping_add((((op_code as u32) & (15_u32)) << (8))))
                     as isize),
             );
-            'loop_: while (count.postfix_dec() != 0) {
+            'loop__2: while (count.postfix_dec() != 0) {
                 (*dest_ptr.postfix_inc()) = (*copy_ptr.postfix_inc());
             }
         } else {
@@ -381,7 +381,7 @@ pub unsafe fn LCW_Uncomp_2(
                         as i32);
                 } else {
                     count = (((op_code as i32) & (63)) as u32);
-                    'loop_: while (count.postfix_dec() != 0) {
+                    'loop__3: while (count.postfix_dec() != 0) {
                         (*dest_ptr.postfix_inc()) = (*source_ptr.postfix_inc());
                     }
                 }
@@ -403,18 +403,18 @@ pub unsafe fn LCW_Uncomp_2(
                     count = ((count as i64)
                         - (((copy_ptr as usize - dest_ptr as usize) / ::std::mem::size_of::<u8>())
                             as i64)) as u32;
-                    'loop_: while ((dest_ptr) < (copy_ptr)) {
+                    'loop__4: while ((dest_ptr) < (copy_ptr)) {
                         (*dest_ptr.postfix_inc()) = data;
                     }
                     word_dest_ptr = (dest_ptr as *mut u32);
                     dest_ptr = (dest_ptr).wrapping_add(((count) & (4294967292_u32)) as usize);
-                    'loop_: while ((word_dest_ptr) < (dest_ptr as *mut u32)) {
+                    'loop__5: while ((word_dest_ptr) < (dest_ptr as *mut u32)) {
                         (*word_dest_ptr) = word_data;
                         (*(word_dest_ptr.offset((1) as isize))) = word_data;
                         word_dest_ptr = (word_dest_ptr).wrapping_add((2 as i32) as usize);
                     }
                     copy_ptr = dest_ptr.offset(((count) & (3_u32)) as isize);
-                    'loop_: while ((dest_ptr) < (copy_ptr)) {
+                    'loop__6: while ((dest_ptr) < (copy_ptr)) {
                         (*dest_ptr.postfix_inc()) = data;
                     }
                 } else {
@@ -427,7 +427,7 @@ pub unsafe fn LCW_Uncomp_2(
                                 (((*(source_ptr.offset((3) as isize))) as u32) << (8)) as isize,
                             );
                         source_ptr = (source_ptr).wrapping_add((4 as i32) as usize);
-                        'loop_: while (count.postfix_dec() != 0) {
+                        'loop__7: while (count.postfix_dec() != 0) {
                             (*dest_ptr.postfix_inc()) = (*copy_ptr.postfix_inc());
                         }
                     } else {
@@ -438,7 +438,7 @@ pub unsafe fn LCW_Uncomp_2(
                                 (((*(source_ptr.offset((1) as isize))) as u32) << (8)) as isize,
                             );
                         source_ptr = (source_ptr).wrapping_add((2 as i32) as usize);
-                        'loop_: while (count.postfix_dec() != 0) {
+                        'loop__8: while (count.postfix_dec() != 0) {
                             (*dest_ptr.postfix_inc()) = (*copy_ptr.postfix_inc());
                         }
                     }

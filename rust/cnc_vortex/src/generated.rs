@@ -2442,8 +2442,8 @@ unsafe fn Coordinate_Remap(
                     'for_body: {
                         {
                             let mut xx: i32 = destx;
-                            'loop_: while ((xx) < ((destx) + (dest_width))) {
-                                'for_body: {
+                            'loop__2: while ((xx) < ((destx) + (dest_width))) {
+                                'for_body_2: {
                                     getx = (*(remap_table.postfix_inc()));
                                     gety = (*(remap_table.postfix_inc()));
                                     remap_color = (*(remap_table.postfix_inc()));
@@ -2558,8 +2558,8 @@ pub unsafe fn Render(this: *mut Self) {
                         'for_body: {
                             {
                                 let mut x: i32 = 0;
-                                'loop_: while ((x) < (4)) {
-                                    'for_body: {
+                                'loop__3: while ((x) < (4)) {
+                                    'for_body_3: {
                                         cell = (unsafe {
                                             XY_Cell_8(((xc as i32) + (x)), ((yc as i32) + (y)))
                                         });
@@ -2840,8 +2840,8 @@ pub unsafe fn Set_Redraw(this: *mut Self) {
                             } else {
                                 ((xc as i32) - (1))
                             });
-                            'loop_: while ((x) < ((xc as i32) + (4))) {
-                                'for_body: {
+                            'loop__4: while ((x) < ((xc as i32) + (4))) {
+                                'for_body_4: {
                                     cell = (unsafe { XY_Cell_8(x, y) });
                                     if ((cell as i32) != (-1_i32)) {
                                         (unsafe {
@@ -2966,8 +2966,8 @@ unsafe fn Build_Fading_Table(
                             let mut bvalue: i32 = 0;
                             {
                                 let mut id: i32 = 0;
-                                'loop_: while ((id) < (anon_9_COLOR_COUNT as i32)) {
-                                    'for_body: {
+                                'loop__5: while ((id) < (anon_9_COLOR_COUNT as i32)) {
+                                    'for_body_5: {
                                         if ((((id) != (0))
                                             && (((id) < ((6) * (16)))
                                                 || ((id) >= (((6) * (16)) + (7)))))

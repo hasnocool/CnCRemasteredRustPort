@@ -583,8 +583,8 @@ pub unsafe fn Delete(this: *mut Self, mut node: *mut BaseNodeClass) {
                     if ((&mut (*this).Items[(i) as usize] as *mut BaseNodeClass) == (node)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1)) < ((*this).Count_)) {
-                                'for_body: {
+                            'loop__2: while (((j) + (1)) < ((*this).Count_)) {
+                                'for_body_2: {
                                     (*this).Items[(j) as usize] =
                                         (*this).Items[((j) + (1)) as usize];
                                 }

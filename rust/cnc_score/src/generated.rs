@@ -1126,8 +1126,8 @@ unsafe fn Do_Nod_Casualties_Graph(this: *mut Self) {
             'for_body: {
                 {
                     let mut index: i32 = 0;
-                    'loop_: while ((index) < (3)) {
-                        'for_body: {
+                    'loop__2: while ((index) < (3)) {
+                        'for_body_2: {
                             (unsafe { Draw_InfantryMen_67() });
                             (unsafe { Draw_Bar_Graphs_68(i, nodkilled, gdikilled) });
                             (unsafe {
@@ -1242,7 +1242,7 @@ unsafe fn Do_Nod_Casualties_Graph(this: *mut Self) {
                 k = 0;
                 k
             };
-            'loop_: while ((i) < (10)) {
+            'loop__3: while ((i) < (10)) {
                 'for_body: {
                     if (((*InfantryMan_52_get_mut())
                         [(i) as usize]
@@ -1532,7 +1532,7 @@ unsafe fn Input_Name(
                 }) & (255));
                 (unsafe { crate::rec_call_back() });
                 if ((index) == ((11) - (2))) {
-                    'loop_: while (unsafe {
+                    'loop__4: while (unsafe {
                         crate::kbd_check(
                             &raw mut (*(*crate::keyboard())),
                         )
@@ -1661,7 +1661,7 @@ unsafe fn Input_Name(
                                 __p
                             })
                         });
-                        'loop_: while !((*ScoreObjs_47_get_mut())[(objindex) as usize])
+                        'loop__5: while !((*ScoreObjs_47_get_mut())[(objindex) as usize])
                             .is_null()
                         {
                             (unsafe { Call_Back_Delay_63(1) });
@@ -2847,7 +2847,7 @@ pub unsafe fn Cycle_Wait_Click_62(mut cycle: bool) {
                 }));
                 {
                     let mut i: i32 = 233;
-                    'loop_: while ((i) < (237)) {
+                    'loop__6: while ((i) < (237)) {
                         'for_body: {
                             (*(unsafe {
                                 PaletteClass::operator_index(

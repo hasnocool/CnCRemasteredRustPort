@@ -369,7 +369,7 @@ unsafe fn()>,
         tickaccum &= 255;
         changed = (unsafe { Bump_Palette(palette1, (jump as u32)) });
         if (changed != 0) {
-            'loop_: while ((unsafe {
+            'loop__2: while ((unsafe {
                 TimerClass::Time(
                     &raw mut (*TickCount_1_get_mut()),
                 )

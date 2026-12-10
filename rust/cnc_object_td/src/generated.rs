@@ -2484,8 +2484,8 @@ impl SelectedObjectsType {
                     if (((*this).Items[(i) as usize]) == (object)) {
                         {
                             let mut j: i32 = ((i) + (1));
-                            'loop_: while ((j) < ((*this).n)) {
-                                'for_body: {
+                            'loop__2: while ((j) < ((*this).n)) {
+                                'for_body_2: {
                                     (*this).Items[((j) - (1)) as usize] =
                                         (*this).Items[(j) as usize];
                                 }

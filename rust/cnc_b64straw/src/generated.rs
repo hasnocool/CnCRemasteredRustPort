@@ -393,7 +393,7 @@ pub unsafe fn Base64_Decode_1(
         let mut packet: PacketType = <PacketType>::default();
         packet.Raw = 0_u32;
         let mut pcount: i32 = 0;
-        'loop_: while ((pcount) < (*PacketChars_5_get_mut()))
+        'loop__2: while ((pcount) < (*PacketChars_5_get_mut()))
             && ((slen) > (0))
         {
             let mut c: u8 = (*sptr.postfix_inc());
@@ -401,7 +401,7 @@ pub unsafe fn Base64_Decode_1(
             let mut code: u8 =
                 (*_decoder_4_get_mut())[(c) as usize];
             if ((code as i32) == (254)) {
-                continue 'loop_;
+                continue 'loop__2;
             }
             if ((code as i32) == (255)) {
                 slen = 0;

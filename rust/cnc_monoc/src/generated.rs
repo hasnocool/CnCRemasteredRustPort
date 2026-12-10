@@ -213,8 +213,8 @@ pub unsafe fn Pan(this: *mut Self, mut cols: i32) {
                         };
                         {
                             let mut cc: i32 = ((((*this).SubX) + ((*this).SubW)) - (cols));
-                            'loop_: while ((cc) < (((*this).SubX) + ((*this).SubW))) {
-                                'for_body: {
+                            'loop__2: while ((cc) < (((*this).SubX) + ((*this).SubW))) {
+                                'for_body_2: {
                                     (*(unsafe { MonoClass::Page_Ptr((this).cast_const()) })).Data
                                         [(index) as usize][(cc) as usize] = cell;
                                 }
@@ -256,8 +256,8 @@ pub unsafe fn Pan(this: *mut Self, mut cols: i32) {
                         };
                         {
                             let mut cc: i32 = (*this).SubX;
-                            'loop_: while ((cc) < (((*this).SubX) - (cols))) {
-                                'for_body: {
+                            'loop__3: while ((cc) < (((*this).SubX) - (cols))) {
+                                'for_body_3: {
                                     (*(unsafe { MonoClass::Page_Ptr((this).cast_const()) })).Data
                                         [(index) as usize][(cc) as usize] = cell;
                                 }
@@ -461,8 +461,8 @@ pub unsafe fn Clear(this: *mut Self) {
                 'for_body: {
                     {
                         let mut cols: i32 = 0;
-                        'loop_: while ((cols) < ((*this).SubW)) {
-                            'for_body: {
+                        'loop__4: while ((cols) < ((*this).SubW)) {
+                            'for_body_4: {
                                 (*(unsafe { MonoClass::Page_Ptr((this).cast_const()) })).Data
                                     [((rows) + ((*this).SubX)) as usize]
                                     [((cols) + ((*this).SubY)) as usize] = cell;
@@ -495,8 +495,8 @@ pub unsafe fn Fill_Attrib(
                 'for_body: {
                     {
                         let mut cols: i32 = x;
-                        'loop_: while ((cols) < ((x) + (w))) {
-                            'for_body: {
+                        'loop__5: while ((cols) < ((x) + (w))) {
+                            'for_body_5: {
                                 (*(unsafe { MonoClass::Page_Ptr((this).cast_const()) })).Data
                                     [((rows) + ((*this).SubY)) as usize]
                                     [((cols) + ((*this).SubX)) as usize]
@@ -561,8 +561,8 @@ pub unsafe fn Scroll(this: *mut Self, mut lines: i32) {
                     'for_body: {
                         {
                             let mut cc: i32 = 0;
-                            'loop_: while ((cc) < ((*this).SubW)) {
-                                'for_body: {
+                            'loop__6: while ((cc) < ((*this).SubW)) {
+                                'for_body_6: {
                                     (*(unsafe { MonoClass::Page_Ptr((this).cast_const()) })).Data
                                         [(((*this).SubY) + (frow)) as usize]
                                         [(((*this).SubX) + (cc)) as usize] = cell;
@@ -614,8 +614,8 @@ pub unsafe fn Scroll(this: *mut Self, mut lines: i32) {
                     'for_body: {
                         {
                             let mut cc: i32 = 0;
-                            'loop_: while ((cc) < ((*this).SubW)) {
-                                'for_body: {
+                            'loop__7: while ((cc) < ((*this).SubW)) {
+                                'for_body_7: {
                                     (*(unsafe { MonoClass::Page_Ptr((this).cast_const()) })).Data
                                         [(((*this).SubY) + (frow)) as usize]
                                         [(((*this).SubX) + (cc)) as usize] = cell;
@@ -762,8 +762,8 @@ pub unsafe fn View(this: *mut Self) {
                     'for_body: {
                         {
                             let mut col: i32 = 0;
-                            'loop_: while ((col) < (MonoClass_MonoClassPageEnums_COLUMNS as i32)) {
-                                'for_body: {
+                            'loop__8: while ((col) < (MonoClass_MonoClassPageEnums_COLUMNS as i32)) {
+                                'for_body_8: {
                                     let mut temp: MonoClass_CellType =
                                         (*(unsafe { MonoClass::Page_Ptr((this).cast_const()) }))
                                             .Data[(line) as usize]

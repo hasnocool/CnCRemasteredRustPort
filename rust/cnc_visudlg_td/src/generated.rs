@@ -1086,7 +1086,7 @@ pub unsafe fn Process(this: *mut Self) {
                 (unsafe { crate::rec_hide_mouse() });
                 {
                     let mut i: i32 = 0;
-                    'loop_: while ((i as usize)
+                    'loop__2: while ((i as usize)
                         < ((::std::mem::size_of::<[i32; 4]>() as usize)
                             .wrapping_div((::std::mem::size_of::<i32>() as usize))))
                     {
@@ -1200,15 +1200,15 @@ pub unsafe fn Process(this: *mut Self) {
                                     1,
                                 )
                             });
-                            'switch: {
+                            'switch_2: {
                                 match { curbutton  } { __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Brightness ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const brightness as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_2 ;
 }, __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_COLOR as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Color ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const color as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_2 ;
 }, __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_CONTRAST as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Contrast ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const contrast as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_2 ;
 }, __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_TINT as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Tint ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const tint as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_2 ;
 },  _ => {} }
                             };
                         } else {
@@ -1250,15 +1250,15 @@ break 'switch ;
                                     0,
                                 )
                             });
-                            'switch: {
+                            'switch_3: {
                                 match { curbutton  } { __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Brightness ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const brightness as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_3 ;
 }, __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_COLOR as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Color ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const color as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_3 ;
 }, __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_CONTRAST as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Contrast ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const contrast as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_3 ;
 }, __v if __v == ( ( ( ( VisualControlsClass_VisualControlEnums_BUTTON_TINT as i32 ) ) - ( ( VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as i32 ) ) ) )  => { ( unsafe { OptionsClass :: Set_Tint ( &raw mut (*crate::options()) , ( unsafe { GaugeClass::Get_Value(&raw const tint as *const GaugeClass) } ) , ) } ) ;
-break 'switch ;
+break 'switch_3 ;
 },  _ => {} }
                             };
                         } else {

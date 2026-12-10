@@ -8646,7 +8646,7 @@ pub unsafe fn Mission_Unload(&mut self) -> i32 {
                     as i32)
             } {
                 __v if __v == (VesselType_VESSEL_TRANSPORT as i32) => {
-                    'switch: {
+                    'switch_2: {
                         match { (self.Status as i32) } {
                             __v if __v == (VesselMissionUnloadState_INITIAL_CHECK as i32) => {
                                 dir = (unsafe {
@@ -8674,7 +8674,7 @@ pub unsafe fn Mission_Unload(&mut self) -> i32 {
                                         });
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (VesselMissionUnloadState_MANEUVERING as i32) => {
                                 if !(self.IsRotating != 0) {
@@ -8689,7 +8689,7 @@ pub unsafe fn Mission_Unload(&mut self) -> i32 {
                                         return (1);
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (VesselMissionUnloadState_OPENING_DOOR as i32) => {
                                 if (unsafe { DoorClass::Is_Door_Open((self as *mut VesselClass as *mut DoorClass)) })
@@ -8705,7 +8705,7 @@ pub unsafe fn Mission_Unload(&mut self) -> i32 {
                                             as c_char);
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (VesselMissionUnloadState_UNLOADING as i32) => {
                                 if ((unsafe { CargoClass::How_Many((self as *mut VesselClass as *mut CargoClass)) })
@@ -8885,7 +8885,7 @@ pub unsafe fn Mission_Unload(&mut self) -> i32 {
                                     self.Status =
                                         (VesselMissionUnloadState_CLOSING_DOOR as c_char);
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (VesselMissionUnloadState_CLOSING_DOOR as i32) => {
                                 if (unsafe { DoorClass::Is_Door_Open((self as *mut VesselClass as *mut DoorClass)) })
@@ -8911,7 +8911,7 @@ pub unsafe fn Mission_Unload(&mut self) -> i32 {
                                         });
                                     }
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             _ => {}
                         }

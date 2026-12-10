@@ -321,8 +321,8 @@ pub unsafe fn Occupy_List(this: *const Self, mut _a0: bool) -> *const i16 {
                 'for_body: {
                     {
                         let mut y: i32 = 0;
-                        'loop_: while ((y) < ((*this).Height)) {
-                            'for_body: {
+                        'loop__2: while ((y) < ((*this).Height)) {
+                            'for_body_2: {
                                 (*ptr.postfix_inc()) = (((x) + ((y) * (64))) as i16);
                             }
                             y.postfix_inc();

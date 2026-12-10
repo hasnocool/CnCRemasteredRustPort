@@ -1848,8 +1848,8 @@ pub unsafe fn Overpass(this: *mut Self) -> i64 {
                 'for_body: {
                     {
                         let mut x: i32 = 0;
-                        'loop_: while ((x) < ((*this).MapCellWidth)) {
-                            'for_body: {
+                        'loop__2: while ((x) < ((*this).MapCellWidth)) {
+                            'for_body_2: {
                                 value += (unsafe {
                                     CellClass::Tiberium_Adjust(
                                         &raw mut (*(unsafe {
@@ -2154,8 +2154,8 @@ pub unsafe fn Logic(this: *mut Self) {
                     }
                     {
                         let mut i: i32 = 0;
-                        'loop_: while ((i) < (tries)) {
-                            'for_body: {
+                        'loop__3: while ((i) < (tries)) {
+                            'for_body_3: {
                                 if (((*this).TiberiumSpreadCount as usize)
                                     < ((::std::mem::size_of::<[i16; 50]>() as usize)
                                         .wrapping_div((::std::mem::size_of::<i16>() as usize))))
@@ -2261,10 +2261,10 @@ pub unsafe fn Logic(this: *mut Self) {
                                 });
                                 {
                                     let mut index: i32 = (*FACING_N_0_get_mut());
-                                    'loop_: while ((index)
+                                    'loop__4: while ((index)
                                         < (*FACING_COUNT_8_get_mut()))
                                     {
-                                        'for_body: {
+                                        'for_body_4: {
                                             let mut newcell: *mut CellClass = (unsafe {
                                                 CellClass::Adjacent_Cell(
                                                     &raw const (*(unsafe {
@@ -2338,7 +2338,7 @@ pub unsafe fn Logic(this: *mut Self) {
                                                     }
                                                 };
                                                 if found {
-                                                    break 'loop_;
+                                                    break 'loop__4;
                                                 }
                                             }
                                         }
@@ -2535,8 +2535,8 @@ pub unsafe fn Validate(this: *mut Self) -> i32 {
                     }
                 }
                 i = 0;
-                'loop_: while ((i) < (3)) {
-                    'for_body: {
+                'loop__5: while ((i) < (3)) {
+                    'for_body_5: {
                         obj = (*(unsafe {
                             VectorClass_CellClass_::operator_index_6(
                                 (&raw mut (*this) as *mut VectorClass_CellClass_),
@@ -2591,8 +2591,8 @@ pub unsafe fn Clean(this: *mut Self) {
                     )
                 });
                 i = 0;
-                'loop_: while ((i) < (3)) {
-                    'for_body: {
+                'loop__6: while ((i) < (3)) {
+                    'for_body_6: {
                         obj = (*(unsafe {
                             VectorClass_CellClass_::operator_index_6(
                                 (&raw mut (*this) as *mut VectorClass_CellClass_),
@@ -2729,7 +2729,7 @@ pub unsafe fn Close_Object(this: *const Self, mut coord: u32) -> *mut ObjectClas
                                 })),
                             )
                         });
-                        'loop_: while !(o).is_null() {
+                        'loop__7: while !(o).is_null() {
                             if (!(unsafe {
                                 ObjectClass::Is_Techno(&raw const (*(o).cast_const()))
                             })) || (!(unsafe {
@@ -2852,8 +2852,8 @@ pub unsafe fn Nearby_Location(this: *const Self, mut cell: i16) -> i16 {
                     let mut cellptr: *const CellClass = std::ptr::null();
                     {
                         let mut x: i32 = ((xx) - (radius));
-                        'loop_: while ((x) <= ((xx) + (radius))) {
-                            'for_body: {
+                        'loop__8: while ((x) <= ((xx) + (radius))) {
+                            'for_body_7: {
                                 if ((x) >= (left)) && ((x) <= (right)) {
                                     let mut y: i32 = ((yy) - (radius));
                                     if ((y) >= (top)) {
@@ -2885,7 +2885,7 @@ pub unsafe fn Nearby_Location(this: *const Self, mut cell: i16) -> i16 {
                                         == ((::std::mem::size_of::<[i16; 10]>() as usize)
                                             .wrapping_div((::std::mem::size_of::<i16>() as usize))))
                                     {
-                                        break 'loop_;
+                                        break 'loop__8;
                                     }
                                     y = ((yy) + (radius));
                                     if ((y) <= (bottom)) {
@@ -2917,7 +2917,7 @@ pub unsafe fn Nearby_Location(this: *const Self, mut cell: i16) -> i16 {
                                         == ((::std::mem::size_of::<[i16; 10]>() as usize)
                                             .wrapping_div((::std::mem::size_of::<i16>() as usize))))
                                     {
-                                        break 'loop_;
+                                        break 'loop__8;
                                     }
                                 }
                             }
@@ -2932,8 +2932,8 @@ pub unsafe fn Nearby_Location(this: *const Self, mut cell: i16) -> i16 {
                     }
                     {
                         let mut y: i32 = ((yy) - (radius));
-                        'loop_: while ((y) <= ((yy) + (radius))) {
-                            'for_body: {
+                        'loop__9: while ((y) <= ((yy) + (radius))) {
+                            'for_body_8: {
                                 if ((y) >= (top)) && ((y) <= (bottom)) {
                                     let mut x: i32 = ((xx) - (radius));
                                     if ((x) >= (left)) {
@@ -2965,7 +2965,7 @@ pub unsafe fn Nearby_Location(this: *const Self, mut cell: i16) -> i16 {
                                         == ((::std::mem::size_of::<[i16; 10]>() as usize)
                                             .wrapping_div((::std::mem::size_of::<i16>() as usize))))
                                     {
-                                        break 'loop_;
+                                        break 'loop__9;
                                     }
                                     x = ((xx) + (radius));
                                     if ((x) <= (right)) {
@@ -2997,7 +2997,7 @@ pub unsafe fn Nearby_Location(this: *const Self, mut cell: i16) -> i16 {
                                         == ((::std::mem::size_of::<[i16; 10]>() as usize)
                                             .wrapping_div((::std::mem::size_of::<i16>() as usize))))
                                     {
-                                        break 'loop_;
+                                        break 'loop__9;
                                     }
                                 }
                             }

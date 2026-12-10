@@ -768,14 +768,14 @@ pub unsafe fn Unselect(this: *mut Self) {
                     {
                         {
                             let mut k: i32 = i;
-                            'loop_: while (((k) + (1))
+                            'loop__2: while (((k) + (1))
                                 < (unsafe {
                                     SelectedObjectsType::Count(
                                         &raw const (*CurrentObject_50_get_mut()),
                                     )
                                 }))
                             {
-                                'for_body: {
+                                'for_body_2: {
                                     (*CurrentObject_50_get_mut())
                                     .Items[(k) as usize] = (*CurrentObject_50_get_mut())
                                     .Items[((k) + (1)) as usize];
@@ -1096,8 +1096,8 @@ pub unsafe fn Delete(this: *mut Self, mut object: *const BaseNodeClass) {
                     }) {
                         {
                             let mut k: i32 = i;
-                            'loop_: while (((k) + (1)) < ((*this).ActiveCount)) {
-                                'for_body: {
+                            'loop__3: while (((k) + (1)) < ((*this).ActiveCount)) {
+                                'for_body_3: {
                                     (*this).Items[(k) as usize] =
                                         (*this).Items[((k) + (1)) as usize];
                                 }
@@ -7355,8 +7355,8 @@ pub unsafe fn CNC_MAPEDIT_Record_Reset() {
                     .TemplateIdx = i;
                 {
                     let mut k: i32 = 0;
-                    'loop_: while ((k) < (16)) {
-                        'for_body: {
+                    'loop__4: while ((k) < (16)) {
+                        'for_body_4: {
                             (*ObjectTable_56_get_mut())
                                 [(i) as usize]
                                 .Occupy[(k) as usize] = ((-1_i32) as i16);

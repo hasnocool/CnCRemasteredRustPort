@@ -772,8 +772,8 @@ pub unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                     'for_body: {
                         {
                             let mut x: i32 = 0;
-                            'loop_: while ((x) < ((*self.Class).Width as i32)) {
-                                'for_body: {
+                            'loop__2: while ((x) < ((*self.Class).Width as i32)) {
+                                'for_body_2: {
                                     let cell: i16 =
                                         (((((unsafe { Coord_Cell_4(self.Coord) }) as i32)
                                             + ((y) * (128)))

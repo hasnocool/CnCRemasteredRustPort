@@ -1045,11 +1045,11 @@ impl CCINIClass {
                         smudge_strcaseeq_6((*this).Entries[(i) as usize].Name.as_ptr(), entry)
                     }) {
                         let mut n: i32 = 0;
-                        'loop_: while (((*this).Entries[(i) as usize].Value[(n) as usize] as i32)
+                        'loop__2: while (((*this).Entries[(i) as usize].Value[(n) as usize] as i32)
                             != (('\0' as c_char) as i32))
                             && ((n) < ((size) - (1)))
                         {
-                            'for_body: {
+                            'for_body_2: {
                                 (*buffer.offset((n) as isize)) =
                                     (*this).Entries[(i) as usize].Value[(n) as usize];
                             }
@@ -1314,8 +1314,8 @@ pub unsafe fn Disown(this: *mut Self, mut cell: i16) {
                     'for_body: {
                         {
                             let mut h: i32 = 0;
-                            'loop_: while ((h) < ((*(*this).Class).Height)) {
-                                'for_body: {
+                            'loop__3: while ((h) < ((*(*this).Class).Height)) {
+                                'for_body_3: {
                                     let cellptr: *mut CellClass = &mut (*(unsafe {
                                         MapClass::operator_index_4(
                                             &raw mut (*map_mut()),
@@ -1512,8 +1512,8 @@ pub unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                         'for_body: {
                             {
                                 let mut h: i32 = 0;
-                                'loop_: while ((h) < ((*self.Class).Height)) {
-                                    'for_body: {
+                                'loop__4: while ((h) < ((*self.Class).Height)) {
+                                    'for_body_4: {
                                         let newcell: i16 =
                                             ((((origin as i32) + (w)) + ((h) * (128))) as i16);
                                         if (unsafe {

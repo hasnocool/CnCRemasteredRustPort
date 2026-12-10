@@ -652,13 +652,13 @@ pub unsafe fn cnc_tcpip_inet_ntoa_25(mut addr: in_addr) -> *mut c_char {
                 if ((v) == (0_u32)) {
                     digits[(nd.postfix_inc()) as usize] = ('0' as c_char);
                 }
-                'loop_: while ((v) > (0_u32)) {
+                'loop__2: while ((v) > (0_u32)) {
                     digits[(nd.postfix_inc()) as usize] = (((('0' as c_char) as u32)
                         .wrapping_add(((v).wrapping_rem(10_u32))))
                         as c_char);
                     v = (v).wrapping_div(10_u32);
                 }
-                'loop_: while ((nd) > (0)) {
+                'loop__3: while ((nd) > (0)) {
                     (*out.postfix_inc()) = digits[((nd.prefix_dec_deref())) as usize];
                 }
                 if ((part) < (3)) {

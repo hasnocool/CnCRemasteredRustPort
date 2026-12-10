@@ -8931,8 +8931,8 @@ pub unsafe fn Init_Game_236(mut _a0: i32, mut _a1: *mut *mut c_char) -> bool {
                     .Wins = 0;
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j) < (4)) {
-                        'for_body: {
+                    'loop__2: while ((j) < (4)) {
+                        'for_body_2: {
                             (*Session_69_get_mut()).Score
                                 [(i) as usize]
                                 .Kills[(j) as usize] = -1_i32;
@@ -9214,42 +9214,42 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                 break 'switch;
                             }
                         }
-                        'switch: {
+                        'switch_2: {
                             match { (unsafe { Fetch_Difficulty_185(((cdcheck) >= (3))) }) } {
                                 __v if __v == 0 => {
                                     (*Scen_70_get_mut())
                                         .CDifficulty = DiffType_DIFF_HARD;
                                     (*Scen_70_get_mut())
                                         .Difficulty = DiffType_DIFF_EASY;
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == 1 => {
                                     (*Scen_70_get_mut())
                                         .CDifficulty = DiffType_DIFF_HARD;
                                     (*Scen_70_get_mut())
                                         .Difficulty = DiffType_DIFF_NORMAL;
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == 2 => {
                                     (*Scen_70_get_mut())
                                         .CDifficulty = DiffType_DIFF_NORMAL;
                                     (*Scen_70_get_mut())
                                         .Difficulty = DiffType_DIFF_NORMAL;
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == 3 => {
                                     (*Scen_70_get_mut())
                                         .CDifficulty = DiffType_DIFF_EASY;
                                     (*Scen_70_get_mut())
                                         .Difficulty = DiffType_DIFF_NORMAL;
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == 4 => {
                                     (*Scen_70_get_mut())
                                         .CDifficulty = DiffType_DIFF_EASY;
                                     (*Scen_70_get_mut())
                                         .Difficulty = DiffType_DIFF_HARD;
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 _ => {}
                             }
@@ -9280,42 +9280,42 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                             (*Scen_70_get_mut()).Difficulty =
                                 DiffType_DIFF_NORMAL;
                         } else {
-                            'switch: {
+                            'switch_3: {
                                 match { (unsafe { Fetch_Difficulty_184() }) } {
                                     __v if __v == 0 => {
                                         (*Scen_70_get_mut())
                                             .CDifficulty = DiffType_DIFF_HARD;
                                         (*Scen_70_get_mut())
                                             .Difficulty = DiffType_DIFF_EASY;
-                                        break 'switch;
+                                        break 'switch_3;
                                     }
                                     __v if __v == 1 => {
                                         (*Scen_70_get_mut())
                                             .CDifficulty = DiffType_DIFF_HARD;
                                         (*Scen_70_get_mut())
                                             .Difficulty = DiffType_DIFF_NORMAL;
-                                        break 'switch;
+                                        break 'switch_3;
                                     }
                                     __v if __v == 2 => {
                                         (*Scen_70_get_mut())
                                             .CDifficulty = DiffType_DIFF_NORMAL;
                                         (*Scen_70_get_mut())
                                             .Difficulty = DiffType_DIFF_NORMAL;
-                                        break 'switch;
+                                        break 'switch_3;
                                     }
                                     __v if __v == 3 => {
                                         (*Scen_70_get_mut())
                                             .CDifficulty = DiffType_DIFF_EASY;
                                         (*Scen_70_get_mut())
                                             .Difficulty = DiffType_DIFF_NORMAL;
-                                        break 'switch;
+                                        break 'switch_3;
                                     }
                                     __v if __v == 4 => {
                                         (*Scen_70_get_mut())
                                             .CDifficulty = DiffType_DIFF_EASY;
                                         (*Scen_70_get_mut())
                                             .Difficulty = DiffType_DIFF_HARD;
-                                        break 'switch;
+                                        break 'switch_3;
                                     }
                                     _ => {}
                                 }
@@ -9340,7 +9340,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                     )
                                 });
                             } else {
-                                'switch: {
+                                'switch_4: {
                                     match {
                                         (unsafe {
                                             WWMessageBoxClass::Process_1(
@@ -9360,7 +9360,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                     c"SCU01EA.INI".as_ptr(),
                                                 )
                                             });
-                                            break 'switch;
+                                            break 'switch_4;
                                         }
                                         __v if __v == 0 => {
                                             (unsafe {
@@ -9369,7 +9369,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                     c"SCG01EA.INI".as_ptr(),
                                                 )
                                             });
-                                            break 'switch;
+                                            break 'switch_4;
                                         }
                                         _ => {
                                             selection = (anon_248_SEL_NONE as i32);
@@ -9445,7 +9445,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                         break 'switch;
                     }
                     __v if __v == (anon_248_SEL_MULTIPLAYER_GAME as i32) => {
-                        'switch: {
+                        'switch_5: {
                             match {
                                 ((*Session_69_get_mut()).Type
                                     as i32)
@@ -9460,15 +9460,15 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                         display = true;
                                         selection = (anon_248_SEL_NONE as i32);
                                     }
-                                    break 'switch;
+                                    break 'switch_5;
                                 }
                                 __v if __v == (GameType_GAME_SKIRMISH as i32) => {
-                                    break 'switch;
+                                    break 'switch_5;
                                 }
                                 __v if __v == (GameType_GAME_NULL_MODEM as i32)
                                     || __v == (GameType_GAME_MODEM as i32) =>
                                 {
-                                    break 'switch;
+                                    break 'switch_5;
                                 }
                                 __v if __v == (GameType_GAME_INTERNET as i32) => {
                                     if ((*Special_64_get_mut())
@@ -9559,7 +9559,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                     c"RA95 - Entering read loop.\n".as_ptr(),
                                                 )
                                             });
-                                            'loop_: while (unsafe {
+                                            'loop__3: while (unsafe {
                                                 WinsockClass::Read(
                                                     &raw mut (*Winsock_76_get_mut()),
                                                     (temp_buffer as *mut c_void),
@@ -9578,7 +9578,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                         true,
                                                     )
                                                 });
-                                                'loop_: while (unsafe {
+                                                'loop__4: while (unsafe {
                                                     CountDownTimerClass::Time(&raw mut ptimer)
                                                 }) {}
                                                 (unsafe {
@@ -9609,7 +9609,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                             selection = (anon_248_SEL_EXIT as i32);
                                             (*Special_64_get_mut())
                                             .IsFromWChat = (false as u32);
-                                            break 'switch;
+                                            break 'switch_5;
                                         }
                                         (unsafe {
                                             WWDebugString_201(
@@ -9642,7 +9642,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                 (unsafe {
                                                     WWDebugString_201 ( c"RA95 - Server_Remote_Connect returned success.\n" .as_ptr() , )
                                                 });
-                                                break 'switch;
+                                                break 'switch_5;
                                             } else {
                                                 (unsafe {
                                                     WinsockClass::Close(
@@ -9657,7 +9657,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                         &raw mut (*DDEServer_75_get_mut()),
                                                     )
                                                 });
-                                                break 'switch;
+                                                break 'switch_5;
                                             }
                                         } else {
                                             (unsafe {
@@ -9667,7 +9667,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                 (unsafe {
                                                     WWDebugString_201 ( c"RA95 - Client_Remote_Connect returned success.\n" .as_ptr() , )
                                                 });
-                                                break 'switch;
+                                                break 'switch_5;
                                             } else {
                                                 (unsafe {
                                                     WinsockClass::Close(
@@ -9682,7 +9682,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                                         &raw mut (*DDEServer_75_get_mut()),
                                                     )
                                                 });
-                                                break 'switch;
+                                                break 'switch_5;
                                             }
                                         }
                                     } else {
@@ -9696,12 +9696,12 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                             selection = (anon_248_SEL_NONE as i32);
                                         }
                                     }
-                                    break 'switch;
+                                    break 'switch_5;
                                 }
                                 _ => {}
                             }
                         };
-                        'switch: {
+                        'switch_6: {
                             match {
                                 ((*Session_69_get_mut()).Type
                                     as i32)
@@ -9720,7 +9720,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                     (*Options_66_get_mut())
                                         .ScoreVolume = (*Options_66_get_mut())
                                     .MultiScoreVolume;
-                                    break 'switch;
+                                    break 'switch_6;
                                 }
                                 __v if __v == (GameType_GAME_IPX as i32) => {
                                     (unsafe {
@@ -9752,7 +9752,7 @@ pub unsafe fn Select_Game_247(mut fade: bool) -> bool {
                                         display = true;
                                         selection = (anon_248_SEL_NONE as i32);
                                     }
-                                    break 'switch;
+                                    break 'switch_6;
                                 }
                                 _ => {}
                             }
@@ -10184,8 +10184,8 @@ pub unsafe fn Parse_Command_Line_253(mut argc: i32, mut argv: *mut *mut c_char) 
                 let mut dest: *mut c_char = arg_string.as_mut_ptr();
                 {
                     let mut i: i32 = 0;
-                    'loop_: while ((i) < (str_len)) {
-                        'for_body: {
+                    'loop__5: while ((i) < (str_len)) {
+                        'for_body_3: {
                             if (((*src) as i32) == (('\"' as c_char) as i32)) {
                                 src.postfix_inc();
                             } else {
@@ -10210,7 +10210,7 @@ pub unsafe fn Parse_Command_Line_253(mut argc: i32, mut argv: *mut *mut c_char) 
                 let mut ob: i32 = (unsafe { Obfuscate_254((string).cast_const()) });
                 let mut optr: *const i32 = ((&(*CheatCodes_55_get_mut())[(0) as usize] as *const u32)
                     as *const u32 as *const i32);
-                'loop_: while ((*optr) != 0) {
+                'loop__6: while ((*optr) != 0) {
                     if ((*optr.postfix_inc()) == (ob)) {
                         (*Debug_Playtest_123_get_mut()) = true;
                         (*Debug_Flag_121_get_mut()) = true;
@@ -10220,7 +10220,7 @@ pub unsafe fn Parse_Command_Line_253(mut argc: i32, mut argv: *mut *mut c_char) 
                 optr = ((&(*PlayCodes_54_get_mut())
                     [(0) as usize] as *const u32) as *const u32
                     as *const i32);
-                'loop_: while ((*optr) != 0) {
+                'loop__7: while ((*optr) != 0) {
                     if ((*optr.postfix_inc()) == (ob)) {
                         (*Debug_Playtest_123_get_mut()) = true;
                         (*Debug_Flag_121_get_mut()) = true;
@@ -10230,7 +10230,7 @@ pub unsafe fn Parse_Command_Line_253(mut argc: i32, mut argv: *mut *mut c_char) 
                 optr = ((&(*EditorCodes_56_get_mut())
                     [(0) as usize] as *const u32) as *const u32
                     as *const i32);
-                'loop_: while ((*optr) != 0) {
+                'loop__8: while ((*optr) != 0) {
                     if ((*optr.postfix_inc()) == (ob)) {
                         (*Debug_Map_119_get_mut()) = true;
                         (*Debug_Unshroud_120_get_mut()) = true;
@@ -10269,7 +10269,7 @@ pub unsafe fn Parse_Command_Line_253(mut argc: i32, mut argv: *mut *mut c_char) 
                     let mut i: i32 = 0;
                     let mut p: *mut c_char =
                         (unsafe { strtok_255(string.offset((8) as isize), c".".as_ptr()) });
-                    'loop_: while !(p).is_null() {
+                    'loop__9: while !(p).is_null() {
                         let mut x: i32 = 0_i32;
                         (unsafe {
                             sscanf_256(
@@ -10353,7 +10353,7 @@ pub unsafe fn Parse_Command_Line_253(mut argc: i32, mut argv: *mut *mut c_char) 
                 }) == (0))
                 {
                     string = (string).wrapping_add(cnc_strlen(c"-X".as_ptr()) as usize);
-                    'loop_: while ((*string) != 0) {
+                    'loop__10: while ((*string) != 0) {
                         let mut code: c_char = (*string.postfix_inc());
                         'switch: {
                             match {
@@ -10778,8 +10778,8 @@ pub unsafe fn Init_Color_Remaps_244() {
                         .as_mut_ptr();
                 {
                     let mut color: i32 = 0;
-                    'loop_: while ((color) < (256)) {
-                        'for_body: {
+                    'loop__11: while ((color) < (256)) {
+                        'for_body_4: {
                             (*ptr.offset((color) as isize)) = (color as u8);
                         }
                         color.postfix_inc();
@@ -10787,8 +10787,8 @@ pub unsafe fn Init_Color_Remaps_244() {
                 }
                 let mut index: i32 = 0_i32;
                 index = 0;
-                'loop_: while ((index) < (16)) {
-                    'for_body: {
+                'loop__12: while ((index) < (16)) {
+                    'for_body_5: {
                         (*ptr.offset(
                             (unsafe {
                                 GraphicBufferClass::Get_Pixel(
@@ -10808,8 +10808,8 @@ pub unsafe fn Init_Color_Remaps_244() {
                     index.postfix_inc();
                 }
                 index = 0;
-                'loop_: while ((index) < (6)) {
-                    'for_body: {
+                'loop__13: while ((index) < (6)) {
+                    'for_body_6: {
                         (*ColorRemaps_24_get_mut())
                             [(pcolor) as usize]
                             .FontRemap[((10) + (index)) as usize] = ((unsafe {
@@ -11337,7 +11337,7 @@ pub unsafe fn Init_Expansion_Files_264() {
                 });
                 if ((file_handle) != ((-1_i32 as i64) as *mut c_void)) {
                     let mut __do_while = true;
-                    'loop_: while __do_while
+                    'loop__14: while __do_while
                         || ((unsafe {
                             FindNextFile_164(file_handle, (&mut find_data as *mut WIN32_FIND_DATA))
                         }) != 0)
@@ -11382,7 +11382,7 @@ pub unsafe fn Init_Expansion_Files_264() {
                 });
                 if ((file_handle) != ((-1_i32 as i64) as *mut c_void)) {
                     let mut __do_while = true;
-                    'loop_: while __do_while
+                    'loop__15: while __do_while
                         || ((unsafe {
                             FindNextFile_164(file_handle, (&mut find_data as *mut WIN32_FIND_DATA))
                         }) != 0)
