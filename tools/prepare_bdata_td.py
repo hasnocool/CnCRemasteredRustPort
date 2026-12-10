@@ -55,7 +55,7 @@ int main()
 	for (unsigned i = 0; i < sizeof(idx)/sizeof(idx[0]); i++) {
 		BuildingTypeClass const & b =
 			BuildingTypeClass::As_Reference((StructType)idx[i]);
-		std::printf("ref %d %d %s %d %d %08x %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
+		std::printf("ref %d %d %s %d %d %08x %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
 			idx[i], (int)b.Type, b.IniName, b.Name, (int)b.ToBuild,
 			(unsigned)b.ExitPoint, (int)b.StartFace, (int)b.Capacity,
 			(int)b.Power, (int)b.Drain, (int)b.Size,
@@ -130,18 +130,18 @@ EXPECTED = (
     # Native x86-64 layout of `TYPE.H:232-856`.
     "size 16 40 104 248",
     # `BDATA.CPP:169-3854`, the table in `Pointers` order.
-    "ref 0 0 WEAP 171 4 01a000ea 0 0 0 30 6 0 1 0 1 1 0 0 1 0",
-    "ref 1 1 GTWR 111 0 00000000 0 0 0 10 0 0 0 0 0 1 0 0 0 0",
-    "ref 5 5 GUN 155 0 00000000 208 0 0 20 0 0 0 0 0 1 0 0 0 0",
-    "ref 10 10 SAM 90 0 00000000 0 0 0 20 1 0 0 0 0 1 0 0 0 0",
-    "ref 20 20 TMPL 176 0 00000000 0 0 0 150 6 0 1 0 0 1 0 0 0 0",
-    "ref 22 22 MISS 154 0 00000000 0 0 0 0 5 0 1 0 0 0 0 0 1 0",
-    "ref 23 23 V01 118 0 00000000 0 0 0 0 3 0 0 0 0 0 1 0 0 0",
-    "ref 30 30 V08 125 0 00000000 0 0 0 0 0 0 0 0 0 0 1 0 0 0",
-    "ref 40 40 V18 135 0 00000000 0 0 0 0 0 0 0 0 0 0 1 0 0 0",
-    "ref 50 50 V28 144 0 00000000 0 0 0 0 0 0 0 0 0 0 1 0 0 0",
-    "ref 60 60 SBAG 166 0 00000000 0 0 0 0 0 0 0 1 0 1 0 1 0 0",
-    "ref 64 64 WOOD 170 0 00000000 0 0 0 0 0 0 0 1 0 1 0 1 0 0",
+    "ref 0 0 WEAP 171 4 01a000ea 0 0 0 30 6 0 1 0 1 1 0 0 1",
+    "ref 1 1 GTWR 111 0 00000000 0 0 0 10 0 0 0 0 0 1 0 0 0",
+    "ref 5 5 GUN 155 0 00000000 208 0 0 20 0 0 0 0 0 1 0 0 0",
+    "ref 10 10 SAM 90 0 00000000 0 0 0 20 1 0 0 0 0 1 0 0 0",
+    "ref 20 20 TMPL 176 0 00000000 0 0 0 150 6 0 1 0 0 1 0 0 0",
+    "ref 22 22 MISS 154 0 00000000 0 0 0 0 5 0 1 0 0 0 0 0 1",
+    "ref 23 23 V01 118 0 00000000 0 0 0 0 3 0 0 0 0 0 1 0 0",
+    "ref 30 30 V08 125 0 00000000 0 0 0 0 0 0 0 0 0 0 1 0 0",
+    "ref 40 40 V18 135 0 00000000 0 0 0 0 0 0 0 0 0 0 1 0 0",
+    "ref 50 50 V28 144 0 00000000 0 0 0 0 0 0 0 0 0 0 1 0 0",
+    "ref 60 60 SBAG 166 0 00000000 0 0 0 0 0 0 0 1 0 1 0 1 0",
+    "ref 64 64 WOOD 170 0 00000000 0 0 0 0 0 0 0 1 0 1 0 1 0",
     # `From_Name`: the shipped `stricmp` is case-insensitive.
     "from 0 0 5 -1",
     # `One_Time`'s cameo/buildup/image tokens (`_makepath` + name token).
