@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 # ci-local.sh -- central CI gate (see docs/hybrid-migration.md + TODO.md).
 #
-# Single gate definition, run locally and remotely: the local run is
-# authoritative and required before push (push only on exit 0),
-# regardless of remote status. GitHub Actions free tier
-# (.github/workflows/gate.yml) runs this same script. Change the checks
-# here only. See docs/development/LOCAL_CI.md and
-# docs/development/CI_WORKFLOW.md.
+# Single gate definition, run locally only: required before push
+# (push only on exit 0). Change the checks here only. See
+# docs/development/LOCAL_CI.md and docs/development/CI_WORKFLOW.md.
 #
 # The script never modifies source files: formatting is check-only, and the
 # external stages (reproduce, C++ harness) run only under --full.
@@ -31,8 +28,8 @@ print_usage() {
     printf '%s\n' \
         "Usage: bash scripts/ci-local.sh [OPTIONS]" \
         "" \
-        "Central CI gate (sole validation definition; local run authoritative)." \
-        "The same script runs on free-tier GitHub Actions (.github/workflows/gate.yml)." \
+        "Central CI gate (sole validation definition; local-only)." \
+        "Run locally before push; push only on exit 0." \
         "See docs/development/LOCAL_CI.md and docs/development/CI_WORKFLOW.md." \
         "The script works from any current directory and always uses the rust/" \
         "workspace manifest. It never modifies source files." \
