@@ -83,15 +83,15 @@ TECHNO_FIELDS = """    pub House: *mut HouseClass,
     pub WeaponRange1: i32,
 """
 
-ABSTRACT_TYPE_FIELDS = """    pub ID: i32,
-    pub RTTI: RTTIType,
+ABSTRACT_TYPE_FIELDS = """    pub IniName: [c_char; 9],
+    pub Name: i32,
 """
 
-OBJECT_TYPE_FIELDS = """    pub MaxStrength: u16,
-    pub IsFootprint: u32,
-    pub IsSentient: u32,
+OBJECT_TYPE_FIELDS = """    pub ObjectTypeFlags: u32,
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
     pub ImageData: *const c_void,
-    pub FixupCoord: u32,
+    pub RadarIcon: *const c_void,
 """
 
 RADAR_FIELDS = """    pub RadarActive: bool,
@@ -151,6 +151,8 @@ def pack_bullet_flags(text):
     # BULLET.H:142 (IsLocked, own word after TarCom); TYPE.H:1202-1275
     # (BulletTypeClass, twelve bits in one word before Type). The
     # OverlayTypeClass IsHigh field is a different member and stays.
+    # TYPE.H:280-327 (ObjectTypeClass, eight bits in one word before
+    # Armor; IsSentient is bit 7). Restored with the shipped base layout.
     type_fields = (("IsHigh", 0), ("IsArcing", 1), ("IsHoming", 2), ("IsDropping", 3),
                    ("IsInvisible", 4), ("IsProximityArmed", 5), ("IsFlameEquipped", 6),
                    ("IsFueled", 7), ("IsFaceless", 8), ("IsInaccurate", 9),
@@ -168,6 +170,16 @@ def pack_bullet_flags(text):
     if text.count(type_writes) != 1:
         raise SystemExit("patch_bullet_td_output: BulletTypeClass zero-writes %d != 1" % text.count(type_writes))
     text = text.replace(type_writes, "        (&raw mut (*this).BulletTypeFlags).write(0_u32);\n")
+    obj_fields = (("IsCrushable", 0), ("IsStealthy", 1), ("IsSelectable", 2),
+                  ("IsLegalTarget", 3), ("IsInsignificant", 4), ("IsImmune", 5),
+                  ("IsFlammable", 6), ("IsSentient", 7))
+    obj_block = "".join("    pub %s: u32,\n" % n for n, _ in obj_fields)
+    text = replace_once(text, obj_block, "    pub ObjectTypeFlags: u32,\n",
+                        "ObjectTypeClass bitfield word")
+    obj_writes = "".join("        (&raw mut (*this).%s).write(0_u32);\n" % n for n, _ in obj_fields)
+    if text.count(obj_writes) != 1:
+        raise SystemExit("patch_bullet_td_output: ObjectTypeClass zero-writes %d != 1" % text.count(obj_writes))
+    text = text.replace(obj_writes, "        (&raw mut (*this).ObjectTypeFlags).write(0_u32);\n")
     bullet_writes = ("        (&raw mut (*this).IsInaccurate).write(0_u32);\n"
                      "        (&raw mut (*this).IsToAnimate).write(0_u32);\n")
     if text.count(bullet_writes) != 2:
@@ -205,9 +217,17 @@ def pack_bullet_flags(text):
         if packed == "BulletFlags":
             text = re.sub(r"\bself\.%s\b" % name,
                           lambda m, b=bit, p=packed: "((self.%s >> %d) & 1)" % (p, b), text)
+    sent_recv = r"\(\*\(unsafe \{ ObjectClass::Class_Of\(\(this\)\.cast_const\(\)\) \}\)\)"
+    text, n_sent = re.subn(r"(%s)\.IsSentient\b" % sent_recv,
+        r"((\1.ObjectTypeFlags >> 7) & 1)", text)
+    if n_sent != 2:
+        raise SystemExit("patch_bullet_td_output: IsSentient reads %d != 2" % n_sent)
     for name in ("IsArcing", "IsHoming", "IsDropping", "IsInvisible", "IsProximityArmed",
                  "IsFlameEquipped", "IsFueled", "IsFaceless", "IsInaccurate",
-                 "IsTranslucent", "IsAntiAircraft", "IsToAnimate", "IsLocked"):
+                 "IsTranslucent", "IsAntiAircraft", "IsToAnimate", "IsLocked",
+                 "IsCrushable", "IsStealthy", "IsSelectable", "IsLegalTarget",
+                 "IsInsignificant", "IsImmune", "IsFlammable", "IsSentient",
+                 "IsFootprint", "FixupCoord"):
         if re.search(r"\.%s\b" % name, text):
             raise SystemExit("patch_bullet_td_output: a widened bullet bitfield survived: %s" % name)
     if text.count(".IsHigh") != 1 or text.count("    pub IsHigh: u32,\n") != 1:
@@ -245,8 +265,10 @@ def main() -> int:
                         "    pub Fly: FlyClass,\n    pub Fuse: FuseClass,\n    pub Class: *const BulletTypeClass,", "BulletClass Fly/Fuse placement")
 
     # 1b. Type-class and Map hierarchy prefixes.
-    text = replace_once(text, "pub struct ObjectTypeClass {\n    pub MaxStrength: u16,",
-                        "pub struct ObjectTypeClass {\n" + ABSTRACT_TYPE_FIELDS + "    pub MaxStrength: u16,", "ObjectTypeClass prefix")
+    # ObjectTypeClass already carries the AbstractTypeClass prefix in the
+    # translator output (IniName/Name flattened); assert that shape.
+    text = replace_once(text, "pub struct ObjectTypeClass {\n" + ABSTRACT_TYPE_FIELDS,
+                        "pub struct ObjectTypeClass {\n" + ABSTRACT_TYPE_FIELDS, "ObjectTypeClass prefix")
     text = replace_once(text, "pub struct TechnoTypeClass {}",
                         "pub struct TechnoTypeClass {\n" + ABSTRACT_TYPE_FIELDS + OBJECT_TYPE_FIELDS + "}", "TechnoTypeClass prefix")
     text = replace_once(text, "pub struct BulletTypeClass {\n    pub IsHigh: u32,",
@@ -335,8 +357,8 @@ pub unsafe fn construct_1(this: *mut Self, mut id: BulletType) {"""
 
     # Type-class ctor chain.
     text = replace_once(text,
-        "pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {\n        (&raw mut (*this).MaxStrength).write(0_u16);",
-        "pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {\n        AbstractTypeClass::construct_1(this as *mut AbstractTypeClass, _a0);\n        (&raw mut (*this).MaxStrength).write(0_u16);", "ObjectTypeClass construct_1 base")
+        "pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {\n        (&raw mut (*this).IsCrushable).write(0_u32);",
+        "pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {\n        AbstractTypeClass::construct_1(this as *mut AbstractTypeClass, x);\n        (&raw mut (*this).IsCrushable).write(0_u32);", "ObjectTypeClass construct_1 base")
     text = replace_once(text,
         "pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {}",
         "pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {\n        ObjectTypeClass::construct_1(this as *mut ObjectTypeClass, x);\n    }", "TechnoTypeClass construct_1 base")
@@ -544,7 +566,7 @@ unsafe fn Occupy_List(&self) -> *const i16 {"""
     text, nslot = re.subn(r"\.as_mut_ptr\(\)\)\s*\.cast_const\(\)\)", ".as_mut_ptr() as *const u8))", text)
     if nslot != 2:
         raise SystemExit("patch_bullet_td_output: slot index casts %d != 2" % nslot)
-    text = text.replace("[u8; 208]", "[u64; 128]")
+    text = text.replace("[u8; 216]", "[u64; 128]")
 
     # 6. Publish BulletClass private fields.
     for field in ("    IsToAnimate: u32,", "    Altitude: i32,", "    Riser: i8,",

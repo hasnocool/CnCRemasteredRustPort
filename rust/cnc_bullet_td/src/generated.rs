@@ -1562,16 +1562,24 @@ pub unsafe fn Distance_80(mut target1: i32, mut target2: i32) -> i32 {
 pub unsafe fn As_Target_82(mut cell: i16) -> i32 {
     return ((((KindType_KIND_CELL as u32) << (12)) | (cell as u32)) as i32);
 }
+pub type ArmorType = u8;
+pub const ArmorType_ARMOR_NONE: ArmorType = 0;
+pub const ArmorType_ARMOR_WOOD: ArmorType = 1;
+pub const ArmorType_ARMOR_ALUMINUM: ArmorType = 2;
+pub const ArmorType_ARMOR_STEEL: ArmorType = 3;
+pub const ArmorType_ARMOR_CONCRETE: ArmorType = 4;
+pub const ArmorType_ARMOR_COUNT: ArmorType = 5;
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct AbstractTypeClass {
-    pub ID: i32,
-    pub RTTI: RTTIType,
+    pub IniName: [c_char; 9],
+    pub Name: i32,
 }
 impl AbstractTypeClass {
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).ID).write(0);
-        (&raw mut (*this).RTTI).write(RTTIType_RTTI_NONE);
+        (&raw mut (*this).IniName).write([0; 9]);
+        (&raw mut (*this).Name).write(0);
+        (*this).IniName[(0) as usize] = ('\0' as c_char);
     }
 }
 impl Default for AbstractTypeClass {
@@ -1588,44 +1596,44 @@ impl Default for AbstractTypeClass {
 #[repr(C)]
 #[derive(Clone)]
 pub struct ObjectTypeClass {
-    pub ID: i32,
-    pub RTTI: RTTIType,
+    pub IniName: [c_char; 9],
+    pub Name: i32,
+
+    pub ObjectTypeFlags: u32,
+    pub Armor: ArmorType,
     pub MaxStrength: u16,
-    pub IsFootprint: u32,
-    pub IsSentient: u32,
     pub ImageData: *const c_void,
-    pub FixupCoord: u32,
+    pub RadarIcon: *const c_void,
 }
 impl ObjectTypeClass {
-    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        AbstractTypeClass::construct_1(this as *mut AbstractTypeClass, _a0);
+pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
+        AbstractTypeClass::construct_1(this as *mut AbstractTypeClass, x);
+        (&raw mut (*this).ObjectTypeFlags).write(0_u32);
+        (&raw mut (*this).Armor).write(ArmorType_ARMOR_NONE);
         (&raw mut (*this).MaxStrength).write(0_u16);
-        (&raw mut (*this).IsFootprint).write(0_u32);
-        (&raw mut (*this).IsSentient).write(0_u32);
         (&raw mut (*this).ImageData).write(std::ptr::null());
-        (&raw mut (*this).FixupCoord).write(0_u32);
+        (&raw mut (*this).RadarIcon).write(std::ptr::null());
     }
-    pub unsafe fn Get_Image_Data(this: *const Self) -> *const c_void {
+pub unsafe fn Get_Image_Data(this: *const Self) -> *const c_void {
         return ((*this).ImageData);
     }
-    pub unsafe fn Coord_Fixup(this: *const Self, mut coord: u32) -> u32 {
-        return (if (((*this).FixupCoord) != (0_u32)) {
-            (*this).FixupCoord
-        } else {
-            coord
-        });
+pub unsafe fn Get_Radar_Data(this: *const Self) -> *const c_void {
+        return ((*this).RadarIcon);
+    }
+unsafe fn Coord_Fixup(&self, mut coord: u32) -> u32 {
+        return (coord);
     }
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TechnoTypeClass {
-    pub ID: i32,
-    pub RTTI: RTTIType,
+    pub IniName: [c_char; 9],
+    pub Name: i32,
+    pub ObjectTypeFlags: u32,
+    pub Armor: ArmorType,
     pub MaxStrength: u16,
-    pub IsFootprint: u32,
-    pub IsSentient: u32,
     pub ImageData: *const c_void,
-    pub FixupCoord: u32,
+    pub RadarIcon: *const c_void,
 }
 impl TechnoTypeClass {
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
@@ -1646,13 +1654,13 @@ impl Default for TechnoTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct BuildingTypeClass {
-    pub ID: i32,
-    pub RTTI: RTTIType,
+    pub IniName: [c_char; 9],
+    pub Name: i32,
+    pub ObjectTypeFlags: u32,
+    pub Armor: ArmorType,
     pub MaxStrength: u16,
-    pub IsFootprint: u32,
-    pub IsSentient: u32,
     pub ImageData: *const c_void,
-    pub FixupCoord: u32,
+    pub RadarIcon: *const c_void,
     pub WidthVal: i32,
     pub HeightVal: i32,
 }
@@ -1678,13 +1686,13 @@ impl Default for BuildingTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct BulletTypeClass {
-    pub ID: i32,
-    pub RTTI: RTTIType,
+    pub IniName: [c_char; 9],
+    pub Name: i32,
+    pub ObjectTypeFlags: u32,
+    pub Armor: ArmorType,
     pub MaxStrength: u16,
-    pub IsFootprint: u32,
-    pub IsSentient: u32,
     pub ImageData: *const c_void,
-    pub FixupCoord: u32,
+    pub RadarIcon: *const c_void,
     pub BulletTypeFlags: u32,
     pub Type: BulletType,
     pub MaxSpeed: MPHType,
@@ -1732,13 +1740,13 @@ impl Default for BulletTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct OverlayTypeClass {
-    pub ID: i32,
-    pub RTTI: RTTIType,
+    pub IniName: [c_char; 9],
+    pub Name: i32,
+    pub ObjectTypeFlags: u32,
+    pub Armor: ArmorType,
     pub MaxStrength: u16,
-    pub IsFootprint: u32,
-    pub IsSentient: u32,
     pub ImageData: *const c_void,
-    pub FixupCoord: u32,
+    pub RadarIcon: *const c_void,
     pub IsHigh: u32,
     pub Type: OverlayType,
 }
@@ -2505,7 +2513,7 @@ pub unsafe fn Limbo(this: *mut Self) -> bool {
                     _layer,
                 )
             });
-            if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsSentient != 0) {
+            if ((((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).ObjectTypeFlags >> 7) & 1) != 0) {
                 (unsafe {
                     LogicStub::Delete(
                         &raw mut (*Logic_89_get_mut()),
@@ -2539,10 +2547,7 @@ pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut facing: u8) -> bool {
                 (*this).IsInLimbo = (false as u32);
                 (*this).IsToDisplay = (false as u32);
                 (*this).Coord = (unsafe {
-                    ObjectTypeClass::Coord_Fixup(
-                        &raw const (*(unsafe { ObjectClass::Class_Of((this).cast_const()) })),
-                        coord,
-                    )
+                    (*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).Coord_Fixup(coord)
                 });
                 if (unsafe { ObjectClass::Mark(this as *mut ObjectClass, MarkType_MARK_DOWN) }) {
                     if ((*this).IsActive != 0) {
@@ -2559,7 +2564,7 @@ pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut facing: u8) -> bool {
                                 )
                             });
                         }
-                        if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsSentient
+                        if ((((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).ObjectTypeFlags >> 7) & 1)
                             != 0)
                         {
                             (unsafe {
@@ -2636,38 +2641,36 @@ pub unsafe fn AI(this: *mut Self) {
                         _layer,
                     )
                 });
-                if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0) {
-                    if (((unsafe { ObjectClass::In_Which_Layer((this).cast_const()) }) as i32)
-                        == (LayerType_LAYER_GROUND as i32))
-                    {
-                        (unsafe {
-                            let _cell: i16 = (unsafe {
-                                Coord_Cell_53(
-                                    (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
-                                )
-                            });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Place_Down(
-                                &raw mut (*Map_88_get_mut()),
-                                _cell,
-                                _object,
+                if (((unsafe { ObjectClass::In_Which_Layer((this).cast_const()) }) as i32)
+                    == (LayerType_LAYER_GROUND as i32))
+                {
+                    (unsafe {
+                        let _cell: i16 = (unsafe {
+                            Coord_Cell_53(
+                                (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
                             )
                         });
-                    } else {
-                        (unsafe {
-                            let _cell: i16 = (unsafe {
-                                Coord_Cell_53(
-                                    (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
-                                )
-                            });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Pick_Up(
-                                &raw mut (*Map_88_get_mut()),
-                                _cell,
-                                _object,
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Place_Down(
+                            &raw mut (*Map_88_get_mut()),
+                            _cell,
+                            _object,
+                        )
+                    });
+                } else {
+                    (unsafe {
+                        let _cell: i16 = (unsafe {
+                            Coord_Cell_53(
+                                (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
                             )
                         });
-                    }
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Pick_Up(
+                            &raw mut (*Map_88_get_mut()),
+                            _cell,
+                            _object,
+                        )
+                    });
                 }
             }
         }
@@ -2687,18 +2690,15 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
             }
             if ((mark as i32) == (MarkType_MARK_OVERLAP_UP as i32)) {
                 if (((*this).IsDown as i32) == (true as i32)) {
-                    if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0)
-                    {
-                        (unsafe {
-                            let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Overlap_Up(
-                                &raw mut (*Map_88_get_mut()),
-                                _cell,
-                                _object,
-                            )
-                        });
-                    }
+                    (unsafe {
+                        let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Overlap_Up(
+                            &raw mut (*Map_88_get_mut()),
+                            _cell,
+                            _object,
+                        )
+                    });
                     (unsafe { ObjectClass::Mark_For_Redraw(this as *mut ObjectClass) });
                     return (true);
                 }
@@ -2706,18 +2706,15 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
             }
             if ((mark as i32) == (MarkType_MARK_OVERLAP_DOWN as i32)) {
                 if (((*this).IsDown as i32) == (true as i32)) {
-                    if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0)
-                    {
-                        (unsafe {
-                            let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Overlap_Down(
-                                &raw mut (*Map_88_get_mut()),
-                                _cell,
-                                _object,
-                            )
-                        });
-                    }
+                    (unsafe {
+                        let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Overlap_Down(
+                            &raw mut (*Map_88_get_mut()),
+                            _cell,
+                            _object,
+                        )
+                    });
                     (unsafe { ObjectClass::Mark_For_Redraw(this as *mut ObjectClass) });
                     return (true);
                 }
@@ -2779,17 +2776,15 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
                         )
                     });
                 }
-                if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0) {
-                    (unsafe {
-                        let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
-                        let _object: *mut ObjectClass = this;
-                        MapClass::Overlap_Up(
-                            &raw mut (*Map_88_get_mut()),
-                            _cell,
-                            _object,
-                        )
-                    });
-                }
+                (unsafe {
+                    let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
+                    let _object: *mut ObjectClass = this;
+                    MapClass::Overlap_Up(
+                        &raw mut (*Map_88_get_mut()),
+                        _cell,
+                        _object,
+                    )
+                });
                 (*this).IsDown = (false as u32);
                 return (true);
             }

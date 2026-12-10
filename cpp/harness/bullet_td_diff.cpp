@@ -39,6 +39,26 @@
 #undef private
 #undef protected
 
+// Restored EA base layout (`TYPE.H` AbstractTypeClass/ObjectTypeClass):
+// pin the C++ offsets/sizeof the Rust parity test mirrors (Rust flattened
+// structs drop the vptr word and allocate full bitfield containers, so
+// Rust absolute offsets are 8 less before the first pointer-aligned
+// field; see rust/cnc_bullet_td/tests/parity.rs).
+#include <cstddef>
+static_assert(sizeof(AbstractTypeClass) == 24, "AbstractTypeClass sizeof");
+static_assert(offsetof(AbstractTypeClass, IniName) == 8, "IniName offset");
+static_assert(offsetof(AbstractTypeClass, Name) == 20, "Name offset");
+static_assert(sizeof(ObjectTypeClass) == 48, "ObjectTypeClass sizeof");
+static_assert(offsetof(ObjectTypeClass, Armor) == 25, "Armor offset");
+static_assert(offsetof(ObjectTypeClass, MaxStrength) == 26, "MaxStrength offset");
+static_assert(offsetof(ObjectTypeClass, ImageData) == 32, "ImageData offset");
+static_assert(offsetof(ObjectTypeClass, RadarIcon) == 40, "RadarIcon offset");
+static_assert(sizeof(BulletTypeClass) == 64, "BulletTypeClass sizeof");
+static_assert(offsetof(BulletTypeClass, Type) == 50, "BulletTypeClass Type offset");
+static_assert(offsetof(BulletTypeClass, MaxSpeed) == 51, "MaxSpeed offset");
+static_assert(offsetof(BulletTypeClass, Arming) == 56, "Arming offset");
+static_assert(offsetof(BulletTypeClass, Range) == 60, "Range offset");
+
 extern int Frame;
 extern bool GameActive;
 extern int ScenarioInit;
@@ -235,7 +255,7 @@ enum {
 	TF_ISHOMING=6, TF_ISDROPPING=7, TF_ISINVISIBLE=8, TF_ISPROX=9, TF_ISFLAME=10,
 	TF_ISFUELED=11, TF_ISFACELESS=12, TF_ISINACC=13, TF_ISTRANS=14, TF_ISAA=15,
 	TF_MAXSPEED=16, TF_WARHEAD=17, TF_EXPLOSION=18,
-	TF_ISFOOTPRINT=24, TF_ISSENTIENT=25, TF_FIXUP=26, TF_MAXSTRENGTH=27
+	TF_ISSENTIENT=25, TF_MAXSTRENGTH=27
 };
 
 struct TypeSpec {
@@ -248,15 +268,14 @@ struct TypeSpec {
 	int maxspeed;
 	int warhead;
 	int explosion;
-	int is_footprint, is_sentient;
-	unsigned fixup;
+	int is_sentient;
 	int maxstrength;
 	size_t image;
 	TypeSpec() : type(4), rot(0), arming(0), range(0), is_high(0), is_arcing(0),
 		is_homing(0), is_dropping(0), is_invisible(0), is_prox(0), is_flame(0),
 		is_fueled(0), is_faceless(0), is_inacc(0), is_trans(0), is_aa(0),
-		maxspeed(40), warhead(1), explosion(-1), is_footprint(0), is_sentient(0),
-		fixup(0), maxstrength(100), image(0x7100) {}
+		maxspeed(40), warhead(1), explosion(-1), is_sentient(0),
+		maxstrength(100), image(0x7100) {}
 };
 
 void apply_type_both(int slot_id, TypeSpec const &s) {
@@ -269,13 +288,12 @@ void apply_type_both(int slot_id, TypeSpec const &s) {
 		{TF_ISFLAME, s.is_flame}, {TF_ISFUELED, s.is_fueled}, {TF_ISFACELESS, s.is_faceless},
 		{TF_ISINACC, s.is_inacc}, {TF_ISTRANS, s.is_trans}, {TF_ISAA, s.is_aa},
 		{TF_MAXSPEED, s.maxspeed}, {TF_WARHEAD, s.warhead}, {TF_EXPLOSION, s.explosion},
-		{TF_ISFOOTPRINT, s.is_footprint}, {TF_ISSENTIENT, s.is_sentient},
+		{TF_ISSENTIENT, s.is_sentient},
 		{TF_MAXSTRENGTH, s.maxstrength},
 	};
 	for (size_t i = 0; i < sizeof(fields)/sizeof(fields[0]); i++) {
 		cnc_bullet_td_type_set_field(rt, fields[i].idx, fields[i].val);
 	}
-	cnc_bullet_td_type_set_field(rt, TF_FIXUP, (long long)s.fixup);
 	ct->Type = (BulletType)s.type;
 	ct->ROT = (unsigned char)s.rot;
 	ct->Arming = s.arming;
@@ -295,9 +313,7 @@ void apply_type_both(int slot_id, TypeSpec const &s) {
 	ct->MaxSpeed = (MPHType)s.maxspeed;
 	ct->Warhead = (WarheadType)s.warhead;
 	ct->Explosion = (AnimType)s.explosion;
-	ct->IsFootprint = (unsigned)s.is_footprint;
 	ct->IsSentient = (unsigned)s.is_sentient;
-	ct->FixupCoord = s.fixup;
 	ct->MaxStrength = (unsigned short)s.maxstrength;
 	ct->ImageData = (void const *)s.image;
 	cnc_bullet_td_type_set_image(rt, s.image);

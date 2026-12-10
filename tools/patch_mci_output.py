@@ -5,7 +5,7 @@
     (the stub TU is translated first, so definitions and call sites
     share the suffixes);
   * reroutes the stub's four snprintf("%s") sites to cnc_sprintf;
-  * resolves the one `(Default::default() as u64)` cast.
+  * resolves the one dwCallback `(Default::default() as u64) as u32` cast.
 
 Usage: patch_mci_output.py IN.rs OUT.rs
 """
@@ -30,8 +30,8 @@ def main():
     text = re.sub(r"\b(CNC_MCI_[A-Za-z_]+?)_\d+\b", r"\1", text)
     text = re.sub(r"\b(mciSendCommand)_\d+\b", r"\1", text)
 
-    text = replace_n(text, "(Default::default() as u64)", "(0_u64)", 1,
-                     "Default::default() as u64 cast")
+    text = replace_n(text, "((Default::default() as u64) as u32)", "(0_u32)", 1,
+                     "Default::default() dwCallback cast")
 
     # snprintf("%s") sites -> cnc_sprintf (all four stub sites).
     def _sprintf_repl(m):

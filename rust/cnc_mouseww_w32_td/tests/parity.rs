@@ -30,6 +30,15 @@ fn field(m: *mut WWMouseClass) -> &'static mut WWMouseClass {
 }
 
 #[test]
+fn point_win32_size() {
+    assert_eq!(std::mem::size_of::<tagPOINT>(), 8);
+    assert_eq!(
+        std::mem::size_of::<tagPOINT>(),
+        std::mem::size_of::<(i32, i32)>()
+    );
+}
+
+#[test]
 fn ctor_fields_and_global_mouse() {
     let _g = lock();
     let (_gb, _vp, m) = setup(24, 24);

@@ -1,9 +1,9 @@
 #include "mouseww_w32.h"
 #include <string.h>
 
-static long StubCursorX = 0;
-static long StubCursorY = 0;
-static long CursorPosCalls = 0;
+static int32_t StubCursorX = 0;
+static int32_t StubCursorY = 0;
+static int32_t CursorPosCalls = 0;
 static int BeginCalls = 0;
 static int EndCalls = 0;
 static int KillCalls = 0;
@@ -92,13 +92,13 @@ void CNC_MOUSEWW_W32_Reset(void)
 	DLLForceMouseY = -1;
 }
 
-void CNC_MOUSEWW_W32_SetCursorPos(long x, long y)
+void CNC_MOUSEWW_W32_SetCursorPos(int32_t x, int32_t y)
 {
 	StubCursorX = x;
 	StubCursorY = y;
 }
 
-long CNC_MOUSEWW_W32_CursorPosCalls(void) { return(CursorPosCalls); }
+int32_t CNC_MOUSEWW_W32_CursorPosCalls(void) { return(CursorPosCalls); }
 void CNC_MOUSEWW_W32_SetForceMouseX(int value) { DLLForceMouseX = value; }
 void CNC_MOUSEWW_W32_SetForceMouseY(int value) { DLLForceMouseY = value; }
 int CNC_MOUSEWW_W32_BeginCalls(void) { return(BeginCalls); }

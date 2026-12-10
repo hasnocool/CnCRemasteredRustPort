@@ -7,7 +7,7 @@
 
 static McistubRecord record;
 
-extern "C" MCIERROR mciSendCommand(UINT wDeviceID, UINT wCommand, DWORD dwFlags, DWORD_PTR dwParam)
+extern "C" MCIERROR mciSendCommand(UINT wDeviceID, UINT wCommand, uint32_t dwFlags, DWORD_PTR dwParam)
 {
 	record.SendCalls++;
 	record.LastDevice = wDeviceID;
@@ -17,7 +17,7 @@ extern "C" MCIERROR mciSendCommand(UINT wDeviceID, UINT wCommand, DWORD dwFlags,
 	switch (wCommand) {
 	case MCI_SYSINFO: {
 		MCI_SYSINFO_PARMS *p = (MCI_SYSINFO_PARMS *)(void *)dwParam;
-		record.SysinfoRetSize = p ? (unsigned long)p->dwRetSize : 0;
+		record.SysinfoRetSize = p ? (uint32_t)p->dwRetSize : 0;
 		if (dwFlags & MCI_SYSINFO_QUANTITY) {
 			if (p && p->lpstrReturn) *(unsigned int *)(void *)p->lpstrReturn = record.SysinfoCount;
 		} else if (dwFlags & MCI_SYSINFO_NAME) {
@@ -44,7 +44,7 @@ extern "C" MCIERROR mciSendCommand(UINT wDeviceID, UINT wCommand, DWORD dwFlags,
 	case MCI_GETDEVCAPS: {
 		record.CapsCalls++;
 		MCI_GETDEVCAPS_PARMS *p = (MCI_GETDEVCAPS_PARMS *)(void *)dwParam;
-		if (p && p->dwItem < 16) p->dwReturn = (DWORD)record.CapsValues[p->dwItem];
+		if (p && p->dwItem < 16) p->dwReturn = (uint32_t)record.CapsValues[p->dwItem];
 		return (MCIERROR)record.CapsResult;
 	}
 	default:
@@ -71,7 +71,7 @@ void CNC_MCI_Open_Set(int result, unsigned int device_id)
 	record.OpenDeviceID = device_id;
 }
 void CNC_MCI_Close_Set(int result) { record.CloseResult = result; }
-void CNC_MCI_Caps_Set(int result, unsigned int item, unsigned long value)
+void CNC_MCI_Caps_Set(int result, unsigned int item, uint32_t value)
 {
 	record.CapsResult = result;
 	if (item < 16) record.CapsValues[item] = value;

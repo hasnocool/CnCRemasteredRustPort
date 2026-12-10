@@ -88,6 +88,7 @@ static void reset_both(void) {
     cnc_mcimovie_record_reset();
 }
 int main(void) {
+    CHECK(sizeof(POINT) == 8 && sizeof(RECT) == 16, "win32-point-rect-size");
     void *mainwin = (void *)(uintptr_t)0x1234;
     void *playwin = (void *)(uintptr_t)0x5678;
     // fresh ctor + inactive pause/close/play/getwidth

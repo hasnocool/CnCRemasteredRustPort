@@ -26,7 +26,7 @@ void cnc_mci_sysinfo_set(int, unsigned int);
 void cnc_mci_info_set(int, char const *);
 void cnc_mci_open_set(int, unsigned int);
 void cnc_mci_close_set(int);
-void cnc_mci_caps_set(int, unsigned int, unsigned long);
+void cnc_mci_caps_set(int, unsigned int, uint32_t);
 void cnc_mci_device_name_set(int, char const *);
 }
 static int checks = 0, failures = 0;

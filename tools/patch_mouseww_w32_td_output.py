@@ -4,11 +4,12 @@
 The normaliser drops the Destructible impl, taking ~WWMouseClass with
 it; restore it from the shipped body (note: the shipped destructor does
 not free EraseBuffer -- replicated). Stable names for the suffixed free
-and stub functions. The shim tagPOINT type is also missing from the
-generated crate (normaliser drops it as external); define it here.
-Width pin: DWORD callback/timeSetEvent parameters are pinned to uint32_t
-in prepare; the restored tagPOINT LONG fields are i32 here. The stub
-cursor globals stay i64 (recorder API), cast at the GetCursorPos writes.
+and stub functions. Width pin: DWORD callback/timeSetEvent parameters
+are pinned to uint32_t in prepare. The own-mod header defines
+tagPOINT/tagRECT with int32_t fields (the shared shim spells LONG as
+host long, 64-bit), so cpp2rust emits the i32 tagPOINT itself; the
+stub cursor globals and recorder API are pinned to int32_t in
+prepare, so GetCursorPos writes i32 fields directly (no cast here).
 """
 import re, sys
 from pathlib import Path
@@ -19,13 +20,6 @@ NAMES = ("Block_Mouse", "Unblock_Mouse", "Process_Mouse", "Hide_Mouse", "Show_Mo
          "LeaveCriticalSection", "GetCursorPos", "timeBeginPeriod", "timeEndPeriod",
          "timeSetEvent", "timeKillEvent")
 POSTLUDE = '''
-#[repr(C)]
-#[derive(Copy, Clone, Default)]
-pub struct tagPOINT {
-    pub x: i32,
-    pub y: i32,
-}
-
 impl WWMouseClass {
     pub unsafe fn destroy_mouse(this: *mut Self) {
         (*this).MouseUpdate += 1;
@@ -63,11 +57,14 @@ def main():
     for name in NAMES:
         text = re.sub(r"\b%s_\d+\b" % name, name, text)
     text = re.sub(r"\b(CNC_MOUSEWW_W32_TD_[A-Za-z]+?)_\d+\b", r"\1", text)
-    # Pinned tagPOINT is i32; stub cursor globals stay i64 (recorder API).
+    # Own-header tagPOINT (int32_t fields) and int32_t stub cursor
+    # globals are emitted by cpp2rust directly; assert the i32 layout
+    # and direct GetCursorPos writes (no i64 recorder casts survive).
+    assert "pub struct tagPOINT {\n    pub x: i32,\n    pub y: i32,\n}" in text, \
+        "emitted tagPOINT i32 layout missing"
     for stub, field in (("StubCursorX_1", "x"), ("StubCursorY_2", "y")):
         old = "(*pt).%s = (*%s_get_mut());" % (field, stub)
-        assert text.count(old) == 1, f"GetCursorPos {field} cast site missing"
-        text = text.replace(old, "(*pt).%s = ((*%s_get_mut()) as i32);" % (field, stub))
+        assert text.count(old) == 1, f"GetCursorPos {field} direct write missing"
     text = text.rstrip() + "\n" + POSTLUDE
     dst.write_text(text)
     return 0

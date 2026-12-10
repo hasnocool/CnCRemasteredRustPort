@@ -1,0 +1,11 @@
+{
+  "name": "cnc-migration-reviewer",
+  "displayName": "CnC 1:1 Migration Reviewer",
+  "version": "1.0.0",
+  "description": "High-accuracy 1:1 C++/Rust port reviewer for CnCRemasteredRustMigration: builds and debugs C++ references and Rust crates, verifies 1:1 differential output parity, and submits GitHub PR reviews and comments via gh.",
+  "suggestedPrompts": [
+    "Review PR #123 with gh, build both C++ and Rust, verify 1:1 parity, and post review comments",
+    "Audit the current working tree modules for 1:1 C++ fidelity, build/test debug & release, and run differential harnesses",
+    "Debug why a module's C++ and Rust differential harness outputs diverge"
+  ]
+}

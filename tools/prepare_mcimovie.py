@@ -3,8 +3,12 @@
 
 Width pin: MCIMOVIE.H `LONG mWidth/mHeight` and GetWidth/GetHeight are
 32-bit Win32 longs; the header pins them to int32_t (host long is 64-bit).
-The POINT/RECT spellings the translator drops are pinned in
-patch_mcimovie_output.py."""
+The stub header defines own tagPOINT/tagRECT with int32_t fields
+(the shared shim spells LONG as host long, 64-bit; its names are
+mangled on include) so GetClientRect/ClientToScreen write 4-byte
+fields and SizeDestination's (LPPOINT)&rect + 1 lands on right/bottom.
+The translator drops the shim structs; the patch restores the i32
+POINT/RECT spellings in Rust."""
 import subprocess, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
@@ -26,6 +30,11 @@ def main():
     hdr = (root / "mcimovie.h").read_text()
     assert "int32_t mWidth, mHeight;" in hdr, "header width pin missing"
     assert "int32_t GetWidth(void)" in hdr, "header GetWidth pin missing"
+    stub_h = (root / "mcimoviestub.h").read_text()
+    assert "typedef struct tagPOINT" in stub_h, "own tagPOINT missing"
+    assert "int32_t x;" in stub_h and "int32_t left;" in stub_h, "POINT/RECT int32 pin missing"
+    assert 'static_assert(sizeof(POINT) == 8' in stub_h, "POINT size pin missing"
+    assert 'static_assert(sizeof(RECT) == 16' in stub_h, "RECT size pin missing"
     for tu in ["mcimoviestub.cpp", "mcimovie.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_mcimovie_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

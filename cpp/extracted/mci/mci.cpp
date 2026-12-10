@@ -335,8 +335,8 @@ const char* MCI::GetDeviceTypeName(uint32_t type)
 
 bool MCI::EnumerateDevices(MCIEnumCB* callback, void* context)
 	{
-	DWORD count;
-	DWORD i;
+	uint32_t count;
+	uint32_t i;
 	char name[64];
 	MCIDevice device;
 

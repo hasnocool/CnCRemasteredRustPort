@@ -1242,25 +1242,45 @@ pub unsafe fn Distance_80(mut target1: i32, mut target2: i32) -> i32 {
 pub unsafe fn As_Target_82(mut cell: i16) -> i32 {
     return ((((KindType_KIND_CELL as u32) << (12)) | (cell as u32)) as i32);
 }
+pub type ArmorType = u8;
+pub const ArmorType_ARMOR_NONE: ArmorType = 0;
+pub const ArmorType_ARMOR_WOOD: ArmorType = 1;
+pub const ArmorType_ARMOR_ALUMINUM: ArmorType = 2;
+pub const ArmorType_ARMOR_STEEL: ArmorType = 3;
+pub const ArmorType_ARMOR_CONCRETE: ArmorType = 4;
+pub const ArmorType_ARMOR_COUNT: ArmorType = 5;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
 )]
+#[memberwise(copy_assign, move_assign)]
 #[cpp_from(NoInitClass, construct_1, ptr)]
 pub struct AbstractTypeClass {
-    pub ID: i32,
-    pub RTTI: RTTIType,
+    pub IniName: [libc::c_char; 9],
+    pub Name: i32,
 }
 impl AbstractTypeClass {
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).ID).write(0);
-        (&raw mut (*this).RTTI).write(RTTIType_RTTI_NONE);
+        (&raw mut (*this).IniName).write([0; 9]);
+        (&raw mut (*this).Name).write(0);
+        (*this).IniName[(0) as usize] = ('\0' as libc::c_char);
     }
 }
 impl DefaultConstructibleUnsafe for AbstractTypeClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).ID).write(0);
-        (&raw mut (*this).RTTI).write(RTTIType_RTTI_NONE);
+        (&raw mut (*this).IniName).write([0; 9]);
+        (&raw mut (*this).Name).write(0);
+        (*this).IniName[(0) as usize] = ('\0' as libc::c_char);
     }
 }
 impl Default for AbstractTypeClass {
@@ -1278,38 +1298,55 @@ impl Default for AbstractTypeClass {
 #[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe)]
 #[cpp_from(NoInitClass, construct_1, ptr)]
 pub struct ObjectTypeClass {
-    pub MaxStrength: u16,
-    pub IsFootprint: u32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
     pub IsSentient: u32,
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
     pub ImageData: *const ::libc::c_void,
-    pub FixupCoord: u32,
+    pub RadarIcon: *const ::libc::c_void,
 }
 impl ObjectTypeClass {
-    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).MaxStrength).write(0_u16);
-        (&raw mut (*this).IsFootprint).write(0_u32);
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).IsCrushable).write(0_u32);
+        (&raw mut (*this).IsStealthy).write(0_u32);
+        (&raw mut (*this).IsSelectable).write(0_u32);
+        (&raw mut (*this).IsLegalTarget).write(0_u32);
+        (&raw mut (*this).IsInsignificant).write(0_u32);
+        (&raw mut (*this).IsImmune).write(0_u32);
+        (&raw mut (*this).IsFlammable).write(0_u32);
         (&raw mut (*this).IsSentient).write(0_u32);
+        (&raw mut (*this).Armor).write(ArmorType_ARMOR_NONE);
+        (&raw mut (*this).MaxStrength).write(0_u16);
         (&raw mut (*this).ImageData).write(std::ptr::null());
-        (&raw mut (*this).FixupCoord).write(0_u32);
+        (&raw mut (*this).RadarIcon).write(std::ptr::null());
     }
     pub unsafe fn Get_Image_Data(this: *const Self) -> *const ::libc::c_void {
         return ((*this).ImageData);
     }
-    pub unsafe fn Coord_Fixup(this: *const Self, mut coord: u32) -> u32 {
-        return (if (((*this).FixupCoord) != (0_u32)) {
-            (*this).FixupCoord
-        } else {
-            coord
-        });
+    pub unsafe fn Get_Radar_Data(this: *const Self) -> *const ::libc::c_void {
+        return ((*this).RadarIcon);
     }
 }
 impl DefaultConstructibleUnsafe for ObjectTypeClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).MaxStrength).write(0_u16);
-        (&raw mut (*this).IsFootprint).write(0_u32);
+        (&raw mut (*this).IsCrushable).write(0_u32);
+        (&raw mut (*this).IsStealthy).write(0_u32);
+        (&raw mut (*this).IsSelectable).write(0_u32);
+        (&raw mut (*this).IsLegalTarget).write(0_u32);
+        (&raw mut (*this).IsInsignificant).write(0_u32);
+        (&raw mut (*this).IsImmune).write(0_u32);
+        (&raw mut (*this).IsFlammable).write(0_u32);
         (&raw mut (*this).IsSentient).write(0_u32);
+        (&raw mut (*this).Armor).write(ArmorType_ARMOR_NONE);
+        (&raw mut (*this).MaxStrength).write(0_u16);
         (&raw mut (*this).ImageData).write(std::ptr::null());
-        (&raw mut (*this).FixupCoord).write(0_u32);
+        (&raw mut (*this).RadarIcon).write(std::ptr::null());
     }
 }
 impl DestructibleUnsafe for ObjectTypeClass {
@@ -2342,10 +2379,7 @@ impl ObjectClass {
                 (*this).IsInLimbo = (false as u32);
                 (*this).IsToDisplay = (false as u32);
                 (*this).Coord = (unsafe {
-                    ObjectTypeClass::Coord_Fixup(
-                        &raw const (*(unsafe { ObjectClass::Class_Of((this).cast_const()) })),
-                        coord,
-                    )
+                    (*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).Coord_Fixup(coord)
                 });
                 if (unsafe { ObjectClass::Mark(this, MarkType_MARK_DOWN) }) {
                     if ((*this).IsActive != 0) {
@@ -2448,38 +2482,36 @@ impl ObjectClass {
                         _layer,
                     )
                 });
-                if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0) {
-                    if (((unsafe { ObjectClass::In_Which_Layer((this).cast_const()) }) as i32)
-                        == (LayerType_LAYER_GROUND as i32))
-                    {
-                        (unsafe {
-                            let _cell: i16 = (unsafe {
-                                Coord_Cell_53(
-                                    (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
-                                )
-                            });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Place_Down(
-                                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
-                                _cell,
-                                _object,
+                if (((unsafe { ObjectClass::In_Which_Layer((this).cast_const()) }) as i32)
+                    == (LayerType_LAYER_GROUND as i32))
+                {
+                    (unsafe {
+                        let _cell: i16 = (unsafe {
+                            Coord_Cell_53(
+                                (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
                             )
                         });
-                    } else {
-                        (unsafe {
-                            let _cell: i16 = (unsafe {
-                                Coord_Cell_53(
-                                    (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
-                                )
-                            });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Pick_Up(
-                                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
-                                _cell,
-                                _object,
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Place_Down(
+                            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
+                            _cell,
+                            _object,
+                        )
+                    });
+                } else {
+                    (unsafe {
+                        let _cell: i16 = (unsafe {
+                            Coord_Cell_53(
+                                (unsafe { ObjectClass::Center_Coord((this).cast_const()) }),
                             )
                         });
-                    }
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Pick_Up(
+                            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
+                            _cell,
+                            _object,
+                        )
+                    });
                 }
             }
         }
@@ -2631,18 +2663,15 @@ impl ObjectClass {
             }
             if ((mark as i32) == (MarkType_MARK_OVERLAP_UP as i32)) {
                 if (((*this).IsDown as i32) == (true as i32)) {
-                    if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0)
-                    {
-                        (unsafe {
-                            let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Overlap_Up(
-                                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
-                                _cell,
-                                _object,
-                            )
-                        });
-                    }
+                    (unsafe {
+                        let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Overlap_Up(
+                            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
+                            _cell,
+                            _object,
+                        )
+                    });
                     (unsafe { ObjectClass::Mark_For_Redraw(this) });
                     return (true);
                 }
@@ -2650,18 +2679,15 @@ impl ObjectClass {
             }
             if ((mark as i32) == (MarkType_MARK_OVERLAP_DOWN as i32)) {
                 if (((*this).IsDown as i32) == (true as i32)) {
-                    if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0)
-                    {
-                        (unsafe {
-                            let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
-                            let _object: *mut ObjectClass = this;
-                            MapClass::Overlap_Down(
-                                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
-                                _cell,
-                                _object,
-                            )
-                        });
-                    }
+                    (unsafe {
+                        let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
+                        let _object: *mut ObjectClass = this;
+                        MapClass::Overlap_Down(
+                            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
+                            _cell,
+                            _object,
+                        )
+                    });
                     (unsafe { ObjectClass::Mark_For_Redraw(this) });
                     return (true);
                 }
@@ -2727,17 +2753,15 @@ impl ObjectClass {
                         )
                     });
                 }
-                if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsFootprint != 0) {
-                    (unsafe {
-                        let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
-                        let _object: *mut ObjectClass = this;
-                        MapClass::Overlap_Up(
-                            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
-                            _cell,
-                            _object,
-                        )
-                    });
-                }
+                (unsafe {
+                    let _cell: i16 = (unsafe { Coord_Cell_53((*this).Coord) });
+                    let _object: *mut ObjectClass = this;
+                    MapClass::Overlap_Up(
+                        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_88)),
+                        _cell,
+                        _object,
+                    )
+                });
                 (*this).IsDown = (false as u32);
                 return (true);
             }
@@ -3929,8 +3953,8 @@ pub static mut ExplosionVictim_121: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut BULLET_POOL_SLOTS_122: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 32 });
-pub static mut BulletStorage_123: std::cell::LazyCell<[[u8; 256]; 32]> =
-    std::cell::LazyCell::new(|| unsafe { [[0_u8; 256]; 32] });
+pub static mut BulletStorage_123: std::cell::LazyCell<[[u8; 264]; 32]> =
+    std::cell::LazyCell::new(|| unsafe { [[0_u8; 264]; 32] });
 pub static mut BulletSlotUsed_124: std::cell::LazyCell<[bool; 32]> =
     std::cell::LazyCell::new(|| unsafe { [false; 32] });
 pub unsafe fn Bullet_Slot_Index_125(mut ptr: *const BulletClass) -> i32 {
@@ -3960,8 +3984,8 @@ pub unsafe fn Bullet_Slot_Index_125(mut ptr: *const BulletClass) -> i32 {
 }
 pub static mut ANIM_POOL_SLOTS_126: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 32 });
-pub static mut AnimStorage_127: std::cell::LazyCell<[[u8; 208]; 32]> =
-    std::cell::LazyCell::new(|| unsafe { [[0_u8; 208]; 32] });
+pub static mut AnimStorage_127: std::cell::LazyCell<[[u8; 216]; 32]> =
+    std::cell::LazyCell::new(|| unsafe { [[0_u8; 216]; 32] });
 pub static mut AnimSlotUsed_128: std::cell::LazyCell<[bool; 32]> =
     std::cell::LazyCell::new(|| unsafe { [false; 32] });
 pub unsafe fn Anim_Slot_Index_129(mut ptr: *const AnimClass) -> i32 {
@@ -4284,8 +4308,8 @@ pub static mut Anims_110: std::cell::LazyCell<AnimPoolClass> =
             __v
         }
     });
-pub static mut AnimDummyStorage_135: std::cell::LazyCell<[u8; 208]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u8; 208] });
+pub static mut AnimDummyStorage_135: std::cell::LazyCell<[u8; 216]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u8; 216] });
 impl AnimClass {
     pub unsafe fn operator_new(mut _a0: usize) -> *mut ::libc::c_void {
         let mut ptr: *mut ::libc::c_void = (unsafe {
@@ -4636,6 +4660,11 @@ impl BulletClass {
 }
 impl BulletClass {
     unsafe fn Decode_Pointers(&mut self) {}
+}
+unsafe impl AbstractTypeClass for ObjectTypeClass {
+    unsafe fn Coord_Fixup(&self, coord: u32) -> u32 {
+        return (coord);
+    }
 }
 unsafe impl ObjectClass for BulletClass {
     unsafe fn What_Am_I(&self) -> RTTIType {

@@ -5,7 +5,6 @@ pub struct tagPOINT {
     pub x: i32,
     pub y: i32,
 }
-pub type POINT = tagPOINT;
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagRECT {
@@ -14,7 +13,14 @@ pub struct tagRECT {
     pub right: i32,
     pub bottom: i32,
 }
-pub type RECT = tagRECT;
+const _: () = assert!(
+    ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
+    "sizeof(POINT) == 8"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<tagRECT>()) == (16_usize)),
+    "sizeof(RECT) == 16"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagMCI_OPEN_PARMS {
@@ -32,20 +38,10 @@ pub struct tagMCI_PLAY_PARMS {
     pub dwTo: u64,
 }
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub struct tagMCI_DGV_RECT_PARMS {
     pub dwCallback: u64,
     pub rc: tagRECT,
-}
-impl Default for tagMCI_DGV_RECT_PARMS {
-    fn default() -> Self {
-        unsafe {
-            tagMCI_DGV_RECT_PARMS {
-                dwCallback: 0_u64,
-                rc: unsafe { std::mem::zeroed::<tagRECT>() },
-            }
-        }
-    }
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -55,20 +51,10 @@ pub struct tagMCI_BREAK_PARMS {
     pub hwndBreak: *mut c_void,
 }
 #[repr(C)]
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub struct tagMCI_DGV_PUT_PARMS {
     pub dwCallback: u64,
     pub rc: tagRECT,
-}
-impl Default for tagMCI_DGV_PUT_PARMS {
-    fn default() -> Self {
-        unsafe {
-            tagMCI_DGV_PUT_PARMS {
-                dwCallback: 0_u64,
-                rc: unsafe { std::mem::zeroed::<tagRECT>() },
-            }
-        }
-    }
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -222,14 +208,14 @@ pub unsafe fn mciSendCommand(
                 if (dwParam != 0) {
                     let mut p: *mut tagMCI_DGV_RECT_PARMS =
                         ((dwParam as *mut c_void) as *mut tagMCI_DGV_RECT_PARMS);
-                    (*p).rc.left = ((*record_0_get_mut())
-                        .WhereLeft as i32);
-                    (*p).rc.top = ((*record_0_get_mut())
-                        .WhereTop as i32);
-                    (*p).rc.right = ((*record_0_get_mut())
-                        .WhereRight as i32);
-                    (*p).rc.bottom = ((*record_0_get_mut())
-                        .WhereBottom as i32);
+                    (*p).rc.left =
+                        (*record_0_get_mut()).WhereLeft;
+                    (*p).rc.top =
+                        (*record_0_get_mut()).WhereTop;
+                    (*p).rc.right =
+                        (*record_0_get_mut()).WhereRight;
+                    (*p).rc.bottom =
+                        (*record_0_get_mut()).WhereBottom;
                 }
                 return ((*record_0_get_mut()).WhereResult
                     as u64);
@@ -291,14 +277,10 @@ pub unsafe fn GetClientRect(mut hWnd: *mut c_void, mut lpRect: *mut tagRECT) -> 
         .GetClientRectCalls
         .postfix_inc();
     if !(lpRect).is_null() {
-        (*lpRect).left =
-            ((*record_0_get_mut()).ClientLeft as i32);
-        (*lpRect).top =
-            ((*record_0_get_mut()).ClientTop as i32);
-        (*lpRect).right =
-            ((*record_0_get_mut()).ClientRight as i32);
-        (*lpRect).bottom =
-            ((*record_0_get_mut()).ClientBottom as i32);
+        (*lpRect).left = (*record_0_get_mut()).ClientLeft;
+        (*lpRect).top = (*record_0_get_mut()).ClientTop;
+        (*lpRect).right = (*record_0_get_mut()).ClientRight;
+        (*lpRect).bottom = (*record_0_get_mut()).ClientBottom;
     }
     return 1;
 }
@@ -307,10 +289,8 @@ pub unsafe fn ClientToScreen(mut hWnd: *mut c_void, mut lpPoint: *mut tagPOINT) 
         .ClientToScreenCalls
         .postfix_inc();
     if !(lpPoint).is_null() {
-        (*lpPoint).x +=
-            ((*record_0_get_mut()).ScreenOffX as i32);
-        (*lpPoint).y +=
-            ((*record_0_get_mut()).ScreenOffY as i32);
+        (*lpPoint).x += (*record_0_get_mut()).ScreenOffX;
+        (*lpPoint).y += (*record_0_get_mut()).ScreenOffY;
     }
     return 1;
 }
@@ -379,6 +359,14 @@ pub unsafe fn CNC_MCIMOVIE_ScreenOffset_Set(mut dx: i32, mut dy: i32) {
     (*record_0_get_mut()).ScreenOffX = dx;
     (*record_0_get_mut()).ScreenOffY = dy;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
+    "sizeof(POINT) == 8"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<tagRECT>()) == (16_usize)),
+    "sizeof(RECT) == 16"
+);
 #[repr(C)]
 #[derive(Clone)]
 pub struct MCIMovie {
@@ -476,8 +464,8 @@ pub unsafe fn Open(
             (unsafe { mciGetErrorString(rc, buffer.as_mut_ptr(), 512_u32) });
             return false;
         }
-        (*this).mWidth = (((rectParm.rc.right) - (rectParm.rc.left)) as i32);
-        (*this).mHeight = (((rectParm.rc.bottom) - (rectParm.rc.top)) as i32);
+        (*this).mWidth = ((rectParm.rc.right) - (rectParm.rc.left));
+        (*this).mHeight = ((rectParm.rc.bottom) - (rectParm.rc.top));
         breakParm.dwCallback = (0_u64);
         breakParm.nVirtKey = 27;
         breakParm.hwndBreak = (*this).mMainWindow;
@@ -569,7 +557,7 @@ pub unsafe fn Close(this: *mut Self) -> bool {
 pub unsafe fn SizeDestination(this: *mut Self) -> bool {
         let mut rc: u64 = 0_u64;
         let mut putParm: tagMCI_DGV_PUT_PARMS = <tagMCI_DGV_PUT_PARMS>::default();
-        let mut rect: tagRECT = unsafe { std::mem::zeroed::<tagRECT>() };
+        let mut rect: tagRECT = <tagRECT>::default();
         if ((*this).mMCIWindow).is_null() {
             return false;
         }

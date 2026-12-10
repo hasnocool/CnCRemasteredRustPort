@@ -41,6 +41,44 @@ fn bitfield_word_layout() {
 }
 
 #[test]
+fn bullet_type_absolute_layout() {
+    // Restored EA base layout (TYPE.H AbstractTypeClass/ObjectTypeClass):
+    // IniName[9], Name, eight flag bits in one word (IsSentient = bit 7),
+    // Armor, MaxStrength, ImageData, RadarIcon, then BulletTypeClass's
+    // twelve bits in one word before Type. Rust flattened structs drop
+    // the C++ vptr word and allocate full bitfield containers; the C++
+    // counterparts are pinned by static_asserts in
+    // cpp/harness/bullet_td_diff.cpp (AbstractTypeClass 24/8/20,
+    // ObjectTypeClass 48/25/26/32/40, BulletTypeClass 64, Type 50,
+    // Arming 56, Range 60 on the 64-bit harness).
+    assert_eq!(
+        std::mem::offset_of!(BulletTypeClass, Armor),
+        std::mem::offset_of!(BulletTypeClass, ObjectTypeFlags) + 4
+    );
+    assert_eq!(
+        std::mem::offset_of!(BulletTypeClass, ImageData),
+        std::mem::offset_of!(BulletTypeClass, RadarIcon) - 8
+    );
+    #[cfg(target_pointer_width = "64")]
+    {
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, IniName), 0);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, Name), 12);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, ObjectTypeFlags), 16);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, Armor), 20);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, MaxStrength), 22);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, ImageData), 24);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, RadarIcon), 32);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, BulletTypeFlags), 40);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, Type), 44);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, Arming), 52);
+        assert_eq!(std::mem::offset_of!(BulletTypeClass, Range), 56);
+        assert_eq!(std::mem::size_of::<BulletTypeClass>(), 64);
+        assert_eq!(std::mem::size_of::<ObjectTypeClass>(), 40);
+        assert_eq!(std::mem::size_of::<AbstractTypeClass>(), 16);
+    }
+}
+
+#[test]
 fn construction_state() {
     let _clock = take_clock();
     reset();

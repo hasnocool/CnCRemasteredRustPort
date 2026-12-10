@@ -17,6 +17,46 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     Default,
 )]
+pub struct tagPOINT {
+    pub x: i32,
+    pub y: i32,
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+)]
+pub struct tagRECT {
+    pub left: i32,
+    pub top: i32,
+    pub right: i32,
+    pub bottom: i32,
+}
+const _: () = assert!(
+    ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
+    "sizeof(POINT) == 8"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<tagRECT>()) == (16_usize)),
+    "sizeof(RECT) == 16"
+);
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+)]
 pub struct CRITICAL_SECTION {
     pub EnterCount: i64,
     pub LeaveCount: i64,
@@ -151,12 +191,10 @@ pub struct WWMouseClass {
     pub TimerHandle: u32,
 }
 impl WWMouseClass {}
-pub static mut StubCursorX_1: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut StubCursorY_2: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut CursorPosCalls_3: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubCursorX_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut StubCursorY_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut CursorPosCalls_3: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut BeginCalls_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut EndCalls_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut KillCalls_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -210,9 +248,9 @@ pub unsafe fn timeKillEvent_18(mut uTimerID: u32) -> u32 {
 }
 impl GraphicViewPortClass {}
 pub unsafe fn CNC_MOUSEWW_W32_TD_Reset_19() {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubCursorX_1)) = 0_i64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubCursorY_2)) = 0_i64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CursorPosCalls_3)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubCursorX_1)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubCursorY_2)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CursorPosCalls_3)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut BeginCalls_4)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut EndCalls_5)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut KillCalls_6)) = 0;
@@ -220,11 +258,11 @@ pub unsafe fn CNC_MOUSEWW_W32_TD_Reset_19() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DLLForceMouseX_8)) = -1_i32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DLLForceMouseY_9)) = -1_i32;
 }
-pub unsafe fn CNC_MOUSEWW_W32_TD_SetCursorPos_20(mut x: i64, mut y: i64) {
+pub unsafe fn CNC_MOUSEWW_W32_TD_SetCursorPos_20(mut x: i32, mut y: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubCursorX_1)) = x;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubCursorY_2)) = y;
 }
-pub unsafe fn CNC_MOUSEWW_W32_TD_CursorPosCalls_21() -> i64 {
+pub unsafe fn CNC_MOUSEWW_W32_TD_CursorPosCalls_21() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut CursorPosCalls_3));
 }
 pub unsafe fn CNC_MOUSEWW_W32_TD_SetForceMouseX_22(mut value: i32) {
@@ -242,6 +280,14 @@ pub unsafe fn CNC_MOUSEWW_W32_TD_EndCalls_25() -> i32 {
 pub unsafe fn CNC_MOUSEWW_W32_TD_KillCalls_26() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut KillCalls_6));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
+    "sizeof(POINT) == 8"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<tagRECT>()) == (16_usize)),
+    "sizeof(RECT) == 16"
+);
 pub unsafe fn MAX_27(mut a: i32, mut b: i32) -> i32 {
     return if ((b) > (a)) { b } else { a };
 }
@@ -464,12 +510,12 @@ impl WWMouseClass {
 }
 impl WWMouseClass {
     pub unsafe fn Show_Mouse(this: *mut Self) {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos_14((&mut pt as *mut tagPOINT)) });
         (*this).MouseUpdate.postfix_inc();
         (unsafe {
-            let _x: i32 = (pt.x as i32);
-            let _y: i32 = (pt.y as i32);
+            let _x: i32 = pt.x;
+            let _y: i32 = pt.y;
             WWMouseClass::Low_Show_Mouse(this, _x, _y)
         });
         (*this).MouseUpdate.postfix_dec();
@@ -483,7 +529,7 @@ impl WWMouseClass {
         mut x2: i32,
         mut y2: i32,
     ) {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (*this).MouseUpdate.postfix_inc();
         x1 -= (((*this).CursorWidth) - ((*this).MouseXHot));
         x1 = (unsafe { MAX_27(0, x1) });
@@ -570,24 +616,24 @@ impl WWMouseClass {
 }
 impl WWMouseClass {
     pub unsafe fn Get_Mouse_X(this: *mut Self) -> i32 {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos_14((&mut pt as *mut tagPOINT)) });
-        return ((pt.x) as i32);
+        return (pt.x);
     }
 }
 impl WWMouseClass {
     pub unsafe fn Get_Mouse_Y(this: *mut Self) -> i32 {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos_14((&mut pt as *mut tagPOINT)) });
-        return ((pt.y) as i32);
+        return (pt.y);
     }
 }
 impl WWMouseClass {
     pub unsafe fn Get_Mouse_XY(this: *mut Self, x: *mut i32, y: *mut i32) {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos_14((&mut pt as *mut tagPOINT)) });
-        (*x) = (pt.x as i32);
-        (*y) = (pt.y as i32);
+        (*x) = pt.x;
+        (*y) = pt.y;
     }
 }
 pub unsafe fn Process_Mouse_32(

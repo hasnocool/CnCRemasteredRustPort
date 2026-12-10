@@ -63,7 +63,7 @@ mod generated {
 
 pub use generated::{
     tagMCI_BREAK_PARMS, tagMCI_DGV_PUT_PARMS, tagMCI_DGV_RECT_PARMS, tagMCI_DGV_WINDOW_PARMS,
-    tagMCI_OPEN_PARMS, tagMCI_PLAY_PARMS, tagRECT, MCIMovie, McimovieStubRecord,
+    tagMCI_OPEN_PARMS, tagMCI_PLAY_PARMS, tagPOINT, tagRECT, MCIMovie, McimovieStubRecord,
 };
 
 use std::ffi::{c_char, c_void, CStr};

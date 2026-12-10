@@ -26,8 +26,8 @@ void cnc_mouseww_w32_td_process_callback(unsigned int, unsigned int, uint32_t, u
 void cnc_mouseww_w32_td_block_mouse(void *);
 void cnc_mouseww_w32_td_unblock_mouse(void *);
 void cnc_mouseww_w32_td_reset(void);
-void cnc_mouseww_w32_td_set_cursor_pos(long, long);
-long cnc_mouseww_w32_td_cursor_pos_calls(void);
+void cnc_mouseww_w32_td_set_cursor_pos(int32_t, int32_t);
+int32_t cnc_mouseww_w32_td_cursor_pos_calls(void);
 void cnc_mouseww_w32_td_set_force_x(int);
 void cnc_mouseww_w32_td_set_force_y(int);
 int cnc_mouseww_w32_td_begin_calls(void);
@@ -38,6 +38,7 @@ void Process_Mouse(unsigned int, unsigned int, uint32_t, uint32_t, uint32_t);
 static int checks = 0, failures = 0;
 #define CHECK(cond, msg) do { checks++; if (!(cond)) { failures++; std::printf("FAIL %s:%d %s\n", __FILE__, __LINE__, msg); } } while (0)
 int main() {
+    CHECK(sizeof(POINT) == 8 && sizeof(RECT) == 16, "win32-point-rect-size");
     char buf[640];
     // No-mouse free-function defaults (fresh process, before any ctor).
     CHECK(Get_Mouse_State() == 0 && cnc_mouseww_w32_td_get_mouse_state() == 0, "no-mouse state 0 both");

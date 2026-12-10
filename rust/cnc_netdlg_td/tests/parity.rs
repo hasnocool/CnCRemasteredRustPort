@@ -106,7 +106,7 @@ fn protocol_constants_and_sizes() {
     assert_eq!(NetCommandType_NET_MESSAGE, 12);
     assert_eq!(NetCommandType_NET_PING, 13);
     // IPXGCONN.H product id every global packet must carry.
-    assert_eq!(anon_83_COMMAND_AND_CONQUER, 0xAA01);
+    assert_eq!(anon_84_COMMAND_AND_CONQUER, 0xAA01);
     // HousesType TD order.
     assert_eq!(HousesType_HOUSE_GOOD, 0);
     assert_eq!(HousesType_HOUSE_BAD, 1);
@@ -115,6 +115,26 @@ fn protocol_constants_and_sizes() {
     // bytes on this ABI, harness-verified.
     assert_eq!(std::mem::size_of::<GlobalPacketType>(), 72);
     assert_eq!(std::mem::size_of::<IPXAddressClass>(), 10);
+    // NodeNameType (SESSION.H:230): Name + Address + the union
+    // overlay sized by Game (IsOpen + LastTime + Version = 24
+    // bytes on this ABI) = 48 bytes, harness-verified. Game,
+    // Player and Chat all start at the union offset.
+    assert_eq!(std::mem::size_of::<NodeNameType>(), 48);
+    assert_eq!(std::mem::offset_of!(NodeNameType, Address), 12);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U), 24);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Game), 24);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Game.LastTime), 32);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Game.Version), 40);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Player), 24);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Player.Color), 25);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Chat), 24);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Chat.LastChance), 32);
+    // Overlay: Player.House and Game.IsOpen share offset 0.
+    let mut node = NodeNameType::default();
+    unsafe {
+        node.U.Player.House = HousesType_HOUSE_BAD;
+        assert_eq!(node.U.Game.IsOpen, HousesType_HOUSE_BAD as u8);
+    }
 }
 
 #[test]
@@ -139,11 +159,11 @@ fn process_global_packet_answers_queries() {
     fill_name(&mut pkt.Name, "whoever");
     assert!(unsafe { process_global_packet(&mut pkt, &mut addr) });
     unsafe {
-        let sent = &Ipx_28_get().LastSent;
+        let sent = &Ipx_29_get().LastSent;
         assert_eq!(sent.Command, NetCommandType_NET_ANSWER_GAME);
         assert_eq!(sent.U.GameInfo.IsOpen, 0);
         assert_eq!(sent.U.GameInfo.Version, 2); // PATCH: non-v107 version 2
-        assert_eq!(Ipx_28_get().LastAck, 1);
+        assert_eq!(Ipx_29_get().LastAck, 1);
     }
     // QUERY_PLAYER for our game -> ANSWER_PLAYER with shipped CRC.
     let mut pkt = GlobalPacketType {
@@ -153,7 +173,7 @@ fn process_global_packet_answers_queries() {
     fill_name(&mut pkt.Name, "AliceGame");
     assert!(unsafe { process_global_packet(&mut pkt, &mut addr) });
     unsafe {
-        let sent = &Ipx_28_get().LastSent;
+        let sent = &Ipx_29_get().LastSent;
         assert_eq!(sent.Command, NetCommandType_NET_ANSWER_PLAYER);
         assert_eq!(sent.U.PlayerInfo.House, HousesType_HOUSE_BAD);
         assert_eq!(sent.U.PlayerInfo.Color, 3);
@@ -180,15 +200,15 @@ fn init_and_shutdown_network() {
     stub_reset();
     stub_set_int(28, 0); // Ipx.InitResult = 0
     assert!(!init_network());
-    assert!(unsafe { (*MetaPacket_44_get()).is_null() });
+    assert!(unsafe { (*MetaPacket_45_get()).is_null() });
     stub_reset();
     stub_set_int(28, 1);
     stub_set_int(22, GameEnum_GAME_IPX as i32);
     assert!(init_network());
-    assert!(unsafe { !(*MetaPacket_44_get()).is_null() });
+    assert!(unsafe { !(*MetaPacket_45_get()).is_null() });
     stub_set_mplayer_game_name(cstr("SomeGame").as_ptr());
     shutdown_network();
-    assert!(unsafe { (*MetaPacket_44_get()).is_null() });
+    assert!(unsafe { (*MetaPacket_45_get()).is_null() });
     let mut out = [0 as c_char; 16];
     stub_get_mplayer_game_name(out.as_mut_ptr(), out.len());
     assert_eq!(out[0], 0);
@@ -220,19 +240,19 @@ fn destroy_connection_shifts_players() {
     assert_eq!(stub_get_their_process_time(1), 300);
     assert_eq!(stub_house_is_human(HousesType_HOUSE_BAD as i32), 0);
     assert_eq!(stub_house_is_started(HousesType_HOUSE_BAD as i32), 1);
-    assert_eq!(unsafe { Ipx_28_get().DeleteCalls }, 1);
-    assert_eq!(unsafe { Ipx_28_get().LastDeleteID }, 20);
-    assert_eq!(unsafe { Messages_34_get().AddMessageCalls }, 1);
+    assert_eq!(unsafe { Ipx_29_get().DeleteCalls }, 1);
+    assert_eq!(unsafe { Ipx_29_get().LastDeleteID }, 20);
+    assert_eq!(unsafe { Messages_35_get().AddMessageCalls }, 1);
     let mut out = [0 as c_char; 64];
     unsafe {
-        copy_fixed_pub(out.as_mut_ptr(), 64, Messages_34_get().LastMessage.as_ptr());
+        copy_fixed_pub(out.as_mut_ptr(), 64, Messages_35_get().LastMessage.as_ptr());
     }
     assert_eq!(cstr_from(&out), "Connection to CONN20 lost!");
     // error=2 with an absent id: no lost message, count still drops to 1
     // and the just-you-and-me message appears.
     destroy_connection(40, 2);
     assert_eq!(stub_get_int(0), 1);
-    assert_eq!(unsafe { Messages_34_get().AddMessageCalls }, 2);
+    assert_eq!(unsafe { Messages_35_get().AddMessageCalls }, 2);
 }
 
 fn copy_fixed_pub(dst: *mut c_char, len: usize, src: *const c_char) {
@@ -294,11 +314,11 @@ fn request_to_join_rejections_and_success() {
         };
         assert_eq!(rc, 0, "case {name}");
         assert_eq!(
-            unsafe { *Stub_LastMessageBoxText_92_get() },
+            unsafe { *Stub_LastMessageBoxText_93_get() },
             expect_box,
             "case {name}"
         );
-        assert_eq!(unsafe { *Stub_MessageBoxCalls_91_get() }, 1, "case {name}");
+        assert_eq!(unsafe { *Stub_MessageBoxCalls_92_get() }, 1, "case {name}");
     }
     // Success under PATCH v1.07 (version 1 matches).
     stub_reset();
@@ -317,11 +337,11 @@ fn request_to_join_rejections_and_success() {
     };
     assert_eq!(rc, 1);
     unsafe {
-        let sent = &Ipx_28_get().LastSent;
+        let sent = &Ipx_29_get().LastSent;
         assert_eq!(sent.Command, NetCommandType_NET_QUERY_JOIN);
         assert_eq!(sent.U.PlayerInfo.House, HousesType_HOUSE_BAD);
         assert_eq!(sent.U.PlayerInfo.Color, 4);
-        assert_eq!(Ipx_28_get().LastAck, 1);
+        assert_eq!(Ipx_29_get().LastAck, 1);
     }
     let mut out = [0 as c_char; 16];
     stub_get_mplayer_name(out.as_mut_ptr(), out.len());
@@ -337,19 +357,19 @@ fn send_join_queries_stagger() {
     let node = [0u8; 6];
     stub_add_game(cstr("Game1").as_ptr(), 1, 2, 0, net.as_ptr(), node.as_ptr());
     send_join_queries(-1, 1, 0);
-    assert_eq!(unsafe { Ipx_28_get().SendCalls }, 1);
+    assert_eq!(unsafe { Ipx_29_get().SendCalls }, 1);
     assert_eq!(
-        unsafe { Ipx_28_get().LastSent.Command },
+        unsafe { Ipx_29_get().LastSent.Command },
         NetCommandType_NET_QUERY_GAME
     );
     send_join_queries(-1, 0, 0);
-    assert_eq!(unsafe { Ipx_28_get().SendCalls }, 1);
+    assert_eq!(unsafe { Ipx_29_get().SendCalls }, 1);
     stub_set_tick(1121);
     send_join_queries(-1, 0, 0);
-    assert_eq!(unsafe { Ipx_28_get().SendCalls }, 2);
+    assert_eq!(unsafe { Ipx_29_get().SendCalls }, 2);
     send_join_queries(0, 0, 1);
     assert_eq!(
-        unsafe { Ipx_28_get().LastSent.Command },
+        unsafe { Ipx_29_get().LastSent.Command },
         NetCommandType_NET_QUERY_PLAYER
     );
 }
@@ -473,11 +493,11 @@ fn remote_connect_cancel_restores_stealth() {
     assert!(!remote_connect());
     // Entry timing (30,-1,600) is overwritten at dialog exit by
     // Set_Timing(Response+2, -1, Response*4) = (12,-1,40).
-    assert_eq!(unsafe { Ipx_28_get().TimingRetry }, 12);
-    assert_eq!(unsafe { Ipx_28_get().TimingMaxRetries }, -1);
-    assert_eq!(unsafe { Ipx_28_get().TimingTimeout }, 40);
-    assert_eq!(unsafe { *Stub_ReadSettingsCalls_86_get() }, 1);
-    assert_eq!(unsafe { *Stub_WriteSettingsCalls_87_get() }, 0);
+    assert_eq!(unsafe { Ipx_29_get().TimingRetry }, 12);
+    assert_eq!(unsafe { Ipx_29_get().TimingMaxRetries }, -1);
+    assert_eq!(unsafe { Ipx_29_get().TimingTimeout }, 40);
+    assert_eq!(unsafe { *Stub_ReadSettingsCalls_87_get() }, 1);
+    assert_eq!(unsafe { *Stub_WriteSettingsCalls_88_get() }, 0);
     assert_eq!(stub_get_int(18), 1); // stealth restored
     assert_eq!(stub_get_int(17), 0); // NetOpen closed
 }
@@ -496,11 +516,11 @@ fn reconnect_dialog_fresh_prints() {
     let _g = lock();
     stub_reset();
     net_reconnect_dialog(0, 1, 0, 9);
-    assert_eq!(unsafe { *Stub_TextPrintCalls_96_get() }, 4);
-    assert_eq!(unsafe { *Stub_DialogBoxCalls_103_get() }, 1);
-    let before = unsafe { *Stub_TextPrintCalls_96_get() };
+    assert_eq!(unsafe { *Stub_TextPrintCalls_97_get() }, 4);
+    assert_eq!(unsafe { *Stub_DialogBoxCalls_104_get() }, 1);
+    let before = unsafe { *Stub_TextPrintCalls_97_get() };
     net_reconnect_dialog(0, 0, 0, 4);
-    assert_eq!(unsafe { *Stub_TextPrintCalls_96_get() } - before, 1);
+    assert_eq!(unsafe { *Stub_TextPrintCalls_97_get() } - before, 1);
 }
 
 #[test]
@@ -509,14 +529,14 @@ fn wait_for_focus_paths() {
     stub_reset();
     stub_set_int(19, 1);
     wait_for_focus();
-    assert_eq!(unsafe { *Stub_ShowWindowCalls_113_get() }, 1);
-    assert_eq!(unsafe { *Stub_DebugStringCalls_94_get() }, 0);
+    assert_eq!(unsafe { *Stub_ShowWindowCalls_114_get() }, 1);
+    assert_eq!(unsafe { *Stub_DebugStringCalls_95_get() }, 0);
     stub_reset();
     stub_set_int(19, 0);
     stub_set_int(37, 1); // SurfacesRestored
     stub_set_focus_after_checks(3);
     wait_for_focus();
-    assert_eq!(unsafe { *Stub_FocusChecks_111_get() }, 3);
+    assert_eq!(unsafe { *Stub_FocusChecks_112_get() }, 3);
     assert_eq!(stub_get_int(37), 0);
 }
 
