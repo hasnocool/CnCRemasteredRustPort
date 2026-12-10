@@ -1,5 +1,4 @@
 use cnc_alloc_w32_td::*;
-use std::ffi::c_void;
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();

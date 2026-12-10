@@ -29,10 +29,10 @@ fn reset() {
     stub_set_map_fields(0, 0, 0, 0, 0);
     stub_set_palette_pointers_null();
     unsafe {
-        stub_set_file_read_data(b"\0".as_ptr().cast(), 0);
-        stub_set_scen_name_script(b"\0".as_ptr().cast());
+        stub_set_file_read_data(c"".as_ptr().cast(), 0);
+        stub_set_scen_name_script(c"".as_ptr().cast());
         for which in 0..6 {
-            stub_set_movie_name(which, b"\0".as_ptr().cast());
+            stub_set_movie_name(which, c"".as_ptr().cast());
         }
     }
     stub_set_map_read_binary_ok(0);
@@ -184,7 +184,7 @@ fn cell_data_pins() {
         let mut name = [b'x' as c_char; 64];
         let (mut tt, mut icon) = (-7, -7);
         unsafe {
-            stub_set_cell(323, 0, b"\0".as_ptr().cast(), 0, 42, std::ptr::null());
+            stub_set_cell(323, 0, c"".as_ptr().cast(), 0, 42, std::ptr::null());
             assert_eq!(
                 get_cell_data_by_index(323, name.as_mut_ptr(), 64, &mut tt, &mut icon),
                 1
@@ -194,7 +194,7 @@ fn cell_data_pins() {
         assert_eq!((tt, icon), (-7, -7));
 
         unsafe {
-            stub_set_cell(323, 1, b"CLEAR1\0".as_ptr().cast(), 7, 42, std::ptr::null());
+            stub_set_cell(323, 1, c"CLEAR1".as_ptr().cast(), 7, 42, std::ptr::null());
             assert_eq!(
                 get_cell_data_by_index(323, name.as_mut_ptr(), 64, &mut tt, &mut icon),
                 0
@@ -230,7 +230,7 @@ fn cell_data_pins() {
         // Origin (5,6) size 127x128: origin (4,5), (1,1) -> XY_Cell(5,6)=389.
         stub_set_map_fields(5, 6, 127, 128, 0);
         unsafe {
-            stub_set_cell(389, 1, b"WALL01\0".as_ptr().cast(), 3, 9, std::ptr::null());
+            stub_set_cell(389, 1, c"WALL01".as_ptr().cast(), 3, 9, std::ptr::null());
             assert_eq!(
                 get_cell_data(1, 1, name.as_mut_ptr(), 64, &mut tt, &mut icon),
                 0
@@ -297,7 +297,7 @@ fn texture_buffer_pins() {
         // Cell (0,0) icon 5: Draw_Stamp byte i = (35 + 3i) & 0xFF; pixel
         // (0,0) reads palette index 35 -> flat bytes 105,106,107 << 2.
         unsafe {
-            stub_set_cell(0, 1, b"CLEAR1\0".as_ptr().cast(), 5, 42, std::ptr::null());
+            stub_set_cell(0, 1, c"CLEAR1".as_ptr().cast(), 5, 42, std::ptr::null());
         }
         stub_set_palette_byte(105, 10);
         stub_set_palette_byte(106, 20);
@@ -325,7 +325,7 @@ fn texture_buffer_pins() {
 
         stub_reset();
         unsafe {
-            stub_set_cell(0, 0, b"\0".as_ptr().cast(), 0, 42, std::ptr::null());
+            stub_set_cell(0, 0, c"".as_ptr().cast(), 0, 42, std::ptr::null());
             assert_eq!(get_cell_texture_buffer(0, 0, &mut w, &mut h, &mut arr), 1);
         }
         assert_eq!(stub_get_safe_array_create_count(), 0);
@@ -368,8 +368,8 @@ fn setup_load_map_success() {
     reset();
     stub_set_ccfile_available(1);
     unsafe {
-        stub_set_file_read_data(b"ABC\0".as_ptr().cast(), 3);
-        stub_set_scen_name_script(b"scg21ea\0".as_ptr().cast());
+        stub_set_file_read_data(c"ABC".as_ptr().cast(), 3);
+        stub_set_scen_name_script(c"scg21ea".as_ptr().cast());
     }
     stub_set_map_read_binary_ok(1);
     stub_set_map_read_binary_crc(0xDEAD_BEEF);
@@ -465,7 +465,7 @@ fn load_map_pins() {
         // File unavailable: FAILURE before Read_INI/Read_Binary.
         reset();
         stub_set_ccfile_available(0);
-        unsafe { stub_set_scen_name_script(b"scg21ea\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name_script(c"scg21ea".as_ptr().cast()) };
         assert_eq!(load_map_ok("GDI", 30, "w", "b"), 1);
         assert_eq!(stub_get_map_read_ini_count(), 0);
         assert_eq!(stub_get_map_read_binary_count(), 0);

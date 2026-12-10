@@ -1,6 +1,6 @@
 use cnc_iff_w32::*;
-use std::ffi::{c_char, c_void, CString};
-use std::path::PathBuf;
+use std::ffi::{c_void, CString};
+use std::path::{Path, PathBuf};
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
@@ -11,7 +11,7 @@ fn lock() -> std::sync::MutexGuard<'static, ()> {
 fn tmp(name: &str) -> PathBuf {
     std::env::temp_dir().join(format!("cnc_iff_w32_{}_{}", std::process::id(), name))
 }
-fn cstr(p: &PathBuf) -> CString {
+fn cstr(p: &Path) -> CString {
     CString::new(p.to_str().unwrap()).unwrap()
 }
 fn be32(v: u32) -> [u8; 4] {
@@ -32,9 +32,9 @@ fn sample_iff() -> Vec<u8> {
     assert_eq!(b.len(), 38);
     b
 }
-const BODY: [u8; 4] = [b'B', b'O', b'D', b'Y'];
-const DATA: [u8; 4] = [b'D', b'A', b'T', b'A'];
-const ILBM: [u8; 4] = [b'I', b'L', b'B', b'M'];
+const BODY: [u8; 4] = *b"BODY";
+const DATA: [u8; 4] = *b"DATA";
+const ILBM: [u8; 4] = *b"ILBM";
 
 #[test]
 fn open_validates_form_and_chunk_search_reads() {

@@ -237,7 +237,7 @@ pub fn recorder_new_surface() -> *mut DirectDrawSurfaceStub {
     unsafe { generated::CNC_DDRAW_W32_NewSurface_30() }
 }
 pub fn recorder_new_palette() -> *mut DirectDrawPaletteStub {
-    unsafe { Box::leak(Box::new(DirectDrawPaletteStub { StubId: 22 })) }
+    Box::leak(Box::new(DirectDrawPaletteStub { StubId: 22 }))
 }
 pub fn recorder_dd() -> *mut DirectDrawStub {
     unsafe { generated::CNC_DDRAW_W32_GetDD_31() }

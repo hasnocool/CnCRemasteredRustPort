@@ -152,7 +152,7 @@ fn dd_nonvisible_init_caps_and_size() {
     recorder_reset();
     let g = new_graphic_buffer_flags(100, 50, GBC_VIDEOMEM);
     let desc = &gb(g).VideoSurfaceDescription;
-    assert_eq!(desc.dwCaps_check(), 0x40); // OFFSCREENPLAIN via helper below
+    assert_eq!(desc.dw_caps_check(), 0x40); // OFFSCREENPLAIN via helper below
     assert_eq!(desc.dwFlags, 0x1 | 0x2 | 0x4);
     assert_eq!(desc.dwHeight, 50);
     assert_eq!(desc.dwWidth, 100);
@@ -235,10 +235,10 @@ fn globals_and_default_ctor() {
 }
 
 trait CapsCheck {
-    fn dwCaps_check(&self) -> u64;
+    fn dw_caps_check(&self) -> u64;
 }
 impl CapsCheck for DDSURFACEDESC {
-    fn dwCaps_check(&self) -> u64 {
+    fn dw_caps_check(&self) -> u64 {
         self.ddsCaps.dwCaps
     }
 }

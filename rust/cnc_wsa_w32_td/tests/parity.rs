@@ -24,12 +24,12 @@ fn geometry() -> (usize, usize, usize, usize) {
 fn make_file(palette: bool) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
     let (frame0_size, off2, off4, _) = geometry();
     let mut frame0 = vec![0u8; frame0_size];
-    for i in 16..frame0_size {
-        frame0[i] = 0xA0 + (i % 16) as u8;
+    for (i, slot) in frame0.iter_mut().enumerate().skip(16) {
+        *slot = 0xA0 + (i % 16) as u8;
     }
     let mut frame1 = vec![0u8; 32];
-    for i in 8..32 {
-        frame1[i] = 0x30 + i as u8;
+    for (i, slot) in frame1.iter_mut().enumerate().skip(8) {
+        *slot = 0x30 + i as u8;
     }
     frame1[0..8].copy_from_slice(&(off4 as u64).to_le_bytes());
 
@@ -85,13 +85,13 @@ fn name_ptr() -> CString {
 }
 
 fn make_view(page: &mut Vec<u8>) -> GraphicViewPortClass {
-    let mut view = GraphicViewPortClass::default();
-    view.Offset = page.as_mut_ptr() as i64;
-    view.Width = 16;
-    view.Height = 16;
-    view.XAdd = 4;
-    view.Pitch = 0;
-    view
+    GraphicViewPortClass {
+        Offset: page.as_mut_ptr() as i64,
+        Width: 16,
+        Height: 16,
+        XAdd: 4,
+        Pitch: 0,
+    }
 }
 
 #[test]

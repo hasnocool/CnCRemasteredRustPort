@@ -1,6 +1,6 @@
 use cnc_load_w32::*;
-use std::ffi::{c_char, CString};
-use std::path::PathBuf;
+use std::ffi::CString;
+use std::path::{Path, PathBuf};
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
@@ -11,7 +11,7 @@ fn lock() -> std::sync::MutexGuard<'static, ()> {
 fn tmp(name: &str) -> PathBuf {
     std::env::temp_dir().join(format!("cnc_load_w32_{}_{}", std::process::id(), name))
 }
-fn cstr(p: &PathBuf) -> CString {
+fn cstr(p: &Path) -> CString {
     CString::new(p.to_str().unwrap()).unwrap()
 }
 

@@ -28,7 +28,7 @@ fn expected_avail() -> i64 {
 fn init_rejects_null_zero_and_subparagraph() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     assert_eq!(mem_init(std::ptr::null_mut(), POOL_SIZE), 0);
     assert_eq!(mem_init(ptr(&buf), 0), 0);
     assert_eq!(mem_init(ptr(&buf), 15), 0);
@@ -42,7 +42,7 @@ fn init_rejects_null_zero_and_subparagraph() {
 fn alloc_find_free_cycle_reuses_block() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     let base = buf.as_ptr() as *const u8;
     let poolptr = ptr(&buf);
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
@@ -75,7 +75,7 @@ fn alloc_find_free_cycle_reuses_block() {
 fn alloc_failures_return_null() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     let poolptr = ptr(&buf);
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
     assert!(mem_alloc(std::ptr::null_mut(), 100, 1).is_null());
@@ -87,7 +87,7 @@ fn alloc_failures_return_null() {
 fn oldest_is_lru_and_skips_locked_and_in_use() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     let poolptr = ptr(&buf);
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
     let a = mem_alloc(poolptr, 100, 1);
@@ -105,7 +105,7 @@ fn oldest_is_lru_and_skips_locked_and_in_use() {
 fn free_oldest_frees_lru_block() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     let poolptr = ptr(&buf);
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
     let a = mem_alloc(poolptr, 100, 1);
@@ -119,7 +119,7 @@ fn free_oldest_frees_lru_block() {
 fn cleanup_coalesces_and_moves_blocks_down() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     let base = buf.as_ptr() as *const u8;
     let poolptr = ptr(&buf);
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
@@ -147,7 +147,7 @@ fn cleanup_coalesces_and_moves_blocks_down() {
 fn cleanup_does_not_move_locked_block() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     let poolptr = ptr(&buf);
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
     let a = mem_alloc(poolptr, 100, 1);
@@ -168,7 +168,7 @@ fn cleanup_does_not_move_locked_block() {
 fn null_safety() {
     let _g = lock();
     reset();
-    let mut buf = pool();
+    let buf = pool();
     let poolptr = ptr(&buf);
     assert_eq!(mem_init(poolptr, POOL_SIZE), 1);
     let p = mem_alloc(poolptr, 100, 9);

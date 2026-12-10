@@ -58,7 +58,10 @@ fn fade_to_null_sets_cb_ptr_and_returns() {
         CB_CALLS = 0;
     }
     fade_palette_to(std::ptr::null_mut(), 60, Some(count_cb));
-    assert_eq!(cb_ptr(), Some(count_cb as unsafe fn()));
+    assert_eq!(
+        cb_ptr().map(|f| f as usize),
+        Some(count_cb as unsafe fn() as usize)
+    );
     assert_eq!(unsafe { CB_CALLS }, 0);
     assert_eq!(recorder_rec_count(), 0);
 }
@@ -69,7 +72,7 @@ fn fade_to_current_palette_is_one_noop_iteration() {
     recorder_reset();
     let target = vec![7u8; 768];
     for i in 0..768 {
-        recorder_set_current_byte(i as i32, 7);
+        recorder_set_current_byte(i, 7);
     }
     unsafe {
         CB_CALLS = 0;
@@ -80,7 +83,7 @@ fn fade_to_current_palette_is_one_noop_iteration() {
     assert_eq!(recorder_rec_count(), 0);
     assert_eq!(unsafe { CB_CALLS }, 1);
     for i in (0..768).step_by(37) {
-        assert_eq!(recorder_current_byte(i as i32), 7);
+        assert_eq!(recorder_current_byte(i), 7);
     }
 }
 
@@ -97,8 +100,8 @@ fn fade_reaches_target_in_shipped_steps() {
     // 63/2 needs 32 changing steps (Set_Palette_Range calls).
     assert_eq!(recorder_rec_count(), 32);
     for i in (0..768).step_by(37) {
-        assert_eq!(recorder_current_byte(i as i32), 63);
-        assert_eq!(recorder_rec_byte(i as i32), 63);
+        assert_eq!(recorder_current_byte(i), 63);
+        assert_eq!(recorder_rec_byte(i), 63);
     }
     assert!(unsafe { CB_CALLS } >= 33);
     assert!(recorder_time_calls() > 1);

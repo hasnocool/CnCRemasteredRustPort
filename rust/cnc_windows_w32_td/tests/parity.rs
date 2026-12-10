@@ -77,7 +77,7 @@ fn new_window_fills_and_homes() {
 fn print_plain_hi() {
     let _g = lock();
     setup();
-    window_print_text(b"hi\0".as_ptr() as *const c_char);
+    window_print_text(c"hi".as_ptr());
     assert_eq!(recorder_print_calls(), 1);
     assert_eq!(recorder_print_last_text(), "hi");
     assert_eq!(recorder_print_last(), (0, 0, 15, 0));
@@ -96,7 +96,7 @@ fn print_int_and_string_substitutions() {
     assert_eq!(recorder_print_last_text(), "42");
     window_print_int(-7);
     assert_eq!(recorder_print_last_text(), "-7");
-    window_print_str(b"hello\0".as_ptr() as *const c_char);
+    window_print_str(c"hello".as_ptr());
     assert_eq!(recorder_print_last_text(), "hello");
 }
 
@@ -109,7 +109,7 @@ fn print_wrap_with_wide_spacing() {
     recorder_set_width_block(ONES.as_ptr() as *mut c_void);
     recorder_set_spacing_x(100);
     change_window(0);
-    window_print_text(b"aaaa\0".as_ptr() as *const c_char);
+    window_print_text(c"aaaa".as_ptr());
     // Char width 101: "aaa" fills 303px, fourth char wraps to next line.
     assert_eq!(recorder_print_calls(), 2);
     assert_eq!(recorder_print_last_text(), "a");
@@ -135,7 +135,7 @@ fn ka_setx_and_dead_ka_return() {
     let before = recorder_print_calls();
     window_print_text(src2.as_ptr() as *const c_char);
     assert_eq!(recorder_print_calls(), before + 1);
-    assert_eq!(recorder_print_last_text().as_bytes(), &[b'a', b'\r', b'b']);
+    assert_eq!(recorder_print_last_text().as_bytes(), b"a\rb");
 }
 
 #[test]
@@ -155,7 +155,7 @@ fn standard_more_prompt_geometry_and_colors() {
     window_list_set(0, 7, 2);
     change_window(0);
     assert_eq!(win_cy(), 2);
-    standard_more_prompt(b"--More--\0".as_ptr() as *const c_char, 7, 0, 0);
+    standard_more_prompt(c"--More--".as_ptr(), 7, 0, 0);
     assert_eq!(recorder_print_last_text(), "--More--");
     // x = 320 - (7-1)*8 = 272, y = (2-1)*8 = 8; fcolor defaults to BCOL(0),
     // bcolor defaults to FCOL(15) (shipped order).
@@ -167,7 +167,7 @@ fn standard_more_prompt_geometry_and_colors() {
 fn set_more_prompt_reset_and_custom() {
     let _g = lock();
     setup();
-    set_more_prompt(b">>\0".as_ptr() as *const c_char, 3, 9, 8);
+    set_more_prompt(c">>".as_ptr(), 3, 9, 8);
     assert_eq!(more_text(), ">>");
     assert_eq!(more_space(), 3);
     set_more_prompt(std::ptr::null(), 0, 0, 0);

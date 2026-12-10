@@ -31,8 +31,8 @@ fn reset() {
     stub_set_scen_scenario(0);
     stub_set_build_level(0);
     unsafe {
-        stub_set_scen_name_script(b"\0".as_ptr().cast());
-        stub_set_scen_name(b"\0".as_ptr().cast());
+        stub_set_scen_name_script(c"".as_ptr().cast());
+        stub_set_scen_name(c"".as_ptr().cast());
     }
 }
 
@@ -186,7 +186,7 @@ fn cell_data_pins() {
         let (mut tt, mut icon) = (-7, -7);
         // By index, no template info: FAILURE, name[0] cleared, outs untouched.
         unsafe {
-            stub_set_cell(643, 0, b"\0".as_ptr().cast(), 0, 42, std::ptr::null());
+            stub_set_cell(643, 0, c"".as_ptr().cast(), 0, 42, std::ptr::null());
             assert_eq!(
                 get_cell_data_by_index(643, name.as_mut_ptr(), 64, &mut tt, &mut icon),
                 1
@@ -197,7 +197,7 @@ fn cell_data_pins() {
 
         // Hit: "CLEAR1" icon 7 -> "CLEAR1-0007", ttype from the cell.
         unsafe {
-            stub_set_cell(643, 1, b"CLEAR1\0".as_ptr().cast(), 7, 42, std::ptr::null());
+            stub_set_cell(643, 1, c"CLEAR1".as_ptr().cast(), 7, 42, std::ptr::null());
             assert_eq!(
                 get_cell_data_by_index(643, name.as_mut_ptr(), 64, &mut tt, &mut icon),
                 0
@@ -238,7 +238,7 @@ fn cell_data_pins() {
         // to the 128 cap, height already at cap. (1,1) -> XY_Cell(5,6)=773.
         stub_set_map_fields(5, 6, 127, 128);
         unsafe {
-            stub_set_cell(773, 1, b"WALL01\0".as_ptr().cast(), 3, 9, std::ptr::null());
+            stub_set_cell(773, 1, c"WALL01".as_ptr().cast(), 3, 9, std::ptr::null());
             assert_eq!(
                 get_cell_data(1, 1, name.as_mut_ptr(), 64, &mut tt, &mut icon),
                 0
@@ -318,7 +318,7 @@ fn texture_buffer_pins() {
         // (5*7 + 3*i) & 0xFF, so pixel (0,0) reads palette index 35 and
         // pixel (1,0) reads 38.
         unsafe {
-            stub_set_cell(0, 1, b"CLEAR1\0".as_ptr().cast(), 5, 42, std::ptr::null());
+            stub_set_cell(0, 1, c"CLEAR1".as_ptr().cast(), 5, 42, std::ptr::null());
         }
         stub_set_palette_rgb(35, 10, 20, 30);
         stub_set_palette_rgb(38, 63, 63, 63);
@@ -347,7 +347,7 @@ fn texture_buffer_pins() {
         // No template info on the cell: FAILURE, no array created.
         stub_reset();
         unsafe {
-            stub_set_cell(0, 0, b"\0".as_ptr().cast(), 0, 42, std::ptr::null());
+            stub_set_cell(0, 0, c"".as_ptr().cast(), 0, 42, std::ptr::null());
             assert_eq!(get_cell_texture_buffer(0, 0, &mut w, &mut h, &mut arr), 1);
         }
         assert_eq!(stub_get_safe_array_create_count(), 0);
@@ -359,7 +359,7 @@ fn texture_buffer_pins() {
 fn load_scenario_pins() {
     with_lock(|| {
         reset();
-        unsafe { stub_set_scen_name(b"scg15ea.ini\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name(c"scg15ea.ini".as_ptr().cast()) };
         // File unavailable: FAILURE before any INI load.
         assert_eq!(load_scenario(), 1);
         assert_eq!(stub_get_ini_load_count(), 0);
@@ -373,10 +373,10 @@ fn load_scenario_pins() {
 
         // INI result 2 (digest warning): accepted only for 'M' maps < 25.
         stub_set_ini_load_result(2);
-        unsafe { stub_set_scen_name(b"scg15ea.ini\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name(c"scg15ea.ini".as_ptr().cast()) };
         stub_set_scen_scenario(10);
         assert_eq!(load_scenario(), 1);
-        unsafe { stub_set_scen_name(b"scM10ea.ini\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name(c"scM10ea.ini".as_ptr().cast()) };
         assert_eq!(load_scenario(), 0);
         assert_eq!(stub_get_editor_map_initialized(), 1);
         stub_set_scen_scenario(25);
@@ -387,7 +387,7 @@ fn load_scenario_pins() {
         stub_reset();
         stub_set_ccfile_available(1);
         stub_set_ini_load_result(1);
-        unsafe { stub_set_scen_name(b"scg15ea.ini\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name(c"scg15ea.ini".as_ptr().cast()) };
         assert_eq!(load_scenario(), 0);
         assert_eq!(stub_get_new_ini_format(), 0);
         assert_eq!(stub_get_ini_get_int_last_def(), 0);
@@ -408,7 +408,7 @@ fn load_map_pins() {
         reset();
         stub_set_ccfile_available(1);
         stub_set_ini_load_result(1);
-        unsafe { stub_set_scen_name_script(b"scg15ea\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name_script(c"scg15ea".as_ptr().cast()) };
         let dir = cstr("C:\\CNC");
         let house = cstr("SPAIN");
         let west = cstr("w");
@@ -450,7 +450,7 @@ fn load_map_pins() {
         reset();
         stub_set_ccfile_available(1);
         stub_set_ini_load_result(1);
-        unsafe { stub_set_scen_name_script(b"scs40ea\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name_script(c"scs40ea".as_ptr().cast()) };
         let house = cstr("USSR");
         let east = cstr("e");
         let varx = cstr("x");
@@ -479,7 +479,7 @@ fn load_map_pins() {
         reset();
         stub_set_ccfile_available(1);
         stub_set_ini_load_result(1);
-        unsafe { stub_set_scen_name_script(b"scm25ea\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name_script(c"scm25ea".as_ptr().cast()) };
         let house = cstr("MULTI");
         assert_eq!(
             unsafe {
@@ -504,7 +504,7 @@ fn load_map_pins() {
         reset();
         stub_set_ccfile_available(1);
         stub_set_ini_load_result(1);
-        unsafe { stub_set_scen_name_script(b"scg14ea\0".as_ptr().cast()) };
+        unsafe { stub_set_scen_name_script(c"scg14ea".as_ptr().cast()) };
         let house = cstr("GREECE");
         assert_eq!(
             unsafe {

@@ -33,13 +33,10 @@ fn string_pixel_width_lines_and_largest() {
     recorder_reset();
     let w = widths();
     recorder_set_width_block(w.as_ptr() as *mut c_void);
-    assert_eq!(string_pixel_width(b"AB\0".as_ptr() as *const c_char), 3);
-    assert_eq!(
-        string_pixel_width(b"AB\rCDEF\0".as_ptr() as *const c_char),
-        18
-    );
-    assert_eq!(string_pixel_width(b"\0".as_ptr() as *const c_char), 0);
-    assert_eq!(string_pixel_width(b"\r\0".as_ptr() as *const c_char), 0);
+    assert_eq!(string_pixel_width(c"AB".as_ptr()), 3);
+    assert_eq!(string_pixel_width(c"AB\rCDEF".as_ptr()), 18);
+    assert_eq!(string_pixel_width(c"".as_ptr()), 0);
+    assert_eq!(string_pixel_width(c"\r".as_ptr()), 0);
     assert_eq!(string_pixel_width(std::ptr::null()), 0);
 }
 
@@ -57,7 +54,7 @@ fn string_pixel_width_word_wraps() {
     assert_eq!(string_pixel_width(s.as_ptr() as *const c_char), 14864);
     // Negative spacing wraps through WORD.
     recorder_set_spacing(-5);
-    assert_eq!(string_pixel_width(b"A\0".as_ptr() as *const c_char), 65532);
+    assert_eq!(string_pixel_width(c"A".as_ptr()), 65532);
 }
 
 #[test]

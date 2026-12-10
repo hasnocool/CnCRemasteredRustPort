@@ -1,6 +1,6 @@
 use cnc_iconset_w32_td::*;
-use std::ffi::{c_char, c_void, CString};
-use std::path::PathBuf;
+use std::ffi::{c_void, CString};
+use std::path::{Path, PathBuf};
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
@@ -15,7 +15,7 @@ fn tmp(name: &str) -> PathBuf {
         name
     ))
 }
-fn cstr(p: &PathBuf) -> CString {
+fn cstr(p: &Path) -> CString {
     CString::new(p.to_str().unwrap()).unwrap()
 }
 fn be32(v: u32) -> [u8; 4] {

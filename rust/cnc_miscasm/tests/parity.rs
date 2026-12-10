@@ -201,8 +201,8 @@ fn fading_table_pins() {
         assert_eq!(&out[1..9], &[252, 240, 245, 249, 254, 250, 247, 243]);
         assert_eq!(out[100], 252);
         assert_eq!(out[239], 250);
-        for i in 240..256 {
-            assert_eq!(out[i] as usize, i);
+        for (i, &byte) in out.iter().enumerate().skip(240) {
+            assert_eq!(byte as usize, i);
         }
 
         // All-zero palette: every ideal is (0,0,0); entry 240 is an exact
@@ -316,8 +316,8 @@ fn set_palette_range_pins() {
         unsafe { set_palette_range(pal.as_mut_ptr().cast::<c_void>()) };
         assert_eq!(set_dd_palette_calls(), 1);
         assert_eq!(set_dd_palette_last(), pal.as_ptr() as usize);
-        for i in 0..768 {
-            assert_eq!(unsafe { current_palette_byte(i) }, pal[i]);
+        for (i, &byte) in pal.iter().enumerate() {
+            assert_eq!(unsafe { current_palette_byte(i) }, byte);
         }
     });
 }

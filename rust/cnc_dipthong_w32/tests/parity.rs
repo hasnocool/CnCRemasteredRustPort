@@ -13,18 +13,12 @@ fn raw_bytes(buf: &[u8]) -> Vec<u8> {
 #[test]
 fn dip_the_and_hello_match_shipped_tables() {
     let mut dest = [0u8; 32];
-    let n = dip_text(
-        b"the\0".as_ptr() as *const c_char,
-        dest.as_mut_ptr() as *mut c_char,
-    );
+    let n = dip_text(c"the".as_ptr(), dest.as_mut_ptr() as *mut c_char);
     assert_eq!(n, 2);
     assert_eq!(raw_bytes(&dest), vec![0x90, b'e']);
 
     let mut dest2 = [0u8; 32];
-    let n2 = dip_text(
-        b"hello\0".as_ptr() as *const c_char,
-        dest2.as_mut_ptr() as *mut c_char,
-    );
+    let n2 = dip_text(c"hello".as_ptr(), dest2.as_mut_ptr() as *mut c_char);
     assert_eq!(n2, 3);
     assert_eq!(raw_bytes(&dest2), vec![0xD0, 0xC9, b'o']);
 }
@@ -32,10 +26,7 @@ fn dip_the_and_hello_match_shipped_tables() {
 #[test]
 fn undip_roundtrips_dipped_text() {
     let mut dipped = [0u8; 32];
-    dip_text(
-        b"hello\0".as_ptr() as *const c_char,
-        dipped.as_mut_ptr() as *mut c_char,
-    );
+    dip_text(c"hello".as_ptr(), dipped.as_mut_ptr() as *mut c_char);
     let mut out = [0u8; 32];
     let n = undip_text(
         dipped.as_ptr() as *const c_char,
@@ -46,10 +37,7 @@ fn undip_roundtrips_dipped_text() {
 
     let mut out2 = [0u8; 32];
     assert_eq!(
-        undip_text(
-            b"abc\0".as_ptr() as *const c_char,
-            out2.as_mut_ptr() as *mut c_char
-        ),
+        undip_text(c"abc".as_ptr(), out2.as_mut_ptr() as *mut c_char),
         3
     );
     assert_eq!(bytes_to_cstr(&out2), "abc");
@@ -107,17 +95,14 @@ fn fixup_text_dead_extend_branch_and_null_guards() {
     assert_eq!(raw_bytes(&dest), vec![0x1B, 65]);
 
     let mut dest2 = [0u8; 8];
-    fixup_text(
-        b"hello\0".as_ptr() as *const c_char,
-        dest2.as_mut_ptr() as *mut c_char,
-    );
+    fixup_text(c"hello".as_ptr(), dest2.as_mut_ptr() as *mut c_char);
     assert_eq!(bytes_to_cstr(&dest2), "hello");
 
     // NULL guards: dest untouched (sentinel stays, no NUL written).
     let mut dest3 = [0xEEu8; 4];
     fixup_text(std::ptr::null(), dest3.as_mut_ptr() as *mut c_char);
     assert_eq!(dest3[0], 0xEE);
-    fixup_text(b"hi\0".as_ptr() as *const c_char, std::ptr::null_mut());
+    fixup_text(c"hi".as_ptr(), std::ptr::null_mut());
 }
 
 fn string_block() -> Vec<u8> {

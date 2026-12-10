@@ -39,8 +39,8 @@ fn morph_ends_on_destination_low6_and_callbacks_each_step_but_last() {
     // Callback fires after every non-final step; the final step breaks first.
     assert_eq!(CB_COUNT.load(Ordering::SeqCst) as i32, calls - 1);
     assert!(!cb_ptr().is_null());
-    for i in 0..768 {
-        assert_eq!(palette_byte(i as i32), dst[i] & 63, "byte {i}");
+    for (i, &byte) in dst.iter().enumerate() {
+        assert_eq!(palette_byte(i as i32), byte & 63, "byte {i}");
     }
     assert_eq!(src, src_before);
 }
@@ -60,8 +60,8 @@ fn zero_delay_sets_destination_once_without_callback() {
     );
     assert_eq!(set_palette_count(), 1);
     assert_eq!(CB_COUNT.load(Ordering::SeqCst), 0);
-    for i in 0..768 {
-        assert_eq!(palette_byte(i as i32), dst[i] & 63, "byte {i}");
+    for (i, &byte) in dst.iter().enumerate() {
+        assert_eq!(palette_byte(i as i32), byte & 63, "byte {i}");
     }
 }
 
@@ -79,7 +79,7 @@ fn null_callback_still_morphs() {
     );
     assert!(set_palette_count() >= 1);
     assert!(cb_ptr().is_null());
-    for i in 0..768 {
-        assert_eq!(palette_byte(i as i32), dst[i] & 63, "byte {i}");
+    for (i, &byte) in dst.iter().enumerate() {
+        assert_eq!(palette_byte(i as i32), byte & 63, "byte {i}");
     }
 }
