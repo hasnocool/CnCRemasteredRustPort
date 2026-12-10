@@ -362,26 +362,41 @@ pub unsafe extern "C" fn cnc_carry_free(carry: *mut Carryover) {
 
 #[no_mangle]
 pub extern "C" fn cnc_carry_rtti(carry: *const Carryover) -> i32 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).rtti() as i32 }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_carry_type(carry: *const Carryover) -> i32 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).type_byte() as i32 }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_carry_cell(carry: *const Carryover) -> i32 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).cell() as i32 }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_carry_strength(carry: *const Carryover) -> i32 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).strength() }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_carry_house(carry: *const Carryover) -> i32 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).house() as i32 }
 }
 
@@ -389,16 +404,25 @@ pub extern "C" fn cnc_carry_house(carry: *const Carryover) -> i32 {
 /// null on both sides.
 #[no_mangle]
 pub extern "C" fn cnc_carry_next(carry: *const Carryover) -> i64 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).next() as i64 }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_carry_prev(carry: *const Carryover) -> i64 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).prev() as i64 }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_carry_create(carry: *const Carryover) -> i32 {
+    if carry.is_null() {
+        return 0;
+    }
     unsafe { (*carry).create() as i32 }
 }
 

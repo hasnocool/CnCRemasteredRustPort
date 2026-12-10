@@ -237,18 +237,27 @@ pub extern "C" fn cnc_scenario_snapshot(s: *const c_void, out: *mut i64, len: i3
 
 #[no_mangle]
 pub extern "C" fn cnc_scenario_set_global(s: *mut c_void, global: i32, value: bool) -> bool {
+    if s.is_null() {
+        return false;
+    }
     init();
     unsafe { ScenarioClass::Set_Global_To(s as *mut ScenarioClass, global, value) }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_scenario_do_bw_fade(s: *mut c_void) {
+    if s.is_null() {
+        return;
+    }
     init();
     unsafe { ScenarioClass::Do_BW_Fade(s as *mut ScenarioClass) };
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_scenario_do_fade_ai(s: *mut c_void) {
+    if s.is_null() {
+        return;
+    }
     init();
     unsafe { ScenarioClass::Do_Fade_AI(s as *mut ScenarioClass) };
 }
@@ -261,6 +270,9 @@ pub extern "C" fn cnc_scenario_set_name_int(
     dir: i32,
     var: i32,
 ) {
+    if s.is_null() {
+        return;
+    }
     init();
     unsafe {
         ScenarioClass::Set_Scenario_Name_2(
@@ -275,6 +287,9 @@ pub extern "C" fn cnc_scenario_set_name_int(
 
 #[no_mangle]
 pub extern "C" fn cnc_scenario_set_name_str(s: *mut c_void, name: *const c_char) {
+    if s.is_null() {
+        return;
+    }
     init();
     unsafe { ScenarioClass::Set_Scenario_Name_3(s as *mut ScenarioClass, name) };
 }
@@ -313,6 +328,9 @@ pub extern "C" fn cnc_scenario_disect(
     dir: *mut i32,
     var: *mut i32,
 ) {
+    if scenario.is_null() {
+        return;
+    }
     init();
     unsafe {
         let (mut p, mut d, mut v): (ScenarioPlayerEnum, ScenarioDirEnum, ScenarioVarEnum) =
@@ -360,6 +378,9 @@ pub extern "C" fn cnc_scenario_destroy_object(o: *mut c_void) {
 
 #[no_mangle]
 pub extern "C" fn cnc_scenario_scan_place_object(o: *mut c_void, cell: i16) -> i32 {
+    if o.is_null() {
+        return 0;
+    }
     init();
     unsafe { Scan_Place_Object_176(o as *mut ObjectClass, cell) }
 }
@@ -413,6 +434,9 @@ pub extern "C" fn cnc_scenario_build_tech(index: i32) -> i32 {
 /// Set `FadeTimer` directly (harness drives the fade state machine).
 #[no_mangle]
 pub extern "C" fn cnc_scenario_set_fade_timer(s: *mut c_void, value: i32) {
+    if s.is_null() {
+        return;
+    }
     init();
     unsafe {
         CDTimerClass_FrameTimerClass_::operator_assign_3(

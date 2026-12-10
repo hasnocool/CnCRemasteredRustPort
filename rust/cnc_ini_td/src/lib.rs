@@ -1733,6 +1733,9 @@ pub extern "C" fn cnc_ini_td_ww_get_string(
     cap: u32,
     buffer: *const std::ffi::c_char,
 ) -> u32 {
+    if section.is_null() || key.is_null() || out.is_null() {
+        return 0;
+    }
     unsafe { WWGetPrivateProfileString_68(section, key, def, out, cap, buffer) }
 }
 #[no_mangle]
@@ -1742,6 +1745,9 @@ pub extern "C" fn cnc_ini_td_ww_get_int(
     def: i32,
     buffer: *const std::ffi::c_char,
 ) -> i32 {
+    if section.is_null() || key.is_null() {
+        return 0;
+    }
     unsafe { WWGetPrivateProfileInt_69(section, key, def, buffer) }
 }
 #[no_mangle]
@@ -1751,6 +1757,9 @@ pub extern "C" fn cnc_ini_td_ww_write_string(
     value: *const std::ffi::c_char,
     buffer: *mut std::ffi::c_char,
 ) -> i32 {
+    if section.is_null() || key.is_null() || buffer.is_null() {
+        return 0;
+    }
     unsafe { WWWritePrivateProfileString_71(section, key, value, buffer) }
 }
 #[no_mangle]
@@ -1760,6 +1769,9 @@ pub extern "C" fn cnc_ini_td_ww_write_int(
     value: i32,
     buffer: *mut std::ffi::c_char,
 ) -> i32 {
+    if section.is_null() || key.is_null() || buffer.is_null() {
+        return 0;
+    }
     unsafe { WWWritePrivateProfileInt_74(section, key, value, buffer) }
 }
 
