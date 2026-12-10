@@ -1710,6 +1710,10 @@ echo "==> compiling RawFile (Tiberian Dawn) differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/rawfile_td -isystem cpp/win32shim cpp/harness/rawfile_td_diff.cpp cpp/extracted/rawfile_td/rawfile.cpp rust/target/release/libcnc_rawfile_td.a -lpthread -ldl -lm -o /tmp/cnc_rawfile_td_diff
 defer_run "==> running RawFile (Tiberian Dawn)" /tmp/cnc_rawfile_td_diff
 
+echo "==> compiling Vessel differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/vessel -isystem cpp/win32shim cpp/harness/vessel_diff.cpp cpp/extracted/vessel/vessel.cpp cpp/extracted/vessel/vesselstub.cpp rust/target/release/libcnc_vessel.a -lpthread -ldl -lm -o /tmp/cnc_vessel_diff
+defer_run "==> running Vessel" /tmp/cnc_vessel_diff
+
 flush_runs
 
 # ---- the summary the contracts quote ---------------------------------------
