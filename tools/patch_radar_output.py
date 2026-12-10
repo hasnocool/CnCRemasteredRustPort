@@ -319,6 +319,28 @@ def fix_crtargs(text: str) -> str:
             "patch_radar_output: expected one ternary sprintf argument, found %d" % count)
     return text
 
+def fix_kills_sprintf(text: str) -> str:
+    # `Draw_Names`' kills count is the one bare-width conversion in
+    # the unit: shipped `sprintf(txt, "%2d", kills)` space-pads to
+    # width 2 (`" 6"`), but the shared `cnc_sprintf` shim drops the
+    # padding for a bare width and writes `"6"`. The recorder hashes
+    # the text, so the kills events diverged (`" 6"` vs `"6"`).
+    # Spell the conversion directly (appendix helper) instead of
+    # routing it through the shim.
+    return replace_once(
+        text,
+        """                (unsafe {
+                    cnc_sprintf(
+                        txt.as_mut_ptr(),
+                        c"%2d".as_ptr(),
+                        Box::new([(kills).into()]),
+                    )
+                });""",
+        """                (unsafe {
+                    cnc_radar_sprintf_2d(txt.as_mut_ptr(), kills);
+                });""",
+        "the Draw_Names kills sprintf")
+
 
 APPENDIX = """
 // ---------------------------------------------------------------------------
@@ -408,6 +430,20 @@ pub unsafe fn cnc_radar_wire_statics() {
     (*Map_20_get_mut()).Repair.CNC_ID = 1;
     (*Map_20_get_mut()).Upgrade.CNC_ID = 2;
     (*Map_20_get_mut()).Zoom.CNC_ID = 3;
+}
+
+/// `sprintf(txt, "%2d", kills)` from `Draw_Names` (`RADAR.CPP:2544`),
+/// spelled directly: the shared `cnc_sprintf` shim drops the space
+/// padding of a bare width, writing `"6"` where the shipped C
+/// `sprintf` writes `" 6"`. The width-2 space pad is live output
+/// (right-aligned kills column), so format it here with C semantics.
+pub unsafe fn cnc_radar_sprintf_2d(dst: *mut c_char, value: i32) {
+    let text = format!("{:2}", value);
+    let bytes = text.as_bytes();
+    unsafe {
+        std::ptr::copy_nonoverlapping(bytes.as_ptr().cast(), dst, bytes.len());
+        *dst.add(bytes.len()) = 0;
+    }
 }
 
 pub unsafe fn cnc_radar_map_ptr() -> *mut RadarClass {
@@ -574,6 +610,7 @@ def main() -> int:
     text = fix_map_inherent_calls(text)
     text = cast_viewport_calls(text)
     text = fix_crtargs(text)
+    text = fix_kills_sprintf(text)
     text = publish_members(text)
     text = box_zero_static(
         text, "CNC_TileIcons_71", "[[u8; 147456]; 4]", "[0_u8; 147456]",

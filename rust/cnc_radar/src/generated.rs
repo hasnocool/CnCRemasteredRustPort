@@ -2529,11 +2529,7 @@ pub unsafe fn Draw_Names(this: *mut Self) {
                     h.postfix_inc();
                 }
                 (unsafe {
-                    cnc_sprintf(
-                        txt.as_mut_ptr(),
-                        c"%2d".as_ptr(),
-                        Box::new([(kills).into()]),
-                    )
+                    cnc_radar_sprintf_2d(txt.as_mut_ptr(), kills);
                 });
                 (unsafe {
                     Fancy_Text_Print_44(
@@ -7116,6 +7112,20 @@ pub unsafe fn cnc_radar_wire_statics() {
     (*Map_20_get_mut()).Repair.CNC_ID = 1;
     (*Map_20_get_mut()).Upgrade.CNC_ID = 2;
     (*Map_20_get_mut()).Zoom.CNC_ID = 3;
+}
+
+/// `sprintf(txt, "%2d", kills)` from `Draw_Names` (`RADAR.CPP:2544`),
+/// spelled directly: the shared `cnc_sprintf` shim drops the space
+/// padding of a bare width, writing `"6"` where the shipped C
+/// `sprintf` writes `" 6"`. The width-2 space pad is live output
+/// (right-aligned kills column), so format it here with C semantics.
+pub unsafe fn cnc_radar_sprintf_2d(dst: *mut c_char, value: i32) {
+    let text = format!("{:2}", value);
+    let bytes = text.as_bytes();
+    unsafe {
+        std::ptr::copy_nonoverlapping(bytes.as_ptr().cast(), dst, bytes.len());
+        *dst.add(bytes.len()) = 0;
+    }
 }
 
 pub unsafe fn cnc_radar_map_ptr() -> *mut RadarClass {
