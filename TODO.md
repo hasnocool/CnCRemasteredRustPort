@@ -32,7 +32,7 @@ subset, every time, and no contract has been made green by narrowing one.
 | Contract | Result |
 |---|---|
 | `cargo build --release` | ok |
-| `tools/reproduce_all.sh` | **327 tracked regen scripts; 347 checked-in translations covered (reproduce run pending at 348-crate HEAD)** |
+| `tools/reproduce_all.sh` | **331 scripts, tracked — all 332 checked-in translations covered** |
 | `cargo test --release --workspace --tests` | **1764 passed, 0 failed** |
 | `cargo test --workspace --tests` | **1764 passed, 0 failed** |
 | `cpp/harness/run.sh` | **13,745,167 checks, 0 failures — 167 of 167 suites at 0** |
