@@ -45,11 +45,10 @@
 #[allow(ambiguous_glob_reexports)]
 pub use cnc_key::*;
 pub use cnc_key::{
-    DispatchMessage, GetAsyncKeyState, GetKeyState, GetMessage, MapVirtualKey, PeekMessage,
-    Stop_Execution, ToAscii, TranslateMessage, WWKeyboardClass, cnc_script_get_len,
-    cnc_script_last, cnc_script_pump, cnc_script_reset, cnc_script_set_ascii,
+    cnc_script_get_len, cnc_script_last, cnc_script_pump, cnc_script_reset, cnc_script_set_ascii,
     cnc_script_set_async, cnc_script_set_key, cnc_script_set_map, cnc_script_set_message,
-    cnc_script_set_queue,
+    cnc_script_set_queue, DispatchMessage, GetAsyncKeyState, GetKeyState, GetMessage,
+    MapVirtualKey, PeekMessage, Stop_Execution, ToAscii, TranslateMessage, WWKeyboardClass,
 };
 
 // The Win32 message and virtual-key values `KEYBOARD.CPP:381-466` switches on,
