@@ -180,6 +180,9 @@ pub extern "C" fn cnc_mouseww_w32_new(
     maxw: i32,
     maxh: i32,
 ) -> *mut WWMouseClass {
+    if scr.is_null() {
+        return std::ptr::null_mut();
+    }
     new_mouse(scr, maxw, maxh)
 }
 #[no_mangle]
