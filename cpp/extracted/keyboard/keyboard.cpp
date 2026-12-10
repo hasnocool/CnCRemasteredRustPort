@@ -41,7 +41,8 @@
 
 #include "keyboard.h"
 
-#include	"monoc.h"
+// cpp2rust pre-pass: `monoc.h` is dropped -- no live line names a
+// `MonoClass` member, and the translator would lift the whole class.
 
 //void Message_Loop(void);
 
@@ -245,7 +246,14 @@ char WWKeyboardClass::To_ASCII(unsigned short key)
 	/*
 	**	Ask windows to translate the key into an ASCII equivalent.
 	*/
-	char buffer[10];
+	/*
+**  Two 16-bit characters, not ten bytes: `ToAscii` is handed
+**  `(LPWORD)buffer` and writes translated characters, not ANSI bytes.
+**  The translated declaration is `short buffer[10]` for that reason --
+**  a `char[10]` would truncate every translation to its low byte.
+**  The result count the function tests is still 1.
+**/
+	short buffer[10];
 	int result = 1;
 	int scancode = 0;
 	char override = '\0';

@@ -1,6 +1,6 @@
 // The DOS file API `RAWFILE.CPP` drives, spelled over stdio.
 //
-// `REDALERT/RAWFILE.CPP` is `RawFileClass`: the first class in the file chain
+// `TIBERIANDAWN/RAWFILE.CPP` is `RawFileClass`: the first class in the file chain
 // that actually performs I/O. Its non-Win32 branches call the DOS file API --
 // `_dos_open`, `_dos_creat`, `_dos_read`, `_dos_write`, `_dos_close`,
 // `_dos_getftime`, `_dos_setftime`, `filelength`, `lseek`, and the
@@ -13,7 +13,7 @@
 // only operation the module performs on the handle itself is the comparison
 // against `NULL_HANDLE` (`Is_Open`), which carries unchanged. The two
 // `_dos_*ftime` calls have no stdio spelling, so they route at the crate's
-// `cnc_dos_getftime`/`cnc_dos_setftime` (implemented in `rust/cnc_rawfile` and
+// `cnc_dos_getftime`/`cnc_dos_setftime` (implemented in `rust/cnc_rawfile_td` and
 // linked into the harness): both halves of a differential test therefore read
 // and write the same DOS date/time word, which is what the module's logic
 // branches on.

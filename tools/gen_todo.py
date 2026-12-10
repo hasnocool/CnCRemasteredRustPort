@@ -438,6 +438,18 @@ def main() -> int:
     for crate in crate_list:
         if crate == "cnc_support":
             continue
+        # Compiled-out units (whole unit under never-defined guards) are
+        # tally-only in TODO.md by convention; a harness for dead code
+        # would fabricate evidence. Skip both asserts iff BOTH: (a) lib.rs
+        # documents compiled-out status, AND (b) no generated.rs exists
+        # (nothing translated -- defining trait of a compiled-out
+        # scaffold). Live crates merely mentioning compiled-out branches
+        # fail. Bare scaffolds (no marker) fail.
+        lib_rs = ROOT / "rust" / crate / "src" / "lib.rs"
+        if lib_rs.is_file() and re.search(
+                r"compiled[ -]out", lib_rs.read_text(), re.IGNORECASE) \
+                and not (ROOT / "rust" / crate / "src" / "generated.rs").is_file():
+            continue
         module = crate[len("cnc_"):]
         stem = MULTI.get(module, module)
         if not any(stem in name for name in harness_list):

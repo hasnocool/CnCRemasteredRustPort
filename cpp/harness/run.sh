@@ -1626,6 +1626,18 @@ echo "==> compiling Scenario differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/scenario -isystem cpp/win32shim cpp/harness/scenario_diff.cpp cpp/extracted/scenario/scenario.cpp cpp/extracted/scenario/scenstub.cpp cpp/extracted/scenario/fixed.cpp rust/target/release/libcnc_scenario.a -lpthread -ldl -lm -o /tmp/cnc_scenario_diff
 defer_run "==> running Scenario" /tmp/cnc_scenario_diff
 
+echo "==> compiling Object (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/object_td -isystem cpp/win32shim cpp/harness/object_td_diff.cpp cpp/extracted/object_td/object.cpp cpp/extracted/object_td/objectstub.cpp rust/target/release/libcnc_object_td.a -lpthread -ldl -lm -o /tmp/cnc_object_td_diff
+defer_run "==> running Object (Tiberian Dawn)" /tmp/cnc_object_td_diff
+
+echo "==> compiling MonoClass (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DWIN32 -Icpp/extracted/monoc_td -isystem cpp/win32shim cpp/harness/monoc_td_diff.cpp cpp/extracted/monoc_td/monoc.cpp cpp/extracted/monoc_td/monocstub.cpp rust/target/release/libcnc_monoc_td.a -lpthread -ldl -lm -o /tmp/cnc_monoc_td_diff
+defer_run "==> running MonoClass (Tiberian Dawn)" /tmp/cnc_monoc_td_diff
+
+echo "==> compiling RawFile (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/rawfile_td -isystem cpp/win32shim cpp/harness/rawfile_td_diff.cpp cpp/extracted/rawfile_td/rawfile.cpp rust/target/release/libcnc_rawfile_td.a -lpthread -ldl -lm -o /tmp/cnc_rawfile_td_diff
+defer_run "==> running RawFile (Tiberian Dawn)" /tmp/cnc_rawfile_td_diff
+
 flush_runs
 
 # ---- the summary the contracts quote ---------------------------------------

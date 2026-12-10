@@ -44,7 +44,7 @@ subset, every time, and no contract has been made green by narrowing one.
 > snapshots every `rust/cnc_*/src/generated.rs` before each script and compares
 > all of them after, then fails if any checked-in translation was not covered.
 
-## Done: 119 units
+## Done: 122 units
 
 | # | Unit | Crate |
 |---|---|---|
@@ -129,6 +129,9 @@ subset, every time, and no contract has been made green by narrowing one.
 | 117 | `nulldlg` | `cnc_nulldlg` |
 | 118 | `display` | `cnc_display` |
 | 119 | `scenario` | `cnc_scenario` |
+| 120 | `object` (TD) | `cnc_object_td` |
+| 121 | `monoc` (TD) | `cnc_monoc_td` |
+| 122 | `rawfile` (TD) | `cnc_rawfile_td` |
 
 (The 1–39 and 40–55 rows are summarised here deliberately: their per-unit
 evidence is in `docs/hybrid-migration.md`'s disposition table, which is the source
