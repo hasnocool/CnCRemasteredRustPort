@@ -638,20 +638,16 @@ pub unsafe extern "C" fn cnc_sprintf(
                 None => out.push('0'),
             },
             'u' => match arg {
-                Some(CrtArg::Unsigned(v)) => {
-                    out.push_str(&apply_spec(
-                        &spec,
-                        apply_precision(&spec, format!("{v}")),
-                        false,
-                    ))
-                }
-                Some(CrtArg::Signed(v)) => {
-                    out.push_str(&apply_spec(
-                        &spec,
-                        apply_precision(&spec, format!("{}", v as u64)),
-                        false,
-                    ))
-                }
+                Some(CrtArg::Unsigned(v)) => out.push_str(&apply_spec(
+                    &spec,
+                    apply_precision(&spec, format!("{v}")),
+                    false,
+                )),
+                Some(CrtArg::Signed(v)) => out.push_str(&apply_spec(
+                    &spec,
+                    apply_precision(&spec, format!("{}", v as u64)),
+                    false,
+                )),
                 Some(other) => out.push_str(&render(other, spec, 'u')),
                 None => out.push('0'),
             },
