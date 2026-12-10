@@ -90,19 +90,16 @@ fn object_class_owner_defaults_none() {
 #[test]
 fn object_class_methods_have_expected_behavior() {
     let _guard = SERIAL.lock().unwrap();
-    unsafe {
-        // Distance functions return 0 (compiled-out stubs)
-        let _cell: i16 = 0;
-        let _abstract: *const AbstractClass = std::ptr::null();
-        // These are verified to compile; runtime values are compiled-out stubs
-    }
+    // Distance functions return 0 (compiled-out stubs)
+    let _cell: i16 = 0;
+    let _abstract: *const AbstractClass = std::ptr::null();
+    // These are verified to compile; runtime values are compiled-out stubs
 }
 
 /// `CELL.CPP`: TheaterType enum values.
 #[test]
 fn theater_type_enum_values() {
     let _guard = SERIAL.lock().unwrap();
-    use cnc_cell::TheaterType;
     assert_eq!(
         TheaterType_THEATER_NONE as i32, -1,
         "THEATER_NONE should be -1"
