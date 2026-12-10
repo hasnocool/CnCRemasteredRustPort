@@ -15,7 +15,12 @@
 //! The translation is `src/generated.rs`; `generated/udata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -110,10 +115,7 @@ pub unsafe fn max_pips(unit: *const UnitTypeClass) -> i32 {
 ///
 /// # Safety
 /// `unit` must be live and `house` point at the shipped `HouseClass`.
-pub unsafe fn create_one_of(
-    unit: *const UnitTypeClass,
-    house: *mut c_void,
-) -> *mut ObjectClass {
+pub unsafe fn create_one_of(unit: *const UnitTypeClass, house: *mut c_void) -> *mut ObjectClass {
     generated::UnitTypeClass::Create_One_Of(unit, house.cast())
 }
 
@@ -121,11 +123,7 @@ pub unsafe fn create_one_of(
 ///
 /// # Safety
 /// `unit` must be live.
-pub unsafe fn create_and_place(
-    unit: *const UnitTypeClass,
-    cell: i16,
-    house: HousesType,
-) -> bool {
+pub unsafe fn create_and_place(unit: *const UnitTypeClass, cell: i16, house: HousesType) -> bool {
     generated::UnitTypeClass::Create_And_Place(unit, cell, house)
 }
 
@@ -199,14 +197,54 @@ pub unsafe fn construct_fresh(
     let mut value: UnitTypeClass = std::mem::zeroed();
     generated::UnitTypeClass::construct(
         &raw mut value,
-        type_, name, ininame, exp, level, pre, is_goodie, is_leader, is_eight,
-        is_nominal, is_transporter, is_crushable, is_crusher, is_harvest,
-        is_stealthy, is_selectable, is_legal_target, is_insignificant,
-        is_immune, is_turret_equipped, is_twoshooter, is_repairable,
-        is_buildable, is_crew, is_radar_equipped, is_fire_anim, is_lock_turret,
-        is_tracked, is_gigundo, is_chunky, is_cloakable, is_animating, ammo,
-        strength, sightrange, cost, scenario, risk, reward, ownable, primary,
-        secondary, armor, speed, maxspeed, rot, toffset, order,
+        type_,
+        name,
+        ininame,
+        exp,
+        level,
+        pre,
+        is_goodie,
+        is_leader,
+        is_eight,
+        is_nominal,
+        is_transporter,
+        is_crushable,
+        is_crusher,
+        is_harvest,
+        is_stealthy,
+        is_selectable,
+        is_legal_target,
+        is_insignificant,
+        is_immune,
+        is_turret_equipped,
+        is_twoshooter,
+        is_repairable,
+        is_buildable,
+        is_crew,
+        is_radar_equipped,
+        is_fire_anim,
+        is_lock_turret,
+        is_tracked,
+        is_gigundo,
+        is_chunky,
+        is_cloakable,
+        is_animating,
+        ammo,
+        strength,
+        sightrange,
+        cost,
+        scenario,
+        risk,
+        reward,
+        ownable,
+        primary,
+        secondary,
+        armor,
+        speed,
+        maxspeed,
+        rot,
+        toffset,
+        order,
     );
     Box::into_raw(Box::new(value))
 }
@@ -404,9 +442,7 @@ pub unsafe fn buildings_add(
 /// # Safety
 /// `type_` must be a valid `UnitType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_udata_td_as_reference(
-    type_: UnitType,
-) -> *const UnitTypeClass {
+pub unsafe extern "C" fn cnc_udata_td_as_reference(type_: UnitType) -> *const UnitTypeClass {
     as_reference(type_)
 }
 
@@ -593,15 +629,21 @@ pub unsafe extern "C" fn cnc_udata_td_buildings_add(
     house_type: HousesType,
     to_build: RTTIType,
 ) -> i32 {
-    buildings_add(is_in_limbo, is_leader, radio, act_like, mission, house_type, to_build)
+    buildings_add(
+        is_in_limbo,
+        is_leader,
+        radio,
+        act_like,
+        mission,
+        house_type,
+        to_build,
+    )
 }
 
 /// # Safety
 /// `unit` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_udata_td_ini_name(
-    unit: *const UnitTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_udata_td_ini_name(unit: *const UnitTypeClass) -> *const c_char {
     ini_name(unit)
 }
 
@@ -659,14 +701,54 @@ pub unsafe extern "C" fn cnc_udata_td_construct(
     order: MissionType,
 ) -> *mut UnitTypeClass {
     construct_fresh(
-        type_, name, ininame, exp, level, pre, is_goodie, is_leader, is_eight,
-        is_nominal, is_transporter, is_crushable, is_crusher, is_harvest,
-        is_stealthy, is_selectable, is_legal_target, is_insignificant,
-        is_immune, is_turret_equipped, is_twoshooter, is_repairable,
-        is_buildable, is_crew, is_radar_equipped, is_fire_anim, is_lock_turret,
-        is_tracked, is_gigundo, is_chunky, is_cloakable, is_animating, ammo,
-        strength, sightrange, cost, scenario, risk, reward, ownable, primary,
-        secondary, armor, speed, maxspeed, rot, toffset, order,
+        type_,
+        name,
+        ininame,
+        exp,
+        level,
+        pre,
+        is_goodie,
+        is_leader,
+        is_eight,
+        is_nominal,
+        is_transporter,
+        is_crushable,
+        is_crusher,
+        is_harvest,
+        is_stealthy,
+        is_selectable,
+        is_legal_target,
+        is_insignificant,
+        is_immune,
+        is_turret_equipped,
+        is_twoshooter,
+        is_repairable,
+        is_buildable,
+        is_crew,
+        is_radar_equipped,
+        is_fire_anim,
+        is_lock_turret,
+        is_tracked,
+        is_gigundo,
+        is_chunky,
+        is_cloakable,
+        is_animating,
+        ammo,
+        strength,
+        sightrange,
+        cost,
+        scenario,
+        risk,
+        reward,
+        ownable,
+        primary,
+        secondary,
+        armor,
+        speed,
+        maxspeed,
+        rot,
+        toffset,
+        order,
     )
 }
 

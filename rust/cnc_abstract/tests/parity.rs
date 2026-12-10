@@ -14,7 +14,7 @@
 
 use cnc_abstract::{
     set_building_target, set_coord_target, world_reset, Abstract, AbstractType, BSIZE_COUNT,
-    DIR_MAX, HOUSE_NONE, HOUSEF_ALL, MOVE_OK, RTTI_UNITTYPE,
+    DIR_MAX, HOUSEF_ALL, HOUSE_NONE, MOVE_OK, RTTI_UNITTYPE,
 };
 
 /// The fixture register is process-global, so every test that touches it holds
@@ -140,7 +140,11 @@ fn as_target_is_the_shipped_exponent_mantissa_composition() {
     // `Build_Target(RTTI, ID)` (`DEFINES.H:605-615`): RTTI in the high byte.
     let a = Abstract::new_at(RTTI_UNITTYPE, 5, xy(10, 20));
     assert_eq!(a.as_target(), (29 << 24) | 5);
-    assert_eq!(a.what_am_i(), RTTI_UNITTYPE, "What_Am_I returns the stored RTTI");
+    assert_eq!(
+        a.what_am_i(),
+        RTTI_UNITTYPE,
+        "What_Am_I returns the stored RTTI"
+    );
 }
 
 #[test]

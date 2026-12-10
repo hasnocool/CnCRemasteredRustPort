@@ -81,7 +81,11 @@ fn need_tables() {
     // Event_Need_Object: PLAYER_ENTERED, DISCOVERED, ATTACKED, DESTROYED, ANY.
     for e in -1..16 {
         let want = matches!(e, 0..=4);
-        assert_eq!(cnc_trigger_td_event_need_object(e), want as i32, "object {e}");
+        assert_eq!(
+            cnc_trigger_td_event_need_object(e),
+            want as i32,
+            "object {e}"
+        );
     }
     // Event_Need_House: PLAYER_ENTERED + HOUSE_DISCOVERED..BUILD.
     for e in -1..16 {
@@ -168,7 +172,11 @@ fn spring_object_persistant_stays_and_any_matches() {
     set(t, 4, ACTION_LOSE as i64);
     let obj = unsafe { cnc_trigger_td_object_new() };
     assert_eq!(unsafe { spring_object(t, EVENT_ATTACKED, obj) }, true);
-    assert_eq!(unsafe { cnc_trigger_td_house_get(player, 3) }, 1, "IsToLose");
+    assert_eq!(
+        unsafe { cnc_trigger_td_house_get(player, 3) },
+        1,
+        "IsToLose"
+    );
     assert_eq!(trigger_count(), 1, "persistant trigger is not removed");
     assert_eq!(field(t, 1), PERSISTANT as i64);
     unsafe { cnc_trigger_td_object_delete(obj) };
@@ -204,10 +212,19 @@ fn spring_house_credits_gate() {
     set(t, 4, ACTION_WIN as i64);
     set(t, 5, HOUSE_GOOD as i64);
     set(t, 6, 5000);
-    assert_eq!(unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 4999) }, false);
+    assert_eq!(
+        unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 4999) },
+        false
+    );
     assert_eq!(unsafe { cnc_trigger_td_house_get(player, 2) }, 0);
-    assert_eq!(unsafe { spring_house(t, EVENT_CREDITS, HOUSE_BAD, 9000) }, false);
-    assert_eq!(unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 5000) }, true);
+    assert_eq!(
+        unsafe { spring_house(t, EVENT_CREDITS, HOUSE_BAD, 9000) },
+        false
+    );
+    assert_eq!(
+        unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 5000) },
+        true
+    );
     assert_eq!(unsafe { cnc_trigger_td_house_get(player, 2) }, 1);
 }
 
@@ -268,7 +285,9 @@ fn fill_in_parses_the_ini_entry() {
     reset_world();
     let _player = make_player(HOUSE_GOOD);
     let t = create();
-    let mut entry = CString::new("Credits,Win,5000,None,None,2").unwrap().into_bytes_with_nul();
+    let mut entry = CString::new("Credits,Win,5000,None,None,2")
+        .unwrap()
+        .into_bytes_with_nul();
     unsafe {
         TriggerClass::Fill_In(
             t,
@@ -306,7 +325,11 @@ fn destructor_allowwin_releases_the_blockage() {
     set_game_active(true);
     unsafe { delete_trigger(t) };
     assert_eq!(unsafe { cnc_trigger_td_house_get(house, 5) }, 0);
-    assert_eq!(unsafe { cnc_trigger_td_house_get(house, 6) }, 60, "BorrowedTime = 15*4");
+    assert_eq!(
+        unsafe { cnc_trigger_td_house_get(house, 6) },
+        60,
+        "BorrowedTime = 15*4"
+    );
     assert_eq!(trigger_count(), 0);
 }
 

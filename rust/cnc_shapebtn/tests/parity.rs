@@ -77,7 +77,11 @@ fn the_constructor_reads_the_shipped_keyframe_header() {
     let _serial = serial();
     let button = ShapeButton::new(7, shape(&SMALL), 30, 40);
     assert_eq!(button.position(), (30, 40));
-    assert_eq!(button.size(), (24, 17), "Width/Height come from bytes 6 and 8");
+    assert_eq!(
+        button.size(),
+        (24, 17),
+        "Width/Height come from bytes 6 and 8"
+    );
     assert_eq!(button.id(), 7);
     assert_eq!(button.flags(), 5, "LEFTPRESS|LEFTRELEASE");
     assert!(button.is_sticky(), "the toggle constructor is sticky");
@@ -102,7 +106,10 @@ fn the_default_constructor_leaves_the_shipped_zero_prefix() {
     assert!(!button.is_on());
     assert!(!button.is_disabled());
     assert!(!button.reflect_button_state());
-    assert!(button.shape_data().is_null(), "a zeroed object has no shape");
+    assert!(
+        button.shape_data().is_null(),
+        "a zeroed object has no shape"
+    );
 
     // The `ShapeData` gate means a forced draw still does nothing.
     let mut button = ShapeButton::new_default();
@@ -118,7 +125,11 @@ fn a_null_shape_keeps_the_previous_dimensions() {
     let mut button = ShapeButton::new(1, shape(&SMALL), 10, 20);
     button.set_shape(std::ptr::null());
     assert!(button.shape_data().is_null());
-    assert_eq!(button.size(), (24, 17), "Set_Shape only assigns when non-null");
+    assert_eq!(
+        button.size(),
+        (24, 17),
+        "Set_Shape only assigns when non-null"
+    );
     assert!(!button.draw_me(true), "no shape means no draw");
 
     button.set_shape(shape(&LARGE));
@@ -187,7 +198,11 @@ fn the_shape_number_follows_pressed_disabled_and_reflected_state() {
     button.set_disabled(true);
     reset_draw_record();
     assert!(button.draw_me(true));
-    assert_eq!(draw_record().ShapeNum, DISABLED_SHAPE as i32, "disabled wins");
+    assert_eq!(
+        draw_record().ShapeNum,
+        DISABLED_SHAPE as i32,
+        "disabled wins"
+    );
 
     button.set_disabled(false);
     button.set_reflect_button_state(true);
@@ -200,7 +215,11 @@ fn the_shape_number_follows_pressed_disabled_and_reflected_state() {
     button.set_pressed(true);
     reset_draw_record();
     assert!(button.draw_me(true));
-    assert_eq!(draw_record().ShapeNum, 0, "the reflect branch ignores IsPressed");
+    assert_eq!(
+        draw_record().ShapeNum,
+        0,
+        "the reflect branch ignores IsPressed"
+    );
 }
 
 #[test]

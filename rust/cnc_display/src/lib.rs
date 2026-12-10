@@ -147,9 +147,15 @@ pub fn new_object(kind: i32) -> *mut ObjectClass {
         1 => Box::leak(Box::new(zeroed::<TechnoClass>())) as *mut TechnoClass as *mut ObjectClass,
         2 => Box::leak(Box::new(zeroed::<FootClass>())) as *mut FootClass as *mut ObjectClass,
         3 => Box::leak(Box::new(zeroed::<UnitClass>())) as *mut UnitClass as *mut ObjectClass,
-        4 => Box::leak(Box::new(zeroed::<InfantryClass>())) as *mut InfantryClass as *mut ObjectClass,
-        5 => Box::leak(Box::new(zeroed::<BuildingClass>())) as *mut BuildingClass as *mut ObjectClass,
-        6 => Box::leak(Box::new(zeroed::<AircraftClass>())) as *mut AircraftClass as *mut ObjectClass,
+        4 => {
+            Box::leak(Box::new(zeroed::<InfantryClass>())) as *mut InfantryClass as *mut ObjectClass
+        }
+        5 => {
+            Box::leak(Box::new(zeroed::<BuildingClass>())) as *mut BuildingClass as *mut ObjectClass
+        }
+        6 => {
+            Box::leak(Box::new(zeroed::<AircraftClass>())) as *mut AircraftClass as *mut ObjectClass
+        }
         7 => Box::leak(Box::new(zeroed::<VesselClass>())) as *mut VesselClass as *mut ObjectClass,
         8 => Box::leak(Box::new(zeroed::<TerrainClass>())) as *mut TerrainClass as *mut ObjectClass,
         9 => Box::leak(Box::new(zeroed::<AnimClass>())) as *mut AnimClass as *mut ObjectClass,
@@ -158,15 +164,42 @@ pub fn new_object(kind: i32) -> *mut ObjectClass {
     unsafe {
         object_ctor_fields(ptr);
         match kind {
-            1 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_NONE; }
-            2 => { (*ptr).TechnoFlag = true; (*ptr).FootFlag = true; }
-            3 => { (*ptr).TechnoFlag = true; (*ptr).FootFlag = true; (*ptr).RttiKind = RTTIType_RTTI_UNIT; }
-            4 => { (*ptr).TechnoFlag = true; (*ptr).FootFlag = true; (*ptr).RttiKind = RTTIType_RTTI_INFANTRY; }
-            5 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_BUILDING; }
-            6 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_AIRCRAFT; }
-            7 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_VESSEL; }
-            8 => { (*ptr).RttiKind = RTTIType_RTTI_TERRAIN; }
-            9 => { (*ptr).RttiKind = RTTIType_RTTI_ANIM; }
+            1 => {
+                (*ptr).TechnoFlag = true;
+                (*ptr).RttiKind = RTTIType_RTTI_NONE;
+            }
+            2 => {
+                (*ptr).TechnoFlag = true;
+                (*ptr).FootFlag = true;
+            }
+            3 => {
+                (*ptr).TechnoFlag = true;
+                (*ptr).FootFlag = true;
+                (*ptr).RttiKind = RTTIType_RTTI_UNIT;
+            }
+            4 => {
+                (*ptr).TechnoFlag = true;
+                (*ptr).FootFlag = true;
+                (*ptr).RttiKind = RTTIType_RTTI_INFANTRY;
+            }
+            5 => {
+                (*ptr).TechnoFlag = true;
+                (*ptr).RttiKind = RTTIType_RTTI_BUILDING;
+            }
+            6 => {
+                (*ptr).TechnoFlag = true;
+                (*ptr).RttiKind = RTTIType_RTTI_AIRCRAFT;
+            }
+            7 => {
+                (*ptr).TechnoFlag = true;
+                (*ptr).RttiKind = RTTIType_RTTI_VESSEL;
+            }
+            8 => {
+                (*ptr).RttiKind = RTTIType_RTTI_TERRAIN;
+            }
+            9 => {
+                (*ptr).RttiKind = RTTIType_RTTI_ANIM;
+            }
             _ => {}
         }
     }
@@ -395,11 +428,13 @@ pub fn snapshot(d: *const DisplayClass) -> Vec<i64> {
             }
         }
         // CurrentObject.
-        let cur = CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
+        let cur =
+            CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
         let cur_count = DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Count_3(cur);
         out.push(cur_count as i64);
         for i in 0..cur_count {
-            let p = DynamicVectorArrayClass_ObjectClass_ptr__20__0_::operator_index_5(cur, i as u32);
+            let p =
+                DynamicVectorArrayClass_ObjectClass_ptr__20__0_::operator_index_5(cur, i as u32);
             out.push(object_tag(*p));
         }
         // Logic.
@@ -535,7 +570,9 @@ pub fn statics_snapshot() -> Vec<i64> {
         if !td.is_null() {
             let mut h: i64 = 0;
             for &b in (*td).Name.iter() {
-                if b == 0 { break; }
+                if b == 0 {
+                    break;
+                }
                 h = h * 31 + b as i64;
             }
             out.push(h);
@@ -658,7 +695,10 @@ pub unsafe fn foot_set(o: *mut ObjectClass, field: i32, value: i64) {
         0 => (*f).Group = value as i32,
         1 => (*f).XFormOffset = value as i32,
         2 => (*f).IsFormationMove = value != 0,
-        3 => { (*f).AdjustDestValue = value as i16; (*f).HasAdjustDest = true; }
+        3 => {
+            (*f).AdjustDestValue = value as i16;
+            (*f).HasAdjustDest = true;
+        }
         _ => {}
     }
 }
@@ -692,7 +732,11 @@ pub unsafe fn type_set(t: *mut TechnoTypeClass, field: i32, value: i64) {
 
 pub unsafe fn object_set_list(o: *mut ObjectClass, which: i32, values: *const i16, len: i32) {
     for i in 0..32usize {
-        let v: i16 = if (i as i32) < len { *values.add(i) } else { 32767 };
+        let v: i16 = if (i as i32) < len {
+            *values.add(i)
+        } else {
+            32767
+        };
         if which == 0 {
             (*o).OccupyListArr[i] = v;
         } else {
@@ -774,7 +818,13 @@ pub extern "C" fn cnc_display_init_theater(d: *mut DisplayClass, theater: i32) {
     unsafe { DisplayClass::Init_Theater(d, theater as TheaterType) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_set_view_dimensions(d: *mut DisplayClass, x: i32, y: i32, w: i32, h: i32) {
+pub extern "C" fn cnc_display_set_view_dimensions(
+    d: *mut DisplayClass,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+) {
     unsafe { DisplayClass::Set_View_Dimensions(d, x, y, w, h) };
 }
 #[no_mangle]
@@ -786,7 +836,12 @@ pub extern "C" fn cnc_display_set_cursor_pos(d: *mut DisplayClass, pos: i32) -> 
     unsafe { DisplayClass::Set_Cursor_Pos(d, pos as i16) as i32 }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_get_occupy_dimensions(d: *const DisplayClass, list: *const i16, w: *mut i32, h: *mut i32) {
+pub extern "C" fn cnc_display_get_occupy_dimensions(
+    d: *const DisplayClass,
+    list: *const i16,
+    w: *mut i32,
+    h: *mut i32,
+) {
     unsafe { DisplayClass::Get_Occupy_Dimensions(d, w, h, list) };
 }
 #[no_mangle]
@@ -794,9 +849,16 @@ pub extern "C" fn cnc_display_cursor_mark(d: *mut DisplayClass, pos: i32, on: i3
     unsafe { DisplayClass::Cursor_Mark(d, pos as i16, on != 0) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_passes_proximity_check(d: *const DisplayClass, obj: *const ObjectTypeClass, house: i32, list: *const i16, trycell: i32) -> i32 {
+pub extern "C" fn cnc_display_passes_proximity_check(
+    d: *const DisplayClass,
+    obj: *const ObjectTypeClass,
+    house: i32,
+    list: *const i16,
+    trycell: i32,
+) -> i32 {
     unsafe {
-        DisplayClass::Passes_Proximity_Check(d, obj, house as HousesType, list, trycell as i16) as i32
+        DisplayClass::Passes_Proximity_Check(d, obj, house as HousesType, list, trycell as i16)
+            as i32
     }
 }
 #[no_mangle]
@@ -808,15 +870,29 @@ pub extern "C" fn cnc_display_pixel_to_coord(d: *const DisplayClass, x: i32, y: 
     unsafe { DisplayClass::Pixel_To_Coord(d, x, y) }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_coord_to_pixel(d: *const DisplayClass, coord: u32, x: *mut i32, y: *mut i32) -> i32 {
+pub extern "C" fn cnc_display_coord_to_pixel(
+    d: *const DisplayClass,
+    coord: u32,
+    x: *mut i32,
+    y: *mut i32,
+) -> i32 {
     unsafe { DisplayClass::Coord_To_Pixel(d, coord, x, y) as i32 }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_push_onto_tacmap(d: *mut DisplayClass, source: *mut u32, dest: *mut u32) -> i32 {
+pub extern "C" fn cnc_display_push_onto_tacmap(
+    d: *mut DisplayClass,
+    source: *mut u32,
+    dest: *mut u32,
+) -> i32 {
     unsafe { DisplayClass::Push_Onto_TacMap(d, source, dest) as i32 }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_scroll_map(d: *mut DisplayClass, facing: i32, distance: *mut i32, really: i32) -> i32 {
+pub extern "C" fn cnc_display_scroll_map(
+    d: *mut DisplayClass,
+    facing: i32,
+    distance: *mut i32,
+    really: i32,
+) -> i32 {
     unsafe { DisplayClass::Scroll_Map(d, facing as DirType, distance, really != 0) as i32 }
 }
 #[no_mangle]
@@ -824,12 +900,30 @@ pub extern "C" fn cnc_display_refresh_cells(d: *mut DisplayClass, cell: i32, lis
     unsafe { DisplayClass::Refresh_Cells(d, cell as i16, list) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_shadow(d: *const DisplayClass, cell: i32, house: *mut HouseClass) -> i32 {
+pub extern "C" fn cnc_display_cell_shadow(
+    d: *const DisplayClass,
+    cell: i32,
+    house: *mut HouseClass,
+) -> i32 {
     unsafe { DisplayClass::Cell_Shadow(d, cell as i16, house) }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_map_cell(d: *mut DisplayClass, cell: i32, house: *mut HouseClass, check_radar_spied: i32, and_for_allies: i32) -> i32 {
-    unsafe { DisplayClass::Map_Cell(d, cell as i16, house, check_radar_spied != 0, and_for_allies != 0) as i32 }
+pub extern "C" fn cnc_display_map_cell(
+    d: *mut DisplayClass,
+    cell: i32,
+    house: *mut HouseClass,
+    check_radar_spied: i32,
+    and_for_allies: i32,
+) -> i32 {
+    unsafe {
+        DisplayClass::Map_Cell(
+            d,
+            cell as i16,
+            house,
+            check_radar_spied != 0,
+            and_for_allies != 0,
+        ) as i32
+    }
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_in_view(d: *const DisplayClass, cell: i32) -> i32 {
@@ -840,7 +934,11 @@ pub extern "C" fn cnc_display_is_spot_free(d: *const DisplayClass, coord: u32) -
     unsafe { DisplayClass::Is_Spot_Free(d, coord) as i32 }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_closest_free_spot(d: *const DisplayClass, coord: u32, any: i32) -> u32 {
+pub extern "C" fn cnc_display_closest_free_spot(
+    d: *const DisplayClass,
+    coord: u32,
+    any: i32,
+) -> u32 {
     unsafe { DisplayClass::Closest_Free_Spot(d, coord, any != 0) }
 }
 #[no_mangle]
@@ -880,7 +978,14 @@ pub extern "C" fn cnc_display_is_cell_flagged(d: *const DisplayClass, cell: i32)
     unsafe { DisplayClass::Is_Cell_Flagged(d, cell as i16) as i32 }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_text_overlap_list(d: *const DisplayClass, text: *const c_char, x: i32, y: i32, out: *mut i16, len: i32) -> i32 {
+pub extern "C" fn cnc_display_text_overlap_list(
+    d: *const DisplayClass,
+    text: *const c_char,
+    x: i32,
+    y: i32,
+    out: *mut i16,
+    len: i32,
+) -> i32 {
     unsafe {
         let p = DisplayClass::Text_Overlap_List(d, text, x, y);
         if p.is_null() {
@@ -899,19 +1004,38 @@ pub extern "C" fn cnc_display_text_overlap_list(d: *const DisplayClass, text: *c
     }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_object(d: *const DisplayClass, cell: i32, x: i32, y: i32) -> *mut ObjectClass {
+pub extern "C" fn cnc_display_cell_object(
+    d: *const DisplayClass,
+    cell: i32,
+    x: i32,
+    y: i32,
+) -> *mut ObjectClass {
     unsafe { DisplayClass::Cell_Object(d, cell as i16, x, y) }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_next_object(d: *const DisplayClass, obj: *mut ObjectClass) -> *mut ObjectClass {
+pub extern "C" fn cnc_display_next_object(
+    d: *const DisplayClass,
+    obj: *mut ObjectClass,
+) -> *mut ObjectClass {
     unsafe { DisplayClass::Next_Object(d, obj) }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_prev_object(d: *const DisplayClass, obj: *mut ObjectClass) -> *mut ObjectClass {
+pub extern "C" fn cnc_display_prev_object(
+    d: *const DisplayClass,
+    obj: *mut ObjectClass,
+) -> *mut ObjectClass {
     unsafe { DisplayClass::Prev_Object(d, obj) }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_calculated_cell(d: *const DisplayClass, dir: i32, waypoint: i32, cell: i32, loco: i32, zonecheck: i32, mzone: i32) -> i32 {
+pub extern "C" fn cnc_display_calculated_cell(
+    d: *const DisplayClass,
+    dir: i32,
+    waypoint: i32,
+    cell: i32,
+    loco: i32,
+    zonecheck: i32,
+    mzone: i32,
+) -> i32 {
     unsafe {
         DisplayClass::Calculated_Cell(
             d,
@@ -957,11 +1081,20 @@ pub extern "C" fn cnc_display_redraw_shadow(d: *mut DisplayClass) {
     unsafe { DisplayClass::Redraw_Shadow(d) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_all_to_look(d: *mut DisplayClass, house: *mut HouseClass, units_only: i32) {
+pub extern "C" fn cnc_display_all_to_look(
+    d: *mut DisplayClass,
+    house: *mut HouseClass,
+    units_only: i32,
+) {
     unsafe { DisplayClass::All_To_Look(d, house, units_only != 0) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_constrained_look(d: *mut DisplayClass, center: u32, distance: i32, house: *mut HouseClass) {
+pub extern "C" fn cnc_display_constrained_look(
+    d: *mut DisplayClass,
+    center: u32,
+    distance: i32,
+    house: *mut HouseClass,
+) {
     unsafe { DisplayClass::Constrained_Look(d, center, distance as u16, house) };
 }
 #[no_mangle]
@@ -977,12 +1110,46 @@ pub extern "C" fn cnc_display_mouse_right_press(d: *mut DisplayClass) {
     unsafe { DisplayClass::Mouse_Right_Press(d) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_mouse_left_up(d: *mut DisplayClass, cell: i32, shadow: i32, obj: *mut ObjectClass, action: i32, wsmall: i32) {
-    unsafe { DisplayClass::Mouse_Left_Up(d, cell as i16, shadow != 0, obj, action as ActionType, wsmall != 0) };
+pub extern "C" fn cnc_display_mouse_left_up(
+    d: *mut DisplayClass,
+    cell: i32,
+    shadow: i32,
+    obj: *mut ObjectClass,
+    action: i32,
+    wsmall: i32,
+) {
+    unsafe {
+        DisplayClass::Mouse_Left_Up(
+            d,
+            cell as i16,
+            shadow != 0,
+            obj,
+            action as ActionType,
+            wsmall != 0,
+        )
+    };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_mouse_left_release(d: *mut DisplayClass, cell: i32, x: i32, y: i32, obj: *mut ObjectClass, action: i32, wsmall: i32) {
-    unsafe { DisplayClass::Mouse_Left_Release(d, cell as i16, x, y, obj, action as ActionType, wsmall != 0) };
+pub extern "C" fn cnc_display_mouse_left_release(
+    d: *mut DisplayClass,
+    cell: i32,
+    x: i32,
+    y: i32,
+    obj: *mut ObjectClass,
+    action: i32,
+    wsmall: i32,
+) {
+    unsafe {
+        DisplayClass::Mouse_Left_Release(
+            d,
+            cell as i16,
+            x,
+            y,
+            obj,
+            action as ActionType,
+            wsmall != 0,
+        )
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_mouse_left_press(d: *mut DisplayClass, x: i32, y: i32) {
@@ -1014,11 +1181,22 @@ pub extern "C" fn cnc_display_tactical_command(flags: u32, key: *mut i32) -> i32
     }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_set_map_dimensions(d: *mut DisplayClass, x: i32, y: i32, w: i32, h: i32) {
+pub extern "C" fn cnc_display_set_map_dimensions(
+    d: *mut DisplayClass,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+) {
     unsafe { MapClass::Set_Map_Dimensions(d as *mut MapClass, x, y, w, h) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_set_pending(d: *mut DisplayClass, obj_ptr: *mut ObjectClass, obj_type: *const ObjectTypeClass, house: i32) {
+pub extern "C" fn cnc_display_set_pending(
+    d: *mut DisplayClass,
+    obj_ptr: *mut ObjectClass,
+    obj_type: *const ObjectTypeClass,
+    house: i32,
+) {
     unsafe {
         (*d).PendingObjectPtr = obj_ptr;
         (*d).PendingObject = obj_type;
@@ -1026,7 +1204,14 @@ pub extern "C" fn cnc_display_set_pending(d: *mut DisplayClass, obj_ptr: *mut Ob
     }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_set_band(d: *mut DisplayClass, bx: i32, by: i32, nx: i32, ny: i32, rubber: i32) {
+pub extern "C" fn cnc_display_set_band(
+    d: *mut DisplayClass,
+    bx: i32,
+    by: i32,
+    nx: i32,
+    ny: i32,
+    rubber: i32,
+) {
     unsafe {
         (*d).BandX = bx;
         (*d).BandY = by;
@@ -1037,11 +1222,16 @@ pub extern "C" fn cnc_display_set_band(d: *mut DisplayClass, bx: i32, by: i32, n
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_tactical_coord(d: *mut DisplayClass, coord: u32) {
-    unsafe { (*d).TacticalCoord = coord; (*d).DesiredTacticalCoord = coord; };
+    unsafe {
+        (*d).TacticalCoord = coord;
+        (*d).DesiredTacticalCoord = coord;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_is_small(d: *mut DisplayClass, v: i32) {
-    unsafe { (*d).IsSmall = v != 0; };
+    unsafe {
+        (*d).IsSmall = v != 0;
+    };
 }
 
 // ---------------------------------------------------------------------------
@@ -1110,7 +1300,9 @@ pub extern "C" fn cnc_display_house_set_house(h: *mut HouseClass, house: i32) {
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_player(h: *mut HouseClass) {
-    unsafe { *PlayerPtr_56_get_mut() = h; };
+    unsafe {
+        *PlayerPtr_56_get_mut() = h;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_player_ptr() -> *mut HouseClass {
@@ -1142,7 +1334,9 @@ pub extern "C" fn cnc_display_type_set(t: *mut TechnoTypeClass, field: i32, valu
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_object_set_house(o: *mut ObjectClass, h: *mut HouseClass) {
-    unsafe { (*(o as *mut TechnoClass)).House = h; };
+    unsafe {
+        (*(o as *mut TechnoClass)).House = h;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_object_set_class(o: *mut ObjectClass, t: *mut TechnoTypeClass) {
@@ -1152,7 +1346,12 @@ pub extern "C" fn cnc_display_object_set_class(o: *mut ObjectClass, t: *mut Tech
     };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_object_set_list(o: *mut ObjectClass, which: i32, values: *const i16, len: i32) {
+pub extern "C" fn cnc_display_object_set_list(
+    o: *mut ObjectClass,
+    which: i32,
+    values: *const i16,
+    len: i32,
+) {
     unsafe { object_set_list(o, which, values, len) };
 }
 #[no_mangle]
@@ -1163,35 +1362,60 @@ pub extern "C" fn cnc_display_cell_set(d: *mut DisplayClass, cell: i32, field: i
     };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_mapped(d: *mut DisplayClass, cell: i32, house: *mut HouseClass, set: i32) {
+pub extern "C" fn cnc_display_cell_set_mapped(
+    d: *mut DisplayClass,
+    cell: i32,
+    house: *mut HouseClass,
+    set: i32,
+) {
     unsafe {
         let c = display_cell(d, cell);
         CellClass::Set_Mapped(c, house, set != 0);
     };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_visible(d: *mut DisplayClass, cell: i32, house: *mut HouseClass, set: i32) {
+pub extern "C" fn cnc_display_cell_set_visible(
+    d: *mut DisplayClass,
+    cell: i32,
+    house: *mut HouseClass,
+    set: i32,
+) {
     unsafe {
         let c = display_cell(d, cell);
         CellClass::Set_Visible(c, house, set != 0);
     };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_zone(d: *mut DisplayClass, cell: i32, mzone: i32, value: i32) {
+pub extern "C" fn cnc_display_cell_set_zone(
+    d: *mut DisplayClass,
+    cell: i32,
+    mzone: i32,
+    value: i32,
+) {
     unsafe {
         let c = display_cell(d, cell);
         (*c).Zones[mzone as usize] = value as u8;
     };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_spotfree(d: *mut DisplayClass, cell: i32, spot: i32, value: i32) {
+pub extern "C" fn cnc_display_cell_set_spotfree(
+    d: *mut DisplayClass,
+    cell: i32,
+    spot: i32,
+    value: i32,
+) {
     unsafe {
         let c = display_cell(d, cell);
         (*c).SpotFree[spot as usize] = value != 0;
     };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_closest(d: *mut DisplayClass, cell: i32, coord: u32, has: i32) {
+pub extern "C" fn cnc_display_cell_set_closest(
+    d: *mut DisplayClass,
+    cell: i32,
+    coord: u32,
+    has: i32,
+) {
     unsafe {
         let c = display_cell(d, cell);
         (*c).ClosestFreeValue = coord;
@@ -1199,19 +1423,41 @@ pub extern "C" fn cnc_display_cell_set_closest(d: *mut DisplayClass, cell: i32, 
     };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_techno(d: *mut DisplayClass, cell: i32, obj: *mut TechnoClass) {
-    unsafe { (*display_cell(d, cell)).TechnoPtr = obj; };
+pub extern "C" fn cnc_display_cell_set_techno(
+    d: *mut DisplayClass,
+    cell: i32,
+    obj: *mut TechnoClass,
+) {
+    unsafe {
+        (*display_cell(d, cell)).TechnoPtr = obj;
+    };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_building(d: *mut DisplayClass, cell: i32, obj: *mut BuildingClass) {
-    unsafe { (*display_cell(d, cell)).BuildingPtr = obj; };
+pub extern "C" fn cnc_display_cell_set_building(
+    d: *mut DisplayClass,
+    cell: i32,
+    obj: *mut BuildingClass,
+) {
+    unsafe {
+        (*display_cell(d, cell)).BuildingPtr = obj;
+    };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_object(d: *mut DisplayClass, cell: i32, obj: *mut ObjectClass) {
-    unsafe { (*display_cell(d, cell)).ObjectPtr = obj; };
+pub extern "C" fn cnc_display_cell_set_object(
+    d: *mut DisplayClass,
+    cell: i32,
+    obj: *mut ObjectClass,
+) {
+    unsafe {
+        (*display_cell(d, cell)).ObjectPtr = obj;
+    };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_cell_set_trigger(d: *mut DisplayClass, cell: i32, trig: *mut TriggerClass) {
+pub extern "C" fn cnc_display_cell_set_trigger(
+    d: *mut DisplayClass,
+    cell: i32,
+    trig: *mut TriggerClass,
+) {
     unsafe {
         let c = display_cell(d, cell);
         (*c).Trigger.Ptr = trig;
@@ -1275,7 +1521,8 @@ pub extern "C" fn cnc_display_list_add(kind: i32, obj: *mut ObjectClass) {
                 (*l).ActiveCount += 1;
             }
             6 => {
-                let cur = CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
+                let cur = CurrentObject_63_get_mut()
+                    as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
                 DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Add_7(cur, &obj);
             }
             _ => {}
@@ -1293,9 +1540,11 @@ pub extern "C" fn cnc_display_list_clear(kind: i32) {
             4 => (*Aircraft_61_get_mut()).ActiveCount = 0,
             5 => (*Logic_62_get_mut()).ActiveCount = 0,
             6 => {
-                let cur = CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
+                let cur = CurrentObject_63_get_mut()
+                    as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
                 while DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Count_3(cur) > 0 {
-                    let first = *DynamicVectorArrayClass_ObjectClass_ptr__20__0_::operator_index_5(cur, 0);
+                    let first =
+                        *DynamicVectorArrayClass_ObjectClass_ptr__20__0_::operator_index_5(cur, 0);
                     DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Delete_9(cur, &first);
                 }
             }
@@ -1307,27 +1556,39 @@ pub extern "C" fn cnc_display_list_clear(kind: i32) {
 // Globals.
 #[no_mangle]
 pub extern "C" fn cnc_display_set_debug_map(v: i32) {
-    unsafe { *Debug_Map_83_get_mut() = v != 0; };
+    unsafe {
+        *Debug_Map_83_get_mut() = v != 0;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_debug_unshroud(v: i32) {
-    unsafe { *Debug_Unshroud_84_get_mut() = v != 0; };
+    unsafe {
+        *Debug_Unshroud_84_get_mut() = v != 0;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_share_ally(v: i32) {
-    unsafe { *ShareAllyVisibility_87_get_mut() = v != 0; };
+    unsafe {
+        *ShareAllyVisibility_87_get_mut() = v != 0;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_scenario_init(v: i32) {
-    unsafe { *ScenarioInit_86_get_mut() = v; };
+    unsafe {
+        *ScenarioInit_86_get_mut() = v;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_glyphx_width(v: i32) {
-    unsafe { *GlyphXClientSidebarWidthInLeptons_88_get_mut() = v; };
+    unsafe {
+        *GlyphXClientSidebarWidthInLeptons_88_get_mut() = v;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_window(v: i32) {
-    unsafe { *Window_90_get_mut() = v as WindowNumberType; };
+    unsafe {
+        *Window_90_get_mut() = v as WindowNumberType;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_windowlist_tactical(x: i32, y: i32, w: i32, h: i32) {
@@ -1356,7 +1617,9 @@ pub extern "C" fn cnc_display_set_hidpage(w: i32, h: i32, directdraw: i32) {
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_session_type(v: i32) {
-    unsafe { (*Session_91_get_mut()).Type = v as GameType; };
+    unsafe {
+        (*Session_91_get_mut()).Type = v as GameType;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_session_player(index: i32, house: i32, count: i32) {
@@ -1370,23 +1633,34 @@ pub extern "C" fn cnc_display_set_session_player(index: i32, house: i32, count: 
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_messages_num(v: i32) {
-    unsafe { (*Session_91_get_mut()).Messages.NumMessagesValue = v; };
+    unsafe {
+        (*Session_91_get_mut()).Messages.NumMessagesValue = v;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_scen_theater(v: i32) {
-    unsafe { (*Scen_82_get_mut()).Theater = v as TheaterType; };
+    unsafe {
+        (*Scen_82_get_mut()).Theater = v as TheaterType;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_scen_waypoint(index: i32, cell: i32) {
-    unsafe { (*Scen_82_get_mut()).Waypoint[index as usize] = cell as i16; };
+    unsafe {
+        (*Scen_82_get_mut()).Waypoint[index as usize] = cell as i16;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_last_theater(v: i32) {
-    unsafe { *LastTheater_78_get_mut() = v as TheaterType; };
+    unsafe {
+        *LastTheater_78_get_mut() = v as TheaterType;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_mouse(x: i32, y: i32) {
-    unsafe { *Stub_MouseX_98_get_mut() = x; *Stub_MouseY_99_get_mut() = y; };
+    unsafe {
+        *Stub_MouseX_98_get_mut() = x;
+        *Stub_MouseY_99_get_mut() = y;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_keyboard_q(x: i32, y: i32) {
@@ -1397,15 +1671,21 @@ pub extern "C" fn cnc_display_set_keyboard_q(x: i32, y: i32) {
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_shift(v: i32) {
-    unsafe { *Stub_ShiftDown_100_get_mut() = v; };
+    unsafe {
+        *Stub_ShiftDown_100_get_mut() = v;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_target_legal(v: i32) {
-    unsafe { *Stub_TargetLegalFlag_101_get_mut() = v; };
+    unsafe {
+        *Stub_TargetLegalFlag_101_get_mut() = v;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_as_object(obj: *mut ObjectClass) {
-    unsafe { *Stub_AsObjectPtr_102_get_mut() = obj; };
+    unsafe {
+        *Stub_AsObjectPtr_102_get_mut() = obj;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_random(values: *const i32, count: i32) {
@@ -1413,7 +1693,9 @@ pub extern "C" fn cnc_display_set_random(values: *const i32, count: i32) {
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_allowvoice(v: i32) {
-    unsafe { *AllowVoice_64_get_mut() = v != 0; };
+    unsafe {
+        *AllowVoice_64_get_mut() = v != 0;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_stub_reset() {
@@ -1440,19 +1722,39 @@ pub extern "C" fn cnc_display_ini_free(ini: *mut CCINIClass) {
     }
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_ini_set_int(ini: *mut CCINIClass, section: *const c_char, entry: *const c_char, value: i32) {
+pub extern "C" fn cnc_display_ini_set_int(
+    ini: *mut CCINIClass,
+    section: *const c_char,
+    entry: *const c_char,
+    value: i32,
+) {
     unsafe { CCINIClass::Stub_Set_Int(ini, section, entry, value) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_ini_set_entry(ini: *mut CCINIClass, section: *const c_char, entry: *const c_char, trig: *mut TriggerTypeClass) {
+pub extern "C" fn cnc_display_ini_set_entry(
+    ini: *mut CCINIClass,
+    section: *const c_char,
+    entry: *const c_char,
+    trig: *mut TriggerTypeClass,
+) {
     unsafe { CCINIClass::Stub_Set_Entry(ini, section, entry, trig) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_ini_set_uu(ini: *mut CCINIClass, section: *const c_char, data: *const u8, len: i32) {
+pub extern "C" fn cnc_display_ini_set_uu(
+    ini: *mut CCINIClass,
+    section: *const c_char,
+    data: *const u8,
+    len: i32,
+) {
     unsafe { CCINIClass::Stub_Set_UUBlock(ini, section, data, len) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_ini_get_int(ini: *const CCINIClass, section: *const c_char, entry: *const c_char, defvalue: i32) -> i32 {
+pub extern "C" fn cnc_display_ini_get_int(
+    ini: *const CCINIClass,
+    section: *const c_char,
+    entry: *const c_char,
+    defvalue: i32,
+) -> i32 {
     unsafe { CCINIClass::Get_Int(ini, section, entry, defvalue) }
 }
 
@@ -1475,7 +1777,9 @@ pub extern "C" fn cnc_display_array_resize(d: *mut DisplayClass, n: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_display_set_proximity(d: *mut DisplayClass, v: i32) {
-    unsafe { (*d).ProximityCheck = v != 0; };
+    unsafe {
+        (*d).ProximityCheck = v != 0;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_object_get(o: *mut ObjectClass, field: i32) -> i64 {
@@ -1496,11 +1800,15 @@ pub extern "C" fn cnc_display_object_get(o: *mut ObjectClass, field: i32) -> i64
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_map_set_close_object(d: *mut DisplayClass, obj: *mut ObjectClass) {
-    unsafe { (*(d as *mut MapClass)).CloseObjectValue = obj; };
+    unsafe {
+        (*(d as *mut MapClass)).CloseObjectValue = obj;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_write_binary_value(d: *mut DisplayClass, v: i32) {
-    unsafe { (*(d as *mut MapClass)).WriteBinaryValue = v; };
+    unsafe {
+        (*(d as *mut MapClass)).WriteBinaryValue = v;
+    };
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_form_speed(speed: i32, maxspeed: i32) {
@@ -1521,7 +1829,9 @@ pub extern "C" fn cnc_display_reset_tacbutton_counters() {
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_set_scen_view0(v: i32) {
-    unsafe { (*Scen_82_get_mut()).Views[0] = v as i16; };
+    unsafe {
+        (*Scen_82_get_mut()).Views[0] = v as i16;
+    };
 }
 
 #[no_mangle]
@@ -1539,5 +1849,7 @@ pub extern "C" fn cnc_display_reset_layer_counters() {
 
 #[no_mangle]
 pub extern "C" fn cnc_display_set_rule_ally_reveal(v: i32) {
-    unsafe { (*Rule_92_get_mut()).IsAllyReveal = v != 0; };
+    unsafe {
+        (*Rule_92_get_mut()).IsAllyReveal = v != 0;
+    };
 }

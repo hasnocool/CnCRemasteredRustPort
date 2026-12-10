@@ -292,11 +292,18 @@ pub extern "C" fn cnc_scenario_disect(
 ) {
     init();
     unsafe {
-        let (mut p, mut d, mut v): (ScenarioPlayerEnum, ScenarioDirEnum, ScenarioVarEnum) = (0, 0, 0);
+        let (mut p, mut d, mut v): (ScenarioPlayerEnum, ScenarioDirEnum, ScenarioVarEnum) =
+            (0, 0, 0);
         Disect_Scenario_Name_179(name, scenario, &raw mut p, &raw mut d, &raw mut v);
-        if !player.is_null() { *player = p as i32; }
-        if !dir.is_null() { *dir = d as i32; }
-        if !var.is_null() { *var = v as i32; }
+        if !player.is_null() {
+            *player = p as i32;
+        }
+        if !dir.is_null() {
+            *dir = d as i32;
+        }
+        if !var.is_null() {
+            *var = v as i32;
+        }
     }
 }
 

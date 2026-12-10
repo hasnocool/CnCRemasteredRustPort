@@ -27,7 +27,10 @@ fn guard() -> std::sync::MutexGuard<'static, ()> {
         assert!(!game_timer_in_use(), "`bool GameTimerInUse = false`");
         assert_eq!(game_end_time(), 0, "`long GameEndTime` is zeroed");
         assert!(packet_later().is_null(), "`void *PacketLater = NULL`");
-        assert!(!timer_system_on(), "the timer thread is not running at load");
+        assert!(
+            !timer_system_on(),
+            "the timer thread is not running at load"
+        );
         assert_eq!(game_timer_time(), 0, "`GameTimer` starts at zero ticks");
     });
     lock

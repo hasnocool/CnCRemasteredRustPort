@@ -82,8 +82,7 @@ pub struct MessageBox {
 impl MessageBox {
     /// `CCMessageBox(int caption = TXT_NONE)` (`MSGBOX.H`).
     pub fn new(caption: i32) -> Self {
-        let mut raw: Box<generated::CCMessageBox> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::CCMessageBox> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
             generated::CCMessageBox::construct(&mut *raw, caption);
         }
@@ -134,9 +133,7 @@ impl MessageBox {
         preserve: bool,
     ) -> i32 {
         unsafe {
-            generated::CCMessageBox::Process_3(
-                &mut *self.raw, msg, b1txt, b2txt, b3txt, preserve,
-            )
+            generated::CCMessageBox::Process_3(&mut *self.raw, msg, b1txt, b2txt, b3txt, preserve)
         }
     }
 
@@ -219,14 +216,7 @@ pub unsafe extern "C" fn cnc_msgbox_td_process_string(
     b3txt: *const c_char,
     preserve: i32,
 ) -> i32 {
-    generated::CCMessageBox::Process_2(
-        &mut *(*dialog).raw,
-        msg,
-        b1txt,
-        b2txt,
-        b3txt,
-        preserve != 0,
-    )
+    generated::CCMessageBox::Process_2(&mut *(*dialog).raw, msg, b1txt, b2txt, b3txt, preserve != 0)
 }
 
 /// # Safety
@@ -240,14 +230,7 @@ pub unsafe extern "C" fn cnc_msgbox_td_process_int(
     b3txt: i32,
     preserve: i32,
 ) -> i32 {
-    generated::CCMessageBox::Process_3(
-        &mut *(*dialog).raw,
-        msg,
-        b1txt,
-        b2txt,
-        b3txt,
-        preserve != 0,
-    )
+    generated::CCMessageBox::Process_3(&mut *(*dialog).raw, msg, b1txt, b2txt, b3txt, preserve != 0)
 }
 
 /// # Safety
@@ -262,14 +245,7 @@ pub unsafe extern "C" fn cnc_msgbox_td_process_string_int(
     b3txt: i32,
     preserve: i32,
 ) -> i32 {
-    generated::CCMessageBox::Process_4(
-        &mut *(*dialog).raw,
-        msg,
-        b1txt,
-        b2txt,
-        b3txt,
-        preserve != 0,
-    )
+    generated::CCMessageBox::Process_4(&mut *(*dialog).raw, msg, b1txt, b2txt, b3txt, preserve != 0)
 }
 
 /// # Safety

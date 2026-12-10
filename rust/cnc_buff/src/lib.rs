@@ -181,13 +181,20 @@ pub struct BufferHandle {
 /// # Safety
 /// `ptr` must be valid for `size` bytes, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_buff_create_borrowed(ptr: *mut c_void, size: i64) -> *mut BufferHandle {
-    Box::into_raw(Box::new(BufferHandle { buffer: Buffer::borrowed(ptr, size) }))
+pub unsafe extern "C" fn cnc_buff_create_borrowed(
+    ptr: *mut c_void,
+    size: i64,
+) -> *mut BufferHandle {
+    Box::into_raw(Box::new(BufferHandle {
+        buffer: Buffer::borrowed(ptr, size),
+    }))
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_buff_create(size: i64) -> *mut BufferHandle {
-    Box::into_raw(Box::new(BufferHandle { buffer: Buffer::allocated(size) }))
+    Box::into_raw(Box::new(BufferHandle {
+        buffer: Buffer::allocated(size),
+    }))
 }
 
 /// # Safety

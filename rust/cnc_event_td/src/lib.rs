@@ -29,8 +29,8 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 mod generated {
     use crate::fx::*;
@@ -114,8 +114,8 @@ pub unsafe fn Call_Back_70() {
 /// Free functions the generated bodies call, re-exported into the module.
 pub mod fx {
     pub use super::{
-        Call_Back_70, CCDebugString_64, GetSystemTimeAsFileTime_66, Is_Speaking_69,
-        Speak_68, Stop_Speaking_67, Text_String_65,
+        CCDebugString_64, Call_Back_70, GetSystemTimeAsFileTime_66, Is_Speaking_69, Speak_68,
+        Stop_Speaking_67, Text_String_65,
     };
 }
 
@@ -325,7 +325,12 @@ pub fn new_navcom(type_: EventClass_EventType, src: u16, dest: u16) -> *mut Even
     p
 }
 /// `EventClass(TARGET src, MissionType mission, TARGET target, TARGET destination)`.
-pub fn new_megamission(src: u16, mission: MissionType, target: u16, destination: u16) -> *mut EventClass {
+pub fn new_megamission(
+    src: u16,
+    mission: MissionType,
+    target: u16,
+    destination: u16,
+) -> *mut EventClass {
     let p = alloc_event();
     unsafe { EventClass::construct_6(p, src, mission, target, destination) };
     p
@@ -454,7 +459,12 @@ pub extern "C" fn cnc_event_td_new_navcom(type_: i32, src: u16, dest: u16) -> *m
     new_navcom(type_ as EventClass_EventType, src, dest)
 }
 #[no_mangle]
-pub extern "C" fn cnc_event_td_new_megamission(src: u16, mission: i32, target: u16, destination: u16) -> *mut EventClass {
+pub extern "C" fn cnc_event_td_new_megamission(
+    src: u16,
+    mission: i32,
+    target: u16,
+    destination: u16,
+) -> *mut EventClass {
     new_megamission(src, mission as MissionType, target, destination)
 }
 #[no_mangle]
@@ -466,11 +476,20 @@ pub extern "C" fn cnc_event_td_new_place(type_: i32, object: i32, cell: i16) -> 
     new_place(type_ as EventClass_EventType, object as RTTIType, cell)
 }
 #[no_mangle]
-pub extern "C" fn cnc_event_td_new_special_place(type_: i32, id: i32, cell: i16) -> *mut EventClass {
+pub extern "C" fn cnc_event_td_new_special_place(
+    type_: i32,
+    id: i32,
+    cell: i16,
+) -> *mut EventClass {
     new_special_place(type_ as EventClass_EventType, id, cell)
 }
 #[no_mangle]
-pub extern "C" fn cnc_event_td_new_anim(anim: i32, owner: i32, coord: u32, visible: i32) -> *mut EventClass {
+pub extern "C" fn cnc_event_td_new_anim(
+    anim: i32,
+    owner: i32,
+    coord: u32,
+    visible: i32,
+) -> *mut EventClass {
     new_anim(anim as AnimType, owner as HousesType, coord, visible)
 }
 #[no_mangle]
@@ -620,16 +639,27 @@ pub unsafe extern "C" fn cnc_event_td_set_data_target(pointer: *mut EventClass, 
     (*pointer).Data.Target.Whom = value;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_set_data_navcom(pointer: *mut EventClass, whom: u16, where_: u16) {
+pub unsafe extern "C" fn cnc_event_td_set_data_navcom(
+    pointer: *mut EventClass,
+    whom: u16,
+    where_: u16,
+) {
     (*pointer).Data.NavCom.Whom = whom;
     (*pointer).Data.NavCom.Where = where_;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_set_data_frameinfo_delay(pointer: *mut EventClass, value: i32) {
+pub unsafe extern "C" fn cnc_event_td_set_data_frameinfo_delay(
+    pointer: *mut EventClass,
+    value: i32,
+) {
     (*pointer).Data.FrameInfo.Delay = value as u8;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_set_data_timing(pointer: *mut EventClass, desired: i32, max_ahead: i32) {
+pub unsafe extern "C" fn cnc_event_td_set_data_timing(
+    pointer: *mut EventClass,
+    desired: i32,
+    max_ahead: i32,
+) {
     (*pointer).Data.Timing.DesiredFrameRate = desired as u16;
     (*pointer).Data.Timing.MaxAhead = max_ahead as u16;
 }
@@ -695,7 +725,10 @@ pub unsafe extern "C" fn cnc_event_td_house_set(pointer: *mut HouseClass, field:
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_house_set_name(pointer: *mut HouseClass, name: *const c_char) {
+pub unsafe extern "C" fn cnc_event_td_house_set_name(
+    pointer: *mut HouseClass,
+    name: *const c_char,
+) {
     record_str((*pointer).Name.as_mut_ptr(), 32, name);
 }
 #[no_mangle]
@@ -703,7 +736,10 @@ pub unsafe extern "C" fn cnc_event_td_house_name(pointer: *const HouseClass) -> 
     (*pointer).Name.as_ptr()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_house_is_ally_house(pointer: *const HouseClass, other: *const HouseClass) -> i32 {
+pub unsafe extern "C" fn cnc_event_td_house_is_ally_house(
+    pointer: *const HouseClass,
+    other: *const HouseClass,
+) -> i32 {
     HouseClass::Is_Ally_2(pointer, other) as i32
 }
 
@@ -736,7 +772,11 @@ pub extern "C" fn cnc_event_td_register_object(id: i32, pointer: *mut ObjectClas
     register_object(id, pointer);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_techno_set(pointer: *mut TechnoClass, field: i32, value: i64) {
+pub unsafe extern "C" fn cnc_event_td_techno_set(
+    pointer: *mut TechnoClass,
+    field: i32,
+    value: i64,
+) {
     match field {
         0 => (*pointer).Rtti = value as RTTIType,
         1 => (*pointer).IsActive = value as u32,
@@ -772,7 +812,10 @@ pub unsafe extern "C" fn cnc_event_td_techno_get(pointer: *const TechnoClass, fi
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_techno_set_house(pointer: *mut TechnoClass, house: *mut HouseClass) {
+pub unsafe extern "C" fn cnc_event_td_techno_set_house(
+    pointer: *mut TechnoClass,
+    house: *mut HouseClass,
+) {
     (*pointer).House = house;
 }
 #[no_mangle]
@@ -796,7 +839,11 @@ pub unsafe extern "C" fn cnc_event_td_team_removed(pointer: *const TeamClass) ->
     (*pointer).Removed
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_building_set(pointer: *mut BuildingClass, field: i32, value: i64) {
+pub unsafe extern "C" fn cnc_event_td_building_set(
+    pointer: *mut BuildingClass,
+    field: i32,
+    value: i64,
+) {
     match field {
         0 => (*pointer).Rtti = value as RTTIType,
         1 => (*pointer).IsActive = value as u32,
@@ -805,7 +852,10 @@ pub unsafe extern "C" fn cnc_event_td_building_set(pointer: *mut BuildingClass, 
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_building_get(pointer: *const BuildingClass, field: i32) -> i64 {
+pub unsafe extern "C" fn cnc_event_td_building_get(
+    pointer: *const BuildingClass,
+    field: i32,
+) -> i64 {
     match field {
         0 => (*pointer).Rtti as i64,
         1 => (*pointer).IsActive as i64,
@@ -827,7 +877,9 @@ pub unsafe extern "C" fn cnc_event_td_object_last_clicked_by(pointer: *const Obj
     (*pointer).LastClickedBy as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_event_td_building_as_object(pointer: *mut BuildingClass) -> *mut ObjectClass {
+pub unsafe extern "C" fn cnc_event_td_building_as_object(
+    pointer: *mut BuildingClass,
+) -> *mut ObjectClass {
     pointer as *mut ObjectClass
 }
 
@@ -886,14 +938,13 @@ pub extern "C" fn cnc_event_td_mplayer_count_set(value: i32) {
 #[no_mangle]
 pub extern "C" fn cnc_event_td_mplayer_id_set(index: i32, value: i32) {
     unsafe {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerID_36))[index as usize] = value as u8;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerID_36))[index as usize] =
+            value as u8;
     }
 }
 #[no_mangle]
 pub extern "C" fn cnc_event_td_their_process_time(index: i32) -> i32 {
-    unsafe {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut TheirProcessTime_37))[index as usize]
-    }
+    unsafe { (*std::cell::LazyCell::force_mut(&mut *&raw mut TheirProcessTime_37))[index as usize] }
 }
 #[no_mangle]
 pub extern "C" fn cnc_event_td_mplayer_color_set(index: i32, value: i32) {

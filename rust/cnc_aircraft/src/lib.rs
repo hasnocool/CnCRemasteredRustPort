@@ -18,8 +18,8 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 mod generated {
     use crate::fx::*;
@@ -39,7 +39,8 @@ impl fixed {
         if denominator == 0 {
             *Self::Data_Raw_mut(this) = 0;
         } else {
-            *Self::Data_Raw_mut(this) = (((numerator as i64) * 65536) / (denominator as i64)) as u32;
+            *Self::Data_Raw_mut(this) =
+                (((numerator as i64) * 65536) / (denominator as i64)) as u32;
         }
     }
     pub unsafe fn Data_Raw(this: *const Self) -> u32 {
@@ -298,11 +299,7 @@ impl FootClass {
         true
     }
     pub unsafe fn Assign_Destination(_this: *mut Self, _destination: u16) {}
-    pub unsafe fn Can_Enter_Cell(
-        _this: *const Self,
-        _cell: i16,
-        _facing: FacingType,
-    ) -> MoveType {
+    pub unsafe fn Can_Enter_Cell(_this: *const Self, _cell: i16, _facing: FacingType) -> MoveType {
         MoveType_MOVE_NO
     }
     pub unsafe fn Stun(_this: *mut Self) {}
@@ -337,11 +334,7 @@ impl FootClass {
     ) -> bool {
         false
     }
-    pub unsafe fn Active_Click_With_19(
-        _this: *mut Self,
-        _action: ActionType,
-        _cell: i16,
-    ) -> bool {
+    pub unsafe fn Active_Click_With_19(_this: *mut Self, _action: ActionType, _cell: i16) -> bool {
         false
     }
     pub unsafe fn Mission_Enter(_this: *mut Self) -> i32 {
@@ -474,7 +467,11 @@ impl HouseClass {
     pub unsafe fn Flag_Attach_2(_this: *mut Self, _cell: i16, _set_home: bool) -> bool {
         false
     }
-    pub unsafe fn Flag_Attach_3(_this: *mut Self, _object: *mut UnitClass, _set_home: bool) -> bool {
+    pub unsafe fn Flag_Attach_3(
+        _this: *mut Self,
+        _object: *mut UnitClass,
+        _set_home: bool,
+    ) -> bool {
         false
     }
     pub unsafe fn Flag_Remove(_this: *mut Self, _target: u16, _set_home: bool) -> bool {
@@ -737,11 +734,7 @@ pub unsafe fn Wide_Area_Damage_195(
     _warhead: WarheadType,
 ) {
 }
-pub unsafe fn Combat_Anim_206(
-    _damage: i32,
-    _warhead: WarheadType,
-    _land: LandType,
-) -> AnimType {
+pub unsafe fn Combat_Anim_206(_damage: i32, _warhead: WarheadType, _land: LandType) -> AnimType {
     AnimType_ANIM_NONE
 }
 pub unsafe fn Get_Image_Data_191() -> *mut std::ffi::c_void {
@@ -818,22 +811,20 @@ pub unsafe fn strtok_214(string: *mut c_char, delimiters: *const c_char) -> *mut
 
 pub mod fx {
     pub use super::{
-        As_Cell_207, As_Coord_206, As_Object_263, As_Target_186, As_Target_198, As_Target_213,
-        As_Target_219, As_Techno_107, As_Techno_117, Bound_205, CC_Draw_Shape_194,
-        CC_Draw_Shape_244, CC_Draw_Shape_258, Combat_Anim_206, Coord_Cell_105, Coord_Cell_115,
-        Coord_Cell_72, Coord_Spillage_List_190, Dir_Facing_189, Dir_Facing_256, Distance_264,
-        Facing_Dir_188, Facing_Dir_239, Find_Or_Make_216, Get_Build_Frame_Height_193,
+        rand_212, strtok_214, strtok_259, As_Cell_207, As_Coord_206, As_Object_263, As_Target_186,
+        As_Target_198, As_Target_213, As_Target_219, As_Techno_107, As_Techno_117, Bound_205,
+        CC_Draw_Shape_194, CC_Draw_Shape_244, CC_Draw_Shape_258, Combat_Anim_206, Coord_Cell_105,
+        Coord_Cell_115, Coord_Cell_72, Coord_Spillage_List_190, Dir_Facing_189, Dir_Facing_256,
+        Distance_264, Facing_Dir_188, Facing_Dir_239, Find_Or_Make_216, Get_Build_Frame_Height_193,
         Get_Image_Data_191, Get_Image_Data_242, Is_Legacy_Render_Enabled_218,
         Is_Target_Building_253, Is_Target_Cell_225, Is_Target_Object_262,
         Logic_Switch_Player_Context_200, Logic_Switch_Player_Context_203, Move_Point_257,
         On_Special_Weapon_Targetting_202, Percent_Chance_187, Percent_Chance_252,
         Queue_Mission_245, Shake_The_Screen_196, Sim_Random_Pick_248, Sound_Effect_199,
         Sound_Effect_249, Sound_Effect_261, Speak_204, TargetClass_246, Target_Legal_185,
-        Target_Legal_204, Text_String_205, Text_String_255, Unselect_All_201,
-        Wide_Area_Damage_195, rand_212, strtok_214, strtok_259,
+        Target_Legal_204, Text_String_205, Text_String_255, Unselect_All_201, Wide_Area_Damage_195,
     };
 }
-
 
 // ---------------------------------------------------------------------------
 // Aircraft-closure recorder additions (same fixed answers as
@@ -865,10 +856,39 @@ pub unsafe fn As_Techno_117(target: u16) -> *mut TechnoClass {
     As_Techno_107(target)
 }
 pub unsafe fn Bound_205(value: i32, low: i32, high: i32) -> i32 {
-    if value < low { low } else if value > high { high } else { value }
+    if value < low {
+        low
+    } else if value > high {
+        high
+    } else {
+        value
+    }
 }
-pub unsafe fn CC_Draw_Shape_244(_object: *const ObjectClass, _shapefile: *const std::ffi::c_void, _shapenum: i32, _x: i32, _y: i32, _window: WindowNumberType, _flags: i32, _remap: *const std::ffi::c_void, _shadow: *const std::ffi::c_void) {}
-pub unsafe fn CC_Draw_Shape_258(_object: *const ObjectClass, _name: *const c_char, _shapefile: *const std::ffi::c_void, _shapenum: i32, _x: i32, _y: i32, _window: WindowNumberType, _flags: i32, _remap: *const std::ffi::c_void, _shadow: *const std::ffi::c_void) {}
+pub unsafe fn CC_Draw_Shape_244(
+    _object: *const ObjectClass,
+    _shapefile: *const std::ffi::c_void,
+    _shapenum: i32,
+    _x: i32,
+    _y: i32,
+    _window: WindowNumberType,
+    _flags: i32,
+    _remap: *const std::ffi::c_void,
+    _shadow: *const std::ffi::c_void,
+) {
+}
+pub unsafe fn CC_Draw_Shape_258(
+    _object: *const ObjectClass,
+    _name: *const c_char,
+    _shapefile: *const std::ffi::c_void,
+    _shapenum: i32,
+    _x: i32,
+    _y: i32,
+    _window: WindowNumberType,
+    _flags: i32,
+    _remap: *const std::ffi::c_void,
+    _shadow: *const std::ffi::c_void,
+) {
+}
 pub unsafe fn Dir_Facing_256(dir: DirType) -> FacingType {
     ((dir as i32) >> 5) as FacingType
 }
@@ -894,7 +914,13 @@ pub unsafe fn Move_Point_257(_x: *mut i16, _y: *mut i16, _dir: DirType, _distanc
 pub unsafe fn Percent_Chance_252(percent: i32) -> bool {
     Percent_Chance_187(percent)
 }
-pub unsafe fn Queue_Mission_245(_target: u16, _mission: MissionType, _tarcom: u16, _destination: u16) {}
+pub unsafe fn Queue_Mission_245(
+    _target: u16,
+    _mission: MissionType,
+    _tarcom: u16,
+    _destination: u16,
+) {
+}
 pub unsafe fn Sim_Random_Pick_248(min: i32, _max: i32) -> i32 {
     min
 }
@@ -1006,7 +1032,12 @@ impl CellClass {
     pub unsafe fn Is_Visible(_this: *const Self, _house: *mut HouseClass) -> bool {
         false
     }
-    pub unsafe fn Is_Clear_To_Move_14(_this: *const Self, _speed: SpeedType, _z: bool, _v: bool) -> bool {
+    pub unsafe fn Is_Clear_To_Move_14(
+        _this: *const Self,
+        _speed: SpeedType,
+        _z: bool,
+        _v: bool,
+    ) -> bool {
         false
     }
 }
@@ -1060,7 +1091,9 @@ pub struct Aircraft {
 
 impl Aircraft {
     pub unsafe fn new(type_: AircraftType, house: HousesType) -> Aircraft {
-        let mut air: Aircraft = Aircraft { raw: std::mem::zeroed() };
+        let mut air: Aircraft = Aircraft {
+            raw: std::mem::zeroed(),
+        };
         static mut STUB_HOUSES: std::cell::LazyCell<[HouseClass; 20]> =
             std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
         if house >= 0 && house < 20 {
@@ -1080,7 +1113,10 @@ impl Aircraft {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_aircraft_new(type_: i32, house: i32) -> *mut Aircraft {
-    Box::into_raw(Box::new(Aircraft::new(type_ as AircraftType, house as HousesType)))
+    Box::into_raw(Box::new(Aircraft::new(
+        type_ as AircraftType,
+        house as HousesType,
+    )))
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_aircraft_destroy(air: *mut Aircraft) {
@@ -1127,7 +1163,11 @@ pub unsafe extern "C" fn cnc_aircraft_spied_by(air: *const Aircraft) -> u32 {
     (*air).raw.Spied_By()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_aircraft_can_fire(air: *const Aircraft, target: u16, which: i32) -> i32 {
+pub unsafe extern "C" fn cnc_aircraft_can_fire(
+    air: *const Aircraft,
+    target: u16,
+    which: i32,
+) -> i32 {
     (*air).raw.Can_Fire(target, which) as i32
 }
 #[no_mangle]

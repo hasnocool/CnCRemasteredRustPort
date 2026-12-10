@@ -100,9 +100,15 @@ fn view<T>(slice: &[T]) -> TableView {
     }
 }
 
-pub fn play_codes() -> &'static [u32; 5] { unsafe { generated::PlayCodes_0_get() } }
-pub fn cheat_codes() -> &'static [u32; 11] { unsafe { generated::CheatCodes_1_get() } }
-pub fn editor_codes() -> &'static [u32; 6] { unsafe { generated::EditorCodes_2_get() } }
+pub fn play_codes() -> &'static [u32; 5] {
+    unsafe { generated::PlayCodes_0_get() }
+}
+pub fn cheat_codes() -> &'static [u32; 11] {
+    unsafe { generated::CheatCodes_1_get() }
+}
+pub fn editor_codes() -> &'static [u32; 6] {
+    unsafe { generated::EditorCodes_2_get() }
+}
 
 pub fn missions_raw() -> &'static [*const c_char; MISSION_COUNT] {
     unsafe { generated::Missions_3_get() }
@@ -162,10 +168,18 @@ pub fn crate_names_raw() -> &'static [*const c_char; CRATE_COUNT] {
     unsafe { generated::CrateNames_19_get() }
 }
 
-pub fn facing8() -> &'static [u8; 256] { unsafe { generated::Facing8_20_get() } }
-pub fn facing16() -> &'static [u8; 256] { unsafe { generated::Facing16_21_get() } }
-pub fn rotation16() -> &'static [i8; 256] { unsafe { generated::Rotation16_22_get() } }
-pub fn facing32() -> &'static [u8; 256] { unsafe { generated::Facing32_23_get() } }
+pub fn facing8() -> &'static [u8; 256] {
+    unsafe { generated::Facing8_20_get() }
+}
+pub fn facing16() -> &'static [u8; 256] {
+    unsafe { generated::Facing16_21_get() }
+}
+pub fn rotation16() -> &'static [i8; 256] {
+    unsafe { generated::Rotation16_22_get() }
+}
+pub fn facing32() -> &'static [u8; 256] {
+    unsafe { generated::Facing32_23_get() }
+}
 
 pub fn ground_color() -> &'static [i32; LAND_COUNT] {
     unsafe { generated::GroundColor_24_get() }
@@ -180,17 +194,37 @@ pub fn theaters() -> &'static [TheaterDataType; THEATER_COUNT] {
     unsafe { generated::Theaters_27_get() }
 }
 
-pub fn remap_civ2() -> &'static [u8; 256] { unsafe { generated::RemapCiv2_28_get() } }
-pub fn remap_civ4() -> &'static [u8; 256] { unsafe { generated::RemapCiv4_29_get() } }
-pub fn remap_civ5() -> &'static [u8; 256] { unsafe { generated::RemapCiv5_30_get() } }
-pub fn remap_civ6() -> &'static [u8; 256] { unsafe { generated::RemapCiv6_31_get() } }
-pub fn remap_civ7() -> &'static [u8; 256] { unsafe { generated::RemapCiv7_32_get() } }
-pub fn remap_civ8() -> &'static [u8; 256] { unsafe { generated::RemapCiv8_33_get() } }
-pub fn remap_civ9() -> &'static [u8; 256] { unsafe { generated::RemapCiv9_34_get() } }
-pub fn remap_civ10() -> &'static [u8; 256] { unsafe { generated::RemapCiv10_35_get() } }
-pub fn remap_ember() -> &'static [u8; 256] { unsafe { generated::RemapEmber_36_get() } }
+pub fn remap_civ2() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv2_28_get() }
+}
+pub fn remap_civ4() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv4_29_get() }
+}
+pub fn remap_civ5() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv5_30_get() }
+}
+pub fn remap_civ6() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv6_31_get() }
+}
+pub fn remap_civ7() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv7_32_get() }
+}
+pub fn remap_civ8() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv8_33_get() }
+}
+pub fn remap_civ9() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv9_34_get() }
+}
+pub fn remap_civ10() -> &'static [u8; 256] {
+    unsafe { generated::RemapCiv10_35_get() }
+}
+pub fn remap_ember() -> &'static [u8; 256] {
+    unsafe { generated::RemapEmber_36_get() }
+}
 
-pub fn keys() -> &'static [c_char; 73] { unsafe { generated::Keys_37_get() } }
+pub fn keys() -> &'static [c_char; 73] {
+    unsafe { generated::Keys_37_get() }
+}
 
 /// The shipped C string at `index`, or `None` when the pointer is null.
 pub fn string_at(table: &[*const c_char], index: usize) -> Option<&'static str> {
@@ -201,7 +235,9 @@ pub fn string_at(table: &[*const c_char], index: usize) -> Option<&'static str> 
     Some(unsafe { CStr::from_ptr(ptr) }.to_str().unwrap_or(""))
 }
 
-pub fn mission(index: usize) -> Option<&'static str> { string_at(missions_raw(), index) }
+pub fn mission(index: usize) -> Option<&'static str> {
+    string_at(missions_raw(), index)
+}
 pub fn special_weapon_file(index: usize) -> Option<&'static str> {
     string_at(special_weapon_file_raw(), index)
 }
@@ -279,10 +315,16 @@ pub unsafe extern "C" fn cnc_const_table(id: u32) -> TableView {
         tables::REMAP_CIV10 => view(remap_civ10()),
         tables::REMAP_EMBER => view(remap_ember()),
         tables::KEYS => view(keys()),
-        _ => TableView { ptr: std::ptr::null(), len: 0, elem: 0 },
+        _ => TableView {
+            ptr: std::ptr::null(),
+            len: 0,
+            elem: 0,
+        },
     }
 }
 
 /// The shipped VQ count, which is the one count a first reading guessed low.
 #[no_mangle]
-pub extern "C" fn cnc_const_vq_count() -> usize { VQ_COUNT }
+pub extern "C" fn cnc_const_vq_count() -> usize {
+    VQ_COUNT
+}

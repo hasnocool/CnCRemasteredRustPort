@@ -20,8 +20,10 @@ fn the_source_names_are_the_eleven_shipped_strings() {
 #[test]
 fn the_stopping_offsets_are_the_shipped_five() {
     // CONST.CPP:59-65.
-    assert_eq!(stopping_coord_abs(),
-               &[0x00800080, 0x00400040, 0x004000C0, 0x00C00040, 0x00C000C0]);
+    assert_eq!(
+        stopping_coord_abs(),
+        &[0x00800080, 0x00400040, 0x004000C0, 0x00C00040, 0x00C000C0]
+    );
 }
 
 #[test]
@@ -93,9 +95,13 @@ fn the_adjacent_offsets_use_the_tiberian_dawn_cell_width() {
     // CONST.CPP:144-162; DEFINES.H:269-275 pins MAP_CELL_W to 64.
     assert_eq!(MAP_CELL_W, 64);
     assert_eq!(adjacent_cell(), &[-64, -63, 1, 65, 64, 63, -1, -65]);
-    assert_eq!(adjacent_coord(), &[0xFF000000, 0xFF000100, 0x00000100,
-                                   0x01000100, 0x01000000, 0x0100FF00,
-                                   0x0000FF00, 0xFF00FF00]);
+    assert_eq!(
+        adjacent_coord(),
+        &[
+            0xFF000000, 0xFF000100, 0x00000100, 0x01000100, 0x01000000, 0x0100FF00, 0x0000FF00,
+            0xFF00FF00
+        ]
+    );
 }
 
 #[test]
@@ -132,21 +138,26 @@ fn the_theaters_are_the_four_shipped_names() {
 #[test]
 fn the_remap_tables_keep_their_shipped_holes() {
     // CONST.CPP:294-427; the 176..191 hole is the only non-identity run.
-    assert_eq!(&remap_red()[176..192],
-               &[127, 126, 125, 124, 122, 46, 120, 47, 125, 124, 123, 122,
-                 42, 121, 120, 120]);
-    assert_eq!(&remap_blue()[176..192],
-               &[2, 119, 118, 135, 136, 138, 112, 12, 118, 135, 136, 137,
-                 138, 139, 114, 112]);
-    assert_eq!(&remap_orange()[176..192],
-               &[24, 25, 26, 27, 29, 31, 46, 47, 26, 27, 28, 29, 30, 31,
-                 43, 47]);
-    assert_eq!(&remap_green()[176..192],
-               &[5, 165, 166, 167, 159, 142, 140, 199, 166, 167, 157, 3,
-                 159, 143, 142, 141]);
-    assert_eq!(&remap_ltblue()[176..192],
-               &[161, 200, 201, 202, 204, 205, 206, 12, 201, 202, 203,
-                 204, 205, 115, 198, 114]);
+    assert_eq!(
+        &remap_red()[176..192],
+        &[127, 126, 125, 124, 122, 46, 120, 47, 125, 124, 123, 122, 42, 121, 120, 120]
+    );
+    assert_eq!(
+        &remap_blue()[176..192],
+        &[2, 119, 118, 135, 136, 138, 112, 12, 118, 135, 136, 137, 138, 139, 114, 112]
+    );
+    assert_eq!(
+        &remap_orange()[176..192],
+        &[24, 25, 26, 27, 29, 31, 46, 47, 26, 27, 28, 29, 30, 31, 43, 47]
+    );
+    assert_eq!(
+        &remap_green()[176..192],
+        &[5, 165, 166, 167, 159, 142, 140, 199, 166, 167, 157, 3, 159, 143, 142, 141]
+    );
+    assert_eq!(
+        &remap_ltblue()[176..192],
+        &[161, 200, 201, 202, 204, 205, 206, 12, 201, 202, 203, 204, 205, 115, 198, 114]
+    );
     for i in 0..256 {
         assert_eq!(remap_gold()[i], i as u8, "RemapGold[{i}]");
         assert_eq!(remap_none()[i], i as u8, "RemapNone[{i}]");

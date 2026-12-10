@@ -1,5 +1,5 @@
-use std::ffi::c_void;
 pub use cnc_support::postfix;
+use std::ffi::c_void;
 
 mod generated {
     include!("generated.rs");
@@ -35,7 +35,6 @@ pub const DIR_MAX: u8 = 254;
 pub fn facing_to_32(facing: u8) -> i32 {
     unsafe { generated::Facing32_4_get()[facing as usize] as i32 }
 }
-
 
 /// An object's facing: where it is pointed and where it is turning.
 pub struct Facing {
@@ -93,16 +92,12 @@ impl Facing {
 
     /// `Set_Desired`: report whether the desired facing moved.
     pub fn set_desired(&mut self, facing: u8) -> bool {
-        unsafe {
-            generated::FacingClass::Set_Desired(&mut self.raw, facing) != 0
-        }
+        unsafe { generated::FacingClass::Set_Desired(&mut self.raw, facing) != 0 }
     }
 
     /// `Set_Current`: report whether the current facing moved.
     pub fn set_current(&mut self, facing: u8) -> bool {
-        unsafe {
-            generated::FacingClass::Set_Current(&mut self.raw, facing) != 0
-        }
+        unsafe { generated::FacingClass::Set_Current(&mut self.raw, facing) != 0 }
     }
 
     /// `Set`: current and desired together.
@@ -192,7 +187,9 @@ pub unsafe extern "C" fn cnc_facing_td_difference(handle: *const Facing) -> i32 
 /// `handle` must be live.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_facing_td_difference_to(handle: *const Facing, facing: u8) -> i32 {
-    handle.as_ref().map_or(0, |f| f.difference_to(facing) as i32)
+    handle
+        .as_ref()
+        .map_or(0, |f| f.difference_to(facing) as i32)
 }
 
 /// `Set_Desired`.
@@ -201,7 +198,9 @@ pub unsafe extern "C" fn cnc_facing_td_difference_to(handle: *const Facing, faci
 /// `handle` must be live.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_facing_td_set_desired(handle: *mut Facing, facing: u8) -> i32 {
-    handle.as_mut().map_or(0, |f| i32::from(f.set_desired(facing)))
+    handle
+        .as_mut()
+        .map_or(0, |f| i32::from(f.set_desired(facing)))
 }
 
 /// `Set_Current`.
@@ -210,7 +209,9 @@ pub unsafe extern "C" fn cnc_facing_td_set_desired(handle: *mut Facing, facing: 
 /// `handle` must be live.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_facing_td_set_current(handle: *mut Facing, facing: u8) -> i32 {
-    handle.as_mut().map_or(0, |f| i32::from(f.set_current(facing)))
+    handle
+        .as_mut()
+        .map_or(0, |f| i32::from(f.set_current(facing)))
 }
 
 /// `Rotation_Adjust`.
@@ -219,7 +220,9 @@ pub unsafe extern "C" fn cnc_facing_td_set_current(handle: *mut Facing, facing: 
 /// `handle` must be live.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_facing_td_rotation_adjust(handle: *mut Facing, rate: i32) -> i32 {
-    handle.as_mut().map_or(0, |f| i32::from(f.rotation_adjust(rate)))
+    handle
+        .as_mut()
+        .map_or(0, |f| i32::from(f.rotation_adjust(rate)))
 }
 
 /// `Current`, after the setters and the turn.

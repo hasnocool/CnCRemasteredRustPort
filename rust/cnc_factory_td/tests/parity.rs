@@ -29,7 +29,9 @@ fn make_rig(is_human: bool, tiberium: i32, credits: i32, rtti: u8) -> Rig {
     let house = make_house(is_human, tiberium, credits, 1, HOUSE_NONE);
     let ty = make_techno_type(10800, 1080, std::ptr::null_mut());
     let created = make_techno(house, ty, rtti);
-    unsafe { (*ty).CreatedObject = created; }
+    unsafe {
+        (*ty).CreatedObject = created;
+    }
     Rig { house, created, ty }
 }
 
@@ -115,26 +117,38 @@ fn start_rate_bounds_and_gates() {
         let house = make_house(true, 0, 0, 1, HOUSE_NONE);
         let ty = make_techno_type(10800, 10, std::ptr::null_mut());
         let created = make_techno(house, ty, RTTI_UNIT);
-        unsafe { (*ty).CreatedObject = created; }
+        unsafe {
+            (*ty).CreatedObject = created;
+        }
         let mut f = Factory::new();
         assert!(f.set_type(ty, house));
         assert!(f.start());
         assert_eq!(f.fetch_rate(), 1);
         drop(f);
-        unsafe { free_techno(created); free_techno_type(ty); free_house(house); }
+        unsafe {
+            free_techno(created);
+            free_techno_type(ty);
+            free_house(house);
+        }
     }
     // Slow build: 30000/108=277 -> bound 255.
     {
         let house = make_house(true, 0, 0, 1, HOUSE_NONE);
         let ty = make_techno_type(10800, 30000, std::ptr::null_mut());
         let created = make_techno(house, ty, RTTI_UNIT);
-        unsafe { (*ty).CreatedObject = created; }
+        unsafe {
+            (*ty).CreatedObject = created;
+        }
         let mut f = Factory::new();
         assert!(f.set_type(ty, house));
         assert!(f.start());
         assert_eq!(f.fetch_rate(), 255);
         drop(f);
-        unsafe { free_techno(created); free_techno_type(ty); free_house(house); }
+        unsafe {
+            free_techno(created);
+            free_techno_type(ty);
+            free_house(house);
+        }
     }
     // Poor non-human cannot start.
     {
@@ -201,7 +215,10 @@ fn abandon_refunds_spent_part_and_deletes() {
     assert_eq!(scenario_init(), si);
     assert_eq!(f.balance(), 0);
     assert!(f.get_object().is_null());
-    assert_eq!(unsafe { (*rig.house).Credits }, credits_before + (10800 - balance_before));
+    assert_eq!(
+        unsafe { (*rig.house).Credits },
+        credits_before + (10800 - balance_before)
+    );
     assert!(!f.abandon());
 }
 
@@ -232,7 +249,10 @@ fn special_start_rate_is_tda() {
     assert!(f.is_suspended());
     assert!(f.start());
     assert_eq!(f.fetch_rate(), 41, "TICKS_PER_MINUTE*5=4500, 4500/108=41");
-    assert!(!f.set_special_type(0, rig.house), "SPC_NONE==0 fails Set(int)");
+    assert!(
+        !f.set_special_type(0, rig.house),
+        "SPC_NONE==0 fails Set(int)"
+    );
 }
 
 #[test]

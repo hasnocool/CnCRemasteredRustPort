@@ -47,11 +47,7 @@ fn make_rig(is_human: bool, tiberium: i32, credits: i32, rtti: u8) -> Rig {
     unsafe {
         (*ty).CreatedObject = created;
     }
-    Rig {
-        house,
-        created,
-        ty,
-    }
+    Rig { house, created, ty }
 }
 
 impl Drop for Rig {
@@ -95,7 +91,10 @@ fn a_new_factory_is_suspended_idle_and_pool_stamped() {
     assert_eq!(f.id(), pool_id(f.as_ptr()));
     assert!(f.id() >= 1, "pool slot stamp is 1-based");
     assert!(f.is_active());
-    assert!(!f.is_suspended(), "the shipped init list is IsSuspended(false)");
+    assert!(
+        !f.is_suspended(),
+        "the shipped init list is IsSuspended(false)"
+    );
     assert!(!f.is_different());
     assert!(!f.is_blocked());
     assert_eq!(f.balance(), 0);
@@ -130,7 +129,10 @@ fn set_charges_the_full_cost_and_creates_the_object() {
     );
     assert_eq!(unsafe { (*rig.created).House }, rig.house);
     assert_eq!(f.house_ptr(), rig.house);
-    assert!(f.is_suspended(), "Set leaves production suspended until Start");
+    assert!(
+        f.is_suspended(),
+        "Set leaves production suspended until Start"
+    );
     assert!(f.is_different());
     assert_eq!(f.fetch_stage(), 0);
     assert_eq!(f.fetch_rate(), 0);
@@ -152,9 +154,15 @@ fn set_with_no_object_to_create_fails_without_a_house() {
     let mut f = Factory::new();
     assert!(!f.set_type(ty, house), "Create_One_Of returned null");
     assert!(f.get_object().is_null());
-    assert!(f.house_ptr().is_null(), "House is only taken from a created object");
+    assert!(
+        f.house_ptr().is_null(),
+        "House is only taken from a created object"
+    );
     assert_eq!(f.balance(), 0);
-    assert!(f.is_different(), "IsDifferent is set before creation is attempted");
+    assert!(
+        f.is_different(),
+        "IsDifferent is set before creation is attempted"
+    );
     assert_eq!(f.cost_per_tick(), 0);
     unsafe {
         free_techno_type(ty);
@@ -179,12 +187,18 @@ fn non_human_buildings_are_flagged_to_rebuild() {
     let rig = make_rig(true, 0, 100_000, RTTI_BUILDING);
     let mut f = Factory::new();
     assert!(f.set_type(rig.ty, rig.house));
-    assert!(!unsafe { (*rig.created).IsToRebuild }, "the player's buildings do not");
+    assert!(
+        !unsafe { (*rig.created).IsToRebuild },
+        "the player's buildings do not"
+    );
 
     let rig = make_rig(false, 0, 100_000, RTTI_UNIT);
     let mut f = Factory::new();
     assert!(f.set_type(rig.ty, rig.house));
-    assert!(!unsafe { (*rig.created).IsToRebuild }, "only buildings are flagged");
+    assert!(
+        !unsafe { (*rig.created).IsToRebuild },
+        "only buildings are flagged"
+    );
 }
 
 #[test]
@@ -268,7 +282,11 @@ fn ai_spends_one_installment_per_step_and_suspends_at_54() {
 
     assert!(f.completed(), "the finished object is released");
     assert!(f.get_object().is_null());
-    assert_eq!(unsafe { (*rig.created).DeletedCount }, 0, "Completed does not delete");
+    assert_eq!(
+        unsafe { (*rig.created).DeletedCount },
+        0,
+        "Completed does not delete"
+    );
     assert_eq!(f.fetch_stage(), 0);
     assert_eq!(f.fetch_rate(), 0);
     assert!(!f.completed(), "nothing left to complete");
@@ -434,7 +452,11 @@ fn cost_per_tick_at_the_edges() {
     unsafe {
         (*f.as_ptr()).Stage = 54;
     }
-    assert_eq!(f.cost_per_tick(), 5400, "at the last step the balance itself");
+    assert_eq!(
+        f.cost_per_tick(),
+        5400,
+        "at the last step the balance itself"
+    );
     assert_eq!(fixed_raw(&unsafe { (*rig.house).CostBias }), 1 << 16);
 }
 
@@ -473,7 +495,11 @@ fn destructor_abandons_only_while_the_game_is_active() {
         assert!(f.start());
         run_frames(&mut f, 20);
     }
-    assert_eq!(unsafe { (*rig.created).DeletedCount }, 1, "the dtor abandoned");
+    assert_eq!(
+        unsafe { (*rig.created).DeletedCount },
+        1,
+        "the dtor abandoned"
+    );
     assert_eq!(unsafe { (*rig.house).Credits }, 100_000, "with the refund");
 
     set_game_active(false);
@@ -484,8 +510,16 @@ fn destructor_abandons_only_while_the_game_is_active() {
         assert!(f.start());
         run_frames(&mut f, 20);
     }
-    assert_eq!(unsafe { (*rig.created).DeletedCount }, 0, "inactive: left alone");
-    assert_eq!(unsafe { (*rig.house).Credits }, 99_798, "two 101 ticks spent");
+    assert_eq!(
+        unsafe { (*rig.created).DeletedCount },
+        0,
+        "inactive: left alone"
+    );
+    assert_eq!(
+        unsafe { (*rig.house).Credits },
+        99_798,
+        "two 101 ticks spent"
+    );
 }
 
 #[test]

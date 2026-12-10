@@ -3,12 +3,12 @@
 // expectations are the shipped Move_Point table results for the inputs used.
 
 use cnc_turret_td::{
-    record_get, record_reset, set_bullet_homing, set_frame, set_unit_type, set_weapon, Turret,
-    BulletType_BULLET_FLAME, BulletType_BULLET_HE, DirType_DIR_E, DirType_DIR_N, DirType_DIR_S,
-    DirType_DIR_W, set_record_as_coord_value, set_record_drive_can_fire_return,
-    set_record_drive_fire_at_return_null, set_record_drive_unlimbo_return,
+    record_get, record_reset, set_bullet_homing, set_frame, set_record_as_coord_value,
+    set_record_drive_can_fire_return, set_record_drive_fire_at_return_null,
+    set_record_drive_unlimbo_return, set_unit_type, set_weapon, BulletType_BULLET_FLAME,
+    BulletType_BULLET_HE, DirType_DIR_E, DirType_DIR_N, DirType_DIR_S, DirType_DIR_W,
     FireErrorType_FIRE_FACING, FireErrorType_FIRE_MOVING, FireErrorType_FIRE_OK,
-    FireErrorType_FIRE_ROTATING, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD,
+    FireErrorType_FIRE_ROTATING, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD, Turret,
     UnitType_UNIT_APC, UnitType_UNIT_ARTY, UnitType_UNIT_FTANK, UnitType_UNIT_GUNBOAT,
     UnitType_UNIT_HTANK, UnitType_UNIT_LTANK, UnitType_UNIT_MSAM, UnitType_UNIT_MTANK,
     WeaponType_WEAPON_105MM, WeaponType_WEAPON_75MM, XY_Coord_5,
@@ -45,7 +45,17 @@ fn normal_constructor_forwards_and_zeroes_reload() {
     let _s = serial();
     record_reset();
     set_frame(1000);
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 1);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+    );
     let t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     let r = record_get();
     assert_eq!(r.DriveCtor_Calls, 1);
@@ -75,7 +85,17 @@ fn default_constructor_zeroes_without_forwarding() {
 fn ok_to_move_lock_turret_branches() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 1, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     // Rotating + locked: cannot move.
     t.set_is_rotating(1);
@@ -94,7 +114,17 @@ fn ok_to_move_lock_turret_branches() {
 fn ok_to_move_without_lock_always_true() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     t.set_is_rotating(1);
     assert!(t.ok_to_move(DirType_DIR_W));
@@ -105,7 +135,17 @@ fn ok_to_move_without_lock_always_true() {
 fn ai_radar_rotates_and_marks() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 0, 0, 1, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     t.set_secondary_facing(DirType_DIR_N, DirType_DIR_N);
     t.ai();
@@ -122,7 +162,17 @@ fn ai_turret_rotation_adjusts_toward_desired() {
     let _s = serial();
     record_reset();
     // ROT=3 -> rate 4; secondary at N desired E(64): diff 64, adjust +4.
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     t.set_secondary_facing(DirType_DIR_N, DirType_DIR_E);
     t.ai();
@@ -134,7 +184,17 @@ fn ai_turret_rotation_adjusts_toward_desired() {
 fn ai_turret_locked_down_faces_body() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     t.set_is_turret_locked_down(1);
     t.set_primary_facing(DirType_DIR_E, DirType_DIR_E);
@@ -148,7 +208,17 @@ fn fire_at_msam_sets_reload_450() {
     let _s = serial();
     record_reset();
     set_frame(2000);
-    set_unit_type(UnitType_UNIT_MSAM as usize, UnitType_UNIT_MSAM, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MSAM as usize,
+        UnitType_UNIT_MSAM,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     set_weapon(0, BulletType_BULLET_HE);
     set_record_drive_fire_at_return_null(0);
     set_record_drive_can_fire_return(0);
@@ -168,7 +238,17 @@ fn fire_at_non_msam_leaves_reload() {
     let _s = serial();
     record_reset();
     set_frame(2000);
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     set_record_drive_fire_at_return_null(0);
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     let bullet = t.fire_at(7, 1);
@@ -180,7 +260,17 @@ fn fire_at_non_msam_leaves_reload() {
 fn fire_at_blocked_by_can_fire() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MSAM as usize, UnitType_UNIT_MSAM, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MSAM as usize,
+        UnitType_UNIT_MSAM,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     set_record_drive_can_fire_return(1); // FIRE_AMMO
     let mut t = make(UnitType_UNIT_MSAM, HousesType_HOUSE_GOOD);
     let bullet = t.fire_at(7, 0);
@@ -194,7 +284,17 @@ fn can_fire_moving_branch() {
     let _s = serial();
     record_reset();
     // Not turret equipped + legal navcom -> FIRE_MOVING.
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 0, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     assert_eq!(t.can_fire(5, 0), FireErrorType_FIRE_MOVING);
 }
@@ -203,7 +303,17 @@ fn can_fire_moving_branch() {
 fn can_fire_rotating_branch_and_homing_bypass() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     set_weapon(0, BulletType_BULLET_HE);
     set_bullet_homing(BulletType_BULLET_HE as usize, 0);
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
@@ -222,7 +332,17 @@ fn can_fire_rotating_branch_and_homing_bypass() {
 fn can_fire_facing_branch() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     set_weapon(0, BulletType_BULLET_HE);
     set_bullet_homing(BulletType_BULLET_HE as usize, 0);
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
@@ -236,7 +356,17 @@ fn can_fire_facing_branch() {
 fn can_fire_flame_diff_zeroed_when_primary_aligned() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_FTANK as usize, UnitType_UNIT_FTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_FTANK as usize,
+        UnitType_UNIT_FTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     set_weapon(0, BulletType_BULLET_FLAME);
     set_bullet_homing(BulletType_BULLET_FLAME as usize, 0);
     let mut t = make(UnitType_UNIT_FTANK, HousesType_HOUSE_GOOD);
@@ -253,7 +383,17 @@ fn fire_data_distances_and_moves() {
     let _s = serial();
     record_reset();
     // HTANK which=0: move N 64, dist 192.
-    set_unit_type(UnitType_UNIT_HTANK as usize, UnitType_UNIT_HTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_HTANK as usize,
+        UnitType_UNIT_HTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let t = make(UnitType_UNIT_HTANK, HousesType_HOUSE_GOOD);
     let mut t = t;
     t.set_coord(xy(1000, 2000));
@@ -276,7 +416,17 @@ fn fire_data_distances_and_moves() {
         assert_eq!(u.fire_data(0).Distance, want_dist, "unit {}", unit);
     }
     // GUNBOAT: Pixel2Lepton[TurretOffset=12]=0x80 along primary facing E.
-    set_unit_type(UnitType_UNIT_GUNBOAT as usize, UnitType_UNIT_GUNBOAT, 1, 0, 0, 3, 12, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_GUNBOAT as usize,
+        UnitType_UNIT_GUNBOAT,
+        1,
+        0,
+        0,
+        3,
+        12,
+        0,
+        0,
+    );
     let mut g = make(UnitType_UNIT_GUNBOAT, HousesType_HOUSE_GOOD);
     g.set_coord(xy(1000, 2000));
     g.set_primary_facing(DirType_DIR_E, DirType_DIR_E);
@@ -289,7 +439,17 @@ fn fire_data_distances_and_moves() {
 fn fire_coord_ftank_second_shot_lateral() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_FTANK as usize, UnitType_UNIT_FTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_FTANK as usize,
+        UnitType_UNIT_FTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_FTANK, HousesType_HOUSE_GOOD);
     t.set_coord(xy(1000, 2000));
     t.set_secondary_facing(DirType_DIR_N, DirType_DIR_N);
@@ -303,7 +463,17 @@ fn fire_coord_ftank_second_shot_lateral() {
 fn fire_coord_htank_secondary() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_HTANK as usize, UnitType_UNIT_HTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_HTANK as usize,
+        UnitType_UNIT_HTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_HTANK, HousesType_HOUSE_GOOD);
     t.set_coord(xy(1000, 2000));
     t.set_secondary_facing(DirType_DIR_N, DirType_DIR_N);
@@ -317,7 +487,17 @@ fn fire_coord_htank_secondary() {
 fn unlimbo_sets_secondary_only_on_success() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     set_record_drive_unlimbo_return(1);
     assert!(t.unlimbo(12345, DirType_DIR_E));
@@ -336,11 +516,31 @@ fn unlimbo_sets_secondary_only_on_success() {
 fn fire_direction_non_turret_and_turret() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 0, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     t.set_primary_facing(DirType_DIR_E, DirType_DIR_E);
     assert_eq!(t.fire_direction(), DirType_DIR_E);
-    set_unit_type(UnitType_UNIT_MTANK as usize, UnitType_UNIT_MTANK, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MTANK as usize,
+        UnitType_UNIT_MTANK,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t2 = make(UnitType_UNIT_MTANK, HousesType_HOUSE_GOOD);
     t2.set_secondary_facing(DirType_DIR_W, DirType_DIR_W);
     assert_eq!(t2.fire_direction(), DirType_DIR_W);
@@ -350,7 +550,17 @@ fn fire_direction_non_turret_and_turret() {
 fn fire_direction_msam_adjustment() {
     let _s = serial();
     record_reset();
-    set_unit_type(UnitType_UNIT_MSAM as usize, UnitType_UNIT_MSAM, 1, 0, 0, 3, 0, 0, 0);
+    set_unit_type(
+        UnitType_UNIT_MSAM as usize,
+        UnitType_UNIT_MSAM,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+    );
     let mut t = make(UnitType_UNIT_MSAM, HousesType_HOUSE_GOOD);
     // Secondary at DIR_N: diff to E = 64, to W = -64(abs 64); diff=64;
     // adj = Fixed_To_Cardinal(0, 0) = 0 -> returns secondary (N).

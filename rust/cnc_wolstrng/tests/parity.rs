@@ -24,9 +24,16 @@ use cnc_wolstrng::{lookup, table, text, Entry};
 /// entries, and `TXT_WOL_CONNECT` is the English button.
 #[test]
 fn the_shipped_language_is_english_with_187_entries() {
-    assert_eq!(table().len(), 187, "the shipped English arm has 187 entries");
-    assert_eq!(text("TXT_WOL_CONNECT"), Some(&b"Connect"[..]),
-               "ENGLISH, not GERMAN's \"Verbinden\" or French \"Se connecter\"");
+    assert_eq!(
+        table().len(),
+        187,
+        "the shipped English arm has 187 entries"
+    );
+    assert_eq!(
+        text("TXT_WOL_CONNECT"),
+        Some(&b"Connect"[..]),
+        "ENGLISH, not GERMAN's \"Verbinden\" or French \"Se connecter\""
+    );
     assert_ne!(text("TXT_WOL_CONNECT"), Some(&b"Verbinden"[..]));
 }
 
@@ -34,16 +41,24 @@ fn the_shipped_language_is_english_with_187_entries() {
 /// `None` rather than a placeholder.
 #[test]
 fn lookup_is_exact_and_unknown_names_answer_none() {
-    assert_eq!(lookup("TXT_WOL_CONNECT").map(|e| e.text), Some(&b"Connect"[..]));
+    assert_eq!(
+        lookup("TXT_WOL_CONNECT").map(|e| e.text),
+        Some(&b"Connect"[..])
+    );
     assert!(lookup("TXT_WOL_CONNECT ").is_none(), "not a prefix match");
     assert!(lookup("TXT_WOL_CONNEC").is_none());
-    assert!(lookup("connect").is_none(), "identifiers are case-sensitive");
+    assert!(
+        lookup("connect").is_none(),
+        "identifiers are case-sensitive"
+    );
     assert!(lookup("").is_none());
     // `TXT_WOL_PAGE` and `TXT_WOL_PAGE_OFF` are two entries, and the shorter is
     // not a prefix of the longer.
     assert_eq!(text("TXT_WOL_PAGE"), Some(&b"Page"[..]));
-    assert_eq!(text("TXT_WOL_PAGE_OFF"),
-               Some(&b"The specified user has disabled page capability."[..]));
+    assert_eq!(
+        text("TXT_WOL_PAGE_OFF"),
+        Some(&b"The specified user has disabled page capability."[..])
+    );
 }
 
 /// No two entries share a name, and every name in the table is reachable by
@@ -53,8 +68,12 @@ fn every_name_is_unique_and_reachable() {
     let entries = table();
     for (index, entry) in entries.iter().enumerate() {
         assert!(lookup(entry.name).is_some(), "{entry:?} at {index}");
-        assert_eq!(entries.iter().filter(|e| e.name == entry.name).count(), 1,
-                   "{} repeats", entry.name);
+        assert_eq!(
+            entries.iter().filter(|e| e.name == entry.name).count(),
+            1,
+            "{} repeats",
+            entry.name
+        );
     }
 }
 
@@ -64,33 +83,55 @@ fn the_download_byte_count_and_the_user_list_are_the_shipped_spellings() {
     let bytes = text("TXT_WOL_DOWNLOADBYTES").expect("the download byte count");
     assert_eq!(bytes, b"Received %i bytes out of %i. (%i%%%%)");
     assert_eq!(bytes.len(), 37, "three %i markers and four % characters");
-    assert_eq!(bytes.iter().filter(|b| **b == b'%').count(), 7,
-               "measured: seven percent characters");
-    assert_eq!(text("TXT_WOL_USERLIST"), Some(&b"Users   %i"[..]),
-               "three spaces after Users, measured");
+    assert_eq!(
+        bytes.iter().filter(|b| **b == b'%').count(),
+        7,
+        "measured: seven percent characters"
+    );
+    assert_eq!(
+        text("TXT_WOL_USERLIST"),
+        Some(&b"Users   %i"[..]),
+        "three spaces after Users, measured"
+    );
 }
 
 /// The tooltips keep their leading and trailing spaces.
 #[test]
 fn the_tooltips_keep_their_inset_spaces() {
-    assert_eq!(text("TXT_WOL_TTIP_BAN"), Some(&b" Ban user(s) from channel "[..]));
-    assert_eq!(text("TXT_WOL_TTIP_REDALERT"), Some(&b"Red Alert"[..]),
-               "not every tooltip is inset");
-    assert_eq!(text("TXT_WOL_TTIP_LEAVE"),
-               Some(&b" Leave the channel you are in "[..]));
+    assert_eq!(
+        text("TXT_WOL_TTIP_BAN"),
+        Some(&b" Ban user(s) from channel "[..])
+    );
+    assert_eq!(
+        text("TXT_WOL_TTIP_REDALERT"),
+        Some(&b"Red Alert"[..]),
+        "not every tooltip is inset"
+    );
+    assert_eq!(
+        text("TXT_WOL_TTIP_LEAVE"),
+        Some(&b" Leave the channel you are in "[..])
+    );
 }
 
 /// The entries whose text is entirely punctuation or a placeholder.
 #[test]
 fn the_short_entries_are_not_truncated() {
     assert_eq!(text("TXT_WOL_CHANNEL_TOP"), Some(&b".. <back to top>"[..]));
-    assert_eq!(text("TXT_WOL_CHANNEL_BACK"), Some(&b".. <back>"[..]),
-               "the shorter back entry, not a prefix of the top one");
+    assert_eq!(
+        text("TXT_WOL_CHANNEL_BACK"),
+        Some(&b".. <back>"[..]),
+        "the shorter back entry, not a prefix of the top one"
+    );
     assert_eq!(text("TXT_WOL_PRIVATE"), Some(&b"<private>"[..]));
-    assert_eq!(text("TXT_WOL_CANCELMEANSFORFEIT"),
-               Some(&b" (AND FORFEIT THE GAME)"[..]),
-               "the shipped capitals and the leading space");
-    assert_eq!(text("TXT_WOL_CHANNELLISTLOADING"), Some(&b"...downloading..."[..]));
+    assert_eq!(
+        text("TXT_WOL_CANCELMEANSFORFEIT"),
+        Some(&b" (AND FORFEIT THE GAME)"[..]),
+        "the shipped capitals and the leading space"
+    );
+    assert_eq!(
+        text("TXT_WOL_CHANNELLISTLOADING"),
+        Some(&b"...downloading..."[..])
+    );
 }
 
 /// The pass-through edge: an entry is a `&'static [u8]`, so the bytes are the
@@ -112,8 +153,10 @@ fn the_table_is_in_the_sources_order() {
     let names: Vec<&str> = table().iter().map(|entry| entry.name).collect();
     assert_eq!(names[0], "TXT_WOL_INTERNETBUTTON");
     assert_eq!(names[2], "TXT_WOL_CONNECT");
-    assert_eq!(names[20], "TXT_WOL_TOPLEVELTITLE",
-               "defined early and declared late");
+    assert_eq!(
+        names[20], "TXT_WOL_TOPLEVELTITLE",
+        "defined early and declared late"
+    );
     assert_eq!(names[186], "TXT_WOL_PRIVATE");
     assert_eq!(names.len(), 187);
 }

@@ -62,7 +62,11 @@ fn a_fresh_ring_is_empty_and_reports_the_whole_buffer_free() {
     let mut k = WWKeyboardClass::default();
     assert!(k.is_buffer_empty());
     assert!(!k.is_buffer_full());
-    assert_eq!(k.room(), 256, "not 0: Head == Tail is the whole-buffer case");
+    assert_eq!(
+        k.room(),
+        256,
+        "not 0: Head == Tail is the whole-buffer case"
+    );
     assert_eq!(k.peek(), 0, "an empty peek is 0");
     assert_eq!(k.fetch(), 0, "an empty fetch is 0");
     assert_eq!(k.room(), 256, "and an empty fetch does not move an index");
@@ -110,7 +114,11 @@ fn the_ring_is_fifo_and_wraps() {
         assert_eq!(k.fetch(), code, "fetch {} is FIFO", code);
     }
     assert!(k.is_buffer_empty());
-    assert_eq!(k.room(), 256, "the emptied ring reads the whole buffer again");
+    assert_eq!(
+        k.room(),
+        256,
+        "the emptied ring reads the whole buffer again"
+    );
 }
 
 /// `Clear` empties the ring: the indices meet and nothing is left.
@@ -233,7 +241,10 @@ fn put_mouse_message_is_all_or_nothing() {
     // every one of its three `Put`s is refused. That is the shipped
     // behaviour: `Available_Buffer_Room` cannot see the kept-free slot, so
     // `Put_Mouse_Message`'s "three free" test passes when none are.
-    assert!(k.put_mouse_message(0x01, 100, 200, false), "the shipped attempt");
+    assert!(
+        k.put_mouse_message(0x01, 100, 200, false),
+        "the shipped attempt"
+    );
     // `Put_Key_Message` fails too (the ring is full), so nothing is queued.
     assert_eq!(k.room(), 255, "nothing was queued");
     for _ in 0..255 {
@@ -287,7 +298,11 @@ fn to_ascii_returns_the_low_byte_of_the_character() {
     assert_eq!(k.to_ascii(0x41), b'a' as i8);
 
     ascii(1, 0x00E9);
-    assert_eq!(k.to_ascii(0x45) as u8, 0xE9, "not 0xE9 truncated by a byte buffer");
+    assert_eq!(
+        k.to_ascii(0x45) as u8,
+        0xE9,
+        "not 0xE9 truncated by a byte buffer"
+    );
 }
 
 /// The modifier bits are filled into `KeyState` for the duration of the call

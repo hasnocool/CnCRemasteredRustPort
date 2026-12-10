@@ -89,7 +89,10 @@ fn create_and_query_the_connection_tables() {
         assert_eq!(man.connection_id(2), 30);
         assert_eq!(man.connection_index(20), 1);
         assert_eq!(man.connection_index(99), -1);
-        assert_eq!(CStr::from_ptr(man.connection_name(20)).to_str().unwrap(), "beta");
+        assert_eq!(
+            CStr::from_ptr(man.connection_name(20)).to_str().unwrap(),
+            "beta"
+        );
         assert!(man.connection_name(99).is_null());
         assert_eq!(man.connection_address(30), 300);
         assert_eq!(man.connection_address(99), 0);
@@ -108,7 +111,10 @@ fn delete_shifts_the_tail_down() {
         assert_eq!(man.num_connections(), 2);
         assert_eq!(man.connection_id(1), 30);
         assert_eq!(man.connection_address(30), 300);
-        assert_eq!(CStr::from_ptr(man.connection_name(30)).to_str().unwrap(), "c");
+        assert_eq!(
+            CStr::from_ptr(man.connection_name(30)).to_str().unwrap(),
+            "c"
+        );
         assert_eq!(man.delete_connection(99), 0);
         assert_eq!(man.delete_connection(10), 1);
         assert_eq!(man.num_connections(), 1);
@@ -124,12 +130,7 @@ fn send_private_selects_the_connection_address() {
         man.create_connection(10, &cstr("a"), 100);
         man.create_connection(20, &cstr("b"), 200);
         let payload = [1u8, 2, 3, 4, 5];
-        let rc = man.send_private(
-            payload.as_ptr() as *mut c_void,
-            payload.len() as i32,
-            1,
-            20,
-        );
+        let rc = man.send_private(payload.as_ptr() as *mut c_void, payload.len() as i32, 1, 20);
         assert_eq!(rc, 1);
         assert_eq!(queue_count(FREE), 7);
         assert_eq!(queue_count(DOSWORK), 0);
@@ -141,12 +142,7 @@ fn send_private_selects_the_connection_address() {
         assert_eq!(data, payload);
 
         reset(8);
-        let rc = man.send_private(
-            payload.as_ptr() as *mut c_void,
-            payload.len() as i32,
-            1,
-            -1,
-        );
+        let rc = man.send_private(payload.as_ptr() as *mut c_void, payload.len() as i32, 1, -1);
         assert_eq!(rc, 1);
         let (address, _) = peek(WINSEND);
         assert_eq!(address, 0);
@@ -222,10 +218,7 @@ fn send_global_zero_is_broadcast_and_nonzero_is_the_address() {
         reset(8);
         let mut man = MPlayerMan::new();
         let payload = [3u8, 1, 4];
-        assert_eq!(
-            man.send_global(payload.as_ptr() as *mut c_void, 3, 0, 0),
-            1
-        );
+        assert_eq!(man.send_global(payload.as_ptr() as *mut c_void, 3, 0, 0), 1);
         let (address, data) = peek(GWINSEND);
         assert_eq!(address, 0);
         assert_eq!(data, payload);

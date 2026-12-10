@@ -43,9 +43,16 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
 fn call(kind: i32) -> (i32, u32, u32, u32, u32, u16, u32, *const i8) {
     unsafe {
         assert_eq!(CNC_TXT_CALL_KIND, kind, "the renderer chosen");
-        (CNC_TXT_CALL_KIND, CNC_TXT_CALL_X, CNC_TXT_CALL_Y, CNC_TXT_CALL_FORE,
-         CNC_TXT_CALL_BACK, CNC_TXT_CALL_FLAG, CNC_TXT_CALL_WIDTH,
-         CNC_TXT_CALL_TEXT)
+        (
+            CNC_TXT_CALL_KIND,
+            CNC_TXT_CALL_X,
+            CNC_TXT_CALL_Y,
+            CNC_TXT_CALL_FORE,
+            CNC_TXT_CALL_BACK,
+            CNC_TXT_CALL_FLAG,
+            CNC_TXT_CALL_WIDTH,
+            CNC_TXT_CALL_TEXT,
+        )
     }
 }
 
@@ -64,7 +71,10 @@ fn the_constructor_is_the_shipped_one_pixel_gadget_and_five_members() {
     assert_eq!(l.user_data(), 0, "UserData = 0");
     assert_eq!(l.pix_width(), -1, "PixWidth = -1");
     assert_eq!(l.segments(), 0, "Segments = 0");
-    assert!(!l.is_to_repaint(), "the base constructor clears IsToRepaint");
+    assert!(
+        !l.is_to_repaint(),
+        "the base constructor clears IsToRepaint"
+    );
 }
 
 /// The flattened base's field widths are the shipped ones. `UserData` is the
@@ -74,16 +84,25 @@ fn the_constructor_is_the_shipped_one_pixel_gadget_and_five_members() {
 fn the_flattened_base_widths_are_the_shipped_ones() {
     let _serial = serial();
     use std::mem::{offset_of, size_of};
-    assert_eq!(size_of::<TextLabelClass>(), 64,
-               "the flattened #[repr(C)] layout, base first");
+    assert_eq!(
+        size_of::<TextLabelClass>(),
+        64,
+        "the flattened #[repr(C)] layout, base first"
+    );
     assert_eq!(offset_of!(TextLabelClass, X), 0);
     assert_eq!(offset_of!(TextLabelClass, Y), 4);
     assert_eq!(offset_of!(TextLabelClass, Width), 8);
     assert_eq!(offset_of!(TextLabelClass, Height), 12);
-    assert_eq!(offset_of!(TextLabelClass, UserData), 32,
-               "unsigned long, pinned to 32 bits");
-    assert_eq!(offset_of!(TextLabelClass, Style), 36,
-               "TextPrintType, unsigned short");
+    assert_eq!(
+        offset_of!(TextLabelClass, UserData),
+        32,
+        "unsigned long, pinned to 32 bits"
+    );
+    assert_eq!(
+        offset_of!(TextLabelClass, Style),
+        36,
+        "TextPrintType, unsigned short"
+    );
     assert_eq!(offset_of!(TextLabelClass, Text), 40);
     assert_eq!(offset_of!(TextLabelClass, Color), 48);
     assert_eq!(offset_of!(TextLabelClass, PixWidth), 52);
@@ -113,11 +132,16 @@ fn a_forced_draw_takes_the_unclipped_renderer() {
     reset();
     assert!(l.draw_me(true));
     let (kind, x, y, fore, back, flag, width, printed) = call(1);
-    assert_eq!((kind, x, y, fore, back, flag, width),
-               (1, 11, 22, 0x1234, 0, 0x0100, 0),
-               "Fancy_Text_Print(\"%s\", X, Y, Color, TBLACK, Style, Text)");
-    assert_eq!(printed, l.text() as *const i8,
-               "the only vararg is the label's own text");
+    assert_eq!(
+        (kind, x, y, fore, back, flag, width),
+        (1, 11, 22, 0x1234, 0, 0x0100, 0),
+        "Fancy_Text_Print(\"%s\", X, Y, Color, TBLACK, Style, Text)"
+    );
+    assert_eq!(
+        printed,
+        l.text() as *const i8,
+        "the only vararg is the label's own text"
+    );
 }
 
 /// Any `PixWidth` other than `-1` selects the clipping renderer, and the width
@@ -131,9 +155,11 @@ fn any_other_pix_width_takes_the_clipping_renderer() {
     reset();
     assert!(l.draw_me(true));
     let (_, x, y, fore, back, flag, width, printed) = call(2);
-    assert_eq!((x, y, fore, back, flag, width),
-               (7, 9, 12, 0, 0x0102, 120),
-               "Conquer_Clip_Text_Print(Text, X, Y, Color, TBLACK, Style, PixWidth)");
+    assert_eq!(
+        (x, y, fore, back, flag, width),
+        (7, 9, 12, 0, 0x0102, 120),
+        "Conquer_Clip_Text_Print(Text, X, Y, Color, TBLACK, Style, PixWidth)"
+    );
     assert_eq!(printed, l.text() as *const i8);
 
     // The width is cast exactly as the shipped call casts `int` to `unsigned`.
@@ -156,7 +182,10 @@ fn the_redraw_flag_drives_an_unforced_draw_and_is_cleared() {
     l.set_to_repaint(true);
     assert!(l.is_to_repaint());
     reset();
-    assert!(l.draw_me(false), "a set flag lets the unforced draw through");
+    assert!(
+        l.draw_me(false),
+        "a set flag lets the unforced draw through"
+    );
     assert!(!l.is_to_repaint(), "and the satisfied gate clears it");
     let (kind, ..) = call(1);
     assert_eq!(kind, 1);
@@ -175,8 +204,10 @@ fn set_text_repoints_and_the_next_draw_uses_it() {
     reset();
     assert!(l.draw_me(true));
     unsafe {
-        assert_eq!(CNC_TXT_CALL_TEXT,
-                   second.as_ptr() as *const i8,
-                   "the renderer receives the replacement");
+        assert_eq!(
+            CNC_TXT_CALL_TEXT,
+            second.as_ptr() as *const i8,
+            "the renderer receives the replacement"
+        );
     }
 }

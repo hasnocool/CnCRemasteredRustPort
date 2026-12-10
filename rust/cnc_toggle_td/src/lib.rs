@@ -70,9 +70,7 @@ impl Toggle {
     /// `Action(flags, key)`: the press/release state machine. `key` is the
     /// in/out pseudo-key the input system carries.
     pub fn action(&mut self, flags: u32, key: &mut i32) -> bool {
-        unsafe {
-            generated::ToggleClass::Action(&mut self.raw, flags, key as *mut i32) != 0
-        }
+        unsafe { generated::ToggleClass::Action(&mut self.raw, flags, key as *mut i32) != 0 }
     }
 
     /// `Action` behind a raw key pointer, for the C ABI boundary.
@@ -186,9 +184,7 @@ pub fn reset_stuck_on() {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub extern "C" fn cnc_toggle_td_create(
-    id: u32, x: i32, y: i32, w: i32, h: i32,
-) -> *mut Toggle {
+pub extern "C" fn cnc_toggle_td_create(id: u32, x: i32, y: i32, w: i32, h: i32) -> *mut Toggle {
     Box::into_raw(Box::new(Toggle::new(id, x, y, w, h)))
 }
 
@@ -216,7 +212,9 @@ pub extern "C" fn cnc_toggle_td_reset_stuck() {
 /// a valid `int`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_toggle_td_action(
-    toggle: *mut Toggle, flags: u32, key: *mut i32,
+    toggle: *mut Toggle,
+    flags: u32,
+    key: *mut i32,
 ) -> i32 {
     if toggle.is_null() || key.is_null() {
         return 0;

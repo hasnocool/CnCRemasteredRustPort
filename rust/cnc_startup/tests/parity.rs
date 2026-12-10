@@ -21,16 +21,28 @@ fn reset() {
 fn dll_main_attach_detach_and_thread() {
     let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     reset();
-    assert!(dll_main(0x1234usize as *mut _, DLL_PROCESS_ATTACH, std::ptr::null_mut()));
+    assert!(dll_main(
+        0x1234usize as *mut _,
+        DLL_PROCESS_ATTACH,
+        std::ptr::null_mut()
+    ));
     assert_eq!(*unsafe { ProgramInstance_79_get() }, 0x1234usize as *mut _);
     reset();
-    assert!(dll_main(std::ptr::null_mut(), DLL_PROCESS_DETACH, std::ptr::null_mut()));
+    assert!(dll_main(
+        std::ptr::null_mut(),
+        DLL_PROCESS_DETACH,
+        std::ptr::null_mut()
+    ));
     let r = stub_record();
     assert_eq!(r.MFCDFreeAllCalls, 1);
     assert_eq!(r.DLLShutdownCalls, 1);
     assert_eq!(r.FreeHeapsCalls, 1);
     reset();
-    assert!(dll_main(std::ptr::null_mut(), DLL_THREAD_ATTACH, std::ptr::null_mut()));
+    assert!(dll_main(
+        std::ptr::null_mut(),
+        DLL_THREAD_ATTACH,
+        std::ptr::null_mut()
+    ));
     assert_eq!(stub_record().MFCDFreeAllCalls, 0);
 }
 
@@ -42,7 +54,11 @@ fn dll_main_detach_releases_buffers() {
     alloc_shape_buffer();
     alloc_big_buffer();
     alloc_theater_buffer();
-    assert!(dll_main(std::ptr::null_mut(), DLL_PROCESS_DETACH, std::ptr::null_mut()));
+    assert!(dll_main(
+        std::ptr::null_mut(),
+        DLL_PROCESS_DETACH,
+        std::ptr::null_mut()
+    ));
     unsafe {
         assert!((*WindowsTimer_11_get()).is_null());
         assert!((*_ShapeBuffer_20_get()).is_null());

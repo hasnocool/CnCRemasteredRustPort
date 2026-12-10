@@ -359,14 +359,7 @@ pub(crate) fn rec_draw_shape(shapenum: i32, x: i32, y: i32, window: u8, flags: u
     }
 }
 
-pub(crate) fn rec_fancy_text_print(
-    text: i32,
-    x: u32,
-    y: u32,
-    fore: u32,
-    back: u32,
-    flag: u16,
-) {
+pub(crate) fn rec_fancy_text_print(text: i32, x: u32, y: u32, fore: u32, back: u32, flag: u16) {
     unsafe {
         let i = DRAW_RECORD.TextCalls;
         if i >= 0 && i < 4 {

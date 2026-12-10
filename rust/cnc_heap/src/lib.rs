@@ -194,15 +194,21 @@ impl IndexedHeap {
     }
 
     pub fn count(&self) -> i32 {
-        unsafe { FixedHeapClass::Count(&*self.0 as *const FixedIHeapClass as *const FixedHeapClass) }
+        unsafe {
+            FixedHeapClass::Count(&*self.0 as *const FixedIHeapClass as *const FixedHeapClass)
+        }
     }
 
     pub fn length(&self) -> i32 {
-        unsafe { FixedHeapClass::Length(&*self.0 as *const FixedIHeapClass as *const FixedHeapClass) }
+        unsafe {
+            FixedHeapClass::Length(&*self.0 as *const FixedIHeapClass as *const FixedHeapClass)
+        }
     }
 
     pub fn avail(&self) -> i32 {
-        unsafe { FixedHeapClass::Avail(&*self.0 as *const FixedIHeapClass as *const FixedHeapClass) }
+        unsafe {
+            FixedHeapClass::Avail(&*self.0 as *const FixedIHeapClass as *const FixedHeapClass)
+        }
     }
 }
 
@@ -271,7 +277,9 @@ impl RecordHeap {
     }
 
     pub fn count(&self) -> i32 {
-        unsafe { FixedHeapClass::Count(&*self.0 as *const TFixedIHeapClass as *const FixedHeapClass) }
+        unsafe {
+            FixedHeapClass::Count(&*self.0 as *const TFixedIHeapClass as *const FixedHeapClass)
+        }
     }
 
     pub fn length(&self) -> i32 {
@@ -426,7 +434,10 @@ pub unsafe extern "C" fn cnc_heap_fixed_id(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_heap_fixed_block(this: *mut FixedHeapClass, index: i32) -> *mut c_void {
+pub unsafe extern "C" fn cnc_heap_fixed_block(
+    this: *mut FixedHeapClass,
+    index: i32,
+) -> *mut c_void {
     FixedHeapClass::operator_index_12(&mut *this, index)
 }
 
@@ -628,10 +639,7 @@ pub unsafe extern "C" fn cnc_heap_record_id(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_heap_record_save(
-    this: *mut TFixedIHeapClass,
-    pipe: *mut Pipe,
-) -> i32 {
+pub unsafe extern "C" fn cnc_heap_record_save(this: *mut TFixedIHeapClass, pipe: *mut Pipe) -> i32 {
     TFixedIHeapClass::Save(&*this, pipe)
 }
 

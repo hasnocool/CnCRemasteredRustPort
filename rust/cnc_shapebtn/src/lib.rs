@@ -282,7 +282,10 @@ impl Default for ShapeButton {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_shapebtn_create(
-    id: u32, shape: *const c_void, x: i32, y: i32,
+    id: u32,
+    shape: *const c_void,
+    x: i32,
+    y: i32,
 ) -> *mut ShapeButton {
     Box::into_raw(Box::new(ShapeButton::new(id, shape, x, y)))
 }
@@ -415,7 +418,8 @@ pub unsafe extern "C" fn cnc_shapebtn_set_disabled(button: *mut ShapeButton, fla
 /// # Safety `button` must be live.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_shapebtn_set_reflect_button_state(
-    button: *mut ShapeButton, flag: i32,
+    button: *mut ShapeButton,
+    flag: i32,
 ) {
     (*button).set_reflect_button_state(flag != 0);
 }

@@ -14,18 +14,16 @@
 // `:611-625` / `:1612-1650` / `:1171-1195`.
 
 use cnc_udata::{
-    as_reference, construct_fresh, create_and_place, create_one_of, create_record,
-    destroy, dimensions, from_name, heap_count, heap_ptr, house_destroy, house_new,
-    init, init_heap, ini_destroy, ini_new, ini_put, ini_name, max_pips, one_time,
-    read_ini, reset_create, set_techno_read_ini, snapshot, techno_read_ini_calls,
-    turret_adjust, unlimbo_calls, unlimbo_record, UnitTypeClass,
-    AnimType_ANIM_FRAG1, DirType_DIR_N, MissionType_MISSION_HUNT,
-    MZoneType_MZONE_CRUSHER, MZoneType_MZONE_NORMAL, RemapType_REMAP_ALTERNATE,
-    RTTIType_RTTI_UNITTYPE, SpeedType_SPEED_TRACK, SpeedType_SPEED_WHEEL,
-    UnitType_UNIT_APC, UnitType_UNIT_COUNT, UnitType_UNIT_FIRST,
-    UnitType_UNIT_HARVESTER, UnitType_UNIT_HTANK, UnitType_UNIT_LTANK,
-    UnitType_UNIT_MINELAYER, UnitType_UNIT_NONE, UnitType_UNIT_TRUCK,
-    UnitType_UNIT_V2_LAUNCHER, SNAPSHOT_LEN,
+    as_reference, construct_fresh, create_and_place, create_one_of, create_record, destroy,
+    dimensions, from_name, heap_count, heap_ptr, house_destroy, house_new, ini_destroy, ini_name,
+    ini_new, ini_put, init, init_heap, max_pips, one_time, read_ini, reset_create,
+    set_techno_read_ini, snapshot, techno_read_ini_calls, turret_adjust, unlimbo_calls,
+    unlimbo_record, AnimType_ANIM_FRAG1, DirType_DIR_N, MZoneType_MZONE_CRUSHER,
+    MZoneType_MZONE_NORMAL, MissionType_MISSION_HUNT, RTTIType_RTTI_UNITTYPE,
+    RemapType_REMAP_ALTERNATE, SpeedType_SPEED_TRACK, SpeedType_SPEED_WHEEL, UnitTypeClass,
+    UnitType_UNIT_APC, UnitType_UNIT_COUNT, UnitType_UNIT_FIRST, UnitType_UNIT_HARVESTER,
+    UnitType_UNIT_HTANK, UnitType_UNIT_LTANK, UnitType_UNIT_MINELAYER, UnitType_UNIT_NONE,
+    UnitType_UNIT_TRUCK, UnitType_UNIT_V2_LAUNCHER, SNAPSHOT_LEN,
 };
 
 // `Init_Heap` fills the fixed heap and `One_Time` writes the imagery tokens,
@@ -57,27 +55,88 @@ fn field(unit: *const UnitTypeClass, index: usize) -> i64 {
 }
 
 const NAMES: [&str; 14] = [
-    "4TNK", "3TNK", "2TNK", "1TNK", "APC", "MNLY", "JEEP", "HARV", "ARTY", "MRJ", "MGG", "MCV", "V2RL", "TRUK",
+    "4TNK", "3TNK", "2TNK", "1TNK", "APC", "MNLY", "JEEP", "HARV", "ARTY", "MRJ", "MGG", "MCV",
+    "V2RL", "TRUK",
 ];
 
 const ROWS: [[i64; 71]; 14] = [
-    [29, 0, 66, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 32, 192, 40, 8, 64, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 14, 6, 0],
-    [29, 1, 64, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 64, 128, 24, 128, 24, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 14, 2, 0],
-    [29, 2, 65, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 48, 192, 0, 192, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 14, 2, 0],
-    [29, 3, 63, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 32, 192, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 14, 2, 0],
-    [29, 4, 78, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 48, 48, 0, 48, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 14, 2, 0],
-    [29, 5, 429, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 14, 2, 0],
-    [29, 6, 68, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 48, 48, 0, 48, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 14, 2, 0],
-    [29, 7, 70, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 0, 9, 0, 0],
-    [29, 8, 71, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 64, 96, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 14, 6, 0],
-    [29, 9, 364, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 9, 0, 14, 2, 0],
-    [29, 10, 395, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 10, 0, 14, 2, 0],
-    [29, 11, 125, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 0, 14, 0, 0],
-    [29, 12, 426, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 12, 0, 14, 2, 0],
-    [29, 13, 422, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 5, 2, 0],
+    [
+        29, 0, 66, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 32, 192, 40, 8, 64, 0,
+        1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 14, 6, 0,
+    ],
+    [
+        29, 1, 64, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 64, 128, 24, 128, 24,
+        0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 14, 2, 0,
+    ],
+    [
+        29, 2, 65, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 48, 192, 0, 192, 0, 0,
+        1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 14, 2, 0,
+    ],
+    [
+        29, 3, 63, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 32, 192, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 14, 2, 0,
+    ],
+    [
+        29, 4, 78, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 48, 48, 0, 48, 0, 0, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 14, 2, 0,
+    ],
+    [
+        29, 5, 429, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 14, 2, 0,
+    ],
+    [
+        29, 6, 68, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 48, 48, 0, 48, 0, 0, 1,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 14, 2, 0,
+    ],
+    [
+        29, 7, 70, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+        1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 0, 9, 0, 0,
+    ],
+    [
+        29, 8, 71, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0,
+        0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 64, 96, 0, 0, 0, 0, 1,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 14, 6, 0,
+    ],
+    [
+        29, 9, 364, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 9, 0, 14, 2, 0,
+    ],
+    [
+        29, 10, 395, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 10, 0, 14, 2, 0,
+    ],
+    [
+        29, 11, 125, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 0, 14, 0, 0,
+    ],
+    [
+        29, 12, 426, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 12, 0, 14, 2, 0,
+    ],
+    [
+        29, 13, 422, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 5, 2, 0,
+    ],
 ];
 
-const FRESH: [i64; 71] = [29, 3, 123, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 32, 48, 0, 48, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 3, 5, 14, 2, 0];
+const FRESH: [i64; 71] = [
+    29, 3, 123, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0,
+    0, 0, 0, 0, 4294967295, 0, 0, 0, 0, 2, -1, 0, 0, 32, 0, 0, 0, 0, 32, 48, 0, 48, 0, 0, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 0, 3, 5, 14, 2, 0,
+];
 
 // `UDATA.CPP:1068-1141`: `(CameoData, ImageData, MaxSize)` per unit.
 const ONE_TIME: [(i64, i64, i64); 14] = [
@@ -225,7 +284,10 @@ fn the_constructor_is_the_shipped_initialiser() {
         )
     };
     assert_eq!(unsafe { snapshot(unit) }, FRESH);
-    assert_eq!(c_string(unsafe { ini_name(unit) }), "ABCDEFGHIJKLMNOPQRSTUVW");
+    assert_eq!(
+        c_string(unsafe { ini_name(unit) }),
+        "ABCDEFGHIJKLMNOPQRSTUVW"
+    );
     unsafe { destroy(unit) };
 }
 
@@ -321,18 +383,64 @@ fn read_ini_follows_the_base_recorder_and_its_own_keys() {
     ensure_heap();
     let unit = unsafe {
         construct_fresh(
-            UnitType_UNIT_LTANK, 0, c"1TNK".as_ptr(), AnimType_ANIM_FRAG1,
-            RemapType_REMAP_ALTERNATE, 0, 0, 0, 0, 0, false, false, false, false,
-            false, false, false, false, false, false, false, false, false, false,
-            32, 0, MissionType_MISSION_HUNT,
+            UnitType_UNIT_LTANK,
+            0,
+            c"1TNK".as_ptr(),
+            AnimType_ANIM_FRAG1,
+            RemapType_REMAP_ALTERNATE,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            32,
+            0,
+            MissionType_MISSION_HUNT,
         )
     };
     let tank = unsafe {
         construct_fresh(
-            UnitType_UNIT_HTANK, 0, c"4TNK".as_ptr(), AnimType_ANIM_FRAG1,
-            RemapType_REMAP_ALTERNATE, 0, 0, 0, 0, 0, false, false, false, false,
-            false, false, false, false, false, false, false, false, false, false,
-            32, 0, MissionType_MISSION_HUNT,
+            UnitType_UNIT_HTANK,
+            0,
+            c"4TNK".as_ptr(),
+            AnimType_ANIM_FRAG1,
+            RemapType_REMAP_ALTERNATE,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            32,
+            0,
+            MissionType_MISSION_HUNT,
         )
     };
     let ini = ini_new();
@@ -352,7 +460,12 @@ fn read_ini_follows_the_base_recorder_and_its_own_keys() {
         assert_eq!((*unit).Speed, SpeedType_SPEED_WHEEL);
 
         // The two shipped keys are read from the unit's own section.
-        ini_put(ini, c"1TNK".as_ptr(), c"NoMovingFire".as_ptr(), c"yes".as_ptr());
+        ini_put(
+            ini,
+            c"1TNK".as_ptr(),
+            c"NoMovingFire".as_ptr(),
+            c"yes".as_ptr(),
+        );
         ini_put(ini, c"1TNK".as_ptr(), c"Tracked".as_ptr(), c"yes".as_ptr());
         assert!(read_ini(unit, ini));
         assert_eq!((*unit).IsNoFireWhileMoving, 1);

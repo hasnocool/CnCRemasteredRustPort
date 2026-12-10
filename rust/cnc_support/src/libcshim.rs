@@ -132,7 +132,13 @@ stdio_shim! {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_strcmp(a: *const c_char, b: *const c_char) -> i32 {
     if a.is_null() || b.is_null() {
-        return 0;
+        // Null sorts before non-null (and both-null counts equal); never claim
+        // equality for a null operand — that masked caller bugs as matches.
+        return match (a.is_null(), b.is_null()) {
+            (true, true) => 0,
+            (true, false) => -1,
+            _ => 1,
+        };
     }
     unsafe {
         let mut i = 0usize;
@@ -157,7 +163,13 @@ pub unsafe extern "C" fn cnc_strcmp(a: *const c_char, b: *const c_char) -> i32 {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_strncmp(a: *const c_char, b: *const c_char, n: usize) -> i32 {
     if a.is_null() || b.is_null() {
-        return 0;
+        // Null sorts before non-null; both-null counts equal. Never claim
+        // equality for a null operand (masked caller bugs as matches).
+        return match (a.is_null(), b.is_null()) {
+            (true, true) => 0,
+            (true, false) => -1,
+            _ => 1,
+        };
     }
     unsafe {
         for i in 0..n {
@@ -181,7 +193,13 @@ pub unsafe extern "C" fn cnc_strncmp(a: *const c_char, b: *const c_char, n: usiz
 #[no_mangle]
 pub unsafe extern "C" fn cnc_strcasecmp(a: *const c_char, b: *const c_char) -> i32 {
     if a.is_null() || b.is_null() {
-        return 0;
+        // Null sorts before non-null; both-null counts equal. Never claim
+        // equality for a null operand (masked caller bugs as matches).
+        return match (a.is_null(), b.is_null()) {
+            (true, true) => 0,
+            (true, false) => -1,
+            _ => 1,
+        };
     }
     unsafe {
         let mut i = 0usize;
@@ -220,7 +238,11 @@ pub unsafe extern "C" fn cnc_qsort(
     if base.is_null() || n < 2 || size == 0 {
         return;
     }
-    let bytes = unsafe { std::slice::from_raw_parts_mut(base.cast::<u8>(), n * size) };
+    let total = match n.checked_mul(size) {
+        Some(t) => t,
+        None => return,
+    };
+    let bytes = unsafe { std::slice::from_raw_parts_mut(base.cast::<u8>(), total) };
     // Insertion sort: the tables are small (one entry per section or per field)
     // and the comparator is the original's, so this reproduces the order the
     // original's `qsort` produced for the inputs it was given.
@@ -276,6 +298,8 @@ pub unsafe extern "C" fn cnc_strdup(s: *const c_char) -> *mut c_char {
 }
 
 /// `strcpy`.
+/// # Safety
+/// `dst` must hold `src` bytes plus a NUL; `src` must be NUL-terminated.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_strcpy(dest: *mut c_char, src: *const c_char) -> *mut c_char {
     if dest.is_null() || src.is_null() {
@@ -687,12 +711,19 @@ fn truncate_precision(spec: &str, text: String) -> String {
 
 fn apply_spec<S: std::fmt::Display>(spec: &str, text: S, upper: bool) -> String {
     let text = text.to_string();
-    let flags: String = spec.chars().filter(|c| *c == '0' || *c == '-').collect();
-    let width: String = spec.chars().filter(|c| c.is_ascii_digit()).collect();
+    // Precision (`.N`) is a maximum length for `%s`, not field width.
+    // Width and flags come only from before the `.`, so `%.4s` applied
+    // to a shorter string (e.g. "V01") does not pad it to 4 chars.
+    let width_part = spec.split('.').next().unwrap_or(spec);
+    let flags: String = width_part
+        .chars()
+        .filter(|c| *c == '0' || *c == '-')
+        .collect();
+    let width: String = width_part.chars().filter(|c| c.is_ascii_digit()).collect();
     let text = if upper { text.to_uppercase() } else { text };
     match (flags.contains('0'), flags.contains('-')) {
         (true, false) => {
-            let w: usize = width.parse().unwrap_or(0);
+            let w: usize = width.parse().unwrap_or(0).min(4096);
             if w > text.len() {
                 format!("{}{}", "0".repeat(w - text.len()), text)
             } else {
@@ -700,7 +731,7 @@ fn apply_spec<S: std::fmt::Display>(spec: &str, text: S, upper: bool) -> String 
             }
         }
         (false, true) => {
-            let w: usize = width.parse().unwrap_or(0);
+            let w: usize = width.parse().unwrap_or(0).min(4096);
             if w > text.len() {
                 format!("{}{}", text, " ".repeat(w - text.len()))
             } else {
@@ -708,7 +739,7 @@ fn apply_spec<S: std::fmt::Display>(spec: &str, text: S, upper: bool) -> String 
             }
         }
         (false, false) => {
-            let w: usize = width.parse().unwrap_or(0);
+            let w: usize = width.parse().unwrap_or(0).min(4096);
             if w > text.len() {
                 format!("{}{}", " ".repeat(w - text.len()), text)
             } else {

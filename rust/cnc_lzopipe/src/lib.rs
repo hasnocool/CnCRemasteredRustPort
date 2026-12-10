@@ -146,14 +146,20 @@ impl LzoPipe {
     /// Link this segment in front of `to` (`Pipe::Put_To`).
     pub fn put_to(&mut self, to: &mut LzoPipe) {
         unsafe {
-            generated::Pipe::put_to_shim((&mut self.raw as *mut generated::LZOPipe).cast::<generated::Pipe>(), &mut to.raw as *mut generated::LZOPipe as *mut generated::Pipe);
+            generated::Pipe::put_to_shim(
+                (&mut self.raw as *mut generated::LZOPipe).cast::<generated::Pipe>(),
+                &mut to.raw as *mut generated::LZOPipe as *mut generated::Pipe,
+            );
         }
     }
 
     /// Detach this segment from the chain.
     pub fn put_off(&mut self) {
         unsafe {
-            generated::Pipe::put_to_shim((&mut self.raw as *mut generated::LZOPipe).cast::<generated::Pipe>(), std::ptr::null_mut());
+            generated::Pipe::put_to_shim(
+                (&mut self.raw as *mut generated::LZOPipe).cast::<generated::Pipe>(),
+                std::ptr::null_mut(),
+            );
         }
     }
 
@@ -185,11 +191,7 @@ impl LzoPipe {
     /// bytes were emitted downstream.
     pub fn put(&mut self, source: &[u8]) -> i32 {
         unsafe {
-            generated::LZOPipe::Put_shim(
-                &mut self.raw,
-                source.as_ptr().cast(),
-                source.len() as i32,
-            )
+            generated::LZOPipe::Put_shim(&mut self.raw, source.as_ptr().cast(), source.len() as i32)
         }
     }
 

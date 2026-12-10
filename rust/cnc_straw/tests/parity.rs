@@ -42,7 +42,10 @@ fn get_from_same_target_twice_is_noop() {
     head.get_from(&mut tail);
     head.get_from(&mut tail); // second call with same target
     assert!(head.has_chain_to());
-    assert_eq!(head.chain_to() as *const u8, &tail as *const Straw as *const u8);
+    assert_eq!(
+        head.chain_to() as *const u8,
+        &tail as *const Straw as *const u8
+    );
 }
 
 /// Straw::Get_From relinking to a new target detaches the old downstream's ChainFrom.
@@ -55,13 +58,19 @@ fn get_from_relink_detaches_old_downstream_backlink() {
     let mut tail = Straw::new();
 
     head.get_from(&mut middle);
-    assert_eq!(middle.chain_from() as *const u8, &head as *const Straw as *const u8);
+    assert_eq!(
+        middle.chain_from() as *const u8,
+        &head as *const Straw as *const u8
+    );
 
     head.get_from(&mut tail);
     // Harness pins: old tail (middle) ChainFrom becomes NULL.
     assert!(middle.chain_from().is_null());
     // New tail (tail) ChainFrom points to head.
-    assert_eq!(tail.chain_from() as *const u8, &head as *const Straw as *const u8);
+    assert_eq!(
+        tail.chain_from() as *const u8,
+        &head as *const Straw as *const u8
+    );
 }
 
 /// Chained Get forwards to downstream; end-of-chain returns 0.
@@ -89,10 +98,16 @@ fn get_from_steals_target_from_existing_upstream() {
     let mut tail = Straw::new();
 
     head1.get_from(&mut tail);
-    assert_eq!(tail.chain_from() as *const u8, &head1 as *const Straw as *const u8);
+    assert_eq!(
+        tail.chain_from() as *const u8,
+        &head1 as *const Straw as *const u8
+    );
 
     head2.get_from(&mut tail);
     // tail's ChainFrom is now head2; head1 is detached.
-    assert_eq!(tail.chain_from() as *const u8, &head2 as *const Straw as *const u8);
+    assert_eq!(
+        tail.chain_from() as *const u8,
+        &head2 as *const Straw as *const u8
+    );
     assert!(!head1.has_chain_to());
 }

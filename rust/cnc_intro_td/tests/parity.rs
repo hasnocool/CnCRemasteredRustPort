@@ -18,8 +18,8 @@
 //! and `ScenPlayer = SCEN_PLAYER_GDI`; the Red Alert copy assigns only the first.
 
 use cnc_intro_td::{
-    choose_side, scen_player, set_scen_player, set_whom, whom, HOUSE_COUNT,
-    HOUSE_GOOD, HOUSE_NONE, SCEN_PLAYER_GDI, SCEN_PLAYER_NONE,
+    choose_side, scen_player, set_scen_player, set_whom, whom, HOUSE_COUNT, HOUSE_GOOD, HOUSE_NONE,
+    SCEN_PLAYER_GDI, SCEN_PLAYER_NONE,
 };
 
 /// The two globals are process-wide, so tests that read or write them cannot run
@@ -44,8 +44,10 @@ fn fresh() {
 /// assignment, so this constant is the behaviour.
 #[test]
 fn house_good_is_zero_not_the_red_alert_eight() {
-    assert_eq!(HOUSE_GOOD, 0,
-               "HOUSE_NONE is -1 and HOUSE_GOOD immediately follows it");
+    assert_eq!(
+        HOUSE_GOOD, 0,
+        "HOUSE_NONE is -1 and HOUSE_GOOD immediately follows it"
+    );
     assert_eq!(HOUSE_NONE, -1, "and HOUSE_NONE is the only negative value");
 }
 
@@ -58,8 +60,10 @@ fn the_tiberian_dawn_houses_type_is_the_shorter_enum() {
     assert_eq!(cnc_intro_td::HOUSE_JP, 3);
     assert_eq!(cnc_intro_td::HOUSE_MULTI1, 4);
     assert_eq!(cnc_intro_td::HOUSE_MULTI6, 9, "the last multi-player house");
-    assert_eq!(HOUSE_COUNT, 10,
-               "the array bound every house-indexed array uses: NONE(-1), GOOD(0) through MULTI6(9)");
+    assert_eq!(
+        HOUSE_COUNT, 10,
+        "the array bound every house-indexed array uses: NONE(-1), GOOD(0) through MULTI6(9)"
+    );
 }
 
 /// `SCEN_PLAYER_GDI` is 0, by the same walk: `SCEN_PLAYER_NONE` is `-1` and
@@ -90,8 +94,11 @@ fn choose_side_assigns_both_globals() {
     fresh();
     choose_side();
     assert_eq!(whom(), HOUSE_GOOD, "and this is HOUSE_GOOD == 0");
-    assert_eq!(scen_player(), SCEN_PLAYER_GDI,
-               "the Tiberian Dawn copy also picks the scenario slot");
+    assert_eq!(
+        scen_player(),
+        SCEN_PLAYER_GDI,
+        "the Tiberian Dawn copy also picks the scenario slot"
+    );
 }
 
 /// Calling it twice is idempotent: it overwrites, it does not accumulate.
@@ -102,7 +109,11 @@ fn choose_side_is_idempotent() {
     choose_side();
     let first = (whom(), scen_player());
     choose_side();
-    assert_eq!((whom(), scen_player()), first, "the second call left them alone");
+    assert_eq!(
+        (whom(), scen_player()),
+        first,
+        "the second call left them alone"
+    );
     assert_eq!(whom(), HOUSE_GOOD);
     assert_eq!(scen_player(), SCEN_PLAYER_GDI);
 }
@@ -117,8 +128,11 @@ fn both_globals_round_trip_every_value() {
         set_whom(house);
         assert_eq!(whom(), house, "house {:?} round-trips", house as i8);
     }
-    for slot in [SCEN_PLAYER_NONE, SCEN_PLAYER_GDI,
-                 cnc_intro_td::SCEN_PLAYER_NOD] {
+    for slot in [
+        SCEN_PLAYER_NONE,
+        SCEN_PLAYER_GDI,
+        cnc_intro_td::SCEN_PLAYER_NOD,
+    ] {
         set_scen_player(slot);
         assert_eq!(scen_player(), slot, "slot {:?} round-trips", slot as i8);
     }
@@ -126,8 +140,7 @@ fn both_globals_round_trip_every_value() {
     fresh();
     choose_side();
     assert_eq!(whom(), HOUSE_GOOD, "so `Whom` is where the game reads it");
-    assert_eq!(scen_player(), SCEN_PLAYER_GDI,
-               "and so is `ScenPlayer`");
+    assert_eq!(scen_player(), SCEN_PLAYER_GDI, "and so is `ScenPlayer`");
 }
 
 /// The module returns nothing and takes nothing, so the two globals are the whole
@@ -150,7 +163,9 @@ fn the_globals_are_the_whole_api_surface() {
 fn the_two_crates_constants_are_not_interchangeable() {
     // Red Alert's `cnc_intro` spells HOUSE_GOOD 8; Tiberian Dawn's spells it 0.
     // In *this* enum, 8 is past `HOUSE_COUNT`, so 8 is not a house at all.
-    assert!(HOUSE_GOOD < HOUSE_COUNT,
-            "the shipped HOUSE_GOOD is a valid house in this enum");
+    assert!(
+        HOUSE_GOOD < HOUSE_COUNT,
+        "the shipped HOUSE_GOOD is a valid house in this enum"
+    );
     assert_eq!(HOUSE_COUNT, 10, "and the enum has ten counted values");
 }

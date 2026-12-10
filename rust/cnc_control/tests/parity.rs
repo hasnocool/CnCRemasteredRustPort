@@ -7,8 +7,8 @@
 // `Draw_Me` notifies the peer before it consults its own repaint gate.
 
 use cnc_control::{
-    clear_stuck_on, peer_record, reset_peer_record, stuck_on_is_null, Control, Peer,
-    DEFAULT_FLAGS, KN_BUTTON, KN_NONE, LEFTPRESS, LEFTRELEASE, RIGHTPRESS,
+    clear_stuck_on, peer_record, reset_peer_record, stuck_on_is_null, Control, Peer, DEFAULT_FLAGS,
+    KN_BUTTON, KN_NONE, LEFTPRESS, LEFTRELEASE, RIGHTPRESS,
 };
 
 /// The peer recorder and `StuckOn` are process-global (the differential needs
@@ -77,8 +77,14 @@ fn the_copy_constructor_copies_the_region_the_id_and_the_peer() {
 #[test]
 fn get_id_answers_the_stored_id_including_zero() {
     let _serial = serial();
-    assert_eq!(Control::new(0, 0, 0, 1, 1, DEFAULT_FLAGS, false).get_id(), 0);
-    assert_eq!(Control::new(42, 0, 0, 1, 1, DEFAULT_FLAGS, false).get_id(), 42);
+    assert_eq!(
+        Control::new(0, 0, 0, 1, 1, DEFAULT_FLAGS, false).get_id(),
+        0
+    );
+    assert_eq!(
+        Control::new(42, 0, 0, 1, 1, DEFAULT_FLAGS, false).get_id(),
+        42
+    );
 }
 
 #[test]
@@ -108,7 +114,11 @@ fn action_with_flags_assigns_id_or_none_and_flags_the_repaint() {
     let mut control = Control::new(7, 0, 0, 1, 1, DEFAULT_FLAGS, false);
     let (ret, key) = control.action(LEFTPRESS, 0);
     assert!(ret, "the base Action returns true for any flag");
-    assert_eq!(key, KN_BUTTON as i32 | 7, "the pseudo-key is ID | KN_BUTTON");
+    assert_eq!(
+        key,
+        KN_BUTTON as i32 | 7,
+        "the pseudo-key is ID | KN_BUTTON"
+    );
     assert!(control.is_to_repaint());
 
     let mut zero = Control::new(0, 0, 0, 1, 1, DEFAULT_FLAGS, false);
@@ -130,7 +140,8 @@ fn action_notifies_the_peer_after_assigning_the_key() {
     assert_eq!(record.Calls, 1);
     assert_eq!(record.Flags[0], RIGHTPRESS);
     assert_eq!(
-        record.Key[0], KN_BUTTON as i32 | 7,
+        record.Key[0],
+        KN_BUTTON as i32 | 7,
         "Red Alert notifies the peer after the key is assigned"
     );
     assert_eq!(record.FromID[0], 7);

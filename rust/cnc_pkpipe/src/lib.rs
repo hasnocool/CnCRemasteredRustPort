@@ -210,11 +210,7 @@ impl PKPipe {
     /// blowfish-crypted payload.
     pub fn put(&mut self, source: &[u8]) -> i32 {
         unsafe {
-            generated::PKPipe::Put_shim(
-                &mut self.raw,
-                source.as_ptr().cast(),
-                source.len() as i32,
-            )
+            generated::PKPipe::Put_shim(&mut self.raw, source.as_ptr().cast(), source.len() as i32)
         }
     }
 }

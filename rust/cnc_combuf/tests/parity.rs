@@ -60,7 +60,15 @@ fn init_and_init_send_queue_clear() {
     q.init_send_queue();
     assert_eq!((q.num_send(), q.num_receive()), (0, 1));
     q.init();
-    assert_eq!((q.num_send(), q.num_receive(), q.send_total(), q.receive_total()), (0, 0, 0, 0));
+    assert_eq!(
+        (
+            q.num_send(),
+            q.num_receive(),
+            q.send_total(),
+            q.receive_total()
+        ),
+        (0, 0, 0, 0)
+    );
     let mut buf = [0u8; 8];
     assert_eq!(q.unqueue_send(0, &mut buf, None).0, 0);
     assert_eq!(q.unqueue_receive(0, &mut buf, None).0, 0);

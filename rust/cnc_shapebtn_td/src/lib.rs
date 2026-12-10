@@ -447,10 +447,7 @@ pub unsafe extern "C" fn cnc_shapebtn_td_get_on(button: *mut ShapeButton) -> i32
 /// # Safety
 /// `button` must be a live pointer from `cnc_shapebtn_td_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_shapebtn_td_set_reflect(
-    button: *mut ShapeButton,
-    reflect: i32,
-) {
+pub unsafe extern "C" fn cnc_shapebtn_td_set_reflect(button: *mut ShapeButton, reflect: i32) {
     if !button.is_null() {
         (*button).set_reflect_button_state(reflect != 0);
     }

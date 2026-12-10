@@ -13,7 +13,12 @@
 //! The translation is `src/generated.rs`; `generated/cdata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -79,11 +84,7 @@ pub fn one_time() {
 ///
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
-pub unsafe fn create_and_place(
-    type_: TemplateType,
-    cell: i16,
-    house: HousesType,
-) -> bool {
+pub unsafe fn create_and_place(type_: TemplateType, cell: i16, house: HousesType) -> bool {
     init();
     generated::TemplateTypeClass::Create_And_Place(as_reference(type_), cell, house)
 }
@@ -92,10 +93,7 @@ pub unsafe fn create_and_place(
 ///
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
-pub unsafe fn create_one_of(
-    type_: TemplateType,
-    house: *mut HouseClass,
-) -> *mut ObjectClass {
+pub unsafe fn create_one_of(type_: TemplateType, house: *mut HouseClass) -> *mut ObjectClass {
     init();
     generated::TemplateTypeClass::Create_One_Of(as_reference(type_), house)
 }
@@ -117,8 +115,7 @@ pub unsafe fn construct_fresh(
 ) -> *mut TemplateTypeClass {
     let mut value: TemplateTypeClass = std::mem::zeroed();
     generated::TemplateTypeClass::construct(
-        &mut value, type_, theater, ininame, fullname, land, width, height,
-        altland, alticons,
+        &mut value, type_, theater, ininame, fullname, land, width, height, altland, alticons,
     );
     Box::into_raw(Box::new(value))
 }
@@ -192,7 +189,11 @@ pub fn create_type(index: usize) -> i32 {
     init();
     unsafe {
         let values = generated::CdataTdCreateType_8_get();
-        if index < values.len() { values[index] } else { -1 }
+        if index < values.len() {
+            values[index]
+        } else {
+            -1
+        }
     }
 }
 
@@ -201,7 +202,11 @@ pub fn create_cell(index: usize) -> i32 {
     init();
     unsafe {
         let values = generated::CdataTdCreateCell_9_get();
-        if index < values.len() { values[index] } else { 0 }
+        if index < values.len() {
+            values[index]
+        } else {
+            0
+        }
     }
 }
 
@@ -223,8 +228,9 @@ pub unsafe extern "C" fn cnc_cdata_td_construct(
     altland: LandType,
     alticons: *const c_char,
 ) -> *mut TemplateTypeClass {
-    construct_fresh(type_, theater, ininame, fullname, land, width, height,
-                    altland, alticons)
+    construct_fresh(
+        type_, theater, ininame, fullname, land, width, height, altland, alticons,
+    )
 }
 
 /// # Safety
@@ -237,18 +243,14 @@ pub unsafe extern "C" fn cnc_cdata_td_destroy(type_: *mut TemplateTypeClass) {
 /// # Safety
 /// `type_` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_td_name(
-    type_: *const TemplateTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_cdata_td_name(type_: *const TemplateTypeClass) -> *const c_char {
     name(type_)
 }
 
 /// # Safety
 /// `type_` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_td_alt_icons(
-    type_: *const TemplateTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_cdata_td_alt_icons(type_: *const TemplateTypeClass) -> *const c_char {
     alt_icons(type_)
 }
 
@@ -287,9 +289,7 @@ pub unsafe extern "C" fn cnc_cdata_td_from_name(name: *const c_char) -> i32 {
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_td_occupy_list(
-    type_: TemplateType,
-) -> *const i16 {
+pub unsafe extern "C" fn cnc_cdata_td_occupy_list(type_: TemplateType) -> *const i16 {
     occupy_list(type_)
 }
 

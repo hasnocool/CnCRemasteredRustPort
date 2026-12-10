@@ -150,7 +150,16 @@ fn add_item_copies_and_appends() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 3, text(b"abc\0"), 8, 0, 1, 2, 50, 60,
+        5,
+        3,
+        3,
+        text(b"abc\0"),
+        8,
+        0,
+        1,
+        2,
+        50,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -170,7 +179,16 @@ fn set_selected_index_is_the_shipped_body() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 4, text(b"x\0"), 16, 0, 0, 0, 40, 40,
+        5,
+        3,
+        4,
+        text(b"x\0"),
+        16,
+        0,
+        0,
+        0,
+        40,
+        40,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -195,7 +213,16 @@ fn set_selected_index_text_matches_case_insensitively() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 5, text(b"x\0"), 16, 0, 0, 0, 40, 40,
+        5,
+        3,
+        5,
+        text(b"x\0"),
+        16,
+        0,
+        0,
+        0,
+        40,
+        40,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -213,7 +240,16 @@ fn the_button_peer_expands_and_collapses_with_the_id_key() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 7, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        7,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -222,8 +258,16 @@ fn the_button_peer_expands_and_collapses_with_the_id_key() {
     assert_eq!(drop.list_x(), 10, "Expanded list takes X");
     assert_eq!(drop.list_y(), 20 + 18, "Expanded list takes Y+9*RESFACTOR");
     assert_eq!(drop.list_width(), 100, "Expanded list takes Width");
-    assert_eq!(drop.list_height_field(), 60, "Expanded list takes ListHeight");
-    assert_eq!(drop.link_flags(), 2 | 4 | 64 | 256, "list spliced after drop");
+    assert_eq!(
+        drop.list_height_field(),
+        60,
+        "Expanded list takes ListHeight"
+    );
+    assert_eq!(
+        drop.link_flags(),
+        2 | 4 | 64 | 256,
+        "list spliced after drop"
+    );
 
     let (_, key) = drop.peer_to_peer(LEFTRELEASE, 0, 1);
     assert_eq!(key, 7 | 0x8000, "collapse answers ID|KN_BUTTON");
@@ -237,7 +281,16 @@ fn the_list_peer_copies_the_current_item_and_answers_the_key() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 9, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        9,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -256,7 +309,16 @@ fn clear_focus_and_zap_collapse_and_clear_the_links() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 7, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        7,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -276,7 +338,16 @@ fn set_position_keeps_the_list_origin() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 7, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        7,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -294,7 +365,16 @@ fn the_copy_constructor_copies_shallowly_and_rebinds_peers() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut src = new_drop(
-        5, 3, 11, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        11,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -324,20 +404,41 @@ fn the_assignment_copies_the_state_and_rebinds_peers() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut src = new_drop(
-        5, 3, 12, text(b"src\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        12,
+        text(b"src\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
     src.add_item(text(b"item\0"));
     src.set_selected_index(0);
     let mut dst = new_drop(
-        5, 3, 1, text(b"dst\0"), 16, 0, 0, 0, 10, 10,
+        5,
+        3,
+        1,
+        text(b"dst\0"),
+        16,
+        0,
+        0,
+        0,
+        10,
+        10,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
     dst.assign_from(&src);
     assert_eq!(dst.id(), 12);
-    assert_eq!((dst.x(), dst.y(), dst.width(), dst.height()), (10, 20, 100, 6));
+    assert_eq!(
+        (dst.x(), dst.y(), dst.width(), dst.height()),
+        (10, 20, 100, 6)
+    );
     assert_eq!(cstr(dst.text()), "item");
     assert_eq!(dst.list_count(), 1);
     assert_eq!(dst.peer_flags(), 3, "peers rebound to the destination");
@@ -349,7 +450,16 @@ fn a_too_long_list_installs_the_scroll_bar() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 2, text(b"x\0"), 16, 0, 10, 20, 100, 8,
+        5,
+        3,
+        2,
+        text(b"x\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        8,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -368,7 +478,16 @@ fn the_add_verbs_splice_the_intrusive_list() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 7, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        7,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
@@ -378,18 +497,34 @@ fn the_add_verbs_splice_the_intrusive_list() {
     // the drop.
     drop.add(&mut node);
     assert_eq!(node.flags(&drop), 6, "node after the drop");
-    assert_eq!(drop.link_flags(), 16 | 64 | 128, "drop followed by its button");
+    assert_eq!(
+        drop.link_flags(),
+        16 | 64 | 128,
+        "drop followed by its button"
+    );
     drop.remove();
     assert_eq!(drop.link_flags(), 1 | 2 | 64 | 128, "unlinked");
 
     drop.add_tail(&mut node);
     assert_eq!(node.flags(&drop), 2, "the button is the node's next");
-    assert_eq!(drop.link_flags(), 1 | 32 | 64 | 128, "drop tail after the chain");
+    assert_eq!(
+        drop.link_flags(),
+        1 | 32 | 64 | 128,
+        "drop tail after the chain"
+    );
     drop.remove();
 
     drop.add_head(&mut node);
-    assert_eq!(node.flags(&drop), 1, "the node keeps a null Next; its Prev is the button");
-    assert_eq!(drop.link_flags(), 16 | 2 | 64 | 128, "drop heads the button");
+    assert_eq!(
+        node.flags(&drop),
+        1,
+        "the node keeps a null Next; its Prev is the button"
+    );
+    assert_eq!(
+        drop.link_flags(),
+        16 | 2 | 64 | 128,
+        "drop heads the button"
+    );
     drop.remove();
 }
 
@@ -397,7 +532,16 @@ fn the_add_verbs_splice_the_intrusive_list() {
 fn null_shapes_leave_the_gadgets_at_zero_size() {
     let _serial = serial();
     let drop = new_drop(
-        5, 3, 7, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        7,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         std::ptr::null(),
         std::ptr::null(),
     );
@@ -412,7 +556,16 @@ fn the_pseudo_key_is_the_id_or_the_button_bit() {
     let up = Shape::new(9, 5);
     let down = Shape::new(11, 7);
     let mut drop = new_drop(
-        5, 3, 300, text(b"abc\0"), 16, 0, 10, 20, 100, 60,
+        5,
+        3,
+        300,
+        text(b"abc\0"),
+        16,
+        0,
+        10,
+        20,
+        100,
+        60,
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );

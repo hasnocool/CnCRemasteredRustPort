@@ -1,12 +1,41 @@
-use std::os::raw::c_char;
 use cnc_techno_td::*;
+use std::os::raw::c_char;
 
 fn make_type() -> TechnoType {
     TechnoType::new(
-        777, c"TEST".as_ptr(), 3, 9000, true, false, true, false, false, true,
-        false, true, true, false, false, false, false, true, true, true, false,
-        12, 350, 20, 7, 600, 2, 99, 25, 5,
-        1 as WeaponType, WeaponType_WEAPON_NONE, ArmorType_ARMOR_ALUMINUM,
+        777,
+        c"TEST".as_ptr(),
+        3,
+        9000,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        12,
+        350,
+        20,
+        7,
+        600,
+        2,
+        99,
+        25,
+        5,
+        1 as WeaponType,
+        WeaponType_WEAPON_NONE,
+        ArmorType_ARMOR_ALUMINUM,
     )
 }
 
@@ -47,17 +76,49 @@ fn type_ctor_fields_and_costs() {
     assert_eq!(unsafe { TechnoTypeClass::Repair_Step(raw) }, 0);
     assert_eq!(unsafe { TechnoTypeClass::Get_Ownable(raw) }, 5);
     assert_eq!(unsafe { TechnoTypeClass::Max_Passengers(raw) }, 0);
-    assert_eq!(unsafe { TechnoTypeClass::Time_To_Build(raw, HousesType_HOUSE_GOOD) }, 2400);
+    assert_eq!(
+        unsafe { TechnoTypeClass::Time_To_Build(raw, HousesType_HOUSE_GOOD) },
+        2400
+    );
     assert!(unsafe { TechnoTypeClass::Get_Cameo_Data(raw) }.is_null());
     assert_eq!(unsafe { TechnoTypeClass::Legal_Placement(raw, -1) }, 0);
 }
 
 fn transporter_passengers() {
     let ty = TechnoType::new(
-        778, c"TR".as_ptr(), 1, 0, false, false, false, true, false, false,
-        false, false, false, false, false, false, false, false, false, false,
-        false, 0, 100, 0, 0, 100, 0, 0, 0, 0,
-        WeaponType_WEAPON_NONE, WeaponType_WEAPON_NONE, ArmorType_ARMOR_NONE,
+        778,
+        c"TR".as_ptr(),
+        1,
+        0,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        0,
+        100,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        WeaponType_WEAPON_NONE,
+        WeaponType_WEAPON_NONE,
+        ArmorType_ARMOR_NONE,
     );
     assert_eq!(unsafe { TechnoTypeClass::Max_Passengers(&ty.raw) }, 5);
     assert_eq!(ty.raw.Risk, 0);
@@ -85,7 +146,10 @@ fn techno_ctor_defaults_and_queries() {
     assert_eq!(unsafe { TechnoClass::Tiberium_Load(raw) }, 0);
     assert_eq!(unsafe { TechnoClass::Pip_Count(raw) }, 0);
     assert_eq!(unsafe { TechnoClass::Fire_Direction(raw) }, DirType_DIR_N);
-    assert_eq!(unsafe { FacingClass::Current(&raw.PrimaryFacing) }, DirType_DIR_N);
+    assert_eq!(
+        unsafe { FacingClass::Current(&raw.PrimaryFacing) },
+        DirType_DIR_N
+    );
     let _ = ty;
 }
 
@@ -112,8 +176,14 @@ fn cloak_and_discovery() {
         TechnoClass::Set_Discovered_By_Player(&mut techno.raw, other);
         assert_eq!(techno.raw.IsDiscoveredByPlayerMask, 4);
         assert!(TechnoClass::Is_Discovered_By_Player(&techno.raw, other));
-        assert!(!TechnoClass::Is_Discovered_By_Player(&techno.raw, std::ptr::null_mut()));
-        assert!(TechnoClass::Is_Owned_By_Player(&techno.raw, std::ptr::null_mut()));
+        assert!(!TechnoClass::Is_Discovered_By_Player(
+            &techno.raw,
+            std::ptr::null_mut()
+        ));
+        assert!(TechnoClass::Is_Owned_By_Player(
+            &techno.raw,
+            std::ptr::null_mut()
+        ));
         TechnoClass::Clear_Discovered_By_Players(&mut techno.raw);
         assert_eq!(techno.raw.IsDiscoveredByPlayerMask, 0);
         TechnoClass::Set_Discovered_By_Player(&mut techno.raw, player);

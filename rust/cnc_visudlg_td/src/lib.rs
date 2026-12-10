@@ -163,7 +163,10 @@ pub struct VisuDlgEvent {
     pub v: [i32; 14],
 }
 
-const EVENT_ZERO: VisuDlgEvent = VisuDlgEvent { kind: 0, v: [0; 14] };
+const EVENT_ZERO: VisuDlgEvent = VisuDlgEvent {
+    kind: 0,
+    v: [0; 14],
+};
 
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -197,7 +200,9 @@ static mut SEEN_BUFF: GraphicViewPortClass = GraphicViewPortClass {
     Height: 200,
 };
 
-static mut ALL_SURFACES: SurfaceMonitorClass = SurfaceMonitorClass { SurfacesRestored: 0 };
+static mut ALL_SURFACES: SurfaceMonitorClass = SurfaceMonitorClass {
+    SurfacesRestored: 0,
+};
 
 static mut GAME_TO_PLAY: GameType = 0;
 
@@ -378,13 +383,7 @@ pub unsafe fn rec_slider_create(id: i32, x: i32, y: i32, w: i32, h: i32, belong:
     put(index, 5, belong);
 }
 
-pub unsafe fn rec_slider_shape(
-    id: i32,
-    plus_x: i32,
-    plus_y: i32,
-    minus_x: i32,
-    minus_y: i32,
-) {
+pub unsafe fn rec_slider_shape(id: i32, plus_x: i32, plus_y: i32, minus_x: i32, minus_y: i32) {
     let index = begin(EVENT_SLIDER_SHAPE);
     put(index, 0, id);
     put(index, 1, plus_x);

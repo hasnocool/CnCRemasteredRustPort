@@ -8,12 +8,10 @@
 // the base constructor's own base, which is outside this unit's closure.
 
 use cnc_turret::{
-    base_record, base_reset, Turret, TurretClass, DriveClass,
-    HousesType_HOUSE_COUNT, HousesType_HOUSE_MULTI8, HousesType_HOUSE_NONE,
-    HousesType_HOUSE_SPAIN, HousesType_HOUSE_USSR,
-    UnitType_UNIT_ANT3, UnitType_UNIT_COUNT, UnitType_UNIT_HTANK,
-    UnitType_UNIT_MTANK, UnitType_UNIT_NONE, UnitType_UNIT_PHASE,
-    UnitType_UNIT_RA_COUNT, UnitType_UNIT_TRUCK,
+    base_record, base_reset, DriveClass, HousesType_HOUSE_COUNT, HousesType_HOUSE_MULTI8,
+    HousesType_HOUSE_NONE, HousesType_HOUSE_SPAIN, HousesType_HOUSE_USSR, Turret, TurretClass,
+    UnitType_UNIT_ANT3, UnitType_UNIT_COUNT, UnitType_UNIT_HTANK, UnitType_UNIT_MTANK,
+    UnitType_UNIT_NONE, UnitType_UNIT_PHASE, UnitType_UNIT_RA_COUNT, UnitType_UNIT_TRUCK,
 };
 
 /// The forward recorder is process-global (the differential needs that), so
@@ -91,7 +89,10 @@ fn the_default_constructor_leaves_the_base_zeroed_and_forwards_nothing() {
     assert_eq!(turret.track_index(), 0);
 
     let record = base_record();
-    assert_eq!(record.Calls, 0, "the empty default constructor forwards nothing");
+    assert_eq!(
+        record.Calls, 0,
+        "the empty default constructor forwards nothing"
+    );
     assert_eq!(record.LastClassId, -1);
     assert_eq!(record.LastHouse, -1);
 }
@@ -115,7 +116,11 @@ fn every_construction_forwards_exactly_once() {
     let _serial = serial();
     base_reset();
 
-    for classid in [UnitType_UNIT_HTANK, UnitType_UNIT_TRUCK, UnitType_UNIT_PHASE] {
+    for classid in [
+        UnitType_UNIT_HTANK,
+        UnitType_UNIT_TRUCK,
+        UnitType_UNIT_PHASE,
+    ] {
         for house in [HousesType_HOUSE_SPAIN, HousesType_HOUSE_MULTI8] {
             let _ = Turret::new(classid, house);
         }

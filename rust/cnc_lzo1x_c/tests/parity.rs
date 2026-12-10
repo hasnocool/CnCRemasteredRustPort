@@ -36,7 +36,10 @@ fn round_trips() {
 #[test]
 fn dictionary_is_the_right_size() {
     assert_eq!(cnc_lzo1x_c::new_dict().len(), cnc_lzo1x_c::MEM_COMPRESS);
-    assert_eq!(cnc_lzo1x_c::MEM_COMPRESS, 16384 * std::mem::size_of::<*const u8>());
+    assert_eq!(
+        cnc_lzo1x_c::MEM_COMPRESS,
+        16384 * std::mem::size_of::<*const u8>()
+    );
 }
 
 #[test]
@@ -51,7 +54,10 @@ fn c_abi_matches_safe_api() {
     let mut out_len: u32 = 0;
     let rc2 = unsafe {
         cnc_lzo1x_c::cnc_lzo1x_c_compress(
-            data.as_ptr(), data.len() as u32, comp2.as_mut_ptr(), &mut out_len,
+            data.as_ptr(),
+            data.len() as u32,
+            comp2.as_mut_ptr(),
+            &mut out_len,
             dict2.as_mut_ptr() as *mut std::ffi::c_void,
         )
     };

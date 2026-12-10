@@ -35,7 +35,10 @@ fn a_file_over_a_buffer_reads_back_its_bytes() {
         assert!(!f.is_open(), "the read's transient open is closed again");
     }
     // The buffer is untouched, because the object does not own it.
-    assert!(backing.iter().enumerate().all(|(i, b)| *b == (i as u8).wrapping_mul(5)));
+    assert!(backing
+        .iter()
+        .enumerate()
+        .all(|(i, b)| *b == (i as u8).wrapping_mul(5)));
 }
 
 /// With the file held open, consecutive reads advance and the second one finds
@@ -67,8 +70,11 @@ fn a_read_stops_at_the_files_length_not_the_buffers() {
     // A read on a closed file opens it *and then closes it again*, and `Open`
     // resets the position to zero -- so the next transient read starts from
     // the beginning rather than finding nothing. Pinned as shipped.
-    assert_eq!(f.read(&mut out), 40,
-        "a transient read re-opens, which resets the position to zero");
+    assert_eq!(
+        f.read(&mut out),
+        40,
+        "a transient read re-opens, which resets the position to zero"
+    );
 }
 
 /// Opening for writing resets the file's length to zero, which is the only
@@ -98,7 +104,11 @@ fn a_write_grows_the_file_but_not_the_buffer() {
         assert_eq!(&backing[..5], b"hello");
         // A write that overruns the buffer is truncated to the room left.
         let long = [0x5Au8; 24];
-        assert_eq!(f.write(&long), 11, "the write is truncated to the room left");
+        assert_eq!(
+            f.write(&long),
+            11,
+            "the write is truncated to the room left"
+        );
         assert_eq!(f.size(), 16, "and the file is capped at the buffer's size");
         assert_eq!(&backing[5..], &long[..11]);
     }
@@ -112,7 +122,11 @@ fn seek_clamps_to_the_buffer() {
         let mut f = RamFile::new(Some(&mut backing));
         // `Seek` is a no-op until the file is open: the shipped code returns
         // the offset unchanged otherwise.
-        assert_eq!(f.seek(10, SEEK_SET), 0, "a seek on a closed file does nothing");
+        assert_eq!(
+            f.seek(10, SEEK_SET),
+            0,
+            "a seek on a closed file does nothing"
+        );
         assert!(f.open(READ));
         // Absolute.
         assert_eq!(f.seek(10, SEEK_SET), 10);
@@ -213,14 +227,19 @@ fn a_wrapper_owned_buffer_outlives_the_call() {
 fn a_ram_file_has_no_name() {
     let mut backing = [0u8; 8];
     let f = RamFile::new(Some(&mut backing));
-    assert_eq!(f.file_name(), "UNKNOWN",
-        "the shipped class hard-codes UNKNOWN, and so does the translation");
+    assert_eq!(
+        f.file_name(),
+        "UNKNOWN",
+        "the shipped class hard-codes UNKNOWN, and so does the translation"
+    );
     let mut g = RamFile::new(Some(&mut backing));
     // The shipped filename form discards its argument and delegates to the
     // access form -- so it succeeds, and there is no file to open because
     // there is no filename to honour.
-    assert!(g.open_named("/tmp/anything", READ),
-        "the filename form ignores its argument and delegates");
+    assert!(
+        g.open_named("/tmp/anything", READ),
+        "the filename form ignores its argument and delegates"
+    );
 }
 
 /// Reads and writes interleave against the same buffer, the way a real consumer

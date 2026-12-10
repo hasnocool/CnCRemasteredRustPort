@@ -9,15 +9,13 @@
 // ordering.
 
 use cnc_mission::{
-    control, control_reset, is_recruitable, ini_reset, ini_set, Mission, RTTI_COUNT,
-    RTTI_INFANTRY, RTTI_NONE, RTTI_UNIT, RTTI_VESSEL, TICKS_PER_MINUTE,
-    TICKS_PER_SECOND, MISSION_AMBUSH, MISSION_ATTACK, MISSION_CAPTURE,
-    MISSION_CONSTRUCTION, MISSION_COUNT, MISSION_DECONSTRUCTION, MISSION_ENTER,
-    MISSION_FIRST, MISSION_GUARD, MISSION_GUARD_AREA, MISSION_HARMLESS,
-    MISSION_HARVEST, MISSION_HUNT, MISSION_MISSILE, MISSION_MOVE, MISSION_NONE,
-    MISSION_QMOVE, MISSION_REPAIR, MISSION_RESCUE, MISSION_RETREAT,
-    MISSION_RETURN, MISSION_SABOTAGE, MISSION_SLEEP, MISSION_STICKY,
-    MISSION_STOP, MISSION_UNLOAD,
+    control, control_reset, ini_reset, ini_set, is_recruitable, Mission, MISSION_AMBUSH,
+    MISSION_ATTACK, MISSION_CAPTURE, MISSION_CONSTRUCTION, MISSION_COUNT, MISSION_DECONSTRUCTION,
+    MISSION_ENTER, MISSION_FIRST, MISSION_GUARD, MISSION_GUARD_AREA, MISSION_HARMLESS,
+    MISSION_HARVEST, MISSION_HUNT, MISSION_MISSILE, MISSION_MOVE, MISSION_NONE, MISSION_QMOVE,
+    MISSION_REPAIR, MISSION_RESCUE, MISSION_RETREAT, MISSION_RETURN, MISSION_SABOTAGE,
+    MISSION_SLEEP, MISSION_STICKY, MISSION_STOP, MISSION_UNLOAD, RTTI_COUNT, RTTI_INFANTRY,
+    RTTI_NONE, RTTI_UNIT, RTTI_VESSEL, TICKS_PER_MINUTE, TICKS_PER_SECOND,
 };
 
 /// The frame clock and the control table are process-global (the differential
@@ -345,10 +343,7 @@ fn read_ini_reads_the_present_section_and_falls_back_to_rate() {
     let mut absent: cnc_mission::CCINIClass = unsafe { std::mem::zeroed() };
     assert_eq!(
         unsafe {
-            cnc_mission::MissionControlClass::Read_INI(
-                &raw mut *control(0),
-                &raw mut absent,
-            )
+            cnc_mission::MissionControlClass::Read_INI(&raw mut *control(0), &raw mut absent)
         },
         false
     );
@@ -364,9 +359,8 @@ fn read_ini_reads_the_present_section_and_falls_back_to_rate() {
     ini_set("Guard", "Rate", ".020");
 
     let mut ini: cnc_mission::CCINIClass = unsafe { std::mem::zeroed() };
-    let read = unsafe {
-        cnc_mission::MissionControlClass::Read_INI(&raw mut *control(0), &raw mut ini)
-    };
+    let read =
+        unsafe { cnc_mission::MissionControlClass::Read_INI(&raw mut *control(0), &raw mut ini) };
     assert!(read);
     {
         let entry = control(0);
@@ -385,9 +379,8 @@ fn read_ini_reads_the_present_section_and_falls_back_to_rate() {
     ini_reset();
     ini_set("Guard", "Rate", ".020");
     ini_set("Guard", "AARate", ".040");
-    let read = unsafe {
-        cnc_mission::MissionControlClass::Read_INI(&raw mut *control(0), &raw mut ini)
-    };
+    let read =
+        unsafe { cnc_mission::MissionControlClass::Read_INI(&raw mut *control(0), &raw mut ini) };
     assert!(read);
     assert_eq!(control(0).AARate.Raw, 40 * 65536 / 1000);
     control_reset(0);

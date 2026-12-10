@@ -105,10 +105,16 @@ fn write_only_writes_a_missing_file_and_never_touches_the_flag() {
     std::fs::write(existing, vec![0xAA; 16]).unwrap();
     unsafe { cnc_interpal_td_set_changed(1) };
     write_interpolation_palette(&cstr(existing));
-    assert!(interpolation_palette_changed(), "the write path never touches the flag");
+    assert!(
+        interpolation_palette_changed(),
+        "the write path never touches the flag"
+    );
     let bytes = std::fs::read(existing).unwrap();
     assert_eq!(16, bytes.len());
-    assert!(bytes.iter().all(|&b| b == 0xAA), "the existing file is untouched");
+    assert!(
+        bytes.iter().all(|&b| b == 0xAA),
+        "the existing file is untouched"
+    );
 
     // A table the crate writes is readable on the C++ side of the
     // differential: `:120-123` writes the whole `256*256` through the stub.
@@ -128,8 +134,10 @@ fn write_only_writes_a_missing_file_and_never_touches_the_flag() {
     let bytes = std::fs::read(fresh).unwrap();
     assert_eq!(256 * 256, bytes.len(), "the write is the whole table");
     for i in 0..SIZE_OF_PALETTE {
-        assert!(bytes[i * 256..(i + 1) * 256].iter().all(|&b| b == i as u8),
-                "row {i} is the table's row");
+        assert!(
+            bytes[i * 256..(i + 1) * 256].iter().all(|&b| b == i as u8),
+            "row {i} is the table's row"
+        );
     }
 }
 
@@ -157,7 +165,7 @@ fn increase_palette_luminance_is_the_shipped_channel_arithmetic() {
     let mut palette = [0u8; PALETTE_BYTES];
     palette[0] = 200; // red   entry 0
     palette[1] = 100; // green entry 0
-    palette[2] = 50;  // blue  entry 0
+    palette[2] = 50; // blue  entry 0
     increase_palette_luminance(&mut palette, 50, 50, 50, 255);
     assert_eq!(255, palette[0] as u32, "300 clamps at cap 255");
     assert_eq!(150, palette[1] as u32, "green 100 at +50% is 150");

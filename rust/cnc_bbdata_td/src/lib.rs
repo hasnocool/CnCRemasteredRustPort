@@ -11,7 +11,12 @@
 //! The translation is `src/generated.rs`; `generated/bbdata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -230,9 +235,7 @@ pub unsafe extern "C" fn cnc_bbdata_td_destroy(bullet: *mut BulletTypeClass) {
 /// # Safety
 /// `bullet` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bbdata_td_name(
-    bullet: *const BulletTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_bbdata_td_name(bullet: *const BulletTypeClass) -> *const c_char {
     name(bullet)
 }
 
@@ -255,9 +258,7 @@ pub unsafe extern "C" fn cnc_bbdata_td_snapshot(
 /// # Safety
 /// `bullet` must be a valid `BulletType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bbdata_td_as_reference(
-    bullet: BulletType,
-) -> *const BulletTypeClass {
+pub unsafe extern "C" fn cnc_bbdata_td_as_reference(bullet: BulletType) -> *const BulletTypeClass {
     as_reference(bullet)
 }
 

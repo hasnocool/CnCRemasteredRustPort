@@ -30,11 +30,19 @@ use cnc_coord::*;
 fn the_shipped_asm_is_a_zero_extended_sixteen_bit_answer() {
     // 64 * 128 = 0x2000; the shift gives 0x4000; the two byte moves pick
     // (0x4000 >> 8) & 0xff for the low byte and zero for the high one.
-    assert_eq!(calcx(64, 128), 64, "not 128: the multiply, shift and byte moves");
+    assert_eq!(
+        calcx(64, 128),
+        64,
+        "not 128: the multiply, shift and byte moves"
+    );
     assert_eq!(calcy(64, 128), -64, "and calcy is it negated");
 
     // The zero extension, which is the whole point.
-    assert_eq!(calcx(-32768, -128), 32768, "zero extended, not sign extended");
+    assert_eq!(
+        calcx(-32768, -128),
+        32768,
+        "zero extended, not sign extended"
+    );
     assert_eq!(calcy(-32768, -128), -32768, "the negate is 32-bit");
     assert_eq!(calcx(-32768, 1), 65280, "and again in another quadrant");
     assert_eq!(calcy(-32768, 1), -65280);
@@ -63,10 +71,17 @@ fn calcy_is_calcx_negated() {
     // trailing `neg eax`, and the negate is 32-bit — so it answers the same
     // magnitude in the opposite sign, including when the magnitude is at the
     // top of the zero-extended range.
-    for p in [-32768i16, -32767, -1000, -7, -1, 0, 1, 7, 1000, 32766, 32767] {
+    for p in [
+        -32768i16, -32767, -1000, -7, -1, 0, 1, 7, 1000, 32766, 32767,
+    ] {
         for d in [-32768i16, -12345, -1, 0, 1, 12345, 32767] {
-            assert_eq!(calcy(p, d), -calcx(p, d),
-                       "calcy({}, {}) should be calcx negated", p, d);
+            assert_eq!(
+                calcy(p, d),
+                -calcx(p, d),
+                "calcy({}, {}) should be calcx negated",
+                p,
+                d
+            );
         }
     }
 }
@@ -77,9 +92,13 @@ fn the_answer_is_zero_extended_never_negative_from_calcx() {
     for p in [-32768i16, -16384, -1, 0, 1, 16384, 32767] {
         for d in [-32768i16, -16384, -1, 0, 1, 16384, 32767] {
             let x = calcx(p, d);
-            assert!((0..=65535).contains(&x),
-                    "calcx({}, {}) = {} is outside the zero-extended range",
-                    p, d, x);
+            assert!(
+                (0..=65535).contains(&x),
+                "calcx({}, {}) = {} is outside the zero-extended range",
+                p,
+                d,
+                x
+            );
         }
     }
 }
@@ -127,7 +146,11 @@ fn the_lepton_subcomponents_are_the_two_bytes_of_each_component() {
     // the unit rests on.
     assert_eq!(cell_to_lepton(1), 256);
     assert_eq!(lepton_to_cell(256), 1);
-    assert_eq!(lepton_to_cell(255), 0, "256 leptons in a cell, so 255 is none");
+    assert_eq!(
+        lepton_to_cell(255),
+        0,
+        "256 leptons in a cell, so 255 is none"
+    );
     assert_eq!(lepton_to_cell(511), 1);
 }
 
@@ -202,8 +225,14 @@ fn the_compass_facings_on_the_axes() {
     assert_eq!(direction(coord(0, 0), coord(0, 10)) as i32, DIR_S as i32);
     assert_eq!(direction(coord(0, 0), coord(10, 0)) as i32, DIR_E as i32);
     // A negative offset in 16 bits is the shipped wrap: -10 as a `u16`.
-    assert_eq!(direction(coord(0, 0), coord(0, u16::MAX - 9)) as i32, DIR_N as i32);
-    assert_eq!(direction(coord(0, 0), coord(u16::MAX - 9, 0)) as i32, DIR_W as i32);
+    assert_eq!(
+        direction(coord(0, 0), coord(0, u16::MAX - 9)) as i32,
+        DIR_N as i32
+    );
+    assert_eq!(
+        direction(coord(0, 0), coord(u16::MAX - 9, 0)) as i32,
+        DIR_W as i32
+    );
 }
 
 /// The diagonals, and the rounding around them.
@@ -214,10 +243,18 @@ fn the_compass_facings_on_the_axes() {
 #[test]
 fn the_diagonals_and_their_rounding() {
     assert_eq!(direction(coord(0, 0), coord(10, 10)) as i32, DIR_SE as i32);
-    assert_eq!(direction(coord(0, 0), coord(u16::MAX - 9, 10)) as i32, DIR_SW as i32);
-    assert_eq!(direction(coord(0, 0), coord(10, u16::MAX - 9)) as i32, DIR_NE as i32);
-    assert_eq!(direction(coord(0, 0), coord(u16::MAX - 9, u16::MAX - 9)) as i32,
-               DIR_NW as i32);
+    assert_eq!(
+        direction(coord(0, 0), coord(u16::MAX - 9, 10)) as i32,
+        DIR_SW as i32
+    );
+    assert_eq!(
+        direction(coord(0, 0), coord(10, u16::MAX - 9)) as i32,
+        DIR_NE as i32
+    );
+    assert_eq!(
+        direction(coord(0, 0), coord(u16::MAX - 9, u16::MAX - 9)) as i32,
+        DIR_NW as i32
+    );
 
     // 5 across and 10 down: the smaller (5) is half the bigger (10), so the
     // axis wins. 10 across and 5 down: likewise.
@@ -272,10 +309,20 @@ fn a_move_of_one_cell_lands_one_cell_away_in_every_facing() {
         (DIR_NW, 255, 255),
     ] {
         let moved = coord_move(start, facing, 256);
-        assert_eq!(coord_x_cell(moved), want_x,
-                   "facing {} moves x by {}", facing as i32, want_x);
-        assert_eq!(coord_y_cell(moved), want_y,
-                   "facing {} moves y by {}", facing as i32, want_y);
+        assert_eq!(
+            coord_x_cell(moved),
+            want_x,
+            "facing {} moves x by {}",
+            facing as i32,
+            want_x
+        );
+        assert_eq!(
+            coord_y_cell(moved),
+            want_y,
+            "facing {} moves y by {}",
+            facing as i32,
+            want_y
+        );
     }
 }
 
@@ -302,7 +349,12 @@ fn the_two_point_movers_answer_differently() {
         let mut x = 10i16;
         let mut y = 10i16;
         move_point(&mut x, &mut y, facing, 100);
-        assert_eq!((x, y), (want_x, want_y), "Move_Point facing {}", facing as i32);
+        assert_eq!(
+            (x, y),
+            (want_x, want_y),
+            "Move_Point facing {}",
+            facing as i32
+        );
     }
     // And the tilt-compensating one, which is a different multiplier on the
     // same table.
@@ -320,8 +372,12 @@ fn the_two_point_movers_answer_differently() {
         let mut x = 10i16;
         let mut y = 10i16;
         normal_move_point(&mut x, &mut y, facing, 100);
-        assert_eq!((x, y), (want_x, want_y),
-                   "Normal_Move_Point facing {}", facing as i32);
+        assert_eq!(
+            (x, y),
+            (want_x, want_y),
+            "Normal_Move_Point facing {}",
+            facing as i32
+        );
     }
 }
 
@@ -330,8 +386,12 @@ fn the_two_point_movers_answer_differently() {
 fn a_zero_distance_moves_nothing() {
     for facing in [DIR_N, DIR_NE, DIR_E, DIR_SE, DIR_S, DIR_SW, DIR_W, DIR_NW] {
         let start = coord(1000, 1000);
-        assert_eq!(coord_move(start, facing, 0), start,
-                   "facing {} with no distance", facing as i32);
+        assert_eq!(
+            coord_move(start, facing, 0),
+            start,
+            "facing {} with no distance",
+            facing as i32
+        );
         let mut x = 10i16;
         let mut y = 10i16;
         move_point(&mut x, &mut y, facing, 0);
@@ -353,17 +413,35 @@ fn a_zero_distance_moves_nothing() {
 fn the_spillage_list_is_terminated_not_emptied() {
     // A 1-pixel or 12-pixel object at cell centre spills only into its own cell.
     let c = coord(356, 356);
-    assert_eq!(coord_spillage_list(c, 1), vec![0, REFRESH_EOL as i16],
-               "the centre cell and the marker");
+    assert_eq!(
+        coord_spillage_list(c, 1),
+        vec![0, REFRESH_EOL as i16],
+        "the centre cell and the marker"
+    );
     assert_eq!(coord_spillage_list(c, 12), vec![0, REFRESH_EOL as i16]);
 
     // A 24-pixel object spills one cell out in every direction.
-    assert_eq!(coord_spillage_list(c, 24),
-               vec![0, -1, -128, -129, REFRESH_EOL as i16]);
+    assert_eq!(
+        coord_spillage_list(c, 24),
+        vec![0, -1, -128, -129, REFRESH_EOL as i16]
+    );
 
     // And a 47-pixel object reaches two cells out.
-    assert_eq!(coord_spillage_list(c, 47),
-               vec![0, -1, 1, -128, 128, -129, 129, 127, -127, REFRESH_EOL as i16]);
+    assert_eq!(
+        coord_spillage_list(c, 47),
+        vec![
+            0,
+            -1,
+            1,
+            -128,
+            128,
+            -129,
+            129,
+            127,
+            -127,
+            REFRESH_EOL as i16
+        ]
+    );
 }
 
 /// The list is capped at 128 entries, and the cap is the shipped one.
@@ -393,13 +471,17 @@ fn the_rectangle_list_walks_the_rectangles_cells() {
     // and the offset is the rectangle's own cell minus the coordinate's.
     r.Width = 1;
     r.Height = 1;
-    assert_eq!(coord_spillage_list_rect(c, &r, true),
-               vec![1548, REFRESH_EOL as i16]);
+    assert_eq!(
+        coord_spillage_list_rect(c, &r, true),
+        vec![1548, REFRESH_EOL as i16]
+    );
     // And ten pixels reaches one cell out in each direction.
     r.Width = 10;
     r.Height = 10;
-    assert_eq!(coord_spillage_list_rect(c, &r, true),
-               vec![1548, 1549, 1676, 1677, REFRESH_EOL as i16]);
+    assert_eq!(
+        coord_spillage_list_rect(c, &r, true),
+        vec![1548, 1549, 1676, 1677, REFRESH_EOL as i16]
+    );
 }
 
 // ---------------------------------------------------------------------------
@@ -413,8 +495,11 @@ fn the_rectangle_list_walks_the_rectangles_cells() {
 fn the_two_neighbouring_functions_are_deterministic() {
     for low in [0i32, 1, 7, 100] {
         for high in [low, low + 1, low + 50] {
-            assert_eq!(random_pick(low, high), low,
-                       "the stub answers the low end, deterministically");
+            assert_eq!(
+                random_pick(low, high),
+                low,
+                "the stub answers the low end, deterministically"
+            );
         }
     }
     for c in [0u32, 1, 0xdead_beef] {
@@ -434,12 +519,17 @@ fn the_scatter_is_one_move_of_the_stubbed_direction() {
     // scatter answers the original coordinate rather than the move.
     let c = coord(128, 128);
     let scattered = coord_scatter(c, 256, false);
-    assert_eq!(scattered, c,
-               "a wrap is rejected and the original coordinate survives");
+    assert_eq!(
+        scattered, c,
+        "a wrap is rejected and the original coordinate survives"
+    );
     // And the move it would have made, which is not the answer.
     assert_ne!(coord_move(c, DIR_N, 256), c);
     // From a coordinate that has room to move north, the scatter is the move.
     let roomy = coord(4096, 4096);
-    assert_eq!(coord_scatter(roomy, 256, false), coord_move(roomy, DIR_N, 256),
-               "and from far enough in, the scatter is the move");
+    assert_eq!(
+        coord_scatter(roomy, 256, false),
+        coord_move(roomy, DIR_N, 256),
+        "and from far enough in, the scatter is the move"
+    );
 }

@@ -267,14 +267,7 @@ pub(crate) fn rec_draw_shape(shapenum: i32, x: i32, y: i32, window: u8, flags: u
     }
 }
 
-pub(crate) fn rec_fancy_text_print(
-    text: i32,
-    x: u32,
-    y: u32,
-    fore: u32,
-    back: u32,
-    flag: u16,
-) {
+pub(crate) fn rec_fancy_text_print(text: i32, x: u32, y: u32, fore: u32, back: u32, flag: u16) {
     unsafe {
         let i = DRAW_RECORD.TextCalls;
         if i >= 0 && i < 4 {
@@ -352,11 +345,7 @@ pub(crate) fn rec_hires_retrieve() -> *const c_void {
             for (slot, byte) in DRAW_RECORD.HiresRetrieveName.iter_mut().zip(NAME.iter()) {
                 *slot = *byte as c_char;
             }
-            for slot in DRAW_RECORD
-                .HiresRetrieveName
-                .iter_mut()
-                .skip(NAME.len())
-            {
+            for slot in DRAW_RECORD.HiresRetrieveName.iter_mut().skip(NAME.len()) {
                 *slot = 0;
             }
         }

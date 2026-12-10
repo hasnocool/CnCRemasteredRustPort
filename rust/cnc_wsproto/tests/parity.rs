@@ -18,18 +18,15 @@
 use cnc_wsproto::{
     cnc_wsproto_stub_async_events, cnc_wsproto_stub_async_message,
     cnc_wsproto_stub_async_select_count, cnc_wsproto_stub_async_socket,
-    cnc_wsproto_stub_async_window, cnc_wsproto_stub_cancel_count,
-    cnc_wsproto_stub_cancel_request, cnc_wsproto_stub_close_count,
-    cnc_wsproto_stub_closed_socket, cnc_wsproto_stub_cleanup_count,
+    cnc_wsproto_stub_async_window, cnc_wsproto_stub_cancel_count, cnc_wsproto_stub_cancel_request,
+    cnc_wsproto_stub_cleanup_count, cnc_wsproto_stub_close_count, cnc_wsproto_stub_closed_socket,
     cnc_wsproto_stub_error_clears, cnc_wsproto_stub_getsockopt_count,
-    cnc_wsproto_stub_keyboard_checks, cnc_wsproto_stub_last_error,
-    cnc_wsproto_stub_push_packet, cnc_wsproto_stub_rcvbuf,
-    cnc_wsproto_stub_reset, cnc_wsproto_stub_send_message_count,
+    cnc_wsproto_stub_keyboard_checks, cnc_wsproto_stub_last_error, cnc_wsproto_stub_push_packet,
+    cnc_wsproto_stub_rcvbuf, cnc_wsproto_stub_reset, cnc_wsproto_stub_send_message_count,
     cnc_wsproto_stub_set_async_select_fail, cnc_wsproto_stub_set_main_window,
     cnc_wsproto_stub_set_setsockopt_fail, cnc_wsproto_stub_set_startup_fail,
-    cnc_wsproto_stub_set_wsa_version, cnc_wsproto_stub_setsockopt_count,
-    cnc_wsproto_stub_sndbuf, cnc_wsproto_stub_startup_count, test_lock,
-    WinsockInterface, FD_READ, FD_WRITE,
+    cnc_wsproto_stub_set_wsa_version, cnc_wsproto_stub_setsockopt_count, cnc_wsproto_stub_sndbuf,
+    cnc_wsproto_stub_startup_count, test_lock, WinsockInterface, FD_READ, FD_WRITE,
 };
 
 const INVALID_SOCKET: u32 = 0xFFFF_FFFF;
@@ -300,13 +297,7 @@ fn discard_drains_both_buffer_lists() {
     let address = [0u8; 64];
     for _ in 0..2 {
         unsafe {
-            cnc_wsproto_stub_push_packet(
-                &mut object,
-                1,
-                [0u8; 2].as_ptr(),
-                2,
-                address.as_ptr(),
-            );
+            cnc_wsproto_stub_push_packet(&mut object, 1, [0u8; 2].as_ptr(), 2, address.as_ptr());
         }
     }
     assert_eq!(object.in_count(), 2);

@@ -96,10 +96,16 @@ const fn trim(bytes: &'static [u8]) -> &'static [u8] {
 
 /// The 187 entries, each an identifier and its bytes.
 const ENTRIES: [Entry; 187] = {
-    let mut entries = [Entry { name: "", text: b"" }; 187];
+    let mut entries = [Entry {
+        name: "",
+        text: b"",
+    }; 187];
     let mut i = 0;
     while i < 187 {
-        entries[i] = Entry { name: NAMES[i], text: trim(TEXTS[i]) };
+        entries[i] = Entry {
+            name: NAMES[i],
+            text: trim(TEXTS[i]),
+        };
         i += 1;
     }
     entries
@@ -134,17 +140,19 @@ pub extern "C" fn cnc_wolstrng_count() -> i32 {
 }
 
 /// The identifiers as C strings, built once from the table.
-static C_NAMES: std::sync::LazyLock<Vec<std::ffi::CString>> =
-    std::sync::LazyLock::new(|| {
-        NAMES.iter().map(|name| {
-            std::ffi::CString::new(*name).expect("a shipped identifier")
-        }).collect()
-    });
+static C_NAMES: std::sync::LazyLock<Vec<std::ffi::CString>> = std::sync::LazyLock::new(|| {
+    NAMES
+        .iter()
+        .map(|name| std::ffi::CString::new(*name).expect("a shipped identifier"))
+        .collect()
+});
 
 /// The shipped identifier at `index`, C-string, or null when out of range.
 #[no_mangle]
 pub extern "C" fn cnc_wolstrng_name(index: i32) -> *const c_char {
-    C_NAMES.get(index as usize).map_or(std::ptr::null(), |name| name.as_ptr())
+    C_NAMES
+        .get(index as usize)
+        .map_or(std::ptr::null(), |name| name.as_ptr())
 }
 
 /// The message at `index`, C-string, or null when out of range.

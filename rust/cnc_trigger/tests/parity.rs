@@ -7,16 +7,14 @@
 // these tests pin.
 
 use cnc_trigger::{
-    as_target, create, delete, detach, detach_record, detach_reset, find_or_make,
-    frame, game_active, house_ptr, logic_trigger_id, logic_triggers_count,
-    logic_triggers_set, map_cell_trigger, map_trigger_id, map_triggers_count,
-    map_triggers_set, new_type, set_frame, set_game_active, set_logic_trigger_id,
-    set_map_cell_trigger, set_map_trigger_id, spring, trigger_count, trigger_id,
-    trigger_init, trigger_ptr, AttachType_ATTACH_GENERAL, AttachType_ATTACH_MAP,
-    AttachType_ATTACH_NONE, HousesType_HOUSE_NONE, HousesType_HOUSE_USSR,
-    MultiStyleType_MULTI_AND, MultiStyleType_MULTI_LINKED,
-    MultiStyleType_MULTI_ONLY, MultiStyleType_MULTI_OR, ObjectClass,
-    RTTIType_RTTI_TRIGGER, RTTIType_RTTI_TRIGGERTYPE,
+    as_target, create, delete, detach, detach_record, detach_reset, find_or_make, frame,
+    game_active, house_ptr, logic_trigger_id, logic_triggers_count, logic_triggers_set,
+    map_cell_trigger, map_trigger_id, map_triggers_count, map_triggers_set, new_type, set_frame,
+    set_game_active, set_logic_trigger_id, set_map_cell_trigger, set_map_trigger_id, spring,
+    trigger_count, trigger_id, trigger_init, trigger_ptr, AttachType_ATTACH_GENERAL,
+    AttachType_ATTACH_MAP, AttachType_ATTACH_NONE, HousesType_HOUSE_NONE, HousesType_HOUSE_USSR,
+    MultiStyleType_MULTI_AND, MultiStyleType_MULTI_LINKED, MultiStyleType_MULTI_ONLY,
+    MultiStyleType_MULTI_OR, ObjectClass, RTTIType_RTTI_TRIGGER, RTTIType_RTTI_TRIGGERTYPE,
     TActionType_TACTION_ALLOWWIN, TActionType_TACTION_NONE, TEventType_TEVENT_ANY,
     TEventType_TEVENT_ATTACKED, TEventType_TEVENT_NONE, TICKS_PER_SECOND,
 };
@@ -96,7 +94,11 @@ fn the_constructor_takes_the_pool_id_and_leaves_the_active_flag() {
     unsafe {
         assert_eq!((*trigger).ID, 0);
         assert_eq!((*trigger).RTTI, RTTIType_RTTI_TRIGGER);
-        assert_eq!((*trigger).IsActive, 1, "operator new set it before the ctor");
+        assert_eq!(
+            (*trigger).IsActive,
+            1,
+            "operator new set it before the ctor"
+        );
         assert_eq!((*trigger).AttachCount, 0);
         assert_eq!((*trigger).Cell, 0);
         assert!(cnc_trigger::CCPtr_TriggerTypeClass_::Is_Valid(
@@ -127,9 +129,7 @@ fn spring_runs_the_first_event_then_the_actions() {
     let trigger = create(type_ptr(&mut type_));
 
     let mut object: ObjectClass = unsafe { std::mem::zeroed() };
-    let answer = unsafe {
-        spring(trigger, TEventType_TEVENT_ATTACKED, &mut object, 0, false)
-    };
+    let answer = unsafe { spring(trigger, TEventType_TEVENT_ATTACKED, &mut object, 0, false) };
     assert!(!answer, "no action performed, so not sprung");
 
     // The recorder saw the shipped arguments.
@@ -182,9 +182,7 @@ fn multi_and_requires_both_events() {
     type_.Action1.Result = 1;
     let trigger = create(type_ptr(&mut type_));
     let mut object: ObjectClass = unsafe { std::mem::zeroed() };
-    let answer = unsafe {
-        spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false)
-    };
+    let answer = unsafe { spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false) };
     assert!(!answer);
     assert_eq!(type_.Event2.Calls, 1);
     assert_eq!(type_.Action1.Calls, 0, "not executed");
@@ -192,9 +190,7 @@ fn multi_and_requires_both_events() {
     // Both true: executed.
     type_.Event2.Result = 1;
     type_.Action1.Result = 0;
-    let answer = unsafe {
-        spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false)
-    };
+    let answer = unsafe { spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false) };
     assert!(!answer);
     assert_eq!(type_.Action1.Calls, 1);
     unsafe {
@@ -250,9 +246,7 @@ fn a_volatile_trigger_deletes_itself_after_a_successful_action() {
     let target = unsafe { as_target(trigger) };
 
     let mut object: ObjectClass = unsafe { std::mem::zeroed() };
-    let answer = unsafe {
-        spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false)
-    };
+    let answer = unsafe { spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false) };
     assert!(answer, "the trigger sprang");
     assert_eq!(detach_record().Calls, 1);
     assert_eq!(detach_record().LastTarget, target);
@@ -279,9 +273,7 @@ fn a_semipersistant_trigger_counts_its_attachments() {
     object.Trigger = trigger;
     set_map_cell_trigger(77, trigger);
 
-    let answer = unsafe {
-        spring(trigger, TEventType_TEVENT_ANY, &mut object, 77, false)
-    };
+    let answer = unsafe { spring(trigger, TEventType_TEVENT_ANY, &mut object, 77, false) };
     assert!(!answer, "one attachment left, so not sprung");
     assert_eq!(object.Trigger.is_null(), true, "the object is detached");
     assert_eq!(map_cell_trigger(77).is_null(), true, "the cell is detached");
@@ -311,15 +303,16 @@ fn a_forced_trigger_uses_the_embedded_cell() {
     }
 
     let mut object: ObjectClass = unsafe { std::mem::zeroed() };
-    let answer = unsafe {
-        spring(trigger, TEventType_TEVENT_ANY, &mut object, 99, true)
-    };
+    let answer = unsafe { spring(trigger, TEventType_TEVENT_ANY, &mut object, 99, true) };
     assert!(!answer);
     assert_eq!(type_.Action1.LastCell, 1234, "the embedded cell wins");
     assert_eq!(type_.Action2.LastCell, 1234);
     assert_eq!(type_.Event1.LastForced, 1);
     assert_eq!(type_.Event1.Calls, 1, "the first event still runs");
-    assert_eq!(type_.Event2.Calls, 0, "forced skips the event-control switch");
+    assert_eq!(
+        type_.Event2.Calls, 0,
+        "forced skips the event-control switch"
+    );
     unsafe {
         delete(trigger);
     }
@@ -338,11 +331,13 @@ fn an_inactive_trigger_answers_true_before_the_action_bookkeeping() {
         (*trigger).IsActive = 0;
     }
     let mut object: ObjectClass = unsafe { std::mem::zeroed() };
-    let answer = unsafe {
-        spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false)
-    };
+    let answer = unsafe { spring(trigger, TEventType_TEVENT_ANY, &mut object, 0, false) };
     assert!(answer);
-    assert_eq!(detach_record().Calls, 0, "no detach for an inactive trigger");
+    assert_eq!(
+        detach_record().Calls,
+        0,
+        "no detach for an inactive trigger"
+    );
     assert_eq!(trigger_count(), 1, "not deleted");
     unsafe {
         delete(trigger);

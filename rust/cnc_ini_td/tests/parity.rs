@@ -67,7 +67,11 @@ fn set_scenario_name_pins() {
     }
     let s = cnc_ini_td::movie_text(0); // (unused placeholder to keep imports honest)
     let _ = s;
-    let name: String = buf.iter().take_while(|&&c| c != 0).map(|&c| c as u8 as char).collect();
+    let name: String = buf
+        .iter()
+        .take_while(|&&c| c != 0)
+        .map(|&c| c as u8 as char)
+        .collect();
     assert_eq!(name, "SCG07EA");
     // No variation files registered: the probe breaks at 'A' -> 'X'.
     let mut buf2 = [0i8; 64];
@@ -80,7 +84,11 @@ fn set_scenario_name_pins() {
             ScenarioVarType_SCEN_VAR_NONE,
         );
     }
-    let name2: String = buf2.iter().take_while(|&&c| c != 0).map(|&c| c as u8 as char).collect();
+    let name2: String = buf2
+        .iter()
+        .take_while(|&&c| c != 0)
+        .map(|&c| c as u8 as char)
+        .collect();
     assert_eq!(name2, "SCG07EX");
 }
 
@@ -90,7 +98,10 @@ fn clip_move_pins() {
     reset_world();
     unsafe {
         assert_eq!(Clip_Move_162(xy(0, 0), FacingType_FACING_NW, 5), xy(0, 0));
-        assert_eq!(Clip_Move_162(xy(32, 32), FacingType_FACING_SE, 5), xy(37, 37));
+        assert_eq!(
+            Clip_Move_162(xy(32, 32), FacingType_FACING_SE, 5),
+            xy(37, 37)
+        );
         assert_eq!(Clip_Move_162(xy(0, 0), FacingType_FACING_E, 100), xy(63, 0));
         assert_eq!(Clip_Move_162(xy(0, 0), FacingType_FACING_S, 100), xy(0, 63));
     }
@@ -206,21 +217,36 @@ fn create_units_direct_pin() {
     house_set(5, 3, 1);
     house_set(5, 7, 1);
     unsafe { Create_Units_143() };
-    let units: Vec<i32> = (0..created_unit_count()).map(|i| created_unit_type(i as usize)).collect();
+    let units: Vec<i32> = (0..created_unit_count())
+        .map(|i| created_unit_type(i as usize))
+        .collect();
     assert_eq!(
         units,
         vec![
-            UnitType_UNIT_MCV as i32, UnitType_UNIT_MTANK as i32, UnitType_UNIT_JEEP as i32, UnitType_UNIT_MLRS as i32,
-            UnitType_UNIT_APC as i32, UnitType_UNIT_MCV as i32, UnitType_UNIT_LTANK as i32, UnitType_UNIT_LTANK as i32, UnitType_UNIT_BUGGY as i32,
-            UnitType_UNIT_ARTY as i32, UnitType_UNIT_BUGGY as i32, UnitType_UNIT_BUGGY as i32,
+            UnitType_UNIT_MCV as i32,
+            UnitType_UNIT_MTANK as i32,
+            UnitType_UNIT_JEEP as i32,
+            UnitType_UNIT_MLRS as i32,
+            UnitType_UNIT_APC as i32,
+            UnitType_UNIT_MCV as i32,
+            UnitType_UNIT_LTANK as i32,
+            UnitType_UNIT_LTANK as i32,
+            UnitType_UNIT_BUGGY as i32,
+            UnitType_UNIT_ARTY as i32,
+            UnitType_UNIT_BUGGY as i32,
+            UnitType_UNIT_BUGGY as i32,
         ]
     );
-    let inf: Vec<i32> = (0..created_infantry_count()).map(|i| created_infantry_type(i as usize)).collect();
+    let inf: Vec<i32> = (0..created_infantry_count())
+        .map(|i| created_infantry_type(i as usize))
+        .collect();
     assert_eq!(
         inf,
         vec![
-            InfantryType_INFANTRY_E1 as i32, InfantryType_INFANTRY_E2 as i32,
-            InfantryType_INFANTRY_E1 as i32, InfantryType_INFANTRY_E3 as i32,
+            InfantryType_INFANTRY_E1 as i32,
+            InfantryType_INFANTRY_E2 as i32,
+            InfantryType_INFANTRY_E1 as i32,
+            InfantryType_INFANTRY_E3 as i32,
         ]
     );
     assert_eq!(house_get(4, 8), 6);
@@ -231,7 +257,10 @@ fn create_units_direct_pin() {
 fn ww_profile_pins() {
     let _g = LOCK.lock().unwrap();
     reset_world();
-    let mut buf: Vec<i8> = b"[Basic]\r\nIntro=INTRO.VQA\r\nBuildLevel=7\r\n\0".iter().map(|&b| b as i8).collect();
+    let mut buf: Vec<i8> = b"[Basic]\r\nIntro=INTRO.VQA\r\nBuildLevel=7\r\n\0"
+        .iter()
+        .map(|&b| b as i8)
+        .collect();
     let mut out = [0i8; 64];
     let n = unsafe {
         WWGetPrivateProfileString_68(
@@ -244,14 +273,27 @@ fn ww_profile_pins() {
         )
     };
     assert_eq!(n, 9);
-    let s: String = out.iter().take_while(|&&c| c != 0).map(|&c| c as u8 as char).collect();
+    let s: String = out
+        .iter()
+        .take_while(|&&c| c != 0)
+        .map(|&c| c as u8 as char)
+        .collect();
     assert_eq!(s, "INTRO.VQA");
-    let v = unsafe { WWGetPrivateProfileInt_69(c"Basic".as_ptr(), c"BuildLevel".as_ptr(), 98, buf.as_ptr()) };
+    let v = unsafe {
+        WWGetPrivateProfileInt_69(c"Basic".as_ptr(), c"BuildLevel".as_ptr(), 98, buf.as_ptr())
+    };
     assert_eq!(v, 7);
     unsafe {
-        WWWritePrivateProfileInt_74(c"Basic".as_ptr(), c"BuildLevel".as_ptr(), 9, buf.as_mut_ptr());
+        WWWritePrivateProfileInt_74(
+            c"Basic".as_ptr(),
+            c"BuildLevel".as_ptr(),
+            9,
+            buf.as_mut_ptr(),
+        );
     }
-    let v2 = unsafe { WWGetPrivateProfileInt_69(c"Basic".as_ptr(), c"BuildLevel".as_ptr(), 98, buf.as_ptr()) };
+    let v2 = unsafe {
+        WWGetPrivateProfileInt_69(c"Basic".as_ptr(), c"BuildLevel".as_ptr(), 98, buf.as_ptr())
+    };
     assert_eq!(v2, 9);
 }
 

@@ -16,10 +16,9 @@
 use cnc_mapsel_td::{
     arm_click_after_clears, bit_it_in_scale, buffer_get_pixel, buffer_set_pixel,
     cycle_call_back_delay, free_buffer, low_med_hi_str, map_selection, new_buffer,
-    print_statistics, record, reset, scen_dir, scen_var, set_click_pixel,
-    set_control_q, set_countdown, set_house, set_mouse, set_mouse_state,
-    set_scenario, set_scen_dir, BLACK, HOUSE_BAD, HOUSE_GOOD, KN_LMOUSE,
-    SCEN_DIR_EAST, SCEN_VAR_A, SCEN_VAR_B, TBLACK, THEME_MAP1,
+    print_statistics, record, reset, scen_dir, scen_var, set_click_pixel, set_control_q,
+    set_countdown, set_house, set_mouse, set_mouse_state, set_scen_dir, set_scenario, BLACK,
+    HOUSE_BAD, HOUSE_GOOD, KN_LMOUSE, SCEN_DIR_EAST, SCEN_VAR_A, SCEN_VAR_B, TBLACK, THEME_MAP1,
 };
 
 /// The recorder and the scripted devices are process-global, and the
@@ -110,10 +109,7 @@ fn bit_it_in_scale_copies_the_block() {
     bit_it_in_scale(0, 0, 16, 8, src, dest, 1, 0);
     for y in 0..8 {
         for x in 0..16 {
-            assert_eq!(
-                buffer_get_pixel(dest, x, y),
-                buffer_get_pixel(src, x, y)
-            );
+            assert_eq!(buffer_get_pixel(dest, x, y), buffer_get_pixel(src, x, y));
         }
     }
     let r = record();
@@ -144,10 +140,7 @@ fn bit_it_in_scale_dagger_copies_the_block() {
     bit_it_in_scale(0, 0, 320, 20, src, dest, 0, 1);
     for y in 0..20 {
         for x in 0..320 {
-            assert_eq!(
-                buffer_get_pixel(dest, x, y),
-                buffer_get_pixel(src, x, y)
-            );
+            assert_eq!(buffer_get_pixel(dest, x, y), buffer_get_pixel(src, x, y));
         }
     }
     let r = record();
@@ -172,7 +165,10 @@ fn print_statistics_gdi_card() {
     assert_eq!(allocs.len(), 16);
     // xpos 200 > 128 folds to 8; ypos 50 -> 104-6 = 98. GDIStats[1]
     // nameindex 1 -> TXT_MAP_COUNTRYNAME1 (519).
-    assert_eq!((allocs[0].A, allocs[0].B, allocs[0].C, allocs[0].D), (0, 519, 8, 98));
+    assert_eq!(
+        (allocs[0].A, allocs[0].B, allocs[0].C, allocs[0].D),
+        (0, 519, 8, 98)
+    );
 }
 
 #[test]

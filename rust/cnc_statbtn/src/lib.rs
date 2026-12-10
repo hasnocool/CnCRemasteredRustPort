@@ -220,8 +220,7 @@ pub unsafe fn rec_fancy_text_print(
     STATBTN_RECORD.fancy_calls += 1;
 }
 
-pub unsafe fn rec_buffer_to_page(x: i32, y: i32, w: i32, h: i32,
-                                 buffer: *mut c_void) {
+pub unsafe fn rec_buffer_to_page(x: i32, y: i32, w: i32, h: i32, buffer: *mut c_void) {
     if STATBTN_RECORD.buffer_to_page_calls < 1 {
         STATBTN_RECORD.buffer_to_page_x = x;
         STATBTN_RECORD.buffer_to_page_y = y;
@@ -246,8 +245,7 @@ pub unsafe fn rec_show_mouse() {
     STATBTN_RECORD.show_calls += 1;
 }
 
-pub unsafe fn rec_to_buffer(x: i32, y: i32, w: i32, h: i32,
-                            buffer: *mut c_void, size: i64) {
+pub unsafe fn rec_to_buffer(x: i32, y: i32, w: i32, h: i32, buffer: *mut c_void, size: i64) {
     if STATBTN_RECORD.to_buffer_calls < 1 {
         STATBTN_RECORD.to_buffer_x = x;
         STATBTN_RECORD.to_buffer_y = y;
@@ -276,14 +274,12 @@ pub struct StaticButton {
 
 impl StaticButton {
     /// The shipped parameterised constructor.
-    pub fn new(id: u32, text: *const c_char, style: u16, x: i32, y: i32,
-               w: i32, h: i32) -> Self {
+    pub fn new(id: u32, text: *const c_char, style: u16, x: i32, y: i32, w: i32, h: i32) -> Self {
         let mut button = StaticButton {
             inner: unsafe { std::mem::zeroed() },
         };
         unsafe {
-            StaticButtonClass::construct_1(
-                &raw mut button.inner, id, text, style, x, y, w, h);
+            StaticButtonClass::construct_1(&raw mut button.inner, id, text, style, x, y, w, h);
         }
         button
     }
@@ -319,14 +315,30 @@ impl StaticButton {
         unsafe { self.inner.Draw_Text(text) }
     }
 
-    pub fn x(&self) -> i32 { self.inner.X }
-    pub fn y(&self) -> i32 { self.inner.Y }
-    pub fn width(&self) -> i32 { self.inner.Width }
-    pub fn height(&self) -> i32 { self.inner.Height }
-    pub fn flags(&self) -> u32 { self.inner.Flags }
-    pub fn is_to_repaint(&self) -> bool { self.inner.IsToRepaint != 0 }
-    pub fn print_flags(&self) -> u16 { self.inner.PrintFlags }
-    pub fn string(&self) -> *mut c_char { self.inner.String }
+    pub fn x(&self) -> i32 {
+        self.inner.X
+    }
+    pub fn y(&self) -> i32 {
+        self.inner.Y
+    }
+    pub fn width(&self) -> i32 {
+        self.inner.Width
+    }
+    pub fn height(&self) -> i32 {
+        self.inner.Height
+    }
+    pub fn flags(&self) -> u32 {
+        self.inner.Flags
+    }
+    pub fn is_to_repaint(&self) -> bool {
+        self.inner.IsToRepaint != 0
+    }
+    pub fn print_flags(&self) -> u16 {
+        self.inner.PrintFlags
+    }
+    pub fn string(&self) -> *mut c_char {
+        self.inner.String
+    }
 
     /// The stored string as bytes, for comparison without a screen.
     pub fn string_bytes(&self) -> &[u8] {
@@ -367,7 +379,13 @@ pub type Handle = StaticButton;
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_statbtn_make(
-    id: u32, text: *const c_char, style: u16, x: i32, y: i32, w: i32, h: i32,
+    id: u32,
+    text: *const c_char,
+    style: u16,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
 ) -> *mut Handle {
     Box::into_raw(Box::new(StaticButton::new(id, text, style, x, y, w, h)))
 }
@@ -410,9 +428,7 @@ pub unsafe extern "C" fn cnc_statbtn_flags(button: *const Handle) -> u32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_is_to_repaint(
-    button: *const Handle,
-) -> i32 {
+pub unsafe extern "C" fn cnc_statbtn_is_to_repaint(button: *const Handle) -> i32 {
     (*button).is_to_repaint() as i32
 }
 
@@ -422,34 +438,31 @@ pub unsafe extern "C" fn cnc_statbtn_print_flags(button: *const Handle) -> u16 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_string(
-    button: *const Handle,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_statbtn_string(button: *const Handle) -> *const c_char {
     (*button).string()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_set_to_repaint(button: *mut Handle,
-                                                     flag: i32) {
+pub unsafe extern "C" fn cnc_statbtn_set_to_repaint(button: *mut Handle, flag: i32) {
     (*button).set_to_repaint(flag != 0);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_set_size(button: *mut Handle, width: i32,
-                                               height: i32) {
+pub unsafe extern "C" fn cnc_statbtn_set_size(button: *mut Handle, width: i32, height: i32) {
     (*button).set_size(width, height);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_set_text(button: *mut Handle,
-                                               text: *const c_char,
-                                               resize: i32) {
+pub unsafe extern "C" fn cnc_statbtn_set_text(
+    button: *mut Handle,
+    text: *const c_char,
+    resize: i32,
+) {
     (*button).set_text(text, resize != 0);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_draw_me(button: *mut Handle,
-                                              forced: i32) -> i32 {
+pub unsafe extern "C" fn cnc_statbtn_draw_me(button: *mut Handle, forced: i32) -> i32 {
     (*button).draw_me(forced != 0) as i32
 }
 
@@ -459,22 +472,17 @@ pub unsafe extern "C" fn cnc_statbtn_draw_background(button: *mut Handle) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_draw_text(button: *mut Handle,
-                                                text: *const c_char) {
+pub unsafe extern "C" fn cnc_statbtn_draw_text(button: *mut Handle, text: *const c_char) {
     (*button).draw_text(text);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_background_is_null(
-    button: *const Handle,
-) -> i32 {
+pub unsafe extern "C" fn cnc_statbtn_background_is_null(button: *const Handle) -> i32 {
     (*button).background_is_null() as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_background_size(
-    button: *const Handle,
-) -> i32 {
+pub unsafe extern "C" fn cnc_statbtn_background_size(button: *const Handle) -> i32 {
     (*button).background_size()
 }
 
@@ -484,9 +492,7 @@ pub unsafe extern "C" fn cnc_statbtn_set_font(height: i8, y_spacing: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_set_color_scheme(
-    scheme: *mut RemapControlType,
-) {
+pub unsafe extern "C" fn cnc_statbtn_set_color_scheme(scheme: *mut RemapControlType) {
     generated::statbtn_set_color_scheme(scheme);
 }
 
@@ -511,9 +517,7 @@ pub unsafe extern "C" fn cnc_statbtn_record() -> *const StatbtnRecord {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_statbtn_pixel_width_of(
-    text: *const c_char,
-) -> u32 {
+pub unsafe extern "C" fn cnc_statbtn_pixel_width_of(text: *const c_char) -> u32 {
     if text.is_null() {
         0
     } else {
@@ -525,7 +529,14 @@ pub unsafe extern "C" fn cnc_statbtn_pixel_width_of(
 fn the_crate_is_wired() {
     let mut text = b"label\0".to_vec();
     let mut button = StaticButton::new(
-        7, text.as_mut_ptr() as *const c_char, 0x0102, 10, 20, -1, -1);
+        7,
+        text.as_mut_ptr() as *const c_char,
+        0x0102,
+        10,
+        20,
+        -1,
+        -1,
+    );
     // Constructor: `GadgetClass(x, y, w, h, 0)` then `Set_Text(text, false)`.
     assert_eq!(button.x(), 10);
     assert_eq!(button.y(), 20);
@@ -542,7 +553,14 @@ fn the_crate_is_wired() {
     // A deterministic display recorder over a button whose background is not
     // captured yet: `Draw_Background` captures once and restores once.
     let mut center = StaticButton::new(
-        0, text.as_mut_ptr() as *const c_char, 0x0100, 10, 20, 30, 12);
+        0,
+        text.as_mut_ptr() as *const c_char,
+        0x0100,
+        10,
+        20,
+        30,
+        12,
+    );
     unsafe { reset_record() };
     assert!(center.draw_me(true));
     let record = unsafe { &*cnc_statbtn_record() };

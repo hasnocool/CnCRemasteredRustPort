@@ -21,7 +21,7 @@ mod generated {
     include!("generated.rs");
 }
 
-pub use generated::{ECB, IPXHEADER, RMIType};
+pub use generated::{RMIType, ECB, IPXHEADER};
 
 /// `IPX.H`'s name for the packet header struct.
 pub type IPXHeaderType = IPXHEADER;

@@ -56,7 +56,10 @@ fn the_named_constructor_takes_a_copy() {
     let _g = fresh();
     let n = cname("/tmp/cnc_cdfile_named_probe.bin");
     let mut file = unsafe { CDFile::with_name(n.as_ptr()) };
-    assert_eq!(file.file_name().as_deref(), Some("/tmp/cnc_cdfile_named_probe.bin"));
+    assert_eq!(
+        file.file_name().as_deref(),
+        Some("/tmp/cnc_cdfile_named_probe.bin")
+    );
     assert!(!file.is_open());
     assert!(!file.is_available(false));
     assert!(file.is_searching());
@@ -255,7 +258,10 @@ fn opening_for_write_skips_the_search_path() {
     let n = cname("cnc_cdfile_write_probe.bin");
     let mut file = CDFile::new();
     assert!(file.open_named(&n, WRITE));
-    assert_eq!(file.file_name().as_deref(), Some("cnc_cdfile_write_probe.bin"));
+    assert_eq!(
+        file.file_name().as_deref(),
+        Some("cnc_cdfile_write_probe.bin")
+    );
     fs::remove_file("cnc_cdfile_write_probe.bin").unwrap();
 }
 

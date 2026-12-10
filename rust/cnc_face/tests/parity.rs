@@ -10,8 +10,10 @@
 //! `Desired_Facing256` divides the quadrant into thirty-seconds and mirrors them
 //! about the diagonal so the eight octants each cover the same range.
 
-use cnc_face::{desired_facing8, desired_facing256, DIR_E, DIR_MAX, DIR_MIN,
-               DIR_N, DIR_NE, DIR_NW, DIR_S, DIR_SE, DIR_SW, DIR_W};
+use cnc_face::{
+    desired_facing256, desired_facing8, DIR_E, DIR_MAX, DIR_MIN, DIR_N, DIR_NE, DIR_NW, DIR_S,
+    DIR_SE, DIR_SW, DIR_W,
+};
 
 /// A sentinel this crate spells for the "no facing" answer, because `FACE.H`
 /// has no name for it — the shipped function returns `0xFF` as a raw value.
@@ -33,10 +35,26 @@ fn the_eight_compass_facings_on_the_axes() {
 /// larger axis, and the rounding puts it on the *named* diagonal.
 #[test]
 fn the_diagonals_are_their_own_facings() {
-    assert_eq!(desired_facing8(0, 0, 10, 10), DIR_SE, "down-right is south-east");
-    assert_eq!(desired_facing8(0, 0, -10, 10), DIR_SW, "down-left is south-west");
-    assert_eq!(desired_facing8(0, 0, 10, -10), DIR_NE, "up-right is north-east");
-    assert_eq!(desired_facing8(0, 0, -10, -10), DIR_NW, "up-left is north-west");
+    assert_eq!(
+        desired_facing8(0, 0, 10, 10),
+        DIR_SE,
+        "down-right is south-east"
+    );
+    assert_eq!(
+        desired_facing8(0, 0, -10, 10),
+        DIR_SW,
+        "down-left is south-west"
+    );
+    assert_eq!(
+        desired_facing8(0, 0, 10, -10),
+        DIR_NE,
+        "up-right is north-east"
+    );
+    assert_eq!(
+        desired_facing8(0, 0, -10, -10),
+        DIR_NW,
+        "up-left is north-west"
+    );
 }
 
 /// The rounding: the diagonal counts when the smaller difference is at least
@@ -49,7 +67,11 @@ fn the_diagonals_are_their_own_facings() {
 #[test]
 fn the_diagonal_rounds_by_the_ratio() {
     // On the boundary, the diagonal.
-    assert_eq!(desired_facing8(0, 0, 10, 5), DIR_SE, "(10+1)/2 == 5, so 5 <= 5");
+    assert_eq!(
+        desired_facing8(0, 0, 10, 5),
+        DIR_SE,
+        "(10+1)/2 == 5, so 5 <= 5"
+    );
     assert_eq!(desired_facing8(0, 0, 20, 10), DIR_SE, "(20+1)/2 == 10");
     assert_eq!(desired_facing8(0, 0, 50, 25), DIR_SE, "(50+1)/2 == 25");
     // One below, the axis.
@@ -72,9 +94,16 @@ fn the_diagonal_rounds_by_the_ratio() {
 /// arithmetic and it is pinned rather than "fixed".
 #[test]
 fn a_coincident_pair_is_north_east() {
-    assert_eq!(desired_facing8(7, 7, 7, 7), DIR_NE,
-               "no movement answers north-east, because (0+1)/2 <= 0 holds");
-    assert_eq!(desired_facing8(0, 0, 0, 0), DIR_NE, "and so does the origin");
+    assert_eq!(
+        desired_facing8(7, 7, 7, 7),
+        DIR_NE,
+        "no movement answers north-east, because (0+1)/2 <= 0 holds"
+    );
+    assert_eq!(
+        desired_facing8(0, 0, 0, 0),
+        DIR_NE,
+        "and so does the origin"
+    );
 }
 
 /// `Desired_Facing256` on the same axes, one eighth of the circle apart.
@@ -108,7 +137,11 @@ fn the_256_facings_divide_the_quadrant() {
     // 1*32/100 == 0 past it.
     assert_eq!(desired_facing256(0, 0, 1, 100), 127);
     assert_eq!(desired_facing256(0, 0, 3, 100), 127);
-    assert_eq!(desired_facing256(0, 0, 5, 100), 126, "5*32/100 == 1 short of south");
+    assert_eq!(
+        desired_facing256(0, 0, 5, 100),
+        126,
+        "5*32/100 == 1 short of south"
+    );
 }
 
 /// `Desired_Facing256` mirrors about the diagonal: the eight octants each cover
@@ -125,11 +158,18 @@ fn the_256_facings_mirror_about_the_diagonal() {
     assert_eq!(desired_facing256(0, 0, -100, 1), 191, "west, stepping up");
     assert_eq!(desired_facing256(0, 0, 100, -1), 63, "east, stepping down");
     assert_eq!(desired_facing256(0, 0, -100, -1), 192, "west, one step on");
-    assert_eq!(desired_facing256(0, 0, 1, -100), 0, "north, wrapping to zero");
+    assert_eq!(
+        desired_facing256(0, 0, 1, -100),
+        0,
+        "north, wrapping to zero"
+    );
     // And the coincident pair has no facing, which the shipped function spells
     // `0xFF`.
-    assert_eq!(desired_facing256(4, 4, 4, 4), DIR_FF,
-               "two points that coincide have no facing");
+    assert_eq!(
+        desired_facing256(4, 4, 4, 4),
+        DIR_FF,
+        "two points that coincide have no facing"
+    );
 }
 
 /// `DIR_MAX` is `255`, which is the same value the coincident case returns — so
@@ -149,10 +189,11 @@ fn dir_max_is_the_same_value_as_the_coincident_answer() {
 #[test]
 fn the_compass_values_are_k_shifted_by_five() {
     for k in 0..8u8 {
-        let facing = desired_facing8(0, 0, (10 * (k as i32)) % 1000,
-                                     (10 * (k as i32)) % 1000);
-        assert!(facing % 32 == 0 || facing == DIR_MAX,
-                "a facing is a multiple of 32 (or the sentinel)");
+        let facing = desired_facing8(0, 0, (10 * (k as i32)) % 1000, (10 * (k as i32)) % 1000);
+        assert!(
+            facing % 32 == 0 || facing == DIR_MAX,
+            "a facing is a multiple of 32 (or the sentinel)"
+        );
         let _ = facing;
     }
     assert_eq!(DIR_N, 0);
@@ -195,8 +236,11 @@ fn a_grid_of_pairs_keeps_the_invariants() {
 fn a_facing_truncates_to_a_byte() {
     // (-2,0) -> (-3,-3): the sign bits set 0xC0, and the adder branch adds
     // another 0x40, so `index` reaches 256 before the cast.
-    assert_eq!(desired_facing8(-2, 0, -3, -3), 0,
-               "256 truncates to 0, because a facing is an unsigned char");
+    assert_eq!(
+        desired_facing8(-2, 0, -3, -3),
+        0,
+        "256 truncates to 0, because a facing is an unsigned char"
+    );
     // And the same shape in the west-north quadrant.
     assert_eq!(desired_facing8(-2, 1, -3, -3), 0);
     assert_eq!(desired_facing8(-2, 1, -3, -2), 0);

@@ -256,8 +256,7 @@ pub unsafe fn next_input() -> i32 {
         let key = INPUT_KEYS[INPUT_HEAD];
         INPUT_HEAD += 1;
         if key == 0x5EED {
-            let surfaces =
-                std::cell::LazyCell::force_mut(&mut *&raw mut generated::AllSurfaces_7);
+            let surfaces = std::cell::LazyCell::force_mut(&mut *&raw mut generated::AllSurfaces_7);
             surfaces.SurfacesRestored = 1;
             return 0;
         }
@@ -406,19 +405,7 @@ pub fn set_logic_page(page: &mut GraphicViewPortClass) {
     unsafe {
         *std::cell::LazyCell::force_mut(&mut *&raw mut generated::LogicPage_4) =
             page as *mut GraphicViewPortClass;
-        push_event(
-            CNC_EV_WINDOW,
-            5,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            std::ptr::null(),
-            0,
-        );
+        push_event(CNC_EV_WINDOW, 5, 0, 0, 0, 0, 0, 0, 0, std::ptr::null(), 0);
     }
 }
 
@@ -459,21 +446,7 @@ pub fn load_title_page(visible: bool) {
 }
 
 pub fn dialog_box(x: i32, y: i32, w: i32, h: i32) {
-    unsafe {
-        push_event(
-            CNC_EV_WINDOW,
-            3,
-            x,
-            y,
-            w,
-            h,
-            0,
-            0,
-            0,
-            std::ptr::null(),
-            0,
-        )
-    }
+    unsafe { push_event(CNC_EV_WINDOW, 3, x, y, w, h, 0, 0, 0, std::ptr::null(), 0) }
 }
 
 pub fn draw_caption(text: i32, x: i32, y: i32, w: i32) {
@@ -495,57 +468,15 @@ pub fn draw_caption(text: i32, x: i32, y: i32, w: i32) {
 }
 
 pub fn call_back() {
-    unsafe {
-        push_event(
-            CNC_EV_WINDOW,
-            8,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            std::ptr::null(),
-            0,
-        )
-    }
+    unsafe { push_event(CNC_EV_WINDOW, 8, 0, 0, 0, 0, 0, 0, 0, std::ptr::null(), 0) }
 }
 
 pub fn hide_mouse() {
-    unsafe {
-        push_event(
-            CNC_EV_WINDOW,
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            std::ptr::null(),
-            0,
-        )
-    }
+    unsafe { push_event(CNC_EV_WINDOW, 1, 0, 0, 0, 0, 0, 0, 0, std::ptr::null(), 0) }
 }
 
 pub fn show_mouse() {
-    unsafe {
-        push_event(
-            CNC_EV_WINDOW,
-            2,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            std::ptr::null(),
-            0,
-        )
-    }
+    unsafe { push_event(CNC_EV_WINDOW, 2, 0, 0, 0, 0, 0, 0, 0, std::ptr::null(), 0) }
 }
 
 pub fn conditional_hide_mouse(x1: i32, y1: i32, x2: i32, y2: i32) {
@@ -567,21 +498,7 @@ pub fn conditional_hide_mouse(x1: i32, y1: i32, x2: i32, y2: i32) {
 }
 
 pub fn conditional_show_mouse() {
-    unsafe {
-        push_event(
-            CNC_EV_WINDOW,
-            10,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            std::ptr::null(),
-            0,
-        )
-    }
+    unsafe { push_event(CNC_EV_WINDOW, 10, 0, 0, 0, 0, 0, 0, 0, std::ptr::null(), 0) }
 }
 
 pub fn draw_box(x: i32, y: i32, w: i32, h: i32, style: u32, decorative: bool) {
@@ -688,12 +605,13 @@ pub unsafe extern "C" fn cnc_expand_reset() {
     *std::cell::LazyCell::force_mut(&mut *&raw mut generated::LogicPage_4) =
         seen as *mut GraphicViewPortClass;
     *std::cell::LazyCell::force_mut(&mut *&raw mut generated::AllSurfaces_7) =
-        SurfaceMonitorClass { SurfacesRestored: 0 };
+        SurfaceMonitorClass {
+            SurfacesRestored: 0,
+        };
     let scen = std::cell::LazyCell::force_mut(&mut *&raw mut generated::Scen_13);
     scen.Scenario = 0;
     scen.ScenarioName = [0; 256];
-    *std::cell::LazyCell::force_mut(&mut *&raw mut generated::Whom_14) =
-        HousesType_HOUSE_GOOD;
+    *std::cell::LazyCell::force_mut(&mut *&raw mut generated::Whom_14) = HousesType_HOUSE_GOOD;
     let shape = std::cell::LazyCell::force_mut(&mut *&raw mut generated::_ShapeBuffer_5);
     std::ptr::write_bytes(*shape, 0, 4096);
 }
@@ -768,8 +686,7 @@ pub unsafe extern "C" fn cnc_expand_set_seen_width(width: i32) {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_expand_set_surfaces_restored(value: i32) {
-    let surfaces =
-        std::cell::LazyCell::force_mut(&mut *&raw mut generated::AllSurfaces_7);
+    let surfaces = std::cell::LazyCell::force_mut(&mut *&raw mut generated::AllSurfaces_7);
     surfaces.SurfacesRestored = value;
 }
 

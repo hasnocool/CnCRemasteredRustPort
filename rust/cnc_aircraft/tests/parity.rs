@@ -13,7 +13,10 @@ fn new_air(type_: AircraftType, house: HousesType) -> Aircraft {
 fn set_type_field(index: usize, f: impl Fn(&mut AircraftTypeClass)) {
     unsafe {
         let types = std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTypes_184);
-        f(&mut *TFixedIHeapClass_AircraftTypeClass_::Ptr_10(types, index as i32));
+        f(&mut *TFixedIHeapClass_AircraftTypeClass_::Ptr_10(
+            types,
+            index as i32,
+        ));
     }
 }
 
@@ -54,9 +57,14 @@ fn ctor_defaults() {
     assert_eq!(air.raw.Strength, 100);
     assert_eq!(air.raw.Passenger, false);
     assert_eq!(air.raw.IsSecondShot, 1);
-    assert_eq!(unsafe { AircraftClass::to_AircraftType(&air.raw) }, AircraftType_AIRCRAFT_HIND);
     assert_eq!(
-        unsafe { AbstractClass::What_Am_I(&air.raw as *const AircraftClass as *const AbstractClass) },
+        unsafe { AircraftClass::to_AircraftType(&air.raw) },
+        AircraftType_AIRCRAFT_HIND
+    );
+    assert_eq!(
+        unsafe {
+            AbstractClass::What_Am_I(&air.raw as *const AircraftClass as *const AbstractClass)
+        },
         RTTIType_RTTI_AIRCRAFT
     );
     assert_eq!(
@@ -76,7 +84,9 @@ fn coords_sort_and_target() {
     // RA AircraftClass has no Target_Coord override: the ObjectClass
     // recorder answers Coord unchanged.
     assert_eq!(
-        unsafe { ObjectClass::Target_Coord(&air.raw as *const AircraftClass as *const ObjectClass) },
+        unsafe {
+            ObjectClass::Target_Coord(&air.raw as *const AircraftClass as *const ObjectClass)
+        },
         0x0001_0002
     );
 }

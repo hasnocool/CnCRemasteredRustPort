@@ -10,7 +10,12 @@
 //! `SMUDGE_NONE` -1, `SMUDGE_COUNT` 15, `HOUSE_NONE` -1, and the map is
 //! 128 by 128 cells.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -198,24 +203,14 @@ pub unsafe extern "C" fn cnc_smudge_type_set(
     entry.Height = height;
     entry.IsBib = is_bib as u32;
     entry.IsCrater = is_crater as u32;
-    ObjectTypeClass::Set_Name(
-        entry as *mut SmudgeTypeClass as *mut ObjectTypeClass,
-        name,
-    );
+    ObjectTypeClass::Set_Name(entry as *mut SmudgeTypeClass as *mut ObjectTypeClass, name);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_smudge_overlay_type_set(
-    slot: i32,
-    is_wall: i32,
-    name: *const c_char,
-) {
+pub unsafe extern "C" fn cnc_smudge_overlay_type_set(slot: i32, is_wall: i32, name: *const c_char) {
     let entry = &mut generated::overlay_types_mut()[slot as usize];
     entry.IsWall = is_wall as u32;
-    ObjectTypeClass::Set_Name(
-        entry as *mut OverlayTypeClass as *mut ObjectTypeClass,
-        name,
-    );
+    ObjectTypeClass::Set_Name(entry as *mut OverlayTypeClass as *mut ObjectTypeClass, name);
 }
 
 #[no_mangle]
@@ -283,10 +278,7 @@ pub unsafe extern "C" fn cnc_smudge_shape_buffer_size() -> i64 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_smudge_cell_snapshot(
-    index: i32,
-    out: *mut CellSnapshot,
-) -> i32 {
+pub unsafe extern "C" fn cnc_smudge_cell_snapshot(index: i32, out: *mut CellSnapshot) -> i32 {
     let cell = &map_mut().Array[index as usize];
     *out = CellSnapshot {
         TType: cell.TType,
@@ -339,11 +331,29 @@ pub fn world_reset(game_active: bool, scenario_init: i32) {
     unsafe { cnc_smudge_world_reset(game_active as i32, scenario_init) }
 }
 
-pub fn cell_set(index: i32, ttype: u8, ticon: u8, overlay: i8, overlay_data: u8,
-               smudge: i8, smudge_data: u8, owner: i8, land: u8) {
+pub fn cell_set(
+    index: i32,
+    ttype: u8,
+    ticon: u8,
+    overlay: i8,
+    overlay_data: u8,
+    smudge: i8,
+    smudge_data: u8,
+    owner: i8,
+    land: u8,
+) {
     unsafe {
-        cnc_smudge_cell_set(index, ttype, ticon, overlay, overlay_data,
-                            smudge, smudge_data, owner, land)
+        cnc_smudge_cell_set(
+            index,
+            ttype,
+            ticon,
+            overlay,
+            overlay_data,
+            smudge,
+            smudge_data,
+            owner,
+            land,
+        )
     }
 }
 
@@ -353,11 +363,23 @@ pub fn cell_snapshot(index: i32) -> CellSnapshot {
     snapshot
 }
 
-pub fn type_set(slot: i32, width: i32, height: i32, is_bib: bool, is_crater: bool,
-                name: &std::ffi::CStr) {
+pub fn type_set(
+    slot: i32,
+    width: i32,
+    height: i32,
+    is_bib: bool,
+    is_crater: bool,
+    name: &std::ffi::CStr,
+) {
     unsafe {
-        cnc_smudge_type_set(slot, width, height, is_bib as i32,
-                            is_crater as i32, name.as_ptr())
+        cnc_smudge_type_set(
+            slot,
+            width,
+            height,
+            is_bib as i32,
+            is_crater as i32,
+            name.as_ptr(),
+        )
     }
 }
 

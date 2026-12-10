@@ -13,7 +13,12 @@
 //! The translation is `src/generated.rs`; `generated/sdata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -149,7 +154,14 @@ pub unsafe fn construct_fresh(
 ) -> *mut SmudgeTypeClass {
     let mut value: SmudgeTypeClass = std::mem::zeroed();
     generated::SmudgeTypeClass::construct(
-        &raw mut value, smudge, name, fullname, width, height, isbib, iscrater,
+        &raw mut value,
+        smudge,
+        name,
+        fullname,
+        width,
+        height,
+        isbib,
+        iscrater,
     );
     Box::into_raw(Box::new(value))
 }
@@ -254,9 +266,7 @@ pub fn create_record(index: usize) -> (i32, u32) {
 /// # Safety
 /// `smudge` must be a valid `SmudgeType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sdata_td_as_reference(
-    smudge: SmudgeType,
-) -> *const SmudgeTypeClass {
+pub unsafe extern "C" fn cnc_sdata_td_as_reference(smudge: SmudgeType) -> *const SmudgeTypeClass {
     as_reference(smudge)
 }
 
@@ -428,9 +438,7 @@ pub unsafe extern "C" fn cnc_sdata_td_destroy(smudge: *mut SmudgeTypeClass) {
 /// # Safety
 /// `smudge` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sdata_td_ini_name(
-    smudge: *const SmudgeTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_sdata_td_ini_name(smudge: *const SmudgeTypeClass) -> *const c_char {
     ini_name(smudge)
 }
 

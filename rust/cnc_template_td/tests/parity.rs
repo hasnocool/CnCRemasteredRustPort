@@ -69,9 +69,18 @@ fn type_records_are_shipped() {
         let _guard = serial();
         reset();
         let types = unsafe { template_types_mut() };
-        assert_eq!(unsafe { CStr::from_ptr(types[0].IniName.as_ptr()) }.to_bytes(), b"CLEAR1");
-        assert_eq!(unsafe { CStr::from_ptr(types[1].IniName.as_ptr()) }.to_bytes(), b"WATER");
-        assert_eq!(unsafe { CStr::from_ptr(types[2].IniName.as_ptr()) }.to_bytes(), b"WATER2");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[0].IniName.as_ptr()) }.to_bytes(),
+            b"CLEAR1"
+        );
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[1].IniName.as_ptr()) }.to_bytes(),
+            b"WATER"
+        );
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[2].IniName.as_ptr()) }.to_bytes(),
+            b"WATER2"
+        );
         for slot in 0..3 {
             assert_eq!(types[slot].Width, 1);
             assert_eq!(types[slot].Height, 1);

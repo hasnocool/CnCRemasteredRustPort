@@ -110,20 +110,31 @@ const LOOPIE6M_ADDR: usize = 0x1002;
 // same expressions the C++ unit uses.
 // ---------------------------------------------------------------------------
 
-pub static mut SEEN_BUFF: generated::GraphicBufferClass =
-    generated::GraphicBufferClass { Width: 640, Height: 480, Buffer: std::ptr::null_mut() };
-pub static mut HID_PAGE: generated::GraphicBufferClass =
-    generated::GraphicBufferClass { Width: 640, Height: 480, Buffer: std::ptr::null_mut() };
-pub static mut SYS_MEM_PAGE: generated::GraphicBufferClass =
-    generated::GraphicBufferClass { Width: 320, Height: 200, Buffer: std::ptr::null_mut() };
+pub static mut SEEN_BUFF: generated::GraphicBufferClass = generated::GraphicBufferClass {
+    Width: 640,
+    Height: 480,
+    Buffer: std::ptr::null_mut(),
+};
+pub static mut HID_PAGE: generated::GraphicBufferClass = generated::GraphicBufferClass {
+    Width: 640,
+    Height: 480,
+    Buffer: std::ptr::null_mut(),
+};
+pub static mut SYS_MEM_PAGE: generated::GraphicBufferClass = generated::GraphicBufferClass {
+    Width: 320,
+    Height: 200,
+    Buffer: std::ptr::null_mut(),
+};
 pub static mut PSEUDO_SEEN_BUFF: *mut generated::GraphicBufferClass = std::ptr::null_mut();
 pub static mut TEXT_PRINT_BUFFER: *mut generated::GraphicBufferClass = std::ptr::null_mut();
 pub static mut BLIT_LIST: generated::TextBlitClass = generated::TextBlitClass {};
 pub static mut SCORE_OBJS: [*mut generated::ScorePrintClass; 8] = [std::ptr::null_mut(); 8];
 pub static mut SCORE: generated::ScoreClass = generated::ScoreClass {};
 
-static mut KBD_OBJECT: generated::WWKeyboardClass =
-    generated::WWKeyboardClass { MouseQX: 0, MouseQY: 0 };
+static mut KBD_OBJECT: generated::WWKeyboardClass = generated::WWKeyboardClass {
+    MouseQX: 0,
+    MouseQY: 0,
+};
 
 /// The value `_Kbd` holds in the shipped unit.
 pub fn kbd() -> *mut generated::WWKeyboardClass {

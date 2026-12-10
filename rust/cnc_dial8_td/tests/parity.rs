@@ -9,8 +9,8 @@
 
 use cnc_dial8_td::{
     draw_record, reset_draw_record, set_desired_facing8, set_logic_page_is_seen_buff, set_mouse,
-    Dial8, BOXSTYLE_GREEN_DOWN, BOXSTYLE_GREEN_RAISED, CC_GREEN_SHADOW, CC_LIGHT_GREEN,
-    KN_BUTTON, LEFTRELEASE, LEFTPRESS,
+    Dial8, BOXSTYLE_GREEN_DOWN, BOXSTYLE_GREEN_RAISED, CC_GREEN_SHADOW, CC_LIGHT_GREEN, KN_BUTTON,
+    LEFTPRESS, LEFTRELEASE,
 };
 
 /// The recorders are process-global (the differential needs that), so every
@@ -36,7 +36,10 @@ fn fresh(dir: u8) -> Dial8 {
 fn the_constructor_is_the_shipped_geometry() {
     let _serial = serial();
     let dial = fresh(0);
-    assert_eq!((dial.x(), dial.y(), dial.width(), dial.height()), (100, 50, 40, 20));
+    assert_eq!(
+        (dial.x(), dial.y(), dial.width(), dial.height()),
+        (100, 50, 40, 20)
+    );
     assert_eq!(dial.id(), 5);
     assert_eq!(dial.flags(), 7, "LEFTPRESS|LEFTHELD|LEFTRELEASE");
     assert!(dial.is_sticky(), "the dial passes sticky = true");
@@ -48,21 +51,54 @@ fn the_constructor_is_the_shipped_geometry() {
 fn the_face_decorations_and_hand_are_the_shipped_offets() {
     let _serial = serial();
     let dial = fresh(0);
-    assert_eq!(dial.face_point(0), [120, 52], "north at 8/10 of the y-radius");
+    assert_eq!(
+        dial.face_point(0),
+        [120, 52],
+        "north at 8/10 of the y-radius"
+    );
     assert_eq!(dial.face_point(1), [131, 55], "north-east at 7/10 both");
-    assert_eq!(dial.face_point(2), [136, 60], "east at 8/10 of the x-radius");
-    assert_eq!(dial.face_point(6), [104, 60], "west at -8/10 of the x-radius");
+    assert_eq!(
+        dial.face_point(2),
+        [136, 60],
+        "east at 8/10 of the x-radius"
+    );
+    assert_eq!(
+        dial.face_point(6),
+        [104, 60],
+        "west at -8/10 of the x-radius"
+    );
     assert_eq!(dial.face_line(0), [120, 54], "hand north at 6/10");
-    assert_eq!(dial.face_line(1), [128, 56], "hand north-east at 7/10 of 6/10");
-    assert_eq!(dial.face_line(2), [132, 60], "hand east at 6/10 of the x-radius");
+    assert_eq!(
+        dial.face_line(1),
+        [128, 56],
+        "hand north-east at 7/10 of 6/10"
+    );
+    assert_eq!(
+        dial.face_line(2),
+        [132, 60],
+        "hand east at 6/10 of the x-radius"
+    );
 }
 
 #[test]
 fn dir_facing_is_the_shipped_three_bit_rotation() {
     let _serial = serial();
-    let cases = [(0u8, 0i8), (15, 0), (16, 1), (31, 1), (32, 1), (48, 2),
-                 (64, 2), (96, 3), (128, 4), (160, 5), (192, 6),
-                 (224, 7), (240, 0), (255, 0)];
+    let cases = [
+        (0u8, 0i8),
+        (15, 0),
+        (16, 1),
+        (31, 1),
+        (32, 1),
+        (48, 2),
+        (64, 2),
+        (96, 3),
+        (128, 4),
+        (160, 5),
+        (192, 6),
+        (224, 7),
+        (240, 0),
+        (255, 0),
+    ];
     for (dir, facing) in cases {
         let dial = fresh(dir);
         assert_eq!(dial.facing(), facing, "Dir_Facing({dir})");
@@ -180,7 +216,12 @@ fn a_moved_press_takes_the_button_key_and_flags_a_redraw() {
     let r = draw_record();
     assert_eq!(r.DesiredCalls, 1);
     assert_eq!(
-        (r.DesiredX1[0], r.DesiredY1[0], r.DesiredX2[0], r.DesiredY2[0]),
+        (
+            r.DesiredX1[0],
+            r.DesiredY1[0],
+            r.DesiredX2[0],
+            r.DesiredY2[0]
+        ),
         (120, 60, 7, 9),
         "Desired_Facing8(FaceX, FaceY, Get_Mouse_X(), Get_Mouse_Y())"
     );
@@ -200,7 +241,10 @@ fn an_unmoved_press_kills_the_event() {
     assert_eq!(dial.direction(), 10, "Direction is still updated");
     assert_eq!(dial.facing(), 0);
     assert_eq!(key, 0, "KN_NONE");
-    assert!(!dial.is_to_repaint(), "ControlClass::Action(0) sets nothing");
+    assert!(
+        !dial.is_to_repaint(),
+        "ControlClass::Action(0) sets nothing"
+    );
 }
 
 #[test]
@@ -213,7 +257,10 @@ fn a_held_press_only_tracks_after_a_press_selected_the_dial() {
     reset_draw_record();
 
     let mut key = -1;
-    assert!(!dial.action(2, &mut key), "LEFTHELD without a selection does nothing");
+    assert!(
+        !dial.action(2, &mut key),
+        "LEFTHELD without a selection does nothing"
+    );
     assert_eq!(dial.direction(), 0);
     assert_eq!(draw_record().DesiredCalls, 0);
 
@@ -268,7 +315,10 @@ fn a_peer_is_notified_before_the_key_is_rewritten() {
     let r = draw_record();
     assert_eq!(r.PeerCalls, 1);
     assert_eq!(r.PeerFlags[0], LEFTPRESS as i32);
-    assert_eq!(r.PeerKey[0], -1, "the notification precedes the ID substitution");
+    assert_eq!(
+        r.PeerKey[0], -1,
+        "the notification precedes the ID substitution"
+    );
     assert_eq!(r.PeerFromID[0], 5);
 }
 
@@ -283,6 +333,9 @@ fn a_peer_redraw_gate_clears_the_peers_flag_first() {
     set_logic_page_is_seen_buff(false);
 
     assert!(dial.draw_me(true));
-    assert!(!peer.is_to_repaint(), "ControlClass::Draw_Me asks the peer first");
+    assert!(
+        !peer.is_to_repaint(),
+        "ControlClass::Draw_Me asks the peer first"
+    );
     assert_eq!(draw_record().BoxCalls, 9);
 }

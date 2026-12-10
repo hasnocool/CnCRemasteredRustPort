@@ -58,9 +58,9 @@ mod generated {
 }
 
 pub use generated::{
-    smudge_default_cell, smudge_default_map, CellClass, MapClass, ObjectClass,
+    smudge_default_cell, smudge_default_map, CCINIClass, CellClass, MapClass, ObjectClass,
     ObjectTypeClass, OverlayTypeClass, SmudgeClass, SmudgeHeapClass, SmudgeTypeClass,
-    SmudgeTypeHeapClass, CCINIClass,
+    SmudgeTypeHeapClass,
 };
 
 /// The shipped `DEFINES.H` / `DISPLAY.H` values the unit's own bodies name.
@@ -83,38 +83,24 @@ pub const POOL_CAP: usize = 256;
 // The shipped enumerators the crate's callers name, re-exported under the
 // spellings `DEFINES.H` gives them.
 pub use generated::{
-    HousesType_HOUSE_BAD as HOUSE_BAD,
-    HousesType_HOUSE_ENGLAND as HOUSE_ENGLAND,
-    HousesType_HOUSE_FRANCE as HOUSE_FRANCE,
-    HousesType_HOUSE_GERMANY as HOUSE_GERMANY,
-    HousesType_HOUSE_GOOD as HOUSE_GOOD,
-    HousesType_HOUSE_GREECE as HOUSE_GREECE,
-    HousesType_HOUSE_MULTI1 as HOUSE_MULTI1,
-    HousesType_HOUSE_NEUTRAL as HOUSE_NEUTRAL,
-    HousesType_HOUSE_SPAIN as HOUSE_SPAIN,
-    HousesType_HOUSE_TURKEY as HOUSE_TURKEY,
-    HousesType_HOUSE_UKRAINE as HOUSE_UKRAINE,
-    HousesType_HOUSE_USSR as HOUSE_USSR,
+    HousesType_HOUSE_BAD as HOUSE_BAD, HousesType_HOUSE_ENGLAND as HOUSE_ENGLAND,
+    HousesType_HOUSE_FRANCE as HOUSE_FRANCE, HousesType_HOUSE_GERMANY as HOUSE_GERMANY,
+    HousesType_HOUSE_GOOD as HOUSE_GOOD, HousesType_HOUSE_GREECE as HOUSE_GREECE,
+    HousesType_HOUSE_MULTI1 as HOUSE_MULTI1, HousesType_HOUSE_NEUTRAL as HOUSE_NEUTRAL,
+    HousesType_HOUSE_SPAIN as HOUSE_SPAIN, HousesType_HOUSE_TURKEY as HOUSE_TURKEY,
+    HousesType_HOUSE_UKRAINE as HOUSE_UKRAINE, HousesType_HOUSE_USSR as HOUSE_USSR,
     OverlayType_OVERLAY_BARBWIRE_WALL as OVERLAY_BARBWIRE_WALL,
     OverlayType_OVERLAY_BRICK_WALL as OVERLAY_BRICK_WALL,
     OverlayType_OVERLAY_CYCLONE_WALL as OVERLAY_CYCLONE_WALL,
-    OverlayType_OVERLAY_FENCE as OVERLAY_FENCE,
-    OverlayType_OVERLAY_GOLD1 as OVERLAY_GOLD1,
+    OverlayType_OVERLAY_FENCE as OVERLAY_FENCE, OverlayType_OVERLAY_GOLD1 as OVERLAY_GOLD1,
     OverlayType_OVERLAY_SANDBAG_WALL as OVERLAY_SANDBAG_WALL,
-    OverlayType_OVERLAY_WOOD_WALL as OVERLAY_WOOD_WALL,
-    SmudgeType_SMUDGE_BIB2 as SMUDGE_BIB2,
-    SmudgeType_SMUDGE_BIB3 as SMUDGE_BIB3,
-    SmudgeType_SMUDGE_CRATER2 as SMUDGE_CRATER2,
-    SmudgeType_SMUDGE_CRATER3 as SMUDGE_CRATER3,
-    SmudgeType_SMUDGE_CRATER4 as SMUDGE_CRATER4,
-    SmudgeType_SMUDGE_CRATER5 as SMUDGE_CRATER5,
-    SmudgeType_SMUDGE_CRATER6 as SMUDGE_CRATER6,
-    SmudgeType_SMUDGE_SCORCH1 as SMUDGE_SCORCH1,
-    SmudgeType_SMUDGE_SCORCH2 as SMUDGE_SCORCH2,
-    SmudgeType_SMUDGE_SCORCH3 as SMUDGE_SCORCH3,
-    SmudgeType_SMUDGE_SCORCH4 as SMUDGE_SCORCH4,
-    SmudgeType_SMUDGE_SCORCH5 as SMUDGE_SCORCH5,
-    SmudgeType_SMUDGE_SCORCH6 as SMUDGE_SCORCH6,
+    OverlayType_OVERLAY_WOOD_WALL as OVERLAY_WOOD_WALL, SmudgeType_SMUDGE_BIB2 as SMUDGE_BIB2,
+    SmudgeType_SMUDGE_BIB3 as SMUDGE_BIB3, SmudgeType_SMUDGE_CRATER2 as SMUDGE_CRATER2,
+    SmudgeType_SMUDGE_CRATER3 as SMUDGE_CRATER3, SmudgeType_SMUDGE_CRATER4 as SMUDGE_CRATER4,
+    SmudgeType_SMUDGE_CRATER5 as SMUDGE_CRATER5, SmudgeType_SMUDGE_CRATER6 as SMUDGE_CRATER6,
+    SmudgeType_SMUDGE_SCORCH1 as SMUDGE_SCORCH1, SmudgeType_SMUDGE_SCORCH2 as SMUDGE_SCORCH2,
+    SmudgeType_SMUDGE_SCORCH3 as SMUDGE_SCORCH3, SmudgeType_SMUDGE_SCORCH4 as SMUDGE_SCORCH4,
+    SmudgeType_SMUDGE_SCORCH5 as SMUDGE_SCORCH5, SmudgeType_SMUDGE_SCORCH6 as SMUDGE_SCORCH6,
 };
 
 /// The single pool buffer, leaked once. The shipped `Smudges` heap is a static
@@ -337,8 +323,8 @@ pub unsafe extern "C" fn cnc_smudge_new(
     pos: i32,
     house: i32,
 ) -> *mut SmudgeClass {
-    let memory = SmudgeClass::operator_new_1(std::mem::size_of::<SmudgeClass>())
-        as *mut SmudgeClass;
+    let memory =
+        SmudgeClass::operator_new_1(std::mem::size_of::<SmudgeClass>()) as *mut SmudgeClass;
     if memory.is_null() {
         return std::ptr::null_mut();
     }
@@ -351,8 +337,8 @@ pub unsafe extern "C" fn cnc_smudge_new(
 /// `IsDown` written the way `Unlimbo` leaves them.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_smudge_prepare(smudge_type: i32, coord: u32) -> *mut SmudgeClass {
-    let memory = SmudgeClass::operator_new_1(std::mem::size_of::<SmudgeClass>())
-        as *mut SmudgeClass;
+    let memory =
+        SmudgeClass::operator_new_1(std::mem::size_of::<SmudgeClass>()) as *mut SmudgeClass;
     if memory.is_null() {
         return std::ptr::null_mut();
     }
@@ -467,10 +453,7 @@ pub unsafe extern "C" fn cnc_smudge_ini_count(section: *const c_char) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_smudge_ini_entry(
-    section: *const c_char,
-    index: i32,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_smudge_ini_entry(section: *const c_char, index: i32) -> *const c_char {
     CCINIClass::Get_Entry(ini_mut(), section, index)
 }
 

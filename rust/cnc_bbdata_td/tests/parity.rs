@@ -9,20 +9,18 @@
 // `:611-625` / `:1414`. The flattened `RawFileClass` base is `WWFILE.H`.
 
 use cnc_bbdata_td::{
-    as_reference, construct_fresh, destroy, name, one_time, snapshot,
-    BulletTypeClass, BulletType_BULLET_APDS, BulletType_BULLET_BULLET,
-    BulletType_BULLET_CHEMSPRAY, BulletType_BULLET_COUNT, BulletType_BULLET_FIRST,
-    BulletType_BULLET_FLAME, BulletType_BULLET_GRENADE, BulletType_BULLET_HEADBUTT,
-    BulletType_BULLET_HE, BulletType_BULLET_HONEST_JOHN, BulletType_BULLET_LASER,
-    BulletType_BULLET_NAPALM, BulletType_BULLET_NONE, BulletType_BULLET_NUKE_DOWN,
-    BulletType_BULLET_NUKE_UP, BulletType_BULLET_SAM, BulletType_BULLET_SNIPER,
-    BulletType_BULLET_SPREADFIRE, BulletType_BULLET_SSM, BulletType_BULLET_SSM2,
-    BulletType_BULLET_TOW, BulletType_BULLET_TREXBITE, SNAPSHOT_LEN,
-    AnimType_ANIM_ATOM_BLAST, AnimType_ANIM_FRAG1, AnimType_ANIM_NONE,
-    AnimType_ANIM_PIFF, ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_COUNT,
-    ArmorType_ARMOR_NONE, MPHType_MPH_FAST, MPHType_MPH_LIGHT_SPEED,
-    WarheadType_WARHEAD_COUNT, WarheadType_WARHEAD_FEEDME,
-    WarheadType_WARHEAD_FIRE, WarheadType_WARHEAD_HOLLOW_POINT,
+    as_reference, construct_fresh, destroy, name, one_time, snapshot, AnimType_ANIM_ATOM_BLAST,
+    AnimType_ANIM_FRAG1, AnimType_ANIM_NONE, AnimType_ANIM_PIFF, ArmorType_ARMOR_CONCRETE,
+    ArmorType_ARMOR_COUNT, ArmorType_ARMOR_NONE, BulletTypeClass, BulletType_BULLET_APDS,
+    BulletType_BULLET_BULLET, BulletType_BULLET_CHEMSPRAY, BulletType_BULLET_COUNT,
+    BulletType_BULLET_FIRST, BulletType_BULLET_FLAME, BulletType_BULLET_GRENADE,
+    BulletType_BULLET_HE, BulletType_BULLET_HEADBUTT, BulletType_BULLET_HONEST_JOHN,
+    BulletType_BULLET_LASER, BulletType_BULLET_NAPALM, BulletType_BULLET_NONE,
+    BulletType_BULLET_NUKE_DOWN, BulletType_BULLET_NUKE_UP, BulletType_BULLET_SAM,
+    BulletType_BULLET_SNIPER, BulletType_BULLET_SPREADFIRE, BulletType_BULLET_SSM,
+    BulletType_BULLET_SSM2, BulletType_BULLET_TOW, BulletType_BULLET_TREXBITE, MPHType_MPH_FAST,
+    MPHType_MPH_LIGHT_SPEED, WarheadType_WARHEAD_COUNT, WarheadType_WARHEAD_FEEDME,
+    WarheadType_WARHEAD_FIRE, WarheadType_WARHEAD_HOLLOW_POINT, SNAPSHOT_LEN,
 };
 
 // `One_Time` writes the table's `ImageData`, so every case holds this for its
@@ -49,9 +47,8 @@ fn field(bullet: *const BulletTypeClass, index: usize) -> i64 {
 }
 
 const NAMES: [&str; 19] = [
-    "50cal", "50cal", "120mm", "120mm", "DRAGON", "DRAGON", "MISSILE",
-    "DRAGON", "FLAME", "FLAME", "BOMBLET", "BOMB", "Laser", "ATOMICUP",
-    "ATOMICDN", "MISSILE", "50cal", "GORE", "CHEW",
+    "50cal", "50cal", "120mm", "120mm", "DRAGON", "DRAGON", "MISSILE", "DRAGON", "FLAME", "FLAME",
+    "BOMBLET", "BOMB", "Laser", "ATOMICUP", "ATOMICDN", "MISSILE", "50cal", "GORE", "CHEW",
 ];
 
 // `[IsHigh, IsArcing, IsHoming, IsDropping, IsInvisible, IsProximityArmed,
@@ -88,9 +85,8 @@ const TYPES: [i8; 19] = [
 
 // The `One_Time` image tokens; the invisible entries keep their null.
 const TOKENS: [i64; 19] = [
-    0, 0, 1769255359, 1769255359, 2023107465, 2023107465, 2781207669,
-    2023107465, 0, 0, 120675521, 1807674547, 0, 389130839, 4024279377,
-    2781207669, 0, 0, 0,
+    0, 0, 1769255359, 1769255359, 2023107465, 2023107465, 2781207669, 2023107465, 0, 0, 120675521,
+    1807674547, 0, 389130839, 4024279377, 2781207669, 0, 0, 0,
 ];
 
 #[test]

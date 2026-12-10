@@ -12,14 +12,12 @@
 // (`HEAP.CPP:471-478`).
 
 use cnc_warhead::{
-    as_pointer, delete_warhead, heap_capacity, heap_count, heap_id, heap_ptr,
-    ini_destroy, ini_new, ini_put, init, new_warhead, read_ini, snapshot,
-    fixed, ArmorType_ARMOR_ALUMINUM, ArmorType_ARMOR_CONCRETE,
-    ArmorType_ARMOR_COUNT, ArmorType_ARMOR_FIRST, ArmorType_ARMOR_NONE,
-    ArmorType_ARMOR_STEEL, ArmorType_ARMOR_WOOD, WarheadTypeClass,
-    WarheadType_WARHEAD_AP, WarheadType_WARHEAD_COUNT,
-    WarheadType_WARHEAD_FIRE, WarheadType_WARHEAD_HE, WarheadType_WARHEAD_NONE,
-    WarheadType_WARHEAD_SA, SNAPSHOT_LEN,
+    as_pointer, delete_warhead, fixed, heap_capacity, heap_count, heap_id, heap_ptr, ini_destroy,
+    ini_new, ini_put, init, new_warhead, read_ini, snapshot, ArmorType_ARMOR_ALUMINUM,
+    ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_COUNT, ArmorType_ARMOR_FIRST, ArmorType_ARMOR_NONE,
+    ArmorType_ARMOR_STEEL, ArmorType_ARMOR_WOOD, WarheadTypeClass, WarheadType_WARHEAD_AP,
+    WarheadType_WARHEAD_COUNT, WarheadType_WARHEAD_FIRE, WarheadType_WARHEAD_HE,
+    WarheadType_WARHEAD_NONE, WarheadType_WARHEAD_SA, SNAPSHOT_LEN,
 };
 
 // The heap and the INI tokenizer are process-global, so every test that
@@ -184,7 +182,12 @@ fn read_ini_reads_every_shipped_key_and_the_verses_table() {
         ini_put(ini, c"SA".as_ptr(), c"Ore".as_ptr(), c"1".as_ptr());
         ini_put(ini, c"SA".as_ptr(), c"Explosion".as_ptr(), c"3".as_ptr());
         ini_put(ini, c"SA".as_ptr(), c"InfDeath".as_ptr(), c"5".as_ptr());
-        ini_put(ini, c"SA".as_ptr(), c"Verses".as_ptr(), c"50%,100%,25%,0%,200%".as_ptr());
+        ini_put(
+            ini,
+            c"SA".as_ptr(),
+            c"Verses".as_ptr(),
+            c"50%,100%,25%,0%,200%".as_ptr(),
+        );
         assert!(read_ini(warhead, ini));
 
         let values = snapshot(warhead);
@@ -255,14 +258,16 @@ fn a_decimal_verse_is_the_fixed_ascii_constructor() {
     let warhead = fresh(c"SA");
     let ini = ini_new();
     unsafe {
-        ini_put(ini, c"SA".as_ptr(), c"Verses".as_ptr(), c"25.5,1.0,.5,0%,100%".as_ptr());
+        ini_put(
+            ini,
+            c"SA".as_ptr(),
+            c"Verses".as_ptr(),
+            c"25.5,1.0,.5,0%,100%".as_ptr(),
+        );
         assert!(read_ini(warhead, ini));
         let values = snapshot(warhead);
         // 25.5, 1.0, 0.5, 0, 1.0.
-        assert_eq!(
-            &values[6..11],
-            &[1671168, 65536, 32768, 0, 65536]
-        );
+        assert_eq!(&values[6..11], &[1671168, 65536, 32768, 0, 65536]);
         ini_destroy(ini);
         delete_warhead(warhead);
     }

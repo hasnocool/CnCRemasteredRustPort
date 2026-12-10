@@ -327,9 +327,7 @@ impl ColorList {
     }
 
     pub fn count(&self) -> i32 {
-        unsafe {
-            generated::DynamicVectorClass_const_char_ptr_::Count(&raw const self.raw.List)
-        }
+        unsafe { generated::DynamicVectorClass_const_char_ptr_::Count(&raw const self.raw.List) }
     }
 
     pub fn color(&self, index: i32) -> *mut RemapControlType {

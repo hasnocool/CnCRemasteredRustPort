@@ -8,8 +8,8 @@
 
 use cnc_options::{
     ini_lookup_bool, ini_lookup_fixed_raw, ini_lookup_int, reset_engine, set_file_available,
-    set_ini_bool, set_ini_fixed_raw, set_ini_int, set_slow_palette, set_theme_playing, slow_palette,
-    Options, FIXED_HALF_RAW, FIXED_QUARTER_RAW, SCORE_VOLUME_RAW, VOLUME_RAW,
+    set_ini_bool, set_ini_fixed_raw, set_ini_int, set_slow_palette, set_theme_playing,
+    slow_palette, Options, FIXED_HALF_RAW, FIXED_QUARTER_RAW, SCORE_VOLUME_RAW, VOLUME_RAW,
 };
 
 fn serial() -> std::sync::MutexGuard<'static, ()> {
@@ -223,8 +223,14 @@ fn save_settings_writes_the_shipped_keys() {
     assert_eq!(ini_lookup_int("Options", "GameSpeed"), 3);
     assert_eq!(ini_lookup_int("Options", "ScrollRate"), 3);
     assert_eq!(ini_lookup_fixed_raw("Options", "Volume"), VOLUME_RAW);
-    assert_eq!(ini_lookup_fixed_raw("Options", "ScoreVolume"), SCORE_VOLUME_RAW);
-    assert_eq!(ini_lookup_fixed_raw("Options", "Brightness"), FIXED_HALF_RAW);
+    assert_eq!(
+        ini_lookup_fixed_raw("Options", "ScoreVolume"),
+        SCORE_VOLUME_RAW
+    );
+    assert_eq!(
+        ini_lookup_fixed_raw("Options", "Brightness"),
+        FIXED_HALF_RAW
+    );
     assert_eq!(ini_lookup_fixed_raw("Options", "Color"), FIXED_HALF_RAW);
     assert_eq!(ini_lookup_bool("Options", "AutoScroll"), 1);
     assert_eq!(ini_lookup_bool("Options", "PaletteScroll"), 1);

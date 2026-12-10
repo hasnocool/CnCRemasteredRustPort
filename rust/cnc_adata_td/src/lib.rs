@@ -12,7 +12,12 @@
 //! The translation is `src/generated.rs`; `generated/adata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -251,9 +256,7 @@ pub unsafe extern "C" fn cnc_adata_td_destroy(anim: *mut AnimTypeClass) {
 /// # Safety
 /// `anim` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_adata_td_name(
-    anim: *const AnimTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_adata_td_name(anim: *const AnimTypeClass) -> *const c_char {
     name(anim)
 }
 
@@ -276,9 +279,7 @@ pub unsafe extern "C" fn cnc_adata_td_snapshot(
 /// # Safety
 /// `anim` must be a valid `AnimType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_adata_td_as_reference(
-    anim: AnimType,
-) -> *const AnimTypeClass {
+pub unsafe extern "C" fn cnc_adata_td_as_reference(anim: AnimType) -> *const AnimTypeClass {
     as_reference(anim)
 }
 

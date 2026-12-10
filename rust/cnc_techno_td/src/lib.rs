@@ -7,15 +7,15 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::{c_char, c_void};
 use cnc_support::libcshim::CrtArg;
 use cnc_support::libcshim::{cnc_atoi, cnc_strchr, cnc_strlen, cnc_strncpy};
 pub use cnc_support::postfix;
+use std::os::raw::{c_char, c_void};
 
 mod generated {
+    use crate::fx::*;
     use crate::libcshim::*;
     use crate::postfix::*;
-    use crate::fx::*;
     include!("generated.rs");
 }
 
@@ -111,11 +111,7 @@ impl ObjectClass {
     pub unsafe fn Can_Capture(_this: *const Self) -> bool {
         false
     }
-    pub unsafe fn Can_Enter_Cell(
-        _this: *const Self,
-        _cell: i16,
-        _facing: FacingType,
-    ) -> MoveType {
+    pub unsafe fn Can_Enter_Cell(_this: *const Self, _cell: i16, _facing: FacingType) -> MoveType {
         MoveType_MOVE_OK
     }
     pub unsafe fn Is_Selected_By_Player(_this: *const Self) -> bool {
@@ -198,7 +194,12 @@ impl RadioClass {
 
 impl MonoClass {
     pub unsafe fn Set_Cursor(_this: *mut Self, _x: i32, _y: i32) {}
-    pub unsafe fn Printf<const N: usize>(_this: *mut Self, _fmt: *const c_char, _args: Box<[CrtArg; N]>) {}
+    pub unsafe fn Printf<const N: usize>(
+        _this: *mut Self,
+        _fmt: *const c_char,
+        _args: Box<[CrtArg; N]>,
+    ) {
+    }
     pub unsafe fn Text_Print(_this: *mut Self, _text: *const c_char, _x: i32, _y: i32) {}
 }
 
@@ -383,11 +384,7 @@ impl TriggerClass {
     pub unsafe fn Spring_3(_this: *mut Self, _event: EventType, _house: HousesType) -> bool {
         false
     }
-    pub unsafe fn Spring_4(
-        _this: *mut Self,
-        _event: EventType,
-        _object: *mut ObjectClass,
-    ) -> bool {
+    pub unsafe fn Spring_4(_this: *mut Self, _event: EventType, _object: *mut ObjectClass) -> bool {
         false
     }
 }
@@ -417,12 +414,7 @@ impl SuperClass {
         (*this).IsSuspended = on as u32;
         on
     }
-    pub unsafe fn Enable(
-        this: *mut Self,
-        _onetime: bool,
-        _player: bool,
-        _quiet: bool,
-    ) -> bool {
+    pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
         (*this).IsPresent = 1;
         true
     }
@@ -563,7 +555,6 @@ impl OverlayTypeClass {
         (-1 as OverlayType)
     }
 }
-
 
 impl CellClass {
     pub unsafe fn Wall_Update(_this: *mut Self) {}
@@ -717,19 +708,32 @@ impl BaseClass {
     }
 }
 
-
 impl BulletTypeClass {
     pub unsafe fn As_Reference(_type: BulletType) -> *const BulletTypeClass {
         static BULLET: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-        (*BULLET.get_or_init(|| { let b = Box::leak(Box::new(unsafe { std::mem::zeroed() })); b as *mut BulletTypeClass as usize })) as *const BulletTypeClass
+        (*BULLET.get_or_init(|| {
+            let b = Box::leak(Box::new(unsafe { std::mem::zeroed() }));
+            b as *mut BulletTypeClass as usize
+        })) as *const BulletTypeClass
     }
 }
 
 impl GraphicViewPortClass {
-    pub unsafe fn Draw_Line(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {}
-    pub unsafe fn Draw_Rect(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {}
-    pub unsafe fn Fill_Rect(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {}
-    pub unsafe fn Remap(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _remap: *const u8) {}
+    pub unsafe fn Draw_Line(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {
+    }
+    pub unsafe fn Draw_Rect(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {
+    }
+    pub unsafe fn Fill_Rect(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {
+    }
+    pub unsafe fn Remap(
+        _this: *mut Self,
+        _x1: i32,
+        _y1: i32,
+        _x2: i32,
+        _y2: i32,
+        _remap: *const u8,
+    ) {
+    }
 }
 
 impl Keyboard {
@@ -737,7 +741,6 @@ impl Keyboard {
         false
     }
 }
-
 
 impl UnitTrackerClass {
     pub unsafe fn Increment_Unit_Total_4(_this: *mut Self, _unit_type: i32) {}
@@ -760,7 +763,6 @@ impl ObjectTypeClass {
         0
     }
 }
-
 
 impl SmudgeClass {
     pub unsafe fn construct_1(this: *mut Self, _type: SmudgeType, _pos: u32, _house: HousesType) {
@@ -938,13 +940,11 @@ pub unsafe fn Target_Legal_110(_target: u16) -> bool {
 /// Free functions the generated bodies call, re-exported into the module.
 pub mod fx {
     pub use super::{
-        As_Building_111, As_Coord_113, As_Object_114, As_Target_117, As_Techno_115,
-        Bound_109, CC_Draw_Line_107, CC_Draw_Pip_127, CC_Draw_Shape_125,
-        CC_Draw_Shape_126, Cardinal_To_Fixed_124,
-        DLL_Export_Get_Input_Key_State_121, Dir_Facing_119, Direction_118,
-        Distance_112, Fixed_To_Cardinal_108, On_Achievement_Event_122,
-        Queue_Mission_120, Random_Pick_100, Random_Pick_101, Sound_Effect_123,
-        Target_Legal_110,
+        As_Building_111, As_Coord_113, As_Object_114, As_Target_117, As_Techno_115, Bound_109,
+        CC_Draw_Line_107, CC_Draw_Pip_127, CC_Draw_Shape_125, CC_Draw_Shape_126,
+        Cardinal_To_Fixed_124, DLL_Export_Get_Input_Key_State_121, Dir_Facing_119, Direction_118,
+        Distance_112, Fixed_To_Cardinal_108, On_Achievement_Event_122, Queue_Mission_120,
+        Random_Pick_100, Random_Pick_101, Sound_Effect_123, Target_Legal_110,
     };
 }
 
@@ -1100,11 +1100,39 @@ pub unsafe extern "C" fn cnc_techno_td_new_type(
     armor: ArmorType,
 ) -> *mut TechnoType {
     Box::into_raw(Box::new(TechnoType::new(
-        name, ininame, level, pre, is_leader, is_scanner, is_nominal, is_transporter,
-        is_flammable, is_crushable, is_stealthy, is_selectable, is_legal_target,
-        is_insignificant, is_immune, is_theater, is_twoshooter, is_turret_equipped,
-        is_repairable, is_buildable, is_crew, ammo, strength, maxspeed, sightrange,
-        cost, scenario, risk, reward, ownable, primary, secondary, armor,
+        name,
+        ininame,
+        level,
+        pre,
+        is_leader,
+        is_scanner,
+        is_nominal,
+        is_transporter,
+        is_flammable,
+        is_crushable,
+        is_stealthy,
+        is_selectable,
+        is_legal_target,
+        is_insignificant,
+        is_immune,
+        is_theater,
+        is_twoshooter,
+        is_turret_equipped,
+        is_repairable,
+        is_buildable,
+        is_crew,
+        ammo,
+        strength,
+        maxspeed,
+        sightrange,
+        cost,
+        scenario,
+        risk,
+        reward,
+        ownable,
+        primary,
+        secondary,
+        armor,
     )))
 }
 
@@ -1204,7 +1232,11 @@ pub unsafe extern "C" fn cnc_techno_td_get_archive_target(techno: *const Techno)
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_house_nonnull(techno: *const Techno) -> i32 {
-    if (*techno).raw.House.is_null() { 0 } else { 1 }
+    if (*techno).raw.House.is_null() {
+        0
+    } else {
+        1
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_is_owned_by_player(techno: *const Techno) -> u32 {
@@ -1279,7 +1311,10 @@ pub unsafe extern "C" fn cnc_techno_td_fire_direction(techno: *const Techno) -> 
     TechnoClass::Fire_Direction(&raw const (*techno).raw) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_techno_td_is_cloaked_houses(techno: *const Techno, house: i32) -> bool {
+pub unsafe extern "C" fn cnc_techno_td_is_cloaked_houses(
+    techno: *const Techno,
+    house: i32,
+) -> bool {
     TechnoClass::Is_Cloaked_53(&raw const (*techno).raw, house as HousesType)
 }
 #[no_mangle]
@@ -1337,7 +1372,11 @@ pub unsafe extern "C" fn cnc_techno_td_time_to_build(ty: *const TechnoType, hous
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_cameo_is_null(ty: *const TechnoType) -> i32 {
-    if TechnoTypeClass::Get_Cameo_Data(&raw const (*ty).raw).is_null() { 1 } else { 0 }
+    if TechnoTypeClass::Get_Cameo_Data(&raw const (*ty).raw).is_null() {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_legal_placement(ty: *const TechnoType, cell: i32) -> i32 {

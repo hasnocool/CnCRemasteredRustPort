@@ -51,7 +51,11 @@ fn empty_payload_round_trips() {
     pipe.attach(&mut sink);
     pipe.flush();
     let compressed = sink.collected();
-    assert!(compressed.is_empty(), "no blocks for no data, got {}", compressed.len());
+    assert!(
+        compressed.is_empty(),
+        "no blocks for no data, got {}",
+        compressed.len()
+    );
 }
 
 /// RLE-ish data compresses smaller than its input through the pipe.
@@ -64,7 +68,12 @@ fn repetitive_data_compresses() {
     pipe.put(&data);
     pipe.flush();
     let compressed = sink.collected();
-    assert!(compressed.len() < data.len(), "{} bytes in, {} out", data.len(), compressed.len());
+    assert!(
+        compressed.len() < data.len(),
+        "{} bytes in, {} out",
+        data.len(),
+        compressed.len()
+    );
 
     let mut source = SourceStraw::new(compressed);
     let mut straw = LzwStraw::new(cnc_lzwstraw::CompControl::Decompress, 4096);

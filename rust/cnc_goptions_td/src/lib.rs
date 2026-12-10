@@ -190,7 +190,9 @@ static mut ACTION_MOVIE: [u8; 64] = [0; 64];
 static mut VERSION_TEXT: [u8; 16] = [0; 16];
 static mut BLACK_PALETTE_BUF: [u8; 768] = [0; 768];
 static mut BLACK_PALETTE_PTR: *mut u8 = &raw mut BLACK_PALETTE_BUF as *mut u8;
-static mut ALL_SURFACES: AllSurfacesClass = AllSurfacesClass { SurfacesRestored: false };
+static mut ALL_SURFACES: AllSurfacesClass = AllSurfacesClass {
+    SurfacesRestored: false,
+};
 static mut BREAKOUT_ALLOWED: bool = false;
 static mut PLAYER_RESTARTS: bool = false;
 static mut GAME_TO_PLAY: i32 = 0;
@@ -198,24 +200,60 @@ static mut FONT_HEIGHT: i32 = 8;
 static mut FONT_Y_SPACING: i32 = 2;
 static mut OPTIONS_SHAPE: [u8; 16] = [0; 16];
 
-pub fn seen_buff() -> *mut GraphicViewPortClass { &raw mut SEEN_BUFF }
-pub fn hidden_page() -> *mut GraphicViewPortClass { &raw mut HIDDEN_PAGE }
-pub fn logic_page() -> *mut *mut GraphicViewPortClass { &raw mut LOGIC_PAGE_PTR }
-pub fn map() -> *mut MapClass { &raw mut MAP_OBJ }
-pub fn theme() -> *mut ThemeClass { &raw mut THEME_OBJ }
-pub fn out_list() -> *mut EventListClass { &raw mut OUT_LIST }
-pub fn window_list() -> *mut [[i32; 8]; 16] { &raw mut WINDOW_LIST }
-pub fn scenario_name() -> *mut *mut c_char { &raw mut SCENARIO_NAME }
-pub fn brief_movie() -> *mut c_char { &raw mut BRIEF_MOVIE as *mut c_char }
-pub fn action_movie() -> *mut c_char { &raw mut ACTION_MOVIE as *mut c_char }
-pub fn version_text() -> *mut c_char { &raw mut VERSION_TEXT as *mut c_char }
-pub fn black_palette() -> *mut *mut u8 { &raw mut BLACK_PALETTE_PTR }
-pub fn all_surfaces() -> *mut AllSurfacesClass { &raw mut ALL_SURFACES }
-pub fn breakout_allowed() -> *mut bool { &raw mut BREAKOUT_ALLOWED }
-pub fn player_restarts() -> *mut bool { &raw mut PLAYER_RESTARTS }
-pub fn game_to_play() -> *mut i32 { &raw mut GAME_TO_PLAY }
-pub fn font_height() -> *mut i32 { &raw mut FONT_HEIGHT }
-pub fn font_spacing() -> *mut i32 { &raw mut FONT_Y_SPACING }
+pub fn seen_buff() -> *mut GraphicViewPortClass {
+    &raw mut SEEN_BUFF
+}
+pub fn hidden_page() -> *mut GraphicViewPortClass {
+    &raw mut HIDDEN_PAGE
+}
+pub fn logic_page() -> *mut *mut GraphicViewPortClass {
+    &raw mut LOGIC_PAGE_PTR
+}
+pub fn map() -> *mut MapClass {
+    &raw mut MAP_OBJ
+}
+pub fn theme() -> *mut ThemeClass {
+    &raw mut THEME_OBJ
+}
+pub fn out_list() -> *mut EventListClass {
+    &raw mut OUT_LIST
+}
+pub fn window_list() -> *mut [[i32; 8]; 16] {
+    &raw mut WINDOW_LIST
+}
+pub fn scenario_name() -> *mut *mut c_char {
+    &raw mut SCENARIO_NAME
+}
+pub fn brief_movie() -> *mut c_char {
+    &raw mut BRIEF_MOVIE as *mut c_char
+}
+pub fn action_movie() -> *mut c_char {
+    &raw mut ACTION_MOVIE as *mut c_char
+}
+pub fn version_text() -> *mut c_char {
+    &raw mut VERSION_TEXT as *mut c_char
+}
+pub fn black_palette() -> *mut *mut u8 {
+    &raw mut BLACK_PALETTE_PTR
+}
+pub fn all_surfaces() -> *mut AllSurfacesClass {
+    &raw mut ALL_SURFACES
+}
+pub fn breakout_allowed() -> *mut bool {
+    &raw mut BREAKOUT_ALLOWED
+}
+pub fn player_restarts() -> *mut bool {
+    &raw mut PLAYER_RESTARTS
+}
+pub fn game_to_play() -> *mut i32 {
+    &raw mut GAME_TO_PLAY
+}
+pub fn font_height() -> *mut i32 {
+    &raw mut FONT_HEIGHT
+}
+pub fn font_spacing() -> *mut i32 {
+    &raw mut FONT_Y_SPACING
+}
 
 // ---------------------------------------------------------------------------
 // The closure the generated code calls (mirrors `goptionsstub.cpp`).
@@ -263,8 +301,14 @@ pub unsafe fn rec_fancy(text: i32, x: i32, y: i32, fore: i32, back: u32, flag: i
 }
 
 pub unsafe fn rec_fancy_version(
-    x: i32, y: i32, fore: i32, back: u32, flag: i32,
-    scen: *mut c_char, version_number: i32, vtext: *mut c_char,
+    x: i32,
+    y: i32,
+    fore: i32,
+    back: u32,
+    flag: i32,
+    scen: *mut c_char,
+    version_number: i32,
+    vtext: *mut c_char,
 ) {
     if RECORD.FancyVersionCalls == 0 {
         RECORD.FancyVersionX = x;
@@ -283,14 +327,25 @@ pub unsafe fn version_number() -> i32 {
     VERSION_NUMBER_RESULT
 }
 
-pub unsafe fn seen_width(_this: *mut GraphicViewPortClass) -> i32 { SEEN_W }
-pub unsafe fn seen_height(_this: *mut GraphicViewPortClass) -> i32 { SEEN_H }
+pub unsafe fn seen_width(_this: *mut GraphicViewPortClass) -> i32 {
+    SEEN_W
+}
+pub unsafe fn seen_height(_this: *mut GraphicViewPortClass) -> i32 {
+    SEEN_H
+}
 
 pub unsafe fn hidden_clear(_this: *mut GraphicViewPortClass) {
     RECORD.HiddenClearCalls += 1;
 }
 
-pub unsafe fn draw_line(_this: *mut GraphicViewPortClass, x0: i32, y0: i32, x1: i32, y1: i32, color: i32) {
+pub unsafe fn draw_line(
+    _this: *mut GraphicViewPortClass,
+    x0: i32,
+    y0: i32,
+    x1: i32,
+    y1: i32,
+    color: i32,
+) {
     RECORD.DrawLineCalls += 1;
     RECORD.DrawLineX0 = x0;
     RECORD.DrawLineY0 = y0;
@@ -338,7 +393,11 @@ pub unsafe fn mix_retrieve(filename: *const c_char) -> *const c_void {
         let mut ok = true;
         loop {
             let a = *filename.add(i);
-            let b = if i < target.len() { target[i] as c_char } else { 0 };
+            let b = if i < target.len() {
+                target[i] as c_char
+            } else {
+                0
+            };
             if a != b {
                 ok = false;
                 break;
@@ -355,8 +414,12 @@ pub unsafe fn mix_retrieve(filename: *const c_char) -> *const c_void {
     OPTIONS_SHAPE.as_ptr() as *const c_void
 }
 
-pub unsafe fn rec_hide_mouse() { RECORD.HideMouseCalls += 1; }
-pub unsafe fn rec_show_mouse() { RECORD.ShowMouseCalls += 1; }
+pub unsafe fn rec_hide_mouse() {
+    RECORD.HideMouseCalls += 1;
+}
+pub unsafe fn rec_show_mouse() {
+    RECORD.ShowMouseCalls += 1;
+}
 
 pub unsafe fn hilite_tab(id: i32) {
     RECORD.HiliteTabCalls += 1;
@@ -366,20 +429,46 @@ pub unsafe fn hilite_tab(id: i32) {
 pub unsafe fn rec_button(id: i32, text: i32, style: i32, x: i32, y: i32, w: i32, h: i32) {
     if RECORD.ButtonCreations < 8 {
         RECORD.Buttons[RECORD.ButtonCreations as usize] = CNC_GOptions_Button {
-            id, text, style, x, y, w, h,
+            id,
+            text,
+            style,
+            x,
+            y,
+            w,
+            h,
         };
     }
     RECORD.ButtonCreations += 1;
 }
 
 pub unsafe fn rec_add_tail(
-    this_kind: i32, this_id: i32, this_x: i32, this_y: i32, this_w: i32, this_h: i32,
-    list_kind: i32, list_id: i32, list_x: i32, list_y: i32, list_w: i32, list_h: i32,
+    this_kind: i32,
+    this_id: i32,
+    this_x: i32,
+    this_y: i32,
+    this_w: i32,
+    this_h: i32,
+    list_kind: i32,
+    list_id: i32,
+    list_x: i32,
+    list_y: i32,
+    list_w: i32,
+    list_h: i32,
 ) {
     if RECORD.AddTailCalls < 16 {
         RECORD.AddTail[RECORD.AddTailCalls as usize] = CNC_GOptions_AddTail {
-            this_kind, this_id, this_x, this_y, this_w, this_h,
-            list_kind, list_id, list_x, list_y, list_w, list_h,
+            this_kind,
+            this_id,
+            this_x,
+            this_y,
+            this_w,
+            this_h,
+            list_kind,
+            list_id,
+            list_x,
+            list_y,
+            list_w,
+            list_h,
         };
     }
     RECORD.AddTailCalls += 1;
@@ -393,11 +482,25 @@ pub unsafe fn rec_draw_all(forced: i32) {
 }
 
 pub unsafe fn rec_draw_visit(
-    kind: i32, id: i32, x: i32, y: i32, w: i32, h: i32, redrew: i32, repaint: i32,
+    kind: i32,
+    id: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    redrew: i32,
+    repaint: i32,
 ) {
     if RECORD.VisitCalls < 32 {
         RECORD.Visits[RECORD.VisitCalls as usize] = CNC_GOptions_Visit {
-            kind, id, x, y, w, h, redrew, repaint,
+            kind,
+            id,
+            x,
+            y,
+            w,
+            h,
+            redrew,
+            repaint,
         };
     }
     RECORD.VisitCalls += 1;
@@ -453,7 +556,13 @@ pub unsafe fn game_controls_process(_this: *mut GameControlsClass) {
     RECORD.GameControlsCalls += 1;
 }
 
-pub unsafe fn message_box_process(_this: *mut CCMessageBox, a0: i32, a1: i32, a2: i32, a3: i32) -> i32 {
+pub unsafe fn message_box_process(
+    _this: *mut CCMessageBox,
+    a0: i32,
+    a1: i32,
+    a2: i32,
+    a3: i32,
+) -> i32 {
     RECORD.MessageBoxCalls += 1;
     RECORD.MBArgs0 = a0;
     RECORD.MBArgs1 = a1;
@@ -697,15 +806,51 @@ pub fn push_input(key: i32) {
     }
 }
 
-pub fn set_main_loop(result: i32) { unsafe { MAIN_LOOP_RESULT = result; } }
-pub fn set_load_result(result: i32) { unsafe { LOAD_RESULT = result; } }
-pub fn set_restate_result(result: i32) { unsafe { RESTATE_RESULT = result; } }
-pub fn set_surrender_result(result: i32) { unsafe { SURRENDER_RESULT = result; } }
-pub fn set_message_box_result(result: i32) { unsafe { MESSAGE_BOX_RESULT = result; } }
-pub fn set_confirmation_result(result: i32) { unsafe { CONFIRMATION_RESULT = result; } }
-pub fn set_file_available_result(result: i32) { unsafe { FILE_AVAILABLE_RESULT = result; } }
-pub fn set_version_number_result(result: i32) { unsafe { VERSION_NUMBER_RESULT = result; } }
-pub fn set_game(ty: i32) { unsafe { GAME_TO_PLAY = ty; } }
+pub fn set_main_loop(result: i32) {
+    unsafe {
+        MAIN_LOOP_RESULT = result;
+    }
+}
+pub fn set_load_result(result: i32) {
+    unsafe {
+        LOAD_RESULT = result;
+    }
+}
+pub fn set_restate_result(result: i32) {
+    unsafe {
+        RESTATE_RESULT = result;
+    }
+}
+pub fn set_surrender_result(result: i32) {
+    unsafe {
+        SURRENDER_RESULT = result;
+    }
+}
+pub fn set_message_box_result(result: i32) {
+    unsafe {
+        MESSAGE_BOX_RESULT = result;
+    }
+}
+pub fn set_confirmation_result(result: i32) {
+    unsafe {
+        CONFIRMATION_RESULT = result;
+    }
+}
+pub fn set_file_available_result(result: i32) {
+    unsafe {
+        FILE_AVAILABLE_RESULT = result;
+    }
+}
+pub fn set_version_number_result(result: i32) {
+    unsafe {
+        VERSION_NUMBER_RESULT = result;
+    }
+}
+pub fn set_game(ty: i32) {
+    unsafe {
+        GAME_TO_PLAY = ty;
+    }
+}
 
 unsafe fn copy_into(dest: *mut u8, src: *const c_char, cap: usize) {
     if src.is_null() {
@@ -723,7 +868,12 @@ unsafe fn copy_into(dest: *mut u8, src: *const c_char, cap: usize) {
     *dest.add(cap - 1) = 0;
 }
 
-pub fn set_scen(scenario: *mut c_char, brief: *const c_char, action: *const c_char, version_text: *const c_char) {
+pub fn set_scen(
+    scenario: *mut c_char,
+    brief: *const c_char,
+    action: *const c_char,
+    version_text: *const c_char,
+) {
     unsafe {
         SCENARIO_NAME = scenario;
         copy_into(BRIEF_MOVIE.as_mut_ptr(), brief, 64);
@@ -751,7 +901,9 @@ pub fn set_window(window: i32, x: i32, y: i32, w: i32, h: i32) {
 }
 
 pub fn set_surfaces(restored: bool) {
-    unsafe { ALL_SURFACES.SurfacesRestored = restored; }
+    unsafe {
+        ALL_SURFACES.SurfacesRestored = restored;
+    }
 }
 
 pub fn set_flags(breakout: bool, restarts: bool) {
@@ -761,8 +913,12 @@ pub fn set_flags(breakout: bool, restarts: bool) {
     }
 }
 
-pub fn breakout_get() -> bool { unsafe { BREAKOUT_ALLOWED } }
-pub fn restarts_get() -> bool { unsafe { PLAYER_RESTARTS } }
+pub fn breakout_get() -> bool {
+    unsafe { BREAKOUT_ALLOWED }
+}
+pub fn restarts_get() -> bool {
+    unsafe { PLAYER_RESTARTS }
+}
 
 // ---------------------------------------------------------------------------
 // Safe wrapper over the generated dialog object.
@@ -858,7 +1014,9 @@ pub unsafe extern "C" fn cnc_goptions_td_fields(options: *const GameOptionsClass
 
 #[no_mangle]
 pub extern "C" fn cnc_goptions_td_draw_caption(text: i32, x: i32, y: i32, w: i32) {
-    unsafe { Draw_Caption_40(text, x, y, w); }
+    unsafe {
+        Draw_Caption_40(text, x, y, w);
+    }
 }
 
 #[no_mangle]
@@ -882,47 +1040,78 @@ pub extern "C" fn cnc_goptions_td_push_input(key: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_main_loop(result: i32) { set_main_loop(result); }
+pub extern "C" fn cnc_goptions_td_set_main_loop(result: i32) {
+    set_main_loop(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_load_result(result: i32) { set_load_result(result); }
+pub extern "C" fn cnc_goptions_td_set_load_result(result: i32) {
+    set_load_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_restate(result: i32) { set_restate_result(result); }
+pub extern "C" fn cnc_goptions_td_set_restate(result: i32) {
+    set_restate_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_surrender(result: i32) { set_surrender_result(result); }
+pub extern "C" fn cnc_goptions_td_set_surrender(result: i32) {
+    set_surrender_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_message_box(result: i32) { set_message_box_result(result); }
+pub extern "C" fn cnc_goptions_td_set_message_box(result: i32) {
+    set_message_box_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_confirmation(result: i32) { set_confirmation_result(result); }
+pub extern "C" fn cnc_goptions_td_set_confirmation(result: i32) {
+    set_confirmation_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_file_available(result: i32) { set_file_available_result(result); }
+pub extern "C" fn cnc_goptions_td_set_file_available(result: i32) {
+    set_file_available_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_version_number(result: i32) { set_version_number_result(result); }
+pub extern "C" fn cnc_goptions_td_set_version_number(result: i32) {
+    set_version_number_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_game(ty: i32) { set_game(ty); }
+pub extern "C" fn cnc_goptions_td_set_game(ty: i32) {
+    set_game(ty);
+}
 #[no_mangle]
 pub extern "C" fn cnc_goptions_td_set_scen(
-    scenario: *mut c_char, brief: *const c_char, action: *const c_char, version_text: *const c_char,
+    scenario: *mut c_char,
+    brief: *const c_char,
+    action: *const c_char,
+    version_text: *const c_char,
 ) {
     set_scen(scenario, brief, action, version_text);
 }
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_seen(width: i32, height: i32) { set_seen(width, height); }
+pub extern "C" fn cnc_goptions_td_set_seen(width: i32, height: i32) {
+    set_seen(width, height);
+}
 #[no_mangle]
 pub extern "C" fn cnc_goptions_td_set_window(window: i32, x: i32, y: i32, w: i32, h: i32) {
     set_window(window, x, y, w, h);
 }
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_set_surfaces(restored: i32) { set_surfaces(restored != 0); }
+pub extern "C" fn cnc_goptions_td_set_surfaces(restored: i32) {
+    set_surfaces(restored != 0);
+}
 #[no_mangle]
 pub extern "C" fn cnc_goptions_td_set_flags(breakout: i32, restarts: i32) {
     set_flags(breakout != 0, restarts != 0);
 }
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_breakout_get() -> i32 { breakout_get() as i32 }
+pub extern "C" fn cnc_goptions_td_breakout_get() -> i32 {
+    breakout_get() as i32
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_td_restarts_get() -> i32 { restarts_get() as i32 }
+pub extern "C" fn cnc_goptions_td_restarts_get() -> i32 {
+    restarts_get() as i32
+}
 
 #[no_mangle]
 pub extern "C" fn cnc_goptions_td_init_globals() {
-    unsafe { __cpp2rust_init_globals(); }
+    unsafe {
+        __cpp2rust_init_globals();
+    }
 }

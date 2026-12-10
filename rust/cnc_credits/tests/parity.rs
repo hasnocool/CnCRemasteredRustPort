@@ -8,9 +8,9 @@
 // display, sound and map recorders stand in for the screen and the mixer.
 
 use cnc_credits::{
-    draw_record, reset_draw_record, reset_frame_guard, set_frame, set_seen_width, set_timer, Credit, House,
-    ADDER_MAX, ADDER_MIN, BLACK, BLUE, FIXED_1_2, PCOLOR_GREY, PRINT_FLAGS, RESFACTOR, TBLACK,
-    TICKS_PER_SECOND, VOC_MONEY_DOWN, VOC_MONEY_UP,
+    draw_record, reset_draw_record, reset_frame_guard, set_frame, set_seen_width, set_timer,
+    Credit, House, ADDER_MAX, ADDER_MIN, BLACK, BLUE, FIXED_1_2, PCOLOR_GREY, PRINT_FLAGS,
+    RESFACTOR, TBLACK, TICKS_PER_SECOND, VOC_MONEY_DOWN, VOC_MONEY_UP,
 };
 
 /// The recorders and the seen width are process-global (the differential
@@ -45,7 +45,10 @@ fn the_closure_values_are_the_shipped_values() {
     assert_eq!(TBLACK, 0, "WWSTD.H:322, first ColorType");
     assert_eq!(BLUE, 11);
     assert_eq!(BLACK, 12);
-    assert_eq!(VOC_MONEY_UP, 82, "DEFINES.H:3240, sequential from VOC_NONE=-1");
+    assert_eq!(
+        VOC_MONEY_UP, 82,
+        "DEFINES.H:3240, sequential from VOC_NONE=-1"
+    );
     assert_eq!(VOC_MONEY_DOWN, 83, "DEFINES.H:3241");
     assert_eq!(PCOLOR_GREY, 6, "DEFINES.H:1234");
     assert_eq!(RESFACTOR, 2, "DEFINES.H:222 under the shipped WIN32");
@@ -106,7 +109,10 @@ fn logic_only_skips_the_map_flag() {
     assert_eq!(credit.current(), 1000);
     assert!(credit.is_to_redraw(), "the redraw flag is still raised");
     let record = draw_record();
-    assert_eq!(record.MapCalls, 0, "CREDITS.CPP:204-208 guards on logic_only");
+    assert_eq!(
+        record.MapCalls, 0,
+        "CREDITS.CPP:204-208 guards on logic_only"
+    );
     assert_eq!(record.SoundCalls, 0);
 }
 
@@ -198,7 +204,11 @@ fn a_falling_step_uses_the_three_tick_delay_and_flags_audible() {
     assert_eq!(credit.current(), 875);
     set_frame(45);
     credit.ai(false, Some(&mut house), false);
-    assert_eq!(credit.current(), 766, "the delay expires and the step moves");
+    assert_eq!(
+        credit.current(),
+        766,
+        "the delay expires and the step moves"
+    );
 }
 
 #[test]

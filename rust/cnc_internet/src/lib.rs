@@ -100,10 +100,7 @@ mod generated {
     ///
     /// # Safety
     /// `s` must be NUL-terminated.
-    pub unsafe fn cnc_internet_strrchr(
-        s: *mut std::ffi::c_char,
-        c: i32,
-    ) -> *mut std::ffi::c_char {
+    pub unsafe fn cnc_internet_strrchr(s: *mut std::ffi::c_char, c: i32) -> *mut std::ffi::c_char {
         unsafe {
             if s.is_null() {
                 return std::ptr::null_mut();
@@ -275,7 +272,11 @@ pub fn planet_handle_get() -> *const c_char {
 pub fn planet_handle_set(value: *const c_char) {
     init();
     unsafe {
-        copy_cstr(generated::PlanetWestwoodHandle_38_get_mut().as_mut_ptr(), value, 7);
+        copy_cstr(
+            generated::PlanetWestwoodHandle_38_get_mut().as_mut_ptr(),
+            value,
+            7,
+        );
     }
 }
 
@@ -289,7 +290,11 @@ pub fn planet_password_get() -> *const c_char {
 pub fn planet_password_set(value: *const c_char) {
     init();
     unsafe {
-        copy_cstr(generated::PlanetWestwoodPassword_39_get_mut().as_mut_ptr(), value, 9);
+        copy_cstr(
+            generated::PlanetWestwoodPassword_39_get_mut().as_mut_ptr(),
+            value,
+            9,
+        );
     }
 }
 
@@ -551,7 +556,6 @@ pub fn snapshot_values() -> [i64; SNAPSHOT_LEN] {
     }
 }
 
-
 // --- C ABI for the differential harness --------------------------------------
 
 #[no_mangle]
@@ -613,11 +617,7 @@ pub unsafe extern "C" fn cnc_internet_raw_set(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_internet_ccfile_set(
-    available: i32,
-    fill: *const u8,
-    fill_len: i32,
-) {
+pub unsafe extern "C" fn cnc_internet_ccfile_set(available: i32, fill: *const u8, fill_len: i32) {
     ccfile_set(available, fill, fill_len)
 }
 
@@ -870,5 +870,10 @@ pub unsafe extern "C" fn cnc_internet_session_game_name_get() -> *const c_char {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_internet_session_scenario_description_get() -> *const c_char {
     init();
-    unsafe { generated::Session_0_get().Options.ScenarioDescription.as_ptr() }
+    unsafe {
+        generated::Session_0_get()
+            .Options
+            .ScenarioDescription
+            .as_ptr()
+    }
 }

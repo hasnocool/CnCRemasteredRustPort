@@ -55,8 +55,7 @@ mod generated {
 }
 
 pub use generated::{
-    CNC_MapselTD_Event, CNC_MapselTD_Record as Record, GraphicBufferClass,
-    GraphicViewPortClass,
+    CNC_MapselTD_Event, CNC_MapselTD_Record as Record, GraphicBufferClass, GraphicViewPortClass,
 };
 
 /// `WIN32LIB/WWSTD.H` colors.
@@ -198,13 +197,7 @@ pub fn buffer_set_pixel(buffer: *mut GraphicBufferClass, x: i32, y: i32, color: 
 
 /// Read one pixel.
 pub fn buffer_get_pixel(buffer: *mut GraphicBufferClass, x: i32, y: i32) -> i32 {
-    unsafe {
-        generated::GraphicViewPortClass::Get_Pixel(
-            buffer as *mut GraphicViewPortClass,
-            x,
-            y,
-        )
-    }
+    unsafe { generated::GraphicViewPortClass::Get_Pixel(buffer as *mut GraphicViewPortClass, x, y) }
 }
 
 /// The buffer width.
@@ -254,17 +247,7 @@ pub fn bit_it_in_scale(
     dagger: i32,
 ) {
     unsafe {
-        generated::Bit_It_In_Scale_40(
-            x,
-            y,
-            w,
-            h,
-            src,
-            dest,
-            std::ptr::null_mut(),
-            delay,
-            dagger,
-        )
+        generated::Bit_It_In_Scale_40(x, y, w, h, src, dest, std::ptr::null_mut(), delay, dagger)
     }
 }
 

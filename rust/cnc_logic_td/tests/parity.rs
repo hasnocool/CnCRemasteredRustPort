@@ -331,7 +331,10 @@ fn normal_house_dispatch_is_first_to_count() {
 
         let record = record();
         assert_eq!(record.HouseAICalls, HOUSE_COUNT);
-        assert_eq!(&record.HouseAI[..HOUSE_COUNT as usize], &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        assert_eq!(
+            &record.HouseAI[..HOUSE_COUNT as usize],
+            &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        );
     }
 }
 

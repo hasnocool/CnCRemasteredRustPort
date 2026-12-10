@@ -78,8 +78,16 @@ fn main() {
             let value = ini.get_string_raw(name.as_bytes(), &entry, b"?", 512);
             println!(
                 "  name={} value={}",
-                entry.iter().map(|b| format!("{b:02X}")).collect::<Vec<_>>().join(" "),
-                value.iter().map(|b| format!("{b:02X}")).collect::<Vec<_>>().join(" "),
+                entry
+                    .iter()
+                    .map(|b| format!("{b:02X}"))
+                    .collect::<Vec<_>>()
+                    .join(" "),
+                value
+                    .iter()
+                    .map(|b| format!("{b:02X}"))
+                    .collect::<Vec<_>>()
+                    .join(" "),
             );
         }
     }

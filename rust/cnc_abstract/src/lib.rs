@@ -213,10 +213,7 @@ impl AbstractType {
         let this = &mut self.raw as *mut generated::AbstractTypeClass
             as *const generated::AbstractTypeClass;
         unsafe {
-            generated::AbstractTypeClass::Set_Name(
-                this,
-                buffer.as_ptr() as *const std::ffi::c_char,
-            )
+            generated::AbstractTypeClass::Set_Name(this, buffer.as_ptr() as *const std::ffi::c_char)
         }
     }
 
@@ -263,9 +260,7 @@ pub fn set_coord_target(slot: usize, target: i32, coord: u32) {
 }
 
 pub fn set_building_target(slot: usize, target: i32, active: bool, size: i32, coord: u32) {
-    unsafe {
-        generated::cnc_set_building_target(slot as i32, target, active as i32, size, coord)
-    }
+    unsafe { generated::cnc_set_building_target(slot as i32, target, active as i32, size, coord) }
 }
 
 // ---------------------------------------------------------------------------

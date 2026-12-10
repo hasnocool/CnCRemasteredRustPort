@@ -14,10 +14,9 @@
 
 use cnc_edit_td::{
     focused_is_null, record, reset_focus, reset_record, set_font, set_keyboard_ascii,
-    set_logic_page, Edit, ALPHA, ALPHANUMERIC, BOXSTYLE_BOX, COLOR_CC_GREEN, KEYBOARD,
-    KA_BACKSPACE, KA_RETURN, KN_BACKSPACE, KN_BUTTON, KN_ESC, KN_NONE, KN_RETURN,
-    LEFTPRESS, MISC, NUMERIC, RIGHTPRESS, TBLACK, TPF_BRIGHT_COLOR, TPF_CENTER,
-    UPPERCASE, WWKEY_VK_BIT,
+    set_logic_page, Edit, ALPHA, ALPHANUMERIC, BOXSTYLE_BOX, COLOR_CC_GREEN, KA_BACKSPACE,
+    KA_RETURN, KEYBOARD, KN_BACKSPACE, KN_BUTTON, KN_ESC, KN_NONE, KN_RETURN, LEFTPRESS, MISC,
+    NUMERIC, RIGHTPRESS, TBLACK, TPF_BRIGHT_COLOR, TPF_CENTER, UPPERCASE, WWKEY_VK_BIT,
 };
 use std::ffi::c_char;
 
@@ -62,17 +61,37 @@ fn the_constructor_stores_the_flags_verbatim() {
     // EditFlags = style, Color = CC_GREEN.
     let _serial = serial();
     let mut buf = buffer("ab", 8);
-    let edit = Edit::new(7, ptr(&mut buf), 8, TPF_CENTER | 0x0002, 10, 20, 30, 40,
-                         ALPHANUMERIC);
-    assert_eq!(edit.text_flags(), TPF_CENTER | 0x0002, "flags survive verbatim");
+    let edit = Edit::new(
+        7,
+        ptr(&mut buf),
+        8,
+        TPF_CENTER | 0x0002,
+        10,
+        20,
+        30,
+        40,
+        ALPHANUMERIC,
+    );
+    assert_eq!(
+        edit.text_flags(),
+        TPF_CENTER | 0x0002,
+        "flags survive verbatim"
+    );
     assert_eq!(edit.edit_flags(), ALPHANUMERIC);
     assert_eq!(edit.max_length(), 7, "max_len-1");
     assert_eq!(edit.length(), 2);
     assert_eq!(edit.id(), 7);
-    assert_eq!((edit.x(), edit.y(), edit.width(), edit.height()), (10, 20, 30, 40));
+    assert_eq!(
+        (edit.x(), edit.y(), edit.width(), edit.height()),
+        (10, 20, 30, 40)
+    );
     assert!(!edit.is_read_only());
     assert_eq!(edit.get_text(), ptr(&mut buf));
-    assert_eq!(edit.color(), COLOR_CC_GREEN, "the constructor sets CC_GREEN");
+    assert_eq!(
+        edit.color(),
+        COLOR_CC_GREEN,
+        "the constructor sets CC_GREEN"
+    );
 }
 
 #[test]
@@ -116,7 +135,10 @@ fn handle_key_appends_an_accepted_character() {
     set_keyboard_ascii(0);
     edit.set_focus();
     assert!(!focused_is_null(), "focus was set");
-    assert!(edit.handle_key(b'a' as u32), "Handle_Key always returns true");
+    assert!(
+        edit.handle_key(b'a' as u32),
+        "Handle_Key always returns true"
+    );
     assert_eq!(edit.length(), 1, "the character was appended");
     let s = edit.text_str().expect("text");
     assert_eq!(s.to_bytes(), b"a");
@@ -129,7 +151,10 @@ fn handle_key_rejects_a_leading_space() {
     let mut buf = buffer("", 16);
     let mut edit = Edit::new(1, ptr(&mut buf), 16, 0, 0, 0, 200, 5, ALPHANUMERIC);
     edit.set_focus();
-    assert!(edit.handle_key(b' ' as u32), "Handle_Key always returns true");
+    assert!(
+        edit.handle_key(b' ' as u32),
+        "Handle_Key always returns true"
+    );
     assert_eq!(edit.length(), 0, "a leading space is not appended");
 }
 
@@ -203,8 +228,17 @@ fn handle_key_uppercases_when_asked() {
     // then `ascii = toupper(ascii)`.
     let _serial = serial();
     let mut buf = buffer("", 16);
-    let mut edit =
-        Edit::new(1, ptr(&mut buf), 16, 0, 0, 0, 200, 5, ALPHANUMERIC | UPPERCASE);
+    let mut edit = Edit::new(
+        1,
+        ptr(&mut buf),
+        16,
+        0,
+        0,
+        0,
+        200,
+        5,
+        ALPHANUMERIC | UPPERCASE,
+    );
     edit.set_focus();
     assert!(edit.handle_key(b'a' as u32));
     let s = edit.text_str().expect("text");
@@ -311,7 +345,10 @@ fn action_routes_a_return_key_through_handle_key() {
     // KEYBOARD flag with a bare 'A' (no VK bit): the filter admits it.
     let (ret, key) = edit.action(KEYBOARD, b'A' as i32);
     let _ = ret;
-    assert!(key == 0 || key == (b'A' as i32), "the key is either kept or cleared");
+    assert!(
+        key == 0 || key == (b'A' as i32),
+        "the key is either kept or cleared"
+    );
 }
 
 #[test]
@@ -384,7 +421,10 @@ fn draw_background_draws_a_green_box() {
     edit.draw_background();
     let r = record();
     assert_eq!(r.DrawBoxCalls, 1);
-    assert_eq!((r.DrawBoxX, r.DrawBoxY, r.DrawBoxW, r.DrawBoxH), (10, 20, 30, 40));
+    assert_eq!(
+        (r.DrawBoxX, r.DrawBoxY, r.DrawBoxW, r.DrawBoxH),
+        (10, 20, 30, 40)
+    );
     assert_eq!(r.DrawBoxStyle, BOXSTYLE_BOX as i32);
     assert_eq!(r.DrawBoxFilled, 1);
 }
@@ -405,7 +445,10 @@ fn draw_text_records_the_pixel_width() {
     assert_eq!(r.DrawTextLen, 3, "strlen");
     assert_eq!(r.DrawTextX, 11, "X+1");
     assert_eq!(r.DrawTextY, 21, "Y+1");
-    assert_eq!(r.DrawTextColor, COLOR_CC_GREEN, "the constructor's CC_GREEN");
+    assert_eq!(
+        r.DrawTextColor, COLOR_CC_GREEN,
+        "the constructor's CC_GREEN"
+    );
     assert_eq!(r.DrawTextWidth, 198, "Width-2");
     assert_eq!(r.DrawTextFlags, 0);
 }
@@ -418,7 +461,17 @@ fn draw_text_uses_the_bright_flag_when_focused() {
     reset_focus();
     set_font(12, 1);
     let mut buf = buffer("abc", 16);
-    let mut edit = Edit::new(1, ptr(&mut buf), 16, TPF_CENTER, 10, 20, 200, 5, ALPHANUMERIC);
+    let mut edit = Edit::new(
+        1,
+        ptr(&mut buf),
+        16,
+        TPF_CENTER,
+        10,
+        20,
+        200,
+        5,
+        ALPHANUMERIC,
+    );
     edit.set_focus();
     edit.draw_text(ptr(&mut buf));
     let r = record();

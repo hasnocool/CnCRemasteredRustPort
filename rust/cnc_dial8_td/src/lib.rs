@@ -366,8 +366,7 @@ impl Dial8 {
     pub fn is_stuck(&self) -> bool {
         unsafe {
             generated::cnc_dial8_stuck_get()
-                == (&self.raw as *const generated::Dial8Class
-                    as *mut generated::ControlClass)
+                == (&self.raw as *const generated::Dial8Class as *mut generated::ControlClass)
         }
     }
 
@@ -493,11 +492,7 @@ pub unsafe extern "C" fn cnc_dial8_td_get_face_y(dial: *mut Dial8) -> i32 {
 /// # Safety
 /// `dial` must be a live pointer from `cnc_dial8_td_create`; `i` is 0..7.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dial8_td_get_face_point(
-    dial: *mut Dial8,
-    i: i32,
-    j: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_dial8_td_get_face_point(dial: *mut Dial8, i: i32, j: i32) -> i32 {
     if dial.is_null() || !(0..8).contains(&i) || !(0..2).contains(&j) {
         return -1;
     }
@@ -507,11 +502,7 @@ pub unsafe extern "C" fn cnc_dial8_td_get_face_point(
 /// # Safety
 /// `dial` must be a live pointer from `cnc_dial8_td_create`; `i` is 0..7.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dial8_td_get_face_line(
-    dial: *mut Dial8,
-    i: i32,
-    j: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_dial8_td_get_face_line(dial: *mut Dial8, i: i32, j: i32) -> i32 {
     if dial.is_null() || !(0..8).contains(&i) || !(0..2).contains(&j) {
         return -1;
     }

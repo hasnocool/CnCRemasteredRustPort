@@ -80,8 +80,8 @@ impl SourceStraw {
         let mut raw: generated::Straw = unsafe { std::mem::zeroed() };
         let state = std::rc::Rc::new(SourceState { data, served: 0 });
         unsafe {
-            raw.Source = (std::rc::Rc::into_raw(state.clone()) as *mut SourceState)
-                .cast::<c_void>();
+            raw.Source =
+                (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
             raw.Kind = generated::StrawKind::Source;
         }
         Self { raw, state }
@@ -154,11 +154,7 @@ impl LzoStraw {
     /// bytes were actually served.
     pub fn get(&mut self, out: &mut [u8]) -> i32 {
         unsafe {
-            generated::LZOStraw::Get_shim(
-                &mut self.raw,
-                out.as_mut_ptr().cast(),
-                out.len() as i32,
-            )
+            generated::LZOStraw::Get_shim(&mut self.raw, out.as_mut_ptr().cast(), out.len() as i32)
         }
     }
 }
@@ -189,10 +185,7 @@ pub unsafe extern "C" fn cnc_lzostraw_destroy(handle: *mut LzoStraw) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_lzostraw_source_create(
-    data: *const u8,
-    len: i32,
-) -> *mut SourceStraw {
+pub unsafe extern "C" fn cnc_lzostraw_source_create(data: *const u8, len: i32) -> *mut SourceStraw {
     let bytes = std::slice::from_raw_parts(data, len as usize);
     Box::into_raw(Box::new(SourceStraw::new(bytes.to_vec())))
 }
@@ -231,11 +224,7 @@ pub unsafe extern "C" fn cnc_lzostraw_get(
     len: i32,
 ) -> i32 {
     match handle.as_mut() {
-        Some(s) => generated::LZOStraw::Get_shim(
-            &mut s.raw,
-            out,
-            len,
-        ),
+        Some(s) => generated::LZOStraw::Get_shim(&mut s.raw, out, len),
         None => 0,
     }
 }

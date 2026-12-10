@@ -78,17 +78,27 @@ fn the_heap_is_the_shipped_twenty_five_rows() {
 #[test]
 fn from_name_is_case_insensitive() {
     let _serial = serial();
-    assert_eq!(from_name(CStr::from_bytes_with_nul(b"SBAG\0").unwrap()),
-               OverlayType_OVERLAY_SANDBAG_WALL as i32);
-    assert_eq!(from_name(CStr::from_bytes_with_nul(b"sbag\0").unwrap()),
-               OverlayType_OVERLAY_SANDBAG_WALL as i32);
-    assert_eq!(from_name(CStr::from_bytes_with_nul(b"FENC\0").unwrap()),
-               OverlayType_OVERLAY_FENCE as i32);
-    assert_eq!(from_name(CStr::from_bytes_with_nul(b"nope\0").unwrap()),
-               OverlayType_OVERLAY_NONE as i32);
+    assert_eq!(
+        from_name(CStr::from_bytes_with_nul(b"SBAG\0").unwrap()),
+        OverlayType_OVERLAY_SANDBAG_WALL as i32
+    );
+    assert_eq!(
+        from_name(CStr::from_bytes_with_nul(b"sbag\0").unwrap()),
+        OverlayType_OVERLAY_SANDBAG_WALL as i32
+    );
+    assert_eq!(
+        from_name(CStr::from_bytes_with_nul(b"FENC\0").unwrap()),
+        OverlayType_OVERLAY_FENCE as i32
+    );
+    assert_eq!(
+        from_name(CStr::from_bytes_with_nul(b"nope\0").unwrap()),
+        OverlayType_OVERLAY_NONE as i32
+    );
     unsafe {
-        assert_eq!(cnc_odata_from_name(std::ptr::null()),
-                   OverlayType_OVERLAY_NONE as i32);
+        assert_eq!(
+            cnc_odata_from_name(std::ptr::null()),
+            OverlayType_OVERLAY_NONE as i32
+        );
     }
 }
 
@@ -140,9 +150,15 @@ fn occupy_list_and_coord_fixup() {
 fn the_factories_record_the_construction() {
     let _serial = serial();
     reset();
-    assert!(create_and_place(OverlayType_OVERLAY_SANDBAG_WALL as i32, 123));
+    assert!(create_and_place(
+        OverlayType_OVERLAY_SANDBAG_WALL as i32,
+        123
+    ));
     assert_eq!(record().OverlayConstructed, 1);
-    assert_eq!(record().OverlayType, OverlayType_OVERLAY_SANDBAG_WALL as i32);
+    assert_eq!(
+        record().OverlayType,
+        OverlayType_OVERLAY_SANDBAG_WALL as i32
+    );
     assert_eq!(record().OverlayCell, 123);
 
     reset();
@@ -159,8 +175,10 @@ fn the_factories_record_the_construction() {
 fn draw_it_forwards_the_shipped_arguments() {
     let _serial = serial();
     set_map(100, 200);
-    set_image_data(OverlayType_OVERLAY_GOLD1 as i32,
-                   0x1234usize as *mut std::ffi::c_void);
+    set_image_data(
+        OverlayType_OVERLAY_GOLD1 as i32,
+        0x1234usize as *mut std::ffi::c_void,
+    );
     reset();
     draw_it(OverlayType_OVERLAY_GOLD1 as i32, 10, 20, 7);
     assert_eq!(record().DrawCalls, 1);
@@ -176,13 +194,17 @@ fn draw_it_forwards_the_shipped_arguments() {
 #[test]
 fn radar_icon_is_the_shipped_arithmetic() {
     let _serial = serial();
-    set_radar_icon(OverlayType_OVERLAY_SANDBAG_WALL as i32,
-                   0x2000usize as *mut std::ffi::c_void);
+    set_radar_icon(
+        OverlayType_OVERLAY_SANDBAG_WALL as i32,
+        0x2000usize as *mut std::ffi::c_void,
+    );
     let icon = radar_icon(OverlayType_OVERLAY_SANDBAG_WALL as i32, 3);
     assert_eq!(icon as usize, 0x2000 + 3 * 9 + 2);
 
-    set_radar_icon(OverlayType_OVERLAY_SANDBAG_WALL as i32,
-                   std::ptr::null_mut());
+    set_radar_icon(
+        OverlayType_OVERLAY_SANDBAG_WALL as i32,
+        std::ptr::null_mut(),
+    );
     assert!(radar_icon(OverlayType_OVERLAY_SANDBAG_WALL as i32, 3).is_null());
     one_time();
     init_heap();

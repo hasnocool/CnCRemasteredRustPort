@@ -112,22 +112,34 @@ impl Peer {
     /// `GadgetClass(int x, int y, int w, int h, unsigned flags, int sticky)`.
     pub fn new(x: i32, y: i32, w: i32, h: i32, flags: u32, sticky: bool) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
-        unsafe {
-            generated::GadgetClass::construct_2(
-                &mut raw, x, y, w, h, flags, sticky as i32,
-            )
-        };
+        unsafe { generated::GadgetClass::construct_2(&mut raw, x, y, w, h, flags, sticky as i32) };
         Self { raw }
     }
 
-    pub fn x(&self) -> i32 { self.raw.X }
-    pub fn y(&self) -> i32 { self.raw.Y }
-    pub fn width(&self) -> i32 { self.raw.Width }
-    pub fn height(&self) -> i32 { self.raw.Height }
-    pub fn flags(&self) -> u32 { self.raw.Flags }
-    pub fn is_to_repaint(&self) -> bool { self.raw.IsToRepaint != 0 }
-    pub fn is_sticky(&self) -> bool { self.raw.IsSticky != 0 }
-    pub fn is_disabled(&self) -> bool { self.raw.IsDisabled != 0 }
+    pub fn x(&self) -> i32 {
+        self.raw.X
+    }
+    pub fn y(&self) -> i32 {
+        self.raw.Y
+    }
+    pub fn width(&self) -> i32 {
+        self.raw.Width
+    }
+    pub fn height(&self) -> i32 {
+        self.raw.Height
+    }
+    pub fn flags(&self) -> u32 {
+        self.raw.Flags
+    }
+    pub fn is_to_repaint(&self) -> bool {
+        self.raw.IsToRepaint != 0
+    }
+    pub fn is_sticky(&self) -> bool {
+        self.raw.IsSticky != 0
+    }
+    pub fn is_disabled(&self) -> bool {
+        self.raw.IsDisabled != 0
+    }
 
     pub fn set_to_repaint(&mut self, flag: bool) {
         self.raw.IsToRepaint = flag as u32;
@@ -151,9 +163,7 @@ impl Control {
     pub fn new(id: u32, x: i32, y: i32, w: i32, h: i32, flags: u32, sticky: bool) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe {
-            generated::ControlClass::construct_2(
-                &mut raw, id, x, y, w, h, flags, sticky as i32,
-            )
+            generated::ControlClass::construct_2(&mut raw, id, x, y, w, h, flags, sticky as i32)
         };
         Self { raw }
     }
@@ -165,15 +175,33 @@ impl Control {
         Self { raw }
     }
 
-    pub fn get_id(&self) -> u32 { self.raw.ID }
-    pub fn x(&self) -> i32 { self.raw.X }
-    pub fn y(&self) -> i32 { self.raw.Y }
-    pub fn width(&self) -> i32 { self.raw.Width }
-    pub fn height(&self) -> i32 { self.raw.Height }
-    pub fn flags(&self) -> u32 { self.raw.Flags }
-    pub fn is_to_repaint(&self) -> bool { self.raw.IsToRepaint != 0 }
-    pub fn is_sticky(&self) -> bool { self.raw.IsSticky != 0 }
-    pub fn is_disabled(&self) -> bool { self.raw.IsDisabled != 0 }
+    pub fn get_id(&self) -> u32 {
+        self.raw.ID
+    }
+    pub fn x(&self) -> i32 {
+        self.raw.X
+    }
+    pub fn y(&self) -> i32 {
+        self.raw.Y
+    }
+    pub fn width(&self) -> i32 {
+        self.raw.Width
+    }
+    pub fn height(&self) -> i32 {
+        self.raw.Height
+    }
+    pub fn flags(&self) -> u32 {
+        self.raw.Flags
+    }
+    pub fn is_to_repaint(&self) -> bool {
+        self.raw.IsToRepaint != 0
+    }
+    pub fn is_sticky(&self) -> bool {
+        self.raw.IsSticky != 0
+    }
+    pub fn is_disabled(&self) -> bool {
+        self.raw.IsDisabled != 0
+    }
 
     pub fn set_to_repaint(&mut self, flag: bool) {
         self.raw.IsToRepaint = flag as u32;
@@ -222,7 +250,13 @@ impl Control {
 
 #[no_mangle]
 pub extern "C" fn cnc_control_create(
-    id: u32, x: i32, y: i32, w: i32, h: i32, flags: u32, sticky: i32,
+    id: u32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    flags: u32,
+    sticky: i32,
 ) -> *mut Control {
     Box::into_raw(Box::new(Control::new(id, x, y, w, h, flags, sticky != 0)))
 }
@@ -257,7 +291,12 @@ pub unsafe extern "C" fn cnc_control_peer_free(peer: *mut Peer) {
 
 #[no_mangle]
 pub extern "C" fn cnc_control_peer_new(
-    x: i32, y: i32, w: i32, h: i32, flags: u32, sticky: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    flags: u32,
+    sticky: i32,
 ) -> *mut Peer {
     Box::into_raw(Box::new(Peer::new(x, y, w, h, flags, sticky != 0)))
 }
@@ -366,7 +405,10 @@ pub unsafe extern "C" fn cnc_control_get_id_by_virtual(control: *mut Control) ->
 /// writable `int`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_control_action(
-    control: *mut Control, flags: u32, key_in: i32, key_out: *mut i32,
+    control: *mut Control,
+    flags: u32,
+    key_in: i32,
+    key_out: *mut i32,
 ) -> i32 {
     if control.is_null() {
         return 0;

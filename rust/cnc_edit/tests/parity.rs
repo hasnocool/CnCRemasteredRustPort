@@ -7,10 +7,10 @@
 // `DEFINES.H:2871,2874` the two `TPF_*` bits the unit names.
 
 use cnc_edit::{
-    record, reset_focus, reset_record, set_font, set_keyboard_ascii, set_logic_page,
-    Edit, ALPHA, ALPHANUMERIC, BOXSTYLE_BOX, KEYBOARD, KN_BACKSPACE, KN_BUTTON, KN_ESC,
-    KN_NONE, KN_RETURN, KA_BACKSPACE, KA_RETURN, LEFTPRESS, MISC, NUMERIC, RIGHTPRESS,
-    TBLACK, TPF_BRIGHT_COLOR, TPF_CENTER, UPPERCASE, WWKEY_VK_BIT,
+    record, reset_focus, reset_record, set_font, set_keyboard_ascii, set_logic_page, Edit, ALPHA,
+    ALPHANUMERIC, BOXSTYLE_BOX, KA_BACKSPACE, KA_RETURN, KEYBOARD, KN_BACKSPACE, KN_BUTTON, KN_ESC,
+    KN_NONE, KN_RETURN, LEFTPRESS, MISC, NUMERIC, RIGHTPRESS, TBLACK, TPF_BRIGHT_COLOR, TPF_CENTER,
+    UPPERCASE, WWKEY_VK_BIT,
 };
 use std::ffi::c_char;
 
@@ -53,15 +53,27 @@ fn the_shipped_constants_are_pinned() {
 fn the_constructor_clears_tpf_center_and_stores_the_style() {
     let _serial = serial();
     let mut buf = buffer("ab", 8);
-    let mut edit = Edit::new(7, ptr(&mut buf), 8, TPF_CENTER | 0x0002, 10, 20, 30, 40,
-                             ALPHANUMERIC);
+    let mut edit = Edit::new(
+        7,
+        ptr(&mut buf),
+        8,
+        TPF_CENTER | 0x0002,
+        10,
+        20,
+        30,
+        40,
+        ALPHANUMERIC,
+    );
     assert_eq!(edit.text_flags() & TPF_CENTER, 0, "TPF_CENTER is cleared");
     assert_eq!(edit.text_flags(), 0x0002, "the other flags survive");
     assert_eq!(edit.edit_flags(), ALPHANUMERIC);
     assert_eq!(edit.max_length(), 7, "max_len-1");
     assert_eq!(edit.length(), 2);
     assert_eq!(edit.id(), 7);
-    assert_eq!((edit.x(), edit.y(), edit.width(), edit.height()), (10, 20, 30, 40));
+    assert_eq!(
+        (edit.x(), edit.y(), edit.width(), edit.height()),
+        (10, 20, 30, 40)
+    );
     assert!(!edit.is_read_only());
     assert_eq!(edit.get_text(), ptr(&mut buf));
 }
@@ -141,8 +153,17 @@ fn handle_key_admits_a_legal_character() {
 fn handle_key_uppercases_when_asked() {
     let _serial = serial();
     let mut buf = buffer("", 8);
-    let mut edit = Edit::new(1, ptr(&mut buf), 8, 0, 0, 0, 60, 10,
-                             UPPERCASE | ALPHA | NUMERIC | MISC);
+    let mut edit = Edit::new(
+        1,
+        ptr(&mut buf),
+        8,
+        0,
+        0,
+        0,
+        60,
+        10,
+        UPPERCASE | ALPHA | NUMERIC | MISC,
+    );
     assert!(edit.handle_key(b'q' as u32));
     assert_eq!(&buf[..1], b"Q");
 }
@@ -175,8 +196,14 @@ fn action_left_press_takes_the_focus_and_reports_the_id() {
     let mut buf = buffer("ab", 8);
     let mut edit = Edit::new(7, ptr(&mut buf), 8, 0, 0, 0, 40, 10, ALPHANUMERIC);
     let (ret, key) = edit.action(LEFTPRESS, 0);
-    assert!(!ret, "LEFTPRESS is consumed, so the base action reports false");
-    assert_eq!(key, 0, "LEFTPRESS is consumed, so no pseudo-key is returned");
+    assert!(
+        !ret,
+        "LEFTPRESS is consumed, so the base action reports false"
+    );
+    assert_eq!(
+        key, 0,
+        "LEFTPRESS is consumed, so no pseudo-key is returned"
+    );
     assert!(!cnc_edit::focused_is_null(), "the gadget took the focus");
     assert!(edit.is_to_repaint(), "the focus change flags the redraw");
     reset_focus();
@@ -221,7 +248,10 @@ fn draw_me_records_the_shipped_paint_sequence() {
     let mut buf = buffer("hi", 8);
     let mut edit = Edit::new(1, ptr(&mut buf), 8, 0, 5, 6, 50, 20, ALPHANUMERIC);
 
-    assert!(edit.is_to_repaint(), "the constructor's Set_Text flagged it");
+    assert!(
+        edit.is_to_repaint(),
+        "the constructor's Set_Text flagged it"
+    );
     assert!(edit.draw_me(false), "the flagged draw renders");
     assert!(!edit.is_to_repaint(), "the draw consumed the flag");
     reset_record();

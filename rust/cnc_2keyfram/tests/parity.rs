@@ -137,8 +137,9 @@ fn a_frame_number_equal_to_the_count_is_invalid_and_leaves_the_buffer_alone() {
 #[test]
 fn a_key_delta_applies_one_xor_delta_and_leaves_length_zero() {
     let _guard = lock();
-    let raw = [0x10u8, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80,
-               0x90, 0xA0, 0xB0, 0xC0];
+    let raw = [
+        0x10u8, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90, 0xA0, 0xB0, 0xC0,
+    ];
     let mut block = header(1, 4, 3, 0);
     let key = append(&mut block, &lcw_literals(&raw));
     let delta = append(&mut block, &xor_dump(4, 0xFF));
@@ -212,7 +213,10 @@ fn null_inputs_answer_zero_and_a_palette_lands_at_the_shipped_offset() {
     }
     let mut palette = vec![0u8; 768];
     unsafe {
-        assert!(frame_palette(block.as_ptr().cast(), palette.as_mut_ptr().cast()));
+        assert!(frame_palette(
+            block.as_ptr().cast(),
+            palette.as_mut_ptr().cast()
+        ));
     }
     assert_eq!(palette[0], 0);
     assert_eq!(palette[5], 5 * 7);

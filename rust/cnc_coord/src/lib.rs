@@ -61,9 +61,10 @@ pub use generated::*;
 // The shipped header spells these as macros, so the translator does not lift
 // them; they are carried here under both spellings — `DIR_N` as the macro was,
 // and `dir::N` as a namespaced constant.
-pub use dir::{E as DIR_E, MAX as DIR_MAX, MIN as DIR_MIN, N as DIR_N,
-              NE as DIR_NE, NW as DIR_NW, S as DIR_S, SE as DIR_SE,
-              SW as DIR_SW, W as DIR_W};
+pub use dir::{
+    E as DIR_E, MAX as DIR_MAX, MIN as DIR_MIN, N as DIR_N, NE as DIR_NE, NW as DIR_NW, S as DIR_S,
+    SE as DIR_SE, SW as DIR_SW, W as DIR_W,
+};
 
 /// `DEFINES.H`'s spellings, which the translator inlined. A coordinate is a
 /// packed pair of leptons, a cell a packed pair of cell offsets, and a lepton
@@ -276,8 +277,11 @@ pub fn coord_spillage_list(c: COORDINATE, maxsize: i32) -> Vec<i16> {
 }
 
 /// The spillage list for a coordinate and a rectangle, the same shape.
-pub fn coord_spillage_list_rect(c: COORDINATE, r: &TRect_unsigned_short_,
-                                nocenter: bool) -> Vec<i16> {
+pub fn coord_spillage_list_rect(
+    c: COORDINATE,
+    r: &TRect_unsigned_short_,
+    nocenter: bool,
+) -> Vec<i16> {
     unsafe {
         let ptr = Coord_Spillage_List_31(c, r, nocenter);
         if ptr.is_null() {
@@ -298,7 +302,9 @@ pub fn coord_spillage_list_rect(c: COORDINATE, r: &TRect_unsigned_short_,
 
 /// How many offsets the list carries, leaving the terminator out.
 fn list_len(list: &[i16]) -> i32 {
-    list.iter().position(|v| *v == REFRESH_EOL as i16).unwrap_or(list.len()) as i32
+    list.iter()
+        .position(|v| *v == REFRESH_EOL as i16)
+        .unwrap_or(list.len()) as i32
 }
 
 // ---------------------------------------------------------------------------
@@ -382,14 +388,12 @@ pub unsafe extern "C" fn cnc_coord_cell_direction(c1: i32, c2: i32) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_coord_move(start: i64, facing: i32,
-                                              distance: u16) -> i64 {
+pub unsafe extern "C" fn cnc_coord_coord_move(start: i64, facing: i32, distance: u16) -> i64 {
     coord_move(start as u32, facing as DirType, distance) as i64
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_coord_scatter(c: i64, distance: u32,
-                                                 lock: i32) -> i64 {
+pub unsafe extern "C" fn cnc_coord_coord_scatter(c: i64, distance: u32, lock: i32) -> i64 {
     coord_scatter(c as u32, distance, lock != 0) as i64
 }
 
@@ -398,8 +402,12 @@ pub unsafe extern "C" fn cnc_coord_coord_scatter(c: i64, distance: u32,
 /// The two shorts are handed back through the caller's storage, because the
 /// shipped function takes them by reference and writes both.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_move_point(x: *mut i16, y: *mut i16,
-                                              facing: i32, distance: u16) {
+pub unsafe extern "C" fn cnc_coord_move_point(
+    x: *mut i16,
+    y: *mut i16,
+    facing: i32,
+    distance: u16,
+) {
     let mut px = *x;
     let mut py = *y;
     unsafe { Move_Point_35(&raw mut px, &raw mut py, facing as u8, distance) }
@@ -410,14 +418,15 @@ pub unsafe extern "C" fn cnc_coord_move_point(x: *mut i16, y: *mut i16,
 /// `Normal_Move_Point`: the same, with the tilt compensation the game applies to
 /// units on slopes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_normal_move_point(x: *mut i16, y: *mut i16,
-                                                     facing: i32,
-                                                     distance: u16) {
+pub unsafe extern "C" fn cnc_coord_normal_move_point(
+    x: *mut i16,
+    y: *mut i16,
+    facing: i32,
+    distance: u16,
+) {
     let mut px = *x;
     let mut py = *y;
-    unsafe {
-        Normal_Move_Point_43(&raw mut px, &raw mut py, facing as u8, distance)
-    }
+    unsafe { Normal_Move_Point_43(&raw mut px, &raw mut py, facing as u8, distance) }
     *x = px;
     *y = py;
 }
@@ -435,8 +444,11 @@ pub unsafe extern "C" fn cnc_coord_coord_snap(c: i64) -> i64 {
 /// A spillage list, handed back with the terminator included so a caller that
 /// walks until it sees the marker behaves the same on both sides.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_spillage_list(c: i64, maxsize: i32,
-                                                 count: *mut i32) -> *const i16 {
+pub unsafe extern "C" fn cnc_coord_spillage_list(
+    c: i64,
+    maxsize: i32,
+    count: *mut i32,
+) -> *const i16 {
     let list = coord_spillage_list(c as u32, maxsize);
     *count = list_len(&list);
     static mut STORAGE: Vec<i16> = Vec::new();
@@ -451,8 +463,11 @@ pub unsafe extern "C" fn cnc_coord_spillage_list(c: i64, maxsize: i32,
 /// The rectangle spillage list, the same way.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_coord_spillage_list_rect(
-    c: i64, rect: *const TRect_unsigned_short_, nocenter: i32,
-    count: *mut i32) -> *const i16 {
+    c: i64,
+    rect: *const TRect_unsigned_short_,
+    nocenter: i32,
+    count: *mut i32,
+) -> *const i16 {
     let list = coord_spillage_list_rect(c as u32, &*rect, nocenter != 0);
     *count = list_len(&list);
     static mut STORAGE: Vec<i16> = Vec::new();

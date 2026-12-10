@@ -84,8 +84,7 @@ pub struct MessageBox {
 impl MessageBox {
     /// `WWMessageBox(int caption = TXT_NONE)` (`MSGBOX.H`).
     pub fn new(caption: i32) -> Self {
-        let mut raw: Box<generated::WWMessageBox> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::WWMessageBox> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
             generated::WWMessageBox::construct(&mut *raw, caption);
         }
@@ -136,9 +135,7 @@ impl MessageBox {
         preserve: bool,
     ) -> i32 {
         unsafe {
-            generated::WWMessageBox::Process_3(
-                &mut *self.raw, msg, b1txt, b2txt, b3txt, preserve,
-            )
+            generated::WWMessageBox::Process_3(&mut *self.raw, msg, b1txt, b2txt, b3txt, preserve)
         }
     }
 
@@ -226,14 +223,7 @@ pub unsafe extern "C" fn cnc_msgbox_process_string(
     b3txt: *const c_char,
     preserve: i32,
 ) -> i32 {
-    generated::WWMessageBox::Process_2(
-        &mut *(*dialog).raw,
-        msg,
-        b1txt,
-        b2txt,
-        b3txt,
-        preserve != 0,
-    )
+    generated::WWMessageBox::Process_2(&mut *(*dialog).raw, msg, b1txt, b2txt, b3txt, preserve != 0)
 }
 
 /// # Safety
@@ -247,14 +237,7 @@ pub unsafe extern "C" fn cnc_msgbox_process_int(
     b3txt: i32,
     preserve: i32,
 ) -> i32 {
-    generated::WWMessageBox::Process_3(
-        &mut *(*dialog).raw,
-        msg,
-        b1txt,
-        b2txt,
-        b3txt,
-        preserve != 0,
-    )
+    generated::WWMessageBox::Process_3(&mut *(*dialog).raw, msg, b1txt, b2txt, b3txt, preserve != 0)
 }
 
 /// # Safety
@@ -269,14 +252,7 @@ pub unsafe extern "C" fn cnc_msgbox_process_string_int(
     b3txt: i32,
     preserve: i32,
 ) -> i32 {
-    generated::WWMessageBox::Process_4(
-        &mut *(*dialog).raw,
-        msg,
-        b1txt,
-        b2txt,
-        b3txt,
-        preserve != 0,
-    )
+    generated::WWMessageBox::Process_4(&mut *(*dialog).raw, msg, b1txt, b2txt, b3txt, preserve != 0)
 }
 
 /// # Safety

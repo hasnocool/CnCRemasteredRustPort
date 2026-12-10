@@ -54,7 +54,10 @@ fn sequential_scenario() {
     process_pokes_set(0);
 
     // Constructor (DDE.CPP:80-84): early return, touches no field.
-    let inst = create(b"REDALERT\0".as_ptr() as *const _, b"WCHAT\0".as_ptr() as *const _);
+    let inst = create(
+        b"REDALERT\0".as_ptr() as *const _,
+        b"WCHAT\0".as_ptr() as *const _,
+    );
     assert!(!inst.is_null());
     unsafe {
         assert!((*inst).conv_handle.is_null());

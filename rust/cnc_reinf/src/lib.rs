@@ -182,7 +182,10 @@ struct ObjEntry {
     Ptr: *mut c_void,
     Kind: i32,
 }
-static mut OBJ_TABLE: [ObjEntry; 32] = [ObjEntry { Ptr: std::ptr::null_mut(), Kind: 0 }; 32];
+static mut OBJ_TABLE: [ObjEntry; 32] = [ObjEntry {
+    Ptr: std::ptr::null_mut(),
+    Kind: 0,
+}; 32];
 static mut OBJ_COUNT: i32 = 0;
 static mut CREATE_QUEUE: [i32; 32] = [0; 32];
 static mut CREATE_QUEUE_LEN: i32 = 0;
@@ -406,7 +409,12 @@ pub unsafe fn rec_map_cell(cell: i16) -> *mut CellClass {
         &raw mut (*(&raw mut CELLS))[c as usize]
     }
 }
-pub unsafe fn rec_map_calculated_cell(source: SourceType, origin: i32, arg3: i32, speed: i32) -> i16 {
+pub unsafe fn rec_map_calculated_cell(
+    source: SourceType,
+    origin: i32,
+    arg3: i32,
+    speed: i32,
+) -> i16 {
     let r = rec_mut();
     r.MapCalcCell_Calls += 1;
     r.MapCalcCell_LastSource = source as i32;
@@ -464,11 +472,16 @@ pub unsafe fn rec_delete_teamtype(_ptr: *mut TeamTypeClass) {
 pub fn new_object(kind: i32, rtti: RTTIType) -> i32 {
     unsafe {
         let ptr: *mut c_void = match kind {
-            1 => Box::leak(Box::new(std::mem::zeroed::<AircraftClass>())) as *mut AircraftClass as *mut c_void,
-            2 => Box::leak(Box::new(std::mem::zeroed::<UnitClass>())) as *mut UnitClass as *mut c_void,
-            3 => Box::leak(Box::new(std::mem::zeroed::<BuildingClass>())) as *mut BuildingClass as *mut c_void,
-            4 => Box::leak(Box::new(std::mem::zeroed::<InfantryClass>())) as *mut InfantryClass as *mut c_void,
-            _ => Box::leak(Box::new(std::mem::zeroed::<FootClass>())) as *mut FootClass as *mut c_void,
+            1 => Box::leak(Box::new(std::mem::zeroed::<AircraftClass>())) as *mut AircraftClass
+                as *mut c_void,
+            2 => Box::leak(Box::new(std::mem::zeroed::<UnitClass>())) as *mut UnitClass
+                as *mut c_void,
+            3 => Box::leak(Box::new(std::mem::zeroed::<BuildingClass>())) as *mut BuildingClass
+                as *mut c_void,
+            4 => Box::leak(Box::new(std::mem::zeroed::<InfantryClass>())) as *mut InfantryClass
+                as *mut c_void,
+            _ => Box::leak(Box::new(std::mem::zeroed::<FootClass>())) as *mut FootClass
+                as *mut c_void,
         };
         (*(ptr as *mut ObjectClass)).RTTI = rtti;
         (*(ptr as *mut ObjectClass)).Next = std::ptr::null_mut();
@@ -477,7 +490,10 @@ pub fn new_object(kind: i32, rtti: RTTIType) -> i32 {
             (*(ptr as *mut AircraftClass)).Passenger = InfantryType_INFANTRY_NONE;
         }
         let id = *(&raw const OBJ_COUNT);
-        (*(&raw mut OBJ_TABLE))[id as usize] = ObjEntry { Ptr: ptr, Kind: kind };
+        (*(&raw mut OBJ_TABLE))[id as usize] = ObjEntry {
+            Ptr: ptr,
+            Kind: kind,
+        };
         (*(&raw mut OBJ_COUNT)) = id + 1;
         id
     }
@@ -493,8 +509,11 @@ pub fn obj_id_of_ptr(ptr: *const c_void) -> i32 {
 
 pub fn set_next(id: i32, next_id: i32) {
     unsafe {
-        (*(object_ptr(id) as *mut ObjectClass)).Next =
-            if next_id >= 0 { object_ptr(next_id) as *mut ObjectClass } else { std::ptr::null_mut() };
+        (*(object_ptr(id) as *mut ObjectClass)).Next = if next_id >= 0 {
+            object_ptr(next_id) as *mut ObjectClass
+        } else {
+            std::ptr::null_mut()
+        };
     }
 }
 
@@ -580,7 +599,8 @@ pub fn set_object_aircraft_class(id: i32, air_index: usize) {
 
 pub fn set_object_unit_class(id: i32, unit_index: usize) {
     unsafe {
-        (*(object_ptr(id) as *mut UnitClass)).Class = &raw const (*(&raw const UNIT_TYPE_TABLE))[unit_index];
+        (*(object_ptr(id) as *mut UnitClass)).Class =
+            &raw const (*(&raw const UNIT_TYPE_TABLE))[unit_index];
     }
 }
 
@@ -626,15 +646,21 @@ pub fn set_waypoint(index: usize, value: i32) {
 
 pub fn set_cell_building(cell: i32, object_id: i32) {
     unsafe {
-        (*(&raw mut CELLS))[cell as usize].BuildingPtr =
-            if object_id >= 0 { object_ptr(object_id) as *mut BuildingClass } else { std::ptr::null_mut() };
+        (*(&raw mut CELLS))[cell as usize].BuildingPtr = if object_id >= 0 {
+            object_ptr(object_id) as *mut BuildingClass
+        } else {
+            std::ptr::null_mut()
+        };
     }
 }
 
 pub fn set_cell_unit(cell: i32, object_id: i32) {
     unsafe {
-        (*(&raw mut CELLS))[cell as usize].UnitPtr =
-            if object_id >= 0 { object_ptr(object_id) as *mut UnitClass } else { std::ptr::null_mut() };
+        (*(&raw mut CELLS))[cell as usize].UnitPtr = if object_id >= 0 {
+            object_ptr(object_id) as *mut UnitClass
+        } else {
+            std::ptr::null_mut()
+        };
     }
 }
 
@@ -689,13 +715,25 @@ pub fn do_reinforcements(teamtype: *const TeamTypeClass) -> bool {
     unsafe { Do_Reinforcements_19(teamtype) }
 }
 
-pub fn create_special(house: *mut HouseClass, type_: *const TechnoTypeClass,
-    another: *const TechnoTypeClass, mission: TeamMissionType, argument: i32) -> bool {
+pub fn create_special(
+    house: *mut HouseClass,
+    type_: *const TechnoTypeClass,
+    another: *const TechnoTypeClass,
+    mission: TeamMissionType,
+    argument: i32,
+) -> bool {
     unsafe { Create_Special_Reinforcement_22(house, type_, another, mission, argument) }
 }
 
-pub fn create_air(house: *mut HouseClass, air: AircraftType, number: i32, mission: MissionType,
-    tarcom: u32, navcom: u32, passenger: InfantryType) -> i32 {
+pub fn create_air(
+    house: *mut HouseClass,
+    air: AircraftType,
+    number: i32,
+    mission: MissionType,
+    tarcom: u32,
+    navcom: u32,
+    passenger: InfantryType,
+) -> i32 {
     unsafe { Create_Air_Reinforcement_24(house, air, number, mission, tarcom, navcom, passenger) }
 }
 
@@ -795,12 +833,22 @@ pub extern "C" fn cnc_reinf_set_type(index: i32, maxpass: i32, speed: i8) {
 
 #[no_mangle]
 pub extern "C" fn cnc_reinf_set_aircraft_type(index: i32, type_: i8, maxpass: i32, speed: i8) {
-    set_aircraft_type(index as usize, type_ as AircraftType, maxpass, speed as SpeedType)
+    set_aircraft_type(
+        index as usize,
+        type_ as AircraftType,
+        maxpass,
+        speed as SpeedType,
+    )
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_reinf_set_unit_type(index: i32, type_: i8, maxpass: i32, speed: i8) {
-    set_unit_type(index as usize, type_ as UnitType, maxpass, speed as SpeedType)
+    set_unit_type(
+        index as usize,
+        type_ as UnitType,
+        maxpass,
+        speed as SpeedType,
+    )
 }
 
 #[no_mangle]
@@ -850,7 +898,12 @@ pub extern "C" fn cnc_reinf_queue_create(id: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_reinf_set_house(index: i32, house: i8, edge: i8, is_player: i32) {
-    set_house(index as usize, house as HousesType, edge as SourceType, is_player != 0)
+    set_house(
+        index as usize,
+        house as HousesType,
+        edge as SourceType,
+        is_player != 0,
+    )
 }
 
 #[no_mangle]
@@ -954,15 +1007,23 @@ pub unsafe extern "C" fn cnc_reinf_teamtype_set_mission_count(ptr: *mut TeamType
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_teamtype_set_member(ptr: *mut TeamTypeClass, index: i32,
-    class_ptr: *const TechnoTypeClass, quantity: i32) {
+pub unsafe extern "C" fn cnc_reinf_teamtype_set_member(
+    ptr: *mut TeamTypeClass,
+    index: i32,
+    class_ptr: *const TechnoTypeClass,
+    quantity: i32,
+) {
     (*ptr).Members[index as usize].Class = class_ptr;
     (*ptr).Members[index as usize].Quantity = quantity;
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_teamtype_set_mission(ptr: *mut TeamTypeClass, index: i32,
-    mission: i8, value: i32) {
+pub unsafe extern "C" fn cnc_reinf_teamtype_set_mission(
+    ptr: *mut TeamTypeClass,
+    index: i32,
+    mission: i8,
+    value: i32,
+) {
     (*ptr).MissionList[index as usize].Mission = mission as TeamMissionType;
     (*ptr).MissionList[index as usize].Data.Value = value;
 }
@@ -973,12 +1034,18 @@ pub unsafe extern "C" fn cnc_reinf_teamtype_get_mission_count(ptr: *const TeamTy
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_teamtype_get_mission_type(ptr: *const TeamTypeClass, index: i32) -> i8 {
+pub unsafe extern "C" fn cnc_reinf_teamtype_get_mission_type(
+    ptr: *const TeamTypeClass,
+    index: i32,
+) -> i8 {
     (*ptr).MissionList[index as usize].Mission
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_teamtype_get_mission_value(ptr: *const TeamTypeClass, index: i32) -> i32 {
+pub unsafe extern "C" fn cnc_reinf_teamtype_get_mission_value(
+    ptr: *const TeamTypeClass,
+    index: i32,
+) -> i32 {
     (*ptr).MissionList[index as usize].Data.Value
 }
 
@@ -988,7 +1055,9 @@ pub unsafe extern "C" fn cnc_reinf_teamtype_get_class_count(ptr: *const TeamType
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_teamtype_get_ini_name(ptr: *const TeamTypeClass) -> *const c_char {
+pub unsafe extern "C" fn cnc_reinf_teamtype_get_ini_name(
+    ptr: *const TeamTypeClass,
+) -> *const c_char {
     (*ptr).IniName.as_ptr()
 }
 
@@ -998,17 +1067,35 @@ pub unsafe extern "C" fn cnc_reinf_do_reinforcements(teamtype: *const TeamTypeCl
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_create_special(house: *mut HouseClass,
-    type_: *const TechnoTypeClass, another: *const TechnoTypeClass, mission: i8,
-    argument: i32) -> u32 {
+pub unsafe extern "C" fn cnc_reinf_create_special(
+    house: *mut HouseClass,
+    type_: *const TechnoTypeClass,
+    another: *const TechnoTypeClass,
+    mission: i8,
+    argument: i32,
+) -> u32 {
     create_special(house, type_, another, mission as TeamMissionType, argument) as u32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_create_air(house: *mut HouseClass, air: i8, number: i32,
-    mission: i8, tarcom: u32, navcom: u32, passenger: i8) -> i32 {
-    create_air(house, air as AircraftType, number, mission as MissionType, tarcom, navcom,
-        passenger as InfantryType)
+pub unsafe extern "C" fn cnc_reinf_create_air(
+    house: *mut HouseClass,
+    air: i8,
+    number: i32,
+    mission: i8,
+    tarcom: u32,
+    navcom: u32,
+    passenger: i8,
+) -> i32 {
+    create_air(
+        house,
+        air as AircraftType,
+        number,
+        mission as MissionType,
+        tarcom,
+        navcom,
+        passenger as InfantryType,
+    )
 }
 
 #[no_mangle]
@@ -1017,7 +1104,10 @@ pub unsafe extern "C" fn cnc_reinf_need_to_take(air: *const AircraftClass) -> u3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_reinf_pop_group(group: *mut FootClass, object: *mut TechnoClass) -> u32 {
+pub unsafe extern "C" fn cnc_reinf_pop_group(
+    group: *mut FootClass,
+    object: *mut TechnoClass,
+) -> u32 {
     pop_group_out_of_object(group, object) as u32
 }
 

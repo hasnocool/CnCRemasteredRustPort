@@ -17,21 +17,22 @@
 //! available -- which is a behaviour change, not a cosmetic one, because the
 //! caller branches on it.
 
-use cnc_ipx95::{ipx_close_socket, ipx_get_connection_number, ipx_initialise,
-                ipx_open_socket};
+use cnc_ipx95::{ipx_close_socket, ipx_get_connection_number, ipx_initialise, ipx_open_socket};
 
 /// `IPX_Initialise` is `0`: the protocol is not there.
 #[test]
 fn ipx_initialise_says_no() {
-    assert!(!ipx_initialise(),
-            "the stub answers 0, which is \"no IPX\"");
+    assert!(!ipx_initialise(), "the stub answers 0, which is \"no IPX\"");
 }
 
 /// `IPX_Open_Socket` is `-1`: there is nothing to open.
 #[test]
 fn opening_a_socket_fails() {
-    assert_eq!(ipx_open_socket(0x869C), -1,
-               "the stub answers -1: no socket can be opened");
+    assert_eq!(
+        ipx_open_socket(0x869C),
+        -1,
+        "the stub answers -1: no socket can be opened"
+    );
 }
 
 /// `IPX_Close_Socket` is `0` -- and note it is *not* `-1`, which is the difference
@@ -39,15 +40,21 @@ fn opening_a_socket_fails() {
 /// opened is a success here; opening something that does not exist is a failure.
 #[test]
 fn closing_a_socket_succeeds() {
-    assert_eq!(ipx_close_socket(0x869C), 0,
-               "closing is a success even though nothing was opened");
+    assert_eq!(
+        ipx_close_socket(0x869C),
+        0,
+        "closing is a success even though nothing was opened"
+    );
 }
 
 /// `IPX_Get_Connection_Number` is `-1`.
 #[test]
 fn there_is_no_connection_number() {
-    assert_eq!(ipx_get_connection_number(), -1,
-               "no connection, so no number");
+    assert_eq!(
+        ipx_get_connection_number(),
+        -1,
+        "no connection, so no number"
+    );
 }
 
 /// The two `-1`s and the one `0` are the whole decision surface the game reads,

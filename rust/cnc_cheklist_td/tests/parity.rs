@@ -12,8 +12,8 @@
 // `ID | KN_BUTTON` pseudo-key.
 
 use cnc_cheklist_td::{
-    set_line_height, set_mouse_y, CheckList, BASE_FLAGS, CHECK_CHAR, KEYBOARD, KN_BUTTON,
-    KN_DOWN, KN_NONE, KN_UP, LEFTRELEASE, LEFTPRESS, UNCHECK_CHAR,
+    set_line_height, set_mouse_y, CheckList, BASE_FLAGS, CHECK_CHAR, KEYBOARD, KN_BUTTON, KN_DOWN,
+    KN_NONE, KN_UP, LEFTPRESS, LEFTRELEASE, UNCHECK_CHAR,
 };
 use std::os::raw::c_char;
 
@@ -50,7 +50,11 @@ fn the_constructor_carries_the_shipped_base_state() {
     assert_eq!(list.text_flags(), 0x0022, "TextFlags is the flags argument");
     assert_eq!(list.selected_index(), 0, "SelectedIndex starts at 0");
     assert_eq!(list.current_top_index(), 0, "CurrentTopIndex starts at 0");
-    assert_eq!(list.line_height_field(), 10, "LineHeight is the closure input");
+    assert_eq!(
+        list.line_height_field(),
+        10,
+        "LineHeight is the closure input"
+    );
     assert_eq!(list.line_count(), 9, "(100-1)/10 is 9");
     assert!(!list.is_read_only(), "the constructor clears IsReadOnly");
     assert!(!list.is_to_repaint(), "the base starts unrepainted");
@@ -228,7 +232,10 @@ fn a_left_release_is_consumed_without_a_toggle() {
     assert_eq!(key, KN_NONE, "LEFTRELEASE clears the key");
     assert_eq!(list.selected_index(), 0, "LEFTRELEASE does not reselect");
     assert_eq!(one[0], b'o', "LEFTRELEASE does not toggle");
-    assert!(!list.is_to_repaint(), "the cleared flags do not flag a redraw");
+    assert!(
+        !list.is_to_repaint(),
+        "the cleared flags do not flag a redraw"
+    );
 }
 
 #[test]

@@ -6,7 +6,9 @@ use cnc_infantry::*;
 fn set_type(index: i32, f: impl Fn(&mut InfantryTypeClass)) {
     unsafe {
         let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_186);
-        f(&mut *TFixedIHeapClass_InfantryTypeClass_::Ptr_10(types, index));
+        f(&mut *TFixedIHeapClass_InfantryTypeClass_::Ptr_10(
+            types, index,
+        ));
     }
 }
 
@@ -54,7 +56,10 @@ fn ctor_defaults() {
     assert_eq!(u.raw.LookCell, 0);
     assert_eq!(u.raw.IsProne, 0);
     assert_eq!(u.raw.IsTechnician, 0);
-    assert_eq!(unsafe { InfantryClass::to_InfantryType(&u.raw) }, InfantryType_INFANTRY_E1);
+    assert_eq!(
+        unsafe { InfantryClass::to_InfantryType(&u.raw) },
+        InfantryType_INFANTRY_E1
+    );
     assert_eq!(
         unsafe { AbstractClass::What_Am_I(&u.raw as *const InfantryClass as *const AbstractClass) },
         RTTIType_RTTI_INFANTRY
@@ -65,7 +70,10 @@ fn shape_number_zeroed_controls() {
     let u = new_infantry();
     // DO_NOTHING falls back to DO_STAND_READY; zeroed DoControls give
     // Count 0 (-> modulus 1), Jump 0 and Frame 0, so the shape is 0.
-    assert_eq!(unsafe { InfantryClass::Shape_Number(&u.raw, WindowNumberType_WINDOW_MAIN) }, 0);
+    assert_eq!(
+        unsafe { InfantryClass::Shape_Number(&u.raw, WindowNumberType_WINDOW_MAIN) },
+        0
+    );
 }
 
 fn full_name_and_mission_attack() {
@@ -124,4 +132,6 @@ fn parity_all() {
 }
 
 #[test]
-fn parity() { parity_all(); }
+fn parity() {
+    parity_all();
+}

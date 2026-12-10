@@ -3,9 +3,9 @@
 // the citations name the lines it came from.
 
 use cnc_msglist_td::{
-    record, reset_record, set_tick, MessageList, MsgRecord, COMPAT_MESSAGE_LENGTH,
-    KN_BACKSPACE, KN_ESC, KN_RETURN, MAX_MESSAGE_LENGTH, MAX_MESSAGE_SEGMENTS,
-    MAX_NUM_MESSAGES, MESSAGE_HEAD_MAGIC_NUMBER, TBLACK, TXT_NONE,
+    record, reset_record, set_tick, MessageList, MsgRecord, COMPAT_MESSAGE_LENGTH, KN_BACKSPACE,
+    KN_ESC, KN_RETURN, MAX_MESSAGE_LENGTH, MAX_MESSAGE_SEGMENTS, MAX_NUM_MESSAGES,
+    MESSAGE_HEAD_MAGIC_NUMBER, TBLACK, TXT_NONE,
 };
 use std::ffi::CStr;
 
@@ -74,7 +74,10 @@ fn messages_stack_at_the_origin_and_duplicates_are_not_added() {
     assert_eq!((r.PrintCalls, r.PrintX, r.PrintY), (3, 10, 44));
     assert_eq!(printed(&r), "three");
     assert_eq!((r.HideCalls, r.ShowCalls), (1, 1));
-    assert_eq!((r.PrintKind, r.PrintFore, r.PrintBack), (1, 3, TBLACK as u32));
+    assert_eq!(
+        (r.PrintKind, r.PrintFore, r.PrintBack),
+        (1, 3, TBLACK as u32)
+    );
     assert_eq!(r.PrintWidth, 0);
 
     // Same text, colour and style: the duplicate scan returns the first label
@@ -151,14 +154,7 @@ fn segment_tails_merge_into_the_existing_label() {
     let mut list = MessageList::new();
     list.init(0, 0, 10, MAX_MESSAGE_LENGTH, 12);
 
-    assert!(list.add_message(
-        "Player:hello",
-        3,
-        0,
-        -1,
-        MESSAGE_HEAD_MAGIC_NUMBER,
-        0x1234
-    ));
+    assert!(list.add_message("Player:hello", 3, 0, -1, MESSAGE_HEAD_MAGIC_NUMBER, 0x1234));
     assert_eq!(list.num_messages(), 1);
 
     // The first tail is merged; the label count does not grow.
@@ -188,7 +184,10 @@ fn segment_tails_merge_into_the_existing_label() {
     let mut spaced = String::from("Other:");
     spaced.push_str(&" ".repeat((COMPAT_MESSAGE_LENGTH - 4) as usize));
     spaced.push_str("world");
-    assert_eq!(texts(&list), vec!["Player:hello".to_string(), spaced.clone()]);
+    assert_eq!(
+        texts(&list),
+        vec!["Player:hello".to_string(), spaced.clone()]
+    );
 
     reset_record();
     list.draw();
@@ -323,7 +322,10 @@ fn set_width_clips_and_an_empty_list_draws_nothing() {
     let r = record();
     assert_eq!((r.HideCalls, r.ShowCalls), (1, 1));
     assert_eq!(r.PrintCalls, 2);
-    assert_eq!(r.PrintKind, 2, "Conquer_Clip_Text_Print is the clipped path");
+    assert_eq!(
+        r.PrintKind, 2,
+        "Conquer_Clip_Text_Print is the clipped path"
+    );
     assert_eq!(r.PrintWidth, 40);
     assert_eq!((r.PrintX, r.PrintY), (10, 32));
     assert_eq!(printed(&r), "two");

@@ -13,18 +13,15 @@
 // `:655-680` / `:2946-2954`; the theater suffixes are `CONST.CPP:649-653`.
 
 use cnc_sdata::{
-    as_reference, create_and_place, create_calls, create_one_of, create_record,
-    draw_calls, draw_it, draw_record, from_name, heap_count, ini_name,
-    graphic_name_first, init, init_heap, init_theater, occupy_list, one_time,
-    reset_create, reset_draw, set_last_theater, snapshot, SmudgeTypeClass,
-    SmudgeType_SMUDGE_BIB1, SmudgeType_SMUDGE_BIB2, SmudgeType_SMUDGE_BIB3,
-    SmudgeType_SMUDGE_COUNT, SmudgeType_SMUDGE_CRATER1,
-    SmudgeType_SMUDGE_CRATER2, SmudgeType_SMUDGE_CRATER6,
-    SmudgeType_SMUDGE_FIRST, SmudgeType_SMUDGE_NONE,
-    SmudgeType_SMUDGE_SCORCH1, SmudgeType_SMUDGE_SCORCH6,
-    TheaterType_THEATER_COUNT, TheaterType_THEATER_INTERIOR,
-    TheaterType_THEATER_NONE, TheaterType_THEATER_SNOW,
-    TheaterType_THEATER_TEMPERATE, RTTIType_RTTI_SMUDGETYPE, SNAPSHOT_LEN,
+    as_reference, create_and_place, create_calls, create_one_of, create_record, draw_calls,
+    draw_it, draw_record, from_name, graphic_name_first, heap_count, ini_name, init, init_heap,
+    init_theater, occupy_list, one_time, reset_create, reset_draw, set_last_theater, snapshot,
+    RTTIType_RTTI_SMUDGETYPE, SmudgeTypeClass, SmudgeType_SMUDGE_BIB1, SmudgeType_SMUDGE_BIB2,
+    SmudgeType_SMUDGE_BIB3, SmudgeType_SMUDGE_COUNT, SmudgeType_SMUDGE_CRATER1,
+    SmudgeType_SMUDGE_CRATER2, SmudgeType_SMUDGE_CRATER6, SmudgeType_SMUDGE_FIRST,
+    SmudgeType_SMUDGE_NONE, SmudgeType_SMUDGE_SCORCH1, SmudgeType_SMUDGE_SCORCH6,
+    TheaterType_THEATER_COUNT, TheaterType_THEATER_INTERIOR, TheaterType_THEATER_NONE,
+    TheaterType_THEATER_SNOW, TheaterType_THEATER_TEMPERATE, SNAPSHOT_LEN,
 };
 
 // `Init_Heap` fills the shared heap once; every case then reads it.
@@ -58,8 +55,8 @@ fn field(smudge: *const SmudgeTypeClass, index: usize) -> i64 {
 }
 
 const NAMES: [&str; 15] = [
-    "CR1", "CR2", "CR3", "CR4", "CR5", "CR6",
-    "SC1", "SC2", "SC3", "SC4", "SC5", "SC6", "BIB1", "BIB2", "BIB3",
+    "CR1", "CR2", "CR3", "CR4", "CR5", "CR6", "SC1", "SC2", "SC3", "SC4", "SC5", "SC6", "BIB1",
+    "BIB2", "BIB3",
 ];
 
 // `[RTTI, ID, FullName, IsCrushable, IsStealthy, IsSelectable, IsLegalTarget,
@@ -84,9 +81,8 @@ const BIB3: [i64; 21] = [
 
 // `SDATA.CPP:379-390`: the `TEM` suffix token of `<IniName>TEM`.
 const TOKENS: [i64; 15] = [
-    3291161191, 2052077117, 1552126961, 3556310847, 3013460179,
-    3573799833, 2872597453, 3144105655, 55749763, 3009581037,
-    1258523881, 698081059, 1842655841, 664037795, 1625646807,
+    3291161191, 2052077117, 1552126961, 3556310847, 3013460179, 3573799833, 2872597453, 3144105655,
+    55749763, 3009581037, 1258523881, 698081059, 1842655841, 664037795, 1625646807,
 ];
 
 #[test]
@@ -214,9 +210,7 @@ fn create_and_place_uses_the_shipped_cell_coord() {
     let _guard = serial();
     ensure_heap();
     reset_create();
-    let placed = unsafe {
-        create_and_place(entry(SmudgeType_SMUDGE_BIB2), 0x0081, -1)
-    };
+    let placed = unsafe { create_and_place(entry(SmudgeType_SMUDGE_BIB2), 0x0081, -1) };
     assert!(placed);
     assert_eq!(create_calls(), 1);
     assert_eq!(create_record(0), (13, 0x0180_0180));
@@ -229,11 +223,18 @@ fn the_constructor_is_the_shipped_initialiser() {
         cnc_sdata::construct_fresh(
             SmudgeType_SMUDGE_BIB1,
             c"ABCDEFGHIJKLMNOPQRSTUVWXYZ".as_ptr(),
-            7, 3, 2, true, false,
+            7,
+            3,
+            2,
+            true,
+            false,
         )
     };
     let values = unsafe { snapshot(fresh) };
-    assert_eq!(c_string(unsafe { ini_name(fresh) }), "ABCDEFGHIJKLMNOPQRSTUVW");
+    assert_eq!(
+        c_string(unsafe { ini_name(fresh) }),
+        "ABCDEFGHIJKLMNOPQRSTUVW"
+    );
     assert_eq!(values[2], 7);
     assert_eq!(values[0], 18);
     assert_eq!(values[1], 12);

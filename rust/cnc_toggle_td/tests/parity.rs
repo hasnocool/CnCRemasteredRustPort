@@ -7,8 +7,7 @@
 // the input system so the forced-call path can be driven.
 
 use cnc_toggle_td::{
-    reset_stuck_on, set_mouse, Toggle, KN_BUTTON, KN_NONE, LEFT_PRESS, LEFT_RELEASE,
-    STICKY_FLAGS,
+    reset_stuck_on, set_mouse, Toggle, KN_BUTTON, KN_NONE, LEFT_PRESS, LEFT_RELEASE, STICKY_FLAGS,
 };
 
 /// The cursor and `StuckOn` are process-global (the differential needs that),
@@ -140,7 +139,11 @@ fn left_press_presses_flags_the_repaint_and_erases_the_key() {
     assert!(toggle.is_to_repaint());
     assert_eq!(key, KN_NONE, "the left press erases the event");
     assert_eq!(toggle.stuck_state(), 1, "the sticky pointer is this gadget");
-    assert_eq!(toggle.flags(), STICKY_FLAGS, "the gadget's flags are untouched");
+    assert_eq!(
+        toggle.flags(),
+        STICKY_FLAGS,
+        "the gadget's flags are untouched"
+    );
     assert!(!toggle.is_on());
 }
 
@@ -194,7 +197,11 @@ fn press_and_release_in_one_call_reports_the_press() {
     assert!(toggle.action(LEFT_PRESS | LEFT_RELEASE, &mut key));
     assert!(toggle.is_pressed());
     assert_eq!(key, KN_NONE, "the press path erases the key last");
-    assert_eq!(toggle.stuck_state(), 0, "the release in the same call unsticks");
+    assert_eq!(
+        toggle.stuck_state(),
+        0,
+        "the release in the same call unsticks"
+    );
 }
 
 #[test]

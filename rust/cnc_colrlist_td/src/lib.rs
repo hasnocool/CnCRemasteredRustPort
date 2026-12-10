@@ -334,9 +334,7 @@ impl ColorList {
     }
 
     pub fn count(&self) -> i32 {
-        unsafe {
-            generated::DynamicVectorClass_const_char_ptr_::Count(&raw const self.raw.List)
-        }
+        unsafe { generated::DynamicVectorClass_const_char_ptr_::Count(&raw const self.raw.List) }
     }
 
     pub fn color(&self, index: i32) -> c_char {
@@ -349,9 +347,7 @@ impl ColorList {
     }
 
     pub fn colors_count(&self) -> i32 {
-        unsafe {
-            generated::DynamicVectorClass_char_::Count(&raw const self.raw.Colors)
-        }
+        unsafe { generated::DynamicVectorClass_char_::Count(&raw const self.raw.Colors) }
     }
 
     pub fn x(&self) -> i32 {
@@ -575,10 +571,7 @@ pub unsafe extern "C" fn cnc_colrlist_td_get_item(
     (*list).item(index)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_colrlist_td_get_color(
-    list: *const ColorList,
-    index: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_colrlist_td_get_color(list: *const ColorList, index: i32) -> i32 {
     (*list).color(index) as i32
 }
 

@@ -137,8 +137,7 @@ impl CheckList {
     /// returned pair is the shipped return value and the mutated key.
     pub fn action(&mut self, flags: u32, key: u32) -> (i32, u32) {
         let mut key = key;
-        let rc =
-            unsafe { generated::CheckListClass::Action(&mut self.raw, flags, &mut key) };
+        let rc = unsafe { generated::CheckListClass::Action(&mut self.raw, flags, &mut key) };
         (rc, key)
     }
 
@@ -477,9 +476,7 @@ pub unsafe extern "C" fn cnc_cheklist_td_get_current_top_index(list: *const Chec
 /// # Safety
 /// `list` must be a live pointer from `cnc_cheklist_td_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cheklist_td_get_line_height_field(
-    list: *const CheckList,
-) -> i32 {
+pub unsafe extern "C" fn cnc_cheklist_td_get_line_height_field(list: *const CheckList) -> i32 {
     if list.is_null() {
         return 0;
     }

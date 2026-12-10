@@ -16,7 +16,12 @@
 //! The translation is `src/generated.rs`; `generated/weapon.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -47,9 +52,8 @@ pub fn init() {
 /// `name` must be a valid C string that outlives the object.
 pub unsafe fn new_weapon(name: *const c_char) -> *mut WeaponTypeClass {
     init();
-    let pointer = generated::WeaponTypeClass::operator_new_4(
-        std::mem::size_of::<WeaponTypeClass>(),
-    ) as *mut WeaponTypeClass;
+    let pointer = generated::WeaponTypeClass::operator_new_4(std::mem::size_of::<WeaponTypeClass>())
+        as *mut WeaponTypeClass;
     if !pointer.is_null() {
         generated::WeaponTypeClass::construct_1(pointer, name);
     }
@@ -492,10 +496,7 @@ pub unsafe extern "C" fn cnc_weapon_set_warhead(
 /// # Safety
 /// `weapon` must be live and the bullet table must hold `bullet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_weapon_set_bullet(
-    weapon: *mut WeaponTypeClass,
-    bullet: BulletType,
-) {
+pub unsafe extern "C" fn cnc_weapon_set_bullet(weapon: *mut WeaponTypeClass, bullet: BulletType) {
     set_bullet(weapon, bullet)
 }
 

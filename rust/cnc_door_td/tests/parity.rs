@@ -96,7 +96,10 @@ fn closing_an_open_door_succeeds() {
     let mut d = Door::new();
     assert!(d.open_door(1, 4));
     frames(&mut d, 3);
-    assert!(d.is_door_open(), "three frames of rate one open a four-stage door");
+    assert!(
+        d.is_door_open(),
+        "three frames of rate one open a four-stage door"
+    );
     assert!(d.close_door(1, 4), "an open door closes");
     assert!(d.is_door_closing());
     assert_eq!(d.stage(), 0, "Close_Door resets the stage driver");
@@ -157,7 +160,10 @@ fn the_redraw_flag_follows_the_stage() {
     assert!(!d.time_to_redraw());
     assert!(d.open_door(2, 5));
     d.ai();
-    assert!(!d.time_to_redraw(), "a frame with no stage change does not set it");
+    assert!(
+        !d.time_to_redraw(),
+        "a frame with no stage change does not set it"
+    );
     d.ai();
     assert_eq!(d.stage(), 1);
     assert!(d.time_to_redraw(), "a stage change requests a redraw");
@@ -205,7 +211,11 @@ fn close_door_rearms_the_byte_countdown() {
 
     assert!(d.close_door(3, 6));
     assert_eq!(d.stage_timer(), 3, "the re-arm is the quirk");
-    assert_eq!(d.door_stage(), 4, "and the closing frame starts at Stages - 1");
+    assert_eq!(
+        d.door_stage(),
+        4,
+        "and the closing frame starts at Stages - 1"
+    );
     frames(&mut d, 2);
     assert_eq!(d.stage(), 0, "two frames not yet three");
     assert_eq!(d.door_stage(), 4);
@@ -227,8 +237,13 @@ fn the_descent_for_several_rate_and_stage_pairs() {
         let mut d = Door::new();
         assert!(d.open_door(*rate, *stages));
         frames(&mut d, *opened);
-        assert!(d.is_door_open(), "rate {} stages {} opens in {} frames",
-                rate, stages, opened);
+        assert!(
+            d.is_door_open(),
+            "rate {} stages {} opens in {} frames",
+            rate,
+            stages,
+            opened
+        );
         assert!(d.close_door(*rate, *stages));
         let mut got = Vec::new();
         for _ in 0..expected.len() {

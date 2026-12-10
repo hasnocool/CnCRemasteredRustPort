@@ -118,9 +118,15 @@ fn team_and_teamtype() {
         cnc_ioobj_set_teamtype_member(tt, 1, ty2, 5);
         cnc_ioobj_code(KIND_TEAMTYPE, tt);
     }
-    assert_eq!(snap(KIND_TEAMTYPE, tt), vec![2, 60, 3, 61, 5, 0, 0, 0, 0, 0, 0]);
+    assert_eq!(
+        snap(KIND_TEAMTYPE, tt),
+        vec![2, 60, 3, 61, 5, 0, 0, 0, 0, 0, 0]
+    );
     unsafe { cnc_ioobj_decode(KIND_TEAMTYPE, tt) };
-    assert_eq!(snap(KIND_TEAMTYPE, tt), vec![2, 60, 3, 61, 5, 0, 0, 0, 0, 0, 0]);
+    assert_eq!(
+        snap(KIND_TEAMTYPE, tt),
+        vec![2, 60, 3, 61, 5, 0, 0, 0, 0, 0, 0]
+    );
 }
 
 #[test]

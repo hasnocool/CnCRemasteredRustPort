@@ -260,7 +260,12 @@ fn theme_loop_three_allowed_entries() {
     let r = run(&[KN_ESC], 0, 0, 320, 200, 96, 96, 0, 0, 3);
     // Themes 0, 2 and 3 are allowed in the fixture table.
     assert_eq!(r.AddItemCalls, 3);
-    let items: Vec<(i32, i32)> = r.AddItem.iter().take(3).map(|a| (a.count, a.index)).collect();
+    let items: Vec<(i32, i32)> = r
+        .AddItem
+        .iter()
+        .take(3)
+        .map(|a| (a.count, a.index))
+        .collect();
     assert_eq!(items, vec![(1, 0), (2, 1), (3, 2)]);
     // The current score is theme 3, so selecting it after the add is the
     // shipped `Set_Selected_Index(Count()-1)`.
@@ -297,7 +302,10 @@ fn redraw_pass_window_and_titles() {
     assert_eq!(r.BoxCalls, 1);
     assert_eq!((r.BoxX, r.BoxY, r.BoxW, r.BoxH), (14, 27, 292, 146));
     assert_eq!(r.CaptionCalls, 1);
-    assert_eq!((r.CaptionID, r.CaptionX, r.CaptionY, r.CaptionW), (60, 14, 27, 292));
+    assert_eq!(
+        (r.CaptionID, r.CaptionX, r.CaptionY, r.CaptionW),
+        (60, 14, 27, 292)
+    );
     // The four titles: MSlider/FXSlider/Shuffle/Repeat, green on black with
     // TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_NOSHADOW|TPF_RIGHT
     // = 6|0x4000|0x10|0x200 = 16918 (SOUNDDLG.CPP:302-319).
@@ -338,7 +346,18 @@ fn escape_ends_the_dialog() {
 #[test]
 fn options_button_id_ends_the_dialog() {
     let _g = serial();
-    let r = run(&[BUTTON_OPTIONS | KN_BUTTON], 0, 0, 320, 200, 96, 96, 0, 0, 3);
+    let r = run(
+        &[BUTTON_OPTIONS | KN_BUTTON],
+        0,
+        0,
+        320,
+        200,
+        96,
+        96,
+        0,
+        0,
+        3,
+    );
     assert_eq!(r.InputKeys[0], BUTTON_OPTIONS | KN_BUTTON);
     assert_eq!(r.SaveCalls, 1);
 }
@@ -346,7 +365,18 @@ fn options_button_id_ends_the_dialog() {
 #[test]
 fn music_slider_moves_score_volume() {
     let _g = serial();
-    let r = run(&[SLIDER_MUSIC | KN_BUTTON, KN_ESC], 0, 0, 320, 200, 96, 96, 0, 0, 3);
+    let r = run(
+        &[SLIDER_MUSIC | KN_BUTTON, KN_ESC],
+        0,
+        0,
+        320,
+        200,
+        96,
+        96,
+        0,
+        0,
+        3,
+    );
     assert_eq!(r.InputKeys[0], SLIDER_MUSIC | KN_BUTTON);
     // `Set_Score_Volume(Get_Value())` records the setter's clamped value.
     assert_eq!(r.ScoreVolCalls, 1);
@@ -359,7 +389,18 @@ fn music_slider_moves_score_volume() {
 #[test]
 fn sound_slider_moves_volume_with_bleep() {
     let _g = serial();
-    let r = run(&[SLIDER_SOUND | KN_BUTTON, KN_ESC], 0, 0, 320, 200, 96, 96, 0, 0, 3);
+    let r = run(
+        &[SLIDER_SOUND | KN_BUTTON, KN_ESC],
+        0,
+        0,
+        320,
+        200,
+        96,
+        96,
+        0,
+        0,
+        3,
+    );
     // The audio layer is the closure's recorder, not the record: the
     // `Set_Sound_Volume(..., true)` feedback bleep is the VOC_BLEEPY3 call
     // (DEFINES.H: VOC_BLEEPY3 118).
@@ -370,7 +411,18 @@ fn sound_slider_moves_volume_with_bleep() {
 #[test]
 fn listbox_press_is_ignored() {
     let _g = serial();
-    let r = run(&[BUTTON_LISTBOX | KN_BUTTON, KN_ESC], 0, 0, 320, 200, 96, 96, 0, 0, 3);
+    let r = run(
+        &[BUTTON_LISTBOX | KN_BUTTON, KN_ESC],
+        0,
+        0,
+        320,
+        200,
+        96,
+        96,
+        0,
+        0,
+        3,
+    );
     assert_eq!(r.InputKeys[0], BUTTON_LISTBOX | KN_BUTTON);
     assert_eq!(r.ThemeQueueCalls, 0);
 }
@@ -378,7 +430,18 @@ fn listbox_press_is_ignored() {
 #[test]
 fn stop_queues_the_quiet_song() {
     let _g = serial();
-    let r = run(&[BUTTON_STOP | KN_BUTTON, KN_ESC], 0, 0, 320, 200, 96, 96, 0, 0, 3);
+    let r = run(
+        &[BUTTON_STOP | KN_BUTTON, KN_ESC],
+        0,
+        0,
+        320,
+        200,
+        96,
+        96,
+        0,
+        0,
+        3,
+    );
     // TD queues THEME_NONE (-1) on stop (SOUNDDLG.CPP:390-394).
     assert_eq!(r.ThemeQueueCalls, 1);
     assert_eq!(r.ThemeQueueSong[0], ThemeType_THEME_NONE as i32);
@@ -398,7 +461,18 @@ fn play_queues_the_selected_theme() {
 #[test]
 fn shuffle_press_updates_the_label_and_option() {
     let _g = serial();
-    let r = run(&[BUTTON_SHUFFLE | KN_BUTTON, KN_ESC], 0, 0, 320, 200, 96, 96, 1, 1, 3);
+    let r = run(
+        &[BUTTON_SHUFFLE | KN_BUTTON, KN_ESC],
+        0,
+        0,
+        320,
+        200,
+        96,
+        96,
+        1,
+        1,
+        3,
+    );
     // The press re-prints the label (`Set_Text`) and stores the current
     // `IsOn` (`Set_Shuffle`); both toggles seed on (shuffle 1 and repeat 1).
     assert_eq!(r.TurnOnCalls, 2);
@@ -413,7 +487,18 @@ fn shuffle_press_updates_the_label_and_option() {
 #[test]
 fn repeat_press_updates_the_label_and_option() {
     let _g = serial();
-    let r = run(&[BUTTON_REPEAT | KN_BUTTON, KN_ESC], 0, 0, 320, 200, 96, 96, 1, 1, 3);
+    let r = run(
+        &[BUTTON_REPEAT | KN_BUTTON, KN_ESC],
+        0,
+        0,
+        320,
+        200,
+        96,
+        96,
+        1,
+        1,
+        3,
+    );
     assert_eq!(r.TurnOnCalls, 2);
     assert_eq!(r.TurnOnID[1], BUTTON_REPEAT);
     unsafe {
@@ -428,7 +513,18 @@ fn repeat_press_updates_the_label_and_option() {
 #[test]
 fn zero_score_volume_stops_the_theme() {
     let _g = serial();
-    let r = run(&[SLIDER_MUSIC | KN_BUTTON, KN_ESC], 0, 0, 320, 200, 0, 96, 0, 0, 3);
+    let r = run(
+        &[SLIDER_MUSIC | KN_BUTTON, KN_ESC],
+        0,
+        0,
+        320,
+        200,
+        0,
+        96,
+        0,
+        0,
+        3,
+    );
     // ScoreVolume 0 -> the slider seeds 0, `Set_Value(0)` keeps it; the
     // epilogue's `if (!Options.ScoreVolume) Theme.Stop()` fires.
     assert_eq!(r.ScoreVolCalls, 1);
@@ -512,7 +608,10 @@ fn draw_entry_selected_fills_and_brightens() {
         assert_eq!(record().FillRectCalls, 1);
         let f = record().Fill[0];
         // `Fill_Rect(x, y, x + width - 1, y + LineHeight - 1, CC_GREEN_SHADOW)`
-        assert_eq!((f.sx, f.sy, f.dx, f.dy, f.color), (10, 20, 10 + 290 - 1, 20 + 9 - 1, 140));
+        assert_eq!(
+            (f.sx, f.sy, f.dx, f.dy, f.color),
+            (10, 20, 10 + 290 - 1, 20 + 9 - 1, 140)
+        );
         // The text is printed past the leading `%c` byte.
         assert_eq!(record().ClipPrintCalls, 1);
         let c = record().Clip[0];

@@ -12,15 +12,14 @@
 // `:1987-1996`; the theater suffixes are `CONST.CPP:282-287`.
 
 use cnc_tdata_td::{
-    as_reference, construct_fresh, coord_fixup, create_and_place, create_one_of,
-    create_record, destroy, from_name, init, init_theater, ini_name, last_theater,
-    occupy_list, one_time, overlap_list, radar_calls, radar_record, reset_create,
-    reset_radar, set_last_theater, snapshot, TerrainTypeClass, TerrainType_TERRAIN_COUNT,
-    TerrainType_TERRAIN_FIRST, TerrainType_TERRAIN_NONE, TerrainType_TERRAIN_ROCK7,
-    TerrainType_TERRAIN_TREE1, TerrainType_TERRAIN_TREE2, TerrainType_TERRAIN_ROCK3,
-    ArmorType_ARMOR_COUNT, ArmorType_ARMOR_NONE, ArmorType_ARMOR_STEEL,
-    ArmorType_ARMOR_WOOD, TheaterType_THEATER_COUNT, TheaterType_THEATER_DESERT,
-    TheaterType_THEATER_JUNGLE, TheaterType_THEATER_NONE,
+    as_reference, construct_fresh, coord_fixup, create_and_place, create_one_of, create_record,
+    destroy, from_name, ini_name, init, init_theater, last_theater, occupy_list, one_time,
+    overlap_list, radar_calls, radar_record, reset_create, reset_radar, set_last_theater, snapshot,
+    ArmorType_ARMOR_COUNT, ArmorType_ARMOR_NONE, ArmorType_ARMOR_STEEL, ArmorType_ARMOR_WOOD,
+    TerrainTypeClass, TerrainType_TERRAIN_COUNT, TerrainType_TERRAIN_FIRST,
+    TerrainType_TERRAIN_NONE, TerrainType_TERRAIN_ROCK3, TerrainType_TERRAIN_ROCK7,
+    TerrainType_TERRAIN_TREE1, TerrainType_TERRAIN_TREE2, TheaterType_THEATER_COUNT,
+    TheaterType_THEATER_DESERT, TheaterType_THEATER_JUNGLE, TheaterType_THEATER_NONE,
     TheaterType_THEATER_TEMPERATE, TheaterType_THEATER_WINTER, SNAPSHOT_LEN,
 };
 
@@ -48,86 +47,116 @@ fn field(terrain: *const TerrainTypeClass, index: usize) -> i64 {
 }
 
 const NAMES: [&str; 32] = [
-    "T01", "T02", "T03", "T04",
-    "T05", "T06", "T07", "T08",
-    "T09", "T10", "T11", "T12",
-    "T13", "T14", "T15", "T16",
-    "T17", "T18", "SPLIT2", "SPLIT3",
-    "TC01", "TC02", "TC03", "TC04",
-    "TC05", "ROCK1", "ROCK2", "ROCK3",
-    "ROCK4", "ROCK5", "ROCK6", "ROCK7",
+    "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13",
+    "T14", "T15", "T16", "T17", "T18", "SPLIT2", "SPLIT3", "TC01", "TC02", "TC03", "TC04", "TC05",
+    "ROCK1", "ROCK2", "ROCK3", "ROCK4", "ROCK5", "ROCK6", "ROCK7",
 ];
 
 // `[Name, IsCrushable, IsStealthy, IsSelectable, IsLegalTarget,
 // IsInsignificant, IsImmune, IsFlammable, IsSentient, Armor, MaxStrength,
 // ImageData, RadarIcon, Type, IsDestroyable, IsTransformable, IsTiberiumSpawn,
 // CenterBase, Theater]`, the shipped declaration order.
-const ROW0: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 0, 1, 0, 0, 28639349, 12];
-const ROW1: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 1, 1, 0, 0, 30736501, 12];
-const ROW2: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 2, 1, 0, 0, 31457408, 12];
-const ROW3: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 3, 1, 0, 0, 6291541, 1];
-const ROW4: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 4, 1, 0, 0, 28639392, 12];
-const ROW5: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 5, 1, 0, 0, 25821354, 12];
-const ROW6: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 6, 1, 0, 0, 28639392, 12];
-const ROW7: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 7, 1, 0, 0, 15335573, 13];
-const ROW8: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 8, 1, 0, 0, 15335541, 1];
-const ROW9: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 9, 1, 0, 0, 30015754, 12];
-const ROW10: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 10, 1, 0, 0, 30736629, 12];
-const ROW11: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 11, 1, 0, 0, 25165973, 12];
-const ROW12: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 12, 1, 0, 0, 27918538, 12];
-const ROW13: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 13, 1, 0, 0, 27918538, 12];
-const ROW14: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 14, 1, 0, 0, 27918538, 12];
-const ROW15: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 15, 1, 0, 0, 25165962, 12];
-const ROW16: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 16, 1, 0, 0, 30736576, 12];
-const ROW17: [i64; 19] = [38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 17, 1, 0, 0, 27918688, 1];
-const ROW18: [i64; 19] = [635, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 18, 0, 1, 1, 30736576, 12];
-const ROW19: [i64; 19] = [635, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 19, 0, 1, 1, 30736576, 13];
-const ROW20: [i64; 19] = [38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 20, 0, 0, 0, 28639530, 12];
-const ROW21: [i64; 19] = [38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 21, 0, 0, 0, 28639637, 12];
-const ROW22: [i64; 19] = [38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 22, 0, 0, 0, 24445280, 12];
-const ROW23: [i64; 19] = [38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 23, 0, 0, 0, 34210261, 12];
-const ROW24: [i64; 19] = [38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 24, 0, 0, 0, 40501770, 12];
-const ROW25: [i64; 19] = [28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 25, 0, 0, 0, 28639584, 1];
-const ROW26: [i64; 19] = [28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 26, 0, 0, 0, 16056576, 1];
-const ROW27: [i64; 19] = [28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 27, 0, 0, 0, 27263189, 1];
-const ROW28: [i64; 19] = [28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 28, 0, 0, 0, 13959296, 1];
-const ROW29: [i64; 19] = [28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 29, 0, 0, 0, 13238453, 1];
-const ROW30: [i64; 19] = [28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 30, 0, 0, 0, 27918634, 1];
-const ROW31: [i64; 19] = [28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 31, 0, 0, 0, 15336032, 1];
+const ROW0: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 0, 1, 0, 0, 28639349, 12,
+];
+const ROW1: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 1, 1, 0, 0, 30736501, 12,
+];
+const ROW2: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 2, 1, 0, 0, 31457408, 12,
+];
+const ROW3: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 3, 1, 0, 0, 6291541, 1,
+];
+const ROW4: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 4, 1, 0, 0, 28639392, 12,
+];
+const ROW5: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 5, 1, 0, 0, 25821354, 12,
+];
+const ROW6: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 6, 1, 0, 0, 28639392, 12,
+];
+const ROW7: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 7, 1, 0, 0, 15335573, 13,
+];
+const ROW8: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 8, 1, 0, 0, 15335541, 1,
+];
+const ROW9: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 9, 1, 0, 0, 30015754, 12,
+];
+const ROW10: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 10, 1, 0, 0, 30736629, 12,
+];
+const ROW11: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 11, 1, 0, 0, 25165973, 12,
+];
+const ROW12: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 12, 1, 0, 0, 27918538, 12,
+];
+const ROW13: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 13, 1, 0, 0, 27918538, 12,
+];
+const ROW14: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 14, 1, 0, 0, 27918538, 12,
+];
+const ROW15: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 15, 1, 0, 0, 25165962, 12,
+];
+const ROW16: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 16, 1, 0, 0, 30736576, 12,
+];
+const ROW17: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 0, 1, 1, 1, 600, 0, 0, 17, 1, 0, 0, 27918688, 1,
+];
+const ROW18: [i64; 19] = [
+    635, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 18, 0, 1, 1, 30736576, 12,
+];
+const ROW19: [i64; 19] = [
+    635, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 19, 0, 1, 1, 30736576, 13,
+];
+const ROW20: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 20, 0, 0, 0, 28639530, 12,
+];
+const ROW21: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 21, 0, 0, 0, 28639637, 12,
+];
+const ROW22: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 22, 0, 0, 0, 24445280, 12,
+];
+const ROW23: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 23, 0, 0, 0, 34210261, 12,
+];
+const ROW24: [i64; 19] = [
+    38, 0, 1, 0, 0, 1, 1, 0, 1, 1, 600, 0, 0, 24, 0, 0, 0, 40501770, 12,
+];
+const ROW25: [i64; 19] = [
+    28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 25, 0, 0, 0, 28639584, 1,
+];
+const ROW26: [i64; 19] = [
+    28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 26, 0, 0, 0, 16056576, 1,
+];
+const ROW27: [i64; 19] = [
+    28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 27, 0, 0, 0, 27263189, 1,
+];
+const ROW28: [i64; 19] = [
+    28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 28, 0, 0, 0, 13959296, 1,
+];
+const ROW29: [i64; 19] = [
+    28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 29, 0, 0, 0, 13238453, 1,
+];
+const ROW30: [i64; 19] = [
+    28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 30, 0, 0, 0, 27918634, 1,
+];
+const ROW31: [i64; 19] = [
+    28, 0, 1, 0, 0, 1, 1, 0, 1, 3, 1000, 0, 0, 31, 0, 0, 0, 15336032, 1,
+];
 
 const ROWS: [[i64; 19]; 32] = [
-    ROW0,
-    ROW1,
-    ROW2,
-    ROW3,
-    ROW4,
-    ROW5,
-    ROW6,
-    ROW7,
-    ROW8,
-    ROW9,
-    ROW10,
-    ROW11,
-    ROW12,
-    ROW13,
-    ROW14,
-    ROW15,
-    ROW16,
-    ROW17,
-    ROW18,
-    ROW19,
-    ROW20,
-    ROW21,
-    ROW22,
-    ROW23,
-    ROW24,
-    ROW25,
-    ROW26,
-    ROW27,
-    ROW28,
-    ROW29,
-    ROW30,
-    ROW31,
+    ROW0, ROW1, ROW2, ROW3, ROW4, ROW5, ROW6, ROW7, ROW8, ROW9, ROW10, ROW11, ROW12, ROW13, ROW14,
+    ROW15, ROW16, ROW17, ROW18, ROW19, ROW20, ROW21, ROW22, ROW23, ROW24, ROW25, ROW26, ROW27,
+    ROW28, ROW29, ROW30, ROW31,
 ];
 
 const OCCUPY: [&[i32]; 32] = [
@@ -202,13 +231,9 @@ const OVERLAP: [&[i32]; 32] = [
 
 // `TDATA.CPP:848-887`: the `TEM` suffix token of `<IniName>TEM`.
 const TOKENS: [i64; 32] = [
-    2999442923, 1286697769, 1733603637, 0,
-    1122661239, 1100634741, 1305620849, 3058747335,
-    0, 4143090729, 1982061357, 3158025871,
-    3582751075, 1886757645, 398340097, 3323300547,
-    2158162679, 0, 2932027719, 1023528019,
-    242798295, 1927436525, 459807329, 3390093551,
-    3814818755, 0, 0, 0,
+    2999442923, 1286697769, 1733603637, 0, 1122661239, 1100634741, 1305620849, 3058747335, 0,
+    4143090729, 1982061357, 3158025871, 3582751075, 1886757645, 398340097, 3323300547, 2158162679,
+    0, 2932027719, 1023528019, 242798295, 1927436525, 459807329, 3390093551, 3814818755, 0, 0, 0,
     0, 0, 0, 0,
 ];
 
@@ -324,7 +349,11 @@ fn init_loads_every_theater_token() {
     set_last_theater(TheaterType_THEATER_NONE);
     init_theater(TheaterType_THEATER_TEMPERATE);
     for index in 0..32 {
-        assert_eq!(field(entry(index as i8), 11), TOKENS[index], "token {index}");
+        assert_eq!(
+            field(entry(index as i8), 11),
+            TOKENS[index],
+            "token {index}"
+        );
     }
 }
 

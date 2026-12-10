@@ -37,8 +37,10 @@ fn fresh_whom() -> HousesType {
 /// behaviour — which makes it the one place in this unit worth pinning hard.
 #[test]
 fn house_good_is_eight() {
-    assert_eq!(HOUSE_GOOD, 8,
-               "HOUSE_NONE is -1 and the eight enumerators before it are 0..7");
+    assert_eq!(
+        HOUSE_GOOD, 8,
+        "HOUSE_NONE is -1 and the eight enumerators before it are 0..7"
+    );
 }
 
 /// The whole enum, so a reordering in the shipped headers would show up here
@@ -61,8 +63,10 @@ fn the_houses_type_enum_is_the_shipped_one() {
     assert_eq!(cnc_intro::HOUSE_JP, 11);
     assert_eq!(cnc_intro::HOUSE_MULTI1, 12);
     assert_eq!(cnc_intro::HOUSE_MULTI8, 19);
-    assert_eq!(HOUSE_COUNT, 20,
-               "the array bound every house-indexed array in the game uses");
+    assert_eq!(
+        HOUSE_COUNT, 20,
+        "the array bound every house-indexed array in the game uses"
+    );
 }
 
 /// `Whom` starts at `HOUSE_NONE`, which is what the shipped `EXTERNS.H`'s
@@ -71,7 +75,11 @@ fn the_houses_type_enum_is_the_shipped_one() {
 fn whom_starts_at_no_house() {
     let _lock = whom_guard();
     let _previous = fresh_whom();
-    assert_eq!(whom(), HOUSE_NONE, "`introstub.cpp` initialises it HOUSE_NONE");
+    assert_eq!(
+        whom(),
+        HOUSE_NONE,
+        "`introstub.cpp` initialises it HOUSE_NONE"
+    );
 }
 
 /// `Choose_Side` assigns `HOUSE_GOOD`. The whole of the module.
@@ -93,7 +101,11 @@ fn choose_side_is_idempotent() {
     choose_side();
     let first = whom();
     choose_side();
-    assert_eq!(whom(), first, "the second call overwrites with the same value");
+    assert_eq!(
+        whom(),
+        first,
+        "the second call overwrites with the same value"
+    );
     assert_eq!(whom(), HOUSE_GOOD);
 }
 
@@ -104,15 +116,23 @@ fn choose_side_is_idempotent() {
 fn whom_is_writable_and_readable_for_every_house() {
     let _lock = whom_guard();
     let _previous = fresh_whom();
-    for house in [HOUSE_NONE, cnc_intro::HOUSE_SPAIN, HOUSE_GOOD,
-                  cnc_intro::HOUSE_BAD, cnc_intro::HOUSE_MULTI8] {
+    for house in [
+        HOUSE_NONE,
+        cnc_intro::HOUSE_SPAIN,
+        HOUSE_GOOD,
+        cnc_intro::HOUSE_BAD,
+        cnc_intro::HOUSE_MULTI8,
+    ] {
         set_whom(house);
         assert_eq!(whom(), house, "house {} round-trips", house);
     }
     // And `Choose_Side` writes to the same place.
     choose_side();
-    assert_eq!(whom(), HOUSE_GOOD,
-               "so the module's assignment lands where the game reads it");
+    assert_eq!(
+        whom(),
+        HOUSE_GOOD,
+        "so the module's assignment lands where the game reads it"
+    );
 }
 
 /// The shipped module returns nothing and takes nothing, so the only observable

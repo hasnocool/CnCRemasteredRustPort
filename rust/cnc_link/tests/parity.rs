@@ -64,7 +64,7 @@ fn add_tail_appends_and_add_head_prepends() {
 
     a.add(&mut b); // b <-> a
     assert_eq!(c.add(&mut b), node_ptr(&b)); // b <-> c <-> a
-    // `Add_Tail`: walk `Next` to the end, hang the node there, return the head.
+                                             // `Add_Tail`: walk `Next` to the end, hang the node there, return the head.
     assert_eq!(d.add_tail(&mut b), node_ptr(&b)); // b <-> c <-> a <-> d
     assert_eq!(a.get_next(), node_ptr(&d));
     assert_eq!(d.get_prev(), node_ptr(&a));
@@ -229,12 +229,22 @@ fn debug_probe_addresses() {
     let mut x = Box::new(Link::new());
     let mut y = Box::new(Link::new());
     y.add(&mut x);
-    eprintln!("x={:p} y={:p} x.next={:p} y.prev={:p}",
-        node_ptr(&x), node_ptr(&y), x.get_next(), y.get_prev());
+    eprintln!(
+        "x={:p} y={:p} x.next={:p} y.prev={:p}",
+        node_ptr(&x),
+        node_ptr(&y),
+        x.get_next(),
+        y.get_prev()
+    );
     let fresh = Link::copy_of(&mut x);
-    eprintln!("fresh={:p} fresh.prev={:p} fresh.next={:p} x.next={:p} y.prev={:p}",
-        node_ptr(&fresh), fresh.get_prev(), fresh.get_next(),
-        x.get_next(), y.get_prev());
+    eprintln!(
+        "fresh={:p} fresh.prev={:p} fresh.next={:p} x.next={:p} y.prev={:p}",
+        node_ptr(&fresh),
+        fresh.get_prev(),
+        fresh.get_next(),
+        x.get_next(),
+        y.get_prev()
+    );
     drop(fresh);
     drop(y);
     drop(x);

@@ -115,6 +115,9 @@ pub unsafe extern "C" fn cnc_init_file_free(value: *mut CCFileClass) {
 
 /// Copy the file's in-memory bytes out; returns the byte count.
 #[no_mangle]
+/// # Safety
+/// `file`/`out` must be valid; `len` is the `out` capacity. Copy length is
+/// clamped to both `len` and the source `Data` array length.
 pub unsafe extern "C" fn cnc_init_file_snapshot(
     file: *const CCFileClass,
     out: *mut u8,
@@ -123,7 +126,7 @@ pub unsafe extern "C" fn cnc_init_file_snapshot(
     if file.is_null() || out.is_null() || len <= 0 {
         return 0;
     }
-    let n = unsafe { (*file).DataLen.min(len as i64) };
+    let n = unsafe { (*file).DataLen.min(len as i64).min((*file).Data.len() as i64) };
     if n <= 0 {
         return 0;
     }
@@ -251,16 +254,29 @@ pub unsafe extern "C" fn cnc_init_set_state(id: i32, value: i64) {
                 sc.ScenarioName[0] = 0;
                 sc.MissionTimer.Remaining = 0;
             }
-            29 => { SpecialClass::Init(&raw mut *Special_64_get_mut()); }
+            29 => {
+                SpecialClass::Init(&raw mut *Special_64_get_mut());
+            }
             30 => {
                 let r = Rule_65_get_mut();
                 r.MaxPlayers = 0;
-                r.VesselMax = 0; r.UnitMax = 0; r.FactoryMax = 0;
-                r.TerrainMax = 0; r.TemplateMax = 0; r.SmudgeMax = 0;
-                r.OverlayMax = 0; r.InfantryMax = 0; r.BulletMax = 0;
-                r.BuildingMax = 0; r.AnimMax = 0; r.AircraftMax = 0;
-                r.TriggerMax = 0; r.TeamTypeMax = 0; r.TeamMax = 0;
-                r.TrigTypeMax = 0; r.ProcessCount = 0;
+                r.VesselMax = 0;
+                r.UnitMax = 0;
+                r.FactoryMax = 0;
+                r.TerrainMax = 0;
+                r.TemplateMax = 0;
+                r.SmudgeMax = 0;
+                r.OverlayMax = 0;
+                r.InfantryMax = 0;
+                r.BulletMax = 0;
+                r.BuildingMax = 0;
+                r.AnimMax = 0;
+                r.AircraftMax = 0;
+                r.TriggerMax = 0;
+                r.TeamTypeMax = 0;
+                r.TeamMax = 0;
+                r.TrigTypeMax = 0;
+                r.ProcessCount = 0;
                 let o = Options_66_get_mut();
                 o.ScoreVolume = 0;
                 o.MultiScoreVolume = 0;
@@ -274,7 +290,9 @@ pub unsafe extern "C" fn cnc_init_set_state(id: i32, value: i64) {
                 *GreyScheme_25_get_mut() = RemapControlType::default();
                 *MetalScheme_26_get_mut() = RemapControlType::default();
             }
-            32 => { *SidebarScheme_234_get_mut() = RemapControlType::default(); }
+            32 => {
+                *SidebarScheme_234_get_mut() = RemapControlType::default();
+            }
             33 => {
                 let m = Map_71_get_mut();
                 m.ActivateCount = 0;
@@ -302,7 +320,10 @@ pub unsafe extern "C" fn cnc_init_set_scenario_name(name: *const c_char) {
         let sc = Scen_70_get_mut();
         let bytes = std::ffi::CStr::from_ptr(name).to_bytes();
         let n = bytes.len().min(sc.ScenarioName.len() - 1);
-        sc.ScenarioName[..n].copy_from_slice(std::slice::from_raw_parts(bytes.as_ptr() as *const c_char, n));
+        sc.ScenarioName[..n].copy_from_slice(std::slice::from_raw_parts(
+            bytes.as_ptr() as *const c_char,
+            n,
+        ));
         sc.ScenarioName[n] = 0;
     }
 }

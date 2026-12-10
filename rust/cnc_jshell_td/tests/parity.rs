@@ -1,14 +1,18 @@
 // Minimal reference tests for the jshell_td translation.
 // All values are read off the shipped function, not guessed.
 
-use cnc_jshell_td::{SMALL_ICON_OFFSETS, translucent_table_size, set_window, window_entry,
-    running_as_dll, set_running_as_dll, reset_window_list, WINDOWX, WINDOWY,
-    WINDOWWIDTH, WINDOWHEIGHT, TLucentType, build_translucent_table_alloc,
-    conquer_build_translucent_table_alloc};
+use cnc_jshell_td::{
+    build_translucent_table_alloc, conquer_build_translucent_table_alloc, reset_window_list,
+    running_as_dll, set_running_as_dll, set_window, translucent_table_size, window_entry,
+    TLucentType, SMALL_ICON_OFFSETS, WINDOWHEIGHT, WINDOWWIDTH, WINDOWX, WINDOWY,
+};
 
 #[test]
 fn the_small_icon_offsets_are_the_shipped_nine() {
-    assert_eq!(SMALL_ICON_OFFSETS, [100, 108, 116, 292, 300, 308, 484, 492, 500]);
+    assert_eq!(
+        SMALL_ICON_OFFSETS,
+        [100, 108, 116, 292, 300, 308, 484, 492, 500]
+    );
 }
 
 #[test]
@@ -52,12 +56,30 @@ fn the_allocation_path_for_translucent_tables() {
     // SourceColor with its index and leaves the rest at 0xFF.
     let palette: Vec<u8> = (0..768).map(|i| ((i * 5 + 1) & 0xFF) as u8).collect();
     let controls = [
-        TLucentType { SourceColor: 0, DestColor: 1, Fading: 0, reserved: 0 },
-        TLucentType { SourceColor: 5, DestColor: 17, Fading: 255, reserved: 0 },
-        TLucentType { SourceColor: 255, DestColor: 3, Fading: 128, reserved: 0 },
+        TLucentType {
+            SourceColor: 0,
+            DestColor: 1,
+            Fading: 0,
+            reserved: 0,
+        },
+        TLucentType {
+            SourceColor: 5,
+            DestColor: 17,
+            Fading: 255,
+            reserved: 0,
+        },
+        TLucentType {
+            SourceColor: 255,
+            DestColor: 3,
+            Fading: 128,
+            reserved: 0,
+        },
     ];
     let built = build_translucent_table_alloc(&palette, &controls);
-    assert_eq!(built.len(), translucent_table_size(controls.len() as i32) as usize);
+    assert_eq!(
+        built.len(),
+        translucent_table_size(controls.len() as i32) as usize
+    );
     assert_eq!(built[0], 0);
     assert_eq!(built[5], 1);
     assert_eq!(built[255], 2);

@@ -75,7 +75,11 @@ fn set_registers_the_colour_in_the_current_palette() {
     red.set(41);
     assert_eq!(
         current_palette_entry(41),
-        cnc_palette::Rgb { red: 63, green: 0, blue: 0 },
+        cnc_palette::Rgb {
+            red: 63,
+            green: 0,
+            blue: 0
+        },
         "the gun values, not the 8-bit inputs, land in the palette"
     );
 
@@ -84,6 +88,10 @@ fn set_registers_the_colour_in_the_current_palette() {
     white.set(297);
     assert_eq!(
         current_palette_entry(41),
-        cnc_palette::Rgb { red: 63, green: 63, blue: 63 }
+        cnc_palette::Rgb {
+            red: 63,
+            green: 63,
+            blue: 63
+        }
     );
 }

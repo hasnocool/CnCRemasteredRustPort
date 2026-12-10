@@ -9,20 +9,17 @@
 // `:1849-1857` / `:655-671` / `:1987-2008`.
 
 use cnc_cdata_td::{
-    alt_icons, as_reference, construct_fresh, create_calls, create_cell,
-    create_and_place, create_one_of, create_type, destroy, from_name,
-    init_theater, name, occupy_list, one_time, snapshot, ArmorType_ARMOR_CONCRETE,
-    ArmorType_ARMOR_NONE, HousesType_HOUSE_COUNT, HousesType_HOUSE_GOOD,
-    HousesType_HOUSE_NONE, LandType_LAND_BEACH, LandType_LAND_CLEAR,
-    LandType_LAND_COUNT, LandType_LAND_ROAD, LandType_LAND_ROCK,
-    LandType_LAND_WALL, LandType_LAND_WATER, TemplateTypeClass,
-    TemplateType_TEMPLATE_CLEAR1,
-    TemplateType_TEMPLATE_COUNT, TemplateType_TEMPLATE_FIRST,
-    TemplateType_TEMPLATE_NONE, TemplateType_TEMPLATE_SHORE63,
-    TemplateType_TEMPLATE_WATER, TemplateType_TEMPLATE_WATER2,
-    TheaterType_THEATER_COUNT, TheaterType_THEATER_DESERT,
-    TheaterType_THEATER_JUNGLE, TheaterType_THEATER_NONE,
-    TheaterType_THEATER_TEMPERATE, TheaterType_THEATER_WINTER, SNAPSHOT_LEN,
+    alt_icons, as_reference, construct_fresh, create_and_place, create_calls, create_cell,
+    create_one_of, create_type, destroy, from_name, init_theater, name, occupy_list, one_time,
+    snapshot, ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_NONE, HousesType_HOUSE_COUNT,
+    HousesType_HOUSE_GOOD, HousesType_HOUSE_NONE, LandType_LAND_BEACH, LandType_LAND_CLEAR,
+    LandType_LAND_COUNT, LandType_LAND_ROAD, LandType_LAND_ROCK, LandType_LAND_WALL,
+    LandType_LAND_WATER, TemplateTypeClass, TemplateType_TEMPLATE_CLEAR1,
+    TemplateType_TEMPLATE_COUNT, TemplateType_TEMPLATE_FIRST, TemplateType_TEMPLATE_NONE,
+    TemplateType_TEMPLATE_SHORE63, TemplateType_TEMPLATE_WATER, TemplateType_TEMPLATE_WATER2,
+    TheaterType_THEATER_COUNT, TheaterType_THEATER_DESERT, TheaterType_THEATER_JUNGLE,
+    TheaterType_THEATER_NONE, TheaterType_THEATER_TEMPERATE, TheaterType_THEATER_WINTER,
+    SNAPSHOT_LEN,
 };
 
 // `Init` and the creation recorders mutate the shared table, so every case
@@ -229,7 +226,8 @@ fn the_constructor_is_the_shipped_initialiser() {
 fn the_creation_routines_record_their_arguments() {
     let _serial = serial();
     let before = create_calls();
-    let placed = unsafe { create_and_place(TemplateType_TEMPLATE_CLEAR1, 1234, HousesType_HOUSE_GOOD) };
+    let placed =
+        unsafe { create_and_place(TemplateType_TEMPLATE_CLEAR1, 1234, HousesType_HOUSE_GOOD) };
     assert!(placed);
     let created = unsafe { create_one_of(TemplateType_TEMPLATE_CLEAR1, std::ptr::null_mut()) };
     assert!(!created.is_null());

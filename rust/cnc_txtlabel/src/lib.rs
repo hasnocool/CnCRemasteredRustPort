@@ -57,8 +57,13 @@ pub struct TextLabel {
 impl TextLabel {
     /// The shipped constructor: `GadgetClass(x, y, 1, 1, 0, 0)` and the five
     /// member assignments, transcribed.
-    pub fn new(text: *mut c_char, x: i32, y: i32, color: *mut RemapControlType,
-               style: u16) -> Self {
+    pub fn new(
+        text: *mut c_char,
+        x: i32,
+        y: i32,
+        color: *mut RemapControlType,
+        style: u16,
+    ) -> Self {
         let mut label = TextLabel {
             inner: unsafe { std::mem::zeroed() },
         };
@@ -146,7 +151,11 @@ pub type Label = TextLabel;
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_txtlabel_make_label(
-    text: *mut c_char, x: i32, y: i32, color: *mut RemapControlType, style: u16,
+    text: *mut c_char,
+    x: i32,
+    y: i32,
+    color: *mut RemapControlType,
+    style: u16,
 ) -> *mut Label {
     Box::into_raw(Box::new(TextLabel::new(text, x, y, color, style)))
 }
@@ -164,14 +173,12 @@ pub unsafe extern "C" fn cnc_txtlabel_text(label: *const Label) -> *mut c_char {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_set_text(label: *mut Label,
-                                                text: *mut c_char) {
+pub unsafe extern "C" fn cnc_txtlabel_set_text(label: *mut Label, text: *mut c_char) {
     (*label).set_text(text);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_draw_me(label: *mut Label,
-                                               forced: i32) -> i32 {
+pub unsafe extern "C" fn cnc_txtlabel_draw_me(label: *mut Label, forced: i32) -> i32 {
     (*label).draw_me(forced != 0) as i32
 }
 
@@ -211,9 +218,7 @@ pub unsafe extern "C" fn cnc_txtlabel_style(label: *const Label) -> u16 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_color(
-    label: *const Label,
-) -> *mut RemapControlType {
+pub unsafe extern "C" fn cnc_txtlabel_color(label: *const Label) -> *mut RemapControlType {
     (*label).color()
 }
 
@@ -228,14 +233,12 @@ pub unsafe extern "C" fn cnc_txtlabel_is_to_repaint(label: *const Label) -> i32 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_set_pix_width(label: *mut Label,
-                                                     width: i32) {
+pub unsafe extern "C" fn cnc_txtlabel_set_pix_width(label: *mut Label, width: i32) {
     (*label).set_pix_width(width);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_set_to_repaint(label: *mut Label,
-                                                      flag: i32) {
+pub unsafe extern "C" fn cnc_txtlabel_set_to_repaint(label: *mut Label, flag: i32) {
     (*label).set_to_repaint(flag != 0);
 }
 
@@ -292,8 +295,13 @@ fn the_crate_is_wired() {
     let mut text = b"label\0".to_vec();
     let mut remap: RemapControlType = unsafe { std::mem::zeroed() };
     remap.Color = 42;
-    let mut label = TextLabel::new(text.as_mut_ptr() as *mut c_char, 10, 20,
-                                   &raw mut remap, 0x0022);
+    let mut label = TextLabel::new(
+        text.as_mut_ptr() as *mut c_char,
+        10,
+        20,
+        &raw mut remap,
+        0x0022,
+    );
     // The constructor is `GadgetClass(x, y, 1, 1, 0, 0)` plus the five members.
     assert_eq!(label.position(), (10, 20));
     assert_eq!(label.size(), (1, 1));
@@ -301,20 +309,30 @@ fn the_crate_is_wired() {
     assert_eq!(label.user_data2(), 0);
     assert_eq!(label.style(), 0x0022);
     assert_eq!(label.color(), &raw mut remap);
-    assert_eq!(label.pix_width(), -1, "unclipped until a caller sets a width");
+    assert_eq!(
+        label.pix_width(),
+        -1,
+        "unclipped until a caller sets a width"
+    );
 
     // `Draw_Me` on a fresh label: not due, so the base gate answers false and
     // nothing is printed.
     assert!(!label.draw_me(false));
     // Forced, so the base gate answers true and the unclipped renderer runs.
     assert!(label.draw_me(true));
-    assert_eq!(unsafe { cnc_txtlabel_call_kind() }, 1,
-               "PixWidth -1 selects Simple_Text_Print");
+    assert_eq!(
+        unsafe { cnc_txtlabel_call_kind() },
+        1,
+        "PixWidth -1 selects Simple_Text_Print"
+    );
     // A width selects the clipping renderer instead.
     label.set_pix_width(120);
     assert!(label.draw_me(true));
-    assert_eq!(unsafe { cnc_txtlabel_call_kind() }, 2,
-               "a width selects Conquer_Clip_Text_Print");
+    assert_eq!(
+        unsafe { cnc_txtlabel_call_kind() },
+        2,
+        "a width selects Conquer_Clip_Text_Print"
+    );
     assert_eq!(unsafe { cnc_txtlabel_call_width() }, 120);
     // The redraw flag makes an unforced draw happen, and the draw clears it.
     label.set_to_repaint(true);

@@ -47,10 +47,9 @@ mod generated {
 
 pub use generated::*;
 pub use generated::{
-    AttachType, CCPtr_TriggerTypeClass_, CellClass, HouseClass, HouseHeap,
-    MapClass, MultiStyleType, ObjectClass, TActionClass, TActionType,
-    TEventClass, TEventType, TDEventClass, TriggerClass, TriggerHeap,
-    TriggerTypeClass, TriggerVector, RTTIType,
+    AttachType, CCPtr_TriggerTypeClass_, CellClass, HouseClass, HouseHeap, MapClass,
+    MultiStyleType, ObjectClass, RTTIType, TActionClass, TActionType, TDEventClass, TEventClass,
+    TEventType, TriggerClass, TriggerHeap, TriggerTypeClass, TriggerVector,
 };
 
 /// `DEFINES.H:2146-2147`'s clock.
@@ -69,19 +68,15 @@ pub const MULTI_AND: MultiStyleType = generated::MultiStyleType_MULTI_AND;
 pub const MULTI_OR: MultiStyleType = generated::MultiStyleType_MULTI_OR;
 pub const MULTI_LINKED: MultiStyleType = generated::MultiStyleType_MULTI_LINKED;
 
-pub const PERSISTANT_VOLATILE: u8 =
-    generated::TriggerTypeClass_PersistantType_VOLATILE;
-pub const PERSISTANT_SEMIPERSISTANT: u8 =
-    generated::TriggerTypeClass_PersistantType_SEMIPERSISTANT;
-pub const PERSISTANT_PERSISTANT: u8 =
-    generated::TriggerTypeClass_PersistantType_PERSISTANT;
+pub const PERSISTANT_VOLATILE: u8 = generated::TriggerTypeClass_PersistantType_VOLATILE;
+pub const PERSISTANT_SEMIPERSISTANT: u8 = generated::TriggerTypeClass_PersistantType_SEMIPERSISTANT;
+pub const PERSISTANT_PERSISTANT: u8 = generated::TriggerTypeClass_PersistantType_PERSISTANT;
 
 pub const TEVENT_NONE: TEventType = generated::TEventType_TEVENT_NONE;
 pub const TEVENT_ANY: TEventType = generated::TEventType_TEVENT_ANY;
 
 pub const TACTION_NONE: TActionType = generated::TActionType_TACTION_NONE;
-pub const TACTION_ALLOWWIN: TActionType =
-    generated::TActionType_TACTION_ALLOWWIN;
+pub const TACTION_ALLOWWIN: TActionType = generated::TActionType_TACTION_ALLOWWIN;
 
 pub const HOUSE_NONE: i8 = generated::HousesType_HOUSE_NONE;
 
@@ -132,15 +127,11 @@ pub fn set_game_active(value: bool) {
 }
 
 pub fn game_active() -> bool {
-    unsafe {
-        *std::cell::LazyCell::force_mut(&mut *&raw mut generated::GameActive_13)
-    }
+    unsafe { *std::cell::LazyCell::force_mut(&mut *&raw mut generated::GameActive_13) }
 }
 
 pub fn logic_trigger_id() -> i32 {
-    unsafe {
-        *std::cell::LazyCell::force_mut(&mut *&raw mut generated::LogicTriggerID_7)
-    }
+    unsafe { *std::cell::LazyCell::force_mut(&mut *&raw mut generated::LogicTriggerID_7) }
 }
 
 pub fn set_logic_trigger_id(value: i32) {
@@ -150,9 +141,7 @@ pub fn set_logic_trigger_id(value: i32) {
 }
 
 pub fn map_trigger_id() -> i32 {
-    unsafe {
-        *std::cell::LazyCell::force_mut(&mut *&raw mut generated::MapTriggerID_6)
-    }
+    unsafe { *std::cell::LazyCell::force_mut(&mut *&raw mut generated::MapTriggerID_6) }
 }
 
 pub fn set_map_trigger_id(value: i32) {
@@ -307,9 +296,8 @@ pub fn find_or_make(trigtype: *mut TriggerTypeClass) -> *mut TriggerClass {
 /// A pooled trigger created exactly as the shipped `new TriggerClass(...)`.
 pub fn create(trigtype: *mut TriggerTypeClass) -> *mut TriggerClass {
     unsafe {
-        let pointer = TriggerClass::operator_new_15(
-            std::mem::size_of::<TriggerClass>(),
-        ) as *mut TriggerClass;
+        let pointer =
+            TriggerClass::operator_new_15(std::mem::size_of::<TriggerClass>()) as *mut TriggerClass;
         if !pointer.is_null() {
             TriggerClass::construct_1(pointer, trigtype);
         }
@@ -446,10 +434,7 @@ pub unsafe extern "C" fn cnc_trigger_type_set_action1_action(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigger_type_get(
-    pointer: *const TriggerTypeClass,
-    field: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_trigger_type_get(pointer: *const TriggerTypeClass, field: i32) -> i32 {
     match field {
         0 => (*pointer).IsPersistant as i32,
         1 => (*pointer).House as i32,
@@ -517,10 +502,7 @@ pub unsafe extern "C" fn cnc_trigger_delete(pointer: *mut TriggerClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigger_get(
-    pointer: *const TriggerClass,
-    field: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_trigger_get(pointer: *const TriggerClass, field: i32) -> i32 {
     match field {
         0 => (*pointer).ID,
         1 => (*pointer).IsActive as i32,
@@ -533,11 +515,7 @@ pub unsafe extern "C" fn cnc_trigger_get(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigger_set(
-    pointer: *mut TriggerClass,
-    field: i32,
-    value: i32,
-) {
+pub unsafe extern "C" fn cnc_trigger_set(pointer: *mut TriggerClass, field: i32, value: i32) {
     match field {
         0 => (*pointer).ID = value,
         1 => (*pointer).IsActive = value as u32,
@@ -564,11 +542,7 @@ pub unsafe extern "C" fn cnc_trigger_as_target(pointer: *const TriggerClass) -> 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigger_detach(
-    pointer: *mut TriggerClass,
-    target: i32,
-    all: i32,
-) {
+pub unsafe extern "C" fn cnc_trigger_detach(pointer: *mut TriggerClass, target: i32, all: i32) {
     detach(pointer, target, all != 0)
 }
 

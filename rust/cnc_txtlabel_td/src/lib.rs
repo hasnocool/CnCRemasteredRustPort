@@ -143,7 +143,11 @@ pub type Label = TextLabel;
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_txtlabel_td_make_label(
-    text: *mut c_char, x: i32, y: i32, color: i32, style: u16,
+    text: *mut c_char,
+    x: i32,
+    y: i32,
+    color: i32,
+    style: u16,
 ) -> *mut Label {
     Box::into_raw(Box::new(TextLabel::new(text, x, y, color, style)))
 }
@@ -161,14 +165,12 @@ pub unsafe extern "C" fn cnc_txtlabel_td_text(label: *const Label) -> *mut c_cha
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_td_set_text(label: *mut Label,
-                                                   text: *mut c_char) {
+pub unsafe extern "C" fn cnc_txtlabel_td_set_text(label: *mut Label, text: *mut c_char) {
     (*label).set_text(text);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_td_draw_me(label: *mut Label,
-                                                  forced: i32) -> i32 {
+pub unsafe extern "C" fn cnc_txtlabel_td_draw_me(label: *mut Label, forced: i32) -> i32 {
     (*label).draw_me(forced != 0) as i32
 }
 
@@ -223,14 +225,12 @@ pub unsafe extern "C" fn cnc_txtlabel_td_is_to_repaint(label: *const Label) -> i
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_td_set_pix_width(label: *mut Label,
-                                                        width: i32) {
+pub unsafe extern "C" fn cnc_txtlabel_td_set_pix_width(label: *mut Label, width: i32) {
     (*label).set_pix_width(width);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_txtlabel_td_set_to_repaint(label: *mut Label,
-                                                         flag: i32) {
+pub unsafe extern "C" fn cnc_txtlabel_td_set_to_repaint(label: *mut Label, flag: i32) {
     (*label).set_to_repaint(flag != 0);
 }
 
@@ -285,15 +285,18 @@ pub unsafe extern "C" fn cnc_txtlabel_td_call_text() -> *const c_char {
 #[test]
 fn the_crate_is_wired() {
     let mut text = b"label\0".to_vec();
-    let mut label = TextLabel::new(text.as_mut_ptr() as *mut c_char, 10, 20,
-                                   3, 0x0022);
+    let mut label = TextLabel::new(text.as_mut_ptr() as *mut c_char, 10, 20, 3, 0x0022);
     // The constructor is `GadgetClass(x, y, 1, 1, 0, 0)` plus the five members.
     assert_eq!(label.position(), (10, 20));
     assert_eq!(label.size(), (1, 1));
     assert_eq!(label.user_data(), 0);
     assert_eq!(label.style(), 0x0022);
     assert_eq!(label.color(), 3);
-    assert_eq!(label.pix_width(), -1, "unclipped until a caller sets a width");
+    assert_eq!(
+        label.pix_width(),
+        -1,
+        "unclipped until a caller sets a width"
+    );
     assert_eq!(label.segments(), 0);
 
     // `Draw_Me` on a fresh label: not due, so the base gate answers false and
@@ -301,13 +304,19 @@ fn the_crate_is_wired() {
     assert!(!label.draw_me(false));
     // Forced, so the base gate answers true and the unclipped renderer runs.
     assert!(label.draw_me(true));
-    assert_eq!(unsafe { cnc_txtlabel_td_call_kind() }, 1,
-               "PixWidth -1 selects Fancy_Text_Print");
+    assert_eq!(
+        unsafe { cnc_txtlabel_td_call_kind() },
+        1,
+        "PixWidth -1 selects Fancy_Text_Print"
+    );
     // A width selects the clipping renderer instead.
     label.set_pix_width(120);
     assert!(label.draw_me(true));
-    assert_eq!(unsafe { cnc_txtlabel_td_call_kind() }, 2,
-               "a width selects Conquer_Clip_Text_Print");
+    assert_eq!(
+        unsafe { cnc_txtlabel_td_call_kind() },
+        2,
+        "a width selects Conquer_Clip_Text_Print"
+    );
     assert_eq!(unsafe { cnc_txtlabel_td_call_width() }, 120);
     // The redraw flag makes an unforced draw happen, and the draw clears it.
     label.set_to_repaint(true);

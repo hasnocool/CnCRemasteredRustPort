@@ -34,8 +34,17 @@ fn cell(index: i32) -> CellSnapshot {
 }
 
 fn set_cell(index: i32) {
-    cnc_smudge_td::cell_set(index, 255, 0, OVERLAY_NONE, 0, SMUDGE_NONE, 0,
-                            HOUSE_NONE, 0);
+    cnc_smudge_td::cell_set(
+        index,
+        255,
+        0,
+        OVERLAY_NONE,
+        0,
+        SMUDGE_NONE,
+        0,
+        HOUSE_NONE,
+        0,
+    );
 }
 
 #[test]
@@ -67,7 +76,10 @@ fn type_records_are_shipped() {
         assert_eq!(types[0].Height, 1);
         assert_eq!(types[0].IsCrater, 1);
         assert_eq!(types[0].IsBib, 0);
-        assert_eq!(unsafe { CStr::from_ptr(types[0].IniName.as_ptr()) }.to_bytes(), b"CR1");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[0].IniName.as_ptr()) }.to_bytes(),
+            b"CR1"
+        );
         assert_eq!(types[6].IsCrater, 0);
         assert_eq!(types[12].Width, 4);
         assert_eq!(types[12].Height, 2);
@@ -119,8 +131,17 @@ fn crater_deepens_an_existing_crater() {
         let _guard = serial();
         reset();
         let index = 10 + 5 * MAP_CELL_W;
-        cell_set(index, 255, 0, OVERLAY_NONE, 0, SMUDGE_CRATER1, 0,
-                 HOUSE_NONE, 0);
+        cell_set(
+            index,
+            255,
+            0,
+            OVERLAY_NONE,
+            0,
+            SMUDGE_CRATER1,
+            0,
+            HOUSE_NONE,
+            0,
+        );
         make(SMUDGE_CRATER1, cell_coord(index), HOUSE_NONE);
         let c = cell(index);
         assert_eq!(c.Smudge, SMUDGE_CRATER1);
@@ -196,12 +217,29 @@ fn write_ini_round_trips_non_bib_cells() {
     run(|| {
         let _guard = serial();
         reset();
-        cell_set(100, 255, 0, OVERLAY_NONE, 0, SMUDGE_CRATER1, 0,
-                 HOUSE_NONE, 0);
-        cell_set(101, 255, 0, OVERLAY_NONE, 0, SMUDGE_SCORCH1, 0,
-                 HOUSE_NONE, 0);
-        cell_set(102, 255, 0, OVERLAY_NONE, 0, SMUDGE_BIB1, 3,
-                 0, 0);
+        cell_set(
+            100,
+            255,
+            0,
+            OVERLAY_NONE,
+            0,
+            SMUDGE_CRATER1,
+            0,
+            HOUSE_NONE,
+            0,
+        );
+        cell_set(
+            101,
+            255,
+            0,
+            OVERLAY_NONE,
+            0,
+            SMUDGE_SCORCH1,
+            0,
+            HOUSE_NONE,
+            0,
+        );
+        cell_set(102, 255, 0, OVERLAY_NONE, 0, SMUDGE_BIB1, 3, 0, 0);
         let mut buffer = vec![0u8; 70000];
         unsafe { cnc_smudge_write_ini(buffer.as_mut_ptr() as *mut std::ffi::c_char) };
         let text = String::from_utf8_lossy(&buffer);

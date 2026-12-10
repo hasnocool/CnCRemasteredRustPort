@@ -75,9 +75,7 @@ impl UnitTracker {
 
     /// `Get_All_Totals`: the base of the totals array.
     pub fn get_all_totals(&self) -> *mut i32 {
-        unsafe {
-            UnitTrackerClass::Get_All_Totals(&self.raw as *const _ as *mut UnitTrackerClass)
-        }
+        unsafe { UnitTrackerClass::Get_All_Totals(&self.raw as *const _ as *mut UnitTrackerClass) }
     }
 
     /// `Get_Unit_Total`: the total for `unit_type`, or `0` when the type is out
@@ -93,9 +91,7 @@ impl UnitTracker {
 
     /// `Get_Unit_Count` (the header's inline): how many types were reserved.
     pub fn get_unit_count(&self) -> i32 {
-        unsafe {
-            UnitTrackerClass::Get_Unit_Count(&self.raw as *const _ as *mut UnitTrackerClass)
-        }
+        unsafe { UnitTrackerClass::Get_Unit_Count(&self.raw as *const _ as *mut UnitTrackerClass) }
     }
 
     /// `To_Network_Format`: convert every total to big-endian, once.
@@ -111,9 +107,7 @@ impl UnitTracker {
     /// The private `InNetworkFormat` flag the shipped header does not expose.
     pub fn in_network_format(&self) -> bool {
         unsafe {
-            UnitTrackerClass::In_Network_Format(
-                &self.raw as *const _ as *mut UnitTrackerClass,
-            ) != 0
+            UnitTrackerClass::In_Network_Format(&self.raw as *const _ as *mut UnitTrackerClass) != 0
         }
     }
 
@@ -180,9 +174,7 @@ pub unsafe extern "C" fn cnc_utracker_td_get_unit_total(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_utracker_td_get_all_totals(
-    tracker: *mut UnitTracker,
-) -> *mut i32 {
+pub unsafe extern "C" fn cnc_utracker_td_get_all_totals(tracker: *mut UnitTracker) -> *mut i32 {
     (*tracker).get_all_totals()
 }
 
@@ -202,8 +194,6 @@ pub unsafe extern "C" fn cnc_utracker_td_to_pc_format(tracker: *mut UnitTracker)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_utracker_td_in_network_format(
-    tracker: *mut UnitTracker,
-) -> i32 {
+pub unsafe extern "C" fn cnc_utracker_td_in_network_format(tracker: *mut UnitTracker) -> i32 {
     (*tracker).in_network_format() as i32
 }

@@ -50,9 +50,9 @@ mod generated {
 pub use generated::AircraftClass;
 pub use generated::AnimClass;
 pub use generated::BuildingClass;
+pub use generated::GraphicBufferClass;
 pub use generated::HouseClass;
 pub use generated::HouseTypeClass;
-pub use generated::GraphicBufferClass;
 pub use generated::LogicClass;
 pub use generated::MapClass;
 pub use generated::MonoClass;
@@ -321,19 +321,31 @@ pub fn stub_set_player(house: HousesType) {
 pub fn stub_player_nuke_pieces() -> i32 {
     unsafe {
         let p = *generated::PlayerPtr_53_get();
-        if p.is_null() { 0 } else { (*p).NukePieces }
+        if p.is_null() {
+            0
+        } else {
+            (*p).NukePieces
+        }
     }
 }
 pub fn stub_player_win_calls() -> i32 {
     unsafe {
         let p = *generated::PlayerPtr_53_get();
-        if p.is_null() { 0 } else { (*p).WinCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).WinCalls
+        }
     }
 }
 pub fn stub_player_lose_calls() -> i32 {
     unsafe {
         let p = *generated::PlayerPtr_53_get();
-        if p.is_null() { 0 } else { (*p).LoseCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).LoseCalls
+        }
     }
 }
 pub fn stub_player_is_recalc_needed() -> bool {
@@ -415,13 +427,17 @@ unsafe fn current_item(index: i32) -> *mut ObjectClass {
 pub fn stub_current_set_active(index: i32, v: bool) {
     unsafe {
         let p = current_item(index);
-        if !p.is_null() { (*p).IsActive = v; }
+        if !p.is_null() {
+            (*p).IsActive = v;
+        }
     }
 }
 pub fn stub_current_set_techno(index: i32, v: bool) {
     unsafe {
         let p = current_item(index);
-        if !p.is_null() { (*p).IsTechnoFlag = v; }
+        if !p.is_null() {
+            (*p).IsTechnoFlag = v;
+        }
     }
 }
 pub fn stub_current_set_type(index: i32, sight: i32, primary: WeaponType) {
@@ -436,19 +452,25 @@ pub fn stub_current_set_type(index: i32, sight: i32, primary: WeaponType) {
 pub fn stub_current_set_center(index: i32, v: u32) {
     unsafe {
         let p = current_item(index);
-        if !p.is_null() { (*p).Center = v; }
+        if !p.is_null() {
+            (*p).Center = v;
+        }
     }
 }
 pub fn stub_current_set_fire(index: i32, v: u32) {
     unsafe {
         let p = current_item(index);
-        if !p.is_null() { (*p).Fire = v; }
+        if !p.is_null() {
+            (*p).Fire = v;
+        }
     }
 }
 pub fn stub_current_set_owner(index: i32, v: HousesType) {
     unsafe {
         let p = current_item(index);
-        if !p.is_null() { (*p).OwnerHouse = v; }
+        if !p.is_null() {
+            (*p).OwnerHouse = v;
+        }
     }
 }
 /// Give item `index`'s type a `Create_One_Of` result (a fresh recorder
@@ -457,14 +479,20 @@ pub fn stub_current_set_create_result(index: i32, nonnull: bool) {
     unsafe {
         let p = current_item(index);
         if !p.is_null() {
-            (*p).Type.CreateResult = if nonnull { new_object() } else { std::ptr::null_mut() };
+            (*p).Type.CreateResult = if nonnull {
+                new_object()
+            } else {
+                std::ptr::null_mut()
+            };
         }
     }
 }
 pub fn stub_current_set_occupy(index: i32, v: i32) {
     unsafe {
         let p = current_item(index);
-        if !p.is_null() { (*p).Type.OccupyValue = v; }
+        if !p.is_null() {
+            (*p).Type.OccupyValue = v;
+        }
     }
 }
 pub fn stub_current_is_cloakable(index: i32) -> bool {
@@ -476,37 +504,61 @@ pub fn stub_current_is_cloakable(index: i32) -> bool {
 pub fn stub_current_create_calls(index: i32) -> i32 {
     unsafe {
         let p = current_item(index);
-        if p.is_null() { 0 } else { (*p).Type.CreateCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).Type.CreateCalls
+        }
     }
 }
 pub fn stub_current_occupy_calls(index: i32) -> i32 {
     unsafe {
         let p = current_item(index);
-        if p.is_null() { 0 } else { (*p).Type.OccupyCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).Type.OccupyCalls
+        }
     }
 }
 pub fn stub_current_take_damage_calls(index: i32) -> i32 {
     unsafe {
         let p = current_item(index);
-        if p.is_null() { 0 } else { (*p).TakeDamageCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).TakeDamageCalls
+        }
     }
 }
 pub fn stub_current_last_damage(index: i32) -> i32 {
     unsafe {
         let p = current_item(index);
-        if p.is_null() { 0 } else { (*p).LastDamage }
+        if p.is_null() {
+            0
+        } else {
+            (*p).LastDamage
+        }
     }
 }
 pub fn stub_current_last_warhead(index: i32) -> WarheadType {
     unsafe {
         let p = current_item(index);
-        if p.is_null() { WARHEAD_NONE } else { (*p).LastWarhead }
+        if p.is_null() {
+            WARHEAD_NONE
+        } else {
+            (*p).LastWarhead
+        }
     }
 }
 pub fn stub_current_debug_dump_calls(index: i32) -> i32 {
     unsafe {
         let p = current_item(index);
-        if p.is_null() { 0 } else { (*p).DebugDumpCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).DebugDumpCalls
+        }
     }
 }
 pub fn stub_set_as_pointer_result(nonnull: bool) {
@@ -624,7 +676,10 @@ pub fn stub_set_logic_page_calls() -> i32 {
 pub fn stub_logic_page_is_seenbuff() -> bool {
     unsafe {
         let lp = *generated::LogicPage_60_get();
-        !lp.is_null() && lp == (generated::SeenBuff_59_get() as *const GraphicBufferClass as *mut GraphicBufferClass)
+        !lp.is_null()
+            && lp
+                == (generated::SeenBuff_59_get() as *const GraphicBufferClass
+                    as *mut GraphicBufferClass)
     }
 }
 pub fn stub_seenbuff_draw_line_calls() -> i32 {
@@ -660,19 +715,31 @@ pub fn stub_mono_array0_last_printf_d() -> i64 {
 pub fn stub_mono_current_last_attrib() -> i32 {
     unsafe {
         let p = generated::PageUsage_4_get()[0];
-        if p.is_null() { 0 } else { (*p).LastAttrib as i32 }
+        if p.is_null() {
+            0
+        } else {
+            (*p).LastAttrib as i32
+        }
     }
 }
 pub fn stub_mono_current_cursor_calls() -> i32 {
     unsafe {
         let p = generated::PageUsage_4_get()[0];
-        if p.is_null() { 0 } else { (*p).CursorCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).CursorCalls
+        }
     }
 }
 pub fn stub_mono_current_clear_calls() -> i32 {
     unsafe {
         let p = generated::PageUsage_4_get()[0];
-        if p.is_null() { 0 } else { (*p).ClearCalls }
+        if p.is_null() {
+            0
+        } else {
+            (*p).ClearCalls
+        }
     }
 }
 

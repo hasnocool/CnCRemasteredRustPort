@@ -19,14 +19,17 @@
 //!   decoder saturates to `[-32768, 32767]` before narrowing, so a full-scale
 //!   block decodes to those signed extremes rather than wrapping.
 
-use cnc_adpcm::{decode, diff_table, index_table, decompress_data, init_stream, SosCompressInfo};
+use cnc_adpcm::{decode, decompress_data, diff_table, index_table, init_stream, SosCompressInfo};
 
 /// The state the caller preloads and the decoder writes back.
 #[test]
 fn the_struct_is_the_shipped_eight_word_state() {
-    assert_eq!(std::mem::size_of::<SosCompressInfo>(), 72,
-               "two pointers, three u32 fields, two i32 fields, four i16 \
-                fields, then the second half's u32/i32/i32 and six i16 fields");
+    assert_eq!(
+        std::mem::size_of::<SosCompressInfo>(),
+        72,
+        "two pointers, three u32 fields, two i32 fields, four i16 \
+                fields, then the second half's u32/i32/i32 and six i16 fields"
+    );
 }
 
 /// `sosCODECInitStream` clears exactly the two resume fields.
@@ -39,8 +42,10 @@ fn init_stream_clears_the_sample_index_and_prediction() {
     init_stream(&mut info);
     assert_eq!(info.dwSampleIndex, 0);
     assert_eq!(info.dwPredicted, 0);
-    assert_eq!(info.dwDifference, 99,
-               "the shipped initializer touches only the two resume fields");
+    assert_eq!(
+        info.dwDifference, 99,
+        "the shipped initializer touches only the two resume fields"
+    );
 }
 
 /// Silence is the all-zero token path: every sample zero, state zero.
@@ -87,16 +92,14 @@ fn the_ramp_decodes_to_the_measured_signal() {
             let mut best = 0usize;
             let mut best_error = i32::MAX;
             for token in 0..16 {
-                let decoded = (predicted + diff_table()[base + token])
-                    .clamp(-32768, 32767);
+                let decoded = (predicted + diff_table()[base + token]).clamp(-32768, 32767);
                 let error = (decoded - *sample as i32).abs();
                 if error < best_error {
                     best_error = error;
                     best = token;
                 }
             }
-            predicted = (predicted + diff_table()[base + best])
-                .clamp(-32768, 32767);
+            predicted = (predicted + diff_table()[base + best]).clamp(-32768, 32767);
             index = index_table()[base + best] as i32;
             packed |= (best as u8) << (slot * 4);
         }
@@ -104,9 +107,13 @@ fn the_ramp_decodes_to_the_measured_signal() {
     }
 
     let (samples, predicted, index) = decode(&input, 0, 0);
-    assert_eq!(&samples[..16],
-               &[-11, -41, -104, -240, -533, -1164, -2521, -5431,
-                 -11667, -23256, -21677, -20242, -21547, -20361, -19283, -16342]);
+    assert_eq!(
+        &samples[..16],
+        &[
+            -11, -41, -104, -240, -533, -1164, -2521, -5431, -11667, -23256, -21677, -20242,
+            -21547, -20361, -19283, -16342
+        ]
+    );
     assert_eq!(predicted, 32767);
     assert_eq!(index, 864);
 }
@@ -127,16 +134,14 @@ fn the_full_scale_block_saturates_at_both_extremes() {
             let mut best = 0usize;
             let mut best_error = i32::MAX;
             for token in 0..16 {
-                let decoded = (predicted + diff_table()[base + token])
-                    .clamp(-32768, 32767);
+                let decoded = (predicted + diff_table()[base + token]).clamp(-32768, 32767);
                 let error = (decoded - *sample as i32).abs();
                 if error < best_error {
                     best_error = error;
                     best = token;
                 }
             }
-            predicted = (predicted + diff_table()[base + best])
-                .clamp(-32768, 32767);
+            predicted = (predicted + diff_table()[base + best]).clamp(-32768, 32767);
             index = index_table()[base + best] as i32;
             packed |= (best as u8) << (slot * 4);
         }
@@ -144,9 +149,13 @@ fn the_full_scale_block_saturates_at_both_extremes() {
     }
 
     let (samples, predicted, index) = decode(&input, 0, 0);
-    assert_eq!(&samples[..16],
-               &[11, -19, 44, -92, 201, -430, 927, -1983,
-                 4253, -9119, 19547, -32768, 28668, -32768, 28668, -32768]);
+    assert_eq!(
+        &samples[..16],
+        &[
+            11, -19, 44, -92, 201, -430, 927, -1983, 4253, -9119, 19547, -32768, 28668, -32768,
+            28668, -32768
+        ]
+    );
     assert_eq!(predicted, -32768);
     assert_eq!(index, 1408);
 }
@@ -155,18 +164,24 @@ fn the_full_scale_block_saturates_at_both_extremes() {
 #[test]
 fn the_tables_are_the_shipped_ones() {
     assert_eq!(index_table()[..8], [0, 0, 0, 0, 32, 64, 96, 128]);
-    assert_eq!(&index_table()[1404..], &[1408, 1408, 1408, 1408,
-                                         1392, 1392, 1392, 1392,
-                                         1408, 1408, 1408, 1408,
-                                         1392, 1392, 1392, 1392,
-                                         1408, 1408, 1408, 1408]);
-    assert_eq!(diff_table()[..16],
-               [0, 1, 3, 4, 7, 8, 10, 11, 0, -1, -3, -4, -7, -8, -10, -11]);
-    assert_eq!(&diff_table()[1404..], &[-33518, -40966, -48415, -55863,
-                                         4095, 12286, 20478, 28669,
-                                         36862, 45053, 53245, 61436,
-                                         -4095, -12286, -20478, -28669,
-                                         -36862, -45053, -53245, -61436]);
+    assert_eq!(
+        &index_table()[1404..],
+        &[
+            1408, 1408, 1408, 1408, 1392, 1392, 1392, 1392, 1408, 1408, 1408, 1408, 1392, 1392,
+            1392, 1392, 1408, 1408, 1408, 1408
+        ]
+    );
+    assert_eq!(
+        diff_table()[..16],
+        [0, 1, 3, 4, 7, 8, 10, 11, 0, -1, -3, -4, -7, -8, -10, -11]
+    );
+    assert_eq!(
+        &diff_table()[1404..],
+        &[
+            -33518, -40966, -48415, -55863, 4095, 12286, 20478, 28669, 36862, 45053, 53245, 61436,
+            -4095, -12286, -20478, -28669, -36862, -45053, -53245, -61436
+        ]
+    );
 }
 
 /// Zero bytes means no loop and no writes, and the shipped answer is still 0.

@@ -14,7 +14,12 @@
 //! The translation is `src/generated.rs`; `generated/tdata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -276,9 +281,7 @@ pub fn create_record(index: usize) -> (i32, i32) {
 /// # Safety
 /// `type_` must be a valid `TerrainType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tdata_td_as_reference(
-    type_: TerrainType,
-) -> *const TerrainTypeClass {
+pub unsafe extern "C" fn cnc_tdata_td_as_reference(type_: TerrainType) -> *const TerrainTypeClass {
     as_reference(type_)
 }
 
@@ -492,9 +495,7 @@ pub unsafe extern "C" fn cnc_tdata_td_destroy(terrain: *mut TerrainTypeClass) {
 /// # Safety
 /// `terrain` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tdata_td_ini_name(
-    terrain: *const TerrainTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_tdata_td_ini_name(terrain: *const TerrainTypeClass) -> *const c_char {
     ini_name(terrain)
 }
 

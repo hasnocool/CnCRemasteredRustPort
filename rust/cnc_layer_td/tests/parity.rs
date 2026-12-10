@@ -14,7 +14,9 @@
 use cnc_layer_td::{create_object, destroy_object, Layer, ObjectClass, GROWTH_STEP};
 
 fn keys(layer: &Layer) -> Vec<u32> {
-    (0..layer.count()).map(|index| layer.sort_y_at(index)).collect()
+    (0..layer.count())
+        .map(|index| layer.sort_y_at(index))
+        .collect()
 }
 
 fn build(input: &[u32], sorted: bool) -> (Layer, Vec<*mut ObjectClass>) {
@@ -39,8 +41,16 @@ fn a_fresh_layer_is_the_shipped_zero_state() {
     let layer = Layer::new();
 
     assert_eq!(layer.count(), 0, "ActiveCount starts at 0");
-    assert_eq!(layer.length(), 0, "Length() is VectorMax, which starts at 0");
-    assert_eq!(layer.growth_step(), GROWTH_STEP, "GrowthStep is the shipped 10");
+    assert_eq!(
+        layer.length(),
+        0,
+        "Length() is VectorMax, which starts at 0"
+    );
+    assert_eq!(
+        layer.growth_step(),
+        GROWTH_STEP,
+        "GrowthStep is the shipped 10"
+    );
     assert_eq!(layer.growth_step(), 10, "VECTOR.CPP:400 spells 10");
     assert!(!layer.is_allocated(), "IsAllocated starts false");
     assert!(layer.object_at(0).is_null(), "there is no element 0");
@@ -51,7 +61,11 @@ fn a_fresh_layer_is_the_shipped_zero_state() {
 fn an_unsorted_submit_appends_and_grows_by_the_growth_step() {
     let (layer, objects) = build(&[30, 10, 20], false);
 
-    assert_eq!(keys(&layer), vec![30, 10, 20], "unsorted order is the input order");
+    assert_eq!(
+        keys(&layer),
+        vec![30, 10, 20],
+        "unsorted order is the input order"
+    );
     assert_eq!(layer.count(), 3, "three objects were accepted");
     assert_eq!(layer.length(), 10, "the first Add resizes 0+10");
     assert!(layer.is_allocated(), "the vector now owns its storage");
@@ -73,11 +87,19 @@ fn a_sorted_submit_inserts_where_the_existing_key_is_strictly_greater() {
 #[test]
 fn equal_keys_land_after_their_equals() {
     let (layer, objects) = build(&[5, 5, 7], true);
-    assert_eq!(keys(&layer), vec![5, 5, 7], "an equal key does not break the scan");
+    assert_eq!(
+        keys(&layer),
+        vec![5, 5, 7],
+        "an equal key does not break the scan"
+    );
 
     // `existing > object` is strict: inserting 5 into [5, 7] stops at 7.
     let (layer2, objects2) = build(&[5, 7, 5], true);
-    assert_eq!(keys(&layer2), vec![5, 5, 7], "the second 5 follows the first");
+    assert_eq!(
+        keys(&layer2),
+        vec![5, 5, 7],
+        "the second 5 follows the first"
+    );
 
     cleanup(objects);
     cleanup(objects2);
@@ -95,7 +117,11 @@ fn sort_is_the_shipped_single_incremental_pass() {
     );
 
     layer.sort();
-    assert_eq!(keys(&layer), vec![10, 20, 30], "the second pass sorts the pair");
+    assert_eq!(
+        keys(&layer),
+        vec![10, 20, 30],
+        "the second pass sorts the pair"
+    );
 
     cleanup(objects);
 }

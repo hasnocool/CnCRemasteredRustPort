@@ -68,8 +68,8 @@ impl SourceStraw {
         let mut raw: generated::Straw = unsafe { std::mem::zeroed() };
         let state = std::rc::Rc::new(SourceState { data, served: 0 });
         unsafe {
-            raw.Source = (std::rc::Rc::into_raw(state.clone()) as *mut SourceState)
-                .cast::<c_void>();
+            raw.Source =
+                (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
             raw.Kind = generated::StrawKind::Source;
         }
         Self { raw, state }
@@ -202,10 +202,7 @@ pub unsafe extern "C" fn cnc_shastraw_result(handle: *const ShaStraw, out: *mut 
 
 /// Create a source straw that serves `data` in order.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_shastraw_source_create(
-    data: *const u8,
-    len: i32,
-) -> *mut SourceStraw {
+pub unsafe extern "C" fn cnc_shastraw_source_create(data: *const u8, len: i32) -> *mut SourceStraw {
     let bytes = std::slice::from_raw_parts(data, len as usize);
     Box::into_raw(Box::new(SourceStraw::new(bytes.to_vec())))
 }
@@ -226,16 +223,10 @@ pub unsafe extern "C" fn cnc_shastraw_source_destroy(handle: *mut SourceStraw) {
 /// # Safety
 /// Both handles must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_shastraw_get_from(
-    handle: *mut ShaStraw,
-    source: *mut SourceStraw,
-) {
+pub unsafe extern "C" fn cnc_shastraw_get_from(handle: *mut ShaStraw, source: *mut SourceStraw) {
     if let (Some(s), Some(src)) = (handle.as_mut(), source.as_ref()) {
         let src_ptr: *mut generated::Straw =
             &src.raw as *const generated::Straw as *mut generated::Straw;
-        generated::Straw::get_from_shim(
-            (s.raw.get() as *mut generated::Straw).cast(),
-            src_ptr,
-        );
+        generated::Straw::get_from_shim((s.raw.get() as *mut generated::Straw).cast(), src_ptr);
     }
 }

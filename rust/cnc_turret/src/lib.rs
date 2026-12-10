@@ -168,7 +168,10 @@ pub type TurretHandle = Turret;
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_turret_create(classid: i8, house: i8) -> *mut TurretHandle {
-    Box::into_raw(Box::new(Turret::new(classid as UnitType, house as HousesType)))
+    Box::into_raw(Box::new(Turret::new(
+        classid as UnitType,
+        house as HousesType,
+    )))
 }
 
 #[no_mangle]
@@ -194,9 +197,7 @@ pub unsafe extern "C" fn cnc_turret_get_is_moebius(turret: *const TurretHandle) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_get_moebius_count_down(
-    turret: *const TurretHandle,
-) -> i32 {
+pub unsafe extern "C" fn cnc_turret_get_moebius_count_down(turret: *const TurretHandle) -> i32 {
     (*turret).moebius_count_down()
 }
 
@@ -206,16 +207,12 @@ pub unsafe extern "C" fn cnc_turret_get_moebius_cell(turret: *const TurretHandle
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_get_is_turret_locked_down(
-    turret: *const TurretHandle,
-) -> u32 {
+pub unsafe extern "C" fn cnc_turret_get_is_turret_locked_down(turret: *const TurretHandle) -> u32 {
     (*turret).is_turret_locked_down()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_get_is_on_short_track(
-    turret: *const TurretHandle,
-) -> u32 {
+pub unsafe extern "C" fn cnc_turret_get_is_on_short_track(turret: *const TurretHandle) -> u32 {
     (*turret).is_on_short_track()
 }
 

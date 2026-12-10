@@ -13,17 +13,15 @@
 //   jam mask (`:2642`): per-player bits, GPS reads false.
 
 use cnc_radar::{
-    activate_pulse, cell_coord, cell_is_plot, cell_jammed, cell_on_radar,
-    cell_x, cell_y, click_cell_calc, click_in_radar, coord_cell, get_jammed_house,
-    get_jammed_player, is_radar_active, is_radar_existing, is_zoomable,
-    lepton_to_cell, logic_pixel, one_time, plot_radar_pixel, radar_activate,
-    radar_pixel, reset, set_cell_color, set_cell_jammed, set_cell_mapped,
-    set_house_flags, set_house_remap, set_map_dims, set_occupier, set_player,
-    set_remap_bar, set_seen_width, set_sidebar_active, set_tactical_cell,
-    set_tac_pixel, set_tac_leptons, xy_cell, zoom_factor, zoom_mode, ai,
-    anim_frame, base_x, base_y, is_zoomed, make_infantry, add_house_list,
-    set_jammed_house, set_jammed_player, BLACK, GAME_NORMAL, HOUSE_GREECE,
-    HOUSE_SPAIN, HOUSE_USSR, INFANTRY_E1, REFRESH_SIDEBAR, TBLACK,
+    activate_pulse, add_house_list, ai, anim_frame, base_x, base_y, cell_coord, cell_is_plot,
+    cell_jammed, cell_on_radar, cell_x, cell_y, click_cell_calc, click_in_radar, coord_cell,
+    get_jammed_house, get_jammed_player, is_radar_active, is_radar_existing, is_zoomable,
+    is_zoomed, lepton_to_cell, logic_pixel, make_infantry, one_time, plot_radar_pixel,
+    radar_activate, radar_pixel, reset, set_cell_color, set_cell_jammed, set_cell_mapped,
+    set_house_flags, set_house_remap, set_jammed_house, set_jammed_player, set_map_dims,
+    set_occupier, set_player, set_remap_bar, set_seen_width, set_sidebar_active, set_tac_leptons,
+    set_tac_pixel, set_tactical_cell, xy_cell, zoom_factor, zoom_mode, BLACK, GAME_NORMAL,
+    HOUSE_GREECE, HOUSE_SPAIN, HOUSE_USSR, INFANTRY_E1, REFRESH_SIDEBAR, TBLACK,
 };
 
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -93,7 +91,10 @@ fn click_geometry() {
     let mut y = 14 + 7 + 0 + 16;
     assert_eq!(click_in_radar(&mut x, &mut y, true), 1);
     assert_eq!((x, y), (10, 5));
-    assert_eq!(click_cell_calc(480 + 6 + 1 + 31, 14 + 7 + 16), xy_cell(10, 5));
+    assert_eq!(
+        click_cell_calc(480 + 6 + 1 + 31, 14 + 7 + 16),
+        xy_cell(10, 5)
+    );
     let mut ox = 480 + 6 + 200;
     let mut oy = 14 + 7;
     assert_eq!(click_in_radar(&mut ox, &mut oy, true), 0);

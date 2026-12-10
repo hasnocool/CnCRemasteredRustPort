@@ -94,13 +94,21 @@ fn a_forced_draw_on_the_seen_page_brackets_the_shape_with_the_mouse() {
     let record = draw_record();
     assert_eq!(record.HideCalls, 1);
     assert_eq!(
-        (record.HideX1[0], record.HideY1[0], record.HideX2[0], record.HideY2[0]),
+        (
+            record.HideX1[0],
+            record.HideY1[0],
+            record.HideX2[0],
+            record.HideY2[0]
+        ),
         (10, 20, 30, 32),
         "Conditional_Hide_Mouse(X, Y, X+Width-1, Y+Height-1)"
     );
     assert_eq!(record.ShowCalls, 1);
     assert_eq!(record.ShapeCalls, 1);
-    assert_eq!(record.ShapeNum[0], UP_SHAPE, "not pressed, not reflected -> UP_SHAPE");
+    assert_eq!(
+        record.ShapeNum[0], UP_SHAPE,
+        "not pressed, not reflected -> UP_SHAPE"
+    );
     assert_eq!((record.ShapeX[0], record.ShapeY[0]), (10, 20));
     assert_eq!(record.ShapeWindow[0], WINDOW_MAIN as i32);
     assert_eq!(record.ShapeFlags[0], SHAPE_NORMAL as i32);
@@ -205,7 +213,11 @@ fn reflecting_the_button_state_uses_is_on_and_ignores_pressed() {
     reset_draw_record();
     button.set_on(true);
     assert!(button.draw_me(true));
-    assert_eq!(draw_record().ShapeNum[0], DOWN_SHAPE, "IsOn is used as the index");
+    assert_eq!(
+        draw_record().ShapeNum[0],
+        DOWN_SHAPE,
+        "IsOn is used as the index"
+    );
 }
 
 #[test]
@@ -255,7 +267,12 @@ fn the_mouse_rect_follows_the_button_origin() {
 
     let record = draw_record();
     assert_eq!(
-        (record.HideX1[0], record.HideY1[0], record.HideX2[0], record.HideY2[0]),
+        (
+            record.HideX1[0],
+            record.HideY1[0],
+            record.HideX2[0],
+            record.HideY2[0]
+        ),
         (100, 200, 119, 210)
     );
     assert_eq!((record.ShapeX[0], record.ShapeY[0]), (100, 200));

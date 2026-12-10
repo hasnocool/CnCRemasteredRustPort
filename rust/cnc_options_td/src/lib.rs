@@ -133,7 +133,9 @@ fn cstr(value: *const c_char) -> String {
     if value.is_null() {
         return String::new();
     }
-    unsafe { CStr::from_ptr(value) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(value) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 /// The state shared with the harness.

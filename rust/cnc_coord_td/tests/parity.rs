@@ -18,11 +18,10 @@
 //! * `DIR_MAX` is **254** here, not Red Alert's 255.
 
 use cnc_coord_td::{
-    calcx, calcy, coord, coord_move, coord_scatter, coord_snap, coord_x, coord_x_lepton,
-    coord_y, coord_y_lepton, coord_spillage_list, fixed_to_cardinal, move_point,
-    CELL, COORDINATE, DIR_E, DIR_MAX, DIR_MIN, DIR_N, DIR_NE, DIR_NW, DIR_S, DIR_SE,
-    DIR_SW, DIR_SW_X1, DIR_SW_X2, DIR_W, FACING_COUNT, ICON_PIXEL_H, ICON_PIXEL_W,
-    MAP_CELL_H, MAP_CELL_W, REFRESH_EOL,
+    calcx, calcy, coord, coord_move, coord_scatter, coord_snap, coord_spillage_list, coord_x,
+    coord_x_lepton, coord_y, coord_y_lepton, fixed_to_cardinal, move_point, CELL, COORDINATE,
+    DIR_E, DIR_MAX, DIR_MIN, DIR_N, DIR_NE, DIR_NW, DIR_S, DIR_SE, DIR_SW, DIR_SW_X1, DIR_SW_X2,
+    DIR_W, FACING_COUNT, ICON_PIXEL_H, ICON_PIXEL_W, MAP_CELL_H, MAP_CELL_W, REFRESH_EOL,
 };
 
 /// The Tiberian Dawn constants, which are the hazard this twin exists for.
@@ -41,8 +40,10 @@ fn the_constants_are_the_tiberian_dawn_values() {
     assert_eq!(ICON_PIXEL_H, 24);
     // The enumerators, including the harvester specials Red Alert's enum does
     // not carry.
-    assert_eq!((DIR_N, DIR_NE, DIR_E, DIR_SE, DIR_S, DIR_SW, DIR_W, DIR_NW),
-               (0, 32, 64, 96, 128, 160, 192, 224));
+    assert_eq!(
+        (DIR_N, DIR_NE, DIR_E, DIR_SE, DIR_S, DIR_SW, DIR_W, DIR_NW),
+        (0, 32, 64, 96, 128, 160, 192, 224)
+    );
     assert_eq!((DIR_SW_X1, DIR_SW_X2), (152, 144));
 }
 
@@ -137,9 +138,15 @@ fn the_spillage_list_is_built_over_the_64_wide_map() {
     // Centre: no spillage at all, not even the neighbouring cell.
     assert_eq!(list(0x80, 0x80), vec![0, REFRESH_EOL]);
     // Size 0 takes the same path.
-    assert_eq!(coord_spillage_list(coord(0x80, 0x80), 0), vec![0, REFRESH_EOL]);
+    assert_eq!(
+        coord_spillage_list(coord(0x80, 0x80), 0),
+        vec![0, REFRESH_EOL]
+    );
     // Size 24 is still the prebuilt path.
-    assert_eq!(coord_spillage_list(coord(0x80, 0x80), 24), vec![0, REFRESH_EOL]);
+    assert_eq!(
+        coord_spillage_list(coord(0x80, 0x80), 24),
+        vec![0, REFRESH_EOL]
+    );
 }
 
 /// The manual branch: sizes above one icon and up to two icons build the list
@@ -148,23 +155,28 @@ fn the_spillage_list_is_built_over_the_64_wide_map() {
 fn the_manual_spillage_list_rounds_the_pixel_position() {
     // At lepton 0,0 the object's rounded pixel position is 0; size 32 becomes
     // a half-size of 16, so it spills west and north.
-    assert_eq!(coord_spillage_list(coord(0, 0), 32), vec![0, -1, -64, -65, REFRESH_EOL]);
+    assert_eq!(
+        coord_spillage_list(coord(0, 0), 32),
+        vec![0, -1, -64, -65, REFRESH_EOL]
+    );
     // Size 25 becomes 12 around the centre of the cell (pixel 12): east and
     // south only.
-    assert_eq!(coord_spillage_list(coord(0x80, 0x80), 25), vec![0, 1, 64, 65, REFRESH_EOL]);
+    assert_eq!(
+        coord_spillage_list(coord(0x80, 0x80), 25),
+        vec![0, 1, 64, 65, REFRESH_EOL]
+    );
     // Size 48 becomes 24 around the centre: every edge and all but one corner.
-    assert_eq!(coord_spillage_list(coord(0x80, 0x80), 48),
-               vec![0, -1, 1, -64, 64, -65, 65, 63, -63, REFRESH_EOL]);
+    assert_eq!(
+        coord_spillage_list(coord(0x80, 0x80), 48),
+        vec![0, -1, 1, -64, 64, -65, 65, 63, -63, REFRESH_EOL]
+    );
 }
 
 /// The gigundo branch: sizes above 48 answer the prebuilt 5x5 square.
 #[test]
 fn the_gigundo_spillage_list_is_the_5x5_square() {
     let mut want = vec![
-        -126, -127, -128, -129, -130,
-        -62, -63, -64, -65, -66,
-        2, 1, 0, -1, -2,
-        62, 63, 64, 65, 66,
+        -126, -127, -128, -129, -130, -62, -63, -64, -65, -66, 2, 1, 0, -1, -2, 62, 63, 64, 65, 66,
         126, 127, 128, 129, 130,
     ];
     want.push(REFRESH_EOL);

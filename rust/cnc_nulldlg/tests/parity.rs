@@ -11,11 +11,11 @@
 //! build. The interesting coverage is therefore not logic -- there is
 //! none -- but the constants it rests on.
 
-use cnc_nulldlg::{
-    select_serial_dialog, GameType, GAME_GLYPHX_MULTIPLAYER, GAME_INTERNET, GAME_IPX,
-    GAME_MODEM, GAME_MPATH, GAME_NORMAL, GAME_NULL_MODEM, GAME_SKIRMISH, GAME_TEN,
-};
 use cnc_nulldlg::{cnc_nulldlg_game_type, cnc_nulldlg_select_serial_dialog};
+use cnc_nulldlg::{
+    select_serial_dialog, GameType, GAME_GLYPHX_MULTIPLAYER, GAME_INTERNET, GAME_IPX, GAME_MODEM,
+    GAME_MPATH, GAME_NORMAL, GAME_NULL_MODEM, GAME_SKIRMISH, GAME_TEN,
+};
 
 /// `GAME_NORMAL` is the first enumerator of `SESSION.H`'s `GameEnum`,
 /// hence 0. The whole module is that return, so this constant *is* the
@@ -66,12 +66,23 @@ fn the_c_abi_agrees() {
     unsafe {
         assert_eq!(cnc_nulldlg_select_serial_dialog(), GAME_NORMAL as i32);
         let expected = [
-            GAME_NORMAL, GAME_MODEM, GAME_NULL_MODEM, GAME_IPX, GAME_INTERNET,
-            GAME_SKIRMISH, GAME_TEN, GAME_MPATH, GAME_GLYPHX_MULTIPLAYER,
+            GAME_NORMAL,
+            GAME_MODEM,
+            GAME_NULL_MODEM,
+            GAME_IPX,
+            GAME_INTERNET,
+            GAME_SKIRMISH,
+            GAME_TEN,
+            GAME_MPATH,
+            GAME_GLYPHX_MULTIPLAYER,
         ];
         for (i, value) in expected.iter().enumerate() {
-            assert_eq!(cnc_nulldlg_game_type(i as i32), *value as i32,
-                       "GameType index {}", i);
+            assert_eq!(
+                cnc_nulldlg_game_type(i as i32),
+                *value as i32,
+                "GameType index {}",
+                i
+            );
         }
         assert_eq!(cnc_nulldlg_game_type(-1), -1);
         assert_eq!(cnc_nulldlg_game_type(9), -1);

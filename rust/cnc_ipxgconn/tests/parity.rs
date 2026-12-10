@@ -257,7 +257,10 @@ fn send_broadcasts_a_broadcast_destination() {
     let mut conn = make();
     set_broadcast_result(1);
     let mut packet = header(GLOBAL_MAGICNUM, DATA_NOACK, 0, 0xaa01);
-    assert_eq!(conn.send(packet_bytes(&mut packet), &Address::broadcast()), 1);
+    assert_eq!(
+        conn.send(packet_bytes(&mut packet), &Address::broadcast()),
+        1
+    );
     assert_eq!(broadcast_calls(), 1);
     assert_eq!(broadcast_len(), GLOBAL_HEADER_LEN);
     assert_eq!(send_calls(), 0);
@@ -398,7 +401,10 @@ fn a_connected_winsock_broadcasts_through_write() {
     let mut conn = make();
     set_winsock_connected(true);
     let mut packet = header(GLOBAL_MAGICNUM, DATA_NOACK, 0, 0xaa01);
-    assert_eq!(conn.send(packet_bytes(&mut packet), &Address::broadcast()), 1);
+    assert_eq!(
+        conn.send(packet_bytes(&mut packet), &Address::broadcast()),
+        1
+    );
     assert_eq!(winsock_writes(), 1);
     assert_eq!(broadcast_calls(), 0);
 }

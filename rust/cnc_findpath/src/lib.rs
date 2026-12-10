@@ -115,48 +115,90 @@ pub fn reset_world() {
     session_mut().Type = GameType_GAME_NORMAL;
 }
 
-pub fn bench_begins() -> i32 { *bench_begins_mut() }
-pub fn bench_ends() -> i32 { *bench_ends_mut() }
-pub fn path_count() -> i64 { *path_count_mut() }
-pub fn set_path_count(value: i64) { *path_count_mut() = value; }
-pub fn set_default_move(value: u8) { *default_move_mut() = value; }
-pub fn set_use_can_enter_table(value: bool) { *use_can_enter_mut() = value; }
+pub fn bench_begins() -> i32 {
+    *bench_begins_mut()
+}
+pub fn bench_ends() -> i32 {
+    *bench_ends_mut()
+}
+pub fn path_count() -> i64 {
+    *path_count_mut()
+}
+pub fn set_path_count(value: i64) {
+    *path_count_mut() = value;
+}
+pub fn set_default_move(value: u8) {
+    *default_move_mut() = value;
+}
+pub fn set_use_can_enter_table(value: bool) {
+    *use_can_enter_mut() = value;
+}
 pub fn set_can_enter(cell: u16, value: u8) {
-    if (cell as usize) < 16384 { can_enter_table_mut()[cell as usize] = value; }
+    if (cell as usize) < 16384 {
+        can_enter_table_mut()[cell as usize] = value;
+    }
 }
-pub fn set_risk_value(value: i32) { *risk_value_mut() = value; }
-pub fn set_owner_value(value: i8) { *owner_value_mut() = value; }
-pub fn set_use_threat_table(value: bool) { *use_threat_mut() = value; }
-pub fn set_default_threat(value: i32) { *default_threat_mut() = value; }
+pub fn set_risk_value(value: i32) {
+    *risk_value_mut() = value;
+}
+pub fn set_owner_value(value: i8) {
+    *owner_value_mut() = value;
+}
+pub fn set_use_threat_table(value: bool) {
+    *use_threat_mut() = value;
+}
+pub fn set_default_threat(value: i32) {
+    *default_threat_mut() = value;
+}
 pub fn set_threat(cell: u16, value: i32) {
-    if (cell as usize) < 16384 { threat_table_mut()[cell as usize] = value; }
+    if (cell as usize) < 16384 {
+        threat_table_mut()[cell as usize] = value;
+    }
 }
-pub fn set_session_type(value: u32) { session_mut().Type = value; }
+pub fn set_session_type(value: u32) {
+    session_mut().Type = value;
+}
 
 // ---------------------------------------------------------------------------
 // FootClass allocation for the harness / callers.
 // ---------------------------------------------------------------------------
 
 pub fn new_foot() -> *mut FootClass {
-    Box::leak(Box::new(FootClass { Coord: 0, Team: std::ptr::null_mut() }))
+    Box::leak(Box::new(FootClass {
+        Coord: 0,
+        Team: std::ptr::null_mut(),
+    }))
 }
 
 pub fn destroy_foot(pointer: *mut FootClass) {
     if !pointer.is_null() {
-        unsafe { drop(Box::from_raw(pointer)); }
+        unsafe {
+            drop(Box::from_raw(pointer));
+        }
     }
 }
 
 pub fn foot_set_coord(pointer: *mut FootClass, coord: u32) {
-    if !pointer.is_null() { unsafe { (*pointer).Coord = coord; } }
+    if !pointer.is_null() {
+        unsafe {
+            (*pointer).Coord = coord;
+        }
+    }
 }
 
 pub fn foot_set_team(pointer: *mut FootClass, present: bool, round_about: bool, risk: i32) {
-    if pointer.is_null() { return; }
+    if pointer.is_null() {
+        return;
+    }
     unsafe {
         if present {
-            let class = Box::leak(Box::new(TeamTypeClass { IsRoundAbout: round_about }));
-            let team = Box::leak(Box::new(TeamClass { Class: class, Risk: risk }));
+            let class = Box::leak(Box::new(TeamTypeClass {
+                IsRoundAbout: round_about,
+            }));
+            let team = Box::leak(Box::new(TeamClass {
+                Class: class,
+                Risk: risk,
+            }));
             (*pointer).Team = team;
         } else {
             (*pointer).Team = std::ptr::null_mut();
@@ -166,14 +208,22 @@ pub fn foot_set_team(pointer: *mut FootClass, present: bool, round_about: bool, 
 
 pub fn new_path_type() -> *mut PathType {
     Box::leak(Box::new(PathType {
-        Start: 0, Cost: 0, Length: 0,
-        Command: std::ptr::null_mut(), Overlap: std::ptr::null_mut(),
-        LastOverlap: 0, LastFixup: 0,
+        Start: 0,
+        Cost: 0,
+        Length: 0,
+        Command: std::ptr::null_mut(),
+        Overlap: std::ptr::null_mut(),
+        LastOverlap: 0,
+        LastFixup: 0,
     }))
 }
 
 pub fn destroy_path_type(pointer: *mut PathType) {
-    if !pointer.is_null() { unsafe { drop(Box::from_raw(pointer)); } }
+    if !pointer.is_null() {
+        unsafe {
+            drop(Box::from_raw(pointer));
+        }
+    }
 }
 
 pub fn new_command_buffer(length: usize) -> *mut FacingType {
@@ -197,69 +247,121 @@ pub fn new_overlap_buffer() -> *mut u64 {
 /// # Safety
 /// `pointer` is null or a `FootClass` from `cnc_findpath_new_foot`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_reset_world() { reset_world(); }
+pub unsafe extern "C" fn cnc_findpath_reset_world() {
+    reset_world();
+}
 
 #[no_mangle]
-pub extern "C" fn cnc_findpath_bench_begins() -> i32 { bench_begins() }
+pub extern "C" fn cnc_findpath_bench_begins() -> i32 {
+    bench_begins()
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_bench_ends() -> i32 { bench_ends() }
+pub extern "C" fn cnc_findpath_bench_ends() -> i32 {
+    bench_ends()
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_path_count() -> i64 { path_count() }
+pub extern "C" fn cnc_findpath_path_count() -> i64 {
+    path_count()
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_path_count(value: i64) { set_path_count(value); }
+pub extern "C" fn cnc_findpath_set_path_count(value: i64) {
+    set_path_count(value);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_default_move(value: i32) { set_default_move(value as u8); }
+pub extern "C" fn cnc_findpath_set_default_move(value: i32) {
+    set_default_move(value as u8);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_use_can_enter_table(value: i32) { set_use_can_enter_table(value != 0); }
+pub extern "C" fn cnc_findpath_set_use_can_enter_table(value: i32) {
+    set_use_can_enter_table(value != 0);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_can_enter(cell: i32, value: i32) { set_can_enter(cell as u16, value as u8); }
+pub extern "C" fn cnc_findpath_set_can_enter(cell: i32, value: i32) {
+    set_can_enter(cell as u16, value as u8);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_risk_value(value: i32) { set_risk_value(value); }
+pub extern "C" fn cnc_findpath_set_risk_value(value: i32) {
+    set_risk_value(value);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_owner_value(value: i32) { set_owner_value(value as i8); }
+pub extern "C" fn cnc_findpath_set_owner_value(value: i32) {
+    set_owner_value(value as i8);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_use_threat_table(value: i32) { set_use_threat_table(value != 0); }
+pub extern "C" fn cnc_findpath_set_use_threat_table(value: i32) {
+    set_use_threat_table(value != 0);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_default_threat(value: i32) { set_default_threat(value); }
+pub extern "C" fn cnc_findpath_set_default_threat(value: i32) {
+    set_default_threat(value);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_threat(cell: i32, value: i32) { set_threat(cell as u16, value); }
+pub extern "C" fn cnc_findpath_set_threat(cell: i32, value: i32) {
+    set_threat(cell as u16, value);
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_set_session_type(value: i32) { set_session_type(value as u32); }
+pub extern "C" fn cnc_findpath_set_session_type(value: i32) {
+    set_session_type(value as u32);
+}
 
 #[no_mangle]
-pub extern "C" fn cnc_findpath_new_foot() -> *mut FootClass { new_foot() }
+pub extern "C" fn cnc_findpath_new_foot() -> *mut FootClass {
+    new_foot()
+}
 /// # Safety
 /// `pointer` is null or from `cnc_findpath_new_foot`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_destroy_foot(pointer: *mut FootClass) { destroy_foot(pointer); }
+pub unsafe extern "C" fn cnc_findpath_destroy_foot(pointer: *mut FootClass) {
+    destroy_foot(pointer);
+}
 /// # Safety
 /// `pointer` is null or from `cnc_findpath_new_foot`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_foot_set_coord(pointer: *mut FootClass, coord: u32) { foot_set_coord(pointer, coord); }
+pub unsafe extern "C" fn cnc_findpath_foot_set_coord(pointer: *mut FootClass, coord: u32) {
+    foot_set_coord(pointer, coord);
+}
 /// # Safety
 /// `pointer` is null or from `cnc_findpath_new_foot`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_foot_set_team(pointer: *mut FootClass, present: i32, round_about: i32, risk: i32) {
+pub unsafe extern "C" fn cnc_findpath_foot_set_team(
+    pointer: *mut FootClass,
+    present: i32,
+    round_about: i32,
+    risk: i32,
+) {
     foot_set_team(pointer, present != 0, round_about != 0, risk);
 }
 #[no_mangle]
-pub extern "C" fn cnc_findpath_new_path_type() -> *mut PathType { new_path_type() }
+pub extern "C" fn cnc_findpath_new_path_type() -> *mut PathType {
+    new_path_type()
+}
 /// # Safety
 /// `pointer` is null or from `cnc_findpath_new_path_type`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_destroy_path_type(pointer: *mut PathType) { destroy_path_type(pointer); }
+pub unsafe extern "C" fn cnc_findpath_destroy_path_type(pointer: *mut PathType) {
+    destroy_path_type(pointer);
+}
 #[no_mangle]
 pub extern "C" fn cnc_findpath_new_command_buffer(length: i32) -> *mut FacingType {
     new_command_buffer(length.max(0) as usize)
 }
 #[no_mangle]
-pub extern "C" fn cnc_findpath_new_overlap_buffer() -> *mut u64 { new_overlap_buffer() }
+pub extern "C" fn cnc_findpath_new_overlap_buffer() -> *mut u64 {
+    new_overlap_buffer()
+}
 
 /// # Safety
 /// `pointer` is null or from `cnc_findpath_new_path_type` / a Find_Path result.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_path_set(pointer: *mut PathType, field: i32, value: i64, ptr: *mut core::ffi::c_void) {
-    if pointer.is_null() { return; }
+pub unsafe extern "C" fn cnc_findpath_path_set(
+    pointer: *mut PathType,
+    field: i32,
+    value: i64,
+    ptr: *mut core::ffi::c_void,
+) {
+    if pointer.is_null() {
+        return;
+    }
     match field {
         0 => (*pointer).Start = value as i16,
         1 => (*pointer).Cost = value as i32,
@@ -275,7 +377,9 @@ pub unsafe extern "C" fn cnc_findpath_path_set(pointer: *mut PathType, field: i3
 /// `pointer` is null or a valid `PathType`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_findpath_path_get(pointer: *const PathType, field: i32) -> i64 {
-    if pointer.is_null() { return 0; }
+    if pointer.is_null() {
+        return 0;
+    }
     match field {
         0 => (*pointer).Start as i64,
         1 => (*pointer).Cost as i64,
@@ -289,43 +393,74 @@ pub unsafe extern "C" fn cnc_findpath_path_get(pointer: *const PathType, field: 
 /// `pointer` is null or a valid `PathType` with a Command buffer.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_findpath_path_command(pointer: *const PathType, index: i32) -> i32 {
-    if pointer.is_null() || (*pointer).Command.is_null() { return 0; }
+    if pointer.is_null() || (*pointer).Command.is_null() {
+        return 0;
+    }
     *(*pointer).Command.offset(index as isize) as i32
 }
 /// # Safety
 /// `pointer` is null or a valid `PathType` with a Command buffer.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_path_set_command(pointer: *mut PathType, index: i32, value: i32) {
-    if pointer.is_null() || (*pointer).Command.is_null() { return; }
+pub unsafe extern "C" fn cnc_findpath_path_set_command(
+    pointer: *mut PathType,
+    index: i32,
+    value: i32,
+) {
+    if pointer.is_null() || (*pointer).Command.is_null() {
+        return;
+    }
     *(*pointer).Command.offset(index as isize) = value as FacingType;
 }
 /// # Safety
 /// `pointer` is null or a valid `PathType` with an Overlap buffer.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_findpath_path_overlap(pointer: *const PathType, index: i32) -> u64 {
-    if pointer.is_null() || (*pointer).Overlap.is_null() { return 0; }
+    if pointer.is_null() || (*pointer).Overlap.is_null() {
+        return 0;
+    }
     *(*pointer).Overlap.offset(index as isize)
 }
 /// # Safety
 /// `pointer` is null or a valid `PathType` with an Overlap buffer.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_path_set_overlap(pointer: *mut PathType, index: i32, value: u64) {
-    if pointer.is_null() || (*pointer).Overlap.is_null() { return; }
+pub unsafe extern "C" fn cnc_findpath_path_set_overlap(
+    pointer: *mut PathType,
+    index: i32,
+    value: u64,
+) {
+    if pointer.is_null() || (*pointer).Overlap.is_null() {
+        return;
+    }
     *(*pointer).Overlap.offset(index as isize) = value;
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_findpath_point_relative_to_line(x: i32, z: i32, x1: i32, z1: i32, x2: i32, z2: i32) -> i32 {
+pub extern "C" fn cnc_findpath_point_relative_to_line(
+    x: i32,
+    z: i32,
+    x1: i32,
+    z1: i32,
+    x2: i32,
+    z2: i32,
+) -> i32 {
     unsafe { Point_Relative_To_Line_42(x, z, x1, z1, x2, z2) }
 }
 #[no_mangle]
-pub extern "C" fn cnc_findpath_cell_x(cell: i32) -> i32 { unsafe { Cell_X_22(cell as i16) } }
+pub extern "C" fn cnc_findpath_cell_x(cell: i32) -> i32 {
+    unsafe { Cell_X_22(cell as i16) }
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_cell_y(cell: i32) -> i32 { unsafe { Cell_Y_23(cell as i16) } }
+pub extern "C" fn cnc_findpath_cell_y(cell: i32) -> i32 {
+    unsafe { Cell_Y_23(cell as i16) }
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_cell_coord(cell: i32) -> u32 { unsafe { Cell_Coord_24(cell as i16) } }
+pub extern "C" fn cnc_findpath_cell_coord(cell: i32) -> u32 {
+    unsafe { Cell_Coord_24(cell as i16) }
+}
 #[no_mangle]
-pub extern "C" fn cnc_findpath_coord_cell(coord: u32) -> i32 { unsafe { Coord_Cell_25(coord) as i32 } }
+pub extern "C" fn cnc_findpath_coord_cell(coord: u32) -> i32 {
+    unsafe { Coord_Cell_25(coord) as i32 }
+}
 #[no_mangle]
 pub extern "C" fn cnc_findpath_adjacent_cell(cell: i32, dir: i32) -> i32 {
     unsafe { Adjacent_Cell_32(cell as i16, dir as FacingType) as i32 }
@@ -347,56 +482,150 @@ pub extern "C" fn cnc_findpath_distance_coord(a: u32, b: u32) -> i32 {
 /// `foot` is null or from `cnc_findpath_new_foot`; `moves` is a writable
 /// FacingType buffer or null; the result is the shipped static PathType.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_find_path(foot: *mut FootClass, dest: i32, moves: *mut FacingType, maxlen: i32, threshold: i32) -> *mut PathType {
-    if foot.is_null() { return std::ptr::null_mut(); }
+pub unsafe extern "C" fn cnc_findpath_find_path(
+    foot: *mut FootClass,
+    dest: i32,
+    moves: *mut FacingType,
+    maxlen: i32,
+    threshold: i32,
+) -> *mut PathType {
+    if foot.is_null() {
+        return std::ptr::null_mut();
+    }
     FootClass::Find_Path(foot, dest as i16, moves, maxlen, threshold as MoveType)
 }
 /// # Safety
 /// `foot` is null or from `cnc_findpath_new_foot`; `path`/`cell`/`dir` valid.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_unravel_loop(foot: *mut FootClass, path: *mut PathType, cell: *mut i16, dir: *mut FacingType, sx: i32, sy: i32, dx: i32, dy: i32, threshold: i32) -> i32 {
-    if foot.is_null() { return 0; }
+pub unsafe extern "C" fn cnc_findpath_unravel_loop(
+    foot: *mut FootClass,
+    path: *mut PathType,
+    cell: *mut i16,
+    dir: *mut FacingType,
+    sx: i32,
+    sy: i32,
+    dx: i32,
+    dy: i32,
+    threshold: i32,
+) -> i32 {
+    if foot.is_null() {
+        return 0;
+    }
     FootClass::Unravel_Loop(foot, path, cell, dir, sx, sy, dx, dy, threshold as MoveType) as i32
 }
 /// # Safety
 /// `foot` is null or from `cnc_findpath_new_foot`; `path` valid.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_register_cell(foot: *mut FootClass, path: *mut PathType, cell: i32, dir: i32, cost: i32, threshold: i32) -> i32 {
-    if foot.is_null() { return 0; }
-    FootClass::Register_Cell(foot, path, cell as i16, dir as FacingType, cost, threshold as MoveType) as i32
+pub unsafe extern "C" fn cnc_findpath_register_cell(
+    foot: *mut FootClass,
+    path: *mut PathType,
+    cell: i32,
+    dir: i32,
+    cost: i32,
+    threshold: i32,
+) -> i32 {
+    if foot.is_null() {
+        return 0;
+    }
+    FootClass::Register_Cell(
+        foot,
+        path,
+        cell as i16,
+        dir as FacingType,
+        cost,
+        threshold as MoveType,
+    ) as i32
 }
 /// # Safety
 /// `foot` is null or from `cnc_findpath_new_foot`; `path` valid or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_follow_edge(foot: *mut FootClass, start: i32, target: i32, path: *mut PathType, search: i32, olddir: i32, threat: i32, threat_stage: i32, max_cells: i32, threshold: i32) -> i32 {
-    if foot.is_null() { return 0; }
-    FootClass::Follow_Edge(foot, start as i16, target as i16, path, search as FacingType, olddir as FacingType, threat, threat_stage, max_cells, threshold as MoveType) as i32
+pub unsafe extern "C" fn cnc_findpath_follow_edge(
+    foot: *mut FootClass,
+    start: i32,
+    target: i32,
+    path: *mut PathType,
+    search: i32,
+    olddir: i32,
+    threat: i32,
+    threat_stage: i32,
+    max_cells: i32,
+    threshold: i32,
+) -> i32 {
+    if foot.is_null() {
+        return 0;
+    }
+    FootClass::Follow_Edge(
+        foot,
+        start as i16,
+        target as i16,
+        path,
+        search as FacingType,
+        olddir as FacingType,
+        threat,
+        threat_stage,
+        max_cells,
+        threshold as MoveType,
+    ) as i32
 }
 /// # Safety
 /// `foot` is null or from `cnc_findpath_new_foot`; `path` valid or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_optimize_moves(foot: *mut FootClass, path: *mut PathType, threshold: i32) -> i32 {
-    if foot.is_null() { return 0; }
+pub unsafe extern "C" fn cnc_findpath_optimize_moves(
+    foot: *mut FootClass,
+    path: *mut PathType,
+    threshold: i32,
+) -> i32 {
+    if foot.is_null() {
+        return 0;
+    }
     FootClass::Optimize_Moves(foot, path, threshold as MoveType)
 }
 /// # Safety
 /// `foot` is null or from `cnc_findpath_new_foot`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_safety_point(foot: *mut FootClass, src: i32, dst: i32, start: i32, max: i32) -> i32 {
-    if foot.is_null() { return -1; }
+pub unsafe extern "C" fn cnc_findpath_safety_point(
+    foot: *mut FootClass,
+    src: i32,
+    dst: i32,
+    start: i32,
+    max: i32,
+) -> i32 {
+    if foot.is_null() {
+        return -1;
+    }
     FootClass::Safety_Point(foot, src as i16, dst as i16, start, max) as i32
 }
 /// # Safety
 /// `foot` is null or from `cnc_findpath_new_foot`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_passable_cell(foot: *mut FootClass, cell: i32, face: i32, threat: i32, threshold: i32) -> i32 {
-    if foot.is_null() { return 0; }
-    FootClass::Passable_Cell(foot, cell as i16, face as FacingType, threat, threshold as MoveType)
+pub unsafe extern "C" fn cnc_findpath_passable_cell(
+    foot: *mut FootClass,
+    cell: i32,
+    face: i32,
+    threat: i32,
+    threshold: i32,
+) -> i32 {
+    if foot.is_null() {
+        return 0;
+    }
+    FootClass::Passable_Cell(
+        foot,
+        cell as i16,
+        face as FacingType,
+        threat,
+        threshold as MoveType,
+    )
 }
 /// # Safety
 /// `foot` is null or from `cnc_findpath_new_foot`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_can_enter_cell(foot: *const FootClass, cell: i32, from: i32) -> i32 {
-    if foot.is_null() { return 0; }
+pub unsafe extern "C" fn cnc_findpath_can_enter_cell(
+    foot: *const FootClass,
+    cell: i32,
+    from: i32,
+) -> i32 {
+    if foot.is_null() {
+        return 0;
+    }
     FootClass::Can_Enter_Cell(foot, cell as i16, from as FacingType) as i32
 }

@@ -193,7 +193,10 @@ pub unsafe extern "C" fn cnc_link_copy(link: *const LinkClass) -> *mut LinkClass
 /// Both pointers must be live pointers from this crate; `list` is the node the
 /// new node is inserted after.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_link_add(link: *mut LinkClass, list: *mut LinkClass) -> *mut LinkClass {
+pub unsafe extern "C" fn cnc_link_add(
+    link: *mut LinkClass,
+    list: *mut LinkClass,
+) -> *mut LinkClass {
     if link.is_null() || list.is_null() {
         return std::ptr::null_mut();
     }
@@ -203,7 +206,10 @@ pub unsafe extern "C" fn cnc_link_add(link: *mut LinkClass, list: *mut LinkClass
 /// # Safety
 /// Both pointers must be live pointers from this crate.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_link_add_head(link: *mut LinkClass, list: *mut LinkClass) -> *mut LinkClass {
+pub unsafe extern "C" fn cnc_link_add_head(
+    link: *mut LinkClass,
+    list: *mut LinkClass,
+) -> *mut LinkClass {
     if link.is_null() || list.is_null() {
         return std::ptr::null_mut();
     }
@@ -213,7 +219,10 @@ pub unsafe extern "C" fn cnc_link_add_head(link: *mut LinkClass, list: *mut Link
 /// # Safety
 /// Both pointers must be live pointers from this crate.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_link_add_tail(link: *mut LinkClass, list: *mut LinkClass) -> *mut LinkClass {
+pub unsafe extern "C" fn cnc_link_add_tail(
+    link: *mut LinkClass,
+    list: *mut LinkClass,
+) -> *mut LinkClass {
     if link.is_null() || list.is_null() {
         return std::ptr::null_mut();
     }
@@ -282,7 +291,10 @@ pub unsafe extern "C" fn cnc_link_zap(link: *mut LinkClass) {
 /// # Safety
 /// `dst` and `src` must be live pointers from this crate.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_link_assign(dst: *mut LinkClass, src: *const LinkClass) -> *mut LinkClass {
+pub unsafe extern "C" fn cnc_link_assign(
+    dst: *mut LinkClass,
+    src: *const LinkClass,
+) -> *mut LinkClass {
     if dst.is_null() || src.is_null() {
         return std::ptr::null_mut();
     }

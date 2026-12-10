@@ -453,10 +453,7 @@ pub unsafe extern "C" fn cnc_pkstraw_source_remaining(handle: *const SourceStraw
 /// # Safety
 /// Both handles must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_pkstraw_attach_source(
-    handle: *mut PKStraw,
-    source: *mut SourceStraw,
-) {
+pub unsafe extern "C" fn cnc_pkstraw_attach_source(handle: *mut PKStraw, source: *mut SourceStraw) {
     if let (Some(s), Some(src)) = (handle.as_mut(), source.as_ref()) {
         // Both segments share the `Straw` prefix, so the link is made on the
         // base -- exactly what `Straw::Get_From` does.

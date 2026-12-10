@@ -42,11 +42,11 @@ mod generated {
 pub use generated::{
     AbstractClass, AircraftClass, AnimClass, AnimPoolClass, AnimType, AnimTypeClass, AnimTypeHeap,
     BuildingClass, BuildingTypeClass, CDTimerClass_FrameTimerClass_, CellClass, DisplayClass,
-    FacingClass, FrameTimerClass, GameEnum, HouseClass, HouseTypeClass, HousesType, InfantryClass,
-    InfantryTypeClass, LandType, LayerType, LogicStub, MapClass, ObjectClass, ObjectTypeClass,
-    OverlayTypeClass, RadarClass, RulesStub, SessionStub, SmudgeClass, SmudgeType, StageClass,
-    TechnoClass, TechnoTypeClass, UnitClass, VesselClass, VocType, WarheadType, WindowNumberType,
-    FacingType, MPHType, MarkType, MoveType, ResultType, RTTIType, SpeedType,
+    FacingClass, FacingType, FrameTimerClass, GameEnum, HouseClass, HouseTypeClass, HousesType,
+    InfantryClass, InfantryTypeClass, LandType, LayerType, LogicStub, MPHType, MapClass, MarkType,
+    MoveType, ObjectClass, ObjectTypeClass, OverlayTypeClass, RTTIType, RadarClass, ResultType,
+    RulesStub, SessionStub, SmudgeClass, SmudgeType, SpeedType, StageClass, TechnoClass,
+    TechnoTypeClass, UnitClass, VesselClass, VocType, WarheadType, WindowNumberType,
 };
 
 /// Shipped `TARGET`/`COORDINATE`/`CELL`/`DirType` spellings (the translator
@@ -71,32 +71,70 @@ pub const HOUSE_NONE: HousesType = generated::HousesType_HOUSE_NONE;
 // Process-wide state.
 // ---------------------------------------------------------------------------
 
-pub fn frame() -> i32 { unsafe { *generated::Frame_71_get() } }
-pub fn set_frame(frame: i32) { unsafe { *generated::Frame_71_get_mut() = frame } }
-pub fn game_active() -> bool { unsafe { *generated::GameActive_72_get() } }
-pub fn set_game_active(active: bool) { unsafe { *generated::GameActive_72_get_mut() = active } }
-pub fn scenario_init() -> i32 { unsafe { *generated::ScenarioInit_73_get() } }
-pub fn set_scenario_init(value: i32) { unsafe { *generated::ScenarioInit_73_get_mut() = value } }
-pub fn random_pick_calls() -> i32 { unsafe { *generated::RandomPickCalls_51_get() } }
+pub fn frame() -> i32 {
+    unsafe { *generated::Frame_71_get() }
+}
+pub fn set_frame(frame: i32) {
+    unsafe { *generated::Frame_71_get_mut() = frame }
+}
+pub fn game_active() -> bool {
+    unsafe { *generated::GameActive_72_get() }
+}
+pub fn set_game_active(active: bool) {
+    unsafe { *generated::GameActive_72_get_mut() = active }
+}
+pub fn scenario_init() -> i32 {
+    unsafe { *generated::ScenarioInit_73_get() }
+}
+pub fn set_scenario_init(value: i32) {
+    unsafe { *generated::ScenarioInit_73_get_mut() = value }
+}
+pub fn random_pick_calls() -> i32 {
+    unsafe { *generated::RandomPickCalls_51_get() }
+}
 
-pub fn anims() -> &'static mut AnimPoolClass { unsafe { generated::Anims_106_get_mut() } }
-pub fn map() -> &'static mut MapClass { unsafe { generated::Map_84_get_mut() } }
-pub fn logic() -> &'static mut LogicStub { unsafe { generated::Logic_85_get_mut() } }
+pub fn anims() -> &'static mut AnimPoolClass {
+    unsafe { generated::Anims_106_get_mut() }
+}
+pub fn map() -> &'static mut MapClass {
+    unsafe { generated::Map_84_get_mut() }
+}
+pub fn logic() -> &'static mut LogicStub {
+    unsafe { generated::Logic_85_get_mut() }
+}
 
 pub fn pool_id(ptr: *const AnimClass) -> i32 {
     unsafe { AnimPoolClass::ID(&*anims(), ptr) }
 }
-pub fn pool_allocate_calls() -> i32 { anims().AllocateCalls }
-pub fn pool_free_calls() -> i32 { anims().FreeCalls }
-pub fn pool_free_all_calls() -> i32 { anims().FreeAllCalls }
-pub fn anim_allocate_calls() -> i32 { anims().AllocateCalls }
-pub fn anim_free_calls() -> i32 { anims().FreeCalls }
-pub fn game_speed() -> i32 { unsafe { *generated::GameSpeed_113_get() } }
-pub fn set_game_speed(v: i32) { unsafe { *generated::GameSpeed_113_get_mut() = v } }
-pub fn is_theater_shape() -> bool { unsafe { *generated::IsTheaterShape_112_get() } }
+pub fn pool_allocate_calls() -> i32 {
+    anims().AllocateCalls
+}
+pub fn pool_free_calls() -> i32 {
+    anims().FreeCalls
+}
+pub fn pool_free_all_calls() -> i32 {
+    anims().FreeAllCalls
+}
+pub fn anim_allocate_calls() -> i32 {
+    anims().AllocateCalls
+}
+pub fn anim_free_calls() -> i32 {
+    anims().FreeCalls
+}
+pub fn game_speed() -> i32 {
+    unsafe { *generated::GameSpeed_113_get() }
+}
+pub fn set_game_speed(v: i32) {
+    unsafe { *generated::GameSpeed_113_get_mut() = v }
+}
+pub fn is_theater_shape() -> bool {
+    unsafe { *generated::IsTheaterShape_112_get() }
+}
 
 /// `AnimClass::Init` — free every anim slot.
-pub fn init() { unsafe { AnimClass::Init() } }
+pub fn init() {
+    unsafe { AnimClass::Init() }
+}
 
 pub fn set_rule(atom_damage: i32, drop_zone_radius: i32) {
     unsafe {
@@ -106,13 +144,19 @@ pub fn set_rule(atom_damage: i32, drop_zone_radius: i32) {
     }
 }
 
-pub fn session_type() -> i32 { unsafe { *generated::Session_75_get() }.Type as i32 }
+pub fn session_type() -> i32 {
+    unsafe { *generated::Session_75_get() }.Type as i32
+}
 pub fn set_session_type(t: i32) {
     unsafe { (*generated::Session_75_get_mut()).Type = std::mem::transmute(t as u32) }
 }
 
-pub fn player_ptr() -> *mut HouseClass { unsafe { *generated::PlayerPtr_76_get() } }
-pub fn set_player_ptr(h: *mut HouseClass) { unsafe { *generated::PlayerPtr_76_get_mut() = h } }
+pub fn player_ptr() -> *mut HouseClass {
+    unsafe { *generated::PlayerPtr_76_get() }
+}
+pub fn set_player_ptr(h: *mut HouseClass) {
+    unsafe { *generated::PlayerPtr_76_get_mut() = h }
+}
 
 pub fn register_object(obj: *mut ObjectClass) {
     unsafe { generated::Stub_RegisterObject_151(obj) }
@@ -120,7 +164,9 @@ pub fn register_object(obj: *mut ObjectClass) {
 pub fn unregister_object(obj: *mut ObjectClass) {
     unsafe { generated::Stub_UnregisterObject_152(obj) }
 }
-pub fn reset_registry() { unsafe { generated::Stub_ResetRegistry_153() } }
+pub fn reset_registry() {
+    unsafe { generated::Stub_ResetRegistry_153() }
+}
 
 pub fn set_explosion_victim(victim: *mut std::ffi::c_void) {
     unsafe { generated::BulletStub_SetExplosionVictim_161(victim) }
@@ -133,7 +179,12 @@ pub fn set_combat_anim(anim: i32) {
 // Fixture recorders.
 // ---------------------------------------------------------------------------
 
-pub fn make_house(is_human: bool, is_gps: bool, is_visionary: bool, house_type: HousesType) -> *mut HouseClass {
+pub fn make_house(
+    is_human: bool,
+    is_gps: bool,
+    is_visionary: bool,
+    house_type: HousesType,
+) -> *mut HouseClass {
     unsafe {
         let ty = Box::leak(Box::new(std::mem::zeroed::<HouseTypeClass>()));
         HouseTypeClass::construct_1(ty, house_type);
@@ -158,7 +209,11 @@ pub unsafe fn free_house(h: *mut HouseClass) {
 }
 
 /// A techno type fixture (Class_Of target): image data + sentient/footprint.
-pub fn make_techno_type(image_data: usize, is_sentient: bool, is_footprint: bool) -> *mut TechnoTypeClass {
+pub fn make_techno_type(
+    image_data: usize,
+    is_sentient: bool,
+    is_footprint: bool,
+) -> *mut TechnoTypeClass {
     unsafe {
         let t = Box::leak(Box::new(std::mem::zeroed::<TechnoTypeClass>()));
         TechnoTypeClass::construct_1(t, std::ptr::null());
@@ -177,7 +232,15 @@ pub unsafe fn free_techno_type(t: *mut TechnoTypeClass) {
     }
 }
 
-fn base_object_init(obj: *mut ObjectClass, rtti: RTTIType, id: i32, coord: COORDINATE, height: i32, strength: i16, active: bool) {
+fn base_object_init(
+    obj: *mut ObjectClass,
+    rtti: RTTIType,
+    id: i32,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+    active: bool,
+) {
     unsafe {
         (*obj).RTTI = rtti;
         (*obj).ID = id;
@@ -190,13 +253,29 @@ fn base_object_init(obj: *mut ObjectClass, rtti: RTTIType, id: i32, coord: COORD
 }
 
 /// A plain techno fixture of the given RTTI (UNIT by default fields).
-pub fn make_techno(rtti: RTTIType, id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: COORDINATE, height: i32, strength: i16) -> *mut TechnoClass {
+pub fn make_techno(
+    rtti: RTTIType,
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+) -> *mut TechnoClass {
     unsafe {
         let o = Box::leak(Box::new(TechnoClass::default()));
         TechnoClass::construct_2(o, rtti, id);
         (*o).House = house;
         (*o).Type = ty;
-        base_object_init(o as *mut TechnoClass as *mut ObjectClass, rtti, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut TechnoClass as *mut ObjectClass,
+            rtti,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -228,7 +307,16 @@ pub unsafe fn free_infantry_type(t: *mut InfantryTypeClass) {
 }
 
 /// A dog-fixture-capable infantry: construct_1 chain, then fixture fields.
-pub fn make_infantry(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, inf_type: *mut InfantryTypeClass, coord: COORDINATE, height: i32, strength: i16, facing: DirType) -> *mut InfantryClass {
+pub fn make_infantry(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    inf_type: *mut InfantryTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+    facing: DirType,
+) -> *mut InfantryClass {
     unsafe {
         let o = Box::leak(Box::new(std::mem::zeroed::<InfantryClass>()));
         InfantryClass::construct_1(o, std::ptr::null());
@@ -236,7 +324,15 @@ pub fn make_infantry(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, 
         (*o).Type = ty;
         (*o).Class = inf_type;
         FacingClass::construct_1(&raw mut (*o).PrimaryFacing, facing);
-        base_object_init(o as *mut InfantryClass as *mut ObjectClass, RTTIType_RTTI_INFANTRY_CONST, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut InfantryClass as *mut ObjectClass,
+            RTTIType_RTTI_INFANTRY_CONST,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -253,14 +349,30 @@ pub unsafe fn free_infantry(o: *mut InfantryClass) {
 pub const RTTIType_RTTI_INFANTRY_CONST: RTTIType = generated::RTTIType_RTTI_INFANTRY;
 
 /// An aircraft fixture with a fixture layer answer.
-pub fn make_aircraft(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: COORDINATE, height: i32, strength: i16, layer: LayerType) -> *mut AircraftClass {
+pub fn make_aircraft(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+    layer: LayerType,
+) -> *mut AircraftClass {
     unsafe {
         let o = Box::leak(Box::new(std::mem::zeroed::<AircraftClass>()));
         AircraftClass::construct_1(o, std::ptr::null());
         (*o).House = house;
         (*o).Type = ty;
         (*o).LayerResult = layer;
-        base_object_init(o as *mut AircraftClass as *mut ObjectClass, generated::RTTIType_RTTI_AIRCRAFT, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut AircraftClass as *mut ObjectClass,
+            generated::RTTIType_RTTI_AIRCRAFT,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -274,13 +386,28 @@ pub unsafe fn free_aircraft(o: *mut AircraftClass) {
 }
 
 /// A vessel fixture.
-pub fn make_vessel(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: COORDINATE, height: i32, strength: i16) -> *mut VesselClass {
+pub fn make_vessel(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+) -> *mut VesselClass {
     unsafe {
         let o = Box::leak(Box::new(std::mem::zeroed::<VesselClass>()));
         VesselClass::construct_1(o, std::ptr::null());
         (*o).House = house;
         (*o).Type = ty;
-        base_object_init(o as *mut VesselClass as *mut ObjectClass, generated::RTTIType_RTTI_VESSEL, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut VesselClass as *mut ObjectClass,
+            generated::RTTIType_RTTI_VESSEL,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -294,7 +421,15 @@ pub unsafe fn free_vessel(o: *mut VesselClass) {
 }
 
 /// A building fixture (StructId + Width/Height type).
-pub fn make_building(id: i32, house: *mut HouseClass, struct_id: i32, width: i32, height: i32, coord: COORDINATE, strength: i16) -> *mut BuildingClass {
+pub fn make_building(
+    id: i32,
+    house: *mut HouseClass,
+    struct_id: i32,
+    width: i32,
+    height: i32,
+    coord: COORDINATE,
+    strength: i16,
+) -> *mut BuildingClass {
     unsafe {
         let bty = Box::leak(Box::new(std::mem::zeroed::<BuildingTypeClass>()));
         (*bty).WidthVal = width;
@@ -306,7 +441,15 @@ pub fn make_building(id: i32, house: *mut HouseClass, struct_id: i32, width: i32
         (*o).StructId = struct_id;
         // Techno Type points at the building type's TechnoTypeClass prefix.
         (*o).Type = bty as *mut BuildingTypeClass as *mut TechnoTypeClass;
-        base_object_init(o as *mut BuildingClass as *mut ObjectClass, generated::RTTIType_RTTI_BUILDING, id, coord, 0, strength, true);
+        base_object_init(
+            o as *mut BuildingClass as *mut ObjectClass,
+            generated::RTTIType_RTTI_BUILDING,
+            id,
+            coord,
+            0,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -335,7 +478,9 @@ pub fn anim_type_slot(anim: i32) -> *mut AnimTypeClass {
 /// Field 3 writes the fixed-point Damage raw bits.
 pub fn anim_type_set_field(slot: *mut AnimTypeClass, field: i32, value: i64) {
     unsafe {
-        if slot.is_null() { return; }
+        if slot.is_null() {
+            return;
+        }
         let v = value as u32;
         match field {
             0 => (*slot).Type = std::mem::transmute(value as i8),
@@ -372,7 +517,9 @@ pub fn anim_type_set_field(slot: *mut AnimTypeClass, field: i32, value: i64) {
 
 pub fn anim_type_get_field(slot: *const AnimTypeClass, field: i32) -> i64 {
     unsafe {
-        if slot.is_null() { return -777; }
+        if slot.is_null() {
+            return -777;
+        }
         match field {
             0 => (*slot).Type as i64,
             1 => (*slot).Size as i64,
@@ -407,15 +554,32 @@ pub fn anim_type_get_field(slot: *const AnimTypeClass, field: i32) -> i64 {
 }
 
 pub fn anim_type_set_image(slot: *mut AnimTypeClass, image: usize) {
-    unsafe { if !slot.is_null() { (*slot).ImageData = image as *const std::ffi::c_void; } }
+    unsafe {
+        if !slot.is_null() {
+            (*slot).ImageData = image as *const std::ffi::c_void;
+        }
+    }
 }
 
 pub fn anim_type_set_ininame(slot: *mut AnimTypeClass, name: *const std::ffi::c_char) {
-    unsafe { if !slot.is_null() { (*slot).IniName = name; } }
+    unsafe {
+        if !slot.is_null() {
+            (*slot).IniName = name;
+        }
+    }
 }
 
 /// Map cell fixture setter (both Land and OverrideLand, shipped spellings).
-pub fn cell_set(cell: i32, overlay: i32, land: i32, override_land: i32, visible: bool, bridge: bool, building: bool, techno: *mut TechnoClass) {
+pub fn cell_set(
+    cell: i32,
+    overlay: i32,
+    land: i32,
+    override_land: i32,
+    visible: bool,
+    bridge: bool,
+    building: bool,
+    techno: *mut TechnoClass,
+) {
     unsafe {
         let c = &mut generated::StubMapCells_79_get_mut()[(cell as usize) & 0x3FFF];
         c.Overlay = std::mem::transmute(overlay as i8);
@@ -474,8 +638,12 @@ impl Anim {
         }
     }
 
-    pub fn as_ptr(&self) -> *mut AnimClass { self.ptr }
-    pub fn is_null(&self) -> bool { self.ptr.is_null() }
+    pub fn as_ptr(&self) -> *mut AnimClass {
+        self.ptr
+    }
+    pub fn is_null(&self) -> bool {
+        self.ptr.is_null()
+    }
 
     /// Guarded free mirroring the harness: destroy+free only while active
     /// (AI self-delete already freed the slot).
@@ -489,73 +657,197 @@ impl Anim {
         }
     }
 
-    pub fn ai(&mut self) { unsafe { AnimClass::AI(&mut *self.ptr) } }
-    pub fn mark(&mut self, mark: MarkType) -> bool { unsafe { AnimClass::Mark(&mut *self.ptr, mark) } }
-    pub fn draw_it(&self, x: i32, y: i32, window: WindowNumberType) { unsafe { AnimClass::Draw_It(&*self.ptr, x, y, window) } }
-    pub fn render(&self, forced: bool) -> bool { unsafe { AnimClass::Render(self.ptr, forced) } }
-    pub fn detach(&mut self, target: TARGET, all: bool) { unsafe { AnimClass::Detach(&mut *self.ptr, target, all) } }
-    pub fn attach_to(&mut self, obj: *mut ObjectClass) { unsafe { AnimClass::Attach_To(self.ptr, obj) } }
-    pub fn sort_above(&mut self, target: TARGET) { unsafe { AnimClass::Sort_Above(self.ptr, target) } }
-    pub fn set_owner(&mut self, owner: HousesType) { unsafe { AnimClass::Set_Owner(&mut *self.ptr, owner) } }
-    pub fn set_visible_flags(&mut self, flags: u32) { unsafe { AnimClass::Set_Visible_Flags(self.ptr, flags) } }
-    pub fn get_visible_flags(&self) -> u32 { unsafe { AnimClass::Get_Visible_Flags(self.ptr.cast_const()) } }
-    pub fn make_invisible(&mut self) { unsafe { AnimClass::Make_Invisible(self.ptr) } }
-    pub fn make_visible(&mut self) { unsafe { AnimClass::Make_Visible(self.ptr) } }
-    pub fn kill_at(&mut self, kill_time: u64) { unsafe { AnimClass::Kill_At(self.ptr, kill_time) } }
-    pub fn sort_y(&self) -> COORDINATE { unsafe { AnimClass::Sort_Y(&*self.ptr) } }
-    pub fn center_coord(&self) -> COORDINATE { unsafe { AnimClass::Center_Coord(&*self.ptr) } }
-    pub fn in_which_layer(&self) -> LayerType { unsafe { AnimClass::In_Which_Layer(&*self.ptr) } }
-    pub fn occupy_list(&self, a0: bool) -> *const i16 { unsafe { AnimClass::Occupy_List(&*self.ptr, a0) } }
-    pub fn overlap_list(&self) -> *const i16 { unsafe { AnimClass::Overlap_List(&*self.ptr) } }
-    pub fn start(&mut self) { unsafe { AnimClass::Start(self.ptr) } }
-    pub fn middle(&mut self) { unsafe { AnimClass::Middle(self.ptr) } }
-    pub fn chain(&mut self) { unsafe { AnimClass::Chain(self.ptr) } }
+    pub fn ai(&mut self) {
+        unsafe { AnimClass::AI(&mut *self.ptr) }
+    }
+    pub fn mark(&mut self, mark: MarkType) -> bool {
+        unsafe { AnimClass::Mark(&mut *self.ptr, mark) }
+    }
+    pub fn draw_it(&self, x: i32, y: i32, window: WindowNumberType) {
+        unsafe { AnimClass::Draw_It(&*self.ptr, x, y, window) }
+    }
+    pub fn render(&self, forced: bool) -> bool {
+        unsafe { AnimClass::Render(self.ptr, forced) }
+    }
+    pub fn detach(&mut self, target: TARGET, all: bool) {
+        unsafe { AnimClass::Detach(&mut *self.ptr, target, all) }
+    }
+    pub fn attach_to(&mut self, obj: *mut ObjectClass) {
+        unsafe { AnimClass::Attach_To(self.ptr, obj) }
+    }
+    pub fn sort_above(&mut self, target: TARGET) {
+        unsafe { AnimClass::Sort_Above(self.ptr, target) }
+    }
+    pub fn set_owner(&mut self, owner: HousesType) {
+        unsafe { AnimClass::Set_Owner(&mut *self.ptr, owner) }
+    }
+    pub fn set_visible_flags(&mut self, flags: u32) {
+        unsafe { AnimClass::Set_Visible_Flags(self.ptr, flags) }
+    }
+    pub fn get_visible_flags(&self) -> u32 {
+        unsafe { AnimClass::Get_Visible_Flags(self.ptr.cast_const()) }
+    }
+    pub fn make_invisible(&mut self) {
+        unsafe { AnimClass::Make_Invisible(self.ptr) }
+    }
+    pub fn make_visible(&mut self) {
+        unsafe { AnimClass::Make_Visible(self.ptr) }
+    }
+    pub fn kill_at(&mut self, kill_time: u64) {
+        unsafe { AnimClass::Kill_At(self.ptr, kill_time) }
+    }
+    pub fn sort_y(&self) -> COORDINATE {
+        unsafe { AnimClass::Sort_Y(&*self.ptr) }
+    }
+    pub fn center_coord(&self) -> COORDINATE {
+        unsafe { AnimClass::Center_Coord(&*self.ptr) }
+    }
+    pub fn in_which_layer(&self) -> LayerType {
+        unsafe { AnimClass::In_Which_Layer(&*self.ptr) }
+    }
+    pub fn occupy_list(&self, a0: bool) -> *const i16 {
+        unsafe { AnimClass::Occupy_List(&*self.ptr, a0) }
+    }
+    pub fn overlap_list(&self) -> *const i16 {
+        unsafe { AnimClass::Overlap_List(&*self.ptr) }
+    }
+    pub fn start(&mut self) {
+        unsafe { AnimClass::Start(self.ptr) }
+    }
+    pub fn middle(&mut self) {
+        unsafe { AnimClass::Middle(self.ptr) }
+    }
+    pub fn chain(&mut self) {
+        unsafe { AnimClass::Chain(self.ptr) }
+    }
 
-    pub fn coord(&self) -> COORDINATE { unsafe { (*self.ptr).Coord } }
-    pub fn set_coord(&mut self, coord: COORDINATE) { unsafe { (*self.ptr).Coord = coord } }
-    pub fn height(&self) -> i32 { unsafe { (*self.ptr).Height } }
-    pub fn set_height(&mut self, height: i32) { unsafe { (*self.ptr).Height = height } }
-    pub fn is_active(&self) -> bool { unsafe { (*self.ptr).IsActive != 0 } }
-    pub fn set_active(&mut self, active: bool) { unsafe { (*self.ptr).IsActive = active as u32 } }
-    pub fn rtti(&self) -> RTTIType { unsafe { (*self.ptr).RTTI } }
-    pub fn id(&self) -> i32 { unsafe { (*self.ptr).ID } }
-    pub fn xobject(&self) -> TARGET { unsafe { (*self.ptr).xObject } }
-    pub fn set_xobject(&mut self, v: TARGET) { unsafe { (*self.ptr).xObject = v } }
-    pub fn sort_target(&self) -> TARGET { unsafe { (*self.ptr).SortTarget } }
-    pub fn owner_house(&self) -> HousesType { unsafe { (*self.ptr).OwnerHouse } }
-    pub fn set_owner_house(&mut self, v: HousesType) { unsafe { (*self.ptr).OwnerHouse = v } }
-    pub fn loops(&self) -> i8 { unsafe { (*self.ptr).Loops } }
-    pub fn set_loops(&mut self, v: i8) { unsafe { (*self.ptr).Loops = v } }
-    pub fn is_to_delete(&self) -> bool { unsafe { (*self.ptr).IsToDelete != 0 } }
-    pub fn is_brand_new(&self) -> bool { unsafe { (*self.ptr).IsBrandNew != 0 } }
-    pub fn is_invisible(&self) -> bool { unsafe { (*self.ptr).IsInvisible != 0 } }
-    pub fn visible_flags(&self) -> u32 { unsafe { (*self.ptr).VisibleFlags } }
-    pub fn set_visible_flags_raw(&mut self, v: u32) { unsafe { (*self.ptr).VisibleFlags = v } }
-    pub fn delay(&self) -> i32 { unsafe { (*self.ptr).Delay } }
-    pub fn set_delay(&mut self, v: i32) { unsafe { (*self.ptr).Delay = v } }
-    pub fn accum_raw(&self) -> u32 { unsafe { (*self.ptr).Accum.Raw } }
-    pub fn set_accum_raw(&mut self, v: u32) { unsafe { (*self.ptr).Accum.Raw = v } }
-    pub fn attach_layer(&self) -> LayerType { unsafe { (*self.ptr).AttachLayer } }
-    pub fn virtual_anim_target(&self) -> TARGET { unsafe { (*self.ptr).VirtualAnimTarget } }
-    pub fn set_virtual_anim_target(&mut self, v: TARGET) { unsafe { (*self.ptr).VirtualAnimTarget = v } }
-    pub fn kill_time(&self) -> u64 { unsafe { (*self.ptr).KillTime } }
-    pub fn stage(&self) -> i32 { unsafe { (*self.ptr).Stage.Stage as i32 } }
-    pub fn rate(&self) -> i32 { unsafe { (*self.ptr).Stage.Rate } }
-    pub fn stage_timer(&self) -> u64 { unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*self.ptr).Stage.Timer) } }
-    pub fn set_stage(&mut self, v: i32) { unsafe { (*self.ptr).Stage.Stage = v as u32 } }
-    pub fn set_rate(&mut self, v: i32) { unsafe { StageClass::Set_Rate(&raw mut (*self.ptr).Stage, v) } }
-    pub fn is_down(&self) -> bool { unsafe { (*self.ptr).IsDown != 0 } }
-    pub fn set_is_down(&mut self, v: bool) { unsafe { (*self.ptr).IsDown = v as u32 } }
-    pub fn is_in_limbo(&self) -> bool { unsafe { (*self.ptr).IsInLimbo != 0 } }
-    pub fn set_is_in_limbo(&mut self, v: bool) { unsafe { (*self.ptr).IsInLimbo = v as u32 } }
-    pub fn is_to_display(&self) -> bool { unsafe { (*self.ptr).IsToDisplay != 0 } }
-    pub fn anim_type(&self) -> AnimType { unsafe { AnimClass::to_AnimType(self.ptr.cast_const()) } }
-    pub fn class_is_valid(&self) -> bool { unsafe { (*self.ptr).Class.Ptr != std::ptr::null_mut() } }
+    pub fn coord(&self) -> COORDINATE {
+        unsafe { (*self.ptr).Coord }
+    }
+    pub fn set_coord(&mut self, coord: COORDINATE) {
+        unsafe { (*self.ptr).Coord = coord }
+    }
+    pub fn height(&self) -> i32 {
+        unsafe { (*self.ptr).Height }
+    }
+    pub fn set_height(&mut self, height: i32) {
+        unsafe { (*self.ptr).Height = height }
+    }
+    pub fn is_active(&self) -> bool {
+        unsafe { (*self.ptr).IsActive != 0 }
+    }
+    pub fn set_active(&mut self, active: bool) {
+        unsafe { (*self.ptr).IsActive = active as u32 }
+    }
+    pub fn rtti(&self) -> RTTIType {
+        unsafe { (*self.ptr).RTTI }
+    }
+    pub fn id(&self) -> i32 {
+        unsafe { (*self.ptr).ID }
+    }
+    pub fn xobject(&self) -> TARGET {
+        unsafe { (*self.ptr).xObject }
+    }
+    pub fn set_xobject(&mut self, v: TARGET) {
+        unsafe { (*self.ptr).xObject = v }
+    }
+    pub fn sort_target(&self) -> TARGET {
+        unsafe { (*self.ptr).SortTarget }
+    }
+    pub fn owner_house(&self) -> HousesType {
+        unsafe { (*self.ptr).OwnerHouse }
+    }
+    pub fn set_owner_house(&mut self, v: HousesType) {
+        unsafe { (*self.ptr).OwnerHouse = v }
+    }
+    pub fn loops(&self) -> i8 {
+        unsafe { (*self.ptr).Loops }
+    }
+    pub fn set_loops(&mut self, v: i8) {
+        unsafe { (*self.ptr).Loops = v }
+    }
+    pub fn is_to_delete(&self) -> bool {
+        unsafe { (*self.ptr).IsToDelete != 0 }
+    }
+    pub fn is_brand_new(&self) -> bool {
+        unsafe { (*self.ptr).IsBrandNew != 0 }
+    }
+    pub fn is_invisible(&self) -> bool {
+        unsafe { (*self.ptr).IsInvisible != 0 }
+    }
+    pub fn visible_flags(&self) -> u32 {
+        unsafe { (*self.ptr).VisibleFlags }
+    }
+    pub fn set_visible_flags_raw(&mut self, v: u32) {
+        unsafe { (*self.ptr).VisibleFlags = v }
+    }
+    pub fn delay(&self) -> i32 {
+        unsafe { (*self.ptr).Delay }
+    }
+    pub fn set_delay(&mut self, v: i32) {
+        unsafe { (*self.ptr).Delay = v }
+    }
+    pub fn accum_raw(&self) -> u32 {
+        unsafe { (*self.ptr).Accum.Raw }
+    }
+    pub fn set_accum_raw(&mut self, v: u32) {
+        unsafe { (*self.ptr).Accum.Raw = v }
+    }
+    pub fn attach_layer(&self) -> LayerType {
+        unsafe { (*self.ptr).AttachLayer }
+    }
+    pub fn virtual_anim_target(&self) -> TARGET {
+        unsafe { (*self.ptr).VirtualAnimTarget }
+    }
+    pub fn set_virtual_anim_target(&mut self, v: TARGET) {
+        unsafe { (*self.ptr).VirtualAnimTarget = v }
+    }
+    pub fn kill_time(&self) -> u64 {
+        unsafe { (*self.ptr).KillTime }
+    }
+    pub fn stage(&self) -> i32 {
+        unsafe { (*self.ptr).Stage.Stage as i32 }
+    }
+    pub fn rate(&self) -> i32 {
+        unsafe { (*self.ptr).Stage.Rate }
+    }
+    pub fn stage_timer(&self) -> u64 {
+        unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*self.ptr).Stage.Timer) }
+    }
+    pub fn set_stage(&mut self, v: i32) {
+        unsafe { (*self.ptr).Stage.Stage = v as u32 }
+    }
+    pub fn set_rate(&mut self, v: i32) {
+        unsafe { StageClass::Set_Rate(&raw mut (*self.ptr).Stage, v) }
+    }
+    pub fn is_down(&self) -> bool {
+        unsafe { (*self.ptr).IsDown != 0 }
+    }
+    pub fn set_is_down(&mut self, v: bool) {
+        unsafe { (*self.ptr).IsDown = v as u32 }
+    }
+    pub fn is_in_limbo(&self) -> bool {
+        unsafe { (*self.ptr).IsInLimbo != 0 }
+    }
+    pub fn set_is_in_limbo(&mut self, v: bool) {
+        unsafe { (*self.ptr).IsInLimbo = v as u32 }
+    }
+    pub fn is_to_display(&self) -> bool {
+        unsafe { (*self.ptr).IsToDisplay != 0 }
+    }
+    pub fn anim_type(&self) -> AnimType {
+        unsafe { AnimClass::to_AnimType(self.ptr.cast_const()) }
+    }
+    pub fn class_is_valid(&self) -> bool {
+        unsafe { (*self.ptr).Class.Ptr != std::ptr::null_mut() }
+    }
     pub fn image_data(&self) -> usize {
         unsafe { ObjectClass::Get_Image_Data(self.ptr as *const ObjectClass) as usize }
     }
     pub fn set_image_data(&mut self, image: usize) {
-        unsafe { (*self.ptr).StubTypeObj.ImageData = image as *const std::ffi::c_void; }
+        unsafe {
+            (*self.ptr).StubTypeObj.ImageData = image as *const std::ffi::c_void;
+        }
     }
 }
 
@@ -576,8 +868,18 @@ impl Default for Anim {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_make(animnum: i32, coord: u32, timedelay: i32, loop_: i32) -> *mut AnimClass {
-    let a = Anim::new(std::mem::transmute(animnum as i8), coord, timedelay as u8, loop_ as i8);
+pub unsafe extern "C" fn cnc_anim_make(
+    animnum: i32,
+    coord: u32,
+    timedelay: i32,
+    loop_: i32,
+) -> *mut AnimClass {
+    let a = Anim::new(
+        std::mem::transmute(animnum as i8),
+        coord,
+        timedelay as u8,
+        loop_ as i8,
+    );
     let p = a.as_ptr();
     std::mem::forget(a);
     p
@@ -594,7 +896,9 @@ pub unsafe extern "C" fn cnc_anim_free(f: *mut AnimClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_init() { init() }
+pub unsafe extern "C" fn cnc_anim_init() {
+    init()
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_ai(f: *mut AnimClass) {
@@ -702,85 +1006,165 @@ pub unsafe extern "C" fn cnc_anim_chain(f: *mut AnimClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_coord(f: *const AnimClass) -> u32 { unsafe { (*f).Coord } }
+pub unsafe extern "C" fn cnc_anim_coord(f: *const AnimClass) -> u32 {
+    unsafe { (*f).Coord }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_coord(f: *mut AnimClass, v: u32) { unsafe { (*f).Coord = v } }
+pub unsafe extern "C" fn cnc_anim_set_coord(f: *mut AnimClass, v: u32) {
+    unsafe { (*f).Coord = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_height(f: *const AnimClass) -> i32 { unsafe { (*f).Height } }
+pub unsafe extern "C" fn cnc_anim_height(f: *const AnimClass) -> i32 {
+    unsafe { (*f).Height }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_height(f: *mut AnimClass, v: i32) { unsafe { (*f).Height = v } }
+pub unsafe extern "C" fn cnc_anim_set_height(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).Height = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_active(f: *const AnimClass) -> i32 { unsafe { ((*f).IsActive != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_is_active(f: *const AnimClass) -> i32 {
+    unsafe { ((*f).IsActive != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_active(f: *mut AnimClass, v: i32) { unsafe { (*f).IsActive = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_anim_set_active(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).IsActive = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_rtti(f: *const AnimClass) -> i32 { unsafe { (*f).RTTI as i32 } }
+pub unsafe extern "C" fn cnc_anim_rtti(f: *const AnimClass) -> i32 {
+    unsafe { (*f).RTTI as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_id(f: *const AnimClass) -> i32 { unsafe { (*f).ID } }
+pub unsafe extern "C" fn cnc_anim_id(f: *const AnimClass) -> i32 {
+    unsafe { (*f).ID }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_xobject(f: *const AnimClass) -> i32 { unsafe { (*f).xObject } }
+pub unsafe extern "C" fn cnc_anim_xobject(f: *const AnimClass) -> i32 {
+    unsafe { (*f).xObject }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_xobject(f: *mut AnimClass, v: i32) { unsafe { (*f).xObject = v } }
+pub unsafe extern "C" fn cnc_anim_set_xobject(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).xObject = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_sort_target(f: *const AnimClass) -> i32 { unsafe { (*f).SortTarget } }
+pub unsafe extern "C" fn cnc_anim_sort_target(f: *const AnimClass) -> i32 {
+    unsafe { (*f).SortTarget }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_owner_house(f: *const AnimClass) -> i32 { unsafe { (*f).OwnerHouse as i32 } }
+pub unsafe extern "C" fn cnc_anim_owner_house(f: *const AnimClass) -> i32 {
+    unsafe { (*f).OwnerHouse as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_owner_house(f: *mut AnimClass, v: i32) { unsafe { (*f).OwnerHouse = std::mem::transmute(v as i8) } }
+pub unsafe extern "C" fn cnc_anim_set_owner_house(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).OwnerHouse = std::mem::transmute(v as i8) }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_loops(f: *const AnimClass) -> i32 { unsafe { (*f).Loops as i32 } }
+pub unsafe extern "C" fn cnc_anim_loops(f: *const AnimClass) -> i32 {
+    unsafe { (*f).Loops as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_loops(f: *mut AnimClass, v: i32) { unsafe { (*f).Loops = v as i8 } }
+pub unsafe extern "C" fn cnc_anim_set_loops(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).Loops = v as i8 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_to_delete(f: *const AnimClass) -> i32 { unsafe { (((*f).IsToDelete) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_is_to_delete(f: *const AnimClass) -> i32 {
+    unsafe { (((*f).IsToDelete) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_is_to_delete(f: *mut AnimClass, v: i32) { unsafe { (*f).IsToDelete = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_anim_set_is_to_delete(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).IsToDelete = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_brand_new(f: *const AnimClass) -> i32 { unsafe { (((*f).IsBrandNew) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_is_brand_new(f: *const AnimClass) -> i32 {
+    unsafe { (((*f).IsBrandNew) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_invisible(f: *const AnimClass) -> i32 { unsafe { (((*f).IsInvisible) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_is_invisible(f: *const AnimClass) -> i32 {
+    unsafe { (((*f).IsInvisible) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_visible_flags(f: *const AnimClass) -> u32 { unsafe { (*f).VisibleFlags } }
+pub unsafe extern "C" fn cnc_anim_visible_flags(f: *const AnimClass) -> u32 {
+    unsafe { (*f).VisibleFlags }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_visible_flags_raw(f: *mut AnimClass, v: u32) { unsafe { (*f).VisibleFlags = v } }
+pub unsafe extern "C" fn cnc_anim_set_visible_flags_raw(f: *mut AnimClass, v: u32) {
+    unsafe { (*f).VisibleFlags = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_delay(f: *const AnimClass) -> i32 { unsafe { (*f).Delay } }
+pub unsafe extern "C" fn cnc_anim_delay(f: *const AnimClass) -> i32 {
+    unsafe { (*f).Delay }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_delay(f: *mut AnimClass, v: i32) { unsafe { (*f).Delay = v } }
+pub unsafe extern "C" fn cnc_anim_set_delay(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).Delay = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_accum_raw(f: *const AnimClass) -> u32 { unsafe { (*f).Accum.Raw } }
+pub unsafe extern "C" fn cnc_anim_accum_raw(f: *const AnimClass) -> u32 {
+    unsafe { (*f).Accum.Raw }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_accum_raw(f: *mut AnimClass, v: u32) { unsafe { (*f).Accum.Raw = v } }
+pub unsafe extern "C" fn cnc_anim_set_accum_raw(f: *mut AnimClass, v: u32) {
+    unsafe { (*f).Accum.Raw = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_attach_layer(f: *const AnimClass) -> i32 { unsafe { (*f).AttachLayer as i32 } }
+pub unsafe extern "C" fn cnc_anim_attach_layer(f: *const AnimClass) -> i32 {
+    unsafe { (*f).AttachLayer as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_virtual_anim_target(f: *const AnimClass) -> i32 { unsafe { (*f).VirtualAnimTarget } }
+pub unsafe extern "C" fn cnc_anim_virtual_anim_target(f: *const AnimClass) -> i32 {
+    unsafe { (*f).VirtualAnimTarget }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_virtual_anim_target(f: *mut AnimClass, v: i32) { unsafe { (*f).VirtualAnimTarget = v } }
+pub unsafe extern "C" fn cnc_anim_set_virtual_anim_target(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).VirtualAnimTarget = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_kill_time(f: *const AnimClass) -> u64 { unsafe { (*f).KillTime } }
+pub unsafe extern "C" fn cnc_anim_kill_time(f: *const AnimClass) -> u64 {
+    unsafe { (*f).KillTime }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_stage(f: *const AnimClass) -> i32 { unsafe { (*f).Stage.Stage as i32 } }
+pub unsafe extern "C" fn cnc_anim_stage(f: *const AnimClass) -> i32 {
+    unsafe { (*f).Stage.Stage as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_stage(f: *mut AnimClass, v: i32) { unsafe { (*f).Stage.Stage = v as u32 } }
+pub unsafe extern "C" fn cnc_anim_set_stage(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).Stage.Stage = v as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_rate(f: *const AnimClass) -> i32 { unsafe { (*f).Stage.Rate } }
+pub unsafe extern "C" fn cnc_anim_rate(f: *const AnimClass) -> i32 {
+    unsafe { (*f).Stage.Rate }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_rate(f: *mut AnimClass, v: i32) { unsafe { StageClass::Set_Rate(&raw mut (*f).Stage, v) } }
+pub unsafe extern "C" fn cnc_anim_set_rate(f: *mut AnimClass, v: i32) {
+    unsafe { StageClass::Set_Rate(&raw mut (*f).Stage, v) }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_stage_timer(f: *const AnimClass) -> u64 { unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*f).Stage.Timer) } }
+pub unsafe extern "C" fn cnc_anim_stage_timer(f: *const AnimClass) -> u64 {
+    unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*f).Stage.Timer) }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_down(f: *const AnimClass) -> i32 { unsafe { (((*f).IsDown) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_is_down(f: *const AnimClass) -> i32 {
+    unsafe { (((*f).IsDown) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_is_down(f: *mut AnimClass, v: i32) { unsafe { (*f).IsDown = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_anim_set_is_down(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).IsDown = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_in_limbo(f: *const AnimClass) -> i32 { unsafe { (((*f).IsInLimbo) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_is_in_limbo(f: *const AnimClass) -> i32 {
+    unsafe { (((*f).IsInLimbo) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_is_in_limbo(f: *mut AnimClass, v: i32) { unsafe { (*f).IsInLimbo = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_anim_set_is_in_limbo(f: *mut AnimClass, v: i32) {
+    unsafe { (*f).IsInLimbo = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_to_display(f: *const AnimClass) -> i32 { unsafe { (((*f).IsToDisplay) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_is_to_display(f: *const AnimClass) -> i32 {
+    unsafe { (((*f).IsToDisplay) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_anim_type(f: *const AnimClass) -> i32 { unsafe { AnimClass::to_AnimType(f) as i32 } }
+pub unsafe extern "C" fn cnc_anim_anim_type(f: *const AnimClass) -> i32 {
+    unsafe { AnimClass::to_AnimType(f) as i32 }
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_class_is_valid(f: *const AnimClass) -> i32 {
     unsafe { ((*f).Class.Ptr != std::ptr::null_mut()) as i32 }
@@ -794,66 +1178,138 @@ pub unsafe extern "C" fn cnc_anim_set_image_data(f: *mut AnimClass, image: usize
     unsafe { (*f).StubTypeObj.ImageData = image as *const std::ffi::c_void }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_frame() -> i32 { frame() }
+pub unsafe extern "C" fn cnc_anim_frame() -> i32 {
+    frame()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_frame(v: i32) { set_frame(v) }
+pub unsafe extern "C" fn cnc_anim_set_frame(v: i32) {
+    set_frame(v)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_game_active() -> i32 { game_active() as i32 }
+pub unsafe extern "C" fn cnc_anim_game_active() -> i32 {
+    game_active() as i32
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_game_active(v: i32) { set_game_active(v != 0) }
+pub unsafe extern "C" fn cnc_anim_set_game_active(v: i32) {
+    set_game_active(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_scenario_init() -> i32 { scenario_init() }
+pub unsafe extern "C" fn cnc_anim_scenario_init() -> i32 {
+    scenario_init()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_pool_allocate_calls() -> i32 { pool_allocate_calls() }
+pub unsafe extern "C" fn cnc_anim_pool_allocate_calls() -> i32 {
+    pool_allocate_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_pool_free_calls() -> i32 { pool_free_calls() }
+pub unsafe extern "C" fn cnc_anim_pool_free_calls() -> i32 {
+    pool_free_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_pool_free_all_calls() -> i32 { pool_free_all_calls() }
+pub unsafe extern "C" fn cnc_anim_pool_free_all_calls() -> i32 {
+    pool_free_all_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_pool_id(f: *const AnimClass) -> i32 { pool_id(f) }
+pub unsafe extern "C" fn cnc_anim_pool_id(f: *const AnimClass) -> i32 {
+    pool_id(f)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_anim_allocate_calls() -> i32 { anim_allocate_calls() }
+pub unsafe extern "C" fn cnc_anim_anim_allocate_calls() -> i32 {
+    anim_allocate_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_anim_free_calls() -> i32 { anim_free_calls() }
+pub unsafe extern "C" fn cnc_anim_anim_free_calls() -> i32 {
+    anim_free_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_random_pick_calls() -> i32 { random_pick_calls() }
-
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_make(is_human: i32, is_gps: i32, is_visionary: i32, house_type: i32) -> *mut HouseClass {
-    make_house(is_human != 0, is_gps != 0, is_visionary != 0, std::mem::transmute(house_type as i8))
+pub unsafe extern "C" fn cnc_anim_random_pick_calls() -> i32 {
+    random_pick_calls()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_free(h: *mut HouseClass) { unsafe { free_house(h) } }
+pub unsafe extern "C" fn cnc_anim_house_make(
+    is_human: i32,
+    is_gps: i32,
+    is_visionary: i32,
+    house_type: i32,
+) -> *mut HouseClass {
+    make_house(
+        is_human != 0,
+        is_gps != 0,
+        is_visionary != 0,
+        std::mem::transmute(house_type as i8),
+    )
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_is_human(h: *const HouseClass) -> i32 { unsafe { (((*h).IsHuman) != 0) as i32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_is_gps(h: *const HouseClass) -> i32 { unsafe { (((*h).IsGPSActive) != 0) as i32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_set_gps(h: *mut HouseClass, v: i32) { unsafe { (*h).IsGPSActive = (v != 0) as u32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_is_visionary(h: *const HouseClass) -> i32 { unsafe { (((*h).IsVisionary) != 0) as i32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_set_visionary(h: *mut HouseClass, v: i32) { unsafe { (*h).IsVisionary = (v != 0) as u32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_house_type(h: *const HouseClass) -> i32 { unsafe { (*(*h).Class).House as i32 } }
+pub unsafe extern "C" fn cnc_anim_house_free(h: *mut HouseClass) {
+    unsafe { free_house(h) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_techno_type_make(image: usize, sentient: i32, footprint: i32) -> *mut TechnoTypeClass {
+pub unsafe extern "C" fn cnc_anim_house_is_human(h: *const HouseClass) -> i32 {
+    unsafe { (((*h).IsHuman) != 0) as i32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_house_is_gps(h: *const HouseClass) -> i32 {
+    unsafe { (((*h).IsGPSActive) != 0) as i32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_house_set_gps(h: *mut HouseClass, v: i32) {
+    unsafe { (*h).IsGPSActive = (v != 0) as u32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_house_is_visionary(h: *const HouseClass) -> i32 {
+    unsafe { (((*h).IsVisionary) != 0) as i32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_house_set_visionary(h: *mut HouseClass, v: i32) {
+    unsafe { (*h).IsVisionary = (v != 0) as u32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_house_type(h: *const HouseClass) -> i32 {
+    unsafe { (*(*h).Class).House as i32 }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_techno_type_make(
+    image: usize,
+    sentient: i32,
+    footprint: i32,
+) -> *mut TechnoTypeClass {
     make_techno_type(image, sentient != 0, footprint != 0)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_techno_type_free(t: *mut TechnoTypeClass) { unsafe { free_techno_type(t) } }
-
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_techno_make(rtti: i32, id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: u32, height: i32, strength: i32) -> *mut TechnoClass {
-    make_techno(std::mem::transmute(rtti as u8), id, house, ty, coord, height, strength as i16)
+pub unsafe extern "C" fn cnc_anim_techno_type_free(t: *mut TechnoTypeClass) {
+    unsafe { free_techno_type(t) }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_techno_free(o: *mut TechnoClass) { unsafe { free_techno(o) } }
+pub unsafe extern "C" fn cnc_anim_techno_make(
+    rtti: i32,
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+) -> *mut TechnoClass {
+    make_techno(
+        std::mem::transmute(rtti as u8),
+        id,
+        house,
+        ty,
+        coord,
+        height,
+        strength as i16,
+    )
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_techno_free(o: *mut TechnoClass) {
+    unsafe { free_techno(o) }
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_techno_set_damage_result(o: *mut TechnoClass, result: i32) {
@@ -876,20 +1332,45 @@ pub unsafe extern "C" fn cnc_anim_techno_strength(o: *const TechnoClass) -> i32 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_infantry_type_make(is_dog: i32, speed: i32) -> *mut InfantryTypeClass {
+pub unsafe extern "C" fn cnc_anim_infantry_type_make(
+    is_dog: i32,
+    speed: i32,
+) -> *mut InfantryTypeClass {
     make_infantry_type(is_dog != 0, std::mem::transmute(speed as i8))
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_infantry_type_free(t: *mut InfantryTypeClass) { unsafe { free_infantry_type(t) } }
-
-#[no_mangle]
-pub unsafe extern "C" fn cnc_anim_infantry_make(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, inf_type: *mut InfantryTypeClass, coord: u32, height: i32, strength: i32, facing: i32) -> *mut InfantryClass {
-    make_infantry(id, house, ty, inf_type, coord, height, strength as i16, facing as u8)
+pub unsafe extern "C" fn cnc_anim_infantry_type_free(t: *mut InfantryTypeClass) {
+    unsafe { free_infantry_type(t) }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_infantry_free(o: *mut InfantryClass) { unsafe { free_infantry(o) } }
+pub unsafe extern "C" fn cnc_anim_infantry_make(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    inf_type: *mut InfantryTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+    facing: i32,
+) -> *mut InfantryClass {
+    make_infantry(
+        id,
+        house,
+        ty,
+        inf_type,
+        coord,
+        height,
+        strength as i16,
+        facing as u8,
+    )
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_anim_infantry_free(o: *mut InfantryClass) {
+    unsafe { free_infantry(o) }
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_infantry_set_unlimbo_result(o: *mut InfantryClass, v: i32) {
@@ -925,31 +1406,70 @@ pub unsafe extern "C" fn cnc_anim_infantry_get(o: *const InfantryClass, field: i
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_aircraft_make(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: u32, height: i32, strength: i32, layer: i32) -> *mut AircraftClass {
-    make_aircraft(id, house, ty, coord, height, strength as i16, std::mem::transmute(layer as i8))
+pub unsafe extern "C" fn cnc_anim_aircraft_make(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+    layer: i32,
+) -> *mut AircraftClass {
+    make_aircraft(
+        id,
+        house,
+        ty,
+        coord,
+        height,
+        strength as i16,
+        std::mem::transmute(layer as i8),
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_aircraft_free(o: *mut AircraftClass) { unsafe { free_aircraft(o) } }
+pub unsafe extern "C" fn cnc_anim_aircraft_free(o: *mut AircraftClass) {
+    unsafe { free_aircraft(o) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_vessel_make(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: u32, height: i32, strength: i32) -> *mut VesselClass {
+pub unsafe extern "C" fn cnc_anim_vessel_make(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+) -> *mut VesselClass {
     make_vessel(id, house, ty, coord, height, strength as i16)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_vessel_free(o: *mut VesselClass) { unsafe { free_vessel(o) } }
+pub unsafe extern "C" fn cnc_anim_vessel_free(o: *mut VesselClass) {
+    unsafe { free_vessel(o) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_building_make(id: i32, house: *mut HouseClass, struct_id: i32, width: i32, height: i32, coord: u32, strength: i32) -> *mut BuildingClass {
+pub unsafe extern "C" fn cnc_anim_building_make(
+    id: i32,
+    house: *mut HouseClass,
+    struct_id: i32,
+    width: i32,
+    height: i32,
+    coord: u32,
+    strength: i32,
+) -> *mut BuildingClass {
     make_building(id, house, struct_id, width, height, coord, strength as i16)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_building_free(o: *mut BuildingClass) { unsafe { free_building(o) } }
+pub unsafe extern "C" fn cnc_anim_building_free(o: *mut BuildingClass) {
+    unsafe { free_building(o) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_type_slot(id: i32) -> *mut AnimTypeClass { anim_type_slot(id) }
+pub unsafe extern "C" fn cnc_anim_type_slot(id: i32) -> *mut AnimTypeClass {
+    anim_type_slot(id)
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_type_set_field(slot: *mut AnimTypeClass, field: i32, value: i64) {
     anim_type_set_field(slot, field, value)
@@ -963,15 +1483,38 @@ pub unsafe extern "C" fn cnc_anim_type_set_image(slot: *mut AnimTypeClass, image
     anim_type_set_image(slot, image)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_type_set_ininame(slot: *mut AnimTypeClass, name: *const std::ffi::c_char) {
+pub unsafe extern "C" fn cnc_anim_type_set_ininame(
+    slot: *mut AnimTypeClass,
+    name: *const std::ffi::c_char,
+) {
     anim_type_set_ininame(slot, name)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_cell_set(cell: i32, overlay: i32, land: i32, override_land: i32, visible: i32, bridge: i32, building: i32, techno: *mut TechnoClass) {
-    cell_set(cell, overlay, land, override_land, visible != 0, bridge != 0, building != 0, techno)
+pub unsafe extern "C" fn cnc_anim_cell_set(
+    cell: i32,
+    overlay: i32,
+    land: i32,
+    override_land: i32,
+    visible: i32,
+    bridge: i32,
+    building: i32,
+    techno: *mut TechnoClass,
+) {
+    cell_set(
+        cell,
+        overlay,
+        land,
+        override_land,
+        visible != 0,
+        bridge != 0,
+        building != 0,
+        techno,
+    )
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_cell_get(cell: i32, field: i32) -> i64 { cell_get(cell, field) }
+pub unsafe extern "C" fn cnc_anim_cell_get(cell: i32, field: i32) -> i64 {
+    cell_get(cell, field)
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_cell_techno_is(cell: i32, techno: *mut TechnoClass) -> i32 {
     cell_techno_is(cell, techno)
@@ -1052,28 +1595,46 @@ pub unsafe extern "C" fn cnc_anim_set_rule(atom_damage: i32, drop_zone_radius: i
     set_rule(atom_damage, drop_zone_radius)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_session_type(t: i32) { set_session_type(t) }
+pub unsafe extern "C" fn cnc_anim_set_session_type(t: i32) {
+    set_session_type(t)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_session_type() -> i32 { session_type() }
+pub unsafe extern "C" fn cnc_anim_session_type() -> i32 {
+    session_type()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_player_ptr(h: *mut HouseClass) { set_player_ptr(h) }
+pub unsafe extern "C" fn cnc_anim_set_player_ptr(h: *mut HouseClass) {
+    set_player_ptr(h)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_register(obj: *mut ObjectClass) { register_object(obj) }
+pub unsafe extern "C" fn cnc_anim_register(obj: *mut ObjectClass) {
+    register_object(obj)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_unregister(obj: *mut ObjectClass) { unregister_object(obj) }
+pub unsafe extern "C" fn cnc_anim_unregister(obj: *mut ObjectClass) {
+    unregister_object(obj)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_reset_registry() { reset_registry() }
+pub unsafe extern "C" fn cnc_anim_reset_registry() {
+    reset_registry()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_explosion_victim(v: *mut std::ffi::c_void) { set_explosion_victim(v) }
+pub unsafe extern "C" fn cnc_anim_set_explosion_victim(v: *mut std::ffi::c_void) {
+    set_explosion_victim(v)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_combat_anim(anim: i32) { set_combat_anim(anim) }
+pub unsafe extern "C" fn cnc_anim_set_combat_anim(anim: i32) {
+    set_combat_anim(anim)
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_logic_clear() {
     unsafe {
         let l = generated::Logic_85_get_mut();
         (*l).CountVal = 0;
-        for i in 0..64 { (*l).Items[i] = std::ptr::null_mut(); }
+        for i in 0..64 {
+            (*l).Items[i] = std::ptr::null_mut();
+        }
     }
 }
 #[no_mangle]
@@ -1084,11 +1645,17 @@ pub unsafe extern "C" fn cnc_anim_logic_add(obj: *mut ObjectClass) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_logic_count() -> i32 { logic().CountVal }
+pub unsafe extern "C" fn cnc_anim_logic_count() -> i32 {
+    logic().CountVal
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_logic_submit_calls() -> i32 { logic().SubmitCalls }
+pub unsafe extern "C" fn cnc_anim_logic_submit_calls() -> i32 {
+    logic().SubmitCalls
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_logic_delete_calls() -> i32 { logic().DeleteCalls }
+pub unsafe extern "C" fn cnc_anim_logic_delete_calls() -> i32 {
+    logic().DeleteCalls
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_draw_get(field: i32) -> i64 {
@@ -1157,9 +1724,13 @@ pub unsafe extern "C" fn cnc_anim_shorten_calls() -> i32 {
     unsafe { *generated::ShortenCalls_137_get() }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_anim_count() -> i32 { unsafe { AnimPoolClass::Count(&*anims()) } }
+pub unsafe extern "C" fn cnc_anim_anim_count() -> i32 {
+    unsafe { AnimPoolClass::Count(&*anims()) }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_pool_count() -> i32 { unsafe { AnimPoolClass::Count(&*anims()) } }
+pub unsafe extern "C" fn cnc_anim_pool_count() -> i32 {
+    unsafe { AnimPoolClass::Count(&*anims()) }
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_pool_ptr(index: i32) -> *mut AnimClass {
     unsafe { AnimPoolClass::Ptr(&*anims(), index) }
@@ -1172,7 +1743,9 @@ pub unsafe extern "C" fn cnc_anim_anim_ptr(index: i32) -> *mut AnimClass {
 pub unsafe extern "C" fn cnc_anim_anim_get(index: i32, field: i32) -> i64 {
     unsafe {
         let a = AnimPoolClass::Ptr(&*anims(), index);
-        if a.is_null() { return -777; }
+        if a.is_null() {
+            return -777;
+        }
         match field {
             0 => AnimClass::to_AnimType(a.cast_const()) as i64,
             1 => (*a).Coord as i64,
@@ -1305,8 +1878,6 @@ pub unsafe extern "C" fn cnc_anim_map_set_last_layers(layer: i32) {
         (*m).LastSubmitLayer = std::mem::transmute(layer as i8);
     }
 }
-
-
 
 // ---------------------------------------------------------------------------
 // Anim-unit free functions + recorder fixtures.
@@ -1441,11 +2012,17 @@ pub unsafe extern "C" fn cnc_anim_normalize_delay_calls() -> i32 {
     unsafe { (*generated::Options_117_get()).Normalize_Delay_Calls }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_set_game_speed(v: i32) { set_game_speed(v) }
+pub unsafe extern "C" fn cnc_anim_set_game_speed(v: i32) {
+    set_game_speed(v)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_game_speed() -> i32 { game_speed() }
+pub unsafe extern "C" fn cnc_anim_game_speed() -> i32 {
+    game_speed()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_is_theater_shape() -> i32 { is_theater_shape() as i32 }
+pub unsafe extern "C" fn cnc_anim_is_theater_shape() -> i32 {
+    is_theater_shape() as i32
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_set_house_pointer(h: *mut HouseClass) {
@@ -1458,7 +2035,9 @@ pub unsafe extern "C" fn cnc_anim_house_pointer_is(expected: *mut HouseClass) ->
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_set_gold_remap(ptr: usize) {
-    unsafe { (*generated::ColorRemaps_118_get_mut())[0].RemapTable = ptr as *const std::ffi::c_void }
+    unsafe {
+        (*generated::ColorRemaps_118_get_mut())[0].RemapTable = ptr as *const std::ffi::c_void
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_gold_remap_is(expected: usize) -> i32 {
@@ -1487,16 +2066,26 @@ pub unsafe extern "C" fn cnc_anim_map_reset_sight() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_cell_set_tiberium(cell: i32, level: i32) {
-    unsafe { generated::StubMapCells_79_get_mut()[((cell as usize) & 0x3FFF)].TiberiumLevel = level; }
+    unsafe {
+        generated::StubMapCells_79_get_mut()[((cell as usize) & 0x3FFF)].TiberiumLevel = level;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_obj_coord(f: *const ObjectClass) -> u32 { unsafe { (*f).Coord } }
+pub unsafe extern "C" fn cnc_anim_obj_coord(f: *const ObjectClass) -> u32 {
+    unsafe { (*f).Coord }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_obj_height(f: *const ObjectClass) -> i32 { unsafe { (*f).Height } }
+pub unsafe extern "C" fn cnc_anim_obj_height(f: *const ObjectClass) -> i32 {
+    unsafe { (*f).Height }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_obj_layer(f: *const ObjectClass) -> i32 { unsafe { ObjectClass::In_Which_Layer(f) as i32 } }
+pub unsafe extern "C" fn cnc_anim_obj_layer(f: *const ObjectClass) -> i32 {
+    unsafe { ObjectClass::In_Which_Layer(f) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_obj_is_active(f: *const ObjectClass) -> i32 { unsafe { ((*f).IsActive != 0) as i32 } }
+pub unsafe extern "C" fn cnc_anim_obj_is_active(f: *const ObjectClass) -> i32 {
+    unsafe { ((*f).IsActive != 0) as i32 }
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_operator_new(size: usize) -> *mut std::ffi::c_void {

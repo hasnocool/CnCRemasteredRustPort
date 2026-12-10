@@ -48,9 +48,7 @@ pub use generated::*;
 /// The shipped facing, which `DEFINES.H` spells through `FUNCTION.H`.
 pub type DirType = cnc_coord::DirType;
 /// The shipped facings, which the game compares with `==`.
-pub use cnc_coord::{
-    DIR_E, DIR_MAX, DIR_MIN, DIR_N, DIR_NE, DIR_NW, DIR_S, DIR_SE, DIR_SW, DIR_W,
-};
+pub use cnc_coord::{DIR_E, DIR_MAX, DIR_MIN, DIR_N, DIR_NE, DIR_NW, DIR_S, DIR_SE, DIR_SW, DIR_W};
 
 /// The three outcomes of a frame of movement, spelled as `FLY.H` does.
 pub mod impact {
@@ -128,9 +126,7 @@ impl Fly {
     /// coordinate is put back.
     pub fn physics(&mut self, coord: &mut u32, facing: DirType) -> ImpactType {
         let mut c = *coord;
-        let out = unsafe {
-            FlyClass::Physics(&raw mut self.inner, &raw mut c, facing as u8)
-        };
+        let out = unsafe { FlyClass::Physics(&raw mut self.inner, &raw mut c, facing as u8) };
         *coord = c;
         out
     }
@@ -157,8 +153,7 @@ pub fn div(numer: i32, denom: i32) -> div_t {
 /// `div`, the shipped division, handed back through the caller's storage so
 /// both halves of the test see the same quotient and remainder.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fly_div(numer: i32, denom: i32,
-                                     quot: *mut i32, rem: *mut i32) {
+pub unsafe extern "C" fn cnc_fly_div(numer: i32, denom: i32, quot: *mut i32, rem: *mut i32) {
     let r = div(numer, denom);
     *quot = r.quot;
     *rem = r.rem;
@@ -198,8 +193,7 @@ pub unsafe extern "C" fn cnc_fly_fly_speed(f: *mut Fly, speed: i32, maximum: i32
 /// the outcome — so a caller can test the edge case, which is the coordinate
 /// being put back.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fly_physics(f: *mut Fly, coord: *mut u32,
-                                          facing: i32) -> i32 {
+pub unsafe extern "C" fn cnc_fly_physics(f: *mut Fly, coord: *mut u32, facing: i32) -> i32 {
     let outcome = (*f).physics(&mut *coord, facing as DirType);
     outcome as i32
 }

@@ -38,13 +38,13 @@ mod generated {
 }
 
 pub use generated::{
-    AbstractClass, AircraftClass, AnimClass, AnimPoolClass, AnimType, AnimTypeClass, BulletClass,
-    BulletPoolClass, BulletType, BulletTypeClass, BulletTypeHeap, BuildingClass, BuildingTypeClass,
-    CellClass, DisplayClass, FacingClass, FlyClass, FuseClass, HouseClass, HouseTypeClass,
-    HousesType, InfantryClass, InfantryTypeClass, LandType, LayerType, LogicStub, MapClass,
-    ObjectClass, ObjectTypeClass, OverlayType, OverlayTypeClass, RadarClass, RulesStub, SessionStub,
-    TechnoClass, TechnoTypeClass, UnitClass, VesselClass, WarheadType, WindowNumberType, FacingType, MPHType,
-    MarkType, MoveType, ResultType, RTTIType, SpeedType,
+    AbstractClass, AircraftClass, AnimClass, AnimPoolClass, AnimType, AnimTypeClass, BuildingClass,
+    BuildingTypeClass, BulletClass, BulletPoolClass, BulletType, BulletTypeClass, BulletTypeHeap,
+    CellClass, DisplayClass, FacingClass, FacingType, FlyClass, FuseClass, HouseClass,
+    HouseTypeClass, HousesType, InfantryClass, InfantryTypeClass, LandType, LayerType, LogicStub,
+    MPHType, MapClass, MarkType, MoveType, ObjectClass, ObjectTypeClass, OverlayType,
+    OverlayTypeClass, RTTIType, RadarClass, ResultType, RulesStub, SessionStub, SpeedType,
+    TechnoClass, TechnoTypeClass, UnitClass, VesselClass, WarheadType, WindowNumberType,
 };
 
 /// Shipped `TARGET`/`COORDINATE`/`CELL`/`DirType` spellings (the translator
@@ -77,30 +77,64 @@ pub const HOUSE_NONE: HousesType = generated::HousesType_HOUSE_NONE;
 // Process-wide state.
 // ---------------------------------------------------------------------------
 
-pub fn frame() -> i32 { unsafe { *generated::Frame_68_get() } }
-pub fn set_frame(frame: i32) { unsafe { *generated::Frame_68_get_mut() = frame } }
-pub fn game_active() -> bool { unsafe { *generated::GameActive_69_get() } }
-pub fn set_game_active(active: bool) { unsafe { *generated::GameActive_69_get_mut() = active } }
-pub fn scenario_init() -> i32 { unsafe { *generated::ScenarioInit_70_get() } }
-pub fn set_scenario_init(value: i32) { unsafe { *generated::ScenarioInit_70_get_mut() = value } }
-pub fn random_pick_calls() -> i32 { unsafe { *generated::RandomPickCalls_49_get() } }
+pub fn frame() -> i32 {
+    unsafe { *generated::Frame_68_get() }
+}
+pub fn set_frame(frame: i32) {
+    unsafe { *generated::Frame_68_get_mut() = frame }
+}
+pub fn game_active() -> bool {
+    unsafe { *generated::GameActive_69_get() }
+}
+pub fn set_game_active(active: bool) {
+    unsafe { *generated::GameActive_69_get_mut() = active }
+}
+pub fn scenario_init() -> i32 {
+    unsafe { *generated::ScenarioInit_70_get() }
+}
+pub fn set_scenario_init(value: i32) {
+    unsafe { *generated::ScenarioInit_70_get_mut() = value }
+}
+pub fn random_pick_calls() -> i32 {
+    unsafe { *generated::RandomPickCalls_49_get() }
+}
 
-pub fn bullets() -> &'static mut BulletPoolClass { unsafe { generated::Bullets_107_get_mut() } }
-pub fn anims() -> &'static mut AnimPoolClass { unsafe { generated::Anims_103_get_mut() } }
-pub fn map() -> &'static mut MapClass { unsafe { generated::Map_81_get_mut() } }
-pub fn logic() -> &'static mut LogicStub { unsafe { generated::Logic_82_get_mut() } }
+pub fn bullets() -> &'static mut BulletPoolClass {
+    unsafe { generated::Bullets_107_get_mut() }
+}
+pub fn anims() -> &'static mut AnimPoolClass {
+    unsafe { generated::Anims_103_get_mut() }
+}
+pub fn map() -> &'static mut MapClass {
+    unsafe { generated::Map_81_get_mut() }
+}
+pub fn logic() -> &'static mut LogicStub {
+    unsafe { generated::Logic_82_get_mut() }
+}
 
 pub fn pool_id(ptr: *const BulletClass) -> i32 {
     unsafe { BulletPoolClass::ID(&*bullets(), ptr) }
 }
-pub fn pool_allocate_calls() -> i32 { bullets().AllocateCalls }
-pub fn pool_free_calls() -> i32 { bullets().FreeCalls }
-pub fn pool_free_all_calls() -> i32 { bullets().FreeAllCalls }
-pub fn anim_allocate_calls() -> i32 { anims().AllocateCalls }
-pub fn anim_free_calls() -> i32 { anims().FreeCalls }
+pub fn pool_allocate_calls() -> i32 {
+    bullets().AllocateCalls
+}
+pub fn pool_free_calls() -> i32 {
+    bullets().FreeCalls
+}
+pub fn pool_free_all_calls() -> i32 {
+    bullets().FreeAllCalls
+}
+pub fn anim_allocate_calls() -> i32 {
+    anims().AllocateCalls
+}
+pub fn anim_free_calls() -> i32 {
+    anims().FreeCalls
+}
 
 /// `BulletClass::Init` — free every bullet slot.
-pub fn init() { unsafe { BulletClass::Init() } }
+pub fn init() {
+    unsafe { BulletClass::Init() }
+}
 
 pub fn set_rule(homing_scatter: i32, ballistic_scatter: i32, gravity: i32) {
     unsafe {
@@ -111,13 +145,19 @@ pub fn set_rule(homing_scatter: i32, ballistic_scatter: i32, gravity: i32) {
     }
 }
 
-pub fn session_type() -> i32 { unsafe { *generated::Session_72_get() }.Type as i32 }
+pub fn session_type() -> i32 {
+    unsafe { *generated::Session_72_get() }.Type as i32
+}
 pub fn set_session_type(t: i32) {
     unsafe { (*generated::Session_72_get_mut()).Type = std::mem::transmute(t as u32) }
 }
 
-pub fn player_ptr() -> *mut HouseClass { unsafe { *generated::PlayerPtr_73_get() } }
-pub fn set_player_ptr(h: *mut HouseClass) { unsafe { *generated::PlayerPtr_73_get_mut() = h } }
+pub fn player_ptr() -> *mut HouseClass {
+    unsafe { *generated::PlayerPtr_73_get() }
+}
+pub fn set_player_ptr(h: *mut HouseClass) {
+    unsafe { *generated::PlayerPtr_73_get_mut() = h }
+}
 
 pub fn register_object(obj: *mut ObjectClass) {
     unsafe { generated::Stub_RegisterObject_139(obj) }
@@ -125,7 +165,9 @@ pub fn register_object(obj: *mut ObjectClass) {
 pub fn unregister_object(obj: *mut ObjectClass) {
     unsafe { generated::Stub_UnregisterObject_140(obj) }
 }
-pub fn reset_registry() { unsafe { generated::Stub_ResetRegistry_141() } }
+pub fn reset_registry() {
+    unsafe { generated::Stub_ResetRegistry_141() }
+}
 
 pub fn set_explosion_victim(victim: *mut std::ffi::c_void) {
     unsafe { generated::BulletStub_SetExplosionVictim_146(victim) }
@@ -138,7 +180,12 @@ pub fn set_combat_anim(anim: i32) {
 // Fixture recorders.
 // ---------------------------------------------------------------------------
 
-pub fn make_house(is_human: bool, is_gps: bool, is_visionary: bool, house_type: HousesType) -> *mut HouseClass {
+pub fn make_house(
+    is_human: bool,
+    is_gps: bool,
+    is_visionary: bool,
+    house_type: HousesType,
+) -> *mut HouseClass {
     unsafe {
         let ty = Box::leak(Box::new(std::mem::zeroed::<HouseTypeClass>()));
         HouseTypeClass::construct_1(ty, house_type);
@@ -163,7 +210,11 @@ pub unsafe fn free_house(h: *mut HouseClass) {
 }
 
 /// A techno type fixture (Class_Of target): image data + sentient/footprint.
-pub fn make_techno_type(image_data: usize, is_sentient: bool, is_footprint: bool) -> *mut TechnoTypeClass {
+pub fn make_techno_type(
+    image_data: usize,
+    is_sentient: bool,
+    is_footprint: bool,
+) -> *mut TechnoTypeClass {
     unsafe {
         let t = Box::leak(Box::new(std::mem::zeroed::<TechnoTypeClass>()));
         TechnoTypeClass::construct_1(t, std::ptr::null());
@@ -182,7 +233,15 @@ pub unsafe fn free_techno_type(t: *mut TechnoTypeClass) {
     }
 }
 
-fn base_object_init(obj: *mut ObjectClass, rtti: RTTIType, id: i32, coord: COORDINATE, height: i32, strength: i16, active: bool) {
+fn base_object_init(
+    obj: *mut ObjectClass,
+    rtti: RTTIType,
+    id: i32,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+    active: bool,
+) {
     unsafe {
         (*obj).RTTI = rtti;
         (*obj).ID = id;
@@ -195,13 +254,29 @@ fn base_object_init(obj: *mut ObjectClass, rtti: RTTIType, id: i32, coord: COORD
 }
 
 /// A plain techno fixture of the given RTTI (UNIT by default fields).
-pub fn make_techno(rtti: RTTIType, id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: COORDINATE, height: i32, strength: i16) -> *mut TechnoClass {
+pub fn make_techno(
+    rtti: RTTIType,
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+) -> *mut TechnoClass {
     unsafe {
         let o = Box::leak(Box::new(TechnoClass::default()));
         TechnoClass::construct_2(o, rtti, id);
         (*o).House = house;
         (*o).Type = ty;
-        base_object_init(o as *mut TechnoClass as *mut ObjectClass, rtti, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut TechnoClass as *mut ObjectClass,
+            rtti,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -233,7 +308,16 @@ pub unsafe fn free_infantry_type(t: *mut InfantryTypeClass) {
 }
 
 /// A dog-fixture-capable infantry: construct_1 chain, then fixture fields.
-pub fn make_infantry(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, inf_type: *mut InfantryTypeClass, coord: COORDINATE, height: i32, strength: i16, facing: DirType) -> *mut InfantryClass {
+pub fn make_infantry(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    inf_type: *mut InfantryTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+    facing: DirType,
+) -> *mut InfantryClass {
     unsafe {
         let o = Box::leak(Box::new(std::mem::zeroed::<InfantryClass>()));
         InfantryClass::construct_1(o, std::ptr::null());
@@ -241,7 +325,15 @@ pub fn make_infantry(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, 
         (*o).Type = ty;
         (*o).Class = inf_type;
         FacingClass::construct_1(&raw mut (*o).PrimaryFacing, facing);
-        base_object_init(o as *mut InfantryClass as *mut ObjectClass, RTTIType_RTTI_INFANTRY_CONST, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut InfantryClass as *mut ObjectClass,
+            RTTIType_RTTI_INFANTRY_CONST,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -258,14 +350,30 @@ pub unsafe fn free_infantry(o: *mut InfantryClass) {
 pub const RTTIType_RTTI_INFANTRY_CONST: RTTIType = generated::RTTIType_RTTI_INFANTRY;
 
 /// An aircraft fixture with a fixture layer answer.
-pub fn make_aircraft(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: COORDINATE, height: i32, strength: i16, layer: LayerType) -> *mut AircraftClass {
+pub fn make_aircraft(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+    layer: LayerType,
+) -> *mut AircraftClass {
     unsafe {
         let o = Box::leak(Box::new(std::mem::zeroed::<AircraftClass>()));
         AircraftClass::construct_1(o, std::ptr::null());
         (*o).House = house;
         (*o).Type = ty;
         (*o).LayerResult = layer;
-        base_object_init(o as *mut AircraftClass as *mut ObjectClass, generated::RTTIType_RTTI_AIRCRAFT, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut AircraftClass as *mut ObjectClass,
+            generated::RTTIType_RTTI_AIRCRAFT,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -279,13 +387,28 @@ pub unsafe fn free_aircraft(o: *mut AircraftClass) {
 }
 
 /// A vessel fixture.
-pub fn make_vessel(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: COORDINATE, height: i32, strength: i16) -> *mut VesselClass {
+pub fn make_vessel(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: COORDINATE,
+    height: i32,
+    strength: i16,
+) -> *mut VesselClass {
     unsafe {
         let o = Box::leak(Box::new(std::mem::zeroed::<VesselClass>()));
         VesselClass::construct_1(o, std::ptr::null());
         (*o).House = house;
         (*o).Type = ty;
-        base_object_init(o as *mut VesselClass as *mut ObjectClass, generated::RTTIType_RTTI_VESSEL, id, coord, height, strength, true);
+        base_object_init(
+            o as *mut VesselClass as *mut ObjectClass,
+            generated::RTTIType_RTTI_VESSEL,
+            id,
+            coord,
+            height,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -299,7 +422,15 @@ pub unsafe fn free_vessel(o: *mut VesselClass) {
 }
 
 /// A building fixture (StructId + Width/Height type).
-pub fn make_building(id: i32, house: *mut HouseClass, struct_id: i32, width: i32, height: i32, coord: COORDINATE, strength: i16) -> *mut BuildingClass {
+pub fn make_building(
+    id: i32,
+    house: *mut HouseClass,
+    struct_id: i32,
+    width: i32,
+    height: i32,
+    coord: COORDINATE,
+    strength: i16,
+) -> *mut BuildingClass {
     unsafe {
         let bty = Box::leak(Box::new(std::mem::zeroed::<BuildingTypeClass>()));
         (*bty).WidthVal = width;
@@ -311,7 +442,15 @@ pub fn make_building(id: i32, house: *mut HouseClass, struct_id: i32, width: i32
         (*o).StructId = struct_id;
         // Techno Type points at the building type's TechnoTypeClass prefix.
         (*o).Type = bty as *mut BuildingTypeClass as *mut TechnoTypeClass;
-        base_object_init(o as *mut BuildingClass as *mut ObjectClass, generated::RTTIType_RTTI_BUILDING, id, coord, 0, strength, true);
+        base_object_init(
+            o as *mut BuildingClass as *mut ObjectClass,
+            generated::RTTIType_RTTI_BUILDING,
+            id,
+            coord,
+            0,
+            strength,
+            true,
+        );
         o
     }
 }
@@ -345,7 +484,9 @@ pub fn overlay_type_slot(overlay: i32) -> *mut OverlayTypeClass {
 /// BulletTypeClass field setter by index (see harness header for the map).
 pub fn bullet_type_set_field(slot: *mut BulletTypeClass, field: i32, value: i64) {
     unsafe {
-        if slot.is_null() { return; }
+        if slot.is_null() {
+            return;
+        }
         let v = value as u32;
         match field {
             0 => (*slot).Type = value as BulletType,
@@ -380,7 +521,9 @@ pub fn bullet_type_set_field(slot: *mut BulletTypeClass, field: i32, value: i64)
 
 pub fn bullet_type_get_field(slot: *const BulletTypeClass, field: i32) -> i64 {
     unsafe {
-        if slot.is_null() { return -777; }
+        if slot.is_null() {
+            return -777;
+        }
         match field {
             0 => (*slot).Type as i64,
             1 => (*slot).ROT as i64,
@@ -414,7 +557,9 @@ pub fn bullet_type_get_field(slot: *const BulletTypeClass, field: i32) -> i64 {
 
 pub fn bullet_type_set_graphic(slot: *mut BulletTypeClass, name: *const std::ffi::c_char) {
     unsafe {
-        if slot.is_null() || name.is_null() { return; }
+        if slot.is_null() || name.is_null() {
+            return;
+        }
         let mut i = 0;
         while i < 15 && *name.add(i) != 0 {
             (*slot).GraphicName[i] = *name.add(i);
@@ -425,11 +570,19 @@ pub fn bullet_type_set_graphic(slot: *mut BulletTypeClass, name: *const std::ffi
 }
 
 pub fn bullet_type_set_image(slot: *mut BulletTypeClass, image: usize) {
-    unsafe { if !slot.is_null() { (*slot).ImageData = image as *const std::ffi::c_void; } }
+    unsafe {
+        if !slot.is_null() {
+            (*slot).ImageData = image as *const std::ffi::c_void;
+        }
+    }
 }
 
 pub fn anim_type_set_image(slot: *mut AnimTypeClass, image: usize) {
-    unsafe { if !slot.is_null() { (*slot).ImageData = image as *const std::ffi::c_void; } }
+    unsafe {
+        if !slot.is_null() {
+            (*slot).ImageData = image as *const std::ffi::c_void;
+        }
+    }
 }
 
 pub fn overlay_type_set(slot: *mut OverlayTypeClass, is_high: bool, overlay_type: i32) {
@@ -442,7 +595,16 @@ pub fn overlay_type_set(slot: *mut OverlayTypeClass, is_high: bool, overlay_type
 }
 
 /// Map cell fixture setter (both Land and OverrideLand, shipped spellings).
-pub fn cell_set(cell: i32, overlay: i32, land: i32, override_land: i32, visible: bool, bridge: bool, building: bool, techno: *mut TechnoClass) {
+pub fn cell_set(
+    cell: i32,
+    overlay: i32,
+    land: i32,
+    override_land: i32,
+    visible: bool,
+    bridge: bool,
+    building: bool,
+    techno: *mut TechnoClass,
+) {
     unsafe {
         let c = &mut generated::StubMapCells_76_get_mut()[(cell as usize) & 0x3FFF];
         c.Overlay = std::mem::transmute(overlay as i8);
@@ -491,9 +653,17 @@ pub struct Bullet {
 }
 
 impl Bullet {
-    pub fn new(id: BulletType, target: TARGET, payback: *mut TechnoClass, strength: i32, warhead: WarheadType, speed: i32) -> Bullet {
+    pub fn new(
+        id: BulletType,
+        target: TARGET,
+        payback: *mut TechnoClass,
+        strength: i32,
+        warhead: WarheadType,
+        speed: i32,
+    ) -> Bullet {
         unsafe {
-            let p = BulletClass::operator_new_1(std::mem::size_of::<BulletClass>()) as *mut BulletClass;
+            let p =
+                BulletClass::operator_new_1(std::mem::size_of::<BulletClass>()) as *mut BulletClass;
             if !p.is_null() {
                 BulletClass::construct_2(p, id, target, payback, strength, warhead, speed);
             }
@@ -501,8 +671,12 @@ impl Bullet {
         }
     }
 
-    pub fn as_ptr(&self) -> *mut BulletClass { self.ptr }
-    pub fn is_null(&self) -> bool { self.ptr.is_null() }
+    pub fn as_ptr(&self) -> *mut BulletClass {
+        self.ptr
+    }
+    pub fn is_null(&self) -> bool {
+        self.ptr.is_null()
+    }
 
     /// Guarded free mirroring the harness: destroy+free only while active
     /// (AI self-delete already freed the slot).
@@ -516,68 +690,170 @@ impl Bullet {
         }
     }
 
-    pub fn ai(&mut self) { unsafe { BulletClass::AI(&mut *self.ptr) } }
-    pub fn mark(&mut self, mark: MarkType) -> bool { unsafe { BulletClass::Mark(&mut *self.ptr, mark) } }
-    pub fn occupy_list(&self, a0: bool) -> *const i16 { unsafe { BulletClass::Occupy_List(&*self.ptr, a0) } }
-    pub fn shape_number(&self) -> i32 { unsafe { BulletClass::Shape_Number(self.ptr.cast_const()) } }
-    pub fn draw_it(&self, x: i32, y: i32, window: WindowNumberType) { unsafe { BulletClass::Draw_It(&*self.ptr, x, y, window) } }
-    pub fn unlimbo(&mut self, coord: COORDINATE, dir: DirType) -> bool { unsafe { BulletClass::Unlimbo(&mut *self.ptr, coord, dir) } }
-    pub fn detach(&mut self, target: TARGET, all: bool) { unsafe { BulletClass::Detach(&mut *self.ptr, target, all) } }
-    pub fn target_coord(&self) -> COORDINATE { unsafe { BulletClass::Target_Coord(&*self.ptr) } }
-    pub fn sort_y(&self) -> COORDINATE { unsafe { BulletClass::Sort_Y(&*self.ptr) } }
-    pub fn in_which_layer(&self) -> LayerType { unsafe { BulletClass::In_Which_Layer(&*self.ptr) } }
+    pub fn ai(&mut self) {
+        unsafe { BulletClass::AI(&mut *self.ptr) }
+    }
+    pub fn mark(&mut self, mark: MarkType) -> bool {
+        unsafe { BulletClass::Mark(&mut *self.ptr, mark) }
+    }
+    pub fn occupy_list(&self, a0: bool) -> *const i16 {
+        unsafe { BulletClass::Occupy_List(&*self.ptr, a0) }
+    }
+    pub fn shape_number(&self) -> i32 {
+        unsafe { BulletClass::Shape_Number(self.ptr.cast_const()) }
+    }
+    pub fn draw_it(&self, x: i32, y: i32, window: WindowNumberType) {
+        unsafe { BulletClass::Draw_It(&*self.ptr, x, y, window) }
+    }
+    pub fn unlimbo(&mut self, coord: COORDINATE, dir: DirType) -> bool {
+        unsafe { BulletClass::Unlimbo(&mut *self.ptr, coord, dir) }
+    }
+    pub fn detach(&mut self, target: TARGET, all: bool) {
+        unsafe { BulletClass::Detach(&mut *self.ptr, target, all) }
+    }
+    pub fn target_coord(&self) -> COORDINATE {
+        unsafe { BulletClass::Target_Coord(&*self.ptr) }
+    }
+    pub fn sort_y(&self) -> COORDINATE {
+        unsafe { BulletClass::Sort_Y(&*self.ptr) }
+    }
+    pub fn in_which_layer(&self) -> LayerType {
+        unsafe { BulletClass::In_Which_Layer(&*self.ptr) }
+    }
     pub fn is_forced_to_explode(&self, coord: &mut COORDINATE) -> bool {
         unsafe { BulletClass::Is_Forced_To_Explode(self.ptr.cast_const(), coord) }
     }
-    pub fn bullet_explodes(&mut self, forced: bool) { unsafe { BulletClass::Bullet_Explodes(self.ptr, forced) } }
-    pub fn assign_target(&mut self, target: TARGET) { unsafe { BulletClass::Assign_Target(&mut *self.ptr, target) } }
-    pub fn overlap_list(&self) -> *const i16 { unsafe { BulletClass::Overlap_List(&*self.ptr) } }
+    pub fn bullet_explodes(&mut self, forced: bool) {
+        unsafe { BulletClass::Bullet_Explodes(self.ptr, forced) }
+    }
+    pub fn assign_target(&mut self, target: TARGET) {
+        unsafe { BulletClass::Assign_Target(&mut *self.ptr, target) }
+    }
+    pub fn overlap_list(&self) -> *const i16 {
+        unsafe { BulletClass::Overlap_List(&*self.ptr) }
+    }
 
-    pub fn coord(&self) -> COORDINATE { unsafe { (*self.ptr).Coord } }
-    pub fn set_coord(&mut self, coord: COORDINATE) { unsafe { (*self.ptr).Coord = coord } }
-    pub fn height(&self) -> i32 { unsafe { (*self.ptr).Height } }
-    pub fn set_height(&mut self, height: i32) { unsafe { (*self.ptr).Height = height } }
-    pub fn strength(&self) -> i32 { unsafe { (*self.ptr).Strength as i32 } }
-    pub fn set_strength(&mut self, strength: i32) { unsafe { (*self.ptr).Strength = strength as i16 } }
-    pub fn is_active(&self) -> bool { unsafe { (*self.ptr).IsActive != 0 } }
-    pub fn set_active(&mut self, active: bool) { unsafe { (*self.ptr).IsActive = active as u32 } }
-    pub fn rtti(&self) -> RTTIType { unsafe { (*self.ptr).RTTI } }
-    pub fn id(&self) -> i32 { unsafe { (*self.ptr).ID } }
-    pub fn tarcom(&self) -> TARGET { unsafe { (*self.ptr).TarCom } }
-    pub fn max_speed(&self) -> i32 { unsafe { (*self.ptr).MaxSpeed } }
-    pub fn warhead(&self) -> WarheadType { unsafe { (*self.ptr).Warhead } }
-    pub fn payback(&self) -> *mut TechnoClass { unsafe { (*self.ptr).Payback } }
-    pub fn payback_is(&self, techno: *mut TechnoClass) -> bool { unsafe { (*self.ptr).Payback == techno } }
-    pub fn primary_facing_current(&self) -> DirType { unsafe { FacingClass::Current(&raw const (*self.ptr).PrimaryFacing) } }
-    pub fn primary_facing_desired(&self) -> DirType { unsafe { FacingClass::Desired(&raw const (*self.ptr).PrimaryFacing) } }
+    pub fn coord(&self) -> COORDINATE {
+        unsafe { (*self.ptr).Coord }
+    }
+    pub fn set_coord(&mut self, coord: COORDINATE) {
+        unsafe { (*self.ptr).Coord = coord }
+    }
+    pub fn height(&self) -> i32 {
+        unsafe { (*self.ptr).Height }
+    }
+    pub fn set_height(&mut self, height: i32) {
+        unsafe { (*self.ptr).Height = height }
+    }
+    pub fn strength(&self) -> i32 {
+        unsafe { (*self.ptr).Strength as i32 }
+    }
+    pub fn set_strength(&mut self, strength: i32) {
+        unsafe { (*self.ptr).Strength = strength as i16 }
+    }
+    pub fn is_active(&self) -> bool {
+        unsafe { (*self.ptr).IsActive != 0 }
+    }
+    pub fn set_active(&mut self, active: bool) {
+        unsafe { (*self.ptr).IsActive = active as u32 }
+    }
+    pub fn rtti(&self) -> RTTIType {
+        unsafe { (*self.ptr).RTTI }
+    }
+    pub fn id(&self) -> i32 {
+        unsafe { (*self.ptr).ID }
+    }
+    pub fn tarcom(&self) -> TARGET {
+        unsafe { (*self.ptr).TarCom }
+    }
+    pub fn max_speed(&self) -> i32 {
+        unsafe { (*self.ptr).MaxSpeed }
+    }
+    pub fn warhead(&self) -> WarheadType {
+        unsafe { (*self.ptr).Warhead }
+    }
+    pub fn payback(&self) -> *mut TechnoClass {
+        unsafe { (*self.ptr).Payback }
+    }
+    pub fn payback_is(&self, techno: *mut TechnoClass) -> bool {
+        unsafe { (*self.ptr).Payback == techno }
+    }
+    pub fn primary_facing_current(&self) -> DirType {
+        unsafe { FacingClass::Current(&raw const (*self.ptr).PrimaryFacing) }
+    }
+    pub fn primary_facing_desired(&self) -> DirType {
+        unsafe { FacingClass::Desired(&raw const (*self.ptr).PrimaryFacing) }
+    }
     pub fn set_primary_facing(&mut self, dir: DirType) {
         unsafe { FacingClass::construct_1(&raw mut (*self.ptr).PrimaryFacing, dir) }
     }
-    pub fn is_inaccurate(&self) -> bool { unsafe { (*self.ptr).IsInaccurate != 0 } }
-    pub fn is_to_animate(&self) -> bool { unsafe { (*self.ptr).IsToAnimate != 0 } }
-    pub fn is_locked(&self) -> bool { unsafe { (*self.ptr).IsLocked != 0 } }
-    pub fn set_is_inaccurate(&mut self, v: bool) { unsafe { (*self.ptr).IsInaccurate = v as u32 } }
-    pub fn set_is_to_animate(&mut self, v: bool) { unsafe { (*self.ptr).IsToAnimate = v as u32 } }
-    pub fn is_down(&self) -> bool { unsafe { (*self.ptr).IsDown != 0 } }
-    pub fn set_is_down(&mut self, v: bool) { unsafe { (*self.ptr).IsDown = v as u32 } }
-    pub fn is_in_limbo(&self) -> bool { unsafe { (*self.ptr).IsInLimbo != 0 } }
-    pub fn set_is_in_limbo(&mut self, v: bool) { unsafe { (*self.ptr).IsInLimbo = v as u32 } }
-    pub fn is_falling(&self) -> bool { unsafe { (*self.ptr).IsFalling != 0 } }
-    pub fn set_is_falling(&mut self, v: bool) { unsafe { (*self.ptr).IsFalling = v as u32 } }
-    pub fn riser(&self) -> i32 { unsafe { (*self.ptr).Riser } }
-    pub fn set_riser(&mut self, v: i32) { unsafe { (*self.ptr).Riser = v } }
-    pub fn fuse_timer(&self) -> i32 { unsafe { (*self.ptr).Fuse.Timer as i32 } }
-    pub fn fuse_arming(&self) -> i32 { unsafe { (*self.ptr).Fuse.Arming as i32 } }
-    pub fn fuse_headto(&self) -> COORDINATE { unsafe { (*self.ptr).Fuse.HeadTo } }
-    pub fn fuse_proximity(&self) -> i32 { unsafe { (*self.ptr).Fuse.Proximity as i32 } }
-    pub fn fly_speed_add(&self) -> i32 { unsafe { (*self.ptr).Fly.SpeedAdd as i32 } }
-    pub fn fly_speed_accum(&self) -> i32 { unsafe { (*self.ptr).Fly.SpeedAccum as i32 } }
-    pub fn bullet_type(&self) -> BulletType { unsafe { BulletClass::to_BulletType(self.ptr.cast_const()) } }
+    pub fn is_inaccurate(&self) -> bool {
+        unsafe { (*self.ptr).IsInaccurate != 0 }
+    }
+    pub fn is_to_animate(&self) -> bool {
+        unsafe { (*self.ptr).IsToAnimate != 0 }
+    }
+    pub fn is_locked(&self) -> bool {
+        unsafe { (*self.ptr).IsLocked != 0 }
+    }
+    pub fn set_is_inaccurate(&mut self, v: bool) {
+        unsafe { (*self.ptr).IsInaccurate = v as u32 }
+    }
+    pub fn set_is_to_animate(&mut self, v: bool) {
+        unsafe { (*self.ptr).IsToAnimate = v as u32 }
+    }
+    pub fn is_down(&self) -> bool {
+        unsafe { (*self.ptr).IsDown != 0 }
+    }
+    pub fn set_is_down(&mut self, v: bool) {
+        unsafe { (*self.ptr).IsDown = v as u32 }
+    }
+    pub fn is_in_limbo(&self) -> bool {
+        unsafe { (*self.ptr).IsInLimbo != 0 }
+    }
+    pub fn set_is_in_limbo(&mut self, v: bool) {
+        unsafe { (*self.ptr).IsInLimbo = v as u32 }
+    }
+    pub fn is_falling(&self) -> bool {
+        unsafe { (*self.ptr).IsFalling != 0 }
+    }
+    pub fn set_is_falling(&mut self, v: bool) {
+        unsafe { (*self.ptr).IsFalling = v as u32 }
+    }
+    pub fn riser(&self) -> i32 {
+        unsafe { (*self.ptr).Riser }
+    }
+    pub fn set_riser(&mut self, v: i32) {
+        unsafe { (*self.ptr).Riser = v }
+    }
+    pub fn fuse_timer(&self) -> i32 {
+        unsafe { (*self.ptr).Fuse.Timer as i32 }
+    }
+    pub fn fuse_arming(&self) -> i32 {
+        unsafe { (*self.ptr).Fuse.Arming as i32 }
+    }
+    pub fn fuse_headto(&self) -> COORDINATE {
+        unsafe { (*self.ptr).Fuse.HeadTo }
+    }
+    pub fn fuse_proximity(&self) -> i32 {
+        unsafe { (*self.ptr).Fuse.Proximity as i32 }
+    }
+    pub fn fly_speed_add(&self) -> i32 {
+        unsafe { (*self.ptr).Fly.SpeedAdd as i32 }
+    }
+    pub fn fly_speed_accum(&self) -> i32 {
+        unsafe { (*self.ptr).Fly.SpeedAccum as i32 }
+    }
+    pub fn bullet_type(&self) -> BulletType {
+        unsafe { BulletClass::to_BulletType(self.ptr.cast_const()) }
+    }
     pub fn image_data(&self) -> usize {
         unsafe { ObjectClass::Get_Image_Data(self.ptr as *const ObjectClass) as usize }
     }
     pub fn set_image_data(&mut self, image: usize) {
-        unsafe { (*self.ptr).StubTypeObj.ImageData = image as *const std::ffi::c_void; }
+        unsafe {
+            (*self.ptr).StubTypeObj.ImageData = image as *const std::ffi::c_void;
+        }
     }
 }
 
@@ -589,7 +865,14 @@ impl Drop for Bullet {
 
 impl Default for Bullet {
     fn default() -> Self {
-        Bullet::new(BULLET_GPS_SATELLITE, 0, std::ptr::null_mut(), 0, WARHEAD_AP, 0)
+        Bullet::new(
+            BULLET_GPS_SATELLITE,
+            0,
+            std::ptr::null_mut(),
+            0,
+            WARHEAD_AP,
+            0,
+        )
     }
 }
 
@@ -598,8 +881,22 @@ impl Default for Bullet {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_make(id: i32, target: i32, payback: *mut TechnoClass, strength: i32, warhead: i32, speed: i32) -> *mut BulletClass {
-    let b = Bullet::new(std::mem::transmute(id as i8), target, payback, strength, std::mem::transmute(warhead as i8), speed);
+pub unsafe extern "C" fn cnc_bullet_make(
+    id: i32,
+    target: i32,
+    payback: *mut TechnoClass,
+    strength: i32,
+    warhead: i32,
+    speed: i32,
+) -> *mut BulletClass {
+    let b = Bullet::new(
+        std::mem::transmute(id as i8),
+        target,
+        payback,
+        strength,
+        std::mem::transmute(warhead as i8),
+        speed,
+    );
     let p = b.as_ptr();
     std::mem::forget(b);
     p
@@ -616,7 +913,9 @@ pub unsafe extern "C" fn cnc_bullet_free(f: *mut BulletClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_init() { init() }
+pub unsafe extern "C" fn cnc_bullet_init() {
+    init()
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_ai(f: *mut BulletClass) {
@@ -669,7 +968,10 @@ pub unsafe extern "C" fn cnc_bullet_in_which_layer(f: *const BulletClass) -> i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_forced_to_explode(f: *const BulletClass, coord: *mut u32) -> i32 {
+pub unsafe extern "C" fn cnc_bullet_is_forced_to_explode(
+    f: *const BulletClass,
+    coord: *mut u32,
+) -> i32 {
     unsafe { BulletClass::Is_Forced_To_Explode(f, coord) as i32 }
 }
 
@@ -689,33 +991,62 @@ pub unsafe extern "C" fn cnc_bullet_overlap_list(f: *const BulletClass) -> *cons
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_coord(f: *const BulletClass) -> u32 { unsafe { (*f).Coord } }
+pub unsafe extern "C" fn cnc_bullet_coord(f: *const BulletClass) -> u32 {
+    unsafe { (*f).Coord }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_coord(f: *mut BulletClass, v: u32) { unsafe { (*f).Coord = v } }
+pub unsafe extern "C" fn cnc_bullet_set_coord(f: *mut BulletClass, v: u32) {
+    unsafe { (*f).Coord = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_height(f: *const BulletClass) -> i32 { unsafe { (*f).Height } }
+pub unsafe extern "C" fn cnc_bullet_height(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Height }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_height(f: *mut BulletClass, v: i32) { unsafe { (*f).Height = v } }
+pub unsafe extern "C" fn cnc_bullet_set_height(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).Height = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_strength(f: *const BulletClass) -> i32 { unsafe { (*f).Strength as i32 } }
+pub unsafe extern "C" fn cnc_bullet_strength(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Strength as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_strength(f: *mut BulletClass, v: i32) { unsafe { (*f).Strength = v as i16 } }
+pub unsafe extern "C" fn cnc_bullet_set_strength(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).Strength = v as i16 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_active(f: *const BulletClass) -> i32 { unsafe { ((*f).IsActive != 0) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_is_active(f: *const BulletClass) -> i32 {
+    unsafe { ((*f).IsActive != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_active(f: *mut BulletClass, v: i32) { unsafe { (*f).IsActive = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_bullet_set_active(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).IsActive = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_rtti(f: *const BulletClass) -> i32 { unsafe { (*f).RTTI as i32 } }
+pub unsafe extern "C" fn cnc_bullet_rtti(f: *const BulletClass) -> i32 {
+    unsafe { (*f).RTTI as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_id(f: *const BulletClass) -> i32 { unsafe { (*f).ID } }
+pub unsafe extern "C" fn cnc_bullet_id(f: *const BulletClass) -> i32 {
+    unsafe { (*f).ID }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_tarcom(f: *const BulletClass) -> i32 { unsafe { (*f).TarCom } }
+pub unsafe extern "C" fn cnc_bullet_tarcom(f: *const BulletClass) -> i32 {
+    unsafe { (*f).TarCom }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_max_speed(f: *const BulletClass) -> i32 { unsafe { (*f).MaxSpeed } }
+pub unsafe extern "C" fn cnc_bullet_max_speed(f: *const BulletClass) -> i32 {
+    unsafe { (*f).MaxSpeed }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_warhead(f: *const BulletClass) -> i32 { unsafe { (*f).Warhead as i32 } }
+pub unsafe extern "C" fn cnc_bullet_warhead(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Warhead as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_payback_is(f: *const BulletClass, techno: *mut TechnoClass) -> i32 {
+pub unsafe extern "C" fn cnc_bullet_payback_is(
+    f: *const BulletClass,
+    techno: *mut TechnoClass,
+) -> i32 {
     unsafe { (((*f).Payback) == techno) as i32 }
 }
 #[no_mangle]
@@ -735,45 +1066,85 @@ pub unsafe extern "C" fn cnc_bullet_set_primary_facing(f: *mut BulletClass, dir:
     unsafe { FacingClass::construct_1(&raw mut (*f).PrimaryFacing, dir as u8) }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_inaccurate(f: *const BulletClass) -> i32 { unsafe { (((*f).IsInaccurate) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_is_inaccurate(f: *const BulletClass) -> i32 {
+    unsafe { (((*f).IsInaccurate) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_is_inaccurate(f: *mut BulletClass, v: i32) { unsafe { (*f).IsInaccurate = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_bullet_set_is_inaccurate(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).IsInaccurate = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_to_animate(f: *const BulletClass) -> i32 { unsafe { (((*f).IsToAnimate) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_is_to_animate(f: *const BulletClass) -> i32 {
+    unsafe { (((*f).IsToAnimate) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_is_to_animate(f: *mut BulletClass, v: i32) { unsafe { (*f).IsToAnimate = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_bullet_set_is_to_animate(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).IsToAnimate = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_locked(f: *const BulletClass) -> i32 { unsafe { (((*f).IsLocked) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_is_locked(f: *const BulletClass) -> i32 {
+    unsafe { (((*f).IsLocked) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_down(f: *const BulletClass) -> i32 { unsafe { (((*f).IsDown) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_is_down(f: *const BulletClass) -> i32 {
+    unsafe { (((*f).IsDown) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_is_down(f: *mut BulletClass, v: i32) { unsafe { (*f).IsDown = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_bullet_set_is_down(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).IsDown = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_in_limbo(f: *const BulletClass) -> i32 { unsafe { (((*f).IsInLimbo) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_is_in_limbo(f: *const BulletClass) -> i32 {
+    unsafe { (((*f).IsInLimbo) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_is_in_limbo(f: *mut BulletClass, v: i32) { unsafe { (*f).IsInLimbo = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_bullet_set_is_in_limbo(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).IsInLimbo = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_is_falling(f: *const BulletClass) -> i32 { unsafe { (((*f).IsFalling) != 0) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_is_falling(f: *const BulletClass) -> i32 {
+    unsafe { (((*f).IsFalling) != 0) as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_is_falling(f: *mut BulletClass, v: i32) { unsafe { (*f).IsFalling = (v != 0) as u32 } }
+pub unsafe extern "C" fn cnc_bullet_set_is_falling(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).IsFalling = (v != 0) as u32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_riser(f: *const BulletClass) -> i32 { unsafe { (*f).Riser } }
+pub unsafe extern "C" fn cnc_bullet_riser(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Riser }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_riser(f: *mut BulletClass, v: i32) { unsafe { (*f).Riser = v } }
+pub unsafe extern "C" fn cnc_bullet_set_riser(f: *mut BulletClass, v: i32) {
+    unsafe { (*f).Riser = v }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_fuse_timer(f: *const BulletClass) -> i32 { unsafe { (*f).Fuse.Timer as i32 } }
+pub unsafe extern "C" fn cnc_bullet_fuse_timer(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Fuse.Timer as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_fuse_arming(f: *const BulletClass) -> i32 { unsafe { (*f).Fuse.Arming as i32 } }
+pub unsafe extern "C" fn cnc_bullet_fuse_arming(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Fuse.Arming as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_fuse_headto(f: *const BulletClass) -> u32 { unsafe { (*f).Fuse.HeadTo } }
+pub unsafe extern "C" fn cnc_bullet_fuse_headto(f: *const BulletClass) -> u32 {
+    unsafe { (*f).Fuse.HeadTo }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_fuse_proximity(f: *const BulletClass) -> i32 { unsafe { (*f).Fuse.Proximity as i32 } }
+pub unsafe extern "C" fn cnc_bullet_fuse_proximity(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Fuse.Proximity as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_fly_speed(f: *const BulletClass) -> i32 { unsafe { (*f).Fly.SpeedAdd as i32 } }
+pub unsafe extern "C" fn cnc_bullet_fly_speed(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Fly.SpeedAdd as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_fly_accum(f: *const BulletClass) -> i32 { unsafe { (*f).Fly.SpeedAccum as i32 } }
+pub unsafe extern "C" fn cnc_bullet_fly_accum(f: *const BulletClass) -> i32 {
+    unsafe { (*f).Fly.SpeedAccum as i32 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_bullet_type(f: *const BulletClass) -> i32 { unsafe { BulletClass::to_BulletType(f) as i32 } }
+pub unsafe extern "C" fn cnc_bullet_bullet_type(f: *const BulletClass) -> i32 {
+    unsafe { BulletClass::to_BulletType(f) as i32 }
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_image_data(f: *const BulletClass) -> usize {
     unsafe { ObjectClass::Get_Image_Data(f as *const ObjectClass) as usize }
@@ -783,66 +1154,138 @@ pub unsafe extern "C" fn cnc_bullet_set_image_data(f: *mut BulletClass, image: u
     unsafe { (*f).StubTypeObj.ImageData = image as *const std::ffi::c_void }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_frame() -> i32 { frame() }
+pub unsafe extern "C" fn cnc_bullet_frame() -> i32 {
+    frame()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_frame(v: i32) { set_frame(v) }
+pub unsafe extern "C" fn cnc_bullet_set_frame(v: i32) {
+    set_frame(v)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_game_active() -> i32 { game_active() as i32 }
+pub unsafe extern "C" fn cnc_bullet_game_active() -> i32 {
+    game_active() as i32
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_game_active(v: i32) { set_game_active(v != 0) }
+pub unsafe extern "C" fn cnc_bullet_set_game_active(v: i32) {
+    set_game_active(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_scenario_init() -> i32 { scenario_init() }
+pub unsafe extern "C" fn cnc_bullet_scenario_init() -> i32 {
+    scenario_init()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_pool_allocate_calls() -> i32 { pool_allocate_calls() }
+pub unsafe extern "C" fn cnc_bullet_pool_allocate_calls() -> i32 {
+    pool_allocate_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_pool_free_calls() -> i32 { pool_free_calls() }
+pub unsafe extern "C" fn cnc_bullet_pool_free_calls() -> i32 {
+    pool_free_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_pool_free_all_calls() -> i32 { pool_free_all_calls() }
+pub unsafe extern "C" fn cnc_bullet_pool_free_all_calls() -> i32 {
+    pool_free_all_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_pool_id(f: *const BulletClass) -> i32 { pool_id(f) }
+pub unsafe extern "C" fn cnc_bullet_pool_id(f: *const BulletClass) -> i32 {
+    pool_id(f)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_anim_allocate_calls() -> i32 { anim_allocate_calls() }
+pub unsafe extern "C" fn cnc_bullet_anim_allocate_calls() -> i32 {
+    anim_allocate_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_anim_free_calls() -> i32 { anim_free_calls() }
+pub unsafe extern "C" fn cnc_bullet_anim_free_calls() -> i32 {
+    anim_free_calls()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_random_pick_calls() -> i32 { random_pick_calls() }
-
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_make(is_human: i32, is_gps: i32, is_visionary: i32, house_type: i32) -> *mut HouseClass {
-    make_house(is_human != 0, is_gps != 0, is_visionary != 0, std::mem::transmute(house_type as i8))
+pub unsafe extern "C" fn cnc_bullet_random_pick_calls() -> i32 {
+    random_pick_calls()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_free(h: *mut HouseClass) { unsafe { free_house(h) } }
+pub unsafe extern "C" fn cnc_bullet_house_make(
+    is_human: i32,
+    is_gps: i32,
+    is_visionary: i32,
+    house_type: i32,
+) -> *mut HouseClass {
+    make_house(
+        is_human != 0,
+        is_gps != 0,
+        is_visionary != 0,
+        std::mem::transmute(house_type as i8),
+    )
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_is_human(h: *const HouseClass) -> i32 { unsafe { (((*h).IsHuman) != 0) as i32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_is_gps(h: *const HouseClass) -> i32 { unsafe { (((*h).IsGPSActive) != 0) as i32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_set_gps(h: *mut HouseClass, v: i32) { unsafe { (*h).IsGPSActive = (v != 0) as u32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_is_visionary(h: *const HouseClass) -> i32 { unsafe { (((*h).IsVisionary) != 0) as i32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_set_visionary(h: *mut HouseClass, v: i32) { unsafe { (*h).IsVisionary = (v != 0) as u32 } }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_house_type(h: *const HouseClass) -> i32 { unsafe { (*(*h).Class).House as i32 } }
+pub unsafe extern "C" fn cnc_bullet_house_free(h: *mut HouseClass) {
+    unsafe { free_house(h) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_techno_type_make(image: usize, sentient: i32, footprint: i32) -> *mut TechnoTypeClass {
+pub unsafe extern "C" fn cnc_bullet_house_is_human(h: *const HouseClass) -> i32 {
+    unsafe { (((*h).IsHuman) != 0) as i32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_house_is_gps(h: *const HouseClass) -> i32 {
+    unsafe { (((*h).IsGPSActive) != 0) as i32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_house_set_gps(h: *mut HouseClass, v: i32) {
+    unsafe { (*h).IsGPSActive = (v != 0) as u32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_house_is_visionary(h: *const HouseClass) -> i32 {
+    unsafe { (((*h).IsVisionary) != 0) as i32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_house_set_visionary(h: *mut HouseClass, v: i32) {
+    unsafe { (*h).IsVisionary = (v != 0) as u32 }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_house_type(h: *const HouseClass) -> i32 {
+    unsafe { (*(*h).Class).House as i32 }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_techno_type_make(
+    image: usize,
+    sentient: i32,
+    footprint: i32,
+) -> *mut TechnoTypeClass {
     make_techno_type(image, sentient != 0, footprint != 0)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_techno_type_free(t: *mut TechnoTypeClass) { unsafe { free_techno_type(t) } }
-
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_techno_make(rtti: i32, id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: u32, height: i32, strength: i32) -> *mut TechnoClass {
-    make_techno(std::mem::transmute(rtti as u8), id, house, ty, coord, height, strength as i16)
+pub unsafe extern "C" fn cnc_bullet_techno_type_free(t: *mut TechnoTypeClass) {
+    unsafe { free_techno_type(t) }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_techno_free(o: *mut TechnoClass) { unsafe { free_techno(o) } }
+pub unsafe extern "C" fn cnc_bullet_techno_make(
+    rtti: i32,
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+) -> *mut TechnoClass {
+    make_techno(
+        std::mem::transmute(rtti as u8),
+        id,
+        house,
+        ty,
+        coord,
+        height,
+        strength as i16,
+    )
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_techno_free(o: *mut TechnoClass) {
+    unsafe { free_techno(o) }
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_techno_set_damage_result(o: *mut TechnoClass, result: i32) {
@@ -865,20 +1308,45 @@ pub unsafe extern "C" fn cnc_bullet_techno_strength(o: *const TechnoClass) -> i3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_infantry_type_make(is_dog: i32, speed: i32) -> *mut InfantryTypeClass {
+pub unsafe extern "C" fn cnc_bullet_infantry_type_make(
+    is_dog: i32,
+    speed: i32,
+) -> *mut InfantryTypeClass {
     make_infantry_type(is_dog != 0, std::mem::transmute(speed as i8))
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_infantry_type_free(t: *mut InfantryTypeClass) { unsafe { free_infantry_type(t) } }
-
-#[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_infantry_make(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, inf_type: *mut InfantryTypeClass, coord: u32, height: i32, strength: i32, facing: i32) -> *mut InfantryClass {
-    make_infantry(id, house, ty, inf_type, coord, height, strength as i16, facing as u8)
+pub unsafe extern "C" fn cnc_bullet_infantry_type_free(t: *mut InfantryTypeClass) {
+    unsafe { free_infantry_type(t) }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_infantry_free(o: *mut InfantryClass) { unsafe { free_infantry(o) } }
+pub unsafe extern "C" fn cnc_bullet_infantry_make(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    inf_type: *mut InfantryTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+    facing: i32,
+) -> *mut InfantryClass {
+    make_infantry(
+        id,
+        house,
+        ty,
+        inf_type,
+        coord,
+        height,
+        strength as i16,
+        facing as u8,
+    )
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_bullet_infantry_free(o: *mut InfantryClass) {
+    unsafe { free_infantry(o) }
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_infantry_set_unlimbo_result(o: *mut InfantryClass, v: i32) {
@@ -914,41 +1382,90 @@ pub unsafe extern "C" fn cnc_bullet_infantry_get(o: *const InfantryClass, field:
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_aircraft_make(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: u32, height: i32, strength: i32, layer: i32) -> *mut AircraftClass {
-    make_aircraft(id, house, ty, coord, height, strength as i16, std::mem::transmute(layer as i8))
+pub unsafe extern "C" fn cnc_bullet_aircraft_make(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+    layer: i32,
+) -> *mut AircraftClass {
+    make_aircraft(
+        id,
+        house,
+        ty,
+        coord,
+        height,
+        strength as i16,
+        std::mem::transmute(layer as i8),
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_aircraft_free(o: *mut AircraftClass) { unsafe { free_aircraft(o) } }
+pub unsafe extern "C" fn cnc_bullet_aircraft_free(o: *mut AircraftClass) {
+    unsafe { free_aircraft(o) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_vessel_make(id: i32, house: *mut HouseClass, ty: *mut TechnoTypeClass, coord: u32, height: i32, strength: i32) -> *mut VesselClass {
+pub unsafe extern "C" fn cnc_bullet_vessel_make(
+    id: i32,
+    house: *mut HouseClass,
+    ty: *mut TechnoTypeClass,
+    coord: u32,
+    height: i32,
+    strength: i32,
+) -> *mut VesselClass {
     make_vessel(id, house, ty, coord, height, strength as i16)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_vessel_free(o: *mut VesselClass) { unsafe { free_vessel(o) } }
+pub unsafe extern "C" fn cnc_bullet_vessel_free(o: *mut VesselClass) {
+    unsafe { free_vessel(o) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_building_make(id: i32, house: *mut HouseClass, struct_id: i32, width: i32, height: i32, coord: u32, strength: i32) -> *mut BuildingClass {
+pub unsafe extern "C" fn cnc_bullet_building_make(
+    id: i32,
+    house: *mut HouseClass,
+    struct_id: i32,
+    width: i32,
+    height: i32,
+    coord: u32,
+    strength: i32,
+) -> *mut BuildingClass {
     make_building(id, house, struct_id, width, height, coord, strength as i16)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_building_free(o: *mut BuildingClass) { unsafe { free_building(o) } }
+pub unsafe extern "C" fn cnc_bullet_building_free(o: *mut BuildingClass) {
+    unsafe { free_building(o) }
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_type_slot(id: i32) -> *mut BulletTypeClass { bullet_type_slot(id) }
+pub unsafe extern "C" fn cnc_bullet_type_slot(id: i32) -> *mut BulletTypeClass {
+    bullet_type_slot(id)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_type_set_field(slot: *mut BulletTypeClass, field: i32, value: i64) {
+pub unsafe extern "C" fn cnc_bullet_type_set_field(
+    slot: *mut BulletTypeClass,
+    field: i32,
+    value: i64,
+) {
     bullet_type_set_field(slot, field, value)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_type_get_field(slot: *const BulletTypeClass, field: i32) -> i64 {
+pub unsafe extern "C" fn cnc_bullet_type_get_field(
+    slot: *const BulletTypeClass,
+    field: i32,
+) -> i64 {
     bullet_type_get_field(slot, field)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_type_set_graphic(slot: *mut BulletTypeClass, name: *const std::ffi::c_char) {
+pub unsafe extern "C" fn cnc_bullet_type_set_graphic(
+    slot: *mut BulletTypeClass,
+    name: *const std::ffi::c_char,
+) {
     bullet_type_set_graphic(slot, name)
 }
 #[no_mangle]
@@ -956,23 +1473,51 @@ pub unsafe extern "C" fn cnc_bullet_type_set_image(slot: *mut BulletTypeClass, i
     bullet_type_set_image(slot, image)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_anim_type_slot(anim: i32) -> *mut AnimTypeClass { anim_type_slot(anim) }
+pub unsafe extern "C" fn cnc_bullet_anim_type_slot(anim: i32) -> *mut AnimTypeClass {
+    anim_type_slot(anim)
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_anim_type_set_image(slot: *mut AnimTypeClass, image: usize) {
     anim_type_set_image(slot, image)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_overlay_slot(overlay: i32) -> *mut OverlayTypeClass { overlay_type_slot(overlay) }
+pub unsafe extern "C" fn cnc_bullet_overlay_slot(overlay: i32) -> *mut OverlayTypeClass {
+    overlay_type_slot(overlay)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_overlay_set(slot: *mut OverlayTypeClass, is_high: i32, overlay_type: i32) {
+pub unsafe extern "C" fn cnc_bullet_overlay_set(
+    slot: *mut OverlayTypeClass,
+    is_high: i32,
+    overlay_type: i32,
+) {
     overlay_type_set(slot, is_high != 0, overlay_type)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_cell_set(cell: i32, overlay: i32, land: i32, override_land: i32, visible: i32, bridge: i32, building: i32, techno: *mut TechnoClass) {
-    cell_set(cell, overlay, land, override_land, visible != 0, bridge != 0, building != 0, techno)
+pub unsafe extern "C" fn cnc_bullet_cell_set(
+    cell: i32,
+    overlay: i32,
+    land: i32,
+    override_land: i32,
+    visible: i32,
+    bridge: i32,
+    building: i32,
+    techno: *mut TechnoClass,
+) {
+    cell_set(
+        cell,
+        overlay,
+        land,
+        override_land,
+        visible != 0,
+        bridge != 0,
+        building != 0,
+        techno,
+    )
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_cell_get(cell: i32, field: i32) -> i64 { cell_get(cell, field) }
+pub unsafe extern "C" fn cnc_bullet_cell_get(cell: i32, field: i32) -> i64 {
+    cell_get(cell, field)
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_cell_techno_is(cell: i32, techno: *mut TechnoClass) -> i32 {
     cell_techno_is(cell, techno)
@@ -1050,28 +1595,46 @@ pub unsafe extern "C" fn cnc_bullet_set_rule(homing: i32, ballistic: i32, gravit
     set_rule(homing, ballistic, gravity)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_session_type(t: i32) { set_session_type(t) }
+pub unsafe extern "C" fn cnc_bullet_set_session_type(t: i32) {
+    set_session_type(t)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_session_type() -> i32 { session_type() }
+pub unsafe extern "C" fn cnc_bullet_session_type() -> i32 {
+    session_type()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_player_ptr(h: *mut HouseClass) { set_player_ptr(h) }
+pub unsafe extern "C" fn cnc_bullet_set_player_ptr(h: *mut HouseClass) {
+    set_player_ptr(h)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_register(obj: *mut ObjectClass) { register_object(obj) }
+pub unsafe extern "C" fn cnc_bullet_register(obj: *mut ObjectClass) {
+    register_object(obj)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_unregister(obj: *mut ObjectClass) { unregister_object(obj) }
+pub unsafe extern "C" fn cnc_bullet_unregister(obj: *mut ObjectClass) {
+    unregister_object(obj)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_reset_registry() { reset_registry() }
+pub unsafe extern "C" fn cnc_bullet_reset_registry() {
+    reset_registry()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_explosion_victim(v: *mut std::ffi::c_void) { set_explosion_victim(v) }
+pub unsafe extern "C" fn cnc_bullet_set_explosion_victim(v: *mut std::ffi::c_void) {
+    set_explosion_victim(v)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_set_combat_anim(anim: i32) { set_combat_anim(anim) }
+pub unsafe extern "C" fn cnc_bullet_set_combat_anim(anim: i32) {
+    set_combat_anim(anim)
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_logic_clear() {
     unsafe {
         let l = generated::Logic_82_get_mut();
         (*l).CountVal = 0;
-        for i in 0..64 { (*l).Items[i] = std::ptr::null_mut(); }
+        for i in 0..64 {
+            (*l).Items[i] = std::ptr::null_mut();
+        }
     }
 }
 #[no_mangle]
@@ -1082,11 +1645,17 @@ pub unsafe extern "C" fn cnc_bullet_logic_add(obj: *mut ObjectClass) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_logic_count() -> i32 { logic().CountVal }
+pub unsafe extern "C" fn cnc_bullet_logic_count() -> i32 {
+    logic().CountVal
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_logic_submit_calls() -> i32 { logic().SubmitCalls }
+pub unsafe extern "C" fn cnc_bullet_logic_submit_calls() -> i32 {
+    logic().SubmitCalls
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_logic_delete_calls() -> i32 { logic().DeleteCalls }
+pub unsafe extern "C" fn cnc_bullet_logic_delete_calls() -> i32 {
+    logic().DeleteCalls
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_draw_get(field: i32) -> i64 {
@@ -1166,9 +1735,13 @@ pub unsafe extern "C" fn cnc_bullet_do_atom_get(field: i32) -> i64 {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_anim_count() -> i32 { unsafe { AnimPoolClass::Count(&*anims()) } }
+pub unsafe extern "C" fn cnc_bullet_anim_count() -> i32 {
+    unsafe { AnimPoolClass::Count(&*anims()) }
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_pool_count() -> i32 { unsafe { BulletPoolClass::Count(&*bullets()) } }
+pub unsafe extern "C" fn cnc_bullet_pool_count() -> i32 {
+    unsafe { BulletPoolClass::Count(&*bullets()) }
+}
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_pool_ptr(index: i32) -> *mut BulletClass {
     unsafe { BulletPoolClass::Ptr(&*bullets(), index) }
@@ -1181,7 +1754,9 @@ pub unsafe extern "C" fn cnc_bullet_anim_ptr(index: i32) -> *mut AnimClass {
 pub unsafe extern "C" fn cnc_bullet_anim_get(index: i32, field: i32) -> i64 {
     unsafe {
         let a = AnimPoolClass::Ptr(&*anims(), index);
-        if a.is_null() { return -777; }
+        if a.is_null() {
+            return -777;
+        }
         match field {
             0 => (*a).Type as i64,
             1 => (*a).Coord as i64,
@@ -1199,10 +1774,15 @@ pub unsafe extern "C" fn cnc_bullet_anim_get(index: i32, field: i32) -> i64 {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bullet_anim_attached_is(index: i32, expected: *mut ObjectClass) -> i32 {
+pub unsafe extern "C" fn cnc_bullet_anim_attached_is(
+    index: i32,
+    expected: *mut ObjectClass,
+) -> i32 {
     unsafe {
         let a = AnimPoolClass::Ptr(&*anims(), index);
-        if a.is_null() { return 0; }
+        if a.is_null() {
+            return 0;
+        }
         (((*a).AttachedObject) == expected) as i32
     }
 }
@@ -1210,7 +1790,9 @@ pub unsafe extern "C" fn cnc_bullet_anim_attached_is(index: i32, expected: *mut 
 pub unsafe extern "C" fn cnc_bullet_anim_last_sort_target(index: i32) -> i64 {
     unsafe {
         let a = AnimPoolClass::Ptr(&*anims(), index);
-        if a.is_null() { return -777; }
+        if a.is_null() {
+            return -777;
+        }
         (*a).LastSortTarget as i64
     }
 }
@@ -1336,4 +1918,3 @@ pub unsafe extern "C" fn cnc_bullet_map_set_last_layers(layer: i32) {
 pub unsafe extern "C" fn cnc_bullet_class_is_valid(f: *const BulletClass) -> i32 {
     unsafe { ((*f).Class.Ptr != std::ptr::null_mut()) as i32 }
 }
-

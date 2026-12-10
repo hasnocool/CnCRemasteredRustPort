@@ -51,10 +51,7 @@ pub fn destroy_connection(id: i32, error: i32) {
 
 /// `Process_Global_Packet(packet, address)`: the shipped stub ignores both
 /// arguments and returns `false` (no packet handled).
-pub fn process_global_packet(
-    packet: *mut GlobalPacketType,
-    address: *mut IPXAddressClass,
-) -> bool {
+pub fn process_global_packet(packet: *mut GlobalPacketType, address: *mut IPXAddressClass) -> bool {
     unsafe { generated::Process_Global_Packet_1(packet, address) }
 }
 

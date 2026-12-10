@@ -38,9 +38,8 @@ mod generated {
 
 pub use generated::{
     CommHeaderType, ConnectionClass_ConnectionEnum_PACKET_ACK,
-    ConnectionClass_ConnectionEnum_PACKET_DATA_ACK,
-    ConnectionClass_ConnectionEnum_PACKET_DATA_NOACK,
-    ConnectionClass_ConnectionEnum_PACKET_COUNT, ReceiveQueueType, SendQueueType,
+    ConnectionClass_ConnectionEnum_PACKET_COUNT, ConnectionClass_ConnectionEnum_PACKET_DATA_ACK,
+    ConnectionClass_ConnectionEnum_PACKET_DATA_NOACK, ReceiveQueueType, SendQueueType,
 };
 
 // ---------------------------------------------------------------------------
@@ -303,7 +302,13 @@ pub extern "C" fn cnc_noseqcon_new(
     timeout: u32,
 ) -> *mut NoseqConnection {
     Box::into_raw(Box::new(NoseqConnection::new(
-        numsend, numreceive, maxlen, magicnum, retry_delta, max_retries, timeout,
+        numsend,
+        numreceive,
+        maxlen,
+        magicnum,
+        retry_delta,
+        max_retries,
+        timeout,
     )))
 }
 

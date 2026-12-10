@@ -59,10 +59,16 @@ fn set_autoscroll_minus_one_toggles() {
     let mut scroll = Scroll::new();
     assert!(scroll.is_auto_scroll());
 
-    assert!(scroll.set_autoscroll(-1), "returns the state before toggling");
+    assert!(
+        scroll.set_autoscroll(-1),
+        "returns the state before toggling"
+    );
     assert!(!scroll.is_auto_scroll());
 
-    assert!(!scroll.set_autoscroll(-1), "returns the state before toggling");
+    assert!(
+        !scroll.set_autoscroll(-1),
+        "returns the state before toggling"
+    );
     assert!(scroll.is_auto_scroll());
 }
 

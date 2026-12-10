@@ -11,11 +11,10 @@
 // (`:466-472`).
 
 use cnc_power::{
-    cnc_power_ai, cnc_power_draw_it, cnc_power_flash_power,
-    cnc_power_init_clear, cnc_power_one_time, cnc_power_power_button_action,
-    cnc_power_power_height, cnc_power_record, cnc_power_record_reset,
-    cnc_power_refresh_cells, cnc_power_set_flash_timer, cnc_power_set_house,
-    cnc_power_set_lock, cnc_power_set_sidebar,
+    cnc_power_ai, cnc_power_draw_it, cnc_power_flash_power, cnc_power_init_clear,
+    cnc_power_one_time, cnc_power_power_button_action, cnc_power_power_height, cnc_power_record,
+    cnc_power_record_reset, cnc_power_refresh_cells, cnc_power_set_flash_timer,
+    cnc_power_set_house, cnc_power_set_lock, cnc_power_set_sidebar,
 };
 
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -42,9 +41,9 @@ fn reset(sidebar: i32, house: (i32, i32), lock: i32) {
     }
 }
 
-const POWER_X: i32 = 240;      // 10 * ICON_PIXEL_W, DISPLAY.H:42
-const POWER_Y: i32 = 97;       // 88 + 9, POWER.H
-const POWER_HEIGHT: i32 = 80;  // POWER.H
+const POWER_X: i32 = 240; // 10 * ICON_PIXEL_W, DISPLAY.H:42
+const POWER_Y: i32 = 97; // 88 + 9, POWER.H
+const POWER_HEIGHT: i32 = 80; // POWER.H
 const REFRESH_SIDEBAR: i16 = 32766; // DEFINES.H:280
 
 // ---------------------------------------------------------------------
@@ -56,16 +55,16 @@ fn constructor_sets_the_shipped_null_state() {
     let _g = serial();
     unsafe { cnc_power_record_reset() };
     let s = power().state();
-    assert_eq!(s[0], 0);  // IsToRedraw = false
-    assert_eq!(s[1], 0);  // IsActive = false
-    assert_eq!(s[2], 0);  // FlashTimer(0)
+    assert_eq!(s[0], 0); // IsToRedraw = false
+    assert_eq!(s[1], 0); // IsActive = false
+    assert_eq!(s[2], 0); // FlashTimer(0)
     assert_eq!(s[3], -1); // RecordedDrain
     assert_eq!(s[4], -1); // RecordedPower
-    assert_eq!(s[5], 0);  // DesiredDrainHeight
-    assert_eq!(s[6], 0);  // DesiredPowerHeight
-    assert_eq!(s[7], 0);  // DrainHeight
-    assert_eq!(s[8], 0);  // PowerHeight
-    assert_eq!(s[9], 0);  // DrainBounce
+    assert_eq!(s[5], 0); // DesiredDrainHeight
+    assert_eq!(s[6], 0); // DesiredPowerHeight
+    assert_eq!(s[7], 0); // DrainHeight
+    assert_eq!(s[8], 0); // PowerHeight
+    assert_eq!(s[9], 0); // DrainBounce
     assert_eq!(s[10], 0); // PowerBounce
     assert_eq!(s[11], 0); // PowerDir
     assert_eq!(s[12], 0); // DrainDir
@@ -141,7 +140,7 @@ fn draw_it_skips_without_the_flag_or_complete() {
     assert_eq!(r.DrawCalls, 0);
     assert_eq!(r.BaseCalls, 2);
     assert_eq!(r.BaseKind[1], 3); // RadarClass::Draw_It
-    assert_eq!(r.BaseA[1], 0);    // complete = false
+    assert_eq!(r.BaseA[1], 0); // complete = false
 }
 
 #[test]
@@ -171,7 +170,7 @@ fn draw_it_complete_pins_shapes_and_marker() {
     assert_eq!(r.DrawY[0], 88);
     assert_eq!(r.DrawWindow[0], 0); // WINDOW_MAIN
     assert_eq!(r.DrawFlags[0], 0x10); // SHAPE_WIN_REL
-    assert_eq!(r.DrawFading[0], 0);   // FlashTimer is 0
+    assert_eq!(r.DrawFading[0], 0); // FlashTimer is 0
     assert_eq!(r.DrawWhich[1], 2); // POWER.SHP
     assert_eq!(r.DrawShapeNum[1], 0);
     assert_eq!(r.DrawX[1], 241);
@@ -370,7 +369,7 @@ fn power_height_curve_matches_the_shipped_steps() {
     assert_eq!(ph(100), 15);
     assert_eq!(ph(200), 27);
     assert_eq!(ph(300), 37);
-    assert_eq!(ph(50), 7);  // (78 / 5) * 50 / 100
+    assert_eq!(ph(50), 7); // (78 / 5) * 50 / 100
     assert_eq!(ph(0), 0);
     assert_eq!(ph(1000), 68);
 }
@@ -438,7 +437,7 @@ fn flash_power_sets_the_duration_and_redraw() {
     unsafe { cnc_power_flash_power() };
     let s = power().state();
     assert_eq!(s[2], 15); // TICKS_PER_SECOND
-    assert_eq!(s[0], 1);  // IsToRedraw
+    assert_eq!(s[0], 1); // IsToRedraw
     let r = record();
     assert_eq!(r.RedrawCalls, 1);
     assert_eq!(r.RedrawComplete[0], 0);

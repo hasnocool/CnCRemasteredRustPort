@@ -41,7 +41,12 @@
 //! the `WARHEAD.CPP` constructor state; the harness configures the rows it
 //! exercises. `Rule` starts with `RULES.CPP:222-263`'s defaults.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -110,12 +115,7 @@ pub fn set_warhead_modifier(index: i32, armor: i32, raw: u32) {
 }
 
 /// `Modify_Damage(damage, warhead, armor, distance)`.
-pub fn modify_damage(
-    damage: i32,
-    warhead: WarheadType,
-    armor: ArmorType,
-    distance: i32,
-) -> i32 {
+pub fn modify_damage(damage: i32, warhead: WarheadType, armor: ArmorType, distance: i32) -> i32 {
     unsafe { generated::Modify_Damage_28(damage, warhead, armor, distance) }
 }
 
@@ -337,7 +337,12 @@ pub unsafe extern "C" fn cnc_combat_explosion_damage(
     source: *mut ObjectClass,
     warhead: i32,
 ) {
-    explosion_damage(coord, strength, source as *mut TechnoClass, warhead as WarheadType);
+    explosion_damage(
+        coord,
+        strength,
+        source as *mut TechnoClass,
+        warhead as WarheadType,
+    );
 }
 
 /// # Safety

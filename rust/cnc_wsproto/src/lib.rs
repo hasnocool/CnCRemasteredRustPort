@@ -206,16 +206,12 @@ impl WinsockInterface {
     }
 
     pub fn packet_byte(&self, incoming: bool, index: i32, offset: i32) -> u8 {
-        unsafe {
-            WinsockInterfaceClass::stub_packet_byte(self.raw, incoming, index, offset)
-        }
+        unsafe { WinsockInterfaceClass::stub_packet_byte(self.raw, incoming, index, offset) }
     }
 
     pub fn packet_address_byte(&self, incoming: bool, index: i32, offset: i32) -> u8 {
         unsafe {
-            WinsockInterfaceClass::stub_packet_address_byte(
-                self.raw, incoming, index, offset,
-            )
+            WinsockInterfaceClass::stub_packet_address_byte(self.raw, incoming, index, offset)
         }
     }
 
@@ -474,13 +470,7 @@ pub unsafe extern "C" fn cnc_wsproto_stub_push_packet(
     length: i32,
     address: *const u8,
 ) {
-    WinsockInterfaceClass::stub_push_packet(
-        (*object).raw,
-        incoming != 0,
-        buffer,
-        length,
-        address,
-    );
+    WinsockInterfaceClass::stub_push_packet((*object).raw, incoming != 0, buffer, length, address);
 }
 
 #[test]

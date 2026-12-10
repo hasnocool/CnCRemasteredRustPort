@@ -288,7 +288,14 @@ pub unsafe fn rec_text_print_int(which: i32, x: i32, y: i32, _fore: i32, _back: 
     RECORD.TextPrintCalls += 1;
 }
 
-pub unsafe fn rec_text_print_str(_text: *const c_char, x: i32, y: i32, _fore: i32, _back: i32, _flags: u16) {
+pub unsafe fn rec_text_print_str(
+    _text: *const c_char,
+    x: i32,
+    y: i32,
+    _fore: i32,
+    _back: i32,
+    _flags: u16,
+) {
     if RECORD.TextPrintCalls < 4 {
         RECORD.TextPrintWhich[RECORD.TextPrintCalls as usize] = 0;
         RECORD.TextPrintX[RECORD.TextPrintCalls as usize] = x;
@@ -322,10 +329,22 @@ pub unsafe fn rec_input(key: i32) {
 }
 
 pub unsafe fn rec_add_tail(
-    this_kind: i32, this_id: i32, this_x: i32, this_y: i32, this_w: i32, this_h: i32,
-    list_kind: i32, list_id: i32, list_x: i32, list_y: i32, list_w: i32, list_h: i32,
+    this_kind: i32,
+    this_id: i32,
+    this_x: i32,
+    this_y: i32,
+    this_w: i32,
+    this_h: i32,
+    list_kind: i32,
+    list_id: i32,
+    list_x: i32,
+    list_y: i32,
+    list_w: i32,
+    list_h: i32,
 ) {
-    let _ = (this_kind, this_x, this_y, this_w, this_h, list_kind, list_x, list_y);
+    let _ = (
+        this_kind, this_x, this_y, this_w, this_h, list_kind, list_x, list_y,
+    );
     let _ = (list_w, list_h);
     if RECORD.AddTailCalls < 8 {
         RECORD.AddTailThisID[RECORD.AddTailCalls as usize] = this_id;
@@ -339,8 +358,14 @@ pub unsafe fn rec_draw_all(_forced: i32) {
 }
 
 pub unsafe fn rec_draw_visit(
-    _kind: i32, _id: i32, _x: i32, _y: i32, _w: i32, _h: i32,
-    _redrew: i32, _repaint: i32,
+    _kind: i32,
+    _id: i32,
+    _x: i32,
+    _y: i32,
+    _w: i32,
+    _h: i32,
+    _redrew: i32,
+    _repaint: i32,
 ) {
     RECORD.VisitCalls += 1;
 }
@@ -433,7 +458,9 @@ pub unsafe extern "C" fn cnc_confdlg_td_process_string(string: *const c_char) ->
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_confdlg_td_record_reset() {
-    RECORD = ConfDlgRecord { ..Default::default() };
+    RECORD = ConfDlgRecord {
+        ..Default::default()
+    };
     INPUT_HEAD = 0;
     INPUT_TAIL = 0;
     ALL_SURFACES.SurfacesRestored = 0;

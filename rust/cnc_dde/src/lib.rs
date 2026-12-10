@@ -327,7 +327,10 @@ pub unsafe extern "C" fn cnc_dde_get_conv_handle(instance: *mut Instance_Class) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dde_set_conv_handle(instance: *mut Instance_Class, handle: *mut c_void) {
+pub unsafe extern "C" fn cnc_dde_set_conv_handle(
+    instance: *mut Instance_Class,
+    handle: *mut c_void,
+) {
     (*instance).conv_handle = handle;
 }
 
@@ -377,7 +380,10 @@ pub unsafe extern "C" fn cnc_dde_get_system_topic(instance: *mut Instance_Class)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dde_set_system_topic(instance: *mut Instance_Class, topic: *mut c_void) {
+pub unsafe extern "C" fn cnc_dde_set_system_topic(
+    instance: *mut Instance_Class,
+    topic: *mut c_void,
+) {
     (*instance).system_topic = topic;
 }
 
@@ -387,7 +393,10 @@ pub unsafe extern "C" fn cnc_dde_get_instance_handle(instance: *mut Instance_Cla
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dde_set_instance_handle(instance: *mut Instance_Class, handle: *mut c_void) {
+pub unsafe extern "C" fn cnc_dde_set_instance_handle(
+    instance: *mut Instance_Class,
+    handle: *mut c_void,
+) {
     (*instance).instance = handle;
 }
 

@@ -84,10 +84,7 @@ mod generated {
         /// member (`LIST.CPP:139`); the translation makes the overload
         /// private, so the tests add entries through this pass-through.
         pub unsafe fn add_item_public(&mut self, text: *const c_char) -> i32 {
-            ListClass::Add_Item_3(
-                &mut *(self as *mut MusicListClass as *mut ListClass),
-                text,
-            )
+            ListClass::Add_Item_3(&mut *(self as *mut MusicListClass as *mut ListClass), text)
         }
     }
 
@@ -98,16 +95,34 @@ mod generated {
         /// MSlider_*, FXSlider_*).
         pub fn geometry(&self) -> [i32; 28] {
             [
-                self.Option_Width, self.Option_Height, self.Option_X, self.Option_Y,
-                self.Listbox_X, self.Listbox_Y, self.Listbox_W, self.Listbox_H,
-                self.Button_Width, self.Button_X, self.Button_Y,
-                self.Stop_X, self.Stop_Y,
-                self.Play_X, self.Play_Y,
+                self.Option_Width,
+                self.Option_Height,
+                self.Option_X,
+                self.Option_Y,
+                self.Listbox_X,
+                self.Listbox_Y,
+                self.Listbox_W,
+                self.Listbox_H,
+                self.Button_Width,
+                self.Button_X,
+                self.Button_Y,
+                self.Stop_X,
+                self.Stop_Y,
+                self.Play_X,
+                self.Play_Y,
                 self.OnOff_Width,
-                self.Shuffle_X, self.Shuffle_Y,
-                self.Repeat_X, self.Repeat_Y,
-                self.MSlider_X, self.MSlider_Y, self.MSlider_W, self.MSlider_Height,
-                self.FXSlider_X, self.FXSlider_Y, self.FXSlider_W, self.FXSlider_Height,
+                self.Shuffle_X,
+                self.Shuffle_Y,
+                self.Repeat_X,
+                self.Repeat_Y,
+                self.MSlider_X,
+                self.MSlider_Y,
+                self.MSlider_W,
+                self.MSlider_Height,
+                self.FXSlider_X,
+                self.FXSlider_Y,
+                self.FXSlider_W,
+                self.FXSlider_Height,
             ]
         }
     }
@@ -137,9 +152,7 @@ pub static mut OPTIONS: OptionsClass = OptionsClass {
     IsScoreShuffle: 0,
 };
 
-pub static mut THEME: ThemeClass = ThemeClass {
-    Score: 3,
-};
+pub static mut THEME: ThemeClass = ThemeClass { Score: 3 };
 
 pub static mut GAME_TO_PLAY: i32 = 0;
 pub static mut LOGIC_PAGE: *mut GraphicViewPortClass = null_mut();
@@ -453,8 +466,8 @@ pub unsafe fn hires_retrieve(name: *const c_char) -> *const c_void {
 // ---------------------------------------------------------------------------
 
 static THEME_ALLOWED: [u8; 37] = [
-    1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0,
 ];
 
 fn theme_length(index: i32) -> i32 {
@@ -720,8 +733,16 @@ pub unsafe fn rec_draw_all(forced: i32) {
     RECORD.DrawAllCalls += 1;
 }
 
-pub unsafe fn rec_draw_visit(kind: i32, id: i32, x: i32, y: i32, w: i32, h: i32,
-                             redrew: i32, repaint: i32) {
+pub unsafe fn rec_draw_visit(
+    kind: i32,
+    id: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    redrew: i32,
+    repaint: i32,
+) {
     if RECORD.VisitCalls < 16 {
         let entry = &mut RECORD.Visit[RECORD.VisitCalls as usize];
         entry.kind = kind;

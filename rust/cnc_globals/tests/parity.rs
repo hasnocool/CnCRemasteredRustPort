@@ -39,11 +39,23 @@ fn shipped_initialisers_and_mutations() {
 
     // `fixed` damages: `fixed(int)` stores the value in `Whole`, so the raw
     // is `value << 16` (`FIXED.H:96`).
-    assert_eq!(fixed_raw(unsafe { *QuakeUnitDamage_108_get() }), 0x0300_0000);
-    assert_eq!(fixed_raw(unsafe { *QuakeBuildingDamage_109_get() }), 0x0300_0000);
-    assert_eq!(fixed_raw(unsafe { *ChronoTankDuration_112_get() }), 0x0300_0000);
+    assert_eq!(
+        fixed_raw(unsafe { *QuakeUnitDamage_108_get() }),
+        0x0300_0000
+    );
+    assert_eq!(
+        fixed_raw(unsafe { *QuakeBuildingDamage_109_get() }),
+        0x0300_0000
+    );
+    assert_eq!(
+        fixed_raw(unsafe { *ChronoTankDuration_112_get() }),
+        0x0300_0000
+    );
     assert_eq!(fixed_raw(unsafe { *EngineerDamage_113_get() }), 0x0055_0000);
-    assert_eq!(fixed_raw(unsafe { *EngineerCaptureLevel_114_get() }), 0x0040_0000);
+    assert_eq!(
+        fixed_raw(unsafe { *EngineerCaptureLevel_114_get() }),
+        0x0040_0000
+    );
 
     // Argument-built globals record their arguments.
     let sysmem = unsafe { SysMemPage_117_get() };
@@ -54,7 +66,10 @@ fn shipped_initialisers_and_mutations() {
     assert!(modex.Ptr.is_null());
     let seen = unsafe { SeenBuff_225_get() };
     assert!(std::ptr::eq(seen.Buffer, unsafe { VisiblePage_223_get() }));
-    assert_eq!((seen.X, seen.Y, seen.Width, seen.Height), (0, 0, 3072, 3072));
+    assert_eq!(
+        (seen.X, seen.Y, seen.Width, seen.Height),
+        (0, 0, 3072, 3072)
+    );
     let hid = unsafe { HidPage_226_get() };
     assert!(std::ptr::eq(hid.Buffer, unsafe { HiddenPage_224_get() }));
     assert_eq!((hid.Width, hid.Height), (3072, 3072));

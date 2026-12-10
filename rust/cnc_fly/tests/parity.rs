@@ -13,7 +13,7 @@
 //! for the proof against the real instructions.
 
 use cnc_coord::*;
-use cnc_fly::{Fly, MPH_IMMOBILE, div, impact};
+use cnc_fly::{div, impact, Fly, MPH_IMMOBILE};
 
 // ---------------------------------------------------------------------------
 // `Fly_Speed`: the throttle
@@ -33,7 +33,11 @@ fn the_throttle_is_the_ceiling_times_a_rounded_fraction() {
     // 128 over 256 is exactly one half, and the shipped conversion rounds a half
     // up. 18 * 1 = 18, and the first frame accumulates 18 - 10 = 8.
     f.fly_speed(128, 18);
-    assert_eq!(f.get_speed(), 18, "half the ceiling rounds up to the ceiling");
+    assert_eq!(
+        f.get_speed(),
+        18,
+        "half the ceiling rounds up to the ceiling"
+    );
     let mut c = cnc_coord::coord(100, 100);
     assert_eq!(f.physics(&mut c, DIR_E) as i32, impact::NORMAL as i32);
     assert_eq!(f.speed_accum(), 8, "18 leptons is one pixel and 8 over");
@@ -90,9 +94,16 @@ fn an_immobile_fly_does_not_move() {
     assert_eq!(f.get_speed(), MPH_IMMOBILE);
     assert_eq!(f.speed_accum(), 0);
     let mut c = cnc_coord::coord(100, 100);
-    assert_eq!(f.physics(&mut c, DIR_E) as i32, impact::NONE as i32,
-               "immobile is no movement");
-    assert_eq!(c, cnc_coord::coord(100, 100), "and the coordinate is untouched");
+    assert_eq!(
+        f.physics(&mut c, DIR_E) as i32,
+        impact::NONE as i32,
+        "immobile is no movement"
+    );
+    assert_eq!(
+        c,
+        cnc_coord::coord(100, 100),
+        "and the coordinate is untouched"
+    );
     // However many frames.
     for _ in 0..40 {
         assert_eq!(f.physics(&mut c, DIR_E) as i32, impact::NONE as i32);
@@ -124,12 +135,19 @@ fn the_accumulator_makes_the_motion_sub_pixel() {
         (194, 8),
     ];
     for (index, (want_x, want_accum)) in measured.iter().enumerate() {
-        assert_eq!(f.physics(&mut c, DIR_E) as i32, impact::NORMAL as i32,
-                   "frame {} moves", index);
-        assert_eq!(f.speed_accum(), *want_accum,
-                   "frame {}'s carry", index);
-        assert_eq!(cnc_coord::coord_x(c), *want_x,
-                   "frame {}'s X lepton component", index);
+        assert_eq!(
+            f.physics(&mut c, DIR_E) as i32,
+            impact::NORMAL as i32,
+            "frame {} moves",
+            index
+        );
+        assert_eq!(f.speed_accum(), *want_accum, "frame {}'s carry", index);
+        assert_eq!(
+            cnc_coord::coord_x(c),
+            *want_x,
+            "frame {}'s X lepton component",
+            index
+        );
     }
 }
 
@@ -140,17 +158,26 @@ fn the_accumulator_makes_the_motion_sub_pixel() {
 /// frame after.
 #[test]
 fn a_large_ceiling_moves_every_frame() {
-    for maximum in [15u8, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180,
-                    195, 210, 225, 240, 255] {
+    for maximum in [
+        15u8, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255,
+    ] {
         let mut f = Fly::new();
         f.fly_speed(128, maximum);
         let mut c = cnc_coord::coord(100, 100);
-        assert_eq!(f.physics(&mut c, DIR_E) as i32, impact::NORMAL as i32,
-                   "ceiling {} moves on the first frame", maximum);
+        assert_eq!(
+            f.physics(&mut c, DIR_E) as i32,
+            impact::NORMAL as i32,
+            "ceiling {} moves on the first frame",
+            maximum
+        );
         // And it keeps moving.
         for _ in 0..39 {
-            assert_eq!(f.physics(&mut c, DIR_E) as i32, impact::NORMAL as i32,
-                       "ceiling {} keeps moving", maximum);
+            assert_eq!(
+                f.physics(&mut c, DIR_E) as i32,
+                impact::NORMAL as i32,
+                "ceiling {} keeps moving",
+                maximum
+            );
         }
     }
 }
@@ -170,8 +197,11 @@ fn the_edge_puts_the_coordinate_back() {
     // move at all.
     let start = cnc_coord::coord(0x100, 0xF100);
     let mut c = start;
-    assert_eq!(f.physics(&mut c, DIR_E) as i32, impact::EDGE as i32,
-               "the move sets the mask");
+    assert_eq!(
+        f.physics(&mut c, DIR_E) as i32,
+        impact::EDGE as i32,
+        "the move sets the mask"
+    );
     assert_eq!(c, start, "and the coordinate is put back, not moved");
     // And it keeps refusing, frame after frame.
     for _ in 0..10 {
@@ -211,8 +241,12 @@ fn every_facing_moves_the_fly() {
         f.fly_speed(255, 255);
         let start = cnc_coord::coord(0x800, 0x800);
         let mut c = start;
-        assert_eq!(f.physics(&mut c, facing) as i32, impact::NORMAL as i32,
-                   "facing {} moves", facing as i32);
+        assert_eq!(
+            f.physics(&mut c, facing) as i32,
+            impact::NORMAL as i32,
+            "facing {} moves",
+            facing as i32
+        );
         assert_ne!(c, start, "and the coordinate changed");
     }
 }

@@ -230,7 +230,11 @@ pub unsafe fn Wait_Vert_Blank_30() {
 }
 
 pub unsafe fn Set_Palette_31(palette: *mut c_void) {
-    let which = if palette == crate::LOADED_PALETTE { 3 } else { 0 };
+    let which = if palette == crate::LOADED_PALETTE {
+        3
+    } else {
+        0
+    };
     add_event(21, std::ptr::null(), &[which]);
 }
 
@@ -263,11 +267,7 @@ pub unsafe fn Interpolate_2X_Scale_35(
     dest: *mut generated::GraphicBufferClass,
     name: *const c_char,
 ) {
-    add_event(
-        26,
-        name,
-        &[object_id(source), object_id(dest)],
-    );
+    add_event(26, name, &[object_id(source), object_id(dest)]);
 }
 
 pub unsafe fn Set_Font_25(fontptr: *const c_void) -> *mut c_void {
@@ -292,7 +292,11 @@ pub unsafe fn Load_Uncompress_21(
     dest: *mut generated::GraphicBufferClass,
     reserved: *mut c_void,
 ) -> i64 {
-    let reserved_flag = if reserved as usize == crate::PALETTE as usize { 1 } else { 0 };
+    let reserved_flag = if reserved as usize == crate::PALETTE as usize {
+        1
+    } else {
+        0
+    };
     add_event(
         4,
         name_ptr((*file).Name),
@@ -383,11 +387,7 @@ pub unsafe fn Text_String_39(string: i32) -> *const c_char {
 }
 
 /// cpp2rust lowers `sprintf(fname, "NODEND%d", selection)` to this helper.
-pub unsafe fn cnc_sprintf(
-    dest: *mut c_char,
-    _format: *const c_char,
-    args: Box<[i64; 1]>,
-) -> i32 {
+pub unsafe fn cnc_sprintf(dest: *mut c_char, _format: *const c_char, args: Box<[i64; 1]>) -> i32 {
     let mut digits = [0u8; 24];
     let number = args[0];
     let negative = number < 0;

@@ -24,16 +24,37 @@ fn cstr_bytes<const N: usize>(arr: &[c_char; N]) -> &str {
 
 #[test]
 fn the_access_codes_are_the_shipped_five_eleven_and_six() {
-    assert_eq!(play_codes(), &[
-        0xE079_2D6D, 0x9004_6ECF, 0xC3EE_9A26, 0xED38_2178, 0,
-    ]);
-    assert_eq!(cheat_codes(), &[
-        0xA0E2_AB53, 0x0053_2693, 0x7DDF_F824, 0x2CB5_CF01, 0xB5B6_3531,
-        0xDFAB_C23A, 0x52B1_9A22, 0xBE79_088C, 0xB216_AE7E, 0x0E07_B213, 0,
-    ]);
-    assert_eq!(editor_codes(), &[
-        0xA2C0_9326, 0x1F94_4BB3, 0xDE07_154D, 0x0E07_B213, 0x16B1_70B1, 0,
-    ]);
+    assert_eq!(
+        play_codes(),
+        &[0xE079_2D6D, 0x9004_6ECF, 0xC3EE_9A26, 0xED38_2178, 0,]
+    );
+    assert_eq!(
+        cheat_codes(),
+        &[
+            0xA0E2_AB53,
+            0x0053_2693,
+            0x7DDF_F824,
+            0x2CB5_CF01,
+            0xB5B6_3531,
+            0xDFAB_C23A,
+            0x52B1_9A22,
+            0xBE79_088C,
+            0xB216_AE7E,
+            0x0E07_B213,
+            0,
+        ]
+    );
+    assert_eq!(
+        editor_codes(),
+        &[
+            0xA2C0_9326,
+            0x1F94_4BB3,
+            0xDE07_154D,
+            0x0E07_B213,
+            0x16B1_70B1,
+            0,
+        ]
+    );
 }
 
 #[test]
@@ -49,7 +70,10 @@ fn the_mission_names_are_twenty_three_and_end_at_harmless() {
 
 #[test]
 fn the_special_weapon_text_ids_are_the_shipped_eight() {
-    assert_eq!(special_weapon_help(), &[465, 468, 507, 408, 409, 414, 423, 467]);
+    assert_eq!(
+        special_weapon_help(),
+        &[465, 468, 507, 408, 409, 414, 423, 467]
+    );
     assert_eq!(special_weapon_file(0), Some("SONR"));
     assert_eq!(special_weapon_file(5), Some("CAM"));
     assert_eq!(special_weapon_file(SPC_COUNT - 1), Some("GPSS"));
@@ -87,28 +111,45 @@ fn the_vq_table_has_the_retaliation_block() {
 
 #[test]
 fn the_coordinate_offsets_are_the_shipped_values() {
-    assert_eq!(stopping_coord_abs(), &[
-        0x0080_0080, 0x0040_0040, 0x0040_00C0, 0x00C0_0040, 0x00C0_00C0,
-    ]);
+    assert_eq!(
+        stopping_coord_abs(),
+        &[
+            0x0080_0080,
+            0x0040_0040,
+            0x0040_00C0,
+            0x00C0_0040,
+            0x00C0_00C0,
+        ]
+    );
     assert_eq!(pixel2lepton()[0], 0);
     assert_eq!(pixel2lepton()[12], 128);
     assert_eq!(pixel2lepton()[23], 245);
 
     // `-(MAP_CELL_W)`, `-(MAP_CELL_W-1)`, 1, `MAP_CELL_W+1`, ...
     assert_eq!(adjacent_cell(), &[-128, -127, 1, 129, 128, 127, -1, -129]);
-    assert_eq!(adjacent_coord(), &[
-        0xFF00_0000, 0xFF00_0100, 0x0000_0100, 0x0100_0100,
-        0x0100_0000, 0x0100_FF00, 0x0000_FF00, 0xFF00_FF00,
-    ]);
+    assert_eq!(
+        adjacent_coord(),
+        &[
+            0xFF00_0000,
+            0xFF00_0100,
+            0x0000_0100,
+            0x0100_0100,
+            0x0100_0000,
+            0x0100_FF00,
+            0x0000_FF00,
+            0xFF00_FF00,
+        ]
+    );
     assert_eq!(FACING_COUNT, 8);
 }
 
 #[test]
 fn the_crate_tables_are_eighteen_entries() {
     assert_eq!(CRATE_COUNT, 18);
-    assert_eq!(crate_shares(), &[
-        50, 20, 3, 1, 3, 5, 5, 20, 1, 1, 3, 10, 10, 10, 1, 1, 3, 5,
-    ]);
+    assert_eq!(
+        crate_shares(),
+        &[50, 20, 3, 1, 3, 5, 5, 20, 1, 1, 3, 10, 10, 10, 1, 1, 3, 5,]
+    );
     assert_eq!(crate_shares().iter().sum::<i32>(), 152);
     assert!(crate_anims().iter().all(|&anim| anim == -1));
     assert!(crate_data().iter().all(|&data| data == 0));
@@ -163,8 +204,16 @@ fn the_theaters_are_the_three_shipped_names() {
 
 #[test]
 fn the_remap_tables_are_256_entries_and_keep_their_holes() {
-    for table in [remap_civ2(), remap_civ4(), remap_civ5(), remap_civ6(),
-                  remap_civ7(), remap_civ8(), remap_civ9(), remap_civ10()] {
+    for table in [
+        remap_civ2(),
+        remap_civ4(),
+        remap_civ5(),
+        remap_civ6(),
+        remap_civ7(),
+        remap_civ8(),
+        remap_civ9(),
+        remap_civ10(),
+    ] {
         assert_eq!(table.len(), 256);
         assert_eq!(table[0], 0);
         assert_eq!(table[255], 255);
@@ -190,8 +239,10 @@ fn the_remap_tables_are_256_entries_and_keep_their_holes() {
 #[test]
 fn the_keys_are_the_shipped_public_key_only() {
     let text = cstr_bytes(keys());
-    assert_eq!(text,
-        "[PublicKey]\n1=AihRvNoIbTn85FZRYNZRcT+i6KpU+maCsEqr3Q5q+LDB5tH7Tz2qQ38V\n\n");
+    assert_eq!(
+        text,
+        "[PublicKey]\n1=AihRvNoIbTn85FZRYNZRcT+i6KpU+maCsEqr3Q5q+LDB5tH7Tz2qQ38V\n\n"
+    );
     assert!(!text.contains("PrivateKey"), "CHEAT_KEYS is not defined");
     assert_eq!(keys_bytes().len(), 73);
 }

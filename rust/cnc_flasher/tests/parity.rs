@@ -70,8 +70,11 @@ fn blushing_follows_the_parity_of_the_count_after_the_decrement() {
     }
     // Tick 1 leaves 3 (odd -> set), tick 2 leaves 2 (clear), tick 3 leaves 1
     // (set), tick 4 leaves 0 (clear).
-    assert_eq!(seen, vec![true, false, true, false],
-               "and the last tick always clears it, because zero is even");
+    assert_eq!(
+        seen,
+        vec![true, false, true, false],
+        "and the last tick always clears it, because zero is even"
+    );
     assert!(!f.is_blushing(), "so a complete run never ends blushing");
 
     // The same for a count of 1: one tick, which leaves zero.
@@ -96,7 +99,11 @@ fn per_player_counts_walk_down_whatever_the_total() {
     // The first tick walks the player's count down and reports false, because
     // the total is zero.
     assert!(!f.process(), "the total is zero, so the tick reports false");
-    assert_eq!(f.count_for(3), 1, "and the player's count walked down anyway");
+    assert_eq!(
+        f.count_for(3),
+        1,
+        "and the player's count walked down anyway"
+    );
     assert_eq!(f.flashing_flags(), 1 << 3);
 
     assert!(!f.process());
@@ -121,8 +128,11 @@ fn the_flags_word_is_one_bit_per_player() {
     for p in 0..HOUSE_COUNT {
         all.set_count_for(p, 1);
     }
-    assert_eq!(all.flashing_flags(), (1 << HOUSE_COUNT) - 1,
-               "all twenty players produce all twenty bits");
+    assert_eq!(
+        all.flashing_flags(),
+        (1 << HOUSE_COUNT) - 1,
+        "all twenty players produce all twenty bits"
+    );
 
     // A tick clears them all.
     assert!(!all.process());
@@ -137,10 +147,17 @@ fn the_total_and_the_players_run_independently() {
     f.set_flash_count(2);
     f.set_count_for(9, 5);
 
-    assert!(f.process(), "the total is above zero, so the tick reports true");
+    assert!(
+        f.process(),
+        "the total is above zero, so the tick reports true"
+    );
     assert_eq!(f.flash_count(), 1);
     assert_eq!(f.count_for(9), 4, "and the player's count walked too");
-    assert_eq!(f.flashing_flags(), 1 << 9, "and the player's flag is still set");
+    assert_eq!(
+        f.flashing_flags(),
+        1 << 9,
+        "and the player's flag is still set"
+    );
 
     assert!(f.process(), "and again");
     assert_eq!(f.flash_count(), 0);
@@ -158,8 +175,11 @@ fn the_total_and_the_players_run_independently() {
 fn an_out_of_range_player_is_not_written() {
     let mut f = Flasher::new();
     f.set_count_for(HOUSE_COUNT + 5, 3);
-    assert_eq!(f.count_for(HOUSE_COUNT + 5), 0,
-               "an index past HOUSE_COUNT is refused, not written");
+    assert_eq!(
+        f.count_for(HOUSE_COUNT + 5),
+        0,
+        "an index past HOUSE_COUNT is refused, not written"
+    );
     assert_eq!(f.flashing_flags(), 0);
     // And the in-range ones still work.
     f.set_count_for(HOUSE_COUNT - 1, 1);

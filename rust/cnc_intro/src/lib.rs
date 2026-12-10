@@ -26,30 +26,20 @@ mod generated {
 /// The house the player is, as `Defines.H`'s `HousesType` spells them.
 pub use generated::HousesType;
 
-/// No house.
-pub use generated::HousesType_HOUSE_NONE as HOUSE_NONE;
-/// Spain.
-pub use generated::HousesType_HOUSE_SPAIN as HOUSE_SPAIN;
-/// Greece.
-pub use generated::HousesType_HOUSE_GREECE as HOUSE_GREECE;
-/// The USSR.
-pub use generated::HousesType_HOUSE_USSR as HOUSE_USSR;
-/// England.
-pub use generated::HousesType_HOUSE_ENGLAND as HOUSE_ENGLAND;
-/// Ukraine.
-pub use generated::HousesType_HOUSE_UKRAINE as HOUSE_UKRAINE;
-/// Germany.
-pub use generated::HousesType_HOUSE_GERMANY as HOUSE_GERMANY;
-/// France.
-pub use generated::HousesType_HOUSE_FRANCE as HOUSE_FRANCE;
-/// Turkey.
-pub use generated::HousesType_HOUSE_TURKEY as HOUSE_TURKEY;
-/// The Global Defense Initiative.
-pub use generated::HousesType_HOUSE_GOOD as HOUSE_GOOD;
 /// The Brotherhood of Nod.
 pub use generated::HousesType_HOUSE_BAD as HOUSE_BAD;
-/// Civilians.
-pub use generated::HousesType_HOUSE_NEUTRAL as HOUSE_NEUTRAL;
+/// The number of houses, which is the length of every array indexed by one.
+pub use generated::HousesType_HOUSE_COUNT as HOUSE_COUNT;
+/// England.
+pub use generated::HousesType_HOUSE_ENGLAND as HOUSE_ENGLAND;
+/// France.
+pub use generated::HousesType_HOUSE_FRANCE as HOUSE_FRANCE;
+/// Germany.
+pub use generated::HousesType_HOUSE_GERMANY as HOUSE_GERMANY;
+/// The Global Defense Initiative.
+pub use generated::HousesType_HOUSE_GOOD as HOUSE_GOOD;
+/// Greece.
+pub use generated::HousesType_HOUSE_GREECE as HOUSE_GREECE;
 /// The Disaster Containment Team.
 pub use generated::HousesType_HOUSE_JP as HOUSE_JP;
 /// Multi-player house #1.
@@ -68,8 +58,18 @@ pub use generated::HousesType_HOUSE_MULTI6 as HOUSE_MULTI6;
 pub use generated::HousesType_HOUSE_MULTI7 as HOUSE_MULTI7;
 /// Multi-player house #8.
 pub use generated::HousesType_HOUSE_MULTI8 as HOUSE_MULTI8;
-/// The number of houses, which is the length of every array indexed by one.
-pub use generated::HousesType_HOUSE_COUNT as HOUSE_COUNT;
+/// Civilians.
+pub use generated::HousesType_HOUSE_NEUTRAL as HOUSE_NEUTRAL;
+/// No house.
+pub use generated::HousesType_HOUSE_NONE as HOUSE_NONE;
+/// Spain.
+pub use generated::HousesType_HOUSE_SPAIN as HOUSE_SPAIN;
+/// Turkey.
+pub use generated::HousesType_HOUSE_TURKEY as HOUSE_TURKEY;
+/// Ukraine.
+pub use generated::HousesType_HOUSE_UKRAINE as HOUSE_UKRAINE;
+/// The USSR.
+pub use generated::HousesType_HOUSE_USSR as HOUSE_USSR;
 
 /// `Whom`: which side the player is, the game-wide global.
 ///

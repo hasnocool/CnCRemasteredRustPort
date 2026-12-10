@@ -23,11 +23,10 @@ fn palette_from_shipped_ramp() -> PaletteClass {
 #[test]
 fn the_icon_offsets_are_the_shipped_nine_centres() {
     // JSHELL.CPP:60-95: 4+4*24 through 20+20*24.
-    assert_eq!(SMALL_ICON_OFFSETS, [
-        100, 108, 116,
-        292, 300, 308,
-        484, 492, 500,
-    ]);
+    assert_eq!(
+        SMALL_ICON_OFFSETS,
+        [100, 108, 116, 292, 300, 308, 484, 492, 500,]
+    );
 
     // A mounted set: Map at 256, Icons at 512.
     let mut set = vec![0u8; 1024];
@@ -79,8 +78,18 @@ fn the_translucent_table_keeps_the_shipped_remap_and_fade_bytes() {
     // JSHELL.CPP:349-400 and :423-470.
     let palette = palette_from_shipped_ramp();
     let controls = [
-        TLucentType { SourceColor: 7, DestColor: 200, Fading: 128, reserved: 0 },
-        TLucentType { SourceColor: 9, DestColor: 240, Fading: 64, reserved: 0 },
+        TLucentType {
+            SourceColor: 7,
+            DestColor: 200,
+            Fading: 128,
+            reserved: 0,
+        },
+        TLucentType {
+            SourceColor: 9,
+            DestColor: 240,
+            Fading: 64,
+            reserved: 0,
+        },
     ];
     let mut table = vec![0u8; 256 + 256 * 2];
     let size = build_translucent_table(&palette, &controls, &mut table);
@@ -91,7 +100,10 @@ fn the_translucent_table_keeps_the_shipped_remap_and_fade_bytes() {
     assert_eq!(table[8], 0xFF);
     assert_eq!(table[256], 100);
     assert_eq!(table[257], 100);
-    assert_eq!((table[300], table[400], table[500], table[511]), (123, 207, 223, 228));
+    assert_eq!(
+        (table[300], table[400], table[500], table[511]),
+        (123, 207, 223, 228)
+    );
 
     let mut conquered = vec![0u8; 256 + 256 * 2];
     let size = conquer_build_translucent_table(&palette, &controls, &mut conquered);
@@ -101,8 +113,15 @@ fn the_translucent_table_keeps_the_shipped_remap_and_fade_bytes() {
     assert_eq!(conquered[7], 0);
     assert_eq!(conquered[239], 0xFF);
     assert_eq!(conquered[240], 0xFF);
-    assert_eq!((conquered[300], conquered[400], conquered[500], conquered[511]),
-               (240, 240, 244, 255));
+    assert_eq!(
+        (
+            conquered[300],
+            conquered[400],
+            conquered[500],
+            conquered[511]
+        ),
+        (240, 240, 244, 255)
+    );
 }
 
 #[test]
@@ -111,11 +130,17 @@ fn the_two_fading_tables_keep_their_shipped_bodies() {
     let palette = palette_from_shipped_ramp();
     let mut fade = [0u8; 256];
     make_fading_table(&palette, &mut fade, 200, 128);
-    assert_eq!((fade[0], fade[1], fade[128], fade[255]), (100, 100, 199, 228));
+    assert_eq!(
+        (fade[0], fade[1], fade[128], fade[255]),
+        (100, 100, 199, 228)
+    );
 
     let mut shadow = [0u8; 256];
     conquer_build_fading_table(&palette, &mut shadow, 240, 64);
-    assert_eq!((shadow[0], shadow[1], shadow[239], shadow[255]), (0, 240, 240, 255));
+    assert_eq!(
+        (shadow[0], shadow[1], shadow[239], shadow[255]),
+        (0, 240, 240, 255)
+    );
 }
 
 #[test]
@@ -126,8 +151,14 @@ fn load_uncompress_reads_the_declared_bytes_and_closes() {
     let mut file = file_over(&file_bytes);
     let mut scratch = vec![0u8; 32];
     let mut dest = vec![0u8; 32];
-    let mut sb = BufferClass { Buffer: scratch.as_mut_ptr() as *mut c_void, Size: 32 };
-    let mut db = BufferClass { Buffer: dest.as_mut_ptr() as *mut c_void, Size: 32 };
+    let mut sb = BufferClass {
+        Buffer: scratch.as_mut_ptr() as *mut c_void,
+        Size: 32,
+    };
+    let mut db = BufferClass {
+        Buffer: dest.as_mut_ptr() as *mut c_void,
+        Size: 32,
+    };
     let size = load_uncompress(&mut file, &mut sb, &mut db, std::ptr::null_mut());
     assert_eq!(size, 5);
     assert_eq!(&dest[..5], &payload);
@@ -142,8 +173,14 @@ fn load_picture_divides_the_decompressed_size_by_8000() {
     set_test_file(file_bytes.as_ptr(), file_bytes.len() as i32);
     let mut scratch = vec![0u8; 32];
     let mut dest = vec![0u8; 32];
-    let mut sb = BufferClass { Buffer: scratch.as_mut_ptr() as *mut c_void, Size: 32 };
-    let mut db = BufferClass { Buffer: dest.as_mut_ptr() as *mut c_void, Size: 32 };
+    let mut sb = BufferClass {
+        Buffer: scratch.as_mut_ptr() as *mut c_void,
+        Size: 32,
+    };
+    let mut db = BufferClass {
+        Buffer: dest.as_mut_ptr() as *mut c_void,
+        Size: 32,
+    };
     let answer = load_picture(
         CStr::from_bytes_with_nul(b"anything\0").unwrap(),
         &mut sb,

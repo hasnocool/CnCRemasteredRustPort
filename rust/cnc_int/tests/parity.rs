@@ -24,8 +24,10 @@ fn guard() -> std::sync::MutexGuard<'static, ()> {
         assert_eq!(error(), 0, "`int bignum::Error = 0`");
         assert!(!carry(), "`bool bignum::Carry = false`");
         assert!(!borrow(), "`bool bignum::Borrow = false`");
-        assert!(remainder_is_zero(),
-                "`bignum bignum::Remainder` is zero-initialised");
+        assert!(
+            remainder_is_zero(),
+            "`bignum bignum::Remainder` is zero-initialised"
+        );
     });
     lock
 }

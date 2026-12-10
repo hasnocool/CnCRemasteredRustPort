@@ -9,7 +9,7 @@ Rust. This document records the pipeline and the completed slices.
 
 | Piece | State |
 |---|---|
-| `rust/` workspace (170 crates: `cnc_support` plus the migrated modules, ending in `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`, `cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, `cnc_const`, `cnc_getcpu`, `cnc_wolstrng`, `cnc_key`, `cnc_lzwotraw`, `cnc_readline`, `cnc_connect`, `cnc_udpaddr`, `cnc_checkbox_td`, `cnc_txtlabel_td`, `cnc_ending`, `cnc_shapebtn_td`, `cnc_toggle`, `cnc_toggle_td`, `cnc_shapebtn`, `cnc_cheklist_td`, `cnc_descdlg`, `cnc_txtlabel`, `cnc_rules_td`, `cnc_control_td`, `cnc_carry`, `cnc_control`, `cnc_credits_td`, `cnc_confdlg`, `cnc_bar`, `cnc_checkbox`, `cnc_descdlg_td`) | working |
+| `rust/` workspace (348 crates: `cnc_support` plus 347 migrated modules, ending in `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`, `cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, `cnc_const`, `cnc_getcpu`, `cnc_wolstrng`, `cnc_key`, `cnc_lzwotraw`, `cnc_readline`, `cnc_connect`, `cnc_udpaddr`, `cnc_checkbox_td`, `cnc_txtlabel_td`, `cnc_ending`, `cnc_shapebtn_td`, `cnc_toggle`, `cnc_toggle_td`, `cnc_shapebtn`, `cnc_cheklist_td`, `cnc_descdlg`, `cnc_txtlabel`, `cnc_rules_td`, `cnc_control_td`, `cnc_carry`, `cnc_control`, `cnc_credits_td`, `cnc_control_td`, `cnc_carry`, `cnc_control`, `cnc_credits_td`, `cnc_confdlg`, `cnc_bar`, `cnc_checkbox`, `cnc_descdlg_td`) | working |
 | cpp2rust → standalone Rust (no `libcc2rs`) | working |
 | C ABI boundary + C++ differential harness | working |
 | Differential testing against real installed game assets | working |
@@ -1393,9 +1393,9 @@ deleted the stray probe `REDALERT/ft.cpp`, one of the 9 mixed-case files),
 differential-testable without either the heap-allocation closure
 (`function.h`) or an operating system this project does not target.** (The 58
 this paragraph previously paired with the bare denominator is kept as the
-record of that turn — the Done table's unit count, where the generator's
-`migrated-modules (crates minus cnc_support)` is 57; `TODO.md` carries both
-figures the same way.)
+record of that turn; the current generator count is
+`migrated-modules (crates minus cnc_support)`: 347 (348 crates including
+`cnc_support`); `TODO.md` carries both figures the same way.)
 
 The full decomposition, read off the disk rather than asserted: **494 `.cpp`
 files on disk (any case, any depth) = 428 top-level `.CPP` translation units +

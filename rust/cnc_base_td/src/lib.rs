@@ -106,20 +106,18 @@ impl Base {
     /// The node at `index`, as `(type, coordinate)`.
     pub fn node(&mut self, index: i32) -> (StructType, u32) {
         let node = unsafe {
-            DynamicVectorClass_BaseNodeClass_::operator_index_5(
-                &mut self.raw.Nodes,
-                index,
-            )
+            DynamicVectorClass_BaseNodeClass_::operator_index_5(&mut self.raw.Nodes, index)
         };
         unsafe { ((*node).Type, (*node).Coord) }
     }
 
     /// `Nodes.Add`.
     pub fn add_node(&mut self, kind: StructType, coord: u32) -> i32 {
-        let node = BaseNodeClass { Type: kind, Coord: coord };
-        unsafe {
-            DynamicVectorClass_BaseNodeClass_::Add(&mut self.raw.Nodes, &node)
-        }
+        let node = BaseNodeClass {
+            Type: kind,
+            Coord: coord,
+        };
+        unsafe { DynamicVectorClass_BaseNodeClass_::Add(&mut self.raw.Nodes, &node) }
     }
 
     /// `BaseClass::Read_INI`.
@@ -162,10 +160,7 @@ impl Base {
         let count = self.node_count();
         for index in 0..count {
             let candidate = unsafe {
-                DynamicVectorClass_BaseNodeClass_::operator_index_5(
-                    &mut self.raw.Nodes,
-                    index,
-                )
+                DynamicVectorClass_BaseNodeClass_::operator_index_5(&mut self.raw.Nodes, index)
             };
             if candidate == node {
                 return index;
@@ -183,10 +178,7 @@ impl Base {
         let count = self.node_count();
         for index in 0..count {
             let candidate = unsafe {
-                DynamicVectorClass_BaseNodeClass_::operator_index_5(
-                    &mut self.raw.Nodes,
-                    index,
-                )
+                DynamicVectorClass_BaseNodeClass_::operator_index_5(&mut self.raw.Nodes, index)
             };
             if candidate == node {
                 return index;
@@ -281,11 +273,7 @@ pub unsafe extern "C" fn cnc_base_td_node_coord(base: *const Base, index: i32) -
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_add_node(
-    base: *mut Base,
-    kind: i32,
-    coord: u32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_base_td_add_node(base: *mut Base, kind: i32, coord: u32) -> i32 {
     (*base).add_node(kind as StructType, coord)
 }
 
@@ -326,29 +314,18 @@ pub unsafe extern "C" fn cnc_base_td_node_index(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_next_buildable(
-    base: *mut Base,
-    kind: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_base_td_next_buildable(base: *mut Base, kind: i32) -> i32 {
     (*base).next_buildable_index(kind as StructType)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_save(
-    base: *mut Base,
-    buffer: *mut u8,
-    capacity: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_base_td_save(base: *mut Base, buffer: *mut u8, capacity: i32) -> i32 {
     let bytes = std::slice::from_raw_parts_mut(buffer, capacity as usize);
     (*base).save(bytes)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_load(
-    base: *mut Base,
-    buffer: *mut u8,
-    length: i32,
-) -> bool {
+pub unsafe extern "C" fn cnc_base_td_load(base: *mut Base, buffer: *mut u8, length: i32) -> bool {
     let bytes = std::slice::from_raw_parts_mut(buffer, length as usize);
     (*base).load(bytes)
 }
@@ -379,10 +356,7 @@ pub unsafe extern "C" fn cnc_base_td_building_destroy(building: *mut BuildingCla
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_object_new(
-    rtti: i32,
-    coord: u32,
-) -> *mut ObjectClass {
+pub unsafe extern "C" fn cnc_base_td_object_new(rtti: i32, coord: u32) -> *mut ObjectClass {
     let mut object: ObjectClass = std::mem::zeroed();
     object.Coord = coord;
     object.RTTI = rtti as RTTIType;
@@ -402,10 +376,7 @@ pub unsafe extern "C" fn cnc_base_td_map_clear() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_map_set_building(
-    cell: i32,
-    building: *mut BuildingClass,
-) {
+pub unsafe extern "C" fn cnc_base_td_map_set_building(cell: i32, building: *mut BuildingClass) {
     base_map_mut().Cells[cell as usize].Building = building;
 }
 
@@ -419,10 +390,7 @@ pub unsafe extern "C" fn cnc_base_td_map_set_overlapper(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_set_building_ini(
-    kind: i32,
-    name: *const c_char,
-) {
+pub unsafe extern "C" fn cnc_base_td_set_building_ini(kind: i32, name: *const c_char) {
     base_building_types_mut()[kind as usize].IniName = name;
 }
 
@@ -437,10 +405,7 @@ pub unsafe extern "C" fn cnc_base_td_building_from_name(name: *const c_char) -> 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_td_set_house_ini(
-    house: i32,
-    name: *const c_char,
-) {
+pub unsafe extern "C" fn cnc_base_td_set_house_ini(house: i32, name: *const c_char) {
     base_house_types_mut()[house as usize].IniName = name;
 }
 
@@ -455,12 +420,7 @@ pub extern "C" fn cnc_base_td_coord_cell(coord: u32) -> i32 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_base_td_node_eq(
-    type_a: i32,
-    coord_a: u32,
-    type_b: i32,
-    coord_b: u32,
-) -> i32 {
+pub extern "C" fn cnc_base_td_node_eq(type_a: i32, coord_a: u32, type_b: i32, coord_b: u32) -> i32 {
     let mut a = BaseNodeClass {
         Type: type_a as StructType,
         Coord: coord_a,
@@ -473,12 +433,7 @@ pub extern "C" fn cnc_base_td_node_eq(
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_base_td_node_ne(
-    type_a: i32,
-    coord_a: u32,
-    type_b: i32,
-    coord_b: u32,
-) -> i32 {
+pub extern "C" fn cnc_base_td_node_ne(type_a: i32, coord_a: u32, type_b: i32, coord_b: u32) -> i32 {
     let mut a = BaseNodeClass {
         Type: type_a as StructType,
         Coord: coord_a,
@@ -491,12 +446,7 @@ pub extern "C" fn cnc_base_td_node_ne(
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_base_td_node_gt(
-    type_a: i32,
-    coord_a: u32,
-    type_b: i32,
-    coord_b: u32,
-) -> i32 {
+pub extern "C" fn cnc_base_td_node_gt(type_a: i32, coord_a: u32, type_b: i32, coord_b: u32) -> i32 {
     let mut a = BaseNodeClass {
         Type: type_a as StructType,
         Coord: coord_a,

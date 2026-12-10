@@ -8,17 +8,15 @@
 // `FUNCTION.H:757`.
 
 use cnc_target_td::{
-    as_animation, as_aircraft, as_building, as_bullet, as_cell, as_coord,
-    as_infantry, as_movement_coord, as_object, as_target, as_team, as_techno,
-    as_teamtype, as_trigger, as_unit, build_target, cell_coord, coord_cell,
-    is_target_aircraft, is_target_animation, is_target_building,
-    is_target_bullet, is_target_cell, is_target_infantry, is_target_team,
-    is_target_teamtype, is_target_template, is_target_terrain,
-    is_target_trigger, is_target_unit, reset_pools, set_slot, slot,
-    slot_counts, target_kind, target_legal, target_value, KIND_AIRCRAFT,
-    KIND_ANIMATION, KIND_BUILDING, KIND_BULLET, KIND_CELL, KIND_INFANTRY,
-    KIND_NONE, KIND_TEAM, KIND_TEAMTYPE, KIND_TEMPLATE, KIND_TERRAIN,
-    KIND_TRIGGER, KIND_UNIT, TARGET_MANTISSA, TARGET_NONE,
+    as_aircraft, as_animation, as_building, as_bullet, as_cell, as_coord, as_infantry,
+    as_movement_coord, as_object, as_target, as_team, as_teamtype, as_techno, as_trigger, as_unit,
+    build_target, cell_coord, coord_cell, is_target_aircraft, is_target_animation,
+    is_target_building, is_target_bullet, is_target_cell, is_target_infantry, is_target_team,
+    is_target_teamtype, is_target_template, is_target_terrain, is_target_trigger, is_target_unit,
+    reset_pools, set_slot, slot, slot_counts, target_kind, target_legal, target_value,
+    KIND_AIRCRAFT, KIND_ANIMATION, KIND_BUILDING, KIND_BULLET, KIND_CELL, KIND_INFANTRY, KIND_NONE,
+    KIND_TEAM, KIND_TEAMTYPE, KIND_TEMPLATE, KIND_TERRAIN, KIND_TRIGGER, KIND_UNIT,
+    TARGET_MANTISSA, TARGET_NONE,
 };
 
 /// The pools are process-global (the differential needs that), so every test
@@ -185,7 +183,10 @@ fn as_techno_keeps_the_is_techno_gate() {
     assert!(unsafe { as_techno(unit, true) }.is_null());
 
     // The predicate is called once for the Techno test.
-    assert_eq!(unsafe { slot_counts(KIND_BUILDING as i32, 1) }.unwrap().0, 1);
+    assert_eq!(
+        unsafe { slot_counts(KIND_BUILDING as i32, 1) }.unwrap().0,
+        1
+    );
 
     unsafe {
         set_slot(KIND_BUILDING as i32, 1, false, true, 0, 0);
@@ -268,8 +269,7 @@ fn the_coordinate_queries_are_recorded() {
     }
     assert_eq!(as_coord(target), 0);
     assert_eq!(as_movement_coord(target), 0);
-    let (_, target_calls, docking_calls) =
-        unsafe { slot_counts(KIND_UNIT as i32, 4) }.unwrap();
+    let (_, target_calls, docking_calls) = unsafe { slot_counts(KIND_UNIT as i32, 4) }.unwrap();
     assert_eq!(target_calls, 1, "the query did not run");
     assert_eq!(docking_calls, 1, "the query did not run");
 

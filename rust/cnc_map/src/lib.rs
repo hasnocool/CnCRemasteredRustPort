@@ -23,8 +23,8 @@
 #![allow(deref_nullptr)]
 
 pub use cnc_support::libcshim;
-use std::ffi::{c_char, c_void};
 pub use cnc_support::postfix;
+use std::ffi::{c_char, c_void};
 
 extern "C" {
     fn malloc(size: usize) -> *mut c_void;
@@ -42,9 +42,8 @@ mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
     use crate::{
-        free_unsafe, malloc_unsafe, As_Target, As_Trigger, Detach_This_From_All,
-        Get_Icon_Set_Map, Is_Target_Trigger, On_Update_Map_Cell, Random_Pick,
-        Shake_The_Screen,
+        free_unsafe, malloc_unsafe, As_Target, As_Trigger, Detach_This_From_All, Get_Icon_Set_Map,
+        Is_Target_Trigger, On_Update_Map_Cell, Random_Pick, Shake_The_Screen,
     };
     include!("generated.rs");
 }
@@ -212,8 +211,12 @@ pub unsafe fn Shake_The_Screen(shakes: i32) {
 }
 pub unsafe fn On_Update_Map_Cell(cell_x: i32, cell_y: i32, template_type_name: *const c_char) {
     ON_UPDATE_COUNT += 1;
-    ON_UPDATE_CHECKSUM = ON_UPDATE_CHECKSUM.wrapping_mul(31).wrapping_add(cell_x as i64);
-    ON_UPDATE_CHECKSUM = ON_UPDATE_CHECKSUM.wrapping_mul(31).wrapping_add(cell_y as i64);
+    ON_UPDATE_CHECKSUM = ON_UPDATE_CHECKSUM
+        .wrapping_mul(31)
+        .wrapping_add(cell_x as i64);
+    ON_UPDATE_CHECKSUM = ON_UPDATE_CHECKSUM
+        .wrapping_mul(31)
+        .wrapping_add(cell_y as i64);
     if !template_type_name.is_null() {
         let mut p = template_type_name;
         while *p != 0 {
@@ -246,7 +249,11 @@ impl Pipe {
             size = 65536 - (*this).Length;
         }
         if size > 0 {
-            std::ptr::copy_nonoverlapping(source as *const u8, (*this).Buffer.as_mut_ptr().add((*this).Length as usize), size as usize);
+            std::ptr::copy_nonoverlapping(
+                source as *const u8,
+                (*this).Buffer.as_mut_ptr().add((*this).Length as usize),
+                size as usize,
+            );
         }
         (*this).Length += size;
         size
@@ -265,7 +272,11 @@ impl Straw {
             n = 0;
         }
         if n > 0 {
-            std::ptr::copy_nonoverlapping((*this).Buffer.as_ptr().add((*this).Pos as usize), dest as *mut u8, n as usize);
+            std::ptr::copy_nonoverlapping(
+                (*this).Buffer.as_ptr().add((*this).Pos as usize),
+                dest as *mut u8,
+                n as usize,
+            );
         }
         (*this).Pos += n;
         n
@@ -401,8 +412,12 @@ impl AnimClass {
 impl TemplateClass {
     pub unsafe fn construct(_this: *mut Self, type_: TemplateType, cell: i16) {
         TEMPLATE_CTOR_COUNT += 1;
-        TEMPLATE_CTOR_CHECKSUM = TEMPLATE_CTOR_CHECKSUM.wrapping_mul(31).wrapping_add(type_ as i64);
-        TEMPLATE_CTOR_CHECKSUM = TEMPLATE_CTOR_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i64);
+        TEMPLATE_CTOR_CHECKSUM = TEMPLATE_CTOR_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(type_ as i64);
+        TEMPLATE_CTOR_CHECKSUM = TEMPLATE_CTOR_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(cell as i64);
     }
 }
 impl HouseRegion {
@@ -677,32 +692,55 @@ impl DisplayClass {
     ) -> bool {
         MAP_CELL_COUNT += 1;
         MAP_CELL_CHECKSUM = MAP_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i64);
-        MAP_CELL_CHECKSUM = MAP_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(house_id_of(house) as i64);
+        MAP_CELL_CHECKSUM = MAP_CELL_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(house_id_of(house) as i64);
         true
     }
     pub unsafe fn Shroud_Cell(_this: *mut Self, cell: i16, house: *mut HouseClass) -> bool {
         SHROUD_CELL_COUNT += 1;
-        SHROUD_CELL_CHECKSUM = SHROUD_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i64);
-        SHROUD_CELL_CHECKSUM = SHROUD_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(house_id_of(house) as i64);
+        SHROUD_CELL_CHECKSUM = SHROUD_CELL_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(cell as i64);
+        SHROUD_CELL_CHECKSUM = SHROUD_CELL_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(house_id_of(house) as i64);
         true
     }
     pub unsafe fn Jam_Cell(_this: *mut Self, cell: i16, house: *mut HouseClass) -> bool {
         JAM_CELL_COUNT += 1;
         JAM_CELL_CHECKSUM = JAM_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i64);
-        JAM_CELL_CHECKSUM = JAM_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(house_id_of(house) as i64);
+        JAM_CELL_CHECKSUM = JAM_CELL_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(house_id_of(house) as i64);
         true
     }
     pub unsafe fn UnJam_Cell(_this: *mut Self, cell: i16, house: *mut HouseClass) -> bool {
         UNJAM_CELL_COUNT += 1;
-        UNJAM_CELL_CHECKSUM = UNJAM_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i64);
-        UNJAM_CELL_CHECKSUM = UNJAM_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(house_id_of(house) as i64);
+        UNJAM_CELL_CHECKSUM = UNJAM_CELL_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(cell as i64);
+        UNJAM_CELL_CHECKSUM = UNJAM_CELL_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(house_id_of(house) as i64);
         true
     }
-    pub unsafe fn Constrained_Look(_this: *mut Self, coord: u32, distance: u16, house: *mut HouseClass) {
+    pub unsafe fn Constrained_Look(
+        _this: *mut Self,
+        coord: u32,
+        distance: u16,
+        house: *mut HouseClass,
+    ) {
         CONSTRAINED_LOOK_COUNT += 1;
-        CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM.wrapping_mul(31).wrapping_add(coord as i64);
-        CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM.wrapping_mul(31).wrapping_add(distance as i64);
-        CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM.wrapping_mul(31).wrapping_add(house_id_of(house) as i64);
+        CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(coord as i64);
+        CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(distance as i64);
+        CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM
+            .wrapping_mul(31)
+            .wrapping_add(house_id_of(house) as i64);
     }
 }
 
@@ -773,7 +811,11 @@ pub unsafe extern "C" fn cnc_map_stub_snapshot(out: *mut i64, len: i32) -> i32 {
         ON_UPDATE_CHECKSUM,
         RANDOM_INDEX as i64,
         IS_TARGET_TRIGGER_FLAG as i64,
-        0, 0, 0, 0, 0,
+        0,
+        0,
+        0,
+        0,
+        0,
     ];
     let n = if len < 32 { len } else { 32 };
     for i in 0..n {
@@ -858,7 +900,9 @@ pub unsafe extern "C" fn cnc_map_reset_global() {
         BridgeCount: 0,
         IsBridgeChanged: false,
     };
-    *Special_get_mut() = SpecialClass { IsCaptureTheFlag: false };
+    *Special_get_mut() = SpecialClass {
+        IsCaptureTheFlag: false,
+    };
     *PlayerPtr_get_mut() = std::ptr::null_mut();
     *Frame_get_mut() = 0;
     *NewINIFormat_get_mut() = 3;
@@ -869,7 +913,11 @@ pub unsafe extern "C" fn cnc_map_reset_global() {
         l.ActiveCount = 0;
     }
     for t in TemplateTable.iter_mut() {
-        *t = TemplateTypeClass { Width: 0, Height: 0, IsCrate: false };
+        *t = TemplateTypeClass {
+            Width: 0,
+            Height: 0,
+            IsCrate: false,
+        };
     }
     for t in OverlayTable.iter_mut() {
         *t = OverlayTypeClass { IsCrate: false };
@@ -901,7 +949,12 @@ pub unsafe extern "C" fn cnc_map_set_map_dimensions(x: i32, y: i32, w: i32, h: i
     MapClass::Set_Map_Dimensions(map_as_map(), x, y, w, h)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_sight_from(cell: i16, range: i32, house: *mut HouseClass, incremental: bool) {
+pub unsafe extern "C" fn cnc_map_sight_from(
+    cell: i16,
+    range: i32,
+    house: *mut HouseClass,
+    incremental: bool,
+) {
     MapClass::Sight_From(map_as_map(), cell, range, house, incremental)
 }
 #[no_mangle]
@@ -918,7 +971,11 @@ pub unsafe extern "C" fn cnc_map_unjam_from(cell: i16, range: i32, house: *mut H
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_in_radar(cell: i16) -> i32 {
-    if MapClass::In_Radar(map_as_map() as *const MapClass, cell) { 1 } else { 0 }
+    if MapClass::In_Radar(map_as_map() as *const MapClass, cell) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_place_down(cell: i16, object: *mut ObjectClass) {
@@ -946,7 +1003,11 @@ pub unsafe extern "C" fn cnc_map_write_binary(pipe: *mut Pipe) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_read_binary(straw: *mut Straw) -> i32 {
-    if MapClass::Read_Binary(map_as_map(), straw) { 1 } else { 0 }
+    if MapClass::Read_Binary(map_as_map(), straw) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_logic() {
@@ -962,11 +1023,19 @@ pub unsafe extern "C" fn cnc_map_cell_threat(cell: i16, house: HousesType) -> i3
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_place_random_crate() -> i32 {
-    if MapClass::Place_Random_Crate(map_as_map()) { 1 } else { 0 }
+    if MapClass::Place_Random_Crate(map_as_map()) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_remove_crate(cell: i16) -> i32 {
-    if MapClass::Remove_Crate(map_as_map(), cell) { 1 } else { 0 }
+    if MapClass::Remove_Crate(map_as_map(), cell) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_validate() -> i32 {
@@ -978,7 +1047,11 @@ pub unsafe extern "C" fn cnc_map_close_object(coord: u32) -> *mut ObjectClass {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_zone_reset(method: i32) -> i32 {
-    if MapClass::Zone_Reset(map_as_map(), method) { 1 } else { 0 }
+    if MapClass::Zone_Reset(map_as_map(), method) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_zone_span(cell: i16, zone: i32, check: MZoneType) -> i32 {
@@ -993,15 +1066,35 @@ pub unsafe extern "C" fn cnc_map_nearby_location(
     checkflagged: bool,
     locationmod: i32,
 ) -> i32 {
-    MapClass::Nearby_Location(map_as_map() as *const MapClass, cell, speed, zone, check, checkflagged, locationmod) as i32
+    MapClass::Nearby_Location(
+        map_as_map() as *const MapClass,
+        cell,
+        speed,
+        zone,
+        check,
+        checkflagged,
+        locationmod,
+    ) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_base_region(cell: i16, house_out: *mut HousesType, zone_out: *mut ZoneType) -> i32 {
-    if MapClass::Base_Region(map_as_map() as *const MapClass, cell, house_out, zone_out) { 1 } else { 0 }
+pub unsafe extern "C" fn cnc_map_base_region(
+    cell: i16,
+    house_out: *mut HousesType,
+    zone_out: *mut ZoneType,
+) -> i32 {
+    if MapClass::Base_Region(map_as_map() as *const MapClass, cell, house_out, zone_out) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_destroy_bridge_at(cell: i16) -> i32 {
-    if MapClass::Destroy_Bridge_At(map_as_map(), cell) { 1 } else { 0 }
+    if MapClass::Destroy_Bridge_At(map_as_map(), cell) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_detach(target: i64, all: bool) {
@@ -1027,7 +1120,12 @@ pub unsafe extern "C" fn cnc_map_logic_on_global() {
 // --- global field setters ---------------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_set_rule(gap_radius: i32, is_tgrowth: i32, is_tspread: i32, growth_rate: i32) {
+pub unsafe extern "C" fn cnc_map_set_rule(
+    gap_radius: i32,
+    is_tgrowth: i32,
+    is_tspread: i32,
+    growth_rate: i32,
+) {
     let r = Rule_get_mut();
     (*r).GapShroudRadius = gap_radius;
     (*r).IsTGrowth = is_tgrowth != 0;
@@ -1049,7 +1147,9 @@ pub unsafe extern "C" fn cnc_map_session_add_player(house_type: i32) -> i32 {
         return -1;
     }
     let node = Box::leak(Box::new(NodeNameType {
-        Player: NodePlayerRec { ID: house_type as HousesType },
+        Player: NodePlayerRec {
+            ID: house_type as HousesType,
+        },
     }));
     let idx = list.ActiveCount;
     list.Items[idx as usize] = node;
@@ -1084,7 +1184,12 @@ pub unsafe extern "C" fn cnc_map_set_new_ini_format(value: i32) {
     *NewINIFormat_get_mut() = value;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_set_template(type_id: i32, width: i32, height: i32, is_crate: i32) {
+pub unsafe extern "C" fn cnc_map_set_template(
+    type_id: i32,
+    width: i32,
+    height: i32,
+    is_crate: i32,
+) {
     let t = &mut TemplateTable[(type_id & 511) as usize];
     t.Width = width;
     t.Height = height;
@@ -1164,7 +1269,11 @@ pub unsafe extern "C" fn cnc_map_set_house(
     (*house).ZoneResult = zone_result as ZoneType;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_set_house_threat(house: *mut HouseClass, region: i32, threat: i32) {
+pub unsafe extern "C" fn cnc_map_set_house_threat(
+    house: *mut HouseClass,
+    region: i32,
+    threat: i32,
+) {
     if region >= 0 && region < MAP_TOTAL_REGIONS as i32 {
         (*house).Regions[region as usize].Threat = threat;
     }
@@ -1214,7 +1323,12 @@ pub unsafe extern "C" fn cnc_map_object_set(obj: *mut ObjectClass, field: i32, v
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_object_set_list(obj: *mut ObjectClass, which: i32, index: i32, value: i32) {
+pub unsafe extern "C" fn cnc_map_object_set_list(
+    obj: *mut ObjectClass,
+    which: i32,
+    index: i32,
+    value: i32,
+) {
     if index < 0 || index >= 32 {
         return;
     }
@@ -1225,7 +1339,10 @@ pub unsafe extern "C" fn cnc_map_object_set_list(obj: *mut ObjectClass, which: i
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_techno_set_house(techno: *mut TechnoClass, house: *mut HouseClass) {
+pub unsafe extern "C" fn cnc_map_techno_set_house(
+    techno: *mut TechnoClass,
+    house: *mut HouseClass,
+) {
     (*techno).House = house;
 }
 #[no_mangle]
@@ -1299,7 +1416,11 @@ pub unsafe extern "C" fn cnc_map_cell_set_trigger(cell: i16, trigger: *mut Trigg
     (*c).Trigger = trigger;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_cell_set_template_name(cell: i16, name: *const c_char, image_data: usize) {
+pub unsafe extern "C" fn cnc_map_cell_set_template_name(
+    cell: i16,
+    name: *const c_char,
+    image_data: usize,
+) {
     let c = MapClass::operator_index_42(map_as_map(), cell);
     let mut i = 0usize;
     if !name.is_null() {
@@ -1315,7 +1436,11 @@ pub unsafe extern "C" fn cnc_map_cell_set_template_name(cell: i16, name: *const 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_cell_snapshot(cell: i16, out: *mut i64, len: i32) -> i32 {
     let c = MapClass::operator_index_42(map_as_map(), cell);
-    let occupier_id = if (*c).OccupierPtr.is_null() { -1 } else { (*(*c).OccupierPtr).Id as i64 };
+    let occupier_id = if (*c).OccupierPtr.is_null() {
+        -1
+    } else {
+        (*(*c).OccupierPtr).Id as i64
+    };
     let mut values = [0i64; 40];
     values[0] = (*c).ID as i64;
     values[1] = (*c).TType as i64;
@@ -1352,7 +1477,11 @@ pub unsafe extern "C" fn cnc_map_cell_snapshot(cell: i16, out: *mut i64, len: i3
     for i in 0..4 {
         values[34 + i] = (*c).Zones[i] as i64;
     }
-    values[38] = if (*c).Trigger.is_null() { -1 } else { (*(*c).Trigger).Id as i64 };
+    values[38] = if (*c).Trigger.is_null() {
+        -1
+    } else {
+        (*(*c).Trigger).Id as i64
+    };
     values[39] = (*c).TemplateNameSet as i64;
     let n = if len < 40 { len } else { 40 };
     for i in 0..n {
@@ -1440,7 +1569,11 @@ pub unsafe extern "C" fn cnc_map_pipe_len(pipe: *mut Pipe) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_pipe_bytes(pipe: *mut Pipe, out: *mut u8, len: i32) -> i32 {
-    let n = if len < (*pipe).Length { len } else { (*pipe).Length };
+    let n = if len < (*pipe).Length {
+        len
+    } else {
+        (*pipe).Length
+    };
     std::ptr::copy_nonoverlapping((*pipe).Buffer.as_ptr(), out, n as usize);
     n
 }
@@ -1476,6 +1609,8 @@ pub unsafe extern "C" fn cnc_map_layer_count(layer: i32) -> i32 {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_map_trigger_set_id(index: i32, id: i32) {
     let mut idx = (index as i64) % 64;
-    if idx < 0 { idx += 64; }
+    if idx < 0 {
+        idx += 64;
+    }
     TRIGGER_TABLE[idx as usize].Id = id;
 }

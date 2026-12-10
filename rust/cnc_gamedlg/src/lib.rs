@@ -499,7 +499,11 @@ pub unsafe fn rec_fancy_scheme(
     back: u32,
     flag: u16,
 ) {
-    let color = if fore.is_null() { 0 } else { (*fore).Color as u32 };
+    let color = if fore.is_null() {
+        0
+    } else {
+        (*fore).Color as u32
+    };
     if RECORD.FancyCalls < 16 {
         let entry = &mut RECORD.Fancy[RECORD.FancyCalls as usize];
         entry.text = text;

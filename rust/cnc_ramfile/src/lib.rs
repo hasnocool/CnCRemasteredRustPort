@@ -118,8 +118,7 @@ impl RamFile {
             while *ptr.add(len) != 0 {
                 len += 1;
             }
-            String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len))
-                .into_owned()
+            String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len)).into_owned()
         }
     }
 
@@ -129,8 +128,9 @@ impl RamFile {
         // cpp2rust lowers it over a `*mut Self`; the method itself only reads.
         unsafe {
             generated::RAMFileClass::Is_Available(
-                &self.raw as *const generated::RAMFileClass
-                    as *mut generated::RAMFileClass, 0) != 0
+                &self.raw as *const generated::RAMFileClass as *mut generated::RAMFileClass,
+                0,
+            ) != 0
         }
     }
 
@@ -167,8 +167,11 @@ impl RamFile {
             return 0;
         }
         unsafe {
-            generated::RAMFileClass::Read(&mut self.raw, dest.as_mut_ptr() as *mut c_void,
-                                          dest.len() as i32)
+            generated::RAMFileClass::Read(
+                &mut self.raw,
+                dest.as_mut_ptr() as *mut c_void,
+                dest.len() as i32,
+            )
         }
     }
 
@@ -179,8 +182,11 @@ impl RamFile {
             return 0;
         }
         unsafe {
-            generated::RAMFileClass::Write(&mut self.raw, src.as_ptr() as *const c_void,
-                                           src.len() as i32)
+            generated::RAMFileClass::Write(
+                &mut self.raw,
+                src.as_ptr() as *const c_void,
+                src.len() as i32,
+            )
         }
     }
 
@@ -193,8 +199,8 @@ impl RamFile {
     pub fn size(&self) -> i32 {
         unsafe {
             generated::RAMFileClass::Size(
-                &self.raw as *const generated::RAMFileClass
-                    as *mut generated::RAMFileClass)
+                &self.raw as *const generated::RAMFileClass as *mut generated::RAMFileClass,
+            )
         }
     }
 
@@ -257,7 +263,10 @@ pub unsafe extern "C" fn cnc_ramfile_create(buffer: *mut c_void, len: i32) -> *m
     let bytes = if buffer.is_null() {
         None
     } else {
-        Some(std::slice::from_raw_parts_mut(buffer as *mut u8, len.max(0) as usize))
+        Some(std::slice::from_raw_parts_mut(
+            buffer as *mut u8,
+            len.max(0) as usize,
+        ))
     };
     Box::into_raw(Box::new(RamFile::new(bytes)))
 }
@@ -340,8 +349,7 @@ pub unsafe extern "C" fn cnc_ramfile_delete(handle: *mut RamFile) -> i32 {
 /// # Safety
 /// `handle` must be live and `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ramfile_read(handle: *mut RamFile, out: *mut c_void,
-                                        len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ramfile_read(handle: *mut RamFile, out: *mut c_void, len: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let bytes =
@@ -357,8 +365,11 @@ pub unsafe extern "C" fn cnc_ramfile_read(handle: *mut RamFile, out: *mut c_void
 /// # Safety
 /// `handle` must be live and `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ramfile_write(handle: *mut RamFile, src: *const c_void,
-                                         len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ramfile_write(
+    handle: *mut RamFile,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let bytes =
@@ -420,8 +431,11 @@ pub unsafe extern "C" fn cnc_ramfile_byte_at(handle: *const RamFile, index: i32)
 /// # Safety
 /// `handle` must be live and `out` writable for `capacity` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ramfile_dump(handle: *const RamFile, out: *mut u8,
-                                        capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ramfile_dump(
+    handle: *const RamFile,
+    out: *mut u8,
+    capacity: i32,
+) -> i32 {
     let Some(f) = handle.as_ref() else { return 0 };
     let bytes = f.as_bytes();
     let take = std::cmp::min(capacity.max(0) as usize, bytes.len());

@@ -55,10 +55,9 @@ mod generated {
 
 pub use generated::*;
 pub use generated::{
-    AbstractTypeClass, AttachType, CCINIClass, CCPtr_TeamTypeClass_,
-    CCPtr_TriggerTypeClass_, HousesType, MultiStyleType, RTTIType, TActionClass,
-    TActionType, TeamHeap, TeamTypeClass, TEventClass, TEventType, TriggerHeap,
-    TriggerTypeClass,
+    AbstractTypeClass, AttachType, CCINIClass, CCPtr_TeamTypeClass_, CCPtr_TriggerTypeClass_,
+    HousesType, MultiStyleType, RTTIType, TActionClass, TActionType, TEventClass, TEventType,
+    TeamHeap, TeamTypeClass, TriggerHeap, TriggerTypeClass,
 };
 
 pub const TXT_NONE: i32 = 0;
@@ -74,20 +73,16 @@ pub const MULTI_AND: MultiStyleType = generated::MultiStyleType_MULTI_AND;
 pub const MULTI_OR: MultiStyleType = generated::MultiStyleType_MULTI_OR;
 pub const MULTI_LINKED: MultiStyleType = generated::MultiStyleType_MULTI_LINKED;
 
-pub const PERSISTANT_VOLATILE: u8 =
-    generated::TriggerTypeClass_PersistantType_VOLATILE;
-pub const PERSISTANT_SEMIPERSISTANT: u8 =
-    generated::TriggerTypeClass_PersistantType_SEMIPERSISTANT;
-pub const PERSISTANT_PERSISTANT: u8 =
-    generated::TriggerTypeClass_PersistantType_PERSISTANT;
+pub const PERSISTANT_VOLATILE: u8 = generated::TriggerTypeClass_PersistantType_VOLATILE;
+pub const PERSISTANT_SEMIPERSISTANT: u8 = generated::TriggerTypeClass_PersistantType_SEMIPERSISTANT;
+pub const PERSISTANT_PERSISTANT: u8 = generated::TriggerTypeClass_PersistantType_PERSISTANT;
 
 pub const TEVENT_NONE: TEventType = generated::TEventType_TEVENT_NONE;
 pub const TEVENT_ANY: TEventType = generated::TEventType_TEVENT_ANY;
 pub const TEVENT_LEAVES_MAP: TEventType = generated::TEventType_TEVENT_LEAVES_MAP;
 
 pub const TACTION_NONE: TActionType = generated::TActionType_TACTION_NONE;
-pub const TACTION_ALLOWWIN: TActionType =
-    generated::TActionType_TACTION_ALLOWWIN;
+pub const TACTION_ALLOWWIN: TActionType = generated::TActionType_TACTION_ALLOWWIN;
 
 pub const ATTACH_NONE: AttachType = generated::AttachType_ATTACH_NONE;
 pub const ATTACH_CELL: AttachType = generated::AttachType_ATTACH_CELL;
@@ -194,9 +189,8 @@ pub fn set_new_ini_format(value: i32) {
 /// `new TriggerTypeClass()`.
 pub fn create() -> *mut TriggerTypeClass {
     unsafe {
-        let pointer = TriggerTypeClass::operator_new_4(
-            std::mem::size_of::<TriggerTypeClass>(),
-        ) as *mut TriggerTypeClass;
+        let pointer = TriggerTypeClass::operator_new_4(std::mem::size_of::<TriggerTypeClass>())
+            as *mut TriggerTypeClass;
         if !pointer.is_null() {
             TriggerTypeClass::construct_2(pointer);
         }
@@ -308,10 +302,7 @@ pub unsafe extern "C" fn cnc_trigtype_delete(pointer: *mut TriggerTypeClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_get(
-    pointer: *const TriggerTypeClass,
-    field: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_trigtype_get(pointer: *const TriggerTypeClass, field: i32) -> i32 {
     match field {
         0 => (*pointer).IsActive as i32,
         1 => (*pointer).IsPersistant as i32,
@@ -340,9 +331,7 @@ pub unsafe extern "C" fn cnc_trigtype_set(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_name(
-    pointer: *const TriggerTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_trigtype_name(pointer: *const TriggerTypeClass) -> *const c_char {
     (*pointer).IniName.as_ptr()
 }
 
@@ -371,8 +360,7 @@ pub unsafe extern "C" fn cnc_trigtype_event_field(
         2 => event.Data.Value,
         3 => TeamHeap::Logical_ID(
             teams(),
-            CCPtr_TeamTypeClass_::to_pmutTeamTypeClass(&raw const event.Team)
-                .cast_const(),
+            CCPtr_TeamTypeClass_::to_pmutTeamTypeClass(&raw const event.Team).cast_const(),
         ) as i64,
         _ => -999,
     }
@@ -414,15 +402,12 @@ pub unsafe extern "C" fn cnc_trigtype_action_field(
         3 => action.Data.Value,
         4 => TeamHeap::Logical_ID(
             teams(),
-            CCPtr_TeamTypeClass_::to_pmutTeamTypeClass(&raw const action.Team)
-                .cast_const(),
+            CCPtr_TeamTypeClass_::to_pmutTeamTypeClass(&raw const action.Team).cast_const(),
         ) as i64,
         5 => TriggerHeap::Logical_ID(
             trigger_types(),
-            CCPtr_TriggerTypeClass_::to_pmutTriggerTypeClass(
-                &raw const action.Trigger,
-            )
-            .cast_const(),
+            CCPtr_TriggerTypeClass_::to_pmutTriggerTypeClass(&raw const action.Trigger)
+                .cast_const(),
         ) as i64,
         _ => -999,
     }
@@ -449,16 +434,12 @@ pub unsafe extern "C" fn cnc_trigtype_set_action(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_as_target(
-    pointer: *const TriggerTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_trigtype_as_target(pointer: *const TriggerTypeClass) -> i32 {
     as_target(pointer)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_attaches_to(
-    pointer: *const TriggerTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_trigtype_attaches_to(pointer: *const TriggerTypeClass) -> i32 {
     attaches_to(pointer) as i32
 }
 
@@ -497,16 +478,12 @@ pub unsafe extern "C" fn cnc_trigtype_id(pointer: *mut TriggerTypeClass) -> i32 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_logical_id(
-    pointer: *mut TriggerTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_trigtype_logical_id(pointer: *mut TriggerTypeClass) -> i32 {
     logical_id(pointer)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_from_name(
-    name: *const c_char,
-) -> *mut TriggerTypeClass {
+pub unsafe extern "C" fn cnc_trigtype_from_name(name: *const c_char) -> *mut TriggerTypeClass {
     from_name(name)
 }
 
@@ -568,16 +545,12 @@ pub extern "C" fn cnc_trigtype_team_ptr(index: i32) -> *mut TeamTypeClass {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_team_logical(
-    pointer: *mut TeamTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_trigtype_team_logical(pointer: *mut TeamTypeClass) -> i32 {
     team_logical(pointer)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_team_name(
-    pointer: *const TeamTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_trigtype_team_name(pointer: *const TeamTypeClass) -> *const c_char {
     TeamTypeClass::Name(pointer)
 }
 
@@ -630,10 +603,7 @@ pub unsafe extern "C" fn cnc_trigtype_ini_get_entry(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigtype_ini_clear(
-    pointer: *mut CCINIClass,
-    section: *const c_char,
-) {
+pub unsafe extern "C" fn cnc_trigtype_ini_clear(pointer: *mut CCINIClass, section: *const c_char) {
     CCINIClass::Clear(pointer, section)
 }
 

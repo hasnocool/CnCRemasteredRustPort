@@ -93,8 +93,7 @@ impl Carryover {
     /// build the matching derived object, whose `Class->Type` is the byte the
     /// constructor copies. Any other RTTI kind builds a bare `TechnoClass`, so
     /// the switch's `default` arm is reachable.
-    pub fn from_techno(rtti: u8, type_value: i8, house: i8, strength: i32,
-                       coord: u32) -> Self {
+    pub fn from_techno(rtti: u8, type_value: i8, house: i8, strength: i32, coord: u32) -> Self {
         let mut raw: CarryoverClass = unsafe { std::mem::zeroed() };
         unsafe {
             if rtti == RTTIType_RTTI_UNIT {
@@ -103,28 +102,36 @@ impl Carryover {
                 techno.Strength = strength;
                 techno.Coord = coord;
                 CarryoverClass::construct_1(
-                    &mut raw, (&mut techno) as *mut UnitClass as *mut TechnoClass);
+                    &mut raw,
+                    (&mut techno) as *mut UnitClass as *mut TechnoClass,
+                );
             } else if rtti == RTTIType_RTTI_INFANTRY {
                 let mut techno: InfantryClass = std::mem::zeroed();
                 InfantryClass::construct(&mut techno, type_value, house);
                 techno.Strength = strength;
                 techno.Coord = coord;
                 CarryoverClass::construct_1(
-                    &mut raw, (&mut techno) as *mut InfantryClass as *mut TechnoClass);
+                    &mut raw,
+                    (&mut techno) as *mut InfantryClass as *mut TechnoClass,
+                );
             } else if rtti == RTTIType_RTTI_BUILDING {
                 let mut techno: BuildingClass = std::mem::zeroed();
                 BuildingClass::construct(&mut techno, type_value, house);
                 techno.Strength = strength;
                 techno.Coord = coord;
                 CarryoverClass::construct_1(
-                    &mut raw, (&mut techno) as *mut BuildingClass as *mut TechnoClass);
+                    &mut raw,
+                    (&mut techno) as *mut BuildingClass as *mut TechnoClass,
+                );
             } else if rtti == RTTIType_RTTI_VESSEL {
                 let mut techno: VesselClass = std::mem::zeroed();
                 VesselClass::construct(&mut techno, type_value, house);
                 techno.Strength = strength;
                 techno.Coord = coord;
                 CarryoverClass::construct_1(
-                    &mut raw, (&mut techno) as *mut VesselClass as *mut TechnoClass);
+                    &mut raw,
+                    (&mut techno) as *mut VesselClass as *mut TechnoClass,
+                );
             } else {
                 let mut techno: TechnoClass = std::mem::zeroed();
                 TechnoClass::construct(&mut techno, rtti, house);
@@ -139,8 +146,7 @@ impl Carryover {
     /// Build a record directly, the way a saved game carries one: the five
     /// shipped members and the flattened base's two null pointers. `Create`
     /// reads only these fields.
-    pub fn from_record(rtti: u8, type_value: i8, cell: i16, strength: i32,
-                       house: i8) -> Self {
+    pub fn from_record(rtti: u8, type_value: i8, cell: i16, strength: i32, house: i8) -> Self {
         let mut raw: CarryoverClass = unsafe { std::mem::zeroed() };
         raw.Next = std::ptr::null_mut();
         raw.Prev = std::ptr::null_mut();
@@ -247,13 +253,25 @@ pub fn created() -> Created {
         }
         let rtti = (*techno).RTTI;
         let type_byte = if rtti == RTTIType_RTTI_UNIT {
-            (*(techno as *mut UnitClass)).Class.as_ref().map_or(0, |c| c.Type)
+            (*(techno as *mut UnitClass))
+                .Class
+                .as_ref()
+                .map_or(0, |c| c.Type)
         } else if rtti == RTTIType_RTTI_INFANTRY {
-            (*(techno as *mut InfantryClass)).Class.as_ref().map_or(0, |c| c.Type)
+            (*(techno as *mut InfantryClass))
+                .Class
+                .as_ref()
+                .map_or(0, |c| c.Type)
         } else if rtti == RTTIType_RTTI_BUILDING {
-            (*(techno as *mut BuildingClass)).Class.as_ref().map_or(0, |c| c.Type)
+            (*(techno as *mut BuildingClass))
+                .Class
+                .as_ref()
+                .map_or(0, |c| c.Type)
         } else if rtti == RTTIType_RTTI_VESSEL {
-            (*(techno as *mut VesselClass)).Class.as_ref().map_or(0, |c| c.Type)
+            (*(techno as *mut VesselClass))
+                .Class
+                .as_ref()
+                .map_or(0, |c| c.Type)
         } else {
             0
         };
@@ -276,17 +294,37 @@ pub fn created() -> Created {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub extern "C" fn cnc_carry_new(rtti: i32, type_value: i32, house: i32,
-                                strength: i32, coord: u32) -> *mut Carryover {
+pub extern "C" fn cnc_carry_new(
+    rtti: i32,
+    type_value: i32,
+    house: i32,
+    strength: i32,
+    coord: u32,
+) -> *mut Carryover {
     Box::into_raw(Box::new(Carryover::from_techno(
-        rtti as u8, type_value as i8, house as i8, strength, coord)))
+        rtti as u8,
+        type_value as i8,
+        house as i8,
+        strength,
+        coord,
+    )))
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_carry_from_record(rtti: i32, type_value: i32, cell: i32,
-                                        strength: i32, house: i32) -> *mut Carryover {
+pub extern "C" fn cnc_carry_from_record(
+    rtti: i32,
+    type_value: i32,
+    cell: i32,
+    strength: i32,
+    house: i32,
+) -> *mut Carryover {
     Box::into_raw(Box::new(Carryover::from_record(
-        rtti as u8, type_value as i8, cell as i16, strength, house as i8)))
+        rtti as u8,
+        type_value as i8,
+        cell as i16,
+        strength,
+        house as i8,
+    )))
 }
 
 /// # Safety

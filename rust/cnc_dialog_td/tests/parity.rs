@@ -122,9 +122,7 @@ fn clip_text_print_splits_at_tabs() {
     reset();
     let tabs = [0i32, 50];
     let source = CString::new("AA\tBB").unwrap();
-    unsafe {
-        cnc_clip_text_print_td(source.as_ptr(), 0, 0, 0, 0, 0, 200, tabs.as_ptr())
-    };
+    unsafe { cnc_clip_text_print_td(source.as_ptr(), 0, 0, 0, 0, 0, 200, tabs.as_ptr()) };
     let record = record();
     assert_eq!(record.PrintCalls, 2);
     assert_eq!(text(&record, 0), "AA");
@@ -142,9 +140,8 @@ fn format_window_string_writes_the_breaks() {
     }
     let mut width = 0i32;
     let mut height = 0i32;
-    let lines = unsafe {
-        cnc_format_window_string_td(buffer.as_mut_ptr(), 12, &mut width, &mut height)
-    };
+    let lines =
+        unsafe { cnc_format_window_string_td(buffer.as_mut_ptr(), 12, &mut width, &mut height) };
     assert_eq!(lines, 2);
     assert_eq!(height, 20);
     assert_eq!(width, 6);
@@ -162,8 +159,7 @@ fn text_is_the_shipped_digit_table() {
     for (i, b) in b"435".iter().enumerate() {
         buffer[i] = *b as i8;
     }
-    let lines = unsafe {
-        cnc_format_window_string_td(buffer.as_mut_ptr(), 100, &mut width, &mut height)
-    };
+    let lines =
+        unsafe { cnc_format_window_string_td(buffer.as_mut_ptr(), 100, &mut width, &mut height) };
     assert!(lines >= 1);
 }

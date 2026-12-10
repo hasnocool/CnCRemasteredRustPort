@@ -91,7 +91,11 @@ fn the_soviet_table_is_the_second_house() {
     let _serial = serial();
     set_mouse_position(2 * 180, 2 * 107);
     assert_eq!(mouse_over_spot(1, 0), 0, "the Soviet table is house 1");
-    assert_eq!(mouse_over_spot(0, 0), -1, "the same cursor misses the allied table");
+    assert_eq!(
+        mouse_over_spot(0, 0),
+        -1,
+        "the same cursor misses the allied table"
+    );
 
     set_mouse_position(2 * 186, 2 * 124);
     assert_eq!(mouse_over_spot(0, 0), 0, "the allied table is house 0");
@@ -123,7 +127,9 @@ fn set_mouse_maps_the_two_shipped_geometries() {
     assert_eq!((start, count, delay, xspot, yspot), (21, 8, 4, 14, 11));
 
     // Every other shape takes the shipped `default` arm.
-    set_mouse(1, &mut start, &mut count, &mut delay, &mut xspot, &mut yspot);
+    set_mouse(
+        1, &mut start, &mut count, &mut delay, &mut xspot, &mut yspot,
+    );
     assert_eq!((start, count, delay, xspot, yspot), (21, 8, 4, 14, 11));
 }
 
@@ -158,13 +164,21 @@ fn the_pulse_waits_for_the_timer() {
     // TIMER_SECOND/6 = 10 ticks; five ticks is not enough to pulse again.
     set_system_tick(5);
     cycle_call_back_delay(1, &mut pal);
-    assert_eq!(pal.color(254), (6, 3, 2), "no pulse before the timer expires");
+    assert_eq!(
+        pal.color(254),
+        (6, 3, 2),
+        "no pulse before the timer expires"
+    );
     assert_eq!(pal.set_calls(), 1);
     assert_eq!(delay_calls(), 2, "the delay pump still runs");
 
     set_system_tick(10);
     cycle_call_back_delay(1, &mut pal);
-    assert_eq!(pal.color(254), (11, 6, 3), "the second pulse steps down by 20");
+    assert_eq!(
+        pal.color(254),
+        (11, 6, 3),
+        "the second pulse steps down by 20"
+    );
     assert_eq!(pal.set_calls(), 2);
     assert_eq!(delay_calls(), 3);
 }

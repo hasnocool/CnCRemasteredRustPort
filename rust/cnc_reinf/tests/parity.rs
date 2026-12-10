@@ -14,9 +14,10 @@ use cnc_reinf::{
     AircraftType_AIRCRAFT_YAK, DirType_DIR_N, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD,
     InfantryType_INFANTRY_NONE, InfantryType_INFANTRY_TANYA, MissionType_MISSION_ATTACK,
     MissionType_MISSION_UNLOAD, RTTIType_RTTI_AIRCRAFT, RTTIType_RTTI_BUILDING,
-    RTTIType_RTTI_INFANTRY, RTTIType_RTTI_UNIT, SourceType_SOURCE_EAST, SourceType_SOURCE_NORTH,
-    SourceType_SOURCE_NONE, SpeedType_SPEED_WINGED, StructType_STRUCT_AIRSTRIP,
-    TeamMissionType_TMISSION_ATT_WAYPT, TeamMissionType_TMISSION_NONE, TeamMissionType_TMISSION_UNLOAD,
+    RTTIType_RTTI_INFANTRY, RTTIType_RTTI_UNIT, SourceType_SOURCE_EAST, SourceType_SOURCE_NONE,
+    SourceType_SOURCE_NORTH, SpeedType_SPEED_WINGED, StructType_STRUCT_AIRSTRIP,
+    TeamMissionType_TMISSION_ATT_WAYPT, TeamMissionType_TMISSION_NONE,
+    TeamMissionType_TMISSION_UNLOAD,
 };
 
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -34,7 +35,12 @@ fn foot() -> i32 {
 }
 
 fn aircraft(air_type: i8) -> i32 {
-    set_aircraft_type(air_type as usize, air_type as cnc_reinf::AircraftType, 0, SpeedType_SPEED_WINGED);
+    set_aircraft_type(
+        air_type as usize,
+        air_type as cnc_reinf::AircraftType,
+        0,
+        SpeedType_SPEED_WINGED,
+    );
     let id = new_object(1, RTTIType_RTTI_AIRCRAFT);
     set_object_aircraft_class(id, air_type as usize);
     id
@@ -57,26 +63,37 @@ fn enums_are_shipped_values() {
 fn need_to_take_deficit_logic() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_NORTH, true);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_NORTH,
+        true,
+    );
     set_get_quantity_return(1);
     // The air itself is a Yak owned by player house 0.
     let me = aircraft(AircraftType_AIRCRAFT_YAK);
     set_object_house(me, HousesType_HOUSE_GOOD as i32);
     // No other aircraft: deficit 1 > 0 -> take.
-    assert!(need_to_take(object_ptr(me) as *const cnc_reinf::AircraftClass));
+    assert!(need_to_take(
+        object_ptr(me) as *const cnc_reinf::AircraftClass
+    ));
     // Another owned non-loaner Yak exists: deficit 0 -> don't take.
     let other = aircraft(AircraftType_AIRCRAFT_YAK);
     set_object_house(other, HousesType_HOUSE_GOOD as i32);
     unsafe { (*(object_ptr(other) as *mut cnc_reinf::AircraftClass)).IsOwnedByPlayer = 1 };
     register_aircraft(other);
-    assert!(!need_to_take(object_ptr(me) as *const cnc_reinf::AircraftClass));
+    assert!(!need_to_take(
+        object_ptr(me) as *const cnc_reinf::AircraftClass
+    ));
     let r = rec();
     assert_eq!(r.GetQuantity_Calls, 2);
     assert_eq!(r.GetQuantity_LastStruct, StructType_STRUCT_AIRSTRIP as i32);
     // Non-Yak/Mig -> false without quantity query.
     let heli = aircraft(AircraftType_AIRCRAFT_TRANSPORT);
     set_object_house(heli, HousesType_HOUSE_GOOD as i32);
-    assert!(!need_to_take(object_ptr(heli) as *const cnc_reinf::AircraftClass));
+    assert!(!need_to_take(
+        object_ptr(heli) as *const cnc_reinf::AircraftClass
+    ));
     assert_eq!(rec().GetQuantity_Calls, 2);
 }
 
@@ -84,7 +101,12 @@ fn need_to_take_deficit_logic() {
 fn create_group_links_transports_and_passengers() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_NORTH, false);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_NORTH,
+        false,
+    );
     set_type(0, 4, SpeedType_SPEED_WINGED); // transport type (maxpass 4)
     set_type(1, 0, SpeedType_SPEED_WINGED); // plain type
     let transport = aircraft(AircraftType_AIRCRAFT_TRANSPORT);
@@ -127,7 +149,12 @@ fn create_group_links_transports_and_passengers() {
 fn create_group_empty_deletes_team() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_NORTH, false);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_NORTH,
+        false,
+    );
     let tt = teamtype_new();
     unsafe {
         (*tt).House = HousesType_HOUSE_GOOD;
@@ -176,7 +203,10 @@ fn pop_group_out_of_building_and_unit() {
     ));
     let r = rec();
     assert_eq!(r.Attach_Calls, 1);
-    assert_eq!(r.AssignMission_LastMission, MissionType_MISSION_UNLOAD as i32);
+    assert_eq!(
+        r.AssignMission_LastMission,
+        MissionType_MISSION_UNLOAD as i32
+    );
 }
 
 #[test]
@@ -214,7 +244,12 @@ fn set_unit_type_row() {
 fn do_reinforcements_mission_hack_and_placement() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_NORTH, true);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_NORTH,
+        true,
+    );
     set_type(1, 0, SpeedType_SPEED_WINGED);
     let obj = foot();
     set_object_type_ptr(obj, 1);
@@ -238,7 +273,10 @@ fn do_reinforcements_mission_hack_and_placement() {
     );
     let r = rec();
     assert_eq!(r.Unlimbo_Calls, 1);
-    assert_eq!(r.AssignMission_LastMission, cnc_reinf::MissionType_MISSION_GUARD as i32);
+    assert_eq!(
+        r.AssignMission_LastMission,
+        cnc_reinf::MissionType_MISSION_GUARD as i32
+    );
     assert_eq!(r.Commence_Calls, 1);
     assert_eq!(r.Speak_Calls, 1);
     assert_eq!(r.Speak_LastVox, 11);
@@ -249,7 +287,12 @@ fn do_reinforcements_mission_hack_and_placement() {
 fn do_reinforcements_infantry_pops_out_of_building() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_NORTH, true);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_NORTH,
+        true,
+    );
     set_type(1, 0, SpeedType_SPEED_WINGED);
     let inf = new_object(4, RTTIType_RTTI_INFANTRY);
     queue_create(inf);
@@ -278,7 +321,12 @@ fn do_reinforcements_infantry_pops_out_of_building() {
 fn create_special_defaults_and_failure_delete() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_EAST, true);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_EAST,
+        true,
+    );
     set_type(1, 0, SpeedType_SPEED_WINGED);
     let obj = foot();
     set_object_type_ptr(obj, 1);
@@ -315,8 +363,18 @@ fn create_special_defaults_and_failure_delete() {
 fn create_air_placement_and_tanya() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_NORTH, true);
-    set_aircraft_type(AircraftType_AIRCRAFT_YAK as usize, AircraftType_AIRCRAFT_YAK, 0, SpeedType_SPEED_WINGED);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_NORTH,
+        true,
+    );
+    set_aircraft_type(
+        AircraftType_AIRCRAFT_YAK as usize,
+        AircraftType_AIRCRAFT_YAK,
+        0,
+        SpeedType_SPEED_WINGED,
+    );
     let jet = aircraft(AircraftType_AIRCRAFT_YAK);
     queue_create(jet);
     set_map_calc_cell_return(700);
@@ -333,7 +391,10 @@ fn create_air_placement_and_tanya() {
     assert_eq!(get_is_loaner(jet), 1);
     let r = rec();
     assert_eq!(r.Unlimbo_Calls, 1);
-    assert_eq!(r.AssignMission_LastMission, MissionType_MISSION_ATTACK as i32);
+    assert_eq!(
+        r.AssignMission_LastMission,
+        MissionType_MISSION_ATTACK as i32
+    );
     assert_eq!(r.AssignDest_LastTarget, 66);
     assert_eq!(r.AssignTarget_LastTarget, 55);
     assert_eq!(r.Commence_Calls, 1);
@@ -357,7 +418,12 @@ fn create_air_placement_and_tanya() {
 fn create_air_unlimbo_failure_returns_count_minus_one() {
     let _s = serial();
     record_reset();
-    set_house(HousesType_HOUSE_GOOD as usize, HousesType_HOUSE_GOOD, SourceType_SOURCE_NORTH, true);
+    set_house(
+        HousesType_HOUSE_GOOD as usize,
+        HousesType_HOUSE_GOOD,
+        SourceType_SOURCE_NORTH,
+        true,
+    );
     let jet = aircraft(AircraftType_AIRCRAFT_YAK);
     queue_create(jet);
     set_map_calc_cell_return(700);

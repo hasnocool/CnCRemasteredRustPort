@@ -44,7 +44,9 @@ fn literal_text_round_trips() {
 #[test]
 fn long_match_run_round_trips() {
     // 8192 bytes of 0x33 compress to 43 bytes (long M3/M4 matches).
-    let comp = unhex("01333333332000000000000000000000000000000000000000000000000000000000000000fa0000110000");
+    let comp = unhex(
+        "01333333332000000000000000000000000000000000000000000000000000000000000000fa0000110000",
+    );
     let mut out = vec![0u8; 8192];
     let (rc, got) = unsafe { decompress(&comp, &mut out) };
     assert_eq!(rc, LZO_E_OK);

@@ -22,13 +22,13 @@
 
 use cnc_combat_td::{
     add_object, as_techno, cell, coord_cell, explosion_damage, modify_damage, reset_world,
-    set_inert, set_overlay_type, warhead, xy_coord, ArmorType, CellClass, LandType, OverlayType,
-    RTTIType, WarheadType, WarheadTypeClass, ICON_LEPTON_W, MAP_CELL_TOTAL,
-    ArmorType_ARMOR_NONE, ArmorType_ARMOR_STEEL, HousesType_HOUSE_GOOD,
-    LandType_LAND_TIBERIUM, OverlayType_OVERLAY_NONE, OverlayType_OVERLAY_SANDBAG_WALL,
-    OverlayType_OVERLAY_WOOD_WALL, RTTIType_RTTI_AIRCRAFT, RTTIType_RTTI_BUILDING,
-    WarheadType_WARHEAD_FIRE, WarheadType_WARHEAD_HE, WarheadType_WARHEAD_LASER,
-    WarheadType_WARHEAD_NONE, WarheadType_WARHEAD_SA, WarheadType_WARHEAD_SPORE,
+    set_inert, set_overlay_type, warhead, xy_coord, ArmorType, ArmorType_ARMOR_NONE,
+    ArmorType_ARMOR_STEEL, CellClass, HousesType_HOUSE_GOOD, LandType, LandType_LAND_TIBERIUM,
+    OverlayType, OverlayType_OVERLAY_NONE, OverlayType_OVERLAY_SANDBAG_WALL,
+    OverlayType_OVERLAY_WOOD_WALL, RTTIType, RTTIType_RTTI_AIRCRAFT, RTTIType_RTTI_BUILDING,
+    WarheadType, WarheadTypeClass, WarheadType_WARHEAD_FIRE, WarheadType_WARHEAD_HE,
+    WarheadType_WARHEAD_LASER, WarheadType_WARHEAD_NONE, WarheadType_WARHEAD_SA,
+    WarheadType_WARHEAD_SPORE, ICON_LEPTON_W, MAP_CELL_TOTAL,
 };
 
 /// The unit's measured size, the figure `tools/measure_units.py --defines
@@ -102,13 +102,28 @@ fn the_shipped_warhead_table_is_read_value_for_value() {
 fn modify_damage_is_zero_for_inert_zero_and_no_warhead() {
     let _serial = serial();
     reset_world();
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0), 25);
-    assert_eq!(modify_damage(0, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0), 0);
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_NONE, ArmorType_ARMOR_NONE, 0), 0);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0),
+        25
+    );
+    assert_eq!(
+        modify_damage(0, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0),
+        0
+    );
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_NONE, ArmorType_ARMOR_NONE, 0),
+        0
+    );
     set_inert(true);
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0), 0);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0),
+        0
+    );
     set_inert(false);
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0), 25);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0),
+        25
+    );
 }
 
 #[test]
@@ -116,11 +131,20 @@ fn the_armor_modifier_is_the_shipped_fixed_multiply() {
     let _serial = serial();
     reset_world();
     // HE modifier 0x40 is 0.25 in this fixed notation: (100*0x40 + 0x80) >> 8.
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0), 25);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 0),
+        25
+    );
     // HE modifier 0xE0 against no armor: (100*0xE0 + 0x80) >> 8 = 88.
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_NONE, 0), 88);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_NONE, 0),
+        88
+    );
     // LASER is 0x100 against every armor, so the damage is unchanged.
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_LASER, ArmorType_ARMOR_STEEL, 0), 100);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_LASER, ArmorType_ARMOR_STEEL, 0),
+        100
+    );
 }
 
 #[test]
@@ -128,11 +152,25 @@ fn the_distance_shift_is_the_spread_factor() {
     let _serial = serial();
     reset_world();
     // HE: spread 6, so 64 leptons is one shift, and 25 >> 1 = 12.
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 64), 12);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_HE, ArmorType_ARMOR_STEEL, 64),
+        12
+    );
     // LASER: spread 4, so 16 leptons is one shift, and 100 >> 1 = 50.
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_LASER, ArmorType_ARMOR_STEEL, 16), 50);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_LASER, ArmorType_ARMOR_STEEL, 16),
+        50
+    );
     // The shift is bounded at 16, so a huge distance saturates.
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_LASER, ArmorType_ARMOR_STEEL, 1 << 20), 0);
+    assert_eq!(
+        modify_damage(
+            100,
+            WarheadType_WARHEAD_LASER,
+            ArmorType_ARMOR_STEEL,
+            1 << 20
+        ),
+        0
+    );
 }
 
 #[test]
@@ -141,7 +179,10 @@ fn the_spore_modifier_rounds_damage_to_zero() {
     reset_world();
     // SPORE's modifier against steel is 1: (100*1 + 128) >> 8 = 0, and the
     // shipped body has no minimum-one fallback.
-    assert_eq!(modify_damage(100, WarheadType_WARHEAD_SPORE, ArmorType_ARMOR_STEEL, 0), 0);
+    assert_eq!(
+        modify_damage(100, WarheadType_WARHEAD_SPORE, ArmorType_ARMOR_STEEL, 0),
+        0
+    );
 }
 
 #[test]
@@ -151,7 +192,8 @@ fn a_direct_building_hit_takes_the_full_strength_at_distance_zero() {
     let coord = xy_coord(10, 10);
     let cell_index = coord_cell(coord) as i32;
     assert_eq!(cell_index, 10 * 64 + 10);
-    let object = unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
+    let object =
+        unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
     unsafe { explosion_damage(coord, 100, std::ptr::null_mut(), WarheadType_WARHEAD_HE) };
     unsafe {
         assert_eq!((*object).DamageCalls, 1);
@@ -168,7 +210,8 @@ fn high_explosive_doubles_against_aircraft_only() {
     reset_world();
     let coord = xy_coord(10, 10);
     let cell_index = coord_cell(coord) as i32;
-    let object = unsafe { add_object(cell_index, RTTIType_RTTI_AIRCRAFT, coord, true, false, true) };
+    let object =
+        unsafe { add_object(cell_index, RTTIType_RTTI_AIRCRAFT, coord, true, false, true) };
     unsafe { explosion_damage(coord, 100, std::ptr::null_mut(), WarheadType_WARHEAD_HE) };
     unsafe {
         assert_eq!((*object).DamageCalls, 1);
@@ -183,7 +226,8 @@ fn a_non_high_explosive_does_not_double_against_aircraft() {
     reset_world();
     let coord = xy_coord(10, 10);
     let cell_index = coord_cell(coord) as i32;
-    let object = unsafe { add_object(cell_index, RTTIType_RTTI_AIRCRAFT, coord, true, false, true) };
+    let object =
+        unsafe { add_object(cell_index, RTTIType_RTTI_AIRCRAFT, coord, true, false, true) };
     unsafe { explosion_damage(coord, 100, std::ptr::null_mut(), WarheadType_WARHEAD_LASER) };
     unsafe {
         assert_eq!((*object).DamageCalls, 1);
@@ -197,9 +241,27 @@ fn down_and_limbo_and_out_of_range_objects_are_skipped() {
     reset_world();
     let coord = xy_coord(10, 10);
     let cell_index = coord_cell(coord) as i32;
-    let down = unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, false, false, true) };
+    let down = unsafe {
+        add_object(
+            cell_index,
+            RTTIType_RTTI_BUILDING,
+            coord,
+            false,
+            false,
+            true,
+        )
+    };
     let limbo = unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, true, true) };
-    let far = unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, xy_coord(20, 10), true, false, true) };
+    let far = unsafe {
+        add_object(
+            cell_index,
+            RTTIType_RTTI_BUILDING,
+            xy_coord(20, 10),
+            true,
+            false,
+            true,
+        )
+    };
     unsafe { explosion_damage(coord, 100, std::ptr::null_mut(), WarheadType_WARHEAD_HE) };
     unsafe {
         assert_eq!((*down).DamageCalls, 0, "not placed down");
@@ -214,7 +276,8 @@ fn the_source_is_never_damaged() {
     reset_world();
     let coord = xy_coord(10, 10);
     let cell_index = coord_cell(coord) as i32;
-    let object = unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
+    let object =
+        unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
     let source = unsafe { as_techno(object) };
     unsafe { explosion_damage(coord, 100, source, WarheadType_WARHEAD_HE) };
     unsafe {
@@ -228,8 +291,18 @@ fn an_object_reached_through_two_cells_is_damaged_once() {
     reset_world();
     let coord = xy_coord(10, 10);
     let cell_index = coord_cell(coord) as i32;
-    let center = unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
-    let east = unsafe { add_object(cell_index + 1, RTTIType_RTTI_BUILDING, xy_coord(11, 10), true, false, true) };
+    let center =
+        unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
+    let east = unsafe {
+        add_object(
+            cell_index + 1,
+            RTTIType_RTTI_BUILDING,
+            xy_coord(11, 10),
+            true,
+            false,
+            true,
+        )
+    };
     // The same object also tail's the east cell's list, the way an overlapping
     // object can appear in more than one cell.
     unsafe { (*east).Next = center };
@@ -248,7 +321,9 @@ fn the_damage_list_stops_at_thirty_two_objects() {
     let cell_index = coord_cell(coord) as i32;
     let mut objects = Vec::new();
     for _ in 0..40 {
-        objects.push(unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) });
+        objects.push(unsafe {
+            add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true)
+        });
     }
     unsafe { explosion_damage(coord, 100, std::ptr::null_mut(), WarheadType_WARHEAD_HE) };
     let damaged: i32 = unsafe { objects.iter().map(|object| (**object).DamageCalls).sum() };
@@ -313,8 +388,17 @@ fn a_high_explosive_destroys_a_wall_and_updates_the_four_neighbours() {
     assert_eq!(data, 0);
     assert_eq!(recalc, 1);
     assert_eq!(redraw, 1);
-    for neighbour in [cell_index - 64, cell_index - 1, cell_index + 64, cell_index + 1] {
-        assert_eq!(cell_state(neighbour).4, 1, "neighbour {neighbour} wall update");
+    for neighbour in [
+        cell_index - 64,
+        cell_index - 1,
+        cell_index + 64,
+        cell_index + 1,
+    ] {
+        assert_eq!(
+            cell_state(neighbour).4,
+            1,
+            "neighbour {neighbour} wall update"
+        );
     }
 }
 
@@ -331,7 +415,11 @@ fn wall_updates_skip_cells_outside_the_map() {
     }
     unsafe { explosion_damage(coord, 100, std::ptr::null_mut(), WarheadType_WARHEAD_HE) };
     assert_eq!(cell_state(cell_index).0, OverlayType_OVERLAY_NONE as i32);
-    assert_eq!(cell_state(cell_index).4, 0, "the wall cell itself is not updated");
+    assert_eq!(
+        cell_state(cell_index).4,
+        0,
+        "the wall cell itself is not updated"
+    );
     assert_eq!(cell_state(1).4, 1, "east neighbour");
     assert_eq!(cell_state(64).4, 1, "south neighbour");
     // North and west are outside the map; no cell is touched for them.
@@ -352,7 +440,10 @@ fn a_wooden_wall_is_destroyed_by_fire_but_not_by_small_arms() {
     }
     // Small arms: neither wall flag, so Reduce_Wall is not called.
     unsafe { explosion_damage(coord, 100, std::ptr::null_mut(), WarheadType_WARHEAD_SA) };
-    assert_eq!(cell_state(cell_index).0, OverlayType_OVERLAY_WOOD_WALL as i32);
+    assert_eq!(
+        cell_state(cell_index).0,
+        OverlayType_OVERLAY_WOOD_WALL as i32
+    );
     assert_eq!(cell_state(cell_index).1, 0);
 
     // Fire is a wood destroyer: one damage stage, but four are needed, so the
@@ -387,7 +478,8 @@ fn an_out_of_range_cell_returns_before_any_damage() {
     reset_world();
     let coord = xy_coord(10, 10);
     let cell_index = coord_cell(coord) as i32;
-    let object = unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
+    let object =
+        unsafe { add_object(cell_index, RTTIType_RTTI_BUILDING, coord, true, false, true) };
     // y cell 64 is cell 4096, the first invalid one.
     let invalid = xy_coord(0, 64);
     assert_eq!(coord_cell(invalid) as i32, 4096);

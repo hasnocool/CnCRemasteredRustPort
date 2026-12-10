@@ -181,8 +181,13 @@ const ZERO_CHECKBOX: CheckBoxClass = unsafe { std::mem::zeroed() };
 
 static mut RECORD: SpecialRecord = ZERO_RECORD;
 static mut SPECIAL: SpecialClass = ZERO_SPECIAL;
-static mut SEEN_BUFF: GraphicViewPortClass = GraphicViewPortClass { Width: 320, Height: 200 };
-static mut ALL_SURFACES: SurfaceMonitorClass = SurfaceMonitorClass { SurfacesRestored: 0 };
+static mut SEEN_BUFF: GraphicViewPortClass = GraphicViewPortClass {
+    Width: 320,
+    Height: 200,
+};
+static mut ALL_SURFACES: SurfaceMonitorClass = SurfaceMonitorClass {
+    SurfacesRestored: 0,
+};
 static mut GAME_TO_PLAY: GameEnum = 0;
 static mut MAP: DisplayClass = DisplayClass {};
 static mut HIDDEN_PAGE: GraphicBufferClass = GraphicBufferClass {};
@@ -401,14 +406,7 @@ pub unsafe fn rec_caption(id: i32, x: i32, y: i32, w: i32) {
     record.CaptionCalls += 1;
 }
 
-pub unsafe fn rec_print(
-    id: i32,
-    x: u32,
-    y: u32,
-    fore: u32,
-    back: u32,
-    flag: TextPrintType,
-) {
+pub unsafe fn rec_print(id: i32, x: u32, y: u32, fore: u32, back: u32, flag: TextPrintType) {
     let record = &mut *record();
     let i = record.PrintCalls;
     if i >= 0 && (i as usize) < record.PrintID.len() {

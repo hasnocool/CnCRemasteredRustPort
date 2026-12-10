@@ -79,8 +79,8 @@ impl SourceStraw {
         let mut raw: generated::Straw = unsafe { std::mem::zeroed() };
         let state = std::rc::Rc::new(SourceState { data, served: 0 });
         unsafe {
-            raw.Source = (std::rc::Rc::into_raw(state.clone()) as *mut SourceState)
-                .cast::<c_void>();
+            raw.Source =
+                (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
             raw.Kind = generated::StrawKind::Source;
         }
         Self { raw, state }
@@ -171,10 +171,7 @@ pub unsafe extern "C" fn cnc_lzwstraw_destroy(handle: *mut LzwStraw) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_lzwstraw_source_create(
-    data: *const u8,
-    len: i32,
-) -> *mut SourceStraw {
+pub unsafe extern "C" fn cnc_lzwstraw_source_create(data: *const u8, len: i32) -> *mut SourceStraw {
     let bytes = std::slice::from_raw_parts(data, len as usize);
     Box::into_raw(Box::new(SourceStraw::new(bytes.to_vec())))
 }

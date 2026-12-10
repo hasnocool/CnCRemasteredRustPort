@@ -82,7 +82,7 @@ fn add_tail_appends_and_add_head_prepends() {
     assert_eq!(b.tail_of_list(), node_ptr(&d));
 
     assert_eq!(e.add_head(&mut b), node_ptr(&e)); // e <-> b <-> c <-> a <-> d
-    // `Prev = NULL` is the shipped `LINK.CPP:334`.
+                                                  // `Prev = NULL` is the shipped `LINK.CPP:334`.
     assert!(e.get_prev().is_null());
     assert_eq!(e.get_next(), node_ptr(&b));
     assert_eq!(b.get_prev(), node_ptr(&e));

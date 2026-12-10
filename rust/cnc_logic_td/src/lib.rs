@@ -36,8 +36,8 @@ mod generated {
 
 pub use generated::{
     DynamicVectorClass_ObjectClass_ptr_, FactoryClass, HouseClass, LogicClass, MapClass,
-    ObjectClass, ObjectTypeClass, TFixedIHeapClass_FactoryClass_,
-    TFixedIHeapClass_TeamClass_, TeamClass, TCountDownTimerClass, UnitClass,
+    ObjectClass, ObjectTypeClass, TCountDownTimerClass, TFixedIHeapClass_FactoryClass_,
+    TFixedIHeapClass_TeamClass_, TeamClass, UnitClass,
 };
 
 /// `DEFINES.H:2503-2510`'s `GameEnum`, at the shipped `GAME_NORMAL`.
@@ -380,8 +380,7 @@ pub unsafe fn add_team(id: i32) {
         // A team fixture does not need the object storage; reuse a bounded
         // static by allocating through `Box` would leak, so the recorder keeps
         // only the identity and the list holds a stable scratch slot.
-        static mut TEAM_SCRATCH: [TeamClass; 64] =
-            [TeamClass { FixtureId: 0 }; 64];
+        static mut TEAM_SCRATCH: [TeamClass; 64] = [TeamClass { FixtureId: 0 }; 64];
         let slot = &mut TEAM_SCRATCH[list.ActiveCount as usize];
         slot.FixtureId = id;
         list.Items[list.ActiveCount as usize] = slot;
@@ -392,8 +391,7 @@ pub unsafe fn add_team(id: i32) {
 pub unsafe fn add_factory(id: i32) {
     let list = factories_mut();
     if (list.ActiveCount as usize) < list.Items.len() {
-        static mut FACTORY_SCRATCH: [FactoryClass; 64] =
-            [FactoryClass { FixtureId: 0 }; 64];
+        static mut FACTORY_SCRATCH: [FactoryClass; 64] = [FactoryClass { FixtureId: 0 }; 64];
         let slot = &mut FACTORY_SCRATCH[list.ActiveCount as usize];
         slot.FixtureId = id;
         list.Items[list.ActiveCount as usize] = slot;
@@ -425,14 +423,14 @@ pub unsafe fn logic_count(logic: *const LogicClass) -> i32 {
 pub unsafe fn object_recently_created(logic: *const LogicClass, index: i32) -> i32 {
     let list = &*logic;
     if index < 0 || index >= list.ActiveCount {
-        return(-1);
+        return (-1);
     }
     (*(list.Items[index as usize])).IsRecentlyCreated as i32
 }
 
 pub unsafe fn house_scan(house: i32, which: i32) -> u64 {
     if house < 0 || house >= HOUSE_COUNT {
-        return(0);
+        return (0);
     }
     let pointer = &HOUSES[house as usize];
     match which {
@@ -450,7 +448,11 @@ pub unsafe fn house_scan(house: i32, which: i32) -> u64 {
 pub unsafe fn timer_value() -> i64 {
     let timer = timer_mut();
     let remain = timer.DelayTime - (*frame_mut() - timer.Started);
-    if remain < 0 { 0 } else { remain }
+    if remain < 0 {
+        0
+    } else {
+        remain
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -515,8 +517,7 @@ pub fn fx_object_ai(id: i32) {
             for index in 0..list.ActiveCount {
                 if (*(list.Items[index as usize])).FixtureId == id {
                     for move_index in index..list.ActiveCount - 1 {
-                        list.Items[move_index as usize] =
-                            list.Items[(move_index + 1) as usize];
+                        list.Items[move_index as usize] = list.Items[(move_index + 1) as usize];
                     }
                     list.ActiveCount -= 1;
                     break;
@@ -562,7 +563,7 @@ pub fn fx_house_ai(id: i32) {
 pub unsafe fn fx_as_pointer(house: i8) -> *mut HouseClass {
     let index = house as i32;
     if index < 0 || index >= HOUSE_COUNT {
-        return(std::ptr::null_mut());
+        return (std::ptr::null_mut());
     }
     if HOUSE_PRESENT[index as usize] {
         &mut HOUSES[index as usize]
@@ -641,33 +642,89 @@ pub extern "C" fn cnc_logic_td_set_house(house: i32, present: i32, active: i32, 
 #[no_mangle]
 #[allow(clippy::too_many_arguments)]
 pub extern "C" fn cnc_logic_td_add_unit(
-    id: i32, locked: i32, discovered: i32, limbo: i32, house: i32, type_index: i32,
+    id: i32,
+    locked: i32,
+    discovered: i32,
+    limbo: i32,
+    house: i32,
+    type_index: i32,
 ) {
-    unsafe { add_unit(id, locked != 0, discovered != 0, limbo != 0, house, type_index) }
+    unsafe {
+        add_unit(
+            id,
+            locked != 0,
+            discovered != 0,
+            limbo != 0,
+            house,
+            type_index,
+        )
+    }
 }
 
 #[no_mangle]
 #[allow(clippy::too_many_arguments)]
 pub extern "C" fn cnc_logic_td_add_infantry(
-    id: i32, locked: i32, discovered: i32, limbo: i32, house: i32, type_index: i32,
+    id: i32,
+    locked: i32,
+    discovered: i32,
+    limbo: i32,
+    house: i32,
+    type_index: i32,
 ) {
-    unsafe { add_infantry(id, locked != 0, discovered != 0, limbo != 0, house, type_index) }
+    unsafe {
+        add_infantry(
+            id,
+            locked != 0,
+            discovered != 0,
+            limbo != 0,
+            house,
+            type_index,
+        )
+    }
 }
 
 #[no_mangle]
 #[allow(clippy::too_many_arguments)]
 pub extern "C" fn cnc_logic_td_add_aircraft(
-    id: i32, locked: i32, discovered: i32, limbo: i32, house: i32, type_index: i32,
+    id: i32,
+    locked: i32,
+    discovered: i32,
+    limbo: i32,
+    house: i32,
+    type_index: i32,
 ) {
-    unsafe { add_aircraft(id, locked != 0, discovered != 0, limbo != 0, house, type_index) }
+    unsafe {
+        add_aircraft(
+            id,
+            locked != 0,
+            discovered != 0,
+            limbo != 0,
+            house,
+            type_index,
+        )
+    }
 }
 
 #[no_mangle]
 #[allow(clippy::too_many_arguments)]
 pub extern "C" fn cnc_logic_td_add_building(
-    id: i32, locked: i32, discovered: i32, limbo: i32, house: i32, type_index: i32,
+    id: i32,
+    locked: i32,
+    discovered: i32,
+    limbo: i32,
+    house: i32,
+    type_index: i32,
 ) {
-    unsafe { add_building(id, locked != 0, discovered != 0, limbo != 0, house, type_index) }
+    unsafe {
+        add_building(
+            id,
+            locked != 0,
+            discovered != 0,
+            limbo != 0,
+            house,
+            type_index,
+        )
+    }
 }
 
 #[no_mangle]
@@ -702,7 +759,10 @@ pub extern "C" fn cnc_logic_td_house_scan(house: i32, which: i32) -> u64 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_object_recently_created(logic: *const LogicClass, index: i32) -> i32 {
+pub extern "C" fn cnc_logic_td_object_recently_created(
+    logic: *const LogicClass,
+    index: i32,
+) -> i32 {
     unsafe { object_recently_created(logic, index) }
 }
 

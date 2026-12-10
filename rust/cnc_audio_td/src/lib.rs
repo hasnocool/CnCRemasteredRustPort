@@ -132,32 +132,38 @@ pub unsafe extern "C" fn cnc_audio_td_record_reset() {
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_audio_td_configure(volume: u32, sound_on: i32,
-                                                juvenile: i32, sample_type: u32) {
+pub unsafe extern "C" fn cnc_audio_td_configure(
+    volume: u32,
+    sound_on: i32,
+    juvenile: i32,
+    sample_type: u32,
+) {
     configure(volume as u8, sound_on, juvenile, sample_type)
 }
 
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_audio_td_sound_effect(voc: i32, volume: i32,
-                                                   variation: i32, pan: i32) -> i32 {
+pub unsafe extern "C" fn cnc_audio_td_sound_effect(
+    voc: i32,
+    volume: i32,
+    variation: i32,
+    pan: i32,
+) -> i32 {
     sound_effect(voc, volume, variation, pan as i16)
 }
 
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_audio_td_sound_effect_at(voc: i32, coord: u32,
-                                                      variation: i32) {
+pub unsafe extern "C" fn cnc_audio_td_sound_effect_at(voc: i32, coord: u32, variation: i32) {
     sound_effect_at(voc, coord, variation)
 }
 
 /// # Safety
 /// `house` is only forwarded to the recorder, never dereferenced.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_audio_td_speak(voice: i32, house: *mut c_void,
-                                            coord: u32) {
+pub unsafe extern "C" fn cnc_audio_td_speak(voice: i32, house: *mut c_void, coord: u32) {
     speak(voice, house, coord)
 }
 

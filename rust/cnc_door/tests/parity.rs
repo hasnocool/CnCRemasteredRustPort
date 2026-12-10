@@ -154,8 +154,11 @@ fn the_animation_frame_climbs_then_descends() {
         d.ai();
         descend.push(d.door_stage());
     }
-    assert_eq!(descend, vec![2, 1, 0, 0, 0],
-               "measured: the climb's frames, reversed");
+    assert_eq!(
+        descend,
+        vec![2, 1, 0, 0, 0],
+        "measured: the climb's frames, reversed"
+    );
     assert!(d.is_door_closed(), "and the door ends closed");
     assert_eq!(d.door_stage(), 0, "on frame zero");
 }
@@ -244,7 +247,7 @@ fn the_clock_can_be_reexamined_from_any_starting_point() {
     // The timer's value is `Frame - Started`, so the arithmetic holds however
     // far the game has already run when the door opens.
     for start in [0i64, 1, 7, 1000, 1_000_000] {
-    let _clock = take_clock();
+        let _clock = take_clock();
         cnc_door::set_frame(start);
         let mut d = Door::new();
         assert!(d.open_door(2, 5));
@@ -309,7 +312,10 @@ fn opening_and_closing_reach_the_same_frame() {
         up.push(d.door_stage());
     }
     assert_eq!(up, vec![1, 2, 2]);
-    assert!(d.is_door_open(), "and the door is open, which is what closing from");
+    assert!(
+        d.is_door_open(),
+        "and the door is open, which is what closing from"
+    );
 
     assert!(d.close_door(1, 4));
     let mut down = Vec::new();
@@ -353,7 +359,7 @@ fn the_descent_for_every_rate_and_stage_count() {
         (2, 5, 6, vec![3, 2, 2, 1, 1, 0, 0, 0]),
     ];
     for (rate, stages, opened, expected) in cases {
-    let _clock = take_clock();
+        let _clock = take_clock();
         set_frame(0);
         let mut d = Door::new();
         assert!(d.open_door(*rate, *stages));
@@ -362,8 +368,13 @@ fn the_descent_for_every_rate_and_stage_count() {
             d.ai();
             d.clear_redraw_flag();
         }
-        assert!(d.close_door(*rate, *stages),
-                "rate {} stages {} closes after {} frames", rate, stages, opened);
+        assert!(
+            d.close_door(*rate, *stages),
+            "rate {} stages {} closes after {} frames",
+            rate,
+            stages,
+            opened
+        );
         let mut got = Vec::new();
         for _ in 0..expected.len() {
             set_frame(cnc_door::frame() + 1);
@@ -371,7 +382,9 @@ fn the_descent_for_every_rate_and_stage_count() {
             got.push(d.door_stage());
         }
         assert_eq!(&got, expected, "rate {} stages {}", rate, stages);
-        assert!(d.is_door_closed() || d.is_door_closing(),
-                "and it is on its way down");
+        assert!(
+            d.is_door_closed() || d.is_door_closing(),
+            "and it is on its way down"
+        );
     }
 }

@@ -97,10 +97,8 @@ fn block_sizes_come_from_the_modulus() {
         assert_eq!(key.plain_block_size(), 15);
         assert_eq!(key.crypt_block_size(), 16);
         assert_eq!(slow_key().plain_block_size(), 15);
-
     });
 }
-
 
 /// One plaintext block, encrypted with the fast key, must be the value the
 /// original C++ produces.
@@ -109,10 +107,8 @@ fn the_public_key_encrypts_one_block() {
     with_engine(|| {
         let ct = fast_key().encrypt(&PlainBlock);
         assert_eq!(ct, CryptBlock);
-
     });
 }
-
 
 /// The mate key decrypts it back, exactly.
 #[test]
@@ -120,10 +116,8 @@ fn the_private_key_decrypts_the_block() {
     with_engine(|| {
         let pt = slow_key().decrypt(&CryptBlock);
         assert_eq!(pt, PlainBlock);
-
     });
 }
-
 
 /// The wrapped session key is four PK blocks: the blowfish key is 56 bytes and
 /// `Plain_Key_Length` rounds that up to whole 15-byte blocks (`Block_Count`).
@@ -161,10 +155,8 @@ fn the_first_get_returns_the_wrapped_key() {
         assert_eq!(out, WrappedKey);
         // ...and it is not the raw session key.
         assert_ne!(&out[..56], &RawSessionKey);
-
     });
 }
-
 
 /// Everything after the key exchange is blowfish-crypted payload.
 #[test]
@@ -183,10 +175,8 @@ fn the_next_gets_return_crypted_payload() {
         assert_eq!(body, CryptedPayload);
         // The ciphertext is not the plaintext.
         assert_ne!(&body[..], PAYLOAD);
-
     });
 }
-
 
 /// The whole exchange, end to end: a stream encrypted with the fast key and
 /// decrypted with the slow one must come back as the payload. This is the path
@@ -220,10 +210,8 @@ fn encrypt_then_decrypt_returns_the_payload() {
         let mut back = [0u8; PAYLOAD.len()];
         assert_eq!(dec.get(&mut back), PAYLOAD.len() as i32);
         assert_eq!(&back[..], PAYLOAD);
-
     });
 }
-
 
 /// With no key submitted the segment is a pass-through, which is what lets the
 /// same chain carry unprotected traffic.
@@ -237,10 +225,8 @@ fn without_a_key_the_segment_passes_data_through() {
         let mut out = [0u8; PAYLOAD.len()];
         assert_eq!(straw.get(&mut out), PAYLOAD.len() as i32);
         assert_eq!(&out[..], PAYLOAD);
-
     });
 }
-
 
 /// `Straw::Get` returns 0 when there is nothing left to serve, so the source
 /// straw must report end-of-stream rather than block or invent data.

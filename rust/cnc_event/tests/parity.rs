@@ -4,14 +4,12 @@
 //! extraction, including both static tables entry by entry.
 
 use cnc_event::{
-    event_length, event_name, set_frame, set_player_id, Event,
-    EventClass_EventType_ALLY, EventClass_EventType_ANIMATION,
-    EventClass_EventType_ARCHIVE, EventClass_EventType_GAMESPEED,
-    EventClass_EventType_IDLE, EventClass_EventType_LAST_EVENT,
-    EventClass_EventType_MEGAMISSION, EventClass_EventType_MEGAMISSION_F,
-    EventClass_EventType_PLACE, EventClass_EventType_PRODUCE,
-    EventClass_EventType_REPAIR, EventClass_EventType_SELLCELL,
-    EventClass_EventType_SPECIAL, EventClass_EventType_SPECIAL_PLACE,
+    event_length, event_name, set_frame, set_player_id, Event, EventClass_EventType_ALLY,
+    EventClass_EventType_ANIMATION, EventClass_EventType_ARCHIVE, EventClass_EventType_GAMESPEED,
+    EventClass_EventType_IDLE, EventClass_EventType_LAST_EVENT, EventClass_EventType_MEGAMISSION,
+    EventClass_EventType_MEGAMISSION_F, EventClass_EventType_PLACE, EventClass_EventType_PRODUCE,
+    EventClass_EventType_REPAIR, EventClass_EventType_SELLCELL, EventClass_EventType_SPECIAL,
+    EventClass_EventType_SPECIAL_PLACE,
 };
 
 fn composite(exponent: i32, mantissa: i32) -> i32 {
@@ -29,7 +27,10 @@ fn constructors_stamp_id_type_frame() {
     set_player_id(7);
     set_frame(12345);
     let e = Event::new_type(EventClass_EventType_IDLE);
-    assert_eq!((e.event_type(), e.id(), e.frame()), (EventClass_EventType_IDLE, 7, 12345));
+    assert_eq!(
+        (e.event_type(), e.id(), e.frame()),
+        (EventClass_EventType_IDLE, 7, 12345)
+    );
     assert_eq!(e.is_executed(), 0);
 }
 
@@ -132,10 +133,16 @@ fn static_tables() {
     assert_eq!(event_length(0), 0); // EMPTY
     assert_eq!(event_length(EventClass_EventType_ALLY as usize), 4); // General.Value
     assert_eq!(event_length(EventClass_EventType_MEGAMISSION as usize), 16);
-    assert_eq!(event_length(EventClass_EventType_MEGAMISSION_F as usize), 20);
+    assert_eq!(
+        event_length(EventClass_EventType_MEGAMISSION_F as usize),
+        20
+    );
     assert_eq!(event_length(EventClass_EventType_SPECIAL as usize), 132);
     assert_eq!(event_name(0), "EMPTY");
     assert_eq!(event_name(EventClass_EventType_ALLY as usize), "ALLY");
-    assert_eq!(event_name(EventClass_EventType_SPECIAL_PLACE as usize), "SPECIAL_PLACE");
+    assert_eq!(
+        event_name(EventClass_EventType_SPECIAL_PLACE as usize),
+        "SPECIAL_PLACE"
+    );
     assert_eq!(event_name(30), "PROCESS_TIME");
 }

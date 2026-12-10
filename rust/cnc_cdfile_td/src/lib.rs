@@ -302,7 +302,11 @@ pub fn get_search_path(index: i32) -> Option<String> {
     if ptr.is_null() {
         return None;
     }
-    Some(unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned())
+    Some(
+        unsafe { CStr::from_ptr(ptr) }
+            .to_string_lossy()
+            .into_owned(),
+    )
 }
 
 /// The free `Get_CD_Drive` at the end of the unit.
@@ -434,7 +438,11 @@ pub unsafe extern "C" fn cnc_cdfile_td_read(this: *mut CDFile, out: *mut c_void,
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdfile_td_write(this: *mut CDFile, src: *const c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_cdfile_td_write(
+    this: *mut CDFile,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     (*this).write(src, len)
 }
 

@@ -34,7 +34,9 @@ fn record() -> &'static AudioRecord {
 fn retrieved() -> &'static str {
     unsafe {
         let name = &record().RetrieveName;
-        CStr::from_ptr(name.as_ptr() as *const c_char).to_str().unwrap()
+        CStr::from_ptr(name.as_ptr() as *const c_char)
+            .to_str()
+            .unwrap()
     }
 }
 
@@ -45,7 +47,10 @@ fn a_zero_volume_plays_nothing() {
     let _serial = serial();
     configure(0, 1, 0, SAMPLE_SB);
     reset();
-    assert_eq!(sound_effect(VocType_VOC_RAMBO_PRESENT as i32, 100, 0, 0), -1);
+    assert_eq!(
+        sound_effect(VocType_VOC_RAMBO_PRESENT as i32, 100, 0, 0),
+        -1
+    );
     assert_eq!(record().RetrieveCalls, 0, "nothing was looked up");
 }
 
@@ -62,12 +67,18 @@ fn the_other_gates_play_nothing() {
 
     configure(100, 0, 0, SAMPLE_SB);
     reset();
-    assert_eq!(sound_effect(VocType_VOC_RAMBO_PRESENT as i32, 100, 0, 0), -1);
+    assert_eq!(
+        sound_effect(VocType_VOC_RAMBO_PRESENT as i32, 100, 0, 0),
+        -1
+    );
     assert_eq!(record().RetrieveCalls, 0);
 
     configure(100, 1, 0, SAMPLE_NONE);
     reset();
-    assert_eq!(sound_effect(VocType_VOC_RAMBO_PRESENT as i32, 100, 0, 0), -1);
+    assert_eq!(
+        sound_effect(VocType_VOC_RAMBO_PRESENT as i32, 100, 0, 0),
+        -1
+    );
     assert_eq!(record().RetrieveCalls, 0);
 }
 
@@ -110,9 +121,15 @@ fn a_variable_sound_picks_the_variation_extension() {
         (-3, ".V00"),
     ] {
         reset();
-        assert_eq!(sound_effect(VocType_VOC_ACKNOWL as i32, 100, variation, 0), 1);
-        assert_eq!(retrieved(), format!("ACKNO{ext}"),
-                   "variation {variation} selects {ext}");
+        assert_eq!(
+            sound_effect(VocType_VOC_ACKNOWL as i32, 100, variation, 0),
+            1
+        );
+        assert_eq!(
+            retrieved(),
+            format!("ACKNO{ext}"),
+            "variation {variation} selects {ext}"
+        );
     }
 }
 

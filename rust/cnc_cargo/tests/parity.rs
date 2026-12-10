@@ -21,8 +21,7 @@ use cnc_cargo::{
 
 /// Allocate `len` closure objects linked head -> ... -> tail.
 fn chain(len: usize) -> Vec<*mut FootClass> {
-    let units: Vec<*mut FootClass> =
-        (0..len).map(|_| unit_new(std::ptr::null_mut())).collect();
+    let units: Vec<*mut FootClass> = (0..len).map(|_| unit_new(std::ptr::null_mut())).collect();
     for i in 0..len.saturating_sub(1) {
         unsafe { unit_set_next(units[i], units[i + 1]) };
     }

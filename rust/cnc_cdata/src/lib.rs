@@ -13,7 +13,12 @@
 //! The translation is `src/generated.rs`; `generated/cdata.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -103,11 +108,7 @@ pub unsafe fn coord_fixup(type_: TemplateType, coord: u32) -> u32 {
 ///
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
-pub unsafe fn create_and_place(
-    type_: TemplateType,
-    cell: i16,
-    house: HousesType,
-) -> bool {
+pub unsafe fn create_and_place(type_: TemplateType, cell: i16, house: HousesType) -> bool {
     init();
     generated::TemplateTypeClass::Create_And_Place(as_reference(type_), cell, house)
 }
@@ -116,10 +117,7 @@ pub unsafe fn create_and_place(
 ///
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
-pub unsafe fn create_one_of(
-    type_: TemplateType,
-    house: *mut HouseClass,
-) -> *mut ObjectClass {
+pub unsafe fn create_one_of(type_: TemplateType, house: *mut HouseClass) -> *mut ObjectClass {
     init();
     generated::TemplateTypeClass::Create_One_Of(as_reference(type_), house)
 }
@@ -135,9 +133,7 @@ pub unsafe fn construct_fresh(
     fullname: i32,
 ) -> *mut TemplateTypeClass {
     let mut value: TemplateTypeClass = std::mem::zeroed();
-    generated::TemplateTypeClass::construct(
-        &mut value, type_, theater, ininame, fullname,
-    );
+    generated::TemplateTypeClass::construct(&mut value, type_, theater, ininame, fullname);
     Box::into_raw(Box::new(value))
 }
 
@@ -207,7 +203,11 @@ pub fn create_type(index: usize) -> i32 {
     init();
     unsafe {
         let values = generated::CdataCreateType_8_get();
-        if index < values.len() { values[index] } else { -1 }
+        if index < values.len() {
+            values[index]
+        } else {
+            -1
+        }
     }
 }
 
@@ -216,7 +216,11 @@ pub fn create_cell(index: usize) -> i32 {
     init();
     unsafe {
         let values = generated::CdataCreateCell_9_get();
-        if index < values.len() { values[index] } else { 0 }
+        if index < values.len() {
+            values[index]
+        } else {
+            0
+        }
     }
 }
 
@@ -246,9 +250,7 @@ pub unsafe extern "C" fn cnc_cdata_destroy(type_: *mut TemplateTypeClass) {
 /// # Safety
 /// `type_` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_name(
-    type_: *const TemplateTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_cdata_name(type_: *const TemplateTypeClass) -> *const c_char {
     name(type_)
 }
 
@@ -271,9 +273,7 @@ pub unsafe extern "C" fn cnc_cdata_snapshot(
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_as_reference(
-    type_: TemplateType,
-) -> *mut TemplateTypeClass {
+pub unsafe extern "C" fn cnc_cdata_as_reference(type_: TemplateType) -> *mut TemplateTypeClass {
     as_reference(type_)
 }
 
@@ -287,29 +287,21 @@ pub unsafe extern "C" fn cnc_cdata_from_name(name: *const c_char) -> i32 {
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_land_type(
-    type_: TemplateType,
-    icon: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_cdata_land_type(type_: TemplateType, icon: i32) -> i32 {
     land_type(type_, icon) as i32
 }
 
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_occupy_list(
-    type_: TemplateType,
-) -> *const i16 {
+pub unsafe extern "C" fn cnc_cdata_occupy_list(type_: TemplateType) -> *const i16 {
     occupy_list(type_)
 }
 
 /// # Safety
 /// `type_` must be a valid `TemplateType` index.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cdata_coord_fixup(
-    type_: TemplateType,
-    coord: u32,
-) -> u32 {
+pub unsafe extern "C" fn cnc_cdata_coord_fixup(type_: TemplateType, coord: u32) -> u32 {
     coord_fixup(type_, coord)
 }
 

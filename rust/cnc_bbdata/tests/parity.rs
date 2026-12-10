@@ -14,14 +14,13 @@
 // `MFCD::Retrieve` FNV-1a of the `_makepath` name (`bbdatastub.h`).
 
 use cnc_bbdata::{
-    as_reference, delete_bullet, free_all, graphic_name, heap_capacity, heap_count,
-    heap_id, heap_ptr, init, init_heap, ini_destroy, ini_new, ini_put, name, new_bullet,
-    one_time, read_ini, snapshot, BulletTypeClass, BulletType_BULLET_ACK,
-    BulletType_BULLET_CANNON, BulletType_BULLET_COUNT, BulletType_BULLET_DOG,
-    BulletType_BULLET_FIRST, BulletType_BULLET_INVISIBLE,
-    BulletType_BULLET_NUKE_DOWN, BulletType_BULLET_NONE, RTTIType_RTTI_BULLETTYPE,
-    ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_COUNT, ArmorType_ARMOR_NONE,
-    ArmorType_ARMOR_WOOD, SNAPSHOT_LEN,
+    as_reference, delete_bullet, free_all, graphic_name, heap_capacity, heap_count, heap_id,
+    heap_ptr, ini_destroy, ini_new, ini_put, init, init_heap, name, new_bullet, one_time, read_ini,
+    snapshot, ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_COUNT, ArmorType_ARMOR_NONE,
+    ArmorType_ARMOR_WOOD, BulletTypeClass, BulletType_BULLET_ACK, BulletType_BULLET_CANNON,
+    BulletType_BULLET_COUNT, BulletType_BULLET_DOG, BulletType_BULLET_FIRST,
+    BulletType_BULLET_INVISIBLE, BulletType_BULLET_NONE, BulletType_BULLET_NUKE_DOWN,
+    RTTIType_RTTI_BULLETTYPE, SNAPSHOT_LEN,
 };
 
 // The heap is process-global, so every test that constructs holds this for
@@ -118,10 +117,24 @@ fn init_heap_constructs_the_eighteen_shipped_types_in_order() {
     init_heap();
 
     const NAMES: [&str; 18] = [
-        "Invisible", "Cannon", "Ack", "Torpedo", "FROG", "HeatSeeker",
-        "LaserGuided", "Lobbed", "Bomblet", "Ballistic", "Parachute",
-        "Fireball", "LeapDog", "Catapult", "AAMissile", "GPSSatellite",
-        "NukeUp", "NukeDown",
+        "Invisible",
+        "Cannon",
+        "Ack",
+        "Torpedo",
+        "FROG",
+        "HeatSeeker",
+        "LaserGuided",
+        "Lobbed",
+        "Bomblet",
+        "Ballistic",
+        "Parachute",
+        "Fireball",
+        "LeapDog",
+        "Catapult",
+        "AAMissile",
+        "GPSSatellite",
+        "NukeUp",
+        "NukeDown",
     ];
     assert_eq!(heap_count(), 18);
     for (index, expected) in NAMES.iter().enumerate() {
@@ -137,8 +150,12 @@ fn init_heap_constructs_the_eighteen_shipped_types_in_order() {
     }
 
     // `As_Reference` is the shipped `*BulletTypes.Ptr(type)`.
-    for bullet in [BulletType_BULLET_INVISIBLE, BulletType_BULLET_CANNON,
-                   BulletType_BULLET_DOG, BulletType_BULLET_NUKE_DOWN] {
+    for bullet in [
+        BulletType_BULLET_INVISIBLE,
+        BulletType_BULLET_CANNON,
+        BulletType_BULLET_DOG,
+        BulletType_BULLET_NUKE_DOWN,
+    ] {
         let pointer = unsafe { as_reference(bullet) };
         assert!(!pointer.is_null());
         unsafe { assert_eq!(heap_id(pointer), bullet as i32) };
@@ -215,20 +232,65 @@ fn read_ini_reads_every_shipped_key() {
         ini_put(ini, c"Cannon".as_ptr(), c"Arcing".as_ptr(), c"1".as_ptr());
         ini_put(ini, c"Cannon".as_ptr(), c"Dropping".as_ptr(), c"0".as_ptr());
         ini_put(ini, c"Cannon".as_ptr(), c"Inviso".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Proximity".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Animates".as_ptr(), c"yes".as_ptr());
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Proximity".as_ptr(),
+            c"yes".as_ptr(),
+        );
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Animates".as_ptr(),
+            c"yes".as_ptr(),
+        );
         ini_put(ini, c"Cannon".as_ptr(), c"Ranged".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Inaccuate".as_ptr(), c"yes".as_ptr());
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Inaccuate".as_ptr(),
+            c"yes".as_ptr(),
+        );
         ini_put(ini, c"Cannon".as_ptr(), c"AA".as_ptr(), c"yes".as_ptr());
         ini_put(ini, c"Cannon".as_ptr(), c"AG".as_ptr(), c"no".as_ptr());
         ini_put(ini, c"Cannon".as_ptr(), c"ASW".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Degenerates".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"UnderWater".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Parachuted".as_ptr(), c"yes".as_ptr());
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Degenerates".as_ptr(),
+            c"yes".as_ptr(),
+        );
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"UnderWater".as_ptr(),
+            c"yes".as_ptr(),
+        );
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Parachuted".as_ptr(),
+            c"yes".as_ptr(),
+        );
         ini_put(ini, c"Cannon".as_ptr(), c"Rotates".as_ptr(), c"no".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Translucent".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Gigundo".as_ptr(), c"yes".as_ptr());
-        ini_put(ini, c"Cannon".as_ptr(), c"Image".as_ptr(), c"  CANNONX  ".as_ptr());
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Translucent".as_ptr(),
+            c"yes".as_ptr(),
+        );
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Gigundo".as_ptr(),
+            c"yes".as_ptr(),
+        );
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Image".as_ptr(),
+            c"  CANNONX  ".as_ptr(),
+        );
         assert!(read_ini(bullet, ini));
 
         assert_eq!(field(bullet, 34), 7, "Arm");
@@ -316,7 +378,12 @@ fn one_time_loads_every_visible_shape_and_skips_the_invisible() {
     let ini = ini_new();
     unsafe {
         let cannon = as_reference(BulletType_BULLET_CANNON);
-        ini_put(ini, c"Cannon".as_ptr(), c"Image".as_ptr(), c"Cannon".as_ptr());
+        ini_put(
+            ini,
+            c"Cannon".as_ptr(),
+            c"Image".as_ptr(),
+            c"Cannon".as_ptr(),
+        );
         assert!(read_ini(cannon, ini));
 
         // The shipped gate: an invisible type keeps its previous ImageData.

@@ -17,11 +17,11 @@
 //! * `Save_Settings`'s 13 keys in order (`:684-696`).
 
 use cnc_options_td::{
-    ini_get, ini_write_count, mplayer_max, reset_engine, set_file_available,
-    set_file_text, set_ini_int, set_ini_string, set_in_main_loop, set_obfuscate, slow_palette,
-    special_bit, Options, DEFAULT_GAME_SPEED, PARM_3POINT, PARM_6PLAYER, PARM_BIB, PARM_COMBAT,
-    PARM_HELIPAD, PARM_HUMAN, PARM_IQ, PARM_MCV, PARM_SCORE, PARM_SCROLLING, PARM_SQUISH,
-    PARM_TREETARGET, PARM_TRUENAME, VOC_BLEEPY3,
+    ini_get, ini_write_count, mplayer_max, reset_engine, set_file_available, set_file_text,
+    set_in_main_loop, set_ini_int, set_ini_string, set_obfuscate, slow_palette, special_bit,
+    Options, DEFAULT_GAME_SPEED, PARM_3POINT, PARM_6PLAYER, PARM_BIB, PARM_COMBAT, PARM_HELIPAD,
+    PARM_HUMAN, PARM_IQ, PARM_MCV, PARM_SCORE, PARM_SCROLLING, PARM_SQUISH, PARM_TREETARGET,
+    PARM_TRUENAME, VOC_BLEEPY3,
 };
 
 fn serial() -> std::sync::MutexGuard<'static, ()> {
@@ -301,7 +301,10 @@ fn save_settings_reads_the_existing_file_first() {
     // The read fills the staging buffer, so `strlen(buffer)` is the file
     // length the shipped writer passes to `Write`.
     assert_eq!(cnc_options_td::record().FileReads, 1);
-    assert_eq!(cnc_options_td::record().FileWriteLen, "existing".len() as i32);
+    assert_eq!(
+        cnc_options_td::record().FileWriteLen,
+        "existing".len() as i32
+    );
 }
 
 #[test]

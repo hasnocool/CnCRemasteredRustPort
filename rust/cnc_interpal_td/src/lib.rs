@@ -102,13 +102,7 @@ pub fn interpolate_2x_scale(name: Option<&std::ffi::CStr>) {
         Some(n) => n.as_ptr(),
         None => std::ptr::null(),
     };
-    unsafe {
-        cnc_interpal_td_interpolate(
-            std::ptr::null_mut(),
-            std::ptr::null_mut(),
-            name,
-        )
-    }
+    unsafe { cnc_interpal_td_interpolate(std::ptr::null_mut(), std::ptr::null_mut(), name) }
 }
 
 /// `InterpolationPaletteChanged`.
@@ -189,11 +183,7 @@ pub unsafe extern "C" fn cnc_interpal_td_interpolate(
     dest: *mut c_void,
     name: *const c_char,
 ) {
-    generated::cnc_interpal_td_interpolate(
-        source.cast(),
-        dest.cast(),
-        name,
-    )
+    generated::cnc_interpal_td_interpolate(source.cast(), dest.cast(), name)
 }
 
 #[no_mangle]

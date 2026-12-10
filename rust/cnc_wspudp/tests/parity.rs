@@ -37,9 +37,7 @@ fn reset() {
 }
 
 fn set_recv(data: &[u8], address: u32) {
-    unsafe {
-        generated::cnc_wspudp_stub_set_recv(data.as_ptr(), data.len() as i32, address)
-    };
+    unsafe { generated::cnc_wspudp_stub_set_recv(data.as_ptr(), data.len() as i32, address) };
 }
 
 fn lparam(event: i32, error: i32) -> i32 {
@@ -53,7 +51,11 @@ fn the_constructor_leaves_an_invalid_socket_and_no_addresses() {
     reset();
     let udp = Udp::new();
 
-    assert_eq!(udp.socket(), INVALID_SOCKET, "the shipped ctor's Socket sentinel");
+    assert_eq!(
+        udp.socket(),
+        INVALID_SOCKET,
+        "the shipped ctor's Socket sentinel"
+    );
     assert!(!udp.initialised(), "Winsock is not initialised until Init");
     assert_eq!(udp.broadcast_count(), 0);
     assert_eq!(udp.local_count(), 0);
@@ -165,7 +167,10 @@ fn broadcast_queues_one_packet_per_address_with_the_address_at_plus_four() {
         );
     }
     assert!(udp.packet_broadcast(0), "IsBroadcast is set");
-    assert_eq!(unsafe { generated::cnc_wspudp_stub_send_message_count() }, 1);
+    assert_eq!(
+        unsafe { generated::cnc_wspudp_stub_send_message_count() },
+        1
+    );
     assert_eq!(unsafe { generated::cnc_wspudp_stub_keyboard_checks() }, 1);
 
     // A second address queues two more packets (the first is still unsent)
@@ -173,7 +178,10 @@ fn broadcast_queues_one_packet_per_address_with_the_address_at_plus_four() {
     udp.set_broadcast_address("5.6.7.8");
     udp.broadcast(&payload);
     assert_eq!(udp.out_count(), 3);
-    assert_eq!(unsafe { generated::cnc_wspudp_stub_send_message_count() }, 3);
+    assert_eq!(
+        unsafe { generated::cnc_wspudp_stub_send_message_count() },
+        3
+    );
     assert_eq!(unsafe { generated::cnc_wspudp_stub_keyboard_checks() }, 3);
 
     // With no address at all, `Broadcast` is a no-op.
@@ -181,7 +189,10 @@ fn broadcast_queues_one_packet_per_address_with_the_address_at_plus_four() {
     let mut empty = Udp::new();
     empty.broadcast(&payload);
     assert_eq!(empty.out_count(), 0);
-    assert_eq!(unsafe { generated::cnc_wspudp_stub_send_message_count() }, 0);
+    assert_eq!(
+        unsafe { generated::cnc_wspudp_stub_send_message_count() },
+        0
+    );
 }
 
 /// `FD_READ`: queue a foreign datagram, discard a local one, clear errors.
@@ -204,7 +215,10 @@ fn fd_read_queues_foreign_datagrams_and_discards_local_ones() {
     assert_eq!(udp.packet_byte(true, 0, 2), 0x33);
     // Address+4 holds the source's `sin_addr.s_addr`, little-endian bytes.
     for (offset, expected) in [0x04u8, 0x03, 0x02, 0x01].iter().enumerate() {
-        assert_eq!(udp.packet_address_byte(true, 0, 4 + offset as i32), *expected);
+        assert_eq!(
+            udp.packet_address_byte(true, 0, 4 + offset as i32),
+            *expected
+        );
     }
 
     // A datagram from one of our own addresses is thrown away.

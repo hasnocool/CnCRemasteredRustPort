@@ -39,15 +39,13 @@ use std::sync::Once;
 
 pub use generated::{HouseTypeClass, HousesType, PlayerColorType};
 pub use generated::{
-    HousesType_HOUSE_BAD, HousesType_HOUSE_COUNT, HousesType_HOUSE_FIRST,
-    HousesType_HOUSE_GOOD, HousesType_HOUSE_JP, HousesType_HOUSE_MULTI1,
-    HousesType_HOUSE_MULTI2, HousesType_HOUSE_MULTI3, HousesType_HOUSE_MULTI4,
-    HousesType_HOUSE_MULTI5, HousesType_HOUSE_MULTI6, HousesType_HOUSE_NEUTRAL,
-    HousesType_HOUSE_NONE, PlayerColorType_REMAP_BLUE, PlayerColorType_REMAP_FIRST,
-    PlayerColorType_REMAP_GOLD, PlayerColorType_REMAP_GREEN,
-    PlayerColorType_REMAP_LAST, PlayerColorType_REMAP_LTBLUE,
-    PlayerColorType_REMAP_NONE, PlayerColorType_REMAP_ORANGE,
-    PlayerColorType_REMAP_RED,
+    HousesType_HOUSE_BAD, HousesType_HOUSE_COUNT, HousesType_HOUSE_FIRST, HousesType_HOUSE_GOOD,
+    HousesType_HOUSE_JP, HousesType_HOUSE_MULTI1, HousesType_HOUSE_MULTI2, HousesType_HOUSE_MULTI3,
+    HousesType_HOUSE_MULTI4, HousesType_HOUSE_MULTI5, HousesType_HOUSE_MULTI6,
+    HousesType_HOUSE_NEUTRAL, HousesType_HOUSE_NONE, PlayerColorType_REMAP_BLUE,
+    PlayerColorType_REMAP_FIRST, PlayerColorType_REMAP_GOLD, PlayerColorType_REMAP_GREEN,
+    PlayerColorType_REMAP_LAST, PlayerColorType_REMAP_LTBLUE, PlayerColorType_REMAP_NONE,
+    PlayerColorType_REMAP_ORANGE, PlayerColorType_REMAP_RED,
 };
 
 /// `HOUSE_COUNT` (`DEFINES.H:668`).

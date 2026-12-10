@@ -46,11 +46,7 @@ pub fn new_dict() -> Vec<u8> {
 ///
 /// # Safety
 /// `dict` must be `MEM_COMPRESS` bytes.
-pub unsafe fn compress(
-    input: &[u8],
-    out: &mut [u8],
-    dict: &mut [u8],
-) -> (i32, usize) {
+pub unsafe fn compress(input: &[u8], out: &mut [u8], dict: &mut [u8]) -> (i32, usize) {
     debug_assert!(dict.len() >= MEM_COMPRESS);
     let mut out_len: u32 = 0;
     let rc = generated::lzo1x_1_compress_2(

@@ -71,8 +71,7 @@ impl Gauge {
     /// `GaugeClass(id, x, y, w, h)`: maximum 255, value 0, a thumb, horizontal
     /// when `w > h`, colorized (`GAUGE.CPP:63-75`).
     pub fn new(id: u32, x: i32, y: i32, w: i32, h: i32) -> Self {
-        let mut raw: Box<generated::GaugeClass> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::GaugeClass> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
             generated::GaugeClass::construct(&mut *raw, id, x, y, w, h);
         }
@@ -183,8 +182,7 @@ pub struct TriColorGauge {
 
 impl TriColorGauge {
     pub fn new(id: u32, x: i32, y: i32, w: i32, h: i32) -> Self {
-        let mut raw: Box<generated::TriColorGaugeClass> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::TriColorGaugeClass> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
             generated::TriColorGaugeClass::construct(&mut *raw, id, x, y, w, h);
         }
@@ -320,9 +318,7 @@ pub fn set_color(bright: i32) {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub extern "C" fn cnc_gauge_gauge_create(
-    id: u32, x: i32, y: i32, w: i32, h: i32,
-) -> *mut Gauge {
+pub extern "C" fn cnc_gauge_gauge_create(id: u32, x: i32, y: i32, w: i32, h: i32) -> *mut Gauge {
     Box::into_raw(Box::new(Gauge::new(id, x, y, w, h)))
 }
 
@@ -373,9 +369,7 @@ pub unsafe extern "C" fn cnc_gauge_draw_me(gauge: *mut Gauge, forced: i32) -> i3
 /// # Safety
 /// `gauge` and `key` must be live pointers from this crate's caller.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_gauge_action(
-    gauge: *mut Gauge, flags: u32, key: *mut i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_gauge_action(gauge: *mut Gauge, flags: u32, key: *mut i32) -> i32 {
     (*gauge).action(flags, &mut *key) as i32
 }
 
@@ -500,7 +494,11 @@ pub unsafe extern "C" fn cnc_gauge_get_click_diff(gauge: *mut Gauge) -> i32 {
 
 #[no_mangle]
 pub extern "C" fn cnc_gauge_tricolor_create(
-    id: u32, x: i32, y: i32, w: i32, h: i32,
+    id: u32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
 ) -> *mut TriColorGauge {
     Box::into_raw(Box::new(TriColorGauge::new(id, x, y, w, h)))
 }
@@ -524,21 +522,30 @@ pub unsafe extern "C" fn cnc_gauge_tricolor_set_red(gauge: *mut TriColorGauge, v
 /// # Safety
 /// `gauge` must be a live pointer from `cnc_gauge_tricolor_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_gauge_tricolor_set_yellow(gauge: *mut TriColorGauge, value: i32) -> i32 {
+pub unsafe extern "C" fn cnc_gauge_tricolor_set_yellow(
+    gauge: *mut TriColorGauge,
+    value: i32,
+) -> i32 {
     (*gauge).set_yellow_limit(value) as i32
 }
 
 /// # Safety
 /// `gauge` must be a live pointer from `cnc_gauge_tricolor_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_gauge_tricolor_set_maximum(gauge: *mut TriColorGauge, value: i32) -> i32 {
+pub unsafe extern "C" fn cnc_gauge_tricolor_set_maximum(
+    gauge: *mut TriColorGauge,
+    value: i32,
+) -> i32 {
     (*gauge).set_maximum(value) as i32
 }
 
 /// # Safety
 /// `gauge` must be a live pointer from `cnc_gauge_tricolor_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_gauge_tricolor_set_value(gauge: *mut TriColorGauge, value: i32) -> i32 {
+pub unsafe extern "C" fn cnc_gauge_tricolor_set_value(
+    gauge: *mut TriColorGauge,
+    value: i32,
+) -> i32 {
     (*gauge).set_value(value) as i32
 }
 
@@ -546,7 +553,9 @@ pub unsafe extern "C" fn cnc_gauge_tricolor_set_value(gauge: *mut TriColorGauge,
 /// `gauge` and `key` must be live pointers from this crate's caller.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_gauge_tricolor_action(
-    gauge: *mut TriColorGauge, flags: u32, key: *mut i32,
+    gauge: *mut TriColorGauge,
+    flags: u32,
+    key: *mut i32,
 ) -> i32 {
     (*gauge).action(flags, &mut *key) as i32
 }

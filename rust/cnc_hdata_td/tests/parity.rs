@@ -83,9 +83,7 @@ fn the_ten_static_houses_are_the_shipped_table() {
         (9, "Multi6", 35, "MP6", 205, 202, 2, 1, b'M'),
     ];
 
-    for (index, name, full, ext, color, bright, remap_color, table, prefix) in
-        expected
-    {
+    for (index, name, full, ext, color, bright, remap_color, table, prefix) in expected {
         let object = house(index);
         assert_eq!(object.House as i32, index);
         assert_eq!(ini_name(object), name);

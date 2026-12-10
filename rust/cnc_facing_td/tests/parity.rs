@@ -16,9 +16,8 @@
 //! `DIR_MAX` is 254 (not 255), and `DIR_SW_X1` / `DIR_SW_X2` exist.
 
 use cnc_facing_td::{
-    facing_to_32, Facing,
-    DIR_E, DIR_N, DIR_NE, DIR_NW, DIR_SE, DIR_S, DIR_SW, DIR_W,
-    DIR_SW_X1, DIR_SW_X2, DIR_MAX, DIR_MIN,
+    facing_to_32, Facing, DIR_E, DIR_MAX, DIR_MIN, DIR_N, DIR_NE, DIR_NW, DIR_S, DIR_SE, DIR_SW,
+    DIR_SW_X1, DIR_SW_X2, DIR_W,
 };
 
 /// Both facings start at north, and nothing is rotating.
@@ -117,8 +116,8 @@ fn facing_to_32_is_the_shipped_table() {
     // The table is 256 entries; we check the eight compass points and a few
     // diagonals, plus the wrap at the end.
     assert_eq!(facing_to_32(DIR_N), 0);
-    assert_eq!(facing_to_32(DIR_NE), 3);  // 3D-Studio compensated
-    assert_eq!(facing_to_32(DIR_E), 8);   // 3D-Studio compensated
+    assert_eq!(facing_to_32(DIR_NE), 3); // 3D-Studio compensated
+    assert_eq!(facing_to_32(DIR_E), 8); // 3D-Studio compensated
     assert_eq!(facing_to_32(DIR_SE), 13);
     assert_eq!(facing_to_32(DIR_S), 16);
     assert_eq!(facing_to_32(DIR_SW), 19);
@@ -171,7 +170,9 @@ fn rotation_adjust_sweep_rates_and_compass() {
 
     for &start in &compass {
         for &target in &compass {
-            if start == target { continue; }
+            if start == target {
+                continue;
+            }
             let mut f = Facing::facing(start);
             f.set_desired(target);
 
@@ -182,11 +183,19 @@ fn rotation_adjust_sweep_rates_and_compass() {
             let abs_diff: i32 = if diff == -128 { 128 } else { diff.abs() as i32 };
             let changed = f.rotation_adjust(127);
             if abs_diff < 127 {
-                assert_eq!(f.current(), target, "rate 127 should snap from {start} to {target} (diff={diff})");
+                assert_eq!(
+                    f.current(),
+                    target,
+                    "rate 127 should snap from {start} to {target} (diff={diff})"
+                );
                 assert!(changed, "snapping should report a redraw");
             } else {
                 // Opposite directions: steps by 127 but doesn't reach target
-                assert_ne!(f.current(), target, "rate 127 should NOT snap from {start} to {target} (diff={diff})");
+                assert_ne!(
+                    f.current(),
+                    target,
+                    "rate 127 should NOT snap from {start} to {target} (diff={diff})"
+                );
                 assert!(changed, "stepping should report a redraw");
             }
         }

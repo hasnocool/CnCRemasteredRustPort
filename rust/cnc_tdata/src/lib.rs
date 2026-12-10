@@ -15,7 +15,12 @@
 //! The translation is `src/generated.rs`; `generated/tdata.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -124,8 +129,7 @@ pub unsafe fn overlap_list(terrain: *const TerrainTypeClass) -> *const i16 {
 /// `TerrainTypeClass::operator new` (`TDATA.CPP:548-551`): allocate from the
 /// fixed heap.
 pub unsafe fn new_terrain() -> *mut TerrainTypeClass {
-    generated::TerrainTypeClass::operator_new(std::mem::size_of::<TerrainTypeClass>())
-        .cast()
+    generated::TerrainTypeClass::operator_new(std::mem::size_of::<TerrainTypeClass>()).cast()
 }
 
 /// `TerrainTypeClass::operator delete` (`TDATA.CPP:569-572`): return to the
@@ -139,9 +143,7 @@ pub unsafe fn delete_terrain(terrain: *mut TerrainTypeClass) {
 
 /// The fixed heap's active count.
 pub fn heap_count() -> i32 {
-    unsafe {
-        generated::TFixedIHeapClass::Count(generated::TerrainTypes_12_get_mut())
-    }
+    unsafe { generated::TFixedIHeapClass::Count(generated::TerrainTypes_12_get_mut()) }
 }
 
 /// The fixed heap's slot pointer (`HEAP.H:188`).
@@ -485,15 +487,7 @@ pub unsafe extern "C" fn cnc_tdata_construct(
     overlap: *const i16,
 ) -> *mut TerrainTypeClass {
     construct_fresh(
-        terrain,
-        theater,
-        centerbase,
-        is_immune,
-        is_water,
-        ininame,
-        fullname,
-        occupy,
-        overlap,
+        terrain, theater, centerbase, is_immune, is_water, ininame, fullname, occupy, overlap,
     )
 }
 
@@ -507,9 +501,7 @@ pub unsafe extern "C" fn cnc_tdata_destroy(terrain: *mut TerrainTypeClass) {
 /// # Safety
 /// `terrain` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tdata_ini_name(
-    terrain: *const TerrainTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_tdata_ini_name(terrain: *const TerrainTypeClass) -> *const c_char {
     ini_name(terrain)
 }
 

@@ -68,7 +68,12 @@ fn init_clear_sets_player_and_parents() {
     assert_eq!(sb.Column[1].ParentSidebar as *const _, &*sb as *const _);
     // Second Init_Clear(null) clears strips but keeps ParentSidebar wiring.
     unsafe {
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 7, false));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            7,
+            false
+        ));
         SidebarGlyphxClass::Init_Clear(&mut *sb, std::ptr::null_mut());
     }
     assert_eq!(player_tag(sb.SidebarPlayerPtr), -1);
@@ -80,12 +85,40 @@ fn add_routes_columns_dedupes_and_speaks() {
     let _g = serial();
     let mut sb = new_sidebar();
     unsafe {
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_BUILDINGTYPE, 3, true));
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_BUILDING, 4, false));
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 9, false));
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_VESSEL, 1, false));
-        assert!(!SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 9, true), "dup");
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_SPECIAL, 2, false));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_BUILDINGTYPE,
+            3,
+            true
+        ));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_BUILDING,
+            4,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            9,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_VESSEL,
+            1,
+            false
+        ));
+        assert!(
+            !SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 9, true),
+            "dup"
+        );
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_SPECIAL,
+            2,
+            false
+        ));
     }
     assert_eq!(sb.Column[0].BuildableCount, 2);
     assert_eq!(sb.Column[1].BuildableCount, 3);
@@ -98,14 +131,24 @@ fn add_routes_columns_dedupes_and_speaks() {
     // ScenarioInit suppresses speech.
     set_scenario_init(true);
     unsafe {
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 10, false));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            10,
+            false
+        ));
     }
     assert_eq!(stub_snapshot()[0], 4);
     set_scenario_init(false);
     // Debug_Map rejects everything.
     set_debug_map(true);
     unsafe {
-        assert!(!SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 11, false));
+        assert!(!SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            11,
+            false
+        ));
     }
     assert_eq!(sb.Column[1].BuildableCount, 4);
     set_debug_map(false);
@@ -116,15 +159,38 @@ fn factory_link_and_abandon() {
     let _g = serial();
     let mut sb = new_sidebar();
     unsafe {
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 5, false));
-        assert!(!SidebarGlyphxClass::Factory_Link(&mut *sb, 3, RTTIType_RTTI_UNIT, 6));
-        assert!(SidebarGlyphxClass::Factory_Link(&mut *sb, 3, RTTIType_RTTI_UNIT, 5));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
+        assert!(!SidebarGlyphxClass::Factory_Link(
+            &mut *sb,
+            3,
+            RTTIType_RTTI_UNIT,
+            6
+        ));
+        assert!(SidebarGlyphxClass::Factory_Link(
+            &mut *sb,
+            3,
+            RTTIType_RTTI_UNIT,
+            5
+        ));
     }
     assert_eq!(sb.Column[1].Buildables[0].Factory, 3);
     assert_eq!(sb.Column[1].IsBuilding, 1);
     unsafe {
-        assert!(SidebarGlyphxClass::Abandon_Production(&mut *sb, RTTIType_RTTI_UNIT, 3));
-        assert!(!SidebarGlyphxClass::Abandon_Production(&mut *sb, RTTIType_RTTI_UNIT, 3));
+        assert!(SidebarGlyphxClass::Abandon_Production(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            3
+        ));
+        assert!(!SidebarGlyphxClass::Abandon_Production(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            3
+        ));
     }
     assert_eq!(sb.Column[1].Buildables[0].Factory, -1);
     assert_eq!(sb.Column[1].IsBuilding, 0);
@@ -139,8 +205,18 @@ fn strip_ai_completed_factory_events() {
     let mut sb = new_sidebar();
     set_factory_pool(2, true, false, true, true, RTTIType_RTTI_UNIT as i32, 0);
     unsafe {
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 5, false));
-        assert!(SidebarGlyphxClass::Factory_Link(&mut *sb, 2, RTTIType_RTTI_UNIT, 5));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Factory_Link(
+            &mut *sb,
+            2,
+            RTTIType_RTTI_UNIT,
+            5
+        ));
         let mut input: KeyNumType = 0;
         SidebarGlyphxClass::AI(&mut *sb, &mut input, 0, 0);
     }
@@ -156,8 +232,18 @@ fn strip_ai_completed_factory_events() {
     set_factory_pool(2, true, false, true, true, RTTIType_RTTI_BUILDING as i32, 0);
     unsafe {
         let mut sb2 = new_sidebar();
-        assert!(SidebarGlyphxClass::Add(&mut *sb2, RTTIType_RTTI_BUILDING, 1, false));
-        assert!(SidebarGlyphxClass::Factory_Link(&mut *sb2, 2, RTTIType_RTTI_BUILDING, 1));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb2,
+            RTTIType_RTTI_BUILDING,
+            1,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Factory_Link(
+            &mut *sb2,
+            2,
+            RTTIType_RTTI_BUILDING,
+            1
+        ));
         let mut input: KeyNumType = 0;
         SidebarGlyphxClass::AI(&mut *sb2, &mut input, 0, 0);
     }
@@ -174,9 +260,24 @@ fn recalc_removes_unbuildable_keeps_super() {
     set_house_super(&mut *h, 2, true, true, 0);
     unsafe {
         SidebarGlyphxClass::Init_Clear(&mut *sb, &mut *h);
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 5, false));
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_SPECIAL, 2, false));
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_SPECIAL, 9, false));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_SPECIAL,
+            2,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_SPECIAL,
+            9,
+            false
+        ));
     }
     // Tech absent: unit removed, special 2 kept (super present), special 9
     // removed (id >= SPC_COUNT). Column 1 holds unit+special2+special9.
@@ -189,15 +290,30 @@ fn recalc_removes_unbuildable_keeps_super() {
     // all entries are removed.
     set_tech(true, false, 0, 0, 0);
     unsafe {
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 6, false));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            6,
+            false
+        ));
         SidebarGlyphxClass::Recalc(&mut *sb);
     }
     assert_eq!(sb.Column[1].BuildableCount, 0);
     // Tech can build: kept.
     set_tech(true, true, 0, 0, 0);
     unsafe {
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 6, false));
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_SPECIAL, 2, false));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            6,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_SPECIAL,
+            2,
+            false
+        ));
         SidebarGlyphxClass::Recalc(&mut *sb);
     }
     assert_eq!(sb.Column[1].BuildableCount, 2);
@@ -240,9 +356,24 @@ fn save_load_round_trip() {
     let mut h = house_with(1);
     unsafe {
         SidebarGlyphxClass::Init_Clear(&mut *sb, &mut *h);
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_BUILDINGTYPE, 3, true));
-        assert!(SidebarGlyphxClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 9, false));
-        assert!(SidebarGlyphxClass::Factory_Link(&mut *sb, 4, RTTIType_RTTI_UNIT, 9));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_BUILDINGTYPE,
+            3,
+            true
+        ));
+        assert!(SidebarGlyphxClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            9,
+            false
+        ));
+        assert!(SidebarGlyphxClass::Factory_Link(
+            &mut *sb,
+            4,
+            RTTIType_RTTI_UNIT,
+            9
+        ));
     }
     let want = snapshot(&sb);
     let mut pipe = Box::new(Pipe {});
@@ -275,12 +406,26 @@ fn free_functions_route_through_context() {
     unsafe {
         // No context: free functions are no-ops returning false.
         set_context_sidebar(std::ptr::null_mut());
-        assert!(!Sidebar_Glyphx_Add_55(RTTIType_RTTI_UNIT, 5, &mut *h, false));
+        assert!(!Sidebar_Glyphx_Add_55(
+            RTTIType_RTTI_UNIT,
+            5,
+            &mut *h,
+            false
+        ));
         set_context_sidebar(&mut *sb);
         Sidebar_Glyphx_Init_Clear_52(&mut *h);
         assert!(Sidebar_Glyphx_Add_55(RTTIType_RTTI_UNIT, 5, &mut *h, false));
-        assert!(Sidebar_Glyphx_Factory_Link_58(1, RTTIType_RTTI_UNIT, 5, &mut *h));
-        assert!(Sidebar_Glyphx_Abandon_Production_54(RTTIType_RTTI_UNIT, 1, &mut *h));
+        assert!(Sidebar_Glyphx_Factory_Link_58(
+            1,
+            RTTIType_RTTI_UNIT,
+            5,
+            &mut *h
+        ));
+        assert!(Sidebar_Glyphx_Abandon_Production_54(
+            RTTIType_RTTI_UNIT,
+            1,
+            &mut *h
+        ));
         set_tech(true, true, 0, 0, 0);
         Sidebar_Glyphx_Recalc_56(&mut *h);
         let mut input: KeyNumType = 0;

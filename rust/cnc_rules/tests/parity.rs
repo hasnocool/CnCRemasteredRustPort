@@ -9,7 +9,7 @@
 use cnc_rules::{
     crate_tables, fixed_raw, ground_table, is_mcv_deploy, rules_default, rules_process,
     scale_to_256, set_rule_mcv, set_special, stub_ini_clear, stub_ini_set, stub_record,
-    CCINIClass, RulesClass, AnimType_ANIM_FBALL1,
+    AnimType_ANIM_FBALL1, CCINIClass, RulesClass,
 };
 
 static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());

@@ -60,7 +60,9 @@ static mut LOGIC_PAGE: *mut GraphicViewPortClass = std::ptr::null_mut();
 static mut ALL_SURFACES: SurfaceMonitorClass = SurfaceMonitorClass {
     SurfacesRestored: 0,
 };
-static mut RULE: RuleClass = RuleClass { IsFineDifficulty: false };
+static mut RULE: RuleClass = RuleClass {
+    IsFineDifficulty: false,
+};
 static mut COLOR_REMAPS: [RemapControlType; 11] = [unsafe { std::mem::zeroed() }; 11];
 static mut COLOR_SCHEME: RemapControlType = unsafe { std::mem::zeroed() };
 static mut FONT_PTR: *const c_void = std::ptr::null();
@@ -238,8 +240,13 @@ pub unsafe fn text_string(text: i32) -> *const c_char {
         _ => &[],
     };
     let mut length = 0usize;
-    if source.is_empty() && text != 37 && text != 27 && text != 469 && text != 470
-        && text != 471 && text != 472
+    if source.is_empty()
+        && text != 37
+        && text != 27
+        && text != 469
+        && text != 470
+        && text != 471
+        && text != 472
     {
         let formatted = format!("text{text}");
         let bytes = formatted.as_bytes();
@@ -680,7 +687,7 @@ pub unsafe extern "C" fn cnc_special_draw_text(
         height,
     );
     if focus != 0 {
-        (*( &raw mut edit as *mut EditClass)).Set_Focus();
+        (*(&raw mut edit as *mut EditClass)).Set_Focus();
     }
     PWEditClass::Draw_Text(&mut edit, text);
 }

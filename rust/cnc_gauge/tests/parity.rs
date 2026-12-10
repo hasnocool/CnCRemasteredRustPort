@@ -3,9 +3,8 @@
 // arithmetic, not a guess: the citations name the lines it came from.
 
 use cnc_gauge::{
-    reset_record, set_color, set_mouse, set_seen_page, Gauge, GaugeRecord,
-    TriColorGauge, BOXSTYLE_DOWN, BOXSTYLE_RAISED, COLOR_GREEN, COLOR_PINK,
-    COLOR_YELLOW,
+    reset_record, set_color, set_mouse, set_seen_page, Gauge, GaugeRecord, TriColorGauge,
+    BOXSTYLE_DOWN, BOXSTYLE_RAISED, COLOR_GREEN, COLOR_PINK, COLOR_YELLOW,
 };
 
 fn serial() -> std::sync::MutexGuard<'static, ()> {

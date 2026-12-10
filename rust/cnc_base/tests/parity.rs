@@ -7,13 +7,12 @@
 // module's own control flow is what these tests pin.
 
 use cnc_base::{
-    add_node, building_from_name, ini_get_houses, ini_get_int,
-    ini_get_string, ini_set, load, mono_count, new_base, node, node_count,
-    reset, save, set_building_type, set_occupier, set_overlapper,
-    set_player_house, BaseClass, BaseNodeClass, DynamicVectorClass_BaseNodeClass_,
-    RTTIType_RTTI_BUILDING, StructType_STRUCT_COUNT, StructType_STRUCT_GAP,
-    StructType_STRUCT_NONE, StructType_STRUCT_POWER, HousesType_HOUSE_COUNT,
-    HousesType_HOUSE_NONE, HousesType_HOUSE_USSR,
+    add_node, building_from_name, ini_get_houses, ini_get_int, ini_get_string, ini_set, load,
+    mono_count, new_base, node, node_count, reset, save, set_building_type, set_occupier,
+    set_overlapper, set_player_house, BaseClass, BaseNodeClass, DynamicVectorClass_BaseNodeClass_,
+    HousesType_HOUSE_COUNT, HousesType_HOUSE_NONE, HousesType_HOUSE_USSR, RTTIType_RTTI_BUILDING,
+    StructType_STRUCT_COUNT, StructType_STRUCT_GAP, StructType_STRUCT_NONE,
+    StructType_STRUCT_POWER,
 };
 
 /// The fixture and the `strtok` cursor are process-global, so every test holds
@@ -81,10 +80,7 @@ fn base_node_comparisons_are_the_shipped_pairwise_tests() {
 fn the_node_list_keeps_the_shipped_insertion_order() {
     let _guard = serial();
     reset();
-    let base = base_with_nodes(&[
-        (StructType_STRUCT_GAP, 100),
-        (StructType_STRUCT_POWER, 200),
-    ]);
+    let base = base_with_nodes(&[(StructType_STRUCT_GAP, 100), (StructType_STRUCT_POWER, 200)]);
     assert_eq!(node_count(&base), 2);
     assert_eq!(node(&base, 0).Type, StructType_STRUCT_GAP);
     assert_eq!(node(&base, 0).Cell, 100);
@@ -131,12 +127,21 @@ fn get_building_scans_the_cell_and_its_overlappers() {
     let cell = 100i16;
     let coord = coord_for_cell(cell);
     set_occupier(cell, RTTIType_RTTI_BUILDING, StructType_STRUCT_POWER, coord);
-    set_overlapper(cell, 0, RTTIType_RTTI_BUILDING, StructType_STRUCT_GAP, coord);
+    set_overlapper(
+        cell,
+        0,
+        RTTIType_RTTI_BUILDING,
+        StructType_STRUCT_GAP,
+        coord,
+    );
 
     let mut base = base_with_nodes(&[(StructType_STRUCT_GAP, cell)]);
     unsafe {
         assert_eq!(BaseClass::Is_Built(&base, 0), true);
-        assert_eq!(BaseClass::Get_Building(&base, 0), BaseClass::Get_Building(&base, 0));
+        assert_eq!(
+            BaseClass::Get_Building(&base, 0),
+            BaseClass::Get_Building(&base, 0)
+        );
         let building = BaseClass::Get_Building(&base, 0);
         assert!(!building.is_null());
         assert_eq!((*(*building).Class).Type, StructType_STRUCT_GAP);
@@ -181,10 +186,7 @@ fn save_and_load_round_trip_the_shipped_words() {
     let _guard = serial();
     reset();
     set_building_type(StructType_STRUCT_GAP, "GAP");
-    let mut base = base_with_nodes(&[
-        (StructType_STRUCT_GAP, 100),
-        (StructType_STRUCT_POWER, 200),
-    ]);
+    let mut base = base_with_nodes(&[(StructType_STRUCT_GAP, 100), (StructType_STRUCT_POWER, 200)]);
     base.House = HousesType_HOUSE_USSR;
 
     let mut buffer = vec![0u8; 4096];
@@ -259,10 +261,7 @@ fn write_ini_writes_the_shipped_count_and_named_entries() {
     reset();
     set_building_type(StructType_STRUCT_GAP, "GAP");
     set_building_type(StructType_STRUCT_POWER, "POWER");
-    let mut base = base_with_nodes(&[
-        (StructType_STRUCT_GAP, 100),
-        (StructType_STRUCT_POWER, 200),
-    ]);
+    let mut base = base_with_nodes(&[(StructType_STRUCT_GAP, 100), (StructType_STRUCT_POWER, 200)]);
     base.House = HousesType_HOUSE_USSR;
     unsafe {
         let mut ini = cnc_base::CCINIClass {};
@@ -310,8 +309,14 @@ fn the_ini_readers_keep_the_shipped_decimal_hex_and_trim_rules() {
     assert_eq!(ini_get_int("S", "suffix", -1), 42);
     assert_eq!(ini_get_int("S", "missing", -7), -7);
     assert_eq!(ini_get_string("S", "spaces").as_deref(), Some("hello"));
-    assert_eq!(ini_get_houses("S", "house", HousesType_HOUSE_NONE), HousesType_HOUSE_USSR);
-    assert_eq!(ini_get_houses("S", "missing", HousesType_HOUSE_NONE), HousesType_HOUSE_NONE);
+    assert_eq!(
+        ini_get_houses("S", "house", HousesType_HOUSE_NONE),
+        HousesType_HOUSE_USSR
+    );
+    assert_eq!(
+        ini_get_houses("S", "missing", HousesType_HOUSE_NONE),
+        HousesType_HOUSE_NONE
+    );
 }
 
 #[test]
@@ -350,5 +355,8 @@ fn the_default_growth_keeps_adding_past_the_shipped_small_size() {
     // shipped `Add`'s false answer when growth is unavailable.
     add_node(&mut base, StructType_STRUCT_GAP, 64);
     assert_eq!(node_count(&base), 64);
-    assert_eq!(unsafe { DynamicVectorClass_BaseNodeClass_::Count(&base.Nodes) }, 64);
+    assert_eq!(
+        unsafe { DynamicVectorClass_BaseNodeClass_::Count(&base.Nodes) },
+        64
+    );
 }

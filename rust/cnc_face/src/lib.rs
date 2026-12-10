@@ -35,26 +35,26 @@ mod generated {
 
 /// `DirType`, `FACE.H`'s: an `unsigned char` facing.
 pub use generated::DirType;
+/// East.
+pub use generated::DirType_DIR_E as DIR_E;
+/// The largest facing.
+pub use generated::DirType_DIR_MAX as DIR_MAX;
 /// The smallest facing.
 pub use generated::DirType_DIR_MIN as DIR_MIN;
 /// North.
 pub use generated::DirType_DIR_N as DIR_N;
 /// North-east.
 pub use generated::DirType_DIR_NE as DIR_NE;
-/// East.
-pub use generated::DirType_DIR_E as DIR_E;
-/// South-east.
-pub use generated::DirType_DIR_SE as DIR_SE;
+/// North-west.
+pub use generated::DirType_DIR_NW as DIR_NW;
 /// South.
 pub use generated::DirType_DIR_S as DIR_S;
+/// South-east.
+pub use generated::DirType_DIR_SE as DIR_SE;
 /// South-west.
 pub use generated::DirType_DIR_SW as DIR_SW;
 /// West.
 pub use generated::DirType_DIR_W as DIR_W;
-/// North-west.
-pub use generated::DirType_DIR_NW as DIR_NW;
-/// The largest facing.
-pub use generated::DirType_DIR_MAX as DIR_MAX;
 
 /// `Desired_Facing8(x1, y1, x2, y2)`: the eight compass facings.
 ///
@@ -88,12 +88,7 @@ pub fn desired_facing256(srcx: i32, srcy: i32, dstx: i32, dsty: i32) -> u8 {
 /// reaching the harness as 256. The harness caught it, which is what the grid
 /// sweep is for.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_face_desired_facing8(
-    x1: i32,
-    y1: i32,
-    x2: i32,
-    y2: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_face_desired_facing8(x1: i32, y1: i32, x2: i32, y2: i32) -> i32 {
     desired_facing8(x1, y1, x2, y2) as i32
 }
 

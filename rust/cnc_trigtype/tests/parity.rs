@@ -10,18 +10,15 @@
 use std::ffi::{CStr, CString};
 
 use cnc_trigtype::{
-    as_target, attaches_to, attaches_to_event, build_ini_entry, count, create,
-    delete, detach, fill_in, from_name, id, ini_delete, ini_new, init, logical_id,
-    new_ini_format, ptr, read_ini, set_new_ini_format, team_add, team_clear,
-    team_count, team_logical, team_ptr, write_ini, AttachType_ATTACH_CELL,
-    AttachType_ATTACH_GENERAL, AttachType_ATTACH_HOUSE, AttachType_ATTACH_MAP,
-    AttachType_ATTACH_NONE, AttachType_ATTACH_OBJECT, HousesType_HOUSE_NONE,
+    as_target, attaches_to, attaches_to_event, build_ini_entry, count, create, delete, detach,
+    fill_in, from_name, id, ini_delete, ini_new, init, logical_id, new_ini_format, ptr, read_ini,
+    set_new_ini_format, team_add, team_clear, team_count, team_logical, team_ptr, write_ini,
+    AttachType_ATTACH_CELL, AttachType_ATTACH_GENERAL, AttachType_ATTACH_HOUSE,
+    AttachType_ATTACH_MAP, AttachType_ATTACH_NONE, AttachType_ATTACH_OBJECT, HousesType_HOUSE_NONE,
     HousesType_HOUSE_SPAIN, MultiStyleType_MULTI_AND, MultiStyleType_MULTI_LINKED,
-    MultiStyleType_MULTI_ONLY, MultiStyleType_MULTI_OR,
-    TriggerTypeClass_PersistantType_PERSISTANT,
-    TriggerTypeClass_PersistantType_SEMIPERSISTANT,
-    TriggerTypeClass_PersistantType_VOLATILE, ATTACH_MAP, RTTI_TEAM,
-    RTTI_TRIGGERTYPE, TEVENT_ANY, TEVENT_LEAVES_MAP, TACTION_ALLOWWIN,
+    MultiStyleType_MULTI_ONLY, MultiStyleType_MULTI_OR, TriggerTypeClass_PersistantType_PERSISTANT,
+    TriggerTypeClass_PersistantType_SEMIPERSISTANT, TriggerTypeClass_PersistantType_VOLATILE,
+    ATTACH_MAP, RTTI_TEAM, RTTI_TRIGGERTYPE, TACTION_ALLOWWIN, TEVENT_ANY, TEVENT_LEAVES_MAP,
 };
 
 /// The pools and the format counter are process-global (the differential
@@ -49,19 +46,11 @@ fn ini_name(pointer: *const cnc_trigtype::TriggerTypeClass) -> String {
     }
 }
 
-fn event_field(
-    pointer: *const cnc_trigtype::TriggerTypeClass,
-    which: i32,
-    field: i32,
-) -> i64 {
+fn event_field(pointer: *const cnc_trigtype::TriggerTypeClass, which: i32, field: i32) -> i64 {
     unsafe { cnc_trigtype::cnc_trigtype_event_field(pointer, which, field) }
 }
 
-fn action_field(
-    pointer: *const cnc_trigtype::TriggerTypeClass,
-    which: i32,
-    field: i32,
-) -> i64 {
+fn action_field(pointer: *const cnc_trigtype::TriggerTypeClass, which: i32, field: i32) -> i64 {
     unsafe { cnc_trigtype::cnc_trigtype_action_field(pointer, which, field) }
 }
 
@@ -107,7 +96,10 @@ fn a_fresh_type_is_at_the_shipped_defaults() {
         assert_eq!((*first).FullName, cnc_trigtype::TXT_NONE);
         assert_eq!(ini_name(first), "x");
         assert_eq!((*first).IsActive, 1);
-        assert_eq!((*first).IsPersistant, TriggerTypeClass_PersistantType_VOLATILE);
+        assert_eq!(
+            (*first).IsPersistant,
+            TriggerTypeClass_PersistantType_VOLATILE
+        );
         assert_eq!((*first).House, HousesType_HOUSE_SPAIN);
         assert_eq!((*first).EventControl, MultiStyleType_MULTI_ONLY);
         assert_eq!((*first).ActionControl, MultiStyleType_MULTI_ONLY);
@@ -184,19 +176,16 @@ fn attaches_to_ors_the_second_event_unless_multi_only() {
             | AttachType_ATTACH_HOUSE
             | AttachType_ATTACH_GENERAL
     );
-    assert_eq!(
-        unsafe { attaches_to(type_) },
-        unsafe { attaches_to_event(TEVENT_ANY) }
-    );
+    assert_eq!(unsafe { attaches_to(type_) }, unsafe {
+        attaches_to_event(TEVENT_ANY)
+    });
     unsafe {
         (*type_).Event1.Event = 0; // TEVENT_NONE: cell|object.
         (*type_).EventControl = MultiStyleType_MULTI_AND;
     }
     assert_eq!(
         unsafe { attaches_to(type_) },
-        AttachType_ATTACH_CELL
-            | AttachType_ATTACH_OBJECT
-            | AttachType_ATTACH_GENERAL
+        AttachType_ATTACH_CELL | AttachType_ATTACH_OBJECT | AttachType_ATTACH_GENERAL
     );
     // A plain event with no attachments.
     unsafe {
@@ -248,7 +237,10 @@ fn fill_in_default_format_reads_every_token() {
     let mut entry = cstring("2,3,1,2,8,1,42,6,0,-7,15,2,3,99,0,0,0,-1");
     unsafe {
         fill_in(type_, name.as_ptr().cast_mut(), entry.as_ptr().cast_mut());
-        assert_eq!((*type_).IsPersistant, TriggerTypeClass_PersistantType_PERSISTANT);
+        assert_eq!(
+            (*type_).IsPersistant,
+            TriggerTypeClass_PersistantType_PERSISTANT
+        );
         assert_eq!((*type_).House, 3);
         assert_eq!((*type_).EventControl, MultiStyleType_MULTI_AND);
         assert_eq!((*type_).ActionControl, MultiStyleType_MULTI_OR);
@@ -282,12 +274,14 @@ fn fill_in_old_format_resolves_teams_and_stores_trigger_names() {
     let name = cstring("TRIG1");
     // Header, then per event: event,skip,skip,team,data,skip; per
     // action: action,team,trigger-name,data.
-    let mut entry = cstring(
-        "1,2,0,3,8,x,x,TEAM_B,42,x,6,x,x,TEAM_A,-7,x,15,TEAM_A,OTHER,99,1,TEAM_B,TRIG1,-1",
-    );
+    let mut entry =
+        cstring("1,2,0,3,8,x,x,TEAM_B,42,x,6,x,x,TEAM_A,-7,x,15,TEAM_A,OTHER,99,1,TEAM_B,TRIG1,-1");
     unsafe {
         fill_in(type_, name.as_ptr().cast_mut(), entry.as_ptr().cast_mut());
-        assert_eq!((*type_).IsPersistant, TriggerTypeClass_PersistantType_SEMIPERSISTANT);
+        assert_eq!(
+            (*type_).IsPersistant,
+            TriggerTypeClass_PersistantType_SEMIPERSISTANT
+        );
         assert_eq!((*type_).House, 2);
     }
     assert_eq!(event_field(type_, 0, 0), 8);
@@ -317,12 +311,7 @@ fn ini_put(ini: *mut cnc_trigtype::CCINIClass, section: &str, entry: &str, value
     let entry = cstring(entry);
     let value = cstring(value);
     unsafe {
-        cnc_trigtype::cnc_trigtype_ini_put(
-            ini,
-            section.as_ptr(),
-            entry.as_ptr(),
-            value.as_ptr(),
-        );
+        cnc_trigtype::cnc_trigtype_ini_put(ini, section.as_ptr(), entry.as_ptr(), value.as_ptr());
     }
 }
 
@@ -338,7 +327,9 @@ fn ini_get(ini: *mut cnc_trigtype::CCINIClass, section: &str, entry: &str) -> St
             buffer.as_mut_ptr(),
             buffer.len() as i32,
         );
-        CStr::from_ptr(buffer.as_ptr()).to_string_lossy().into_owned()
+        CStr::from_ptr(buffer.as_ptr())
+            .to_string_lossy()
+            .into_owned()
     }
 }
 
@@ -348,7 +339,12 @@ fn read_ini_default_format_builds_the_pool() {
     reset_world();
     set_new_ini_format(2);
     let ini = ini_new();
-    ini_put(ini, "Trigs", "TRIG1", "2,3,1,2,8,1,42,6,0,-7,15,2,3,99,0,0,0,-1");
+    ini_put(
+        ini,
+        "Trigs",
+        "TRIG1",
+        "2,3,1,2,8,1,42,6,0,-7,15,2,3,99,0,0,0,-1",
+    );
     ini_put(ini, "Trigs", "TRIG2", "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0");
     unsafe { read_ini(ini) };
     assert_eq!(count(), 2);
@@ -478,6 +474,9 @@ fn init_frees_the_whole_pool() {
     assert_eq!(logical_id(first), -1);
     assert_eq!(team_count(), 0);
     assert!(team_ptr(0).is_null());
-    assert_eq!(team_logical(first.cast::<cnc_trigtype::TeamTypeClass>()), -1);
+    assert_eq!(
+        team_logical(first.cast::<cnc_trigtype::TeamTypeClass>()),
+        -1
+    );
     let _ = new_ini_format();
 }

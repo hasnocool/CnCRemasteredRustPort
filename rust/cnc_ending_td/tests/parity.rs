@@ -32,7 +32,10 @@ fn events(record: &EventRecord, op: i32) -> Vec<usize> {
 }
 
 fn movies(record: &EventRecord) -> Vec<&str> {
-    events(record, 0).into_iter().map(|i| text(record, i)).collect()
+    events(record, 0)
+        .into_iter()
+        .map(|i| text(record, i))
+        .collect()
 }
 
 fn add_script(trailer: i32, clock: i32, mouse_x: i32, mouse_y: i32) {
@@ -126,7 +129,11 @@ fn nod_ending_selects_the_fourth_target_and_plays_node4() {
 
     let prints = events(&record, 30);
     assert_eq!(prints.len(), 1);
-    assert_eq!(text(&record, prints[0]), "Select a target", "TXT_SEL_TARGET 675");
+    assert_eq!(
+        text(&record, prints[0]),
+        "Select a target",
+        "TXT_SEL_TARGET 675"
+    );
     assert_eq!(record.A[prints[0]][0], 0, "xpos 0");
     assert_eq!(record.A[prints[0]][1], 180, "ypos 180");
     assert_eq!(
@@ -148,8 +155,16 @@ fn nod_ending_selects_the_fourth_target_and_plays_node4() {
     assert_eq!(record.A[frees[0]][0], 1);
     assert_eq!(record.A[frees[1]][0], 2);
 
-    assert_eq!(record.A[events(&record, 11)[0]][0], 0, "Set_Font(ScoreFontPtr)");
-    assert_eq!(cnc_ending_td::font_x_spacing(), 2, "the saved spacing is restored");
+    assert_eq!(
+        record.A[events(&record, 11)[0]][0],
+        0,
+        "Set_Font(ScoreFontPtr)"
+    );
+    assert_eq!(
+        cnc_ending_td::font_x_spacing(),
+        2,
+        "the saved spacing is restored"
+    );
 }
 
 #[test]

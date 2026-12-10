@@ -14,8 +14,7 @@
 use cnc_noseqcon::{
     set_tick_count, ConnectionClass_ConnectionEnum_PACKET_ACK as PACKET_ACK,
     ConnectionClass_ConnectionEnum_PACKET_DATA_ACK as PACKET_DATA_ACK,
-    ConnectionClass_ConnectionEnum_PACKET_DATA_NOACK as PACKET_DATA_NOACK,
-    NoseqConnection,
+    ConnectionClass_ConnectionEnum_PACKET_DATA_NOACK as PACKET_DATA_NOACK, NoseqConnection,
 };
 
 const HEADER: usize = 8;
@@ -128,7 +127,10 @@ fn an_incoming_ack_marks_the_matching_send_entry_and_the_next_pass_removes_it() 
     assert_eq!(c.send_entry(0).unwrap().is_ack, 0);
 
     // A wrong ID does not match (`:252-253`).
-    assert_eq!(c.receive_packet(&wire(0x1234, PACKET_ACK as u8, 99, &[])), 1);
+    assert_eq!(
+        c.receive_packet(&wire(0x1234, PACKET_ACK as u8, 99, &[])),
+        1
+    );
     assert_eq!(c.send_entry(0).unwrap().is_ack, 0);
 
     // Packet 0 is the first DATA_ACK entry; the ACK matches it.
@@ -143,7 +145,10 @@ fn an_incoming_ack_marks_the_matching_send_entry_and_the_next_pass_removes_it() 
 #[test]
 fn bad_magic_is_rejected_before_any_queueing() {
     let mut c = conn();
-    assert_eq!(c.receive_packet(&wire(0xBEEF, PACKET_DATA_NOACK as u8, 0, b"x")), 0);
+    assert_eq!(
+        c.receive_packet(&wire(0xBEEF, PACKET_DATA_NOACK as u8, 0, b"x")),
+        0
+    );
     assert_eq!(c.queue_num_receive(), 0);
     assert_eq!(c.num_rec_noack(), 0);
 }
@@ -174,8 +179,14 @@ fn the_last_receive_slot_is_reserved_for_the_wanted_packet() {
     let mut c = NoseqConnection::new(1, 2, 8, 7, 0, 0xFFFF_FFFF, 0xFFFF_FFFF);
     c.init();
     // `:292-294`: one slot left (`2 - 1 <= 1`) rejects a DATA_NOACK packet.
-    assert_eq!(c.receive_packet(&wire(7, PACKET_DATA_NOACK as u8, 0, b"a")), 1);
-    assert_eq!(c.receive_packet(&wire(7, PACKET_DATA_NOACK as u8, 1, b"b")), 0);
+    assert_eq!(
+        c.receive_packet(&wire(7, PACKET_DATA_NOACK as u8, 0, b"a")),
+        1
+    );
+    assert_eq!(
+        c.receive_packet(&wire(7, PACKET_DATA_NOACK as u8, 1, b"b")),
+        0
+    );
     assert_eq!(c.num_rec_noack(), 1);
     assert_eq!(c.queue_num_receive(), 1);
 }
@@ -185,7 +196,10 @@ fn data_ack_packets_are_read_in_id_order_and_resends_are_dropped() {
     let mut c = conn();
     // IDs 0, 2, 1 arrive out of order.
     for (id, payload) in [(0u32, b"zero" as &[u8]), (2, b"two"), (1, b"one")] {
-        assert_eq!(c.receive_packet(&wire(0x1234, PACKET_DATA_ACK as u8, id, payload)), 1);
+        assert_eq!(
+            c.receive_packet(&wire(0x1234, PACKET_DATA_ACK as u8, id, payload)),
+            1
+        );
     }
     assert_eq!(c.num_rec_ack(), 3);
     // The resend scan walks the queue, so `LastSeqID` jumps to 2 (`:355-395`).
@@ -202,7 +216,10 @@ fn data_ack_packets_are_read_in_id_order_and_resends_are_dropped() {
 
     // ID 0 is older than `LastSeqID` 2, so it is a resend: not queued.
     let before = c.num_rec_ack();
-    assert_eq!(c.receive_packet(&wire(0x1234, PACKET_DATA_ACK as u8, 0, b"again")), 1);
+    assert_eq!(
+        c.receive_packet(&wire(0x1234, PACKET_DATA_ACK as u8, 0, b"again")),
+        1
+    );
     assert_eq!(c.num_rec_ack(), before);
     // The three read packets are still in the queue until the receive
     // service drops them; the resend did not add a fourth.
@@ -214,7 +231,10 @@ fn service_receive_queue_drops_read_ack_packets_older_than_last_seq_id() {
     let mut c = conn();
     // Queue 0, 1, 2 and read just 0; `LastSeqID` becomes 2.
     for id in 0..3u32 {
-        assert_eq!(c.receive_packet(&wire(0x1234, PACKET_DATA_ACK as u8, id, b"p")), 1);
+        assert_eq!(
+            c.receive_packet(&wire(0x1234, PACKET_DATA_ACK as u8, id, b"p")),
+            1
+        );
     }
     assert_eq!(c.last_seq_id(), 2);
     let mut out = [0u8; 32];
@@ -256,7 +276,10 @@ fn max_retries_and_timeout_turn_the_service_into_an_error() {
 fn init_resets_the_counters_ids_and_queue() {
     let mut c = conn();
     assert_eq!(c.send_packet(b"x", true), 1);
-    assert_eq!(c.receive_packet(&wire(0x1234, PACKET_DATA_NOACK as u8, 0, b"y")), 1);
+    assert_eq!(
+        c.receive_packet(&wire(0x1234, PACKET_DATA_NOACK as u8, 0, b"y")),
+        1
+    );
     assert_eq!(c.send_packet(b"x", false), 1);
     assert_eq!(c.num_rec_noack(), 1);
     assert_eq!(c.num_send_ack(), 1);

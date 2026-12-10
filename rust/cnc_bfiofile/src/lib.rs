@@ -92,8 +92,8 @@ impl BufferedFile {
     /// `File_Name`.
     pub fn file_name(&self) -> String {
         unsafe {
-            let base = &self.raw as *const generated::BufferIOFileClass
-                as *mut generated::RawFileClass;
+            let base =
+                &self.raw as *const generated::BufferIOFileClass as *mut generated::RawFileClass;
             let ptr = generated::RawFileClass::File_Name(base);
             if ptr.is_null() {
                 return String::new();
@@ -102,8 +102,7 @@ impl BufferedFile {
             while *ptr.add(len) != 0 {
                 len += 1;
             }
-            String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len))
-                .into_owned()
+            String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len)).into_owned()
         }
     }
 
@@ -141,8 +140,8 @@ impl BufferedFile {
     /// `Create`.
     pub fn create(&mut self) -> bool {
         unsafe {
-            let base = &mut self.raw as *mut generated::BufferIOFileClass
-                as *mut generated::RawFileClass;
+            let base =
+                &mut self.raw as *mut generated::BufferIOFileClass as *mut generated::RawFileClass;
             generated::RawFileClass::Create(base) != 0
         }
     }
@@ -150,8 +149,8 @@ impl BufferedFile {
     /// `Delete`.
     pub fn delete(&mut self) -> bool {
         unsafe {
-            let base = &mut self.raw as *mut generated::BufferIOFileClass
-                as *mut generated::RawFileClass;
+            let base =
+                &mut self.raw as *mut generated::BufferIOFileClass as *mut generated::RawFileClass;
             generated::RawFileClass::Delete(base) != 0
         }
     }
@@ -162,9 +161,7 @@ impl BufferedFile {
     /// `IsAllocated` even when the caller supplied the buffer, so `Free` would
     /// release a pointer the caller owns.
     pub fn cache(&mut self, size: i32) -> bool {
-        unsafe {
-            generated::BufferIOFileClass::Cache(&mut self.raw, size, std::ptr::null_mut())
-        }
+        unsafe { generated::BufferIOFileClass::Cache(&mut self.raw, size, std::ptr::null_mut()) }
     }
 
     /// `Free`: release the cache.
@@ -183,9 +180,11 @@ impl BufferedFile {
             return 0;
         }
         unsafe {
-            generated::BufferIOFileClass::Read(&mut self.raw,
-                                               dest.as_mut_ptr() as *mut c_void,
-                                               dest.len() as i32)
+            generated::BufferIOFileClass::Read(
+                &mut self.raw,
+                dest.as_mut_ptr() as *mut c_void,
+                dest.len() as i32,
+            )
         }
     }
 
@@ -195,9 +194,11 @@ impl BufferedFile {
             return 0;
         }
         unsafe {
-            generated::BufferIOFileClass::Write(&mut self.raw,
-                                                src.as_ptr() as *const c_void,
-                                                src.len() as i32)
+            generated::BufferIOFileClass::Write(
+                &mut self.raw,
+                src.as_ptr() as *const c_void,
+                src.len() as i32,
+            )
         }
     }
 
@@ -232,8 +233,7 @@ impl BufferedFile {
             while *ptr.add(len) != 0 {
                 len += 1;
             }
-            String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len))
-                .into_owned()
+            String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len)).into_owned()
         }
     }
 }
@@ -275,8 +275,7 @@ pub unsafe extern "C" fn cnc_bfiofile_create_named(filename: *const c_char) -> *
         while *filename.add(len) != 0 {
             len += 1;
         }
-        std::str::from_utf8_unchecked(std::slice::from_raw_parts(
-            filename.cast::<u8>(), len))
+        std::str::from_utf8_unchecked(std::slice::from_raw_parts(filename.cast::<u8>(), len))
     };
     Box::into_raw(Box::new(BufferedFile::with_name(name)))
 }
@@ -295,8 +294,11 @@ pub unsafe extern "C" fn cnc_bfiofile_destroy(handle: *mut BufferedFile) {
 /// # Safety
 /// `handle` must be live; `out` writable for `capacity` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bfiofile_file_name(handle: *const BufferedFile,
-                                               out: *mut c_char, capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_bfiofile_file_name(
+    handle: *const BufferedFile,
+    out: *mut c_char,
+    capacity: i32,
+) -> i32 {
     let Some(f) = handle.as_ref() else { return 0 };
     let name = f.file_name();
     let bytes = name.as_bytes();
@@ -344,9 +346,11 @@ pub unsafe extern "C" fn cnc_bfiofile_open(handle: *mut BufferedFile, rights: i3
 /// # Safety
 /// `handle` must be live and `filename` a NUL-terminated string, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bfiofile_open_named(handle: *mut BufferedFile,
-                                                filename: *const c_char,
-                                                rights: i32) -> i32 {
+pub unsafe extern "C" fn cnc_bfiofile_open_named(
+    handle: *mut BufferedFile,
+    filename: *const c_char,
+    rights: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let name = if filename.is_null() {
@@ -357,7 +361,9 @@ pub unsafe extern "C" fn cnc_bfiofile_open_named(handle: *mut BufferedFile,
                     len += 1;
                 }
                 std::str::from_utf8_unchecked(std::slice::from_raw_parts(
-                    filename.cast::<u8>(), len))
+                    filename.cast::<u8>(),
+                    len,
+                ))
             };
             i32::from(f.open_named(name, rights))
         }
@@ -429,13 +435,15 @@ pub unsafe extern "C" fn cnc_bfiofile_commit(handle: *mut BufferedFile) -> i32 {
 /// # Safety
 /// `handle` must be live and `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bfiofile_read(handle: *mut BufferedFile, out: *mut c_void,
-                                          len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_bfiofile_read(
+    handle: *mut BufferedFile,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
-            let bytes = unsafe {
-                std::slice::from_raw_parts_mut(out as *mut u8, len.max(0) as usize)
-            };
+            let bytes =
+                unsafe { std::slice::from_raw_parts_mut(out as *mut u8, len.max(0) as usize) };
             f.read(bytes)
         }
         None => 0,
@@ -447,13 +455,15 @@ pub unsafe extern "C" fn cnc_bfiofile_read(handle: *mut BufferedFile, out: *mut 
 /// # Safety
 /// `handle` must be live and `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bfiofile_write(handle: *mut BufferedFile, src: *const c_void,
-                                           len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_bfiofile_write(
+    handle: *mut BufferedFile,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
-            let bytes = unsafe {
-                std::slice::from_raw_parts(src as *const u8, len.max(0) as usize)
-            };
+            let bytes =
+                unsafe { std::slice::from_raw_parts(src as *const u8, len.max(0) as usize) };
             f.write(bytes)
         }
         None => 0,
@@ -465,8 +475,7 @@ pub unsafe extern "C" fn cnc_bfiofile_write(handle: *mut BufferedFile, src: *con
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bfiofile_seek(handle: *mut BufferedFile, pos: i32,
-                                          dir: i32) -> i32 {
+pub unsafe extern "C" fn cnc_bfiofile_seek(handle: *mut BufferedFile, pos: i32, dir: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => f.seek(pos, dir),
         None => 0,
@@ -498,9 +507,12 @@ pub unsafe extern "C" fn cnc_bfiofile_close(handle: *mut BufferedFile) {
 /// # Safety
 /// `handle` must be live; `out` writable for `capacity` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bfiofile_set_name(handle: *mut BufferedFile,
-                                               filename: *const c_char,
-                                               out: *mut c_char, capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_bfiofile_set_name(
+    handle: *mut BufferedFile,
+    filename: *const c_char,
+    out: *mut c_char,
+    capacity: i32,
+) -> i32 {
     let Some(f) = handle.as_mut() else { return 0 };
     let name = if filename.is_null() {
         ""
@@ -509,8 +521,7 @@ pub unsafe extern "C" fn cnc_bfiofile_set_name(handle: *mut BufferedFile,
         while *filename.add(len) != 0 {
             len += 1;
         }
-        std::str::from_utf8_unchecked(std::slice::from_raw_parts(
-            filename.cast::<u8>(), len))
+        std::str::from_utf8_unchecked(std::slice::from_raw_parts(filename.cast::<u8>(), len))
     };
     let got = f.set_name(name);
     let bytes = got.as_bytes();

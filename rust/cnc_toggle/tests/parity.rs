@@ -7,8 +7,8 @@
 // the shipped `LEFTPRESS`/`LEFTRELEASE`/`KN_NONE`/`KN_BUTTON` values.
 
 use cnc_toggle::{
-    reset_stuck_on, set_mouse, stuck_on_is_set, Toggle, KN_BUTTON, KN_NONE, LEFTPRESS,
-    LEFTRELEASE, RIGHTPRESS, TOGGLE_FLAGS,
+    reset_stuck_on, set_mouse, stuck_on_is_set, Toggle, KN_BUTTON, KN_NONE, LEFTPRESS, LEFTRELEASE,
+    RIGHTPRESS, TOGGLE_FLAGS,
 };
 
 /// The cursor and the sticky pointer are process-global (the differential
@@ -73,7 +73,10 @@ fn a_forced_call_over_the_button_presses_it_and_flags_a_redraw() {
     set_mouse(15, 25);
 
     let mut key = SENTINEL;
-    assert!(!toggle.action(0, &mut key), "a forced call never returns true");
+    assert!(
+        !toggle.action(0, &mut key),
+        "a forced call never returns true"
+    );
     assert!(toggle.is_pressed());
     assert!(toggle.is_to_repaint());
     assert_eq!(key, SENTINEL, "a forced call never writes the key");
@@ -107,7 +110,10 @@ fn the_shipped_hit_test_has_no_lower_bound_and_is_half_open() {
     let mut key = SENTINEL;
     set_mouse(0, 0);
     assert!(!toggle.action(0, &mut key));
-    assert!(toggle.is_pressed(), "negative offsets pass the shipped test");
+    assert!(
+        toggle.is_pressed(),
+        "negative offsets pass the shipped test"
+    );
     assert!(!toggle.action(0, &mut key));
     assert!(toggle.is_pressed());
 
@@ -207,8 +213,10 @@ fn a_release_without_a_press_is_swallowed_and_leaves_the_key_alone() {
     set_mouse(15, 25);
 
     let mut key = SENTINEL;
-    assert!(!toggle.action(LEFTRELEASE, &mut key),
-            "the cleared flag leaves a forced base call");
+    assert!(
+        !toggle.action(LEFTRELEASE, &mut key),
+        "the cleared flag leaves a forced base call"
+    );
     assert!(!toggle.is_pressed());
     assert!(!toggle.is_on());
     assert_eq!(key, SENTINEL, "no action flag reaches the base");

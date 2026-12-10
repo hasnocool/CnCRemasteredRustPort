@@ -15,7 +15,12 @@
 //! The translation is `src/generated.rs`; `generated/udata.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -114,11 +119,7 @@ pub fn techno_read_ini_calls() -> i32 {
 ///
 /// # Safety
 /// `unit` must be live.
-pub unsafe fn create_and_place(
-    unit: *const UnitTypeClass,
-    cell: i16,
-    house: HousesType,
-) -> bool {
+pub unsafe fn create_and_place(unit: *const UnitTypeClass, cell: i16, house: HousesType) -> bool {
     generated::UnitTypeClass::Create_And_Place(unit, cell, house)
 }
 
@@ -126,7 +127,10 @@ pub unsafe fn create_and_place(
 ///
 /// # Safety
 /// `unit` must be live and `house` point at a live `HouseClass`.
-pub unsafe fn create_one_of(unit: *const UnitTypeClass, house: *mut HouseClass) -> *mut ObjectClass {
+pub unsafe fn create_one_of(
+    unit: *const UnitTypeClass,
+    house: *mut HouseClass,
+) -> *mut ObjectClass {
     generated::UnitTypeClass::Create_One_Of(unit, house)
 }
 

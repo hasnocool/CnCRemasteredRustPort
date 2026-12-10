@@ -33,9 +33,9 @@ use std::rc::Rc;
 use cnc_support::libcshim::cnc_strcasecmp;
 
 mod generated {
+    use crate::cnc_strcat;
     use crate::libcshim::*;
     use crate::postfix::*;
-    use crate::cnc_strcat;
     include!("generated.rs");
 
     // `fixed`'s comparison operators are dropped by cpp2rust; re-add them over
@@ -117,8 +117,7 @@ impl SourceStraw {
             offset: 0,
         });
         unsafe {
-            raw.Source =
-                (Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
+            raw.Source = (Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
             raw.Kind = StrawKind::Source;
         }
         Self { raw, state }
@@ -157,7 +156,10 @@ pub(crate) unsafe fn sink_put(p: *mut Pipe, source: *const c_void, len: i32) -> 
         state
             .data
             .borrow_mut()
-            .extend_from_slice(std::slice::from_raw_parts(source.cast::<u8>(), len as usize));
+            .extend_from_slice(std::slice::from_raw_parts(
+                source.cast::<u8>(),
+                len as usize,
+            ));
         len
     }
 }
@@ -308,13 +310,28 @@ macro_rules! name_of {
     }};
 }
 
-static BUILDINGS: &[&[u8]] = &[b"GAP\0", b"WEAP\0", b"POWER\0", b"REFINERY\0", b"BARRACKS\0"];
+static BUILDINGS: &[&[u8]] = &[
+    b"GAP\0",
+    b"WEAP\0",
+    b"POWER\0",
+    b"REFINERY\0",
+    b"BARRACKS\0",
+];
 static UNITS: &[&[u8]] = &[b"HTANK\0", b"MTANK\0", b"JEEP\0", b"MCV\0"];
 static BULLETS: &[&[u8]] = &[b"INVISIBLE\0", b"CANNON\0", b"TORPEDO\0", b"FIREBALL\0"];
 static OVERLAYS: &[&[u8]] = &[b"SANDBAG_WALL\0", b"BRICK_WALL\0", b"WOOD_WALL\0"];
 static HOUSES: &[&[u8]] = &[
-    b"SPAIN\0", b"GREECE\0", b"USSR\0", b"ENGLAND\0", b"UKRAINE\0", b"GERMANY\0",
-    b"FRANCE\0", b"TURKEY\0", b"GOOD\0", b"BAD\0", b"NEUTRAL\0",
+    b"SPAIN\0",
+    b"GREECE\0",
+    b"USSR\0",
+    b"ENGLAND\0",
+    b"UKRAINE\0",
+    b"GERMANY\0",
+    b"FRANCE\0",
+    b"TURKEY\0",
+    b"GOOD\0",
+    b"BAD\0",
+    b"NEUTRAL\0",
 ];
 static TERRAINS: &[&[u8]] = &[b"TREE1\0", b"TREE2\0", b"CLUMP1\0"];
 static THEATERS: &[&[u8]] = &[b"TEMPERATE\0", b"SNOW\0", b"INTERIOR\0"];
@@ -325,11 +342,23 @@ static VQS: &[&[u8]] = &[b"AAGUN\0", b"MIG\0", b"BATTLE\0"];
 static VOCS: &[&[u8]] = &[b"GIRL_OKAY\0", b"GIRL_YEAH\0", b"ACKNOWL\0", b"AFFIRM\0"];
 static ANIMS: &[&[u8]] = &[b"FBALL1\0", b"SMOKE_PUFF\0", b"MOVE_FLASH\0"];
 static WARHEADS: &[&[u8]] = &[
-    b"SA\0", b"HE\0", b"AP\0", b"FIRE\0", b"HOLLOW_POINT\0", b"TESLA\0", b"DOG\0",
+    b"SA\0",
+    b"HE\0",
+    b"AP\0",
+    b"FIRE\0",
+    b"HOLLOW_POINT\0",
+    b"TESLA\0",
+    b"DOG\0",
     b"NUKE\0",
 ];
 static WEAPONS: &[&[u8]] = &[b"COLT45\0", b"VULCAN\0", b"RIFLE\0", b"DRAGON\0", b"SCUD\0"];
-static ARMORS: &[&[u8]] = &[b"NONE\0", b"WOOD\0", b"ALUMINUM\0", b"STEEL\0", b"CONCRETE\0"];
+static ARMORS: &[&[u8]] = &[
+    b"NONE\0",
+    b"WOOD\0",
+    b"ALUMINUM\0",
+    b"STEEL\0",
+    b"CONCRETE\0",
+];
 
 static TRIGGER1: [u8; 9] = *b"TRIGGER1\0";
 static TRIGGER2: [u8; 9] = *b"TRIGGER2\0";
@@ -747,7 +776,9 @@ pub unsafe extern "C" fn cnc_ccini_load(
     len: i32,
     withdigest: i32,
 ) -> i32 {
-    let Some(handle) = handle.as_mut() else { return 0 };
+    let Some(handle) = handle.as_mut() else {
+        return 0;
+    };
     let bytes = if data.is_null() || len <= 0 {
         &[][..]
     } else {
@@ -881,7 +912,9 @@ pub unsafe extern "C" fn cnc_ccini_sink_copy(
     dest: *mut c_void,
     capacity: i32,
 ) -> i32 {
-    let Some(sink) = handle.as_ref() else { return 0 };
+    let Some(sink) = handle.as_ref() else {
+        return 0;
+    };
     if dest.is_null() || capacity <= 0 {
         return 0;
     }

@@ -26,15 +26,17 @@ use std::sync::{Mutex, MutexGuard};
 
 use cnc_radio::{
     game_active, lparam, message, message_count, set_game_active, set_lparam, Radio,
-    RADIO_ALL_DONE, RADIO_CANT, RADIO_COUNT, RADIO_HELLO, RADIO_NEGATIVE,
-    RADIO_OVER_OUT, RADIO_REDRAW, RADIO_ROGER, RADIO_STATIC,
+    RADIO_ALL_DONE, RADIO_CANT, RADIO_COUNT, RADIO_HELLO, RADIO_NEGATIVE, RADIO_OVER_OUT,
+    RADIO_REDRAW, RADIO_ROGER, RADIO_STATIC,
 };
 
 /// The globals `LParam` and `GameActive` are shared by the whole process.
 static TEST_LOCK: Mutex<()> = Mutex::new(());
 
 fn lock() -> MutexGuard<'static, ()> {
-    TEST_LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    TEST_LOCK
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
 /// Start every test from the same global state.
@@ -75,19 +77,25 @@ fn the_message_values_are_the_shipped_enumerators() {
 fn the_table_spells_all_thirty_four_strings() {
     let _guard = lock();
 
-    assert_eq!(text(message(RADIO_STATIC as usize)), "static (no message)",
-               "slot 0 is the non-message");
+    assert_eq!(
+        text(message(RADIO_STATIC as usize)),
+        "static (no message)",
+        "slot 0 is the non-message"
+    );
     assert_eq!(text(message(1)), "Roger.");
     assert_eq!(text(message(2)), "Come in.");
     assert_eq!(text(message(3)), "Over and out.");
     assert_eq!(text(message(10)), "Am unable to comply.");
     assert_eq!(text(message(13)), "We bumped, redraw yourself please.");
-    assert_eq!(text(message(RADIO_CANT as usize)),
-               "Circumstances prevent success.");
-    assert_eq!(text(message(RADIO_ALL_DONE as usize)),
-               "All done with the request.");
-    assert_eq!(text(message(32)),
-               "Do you need service depot work?");
+    assert_eq!(
+        text(message(RADIO_CANT as usize)),
+        "Circumstances prevent success."
+    );
+    assert_eq!(
+        text(message(RADIO_ALL_DONE as usize)),
+        "All done with the request."
+    );
+    assert_eq!(text(message(32)), "Do you need service depot work?");
     assert_eq!(text(message(33)), "Are you sitting on service depot?");
 
     let mut strings = 0;
@@ -112,7 +120,11 @@ fn a_fresh_radio_is_quiet() {
     for index in 0..3 {
         assert_eq!(radio.old_message(index), RADIO_STATIC);
     }
-    assert_eq!(radio.old_message(3), RADIO_STATIC, "outside the shipped depth");
+    assert_eq!(
+        radio.old_message(3),
+        RADIO_STATIC,
+        "outside the shipped depth"
+    );
     assert_eq!(radio.strength(), 0);
     assert!(!radio.is_in_limbo());
     assert!(!radio.is_to_display());
@@ -127,8 +139,10 @@ fn transmitting_with_no_target_answers_static() {
 
     let mut radio = Radio::new();
     let mut param = 0i64;
-    assert_eq!(radio.transmit_message(RADIO_HELLO, &mut param, std::ptr::null_mut()),
-               RADIO_STATIC);
+    assert_eq!(
+        radio.transmit_message(RADIO_HELLO, &mut param, std::ptr::null_mut()),
+        RADIO_STATIC
+    );
     assert_eq!(radio.old_message(0), RADIO_STATIC);
     assert!(!radio.in_radio_contact());
 }
@@ -147,16 +161,21 @@ fn hello_to_a_live_receiver_establishes_contact() {
     receiver.set_strength(1);
 
     let mut param = 0i64;
-    assert_eq!(caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
-               RADIO_ROGER);
+    assert_eq!(
+        caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
+        RADIO_ROGER
+    );
     assert!(caller.in_radio_contact());
     assert!(receiver.in_radio_contact());
     assert_eq!(caller.radio_target(), receiver_ptr);
     assert_eq!(receiver.radio_target(), caller_ptr);
     assert_eq!(receiver.old_message(0), RADIO_HELLO);
     assert_eq!(receiver.old_message(1), RADIO_STATIC);
-    assert_eq!(caller.old_message(0), RADIO_STATIC,
-               "the caller only transmitted");
+    assert_eq!(
+        caller.old_message(0),
+        RADIO_STATIC,
+        "the caller only transmitted"
+    );
 }
 
 /// The `Strength` gate: a receiver with no strength does not answer `HELLO`,
@@ -172,12 +191,17 @@ fn hello_to_a_dead_receiver_is_refused() {
     caller.set_strength(1);
 
     let mut param = 0i64;
-    assert_eq!(caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
-               RADIO_NEGATIVE);
+    assert_eq!(
+        caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
+        RADIO_NEGATIVE
+    );
     assert!(!caller.in_radio_contact());
     assert!(!receiver.in_radio_contact());
-    assert_eq!(receiver.old_message(0), RADIO_HELLO,
-               "the receiver heard it, even though it did not answer ROGER");
+    assert_eq!(
+        receiver.old_message(0),
+        RADIO_HELLO,
+        "the receiver heard it, even though it did not answer ROGER"
+    );
 }
 
 /// A receiver already in contact with a third object answers `NEGATIVE` and
@@ -196,8 +220,10 @@ fn hello_to_a_busy_receiver_is_refused() {
     receiver.set_radio(third_ptr);
 
     let mut param = 0i64;
-    assert_eq!(caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
-               RADIO_NEGATIVE);
+    assert_eq!(
+        caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
+        RADIO_NEGATIVE
+    );
     assert!(!caller.in_radio_contact());
     assert_eq!(receiver.radio_target(), third_ptr);
 }
@@ -220,13 +246,18 @@ fn hello_over_an_existing_pair_re_establishes() {
     receiver.set_strength(1);
 
     let mut param = 0i64;
-    assert_eq!(caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
-               RADIO_ROGER);
+    assert_eq!(
+        caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
+        RADIO_ROGER
+    );
     assert_eq!(caller.radio_target(), receiver_ptr);
     assert_eq!(receiver.radio_target(), caller_ptr);
     assert_eq!(receiver.old_message(0), RADIO_HELLO);
-    assert_eq!(receiver.old_message(1), RADIO_OVER_OUT,
-               "the shipped sequence sent OVER_OUT first");
+    assert_eq!(
+        receiver.old_message(1),
+        RADIO_OVER_OUT,
+        "the shipped sequence sent OVER_OUT first"
+    );
     assert_eq!(receiver.old_message(2), RADIO_STATIC);
 }
 
@@ -245,14 +276,22 @@ fn over_out_from_the_contact_ends_the_conversation() {
     receiver.set_radio(caller_ptr);
 
     let mut param = 0i64;
-    assert_eq!(receiver.receive_message(caller_ptr, RADIO_OVER_OUT, &mut param),
-               RADIO_ROGER);
+    assert_eq!(
+        receiver.receive_message(caller_ptr, RADIO_OVER_OUT, &mut param),
+        RADIO_ROGER
+    );
     assert!(!receiver.in_radio_contact());
     assert_eq!(receiver.old_message(0), RADIO_OVER_OUT);
-    assert_eq!(caller.radio_target(), receiver_ptr,
-               "the sender is untouched");
-    assert_eq!(receiver.mark_calls(), 0,
-               "the base was consulted, and it only marks on REDRAW");
+    assert_eq!(
+        caller.radio_target(),
+        receiver_ptr,
+        "the sender is untouched"
+    );
+    assert_eq!(
+        receiver.mark_calls(),
+        0,
+        "the base was consulted, and it only marks on REDRAW"
+    );
 }
 
 /// `RADIO_OVER_OUT` from a stranger is not the terminator: it falls through to
@@ -270,8 +309,10 @@ fn over_out_from_a_stranger_is_static() {
 
     receiver.set_radio(friend_ptr);
     let mut param = 0i64;
-    assert_eq!(receiver.receive_message(caller_ptr, RADIO_OVER_OUT, &mut param),
-               RADIO_STATIC);
+    assert_eq!(
+        receiver.receive_message(caller_ptr, RADIO_OVER_OUT, &mut param),
+        RADIO_STATIC
+    );
     assert_eq!(receiver.radio_target(), friend_ptr);
     assert_eq!(receiver.old_message(0), RADIO_OVER_OUT);
 }
@@ -288,8 +329,10 @@ fn redraw_is_the_bases_roger() {
     let caller_ptr = &mut caller as *mut Radio;
 
     let mut param = 0i64;
-    assert_eq!(receiver.receive_message(caller_ptr, RADIO_REDRAW, &mut param),
-               RADIO_ROGER);
+    assert_eq!(
+        receiver.receive_message(caller_ptr, RADIO_REDRAW, &mut param),
+        RADIO_ROGER
+    );
     assert_eq!(receiver.old_message(0), RADIO_REDRAW);
     assert_eq!(receiver.mark_calls(), 1, "one MARK_CHANGE");
     assert!(!receiver.in_radio_contact());
@@ -312,8 +355,11 @@ fn other_messages_are_static() {
         if wire == RADIO_HELLO || wire == RADIO_OVER_OUT || wire == RADIO_REDRAW {
             continue;
         }
-        assert_eq!(receiver.receive_message(caller_ptr, wire, &mut param),
-                   RADIO_STATIC, "message {wire} is not handled");
+        assert_eq!(
+            receiver.receive_message(caller_ptr, wire, &mut param),
+            RADIO_STATIC,
+            "message {wire} is not handled"
+        );
         assert_eq!(receiver.old_message(0), wire);
         assert_eq!(receiver.mark_calls(), 0);
     }
@@ -365,7 +411,10 @@ fn limbo_breaks_contact_before_the_guard() {
     set_game_active(false);
 
     assert!(!object.limbo(), "not GameActive, so the base refuses");
-    assert!(!object.in_radio_contact(), "but the OVER_OUT went out first");
+    assert!(
+        !object.in_radio_contact(),
+        "but the OVER_OUT went out first"
+    );
     assert!(!object.is_in_limbo());
     assert_eq!(object.mark_calls(), 0);
     assert_eq!(partner.old_message(0), RADIO_OVER_OUT);
@@ -439,8 +488,11 @@ fn the_second_overload_forwards_lparam() {
     assert_eq!(receiver.old_message(0), 4);
 
     receiver.set_strength(1);
-    assert_eq!(caller.transmit_message_with_lparam(RADIO_HELLO, receiver_ptr),
-               RADIO_ROGER, "the default parameter does not change HELLO");
+    assert_eq!(
+        caller.transmit_message_with_lparam(RADIO_HELLO, receiver_ptr),
+        RADIO_ROGER,
+        "the default parameter does not change HELLO"
+    );
     assert!(caller.in_radio_contact());
     assert_eq!(lparam(), 0x1234);
 }
@@ -458,8 +510,10 @@ fn a_null_target_means_the_recorded_contact() {
     caller.set_radio(receiver_ptr);
 
     let mut param = 0i64;
-    assert_eq!(caller.transmit_message(4, &mut param, std::ptr::null_mut()),
-               RADIO_STATIC);
+    assert_eq!(
+        caller.transmit_message(4, &mut param, std::ptr::null_mut()),
+        RADIO_STATIC
+    );
     assert_eq!(receiver.old_message(0), 4, "the contact received it");
 }
 
@@ -495,6 +549,8 @@ fn the_hello_refusal_is_negative() {
     let receiver_ptr = &mut receiver as *mut Radio;
 
     let mut param = 0i64;
-    assert_eq!(caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
-               RADIO_NEGATIVE);
+    assert_eq!(
+        caller.transmit_message(RADIO_HELLO, &mut param, receiver_ptr),
+        RADIO_NEGATIVE
+    );
 }

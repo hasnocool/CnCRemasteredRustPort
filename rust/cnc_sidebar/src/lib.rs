@@ -153,20 +153,39 @@ pub fn button_tag(ptr: usize) -> i64 {
         return -1;
     }
     unsafe {
-        if ptr == Repair_33_get() as *const ShapeButtonClass as usize { return 0; }
-        if ptr == Upgrade_34_get() as *const ShapeButtonClass as usize { return 1; }
-        if ptr == Zoom_35_get() as *const ShapeButtonClass as usize { return 2; }
-        if ptr == Background_36_get() as *const SidebarClass_SBGadgetClass as usize { return 3; }
+        if ptr == Repair_33_get() as *const ShapeButtonClass as usize {
+            return 0;
+        }
+        if ptr == Upgrade_34_get() as *const ShapeButtonClass as usize {
+            return 1;
+        }
+        if ptr == Zoom_35_get() as *const ShapeButtonClass as usize {
+            return 2;
+        }
+        if ptr == Background_36_get() as *const SidebarClass_SBGadgetClass as usize {
+            return 3;
+        }
         let map = Map_44_get();
-        if ptr == &map.RadarButton as *const ShapeButtonClass as usize { return 4; }
-        if ptr == &map.PowerButton as *const ShapeButtonClass as usize { return 5; }
+        if ptr == &map.RadarButton as *const ShapeButtonClass as usize {
+            return 4;
+        }
+        if ptr == &map.PowerButton as *const ShapeButtonClass as usize {
+            return 5;
+        }
         for i in 0..2 {
-            if ptr == &UpButton_40_get()[i] as *const ShapeButtonClass as usize { return (10 + i) as i64; }
-            if ptr == &DownButton_41_get()[i] as *const ShapeButtonClass as usize { return (20 + i) as i64; }
+            if ptr == &UpButton_40_get()[i] as *const ShapeButtonClass as usize {
+                return (10 + i) as i64;
+            }
+            if ptr == &DownButton_41_get()[i] as *const ShapeButtonClass as usize {
+                return (20 + i) as i64;
+            }
         }
         for c in 0..2 {
             for i in 0..4 {
-                if ptr == &SelectButton_42_get()[c][i] as *const SidebarClass_StripClass_SelectClass as usize {
+                if ptr
+                    == &SelectButton_42_get()[c][i] as *const SidebarClass_StripClass_SelectClass
+                        as usize
+                {
                     return (30 + c * 4 + i) as i64;
                 }
             }
@@ -180,8 +199,12 @@ fn strip_tag(ptr: *mut SidebarClass_StripClass, sb: Option<&SidebarClass>) -> i6
         return -1;
     }
     if let Some(sb) = sb {
-        if ptr == &sb.Column[0] as *const SidebarClass_StripClass as *mut _ { return 0; }
-        if ptr == &sb.Column[1] as *const SidebarClass_StripClass as *mut _ { return 1; }
+        if ptr == &sb.Column[0] as *const SidebarClass_StripClass as *mut _ {
+            return 0;
+        }
+        if ptr == &sb.Column[1] as *const SidebarClass_StripClass as *mut _ {
+            return 1;
+        }
     }
     -2
 }
@@ -353,10 +376,18 @@ pub fn reset_recorders() {
     }
 }
 
-pub fn set_debug_map(v: bool) { unsafe { *Debug_Map_7_get_mut() = v } }
-pub fn set_scenario_init(v: bool) { unsafe { *ScenarioInit_8_get_mut() = v } }
-pub fn set_running_as_dll(v: bool) { unsafe { *RunningAsDLL_9_get_mut() = v } }
-pub fn set_sidebar_redraws(v: i32) { unsafe { *SidebarRedraws_10_get_mut() = v } }
+pub fn set_debug_map(v: bool) {
+    unsafe { *Debug_Map_7_get_mut() = v }
+}
+pub fn set_scenario_init(v: bool) {
+    unsafe { *ScenarioInit_8_get_mut() = v }
+}
+pub fn set_running_as_dll(v: bool) {
+    unsafe { *RunningAsDLL_9_get_mut() = v }
+}
+pub fn set_sidebar_redraws(v: i32) {
+    unsafe { *SidebarRedraws_10_get_mut() = v }
+}
 
 /// Configure the Fetch_Techno_Type recorder slot.
 pub fn set_tech(present: bool, can_build: bool, remap: i32, cost: i32, cameo: usize) {
@@ -369,22 +400,45 @@ pub fn set_tech(present: bool, can_build: bool, remap: i32, cost: i32, cameo: us
     }
 }
 
-pub fn set_factory_present(v: bool) { unsafe { Stub_Set_Factory_Present_173(v as i32) } }
-pub fn set_hack_prevented(v: bool) { unsafe { Stub_Set_Hack_Prevented_174(v as i32) } }
-pub fn set_builder_present(v: bool) { unsafe { Stub_Set_Builder_Present_175(v as i32) } }
-pub fn set_lock_result(v: bool) { unsafe { Stub_Set_Lock_Result_176(v as i32) } }
-pub fn set_is_zoomable(v: bool) { unsafe { Stub_Set_Is_Zoomable_177(v as i32) } }
+pub fn set_factory_present(v: bool) {
+    unsafe { Stub_Set_Factory_Present_173(v as i32) }
+}
+pub fn set_hack_prevented(v: bool) {
+    unsafe { Stub_Set_Hack_Prevented_174(v as i32) }
+}
+pub fn set_builder_present(v: bool) {
+    unsafe { Stub_Set_Builder_Present_175(v as i32) }
+}
+pub fn set_lock_result(v: bool) {
+    unsafe { Stub_Set_Lock_Result_176(v as i32) }
+}
+pub fn set_is_zoomable(v: bool) {
+    unsafe { Stub_Set_Is_Zoomable_177(v as i32) }
+}
 
 /// Zoom-mode recorder flags: (Is_Zoomed, Spy_Next_House, Spying_On_House,
 /// Is_Player_Names).
 pub fn set_zoom_flags(zoomed: bool, spy_next: bool, spying: bool, player_names: bool) {
     unsafe {
-        Stub_Set_Zoom_Flags_178(zoomed as i32, spy_next as i32, spying as i32, player_names as i32);
+        Stub_Set_Zoom_Flags_178(
+            zoomed as i32,
+            spy_next as i32,
+            spying as i32,
+            player_names as i32,
+        );
     }
 }
 
 /// Write the Fetch_Factory recorder factory's fields.
-pub fn set_stub_factory(changed: bool, blocked: bool, completed: bool, building: bool, object_rtti: i32, special: bool, stage: i32) {
+pub fn set_stub_factory(
+    changed: bool,
+    blocked: bool,
+    completed: bool,
+    building: bool,
+    object_rtti: i32,
+    special: bool,
+    stage: i32,
+) {
     unsafe {
         let f = StubFactory_134_get_mut();
         f.Changed = changed;
@@ -398,7 +452,15 @@ pub fn set_stub_factory(changed: bool, blocked: bool, completed: bool, building:
 }
 
 /// Write one Factories.Raw_Ptr(id) pool slot's fields.
-pub fn set_factory_pool(id: usize, changed: bool, blocked: bool, completed: bool, building: bool, object_rtti: i32, stage: i32) {
+pub fn set_factory_pool(
+    id: usize,
+    changed: bool,
+    blocked: bool,
+    completed: bool,
+    building: bool,
+    object_rtti: i32,
+    stage: i32,
+) {
     unsafe {
         let f = &mut FactoryPool_139_get_mut()[id];
         f.Changed = changed;
@@ -418,7 +480,9 @@ pub fn new_house() -> Box<HouseClass> {
 /// Point house.Class at a fresh HouseTypeStub{ House = value }.
 pub fn set_house_class_house(house: *mut HouseClass, value: i32) {
     unsafe {
-        let t = Box::new(HouseTypeStub { House: value as HousesType });
+        let t = Box::new(HouseTypeStub {
+            House: value as HousesType,
+        });
         (*house).Class = Box::leak(t);
     }
 }
@@ -509,7 +573,11 @@ pub unsafe extern "C" fn cnc_sidebar_reload_sidebar(sb: *mut SidebarClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_refresh_cells(sb: *mut SidebarClass, cell: i32, list: *const i16) {
+pub unsafe extern "C" fn cnc_sidebar_refresh_cells(
+    sb: *mut SidebarClass,
+    cell: i32,
+    list: *const i16,
+) {
     SidebarClass::Refresh_Cells(&mut *sb, cell, list)
 }
 
@@ -524,7 +592,12 @@ pub unsafe extern "C" fn cnc_sidebar_draw_it(sb: *mut SidebarClass, complete: i3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_add(sb: *mut SidebarClass, type_: u32, id: i32, via: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_add(
+    sb: *mut SidebarClass,
+    type_: u32,
+    id: i32,
+    via: i32,
+) -> i32 {
     SidebarClass::Add(sb, type_, id, via != 0) as i32
 }
 
@@ -544,12 +617,21 @@ pub unsafe extern "C" fn cnc_sidebar_activate(sb: *mut SidebarClass, control: i3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_abandon_production(sb: *mut SidebarClass, type_: u32, factory: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_abandon_production(
+    sb: *mut SidebarClass,
+    type_: u32,
+    factory: i32,
+) -> i32 {
     SidebarClass::Abandon_Production(sb, type_, factory) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_factory_link(sb: *mut SidebarClass, factory: i32, type_: u32, id: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_factory_link(
+    sb: *mut SidebarClass,
+    factory: i32,
+    type_: u32,
+    id: i32,
+) -> i32 {
     SidebarClass::Factory_Link(sb, factory, type_, id) as i32
 }
 
@@ -578,7 +660,11 @@ pub unsafe extern "C" fn cnc_sidebar_strip_one_time(sb: *mut SidebarClass, col: 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_strip_init_theater(sb: *mut SidebarClass, col: i32, theater: i32) {
+pub unsafe extern "C" fn cnc_sidebar_strip_init_theater(
+    sb: *mut SidebarClass,
+    col: i32,
+    theater: i32,
+) {
     SidebarClass_StripClass::Init_Theater(col_ptr(sb, col), theater as TheaterType)
 }
 
@@ -598,7 +684,13 @@ pub unsafe extern "C" fn cnc_sidebar_strip_deactivate(sb: *mut SidebarClass, col
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_strip_add(sb: *mut SidebarClass, col: i32, type_: u32, id: i32, via: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_strip_add(
+    sb: *mut SidebarClass,
+    col: i32,
+    type_: u32,
+    id: i32,
+    via: i32,
+) -> i32 {
     SidebarClass_StripClass::Add(col_ptr(sb, col), type_, id, via != 0) as i32
 }
 
@@ -608,7 +700,11 @@ pub unsafe extern "C" fn cnc_sidebar_strip_scroll(sb: *mut SidebarClass, col: i3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_strip_ai(sb: *mut SidebarClass, col: i32, input: *mut i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_strip_ai(
+    sb: *mut SidebarClass,
+    col: i32,
+    input: *mut i32,
+) -> i32 {
     SidebarClass_StripClass::AI(col_ptr(sb, col), input as *mut KeyNumType, 0, 0) as i32
 }
 
@@ -623,12 +719,22 @@ pub unsafe extern "C" fn cnc_sidebar_strip_recalc(sb: *mut SidebarClass, col: i3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_strip_factory_link(sb: *mut SidebarClass, col: i32, factory: i32, type_: u32, id: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_strip_factory_link(
+    sb: *mut SidebarClass,
+    col: i32,
+    factory: i32,
+    type_: u32,
+    id: i32,
+) -> i32 {
     SidebarClass_StripClass::Factory_Link(col_ptr(sb, col), factory, type_, id) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_strip_abandon(sb: *mut SidebarClass, col: i32, factory: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_strip_abandon(
+    sb: *mut SidebarClass,
+    col: i32,
+    factory: i32,
+) -> i32 {
     SidebarClass_StripClass::Abandon_Production(col_ptr(sb, col), factory) as i32
 }
 
@@ -638,24 +744,51 @@ pub unsafe extern "C" fn cnc_sidebar_strip_flag_redraw(sb: *mut SidebarClass, co
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_strip_get_special_cameo(sb: *mut SidebarClass, col: i32, type_: i32) -> usize {
-    SidebarClass_StripClass::Get_Special_Cameo(col_ptr(sb, col), type_ as SpecialWeaponType) as usize
+pub unsafe extern "C" fn cnc_sidebar_strip_get_special_cameo(
+    sb: *mut SidebarClass,
+    col: i32,
+    type_: i32,
+) -> usize {
+    SidebarClass_StripClass::Get_Special_Cameo(col_ptr(sb, col), type_ as SpecialWeaponType)
+        as usize
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_select_action(col: i32, idx: i32, flags: u32, input: *mut i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_select_action(
+    col: i32,
+    idx: i32,
+    flags: u32,
+    input: *mut i32,
+) -> i32 {
     let s = &mut SelectButton_42_get_mut()[col as usize][idx as usize];
     SidebarClass_StripClass_SelectClass::Action(s, flags, input as *mut KeyNumType)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_select_set_owner(col: i32, idx: i32, sb: *mut SidebarClass, strip_col: i32) {
+pub unsafe extern "C" fn cnc_sidebar_select_set_owner(
+    col: i32,
+    idx: i32,
+    sb: *mut SidebarClass,
+    strip_col: i32,
+) {
     let s = &mut SelectButton_42_get_mut()[col as usize][idx as usize];
     SidebarClass_StripClass_SelectClass::Set_Owner(s, col_ptr(sb, strip_col), idx)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_select_set(col: i32, idx: i32, id: u32, x: i32, y: i32, w: i32, h: i32, flags: u32, is_sticky: i32, is_disabled: i32, is_to_repaint: i32) {
+pub unsafe extern "C" fn cnc_sidebar_select_set(
+    col: i32,
+    idx: i32,
+    id: u32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    flags: u32,
+    is_sticky: i32,
+    is_disabled: i32,
+    is_to_repaint: i32,
+) {
     let s = &mut SelectButton_42_get_mut()[col as usize][idx as usize];
     s.ID = id;
     s.X = x;
@@ -669,9 +802,18 @@ pub unsafe extern "C" fn cnc_sidebar_select_set(col: i32, idx: i32, id: u32, x: 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_select_set_strip(col: i32, idx: i32, sb: *mut SidebarClass, strip_col: i32) {
+pub unsafe extern "C" fn cnc_sidebar_select_set_strip(
+    col: i32,
+    idx: i32,
+    sb: *mut SidebarClass,
+    strip_col: i32,
+) {
     let s = &mut SelectButton_42_get_mut()[col as usize][idx as usize];
-    s.Strip = if sb.is_null() { std::ptr::null_mut() } else { col_ptr(sb, strip_col) };
+    s.Strip = if sb.is_null() {
+        std::ptr::null_mut()
+    } else {
+        col_ptr(sb, strip_col)
+    };
     s.Index = idx;
 }
 
@@ -681,7 +823,21 @@ pub unsafe extern "C" fn cnc_sidebar_sbgadget_action(flags: u32, input: *mut i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_button_set(which: i32, id: u32, x: i32, y: i32, w: i32, h: i32, flags: u32, is_pressed: i32, is_on: i32, is_toggle: i32, is_sticky: i32, is_disabled: i32, reflect: i32) {
+pub unsafe extern "C" fn cnc_sidebar_button_set(
+    which: i32,
+    id: u32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    flags: u32,
+    is_pressed: i32,
+    is_on: i32,
+    is_toggle: i32,
+    is_sticky: i32,
+    is_disabled: i32,
+    reflect: i32,
+) {
     let b = &mut *button_mut(which);
     b.ID = id;
     b.X = x;
@@ -713,7 +869,11 @@ pub unsafe extern "C" fn cnc_sidebar_background_set(x: i32, y: i32, w: i32, h: i
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_snapshot(sb: *const SidebarClass, out: *mut i64, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_snapshot(
+    sb: *const SidebarClass,
+    out: *mut i64,
+    len: i32,
+) -> i32 {
     let snap = snapshot(&*sb);
     let n = std::cmp::min(snap.len() as i32, len);
     for i in 0..n as usize {
@@ -723,7 +883,11 @@ pub unsafe extern "C" fn cnc_sidebar_snapshot(sb: *const SidebarClass, out: *mut
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_statics_snapshot(sb: *const SidebarClass, out: *mut i64, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebar_statics_snapshot(
+    sb: *const SidebarClass,
+    out: *mut i64,
+    len: i32,
+) -> i32 {
     let opt = if sb.is_null() { None } else { Some(&*sb) };
     let snap = statics_snapshot(opt);
     let n = std::cmp::min(snap.len() as i32, len);
@@ -761,12 +925,23 @@ pub unsafe extern "C" fn cnc_sidebar_house_set_class_house(house: *mut HouseClas
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_house_set_super(house: *mut HouseClass, idx: i32, present: i32, ready: i32, stage: i32) {
+pub unsafe extern "C" fn cnc_sidebar_house_set_super(
+    house: *mut HouseClass,
+    idx: i32,
+    present: i32,
+    ready: i32,
+    stage: i32,
+) {
     set_house_super(house, idx as usize, present != 0, ready != 0, stage)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_house_set_fields(house: *mut HouseClass, act_like: i32, bscan: i32, cost_bias: i32) {
+pub unsafe extern "C" fn cnc_sidebar_house_set_fields(
+    house: *mut HouseClass,
+    act_like: i32,
+    bscan: i32,
+    cost_bias: i32,
+) {
     set_house_fields(house, act_like, bscan != 0, cost_bias)
 }
 
@@ -799,13 +974,21 @@ pub unsafe extern "C" fn cnc_sidebar_techno_free(t: *mut TechnoClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_set_debug_map(v: i32) { set_debug_map(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_set_debug_map(v: i32) {
+    set_debug_map(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_set_scenario_init(v: i32) { set_scenario_init(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_set_scenario_init(v: i32) {
+    set_scenario_init(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_set_running_as_dll(v: i32) { set_running_as_dll(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_set_running_as_dll(v: i32) {
+    set_running_as_dll(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_set_sidebar_redraws(v: i32) { set_sidebar_redraws(v) }
+pub unsafe extern "C" fn cnc_sidebar_set_sidebar_redraws(v: i32) {
+    set_sidebar_redraws(v)
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_sidebar_set_session(type_: i32, play: i32) {
@@ -843,41 +1026,101 @@ pub unsafe extern "C" fn cnc_sidebar_set_logic_page_on_seen(on_seen: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_reset() { reset_recorders() }
+pub unsafe extern "C" fn cnc_sidebar_stub_reset() {
+    reset_recorders()
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_set_tech(present: i32, can: i32, remap: i32, cost: i32, cameo: usize) {
+pub unsafe extern "C" fn cnc_sidebar_stub_set_tech(
+    present: i32,
+    can: i32,
+    remap: i32,
+    cost: i32,
+    cameo: usize,
+) {
     set_tech(present != 0, can != 0, remap, cost, cameo)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_set_factory_present(v: i32) { set_factory_present(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_stub_set_factory_present(v: i32) {
+    set_factory_present(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_set_hack(v: i32) { set_hack_prevented(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_stub_set_hack(v: i32) {
+    set_hack_prevented(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_set_builder(v: i32) { set_builder_present(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_stub_set_builder(v: i32) {
+    set_builder_present(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_set_lock_result(v: i32) { set_lock_result(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_stub_set_lock_result(v: i32) {
+    set_lock_result(v != 0)
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_set_is_zoomable(v: i32) { set_is_zoomable(v != 0) }
+pub unsafe extern "C" fn cnc_sidebar_stub_set_is_zoomable(v: i32) {
+    set_is_zoomable(v != 0)
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_set_zoom_flags(zoomed: i32, spy_next: i32, spying: i32, player_names: i32) {
+pub unsafe extern "C" fn cnc_sidebar_stub_set_zoom_flags(
+    zoomed: i32,
+    spy_next: i32,
+    spying: i32,
+    player_names: i32,
+) {
     set_zoom_flags(zoomed != 0, spy_next != 0, spying != 0, player_names != 0)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_factory_set(changed: i32, blocked: i32, completed: i32, building: i32, object_rtti: i32, special: i32, stage: i32) {
-    set_stub_factory(changed != 0, blocked != 0, completed != 0, building != 0, object_rtti, special != 0, stage)
+pub unsafe extern "C" fn cnc_sidebar_stub_factory_set(
+    changed: i32,
+    blocked: i32,
+    completed: i32,
+    building: i32,
+    object_rtti: i32,
+    special: i32,
+    stage: i32,
+) {
+    set_stub_factory(
+        changed != 0,
+        blocked != 0,
+        completed != 0,
+        building != 0,
+        object_rtti,
+        special != 0,
+        stage,
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_stub_factory_pool_set(id: i32, changed: i32, blocked: i32, completed: i32, building: i32, object_rtti: i32, stage: i32) {
-    set_factory_pool(id as usize, changed != 0, blocked != 0, completed != 0, building != 0, object_rtti, stage)
+pub unsafe extern "C" fn cnc_sidebar_stub_factory_pool_set(
+    id: i32,
+    changed: i32,
+    blocked: i32,
+    completed: i32,
+    building: i32,
+    object_rtti: i32,
+    stage: i32,
+) {
+    set_factory_pool(
+        id as usize,
+        changed != 0,
+        blocked != 0,
+        completed != 0,
+        building != 0,
+        object_rtti,
+        stage,
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_map_set_fields(fading_tag: usize, targetting: i32, pending_object: i32, pending_house: i32) {
+pub unsafe extern "C" fn cnc_sidebar_map_set_fields(
+    fading_tag: usize,
+    targetting: i32,
+    pending_object: i32,
+    pending_house: i32,
+) {
     set_map_fields(fading_tag, targetting, pending_object, pending_house)
 }
 
@@ -952,7 +1195,17 @@ pub unsafe extern "C" fn cnc_sidebar_set_ptr_static(which: i32, tag: usize) {
 
 /// Set the eight SidebarClass flag fields at once (harness setup).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_set_flags(sb: *mut SidebarClass, active: i32, redraw: i32, repair: i32, upgrade: i32, demolish: i32, radar: i32, repair_mode: i32, sell_mode: i32) {
+pub unsafe extern "C" fn cnc_sidebar_set_flags(
+    sb: *mut SidebarClass,
+    active: i32,
+    redraw: i32,
+    repair: i32,
+    upgrade: i32,
+    demolish: i32,
+    radar: i32,
+    repair_mode: i32,
+    sell_mode: i32,
+) {
     let s = &mut *sb;
     s.IsSidebarActive = active as u32;
     s.IsToRedraw = redraw as u32;
@@ -966,7 +1219,24 @@ pub unsafe extern "C" fn cnc_sidebar_set_flags(sb: *mut SidebarClass, active: i3
 
 /// Set strip scalar fields at once (harness setup for AI/Draw cases).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebar_strip_set(sb: *mut SidebarClass, col: i32, x: i32, y: i32, id: i32, is_to_redraw: i32, is_building: i32, is_scrolling_down: i32, is_scrolling: i32, flasher: i32, top_index: i32, scroller: i32, slid: i32, stage: i32, timer: i32, rate: i32) {
+pub unsafe extern "C" fn cnc_sidebar_strip_set(
+    sb: *mut SidebarClass,
+    col: i32,
+    x: i32,
+    y: i32,
+    id: i32,
+    is_to_redraw: i32,
+    is_building: i32,
+    is_scrolling_down: i32,
+    is_scrolling: i32,
+    flasher: i32,
+    top_index: i32,
+    scroller: i32,
+    slid: i32,
+    stage: i32,
+    timer: i32,
+    rate: i32,
+) {
     let c = &mut (*sb).Column[col as usize];
     c.X = x;
     c.Y = y;

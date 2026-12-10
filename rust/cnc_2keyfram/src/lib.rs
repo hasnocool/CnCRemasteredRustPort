@@ -155,8 +155,7 @@ pub unsafe fn frame_palette(data: *const c_void, palette: *mut c_void) -> bool {
 ///
 /// Returns the shipped `unsigned long`: the caller's buffer truncated to 32
 /// bits when the shape cache is off, the cache slot's address when it is on.
-pub unsafe fn build_frame(dataptr: *const c_void, framenumber: u16,
-                          buffptr: *mut c_void) -> u32 {
+pub unsafe fn build_frame(dataptr: *const c_void, framenumber: u16, buffptr: *mut c_void) -> u32 {
     generated::Build_Frame_28(dataptr, framenumber, buffptr)
 }
 
@@ -165,8 +164,7 @@ pub unsafe fn build_frame(dataptr: *const c_void, framenumber: u16,
 /// # Safety
 /// The block must be a well-formed keyframe shape and `out` at least
 /// `width * height` bytes.
-pub unsafe fn build_frame_slice(data: &[u8], framenumber: u16,
-                                out: &mut [u8]) -> u32 {
+pub unsafe fn build_frame_slice(data: &[u8], framenumber: u16, out: &mut [u8]) -> u32 {
     build_frame(data.as_ptr().cast(), framenumber, out.as_mut_ptr().cast())
 }
 
@@ -186,7 +184,10 @@ pub unsafe extern "C" fn cnc_2keyfram_use_big_shape_buffer() -> i32 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_2keyfram_build_frame(
-    dataptr: *const c_void, framenumber: u16, buffptr: *mut c_void) -> u32 {
+    dataptr: *const c_void,
+    framenumber: u16,
+    buffptr: *mut c_void,
+) -> u32 {
     build_frame(dataptr, framenumber, buffptr)
 }
 
@@ -196,8 +197,7 @@ pub unsafe extern "C" fn cnc_2keyfram_last_frame_length() -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_2keyfram_shape_header_data(ptr: *mut c_void)
-    -> *mut c_void {
+pub unsafe extern "C" fn cnc_2keyfram_shape_header_data(ptr: *mut c_void) -> *mut c_void {
     shape_header_data(ptr)
 }
 
@@ -228,7 +228,9 @@ pub unsafe extern "C" fn cnc_2keyfram_frame_height(data: *const c_void) -> u32 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_2keyfram_frame_palette(
-    data: *const c_void, palette: *mut c_void) -> i32 {
+    data: *const c_void,
+    palette: *mut c_void,
+) -> i32 {
     frame_palette(data, palette) as i32
 }
 

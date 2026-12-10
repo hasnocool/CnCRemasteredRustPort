@@ -11,9 +11,9 @@
 // `KN_NONE` 0, `KN_BUTTON` 0x8000, gauge maximum 255 and value 0.
 
 use cnc_slider::{
-    draw_record, reset_draw_record, reset_stuck_on, set_mouse, stuck_on, Slider,
-    BOXSTYLE_DOWN, BOXSTYLE_RAISED, GAUGE_DEFAULT_MAXIMUM, GAUGE_DEFAULT_VALUE,
-    KN_BUTTON, KN_NONE, LEFTHELD, LEFTPRESS, LEFTRELEASE,
+    draw_record, reset_draw_record, reset_stuck_on, set_mouse, stuck_on, Slider, BOXSTYLE_DOWN,
+    BOXSTYLE_RAISED, GAUGE_DEFAULT_MAXIMUM, GAUGE_DEFAULT_VALUE, KN_BUTTON, KN_NONE, LEFTHELD,
+    LEFTPRESS, LEFTRELEASE,
 };
 
 /// The display recorder and `StuckOn` are process-global (the differential
@@ -53,10 +53,18 @@ fn a_list_slider_starts_on_the_shipped_gauge_state() {
     assert_eq!(slider.thumb_start(), 0);
     assert!(slider.is_horizontal());
     assert!(slider.belongs_to_list());
-    assert!(!slider.is_colorized(), "sliders clear the gauge's colorization");
-    assert_eq!((slider.x(), slider.y(), slider.width(), slider.height()),
-               (10, 20, 100, 20));
-    assert!(slider.gadget(true).is_none(), "list sliders allocate no peers");
+    assert!(
+        !slider.is_colorized(),
+        "sliders clear the gauge's colorization"
+    );
+    assert_eq!(
+        (slider.x(), slider.y(), slider.width(), slider.height()),
+        (10, 20, 100, 20)
+    );
+    assert!(
+        slider.gadget(true).is_none(),
+        "list sliders allocate no peers"
+    );
     assert!(slider.gadget(false).is_none());
 }
 
@@ -117,14 +125,22 @@ fn the_shipped_constructor_allocates_both_peer_buttons() {
     assert_eq!((plus.x, plus.y), (92, 40), "plus sits at X+Width+2, Y");
     assert_eq!((plus.width, plus.height), (0, 0));
     assert_eq!(plus.shape, PLUS_SHAPE);
-    assert_eq!((plus.peer_calls, plus.add_calls, plus.redraw_calls), (1, 1, 1));
+    assert_eq!(
+        (plus.peer_calls, plus.add_calls, plus.redraw_calls),
+        (1, 1, 1)
+    );
 
-    let minus = slider.gadget(false).expect("the minus button was allocated");
+    let minus = slider
+        .gadget(false)
+        .expect("the minus button was allocated");
     assert_eq!(minus.id, 3);
     assert_eq!((minus.x, minus.y), (24, 40), "minus sits at X-6, Y");
     assert_eq!((minus.width, minus.height), (0, 0));
     assert_eq!(minus.shape, MINUS_SHAPE);
-    assert_eq!((minus.peer_calls, minus.add_calls, minus.redraw_calls), (1, 1, 1));
+    assert_eq!(
+        (minus.peer_calls, minus.add_calls, minus.redraw_calls),
+        (1, 1, 1)
+    );
 }
 
 #[test]
@@ -135,7 +151,10 @@ fn the_shipped_destructor_drops_both_peer_buttons() {
     assert!(slider.gadget(false).is_some());
 
     slider.destroy_peers();
-    assert!(slider.gadget(true).is_none(), "the destructor clears the pointer");
+    assert!(
+        slider.gadget(true).is_none(),
+        "the destructor clears the pointer"
+    );
     assert!(slider.gadget(false).is_none());
 }
 
@@ -148,16 +167,37 @@ fn the_list_slider_draws_the_body_then_the_thumb() {
     assert!(slider.draw_me(true));
     let record = draw_record();
     assert_eq!(record.HideCalls, 1);
-    assert_eq!((record.HideX1[0], record.HideY1[0], record.HideX2[0], record.HideY2[0]),
-               (10, 20, 110, 40));
+    assert_eq!(
+        (
+            record.HideX1[0],
+            record.HideY1[0],
+            record.HideX2[0],
+            record.HideY2[0]
+        ),
+        (10, 20, 110, 40)
+    );
     assert_eq!(record.ShowCalls, 1);
     assert_eq!(record.BoxCalls, 2);
-    assert_eq!((record.BoxX[0], record.BoxY[0], record.BoxW[0], record.BoxH[0]),
-               (10, 20, 100, 20));
+    assert_eq!(
+        (
+            record.BoxX[0],
+            record.BoxY[0],
+            record.BoxW[0],
+            record.BoxH[0]
+        ),
+        (10, 20, 100, 20)
+    );
     assert_eq!(record.BoxStyle[0], BOXSTYLE_DOWN as i32);
     assert_eq!(record.BoxFilled[0], 1);
-    assert_eq!((record.BoxX[1], record.BoxY[1], record.BoxW[1], record.BoxH[1]),
-               (10, 20, 4, 20));
+    assert_eq!(
+        (
+            record.BoxX[1],
+            record.BoxY[1],
+            record.BoxW[1],
+            record.BoxH[1]
+        ),
+        (10, 20, 4, 20)
+    );
     assert_eq!(record.BoxStyle[1], BOXSTYLE_RAISED as i32);
     assert_eq!(record.BoxFilled[1], 1);
     assert_eq!(record.FillCalls, 0, "the slider cleared IsColorized");
@@ -169,14 +209,31 @@ fn the_non_list_slider_draws_through_the_gauge_body() {
     reset_draw_record();
     let mut slider = Slider::new(1, 10, 20, 100, 20, false);
 
-    assert!(slider.draw_me(false), "the fresh slider is flagged to repaint");
+    assert!(
+        slider.draw_me(false),
+        "the fresh slider is flagged to repaint"
+    );
     let record = draw_record();
     assert_eq!(record.BoxCalls, 2);
-    assert_eq!((record.BoxX[0], record.BoxY[0], record.BoxW[0], record.BoxH[0]),
-               (10, 20, 100, 20));
+    assert_eq!(
+        (
+            record.BoxX[0],
+            record.BoxY[0],
+            record.BoxW[0],
+            record.BoxH[0]
+        ),
+        (10, 20, 100, 20)
+    );
     assert_eq!(record.BoxStyle[0], BOXSTYLE_DOWN as i32);
-    assert_eq!((record.BoxX[1], record.BoxY[1], record.BoxW[1], record.BoxH[1]),
-               (10, 20, 4, 20));
+    assert_eq!(
+        (
+            record.BoxX[1],
+            record.BoxY[1],
+            record.BoxW[1],
+            record.BoxH[1]
+        ),
+        (10, 20, 4, 20)
+    );
     assert_eq!(record.BoxStyle[1], BOXSTYLE_RAISED as i32);
     assert_eq!(record.FillCalls, 0);
 }
@@ -194,8 +251,15 @@ fn the_vertical_thumb_is_drawn_from_the_y_axis() {
     reset_draw_record();
     assert!(slider.draw_me(true));
     let record = draw_record();
-    assert_eq!((record.BoxX[1], record.BoxY[1], record.BoxW[1], record.BoxH[1]),
-               (10, 60, 20, 20));
+    assert_eq!(
+        (
+            record.BoxX[1],
+            record.BoxY[1],
+            record.BoxW[1],
+            record.BoxH[1]
+        ),
+        (10, 60, 20, 20)
+    );
 }
 
 #[test]

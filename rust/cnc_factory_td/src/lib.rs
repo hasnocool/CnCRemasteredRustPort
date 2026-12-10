@@ -164,7 +164,14 @@ pub fn make_house(
 }
 
 /// Set a house fixture's per-type factory counts (AI acceleration inputs).
-pub fn set_house_factories(h: *mut HouseClass, aircraft: i32, infantry: i32, unit: i32, building: i32, special: i32) {
+pub fn set_house_factories(
+    h: *mut HouseClass,
+    aircraft: i32,
+    infantry: i32,
+    unit: i32,
+    building: i32,
+    special: i32,
+) {
     unsafe {
         (*h).AircraftFactories = aircraft;
         (*h).InfantryFactories = infantry;
@@ -373,9 +380,7 @@ impl Factory {
     }
 
     pub fn timer_value(&self) -> u32 {
-        unsafe {
-            CDTimerClass_FrameTimerClass_::Value(&raw const (*self.ptr).Timer)
-        }
+        unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*self.ptr).Timer) }
     }
 
     pub fn about_to_change(&self) -> bool {
@@ -556,7 +561,14 @@ pub unsafe extern "C" fn cnc_factory_td_house_special_factories(h: *const HouseC
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_factory_td_house_set_factories(h: *mut HouseClass, aircraft: i32, infantry: i32, unit: i32, building: i32, special: i32) {
+pub unsafe extern "C" fn cnc_factory_td_house_set_factories(
+    h: *mut HouseClass,
+    aircraft: i32,
+    infantry: i32,
+    unit: i32,
+    building: i32,
+    special: i32,
+) {
     set_house_factories(h, aircraft, infantry, unit, building, special)
 }
 
@@ -804,9 +816,7 @@ pub unsafe extern "C" fn cnc_factory_td_type_time_calls(t: *const TechnoTypeClas
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_factory_td_type_last_build_house(
-    t: *const TechnoTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_factory_td_type_last_build_house(t: *const TechnoTypeClass) -> i32 {
     unsafe { (*t).LastBuildHouse as i32 }
 }
 

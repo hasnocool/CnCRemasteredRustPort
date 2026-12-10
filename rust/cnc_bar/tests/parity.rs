@@ -65,7 +65,12 @@ fn a_fresh_bar_draws_on_the_first_update_and_records_the_bookkeeping() {
     assert_eq!(record.LineCalls, 0, "no border when the color is zero");
     assert_eq!(record.FillCalls, 1, "zero fill, only the background");
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (10, 20, 50, 50)
     );
     assert_eq!(record.FillColor[0], 2);
@@ -78,7 +83,7 @@ fn a_fresh_bar_draws_on_the_first_update_and_records_the_bookkeeping() {
 fn the_one_tenth_step_is_the_shipped_threshold() {
     let _serial = serial();
     let mut bar = ProgressBar::new(0, 0, 100, 10, 1, 2, 0);
-    assert!(bar.update_raw(0));            // first draw sets LastDisplayCurrent
+    assert!(bar.update_raw(0)); // first draw sets LastDisplayCurrent
     reset_draw_record();
 
     assert!(!bar.update_raw(ONE_TENTH - 1));
@@ -116,19 +121,39 @@ fn the_outline_uses_the_uninset_coordinates() {
     let record = draw_record();
     assert_eq!(record.LineCalls, 4);
     assert_eq!(
-        (record.LineX1[0], record.LineY1[0], record.LineX2[0], record.LineY2[0]),
+        (
+            record.LineX1[0],
+            record.LineY1[0],
+            record.LineX2[0],
+            record.LineY2[0]
+        ),
         (10, 20, 110, 20)
     );
     assert_eq!(
-        (record.LineX1[1], record.LineY1[1], record.LineX2[1], record.LineY2[1]),
+        (
+            record.LineX1[1],
+            record.LineY1[1],
+            record.LineX2[1],
+            record.LineY2[1]
+        ),
         (10, 20, 10, 40)
     );
     assert_eq!(
-        (record.LineX1[2], record.LineY1[2], record.LineX2[2], record.LineY2[2]),
+        (
+            record.LineX1[2],
+            record.LineY1[2],
+            record.LineX2[2],
+            record.LineY2[2]
+        ),
         (10, 40, 10, 40)
     );
     assert_eq!(
-        (record.LineX1[3], record.LineY1[3], record.LineX2[3], record.LineY2[3]),
+        (
+            record.LineX1[3],
+            record.LineY1[3],
+            record.LineX2[3],
+            record.LineY2[3]
+        ),
         (110, 20, 110, 40)
     );
     for i in 0..4 {
@@ -138,7 +163,12 @@ fn the_outline_uses_the_uninset_coordinates() {
     // The working rectangle is inset by one pixel on every side.
     assert_eq!(record.FillCalls, 1);
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (11, 21, 109, 39)
     );
     assert_eq!(record.FillColor[0], 2);
@@ -154,12 +184,22 @@ fn a_half_full_horizontal_bar_splits_at_the_rounded_pixel() {
     let record = draw_record();
     assert_eq!(record.FillCalls, 2);
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (10, 20, 60, 30)
     );
     assert_eq!(record.FillColor[0], 5);
     assert_eq!(
-        (record.FillX1[1], record.FillY1[1], record.FillX2[1], record.FillY2[1]),
+        (
+            record.FillX1[1],
+            record.FillY1[1],
+            record.FillX2[1],
+            record.FillY2[1]
+        ),
         (60, 20, 110, 30)
     );
     assert_eq!(record.FillColor[1], 6);
@@ -175,13 +215,23 @@ fn a_half_full_vertical_bar_fills_from_the_bottom() {
     let record = draw_record();
     assert_eq!(record.FillCalls, 2);
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (10, 70, 110, 120)
     );
     assert_eq!(record.FillColor[0], 5);
     // The background's vertical end is `y + fill - 1`, the shipped quirk.
     assert_eq!(
-        (record.FillX1[1], record.FillY1[1], record.FillX2[1], record.FillY2[1]),
+        (
+            record.FillX1[1],
+            record.FillY1[1],
+            record.FillX2[1],
+            record.FillY2[1]
+        ),
         (10, 20, 110, 69)
     );
     assert_eq!(record.FillColor[1], 6);
@@ -224,7 +274,12 @@ fn the_background_test_uses_the_width_even_when_vertical() {
     let record = draw_record();
     assert_eq!(record.FillCalls, 1);
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (10, 70, 20, 120)
     );
     assert_eq!(record.FillColor[0], 5);

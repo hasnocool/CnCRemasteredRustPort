@@ -102,19 +102,13 @@ pub fn draw_it(type_: i32, x: i32, y: i32, data: i32) {
 /// `OverlayTypeClass::Create_And_Place` (`ODATA.CPP:770-778`).
 pub fn create_and_place(type_: i32, cell: i16) -> bool {
     ensure_init();
-    unsafe {
-        OverlayTypeClass::Create_And_Place(as_reference(type_), cell,
-                                           HousesType_HOUSE_NONE)
-    }
+    unsafe { OverlayTypeClass::Create_And_Place(as_reference(type_), cell, HousesType_HOUSE_NONE) }
 }
 
 /// `OverlayTypeClass::Create_One_Of` (`ODATA.CPP:790-794`).
 pub fn create_one_of(type_: i32) -> *mut ObjectClass {
     ensure_init();
-    unsafe {
-        OverlayTypeClass::Create_One_Of(as_reference(type_),
-                                        std::ptr::null_mut())
-    }
+    unsafe { OverlayTypeClass::Create_One_Of(as_reference(type_), std::ptr::null_mut()) }
 }
 
 /// `OverlayTypeClass::Coord_Fixup` (`ODATA.CPP:944-948`).
@@ -252,8 +246,7 @@ pub unsafe extern "C" fn cnc_odata_from_name(name: *const c_char) -> i32 {
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_odata_as_reference(type_: i32)
-    -> *mut OverlayTypeClass {
+pub unsafe extern "C" fn cnc_odata_as_reference(type_: i32) -> *mut OverlayTypeClass {
     ensure_init();
     OverlayTypeClass::As_Reference(type_ as OverlayType)
 }
@@ -284,16 +277,14 @@ pub unsafe extern "C" fn cnc_odata_one_time() {
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_odata_create_and_place(type_: i32, cell: i32)
-    -> i32 {
+pub unsafe extern "C" fn cnc_odata_create_and_place(type_: i32, cell: i32) -> i32 {
     i32::from(create_and_place(type_, cell as i16))
 }
 
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_odata_create_one_of(type_: i32)
-    -> *mut ObjectClass {
+pub unsafe extern "C" fn cnc_odata_create_one_of(type_: i32) -> *mut ObjectClass {
     create_one_of(type_)
 }
 
@@ -307,16 +298,14 @@ pub unsafe extern "C" fn cnc_odata_occupy_list(type_: i32) -> *const i16 {
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_odata_radar_icon(type_: i32, data: i32)
-    -> *mut u8 {
+pub unsafe extern "C" fn cnc_odata_radar_icon(type_: i32, data: i32) -> *mut u8 {
     radar_icon(type_, data)
 }
 
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_odata_draw_it(type_: i32, x: i32, y: i32,
-                                            data: i32) {
+pub unsafe extern "C" fn cnc_odata_draw_it(type_: i32, x: i32, y: i32, data: i32) {
     draw_it(type_, x, y, data)
 }
 

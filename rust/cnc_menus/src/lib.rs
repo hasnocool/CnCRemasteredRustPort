@@ -132,13 +132,7 @@ pub fn text_id(index: usize) -> i32 {
 }
 
 /// Call `Setup_Menu`. `text` is a C array of NUL pointers, as shipped.
-pub unsafe fn setup_menu(
-    menu: i32,
-    text: *mut *const c_char,
-    field: u64,
-    index: i32,
-    skip: i32,
-) {
+pub unsafe fn setup_menu(menu: i32, text: *mut *const c_char, field: u64, index: i32, skip: i32) {
     generated::cnc_menus_impl_setup_menu(menu, text, field, index, skip)
 }
 
@@ -181,14 +175,7 @@ pub unsafe fn coordinates_in_region(
 }
 
 /// `Flash_Line`, exposed for the direct tests.
-pub unsafe fn flash_line(
-    text: *const c_char,
-    x: i32,
-    y: i32,
-    nfgc: u32,
-    hfgc: u32,
-    bgc: u32,
-) {
+pub unsafe fn flash_line(text: *const c_char, x: i32, y: i32, nfgc: u32, hfgc: u32, bgc: u32) {
     generated::cnc_menus_impl_flash(text, x, y, nfgc, hfgc, bgc)
 }
 

@@ -102,9 +102,7 @@ impl Ini {
     pub fn new() -> Self {
         let mut raw: Box<generated::INIClass> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
-            generated::List_INIClass_INISection_::construct_list(
-                &raw mut raw.SectionList,
-            );
+            generated::List_INIClass_INISection_::construct_list(&raw mut raw.SectionList);
         }
         Self { raw }
     }
@@ -205,18 +203,42 @@ impl Ini {
     }
 
     /// `Get_String`, byte-exact: see `get_entry_bytes` for why this exists.
-    pub fn get_string_bytes(&self, section: &str, entry: &str, defvalue: &str, size: usize) -> Vec<u8> {
-        self.get_string_raw(section.as_bytes(), entry.as_bytes(), defvalue.as_bytes(), size)
+    pub fn get_string_bytes(
+        &self,
+        section: &str,
+        entry: &str,
+        defvalue: &str,
+        size: usize,
+    ) -> Vec<u8> {
+        self.get_string_raw(
+            section.as_bytes(),
+            entry.as_bytes(),
+            defvalue.as_bytes(),
+            size,
+        )
     }
 
     /// `Get_String` over raw bytes.
-    pub fn get_string_raw(&self, section: &[u8], entry: &[u8], defvalue: &[u8], size: usize) -> Vec<u8> {
+    pub fn get_string_raw(
+        &self,
+        section: &[u8],
+        entry: &[u8],
+        defvalue: &[u8],
+        size: usize,
+    ) -> Vec<u8> {
         let sec = nul_terminated(section);
         let ent = nul_terminated(entry);
         let def = nul_terminated(defvalue);
         let mut buffer = vec![0 as c_char; size.max(1) + 1];
         unsafe {
-            let _ = generated::INIClass::Get_String(&*self.raw, sec, ent, def, buffer.as_mut_ptr(), size as i32);
+            let _ = generated::INIClass::Get_String(
+                &*self.raw,
+                sec,
+                ent,
+                def,
+                buffer.as_mut_ptr(),
+                size as i32,
+            );
         }
         unsafe { read_c_bytes(buffer.as_ptr()) }
     }
@@ -272,7 +294,12 @@ impl Ini {
     pub fn get_text_block(&self, section: &str, buffer: &mut [c_char]) -> i32 {
         let sec = null_terminated(section);
         unsafe {
-            generated::INIClass::Get_TextBlock(&*self.raw, sec, buffer.as_mut_ptr(), buffer.len() as i32)
+            generated::INIClass::Get_TextBlock(
+                &*self.raw,
+                sec,
+                buffer.as_mut_ptr(),
+                buffer.len() as i32,
+            )
         }
     }
 
@@ -589,7 +616,10 @@ fn borrowed(text: *const c_char) -> Option<&'static str> {
         while *text.add(len) != 0 {
             len += 1;
         }
-        Some(std::str::from_utf8_unchecked(std::slice::from_raw_parts(text.cast::<u8>(), len)))
+        Some(std::str::from_utf8_unchecked(std::slice::from_raw_parts(
+            text.cast::<u8>(),
+            len,
+        )))
     }
 }
 
@@ -687,7 +717,10 @@ pub unsafe extern "C" fn cnc_ini_section_count(handle: *const IniHandle) -> i32 
 
 /// `INIClass::Entry_Count`; -1 when the section is absent, as the original does.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ini_entry_count(handle: *const IniHandle, section: *const c_char) -> i32 {
+pub unsafe extern "C" fn cnc_ini_entry_count(
+    handle: *const IniHandle,
+    section: *const c_char,
+) -> i32 {
     match (handle.as_ref(), borrowed(section)) {
         (Some(h), Some(section)) => h.ini.entry_count(section),
         _ => -1,
@@ -702,7 +735,9 @@ pub unsafe extern "C" fn cnc_ini_get_int(
     entry: *const c_char,
     defvalue: i32,
 ) -> i32 {
-    let Some(h) = handle.as_ref() else { return defvalue };
+    let Some(h) = handle.as_ref() else {
+        return defvalue;
+    };
     unsafe { read_int(&h.ini, section, entry, defvalue) }
 }
 
@@ -719,7 +754,8 @@ pub unsafe extern "C" fn cnc_ini_get_entry(
     let (Some(h), Some(section)) = (handle.as_ref(), borrowed(section)) else {
         return std::ptr::null();
     };
-    let ptr = unsafe { generated::INIClass::Get_Entry(&*h.ini.raw, section.as_ptr().cast(), index) };
+    let ptr =
+        unsafe { generated::INIClass::Get_Entry(&*h.ini.raw, section.as_ptr().cast(), index) };
     ptr as *const c_char
 }
 
@@ -751,9 +787,12 @@ pub unsafe extern "C" fn cnc_ini_get_string(
     buffer: *mut c_char,
     size: i32,
 ) -> i32 {
-    let (Some(h), Some(section), Some(entry), Some(defvalue)) =
-        (handle.as_ref(), borrowed(section), borrowed(entry), borrowed(defvalue))
-    else {
+    let (Some(h), Some(section), Some(entry), Some(defvalue)) = (
+        handle.as_ref(),
+        borrowed(section),
+        borrowed(entry),
+        borrowed(defvalue),
+    ) else {
         return 0;
     };
     if buffer.is_null() || size <= 0 {
@@ -794,13 +833,14 @@ pub unsafe extern "C" fn cnc_ini_get_bool(
 
 /// A source straw as an opaque handle.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ini_source_create(data: *const c_void, length: i32) -> *mut SourceStraw {
+pub unsafe extern "C" fn cnc_ini_source_create(
+    data: *const c_void,
+    length: i32,
+) -> *mut SourceStraw {
     let bytes = if data.is_null() || length <= 0 {
         Vec::new()
     } else {
-        unsafe {
-            std::slice::from_raw_parts(data.cast::<u8>(), length as usize).to_vec()
-        }
+        unsafe { std::slice::from_raw_parts(data.cast::<u8>(), length as usize).to_vec() }
     };
     Box::into_raw(Box::new(SourceStraw::new(bytes)))
 }

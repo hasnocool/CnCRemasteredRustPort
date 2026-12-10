@@ -99,10 +99,16 @@ fn write_only_writes_a_missing_file_and_never_touches_the_flag() {
     std::fs::write(existing, vec![0xAA; 16]).unwrap();
     unsafe { cnc_interpal_set_changed(1) };
     write_interpolation_palette(&cstr(existing));
-    assert!(interpolation_palette_changed(), "the write path never touches the flag");
+    assert!(
+        interpolation_palette_changed(),
+        "the write path never touches the flag"
+    );
     let bytes = std::fs::read(existing).unwrap();
     assert_eq!(16, bytes.len());
-    assert!(bytes.iter().all(|&b| b == 0xAA), "the existing file is untouched");
+    assert!(
+        bytes.iter().all(|&b| b == 0xAA),
+        "the existing file is untouched"
+    );
 
     // `:122-124` writes the whole `256*256` through the stub.
     let fresh = "/tmp/cnc_interpal_written.tbl";
@@ -111,18 +117,16 @@ fn write_only_writes_a_missing_file_and_never_touches_the_flag() {
         row[..].copy_from_slice(&[(i as u8); SIZE_OF_PALETTE]);
     }
     unsafe {
-        std::ptr::copy_nonoverlapping(
-            table.as_ptr().cast::<u8>(),
-            cnc_interpal_table(),
-            256 * 256,
-        );
+        std::ptr::copy_nonoverlapping(table.as_ptr().cast::<u8>(), cnc_interpal_table(), 256 * 256);
     }
     write_interpolation_palette(&cstr(fresh));
     let bytes = std::fs::read(fresh).unwrap();
     assert_eq!(256 * 256, bytes.len(), "the write is the whole table");
     for i in 0..SIZE_OF_PALETTE {
-        assert!(bytes[i * 256..(i + 1) * 256].iter().all(|&b| b == i as u8),
-                "row {i} is the table's row");
+        assert!(
+            bytes[i * 256..(i + 1) * 256].iter().all(|&b| b == i as u8),
+            "row {i} is the table's row"
+        );
     }
 }
 
@@ -147,8 +151,11 @@ fn create_table_runs_the_live_midpoint_matcher() {
     assert!(!interpolation_palette_changed());
     for i in 0..SIZE_OF_PALETTE {
         for j in 0..SIZE_OF_PALETTE {
-            assert_eq!(((i + j) >> 1) as u8, table()[i][j],
-                       "the matcher stores the midpoint entry at [{i}][{j}]");
+            assert_eq!(
+                ((i + j) >> 1) as u8,
+                table()[i][j],
+                "the matcher stores the midpoint entry at [{i}][{j}]"
+            );
         }
     }
 }
@@ -163,7 +170,7 @@ fn increase_palette_luminance_is_the_shipped_channel_arithmetic() {
     let mut palette = [0u8; PALETTE_BYTES];
     palette[0] = 200; // red   entry 0
     palette[1] = 100; // green entry 0
-    palette[2] = 50;  // blue  entry 0
+    palette[2] = 50; // blue  entry 0
     increase_palette_luminance(&mut palette, 50, 50, 50, 255);
     assert_eq!(255, palette[0] as u32, "300 clamps at cap 255");
     assert_eq!(150, palette[1] as u32, "green 100 at +50% is 150");

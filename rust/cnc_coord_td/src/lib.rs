@@ -233,20 +233,22 @@ pub unsafe extern "C" fn cnc_coord_td_fixed_to_cardinal(base: u32, fixed: u32) -
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_td_coord_move(start: i64, facing: i32,
-                                                 distance: u32) -> i64 {
+pub unsafe extern "C" fn cnc_coord_td_coord_move(start: i64, facing: i32, distance: u32) -> i64 {
     coord_move(start as u32, facing as DirType, distance as u16) as i64
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_td_coord_scatter(c: i64, distance: u32,
-                                                    lock: i32) -> i64 {
+pub unsafe extern "C" fn cnc_coord_td_coord_scatter(c: i64, distance: u32, lock: i32) -> i64 {
     coord_scatter(c as u32, distance, lock != 0) as i64
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_td_move_point(x: *mut i16, y: *mut i16,
-                                                 facing: i32, distance: u32) {
+pub unsafe extern "C" fn cnc_coord_td_move_point(
+    x: *mut i16,
+    y: *mut i16,
+    facing: i32,
+    distance: u32,
+) {
     move_point(&mut *x, &mut *y, facing as DirType, distance as u16)
 }
 
@@ -254,8 +256,11 @@ pub unsafe extern "C" fn cnc_coord_td_move_point(x: *mut i16, y: *mut i16,
 /// static buffer with the terminator included, the same shape the shipped
 /// function answers with.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_coord_td_spillage_list(c: i64, maxsize: i32,
-                                                    count: *mut i32) -> *const i16 {
+pub unsafe extern "C" fn cnc_coord_td_spillage_list(
+    c: i64,
+    maxsize: i32,
+    count: *mut i32,
+) -> *const i16 {
     let p = Coord_Spillage_List_9(c as u32, maxsize);
     if p.is_null() {
         if !count.is_null() {

@@ -300,7 +300,13 @@ pub struct TextCall {
 
 impl Default for TextCall {
     fn default() -> Self {
-        Self { text: [0; 64], x: 0, y: 0, fore: 0, back: 0 }
+        Self {
+            text: [0; 64],
+            x: 0,
+            y: 0,
+            fore: 0,
+            back: 0,
+        }
     }
 }
 
@@ -378,23 +384,64 @@ impl Default for DialogRecord {
 }
 
 static mut RECORD: DialogRecord = DialogRecord {
-    Fill: [BoxCall { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }; 64],
+    Fill: [BoxCall {
+        x1: 0,
+        y1: 0,
+        x2: 0,
+        y2: 0,
+        color: 0,
+    }; 64],
     FillCalls: 0,
-    DrawRect: [BoxCall { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }; 64],
+    DrawRect: [BoxCall {
+        x1: 0,
+        y1: 0,
+        x2: 0,
+        y2: 0,
+        color: 0,
+    }; 64],
     DrawRectCalls: 0,
-    DrawLine: [BoxCall { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }; 64],
+    DrawLine: [BoxCall {
+        x1: 0,
+        y1: 0,
+        x2: 0,
+        y2: 0,
+        color: 0,
+    }; 64],
     DrawLineCalls: 0,
-    PutPixel: [BoxCall { x1: 0, y1: 0, x2: 0, y2: 0, color: 0 }; 64],
+    PutPixel: [BoxCall {
+        x1: 0,
+        y1: 0,
+        x2: 0,
+        y2: 0,
+        color: 0,
+    }; 64],
     PutPixelCalls: 0,
-    Print: [TextCall { text: [0; 64], x: 0, y: 0, fore: 0, back: 0 }; 32],
+    Print: [TextCall {
+        text: [0; 64],
+        x: 0,
+        y: 0,
+        fore: 0,
+        back: 0,
+    }; 32],
     PrintCalls: 0,
     LogicPageCalls: 0,
-    Hide: [HideCall { x1: 0, y1: 0, x2: 0, y2: 0 }; 16],
+    Hide: [HideCall {
+        x1: 0,
+        y1: 0,
+        x2: 0,
+        y2: 0,
+    }; 16],
     HideCalls: 0,
     ShowMouseCalls: 0,
     RetrieveName: [0; 64],
     RetrieveCalls: 0,
-    Texture: [TextureCall { shape_num: 0, x: 0, y: 0, w: 0, h: 0 }; 16],
+    Texture: [TextureCall {
+        shape_num: 0,
+        x: 0,
+        y: 0,
+        w: 0,
+        h: 0,
+    }; 16],
     TextureCalls: 0,
     SetFontCalls: 0,
     SetFontPaletteCalls: 0,
@@ -402,10 +449,14 @@ static mut RECORD: DialogRecord = DialogRecord {
 };
 
 static mut WINDOW_LIST: [[i32; 8]; 8] = [[0; 8]; 8];
-static mut SEEN_BUFF: generated::GraphicViewPortClass =
-    generated::GraphicViewPortClass { Width: 640, Height: 400 };
-static mut HID_PAGE: generated::GraphicViewPortClass =
-    generated::GraphicViewPortClass { Width: 640, Height: 400 };
+static mut SEEN_BUFF: generated::GraphicViewPortClass = generated::GraphicViewPortClass {
+    Width: 640,
+    Height: 400,
+};
+static mut HID_PAGE: generated::GraphicViewPortClass = generated::GraphicViewPortClass {
+    Width: 640,
+    Height: 400,
+};
 static mut LOGIC_PAGE: *mut generated::GraphicViewPortClass = std::ptr::null_mut();
 static mut IN_MAIN_LOOP: bool = false;
 static mut FONT_X_SPACING: i32 = 0;
@@ -471,7 +522,13 @@ pub(crate) fn rec_fill_rect(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
     unsafe {
         let index = RECORD.FillCalls;
         if index >= 0 && index < 64 {
-            RECORD.Fill[index as usize] = BoxCall { x1, y1, x2, y2, color };
+            RECORD.Fill[index as usize] = BoxCall {
+                x1,
+                y1,
+                x2,
+                y2,
+                color,
+            };
         }
         RECORD.FillCalls += 1;
     }
@@ -481,7 +538,13 @@ pub(crate) fn rec_draw_rect(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
     unsafe {
         let index = RECORD.DrawRectCalls;
         if index >= 0 && index < 64 {
-            RECORD.DrawRect[index as usize] = BoxCall { x1, y1, x2, y2, color };
+            RECORD.DrawRect[index as usize] = BoxCall {
+                x1,
+                y1,
+                x2,
+                y2,
+                color,
+            };
         }
         RECORD.DrawRectCalls += 1;
     }
@@ -491,7 +554,13 @@ pub(crate) fn rec_draw_line(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
     unsafe {
         let index = RECORD.DrawLineCalls;
         if index >= 0 && index < 64 {
-            RECORD.DrawLine[index as usize] = BoxCall { x1, y1, x2, y2, color };
+            RECORD.DrawLine[index as usize] = BoxCall {
+                x1,
+                y1,
+                x2,
+                y2,
+                color,
+            };
         }
         RECORD.DrawLineCalls += 1;
     }
@@ -501,7 +570,13 @@ pub(crate) fn rec_put_pixel(x: i32, y: i32, color: i32) {
     unsafe {
         let index = RECORD.PutPixelCalls;
         if index >= 0 && index < 64 {
-            RECORD.PutPixel[index as usize] = BoxCall { x1: x, y1: y, x2: 0, y2: 0, color };
+            RECORD.PutPixel[index as usize] = BoxCall {
+                x1: x,
+                y1: y,
+                x2: 0,
+                y2: 0,
+                color,
+            };
         }
         RECORD.PutPixelCalls += 1;
     }
@@ -511,7 +586,13 @@ pub(crate) fn rec_print(text: *const c_char, x: u32, y: u32, fore: i32, back: i3
     unsafe {
         let index = RECORD.PrintCalls;
         if index >= 0 && index < 32 {
-            let mut call = TextCall { text: [0; 64], x, y, fore, back };
+            let mut call = TextCall {
+                text: [0; 64],
+                x,
+                y,
+                fore,
+                back,
+            };
             copy_bytes(&mut call.text, text);
             RECORD.Print[index as usize] = call;
         }
@@ -548,11 +629,24 @@ pub(crate) fn rec_retrieve(name: *const c_char) {
     }
 }
 
-pub(crate) fn rec_texture_fill(_shape: *const c_void, shape_num: i32, x: i32, y: i32, w: i32, h: i32) {
+pub(crate) fn rec_texture_fill(
+    _shape: *const c_void,
+    shape_num: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+) {
     unsafe {
         let index = RECORD.TextureCalls;
         if index >= 0 && index < 16 {
-            RECORD.Texture[index as usize] = TextureCall { shape_num, x, y, w, h };
+            RECORD.Texture[index as usize] = TextureCall {
+                shape_num,
+                x,
+                y,
+                w,
+                h,
+            };
         }
         RECORD.TextureCalls += 1;
     }
@@ -689,7 +783,11 @@ pub unsafe extern "C" fn cnc_fancy_text_int_td(
     format: i32,
     value: i64,
 ) {
-    let args = if format != 0 { int_args(value) } else { empty_args() };
+    let args = if format != 0 {
+        int_args(value)
+    } else {
+        empty_args()
+    };
     generated::Fancy_Text_Print_55(text, x, y, fore, back, flag, args)
 }
 

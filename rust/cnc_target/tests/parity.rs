@@ -7,22 +7,18 @@
 // coordinate helpers `INLINE.H` and `COORD.CPP:69`.
 
 use cnc_target::{
-    as_aircraft, as_animation, as_building, as_bullet, as_cell, as_coord,
-    as_infantry, as_movement_coord, as_object, as_target_cell,
-    as_target_coord, as_team, as_teamtype, as_techno, as_trigger, as_unit,
-    as_vessel, build_target, cell_coord, cell_x, cell_y, coord_cell, coord_x,
-    coord_y, is_target_aircraft, is_target_animation, is_target_building,
-    is_target_bullet, is_target_cell, is_target_infantry, is_target_object,
-    is_target_team, is_target_teamtype, is_target_template, is_target_terrain,
-    is_target_trigger, is_target_triggertype, is_target_unit,
-    is_target_vessel, reset_pools, set_slot, slot, slot_counts, target_kind,
-    target_legal, target_value, xy_coord, RTTI_AIRCRAFT,
-    RTTI_AIRCRAFTTYPE, RTTI_ANIM,
-    RTTI_ANIMTYPE, RTTI_BUILDING, RTTI_BUILDINGTYPE, RTTI_BULLET,
-    RTTI_BULLETTYPE, RTTI_CELL, RTTI_COUNT, RTTI_INFANTRY, RTTI_INFANTRYTYPE,
-    RTTI_NONE, RTTI_OVERLAY, RTTI_OVERLAYTYPE, RTTI_SMUDGE, RTTI_SMUDGETYPE,
-    RTTI_TEAM, RTTI_TEAMTYPE, RTTI_TEMPLATE, RTTI_TERRAIN, RTTI_TERRAINTYPE,
-    RTTI_TRIGGER, RTTI_TRIGGERTYPE, RTTI_UNIT, RTTI_UNITTYPE, RTTI_VESSEL,
+    as_aircraft, as_animation, as_building, as_bullet, as_cell, as_coord, as_infantry,
+    as_movement_coord, as_object, as_target_cell, as_target_coord, as_team, as_teamtype, as_techno,
+    as_trigger, as_unit, as_vessel, build_target, cell_coord, cell_x, cell_y, coord_cell, coord_x,
+    coord_y, is_target_aircraft, is_target_animation, is_target_building, is_target_bullet,
+    is_target_cell, is_target_infantry, is_target_object, is_target_team, is_target_teamtype,
+    is_target_template, is_target_terrain, is_target_trigger, is_target_triggertype,
+    is_target_unit, is_target_vessel, reset_pools, set_slot, slot, slot_counts, target_kind,
+    target_legal, target_value, xy_coord, RTTI_AIRCRAFT, RTTI_AIRCRAFTTYPE, RTTI_ANIM,
+    RTTI_ANIMTYPE, RTTI_BUILDING, RTTI_BUILDINGTYPE, RTTI_BULLET, RTTI_BULLETTYPE, RTTI_CELL,
+    RTTI_COUNT, RTTI_INFANTRY, RTTI_INFANTRYTYPE, RTTI_NONE, RTTI_OVERLAY, RTTI_OVERLAYTYPE,
+    RTTI_SMUDGE, RTTI_SMUDGETYPE, RTTI_TEAM, RTTI_TEAMTYPE, RTTI_TEMPLATE, RTTI_TERRAIN,
+    RTTI_TERRAINTYPE, RTTI_TRIGGER, RTTI_TRIGGERTYPE, RTTI_UNIT, RTTI_UNITTYPE, RTTI_VESSEL,
     RTTI_VESSELTYPE, TARGET_EXPONENT, TARGET_MANTISSA, TARGET_NONE,
 };
 
@@ -128,7 +124,10 @@ fn the_cell_packers_round_trip() {
     // `As_Target(CELL)` shifts both cell components by four and sets the
     // centre bit, packing `(y << 12) | x` under `RTTI_CELL`.
     assert_eq!(as_target_cell(0), (RTTI_CELL as i32) << 24 | 0x8008);
-    assert_eq!(as_target_coord(0x0080_0080), (RTTI_CELL as i32) << 24 | 0x8008);
+    assert_eq!(
+        as_target_coord(0x0080_0080),
+        (RTTI_CELL as i32) << 24 | 0x8008
+    );
 
     assert_eq!(cell_x(0x123), 0x23);
     assert_eq!(cell_y(0x123), 2);
@@ -151,8 +150,14 @@ fn every_object_kind_resolves_through_its_own_pool() {
     // The free `As_Object` switch has eight arms; overlay and smudge
     // resolve only through `xTargetClass::As_Object` (tested below).
     let object_kinds = [
-        RTTI_UNIT, RTTI_INFANTRY, RTTI_BUILDING, RTTI_AIRCRAFT, RTTI_TERRAIN,
-        RTTI_BULLET, RTTI_ANIM, RTTI_VESSEL,
+        RTTI_UNIT,
+        RTTI_INFANTRY,
+        RTTI_BUILDING,
+        RTTI_AIRCRAFT,
+        RTTI_TERRAIN,
+        RTTI_BULLET,
+        RTTI_ANIM,
+        RTTI_VESSEL,
     ];
     unsafe {
         for kind in object_kinds {
@@ -264,10 +269,7 @@ fn the_team_and_trigger_type_pools_answer_without_a_filter() {
 fn the_constructors_pack_what_the_shipped_ones_pack() {
     let _serial = serial();
     unsafe {
-        assert_eq!(
-            cnc_target::cnc_target_ctor_bits(0x1CAB_CDEF),
-            0x1CAB_CDEF
-        );
+        assert_eq!(cnc_target::cnc_target_ctor_bits(0x1CAB_CDEF), 0x1CAB_CDEF);
         assert_eq!(
             cnc_target::cnc_target_ctor_rtti(RTTI_UNIT as i32, 0xABCDEF),
             0x1CAB_CDEF
@@ -348,10 +350,7 @@ fn the_xtarget_conversions_resolve_like_the_free_ones() {
             RTTI_OVERLAY as i32 * 1000 + 2
         );
         // Type-class resolution answers the reference tables.
-        assert_eq!(
-            cnc_target::cnc_target_xt_as_typeclass(unit),
-            29002
-        );
+        assert_eq!(cnc_target::cnc_target_xt_as_typeclass(unit), 29002);
         assert_eq!(
             cnc_target::cnc_target_xt_as_typeclass(build_target(RTTI_BULLETTYPE, 2)),
             8002

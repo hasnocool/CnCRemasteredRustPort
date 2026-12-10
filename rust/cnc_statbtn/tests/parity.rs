@@ -66,15 +66,21 @@ fn the_constructor_fits_minus_one_and_flags_a_fresh_button_for_redraw() {
     // `GadgetClass(x, y, w, h, FlagEnum(0))` and the member assignments.
     assert_eq!(button.x(), 10);
     assert_eq!(button.y(), 20);
-    assert_eq!(button.width(), 30, "`label` is five bytes at six pixels each");
+    assert_eq!(
+        button.width(),
+        30,
+        "`label` is five bytes at six pixels each"
+    );
     assert_eq!(button.height(), 12, "the constructor uses FontHeight alone");
     assert_eq!(button.flags(), 0, "FlagEnum(0)");
     assert_eq!(button.print_flags(), 0x0102);
     assert_eq!(button.string_bytes(), b"label");
 
     // The trap: `Set_Text(text, false)` called `Flag_To_Redraw`.
-    assert!(button.is_to_repaint(),
-            "Set_Text flags the gadget, so a fresh button is due");
+    assert!(
+        button.is_to_repaint(),
+        "Set_Text flags the gadget, so a fresh button is due"
+    );
     assert_eq!(rec().pixel_calls, 1, "the -1 width measured the text");
     assert_eq!(rec().pixel_width, 30);
 
@@ -110,7 +116,10 @@ fn explicit_dimensions_skip_the_fit_and_the_default_constructor_is_zeroed() {
     assert_eq!(button.width(), 0);
     assert_eq!(button.height(), 0);
     assert_eq!(button.flags(), 0);
-    assert!(!button.is_to_repaint(), "the default constructor never flags");
+    assert!(
+        !button.is_to_repaint(),
+        "the default constructor never flags"
+    );
     assert_eq!(button.print_flags(), 0x0002, "TPF_8POINT");
     assert!(button.string().is_null());
     assert!(button.background_is_null());
@@ -140,7 +149,11 @@ fn the_background_is_captured_once_and_restored_on_every_draw() {
 
     unsafe { reset_record() };
     assert!(button.draw_me(true));
-    assert_eq!(rec().to_buffer_calls, 0, "the second draw does not recapture");
+    assert_eq!(
+        rec().to_buffer_calls,
+        0,
+        "the second draw does not recapture"
+    );
     assert_eq!(rec().buffer_to_page_calls, 1, "but restores again");
     assert_eq!(rec().to_buffer_size, -1);
 }
@@ -209,8 +222,11 @@ fn set_text_duplicates_the_string_instead_of_repointing() {
     let mut owned = b"second\0".to_vec();
     button.set_text(owned.as_ptr() as *const c_char, false);
     owned[0] = b'X';
-    assert_eq!(button.string_bytes(), b"second",
-               "the button holds a copy, not the caller's buffer");
+    assert_eq!(
+        button.string_bytes(),
+        b"second",
+        "the button holds a copy, not the caller's buffer"
+    );
 }
 
 #[test]
@@ -226,8 +242,11 @@ fn draw_text_offsets_by_the_shipped_bits_and_gates_on_the_stored_string() {
     button.draw_text(arg.as_ptr() as *const c_char);
     assert_eq!(rec().fancy_calls, 1);
     assert_eq!(rec().fancy_x, 10);
-    assert_eq!(rec().fancy_text, arg.as_ptr() as *const c_char,
-               "the argument is printed, not the stored String");
+    assert_eq!(
+        rec().fancy_text,
+        arg.as_ptr() as *const c_char,
+        "the argument is printed, not the stored String"
+    );
 
     // Center and right stack; `Width/2` truncates.
     let mut button = make(&text, 0x0300, 10, 20, 41, 12);
@@ -259,7 +278,11 @@ fn another_page_skips_the_mouse_bracket_and_a_failed_lock_skips_the_restore() {
     assert_eq!(rec().hide_calls, 0, "another page does not hide the mouse");
     assert_eq!(rec().show_calls, 0);
     assert_eq!(rec().to_buffer_calls, 1, "the capture still happens");
-    assert_eq!(rec().buffer_to_page_calls, 1, "and the restore still happens");
+    assert_eq!(
+        rec().buffer_to_page_calls,
+        1,
+        "and the restore still happens"
+    );
 
     let mut fresh = make(&text, 0, 10, 20, 40, 15);
     unsafe { reset_record() };
@@ -267,6 +290,10 @@ fn another_page_skips_the_mouse_bracket_and_a_failed_lock_skips_the_restore() {
     fresh.draw_background();
     assert_eq!(rec().to_buffer_calls, 1, "the first call captures");
     assert_eq!(rec().lock_calls, 1);
-    assert_eq!(rec().buffer_to_page_calls, 0, "a failed lock skips the restore");
+    assert_eq!(
+        rec().buffer_to_page_calls,
+        0,
+        "a failed lock skips the restore"
+    );
     assert_eq!(rec().unlock_calls, 0);
 }

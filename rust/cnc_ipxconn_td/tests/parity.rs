@@ -66,9 +66,18 @@ fn a_null_address_is_the_broadcast_default() {
 #[test]
 fn a_configured_connection_copies_the_node() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     assert_eq!(configured(), 1);
     let node = [0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff];
     let conn = make(Some(addr([1, 2, 3, 4], node)));
@@ -82,14 +91,26 @@ fn a_configured_connection_copies_the_node() {
 #[test]
 fn a_logged_in_connection_uses_the_bridge() {
     let _g = fresh();
-    configure(0x4321, 5, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        5,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_local_target(0, [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]);
     let conn = make(Some(addr([1, 2, 3, 4], [7, 7, 7, 7, 7, 7])));
     assert_eq!(local_target_calls(), 1);
     assert_eq!(local_target_socket(), 0x4321);
-    assert_eq!(conn.immediate_address(), [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]);
+    assert_eq!(
+        conn.immediate_address(),
+        [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]
+    );
     assert_eq!(conn.immed_set(), 1);
 }
 
@@ -98,9 +119,18 @@ fn a_logged_in_connection_uses_the_bridge() {
 #[test]
 fn a_failed_bridge_lookup_falls_back_to_the_node() {
     let _g = fresh();
-    configure(0x4321, 5, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        5,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_local_target(1, [0u8; 6]);
     let node = [0x10, 0x20, 0x30, 0x40, 0x50, 0x60];
     let conn = make(Some(addr([1, 2, 3, 4], node)));
@@ -113,9 +143,18 @@ fn a_failed_bridge_lookup_falls_back_to_the_node() {
 #[test]
 fn a_broadcast_address_clears_the_immediate_address() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     let conn = make(None);
     assert_eq!(conn.immed_set(), 0);
     assert_eq!(conn.immediate_address(), [0u8; 6]);
@@ -126,9 +165,18 @@ fn a_broadcast_address_clears_the_immediate_address() {
 #[test]
 fn send_uses_the_immediate_address_when_set() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     let node = [1, 2, 3, 4, 5, 6];
     let mut conn = make(Some(addr([9, 8, 7, 6], node)));
     set_send_result(1);
@@ -151,9 +199,18 @@ fn send_uses_the_immediate_address_when_set() {
 #[test]
 fn send_to_uses_the_node_for_a_logged_out_connection() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     let node = [0xa0, 0xa1, 0xa2, 0xa3, 0xa4, 0xa5];
     let mut conn = make(Some(addr([9, 8, 7, 6], node)));
     // `Immed_Set` is 1 after the pre-compute, so drive the other branch with a
@@ -208,9 +265,18 @@ fn broadcast_answers_with_ipx() {
 #[test]
 fn start_listening_opens_then_listens() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_open_socket_results(0, 0);
     set_start_listening_result(1);
     assert_eq!(start_listening(), 1);
@@ -227,9 +293,18 @@ fn start_listening_opens_then_listens() {
 #[test]
 fn start_listening_fails_when_the_socket_does_not_open() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_open_socket_results(IPXERR_SOCKET_ERROR, IPXERR_SOCKET_ERROR);
     assert_eq!(start_listening(), 0);
     assert_eq!(open_socket_calls(), 2);
@@ -243,9 +318,18 @@ fn start_listening_fails_when_the_socket_does_not_open() {
 #[test]
 fn the_only_socket_error_fails_the_open() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_open_socket_results(7, 7);
     set_start_listening_result(1);
     assert_eq!(start_listening(), 1);
@@ -260,9 +344,18 @@ fn the_only_socket_error_fails_the_open() {
 #[test]
 fn the_socket_error_is_retried_once() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_open_socket_results(IPXERR_SOCKET_ERROR, 0);
     set_start_listening_result(1);
     assert_eq!(start_listening(), 1);
@@ -275,9 +368,18 @@ fn the_socket_error_is_retried_once() {
 #[test]
 fn a_failed_listen_leaves_the_socket_open() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_open_socket_results(0, 0);
     set_start_listening_result(0);
     assert_eq!(start_listening(), 0);
@@ -291,9 +393,18 @@ fn a_failed_listen_leaves_the_socket_open() {
 #[test]
 fn stop_listening_shuts_ipx_down() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     assert_eq!(stop_listening(), 0);
     assert_eq!(shut_down_calls(), 0);
 
@@ -311,9 +422,18 @@ fn stop_listening_shuts_ipx_down() {
 #[test]
 fn a_connected_stop_does_not_touch_ipx() {
     let _g = fresh();
-    configure(0x4321, 0, std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0, 64);
+    configure(
+        0x4321,
+        0,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0,
+        64,
+    );
     set_open_socket_results(0, 0);
     set_start_listening_result(1);
     assert_eq!(start_listening(), 1);
@@ -328,9 +448,18 @@ fn a_connected_stop_does_not_touch_ipx() {
 fn configure_stores_the_shared_state() {
     let _g = fresh();
     let mut ecb = ECB::default();
-    configure(0x0abc, 3, &mut ecb, std::ptr::null_mut(),
-              std::ptr::null_mut(), std::ptr::null_mut(), std::ptr::null_mut(),
-              std::ptr::null_mut(), 0x1234, 512);
+    configure(
+        0x0abc,
+        3,
+        &mut ecb,
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        std::ptr::null_mut(),
+        0x1234,
+        512,
+    );
     assert_eq!(configured(), 1);
     assert_eq!(socket(), 0x0abc);
     assert_eq!(connection_num(), 3);

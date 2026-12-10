@@ -38,14 +38,8 @@ pub fn ipx_initialise() -> bool {
 }
 
 /// `IPX_Get_Outstanding_Buffer95`.
-pub fn ipx_get_outstanding_buffer95(
-    _buffer: &mut [u8],
-) -> bool {
-    unsafe {
-        generated::IPX_Get_Outstanding_Buffer95_1(
-            _buffer.as_mut_ptr(),
-        ) != 0
-    }
+pub fn ipx_get_outstanding_buffer95(_buffer: &mut [u8]) -> bool {
+    unsafe { generated::IPX_Get_Outstanding_Buffer95_1(_buffer.as_mut_ptr()) != 0 }
 }
 
 /// `IPX_Shut_Down95`.
@@ -54,13 +48,7 @@ pub fn ipx_shut_down95() {
 }
 
 /// `IPX_Send_Packet95`.
-pub fn ipx_send_packet95(
-    _a: *mut u8,
-    _b: *mut u8,
-    _c: i32,
-    _d: *mut u8,
-    _e: *mut u8,
-) -> i32 {
+pub fn ipx_send_packet95(_a: *mut u8, _b: *mut u8, _c: i32, _d: *mut u8, _e: *mut u8) -> i32 {
     unsafe { generated::IPX_Send_Packet95_3(_a, _b, _c, _d, _e) }
 }
 
@@ -90,12 +78,7 @@ pub fn ipx_get_connection_number95() -> i32 {
 }
 
 /// `IPX_Get_Local_Target95`.
-pub fn ipx_get_local_target95(
-    _a: *mut u8,
-    _b: *mut u8,
-    _c: u16,
-    _d: *mut u8,
-) -> i32 {
+pub fn ipx_get_local_target95(_a: *mut u8, _b: *mut u8, _c: u16, _d: *mut u8) -> i32 {
     unsafe { generated::IPX_Get_Local_Target95_9(_a, _b, _c, _d) }
 }
 
@@ -227,10 +210,7 @@ pub unsafe extern "C" fn cnc_ipx95_get_connection_number() -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipx95_broadcast_packet(
-    buf: *mut u8,
-    buflen: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_ipx95_broadcast_packet(buf: *mut u8, buflen: i32) -> i32 {
     generated::IPX_Broadcast_Packet_13(buf, buflen)
 }
 

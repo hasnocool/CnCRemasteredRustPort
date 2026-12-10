@@ -71,7 +71,7 @@ mod generated {
     include!("generated.rs");
 }
 
-pub use generated::{TcpipManagerClass, CNC_TCPIP_Record, WSAData};
+pub use generated::{CNC_TCPIP_Record, TcpipManagerClass, WSAData};
 
 use std::ffi::{c_char, c_void};
 
@@ -160,15 +160,7 @@ pub fn add_client(value: *mut TcpipManagerClass) -> i32 {
 
 /// `TcpipManagerClass::Message_Handler` (`TCPIP.CPP:505-698`).
 pub fn message_handler(value: *mut TcpipManagerClass, message: u32, lparam: i32) {
-    unsafe {
-        TcpipManagerClass::Message_Handler(
-            value,
-            std::ptr::null_mut(),
-            message,
-            0,
-            lparam,
-        )
-    }
+    unsafe { TcpipManagerClass::Message_Handler(value, std::ptr::null_mut(), message, 0, lparam) }
 }
 
 /// `TcpipManagerClass::Copy_To_In_Buffer` (`TCPIP.CPP:716-724`).
@@ -500,10 +492,7 @@ pub unsafe extern "C" fn cnc_tcpip_message_handler(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tcpip_copy_to_in_buffer(
-    value: *mut TcpipManagerClass,
-    bytes: i32,
-) {
+pub unsafe extern "C" fn cnc_tcpip_copy_to_in_buffer(value: *mut TcpipManagerClass, bytes: i32) {
     copy_to_in_buffer(value, bytes)
 }
 
@@ -521,18 +510,12 @@ pub unsafe extern "C" fn cnc_tcpip_close_socket(value: *mut TcpipManagerClass, s
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tcpip_set_protocol_udp(
-    value: *mut TcpipManagerClass,
-    state: i32,
-) {
+pub unsafe extern "C" fn cnc_tcpip_set_protocol_udp(value: *mut TcpipManagerClass, state: i32) {
     set_protocol_udp(value, state)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tcpip_clear_socket_error(
-    value: *mut TcpipManagerClass,
-    sock: u32,
-) {
+pub unsafe extern "C" fn cnc_tcpip_clear_socket_error(value: *mut TcpipManagerClass, sock: u32) {
     clear_socket_error(value, sock)
 }
 
@@ -542,9 +525,7 @@ pub unsafe extern "C" fn cnc_tcpip_get_connected(value: *mut TcpipManagerClass) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tcpip_get_connection_status(
-    value: *mut TcpipManagerClass,
-) -> u32 {
+pub unsafe extern "C" fn cnc_tcpip_get_connection_status(value: *mut TcpipManagerClass) -> u32 {
     get_connection_status(value)
 }
 

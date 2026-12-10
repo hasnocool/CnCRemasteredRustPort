@@ -23,8 +23,7 @@ use cnc_txtlabel::*;
 use std::ffi::c_char;
 use std::ffi::CString;
 
-fn label(text: &CString, x: i32, y: i32, color: *mut RemapControlType,
-         style: u16) -> TextLabel {
+fn label(text: &CString, x: i32, y: i32, color: *mut RemapControlType, style: u16) -> TextLabel {
     TextLabel::new(text.as_ptr() as *mut _, x, y, color, style)
 }
 
@@ -41,13 +40,30 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
     SERIAL.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-fn call(kind: i32) -> (i32, u32, u32, *mut RemapControlType, u32, u16, i32,
-                       *const c_char) {
+fn call(
+    kind: i32,
+) -> (
+    i32,
+    u32,
+    u32,
+    *mut RemapControlType,
+    u32,
+    u16,
+    i32,
+    *const c_char,
+) {
     unsafe {
         assert_eq!(CNC_TXT_CALL_KIND, kind, "the renderer chosen");
-        (CNC_TXT_CALL_KIND, CNC_TXT_CALL_X, CNC_TXT_CALL_Y, CNC_TXT_CALL_FORE,
-         CNC_TXT_CALL_BACK, CNC_TXT_CALL_FLAG, CNC_TXT_CALL_WIDTH,
-         CNC_TXT_CALL_TEXT)
+        (
+            CNC_TXT_CALL_KIND,
+            CNC_TXT_CALL_X,
+            CNC_TXT_CALL_Y,
+            CNC_TXT_CALL_FORE,
+            CNC_TXT_CALL_BACK,
+            CNC_TXT_CALL_FLAG,
+            CNC_TXT_CALL_WIDTH,
+            CNC_TXT_CALL_TEXT,
+        )
     }
 }
 
@@ -68,7 +84,10 @@ fn the_constructor_is_the_shipped_one_pixel_gadget_and_five_members() {
     assert_eq!(l.user_data1(), 0, "UserData1 = 0");
     assert_eq!(l.user_data2(), 0, "UserData2 = 0");
     assert_eq!(l.pix_width(), -1, "PixWidth = -1");
-    assert!(!l.is_to_repaint(), "the base constructor clears IsToRepaint");
+    assert!(
+        !l.is_to_repaint(),
+        "the base constructor clears IsToRepaint"
+    );
 }
 
 /// The flattened base's field widths are the shipped ones. `UserData1` and
@@ -78,24 +97,38 @@ fn the_constructor_is_the_shipped_one_pixel_gadget_and_five_members() {
 fn the_flattened_base_widths_are_the_shipped_ones() {
     let _serial = serial();
     use std::mem::{offset_of, size_of};
-    assert_eq!(size_of::<RemapControlType>(), 282,
-               "DEFINES.H:3498's byte-only struct");
-    assert_eq!(size_of::<TextLabelClass>(), 72,
-               "the flattened #[repr(C)] layout, base first");
+    assert_eq!(
+        size_of::<RemapControlType>(),
+        282,
+        "DEFINES.H:3498's byte-only struct"
+    );
+    assert_eq!(
+        size_of::<TextLabelClass>(),
+        72,
+        "the flattened #[repr(C)] layout, base first"
+    );
     assert_eq!(offset_of!(TextLabelClass, X), 0);
     assert_eq!(offset_of!(TextLabelClass, Y), 4);
     assert_eq!(offset_of!(TextLabelClass, Width), 8);
     assert_eq!(offset_of!(TextLabelClass, Height), 12);
     assert_eq!(offset_of!(TextLabelClass, Flags), 16);
-    assert_eq!(offset_of!(TextLabelClass, UserData1), 32,
-               "unsigned long, pinned to 32 bits");
-    assert_eq!(offset_of!(TextLabelClass, UserData2), 36,
-               "unsigned long, pinned to 32 bits");
-    assert_eq!(offset_of!(TextLabelClass, Style), 40,
-               "TextPrintType, unsigned short");
+    assert_eq!(
+        offset_of!(TextLabelClass, UserData1),
+        32,
+        "unsigned long, pinned to 32 bits"
+    );
+    assert_eq!(
+        offset_of!(TextLabelClass, UserData2),
+        36,
+        "unsigned long, pinned to 32 bits"
+    );
+    assert_eq!(
+        offset_of!(TextLabelClass, Style),
+        40,
+        "TextPrintType, unsigned short"
+    );
     assert_eq!(offset_of!(TextLabelClass, Text), 48);
-    assert_eq!(offset_of!(TextLabelClass, Color), 56,
-               "RemapControlType *");
+    assert_eq!(offset_of!(TextLabelClass, Color), 56, "RemapControlType *");
     assert_eq!(offset_of!(TextLabelClass, PixWidth), 64);
 }
 
@@ -124,12 +157,20 @@ fn a_forced_draw_takes_the_unclipped_renderer() {
     reset();
     assert!(l.draw_me(true));
     let (kind, x, y, fore, back, flag, width, printed) = call(1);
-    assert_eq!((kind, x, y, back, flag, width),
-               (1, 11, 22, 0, 0x0100, 0),
-               "Simple_Text_Print(Text, X, Y, Color, TBLACK, Style)");
-    assert_eq!(fore, color, "the renderer receives the label's colour pointer");
-    assert_eq!(printed, l.text() as *const c_char,
-               "the text is the label's own pointer");
+    assert_eq!(
+        (kind, x, y, back, flag, width),
+        (1, 11, 22, 0, 0x0100, 0),
+        "Simple_Text_Print(Text, X, Y, Color, TBLACK, Style)"
+    );
+    assert_eq!(
+        fore, color,
+        "the renderer receives the label's colour pointer"
+    );
+    assert_eq!(
+        printed,
+        l.text() as *const c_char,
+        "the text is the label's own pointer"
+    );
 }
 
 /// Any `PixWidth` other than `-1` selects the clipping renderer, and the width
@@ -145,9 +186,11 @@ fn any_other_pix_width_takes_the_clipping_renderer() {
     reset();
     assert!(l.draw_me(true));
     let (_, x, y, fore, back, flag, width, printed) = call(2);
-    assert_eq!((x, y, back, flag, width),
-               (7, 9, 0, 0x0102, 120),
-               "Conquer_Clip_Text_Print(Text, X, Y, Color, TBLACK, Style, PixWidth)");
+    assert_eq!(
+        (x, y, back, flag, width),
+        (7, 9, 0, 0x0102, 120),
+        "Conquer_Clip_Text_Print(Text, X, Y, Color, TBLACK, Style, PixWidth)"
+    );
     assert_eq!(fore, color);
     assert_eq!(printed, l.text() as *const c_char);
 
@@ -173,7 +216,10 @@ fn the_redraw_flag_drives_an_unforced_draw_and_is_cleared() {
     l.set_to_repaint(true);
     assert!(l.is_to_repaint());
     reset();
-    assert!(l.draw_me(false), "a set flag lets the unforced draw through");
+    assert!(
+        l.draw_me(false),
+        "a set flag lets the unforced draw through"
+    );
     assert!(!l.is_to_repaint(), "and the satisfied gate clears it");
     let (kind, ..) = call(1);
     assert_eq!(kind, 1);
@@ -193,8 +239,10 @@ fn set_text_repoints_and_the_next_draw_uses_it() {
     reset();
     assert!(l.draw_me(true));
     unsafe {
-        assert_eq!(CNC_TXT_CALL_TEXT,
-                   second.as_ptr() as *const c_char,
-                   "the renderer receives the replacement");
+        assert_eq!(
+            CNC_TXT_CALL_TEXT,
+            second.as_ptr() as *const c_char,
+            "the renderer receives the replacement"
+        );
     }
 }

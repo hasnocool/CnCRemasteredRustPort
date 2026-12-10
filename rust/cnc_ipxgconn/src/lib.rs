@@ -291,7 +291,11 @@ pub fn winsock_write_len() -> i32 {
 pub fn winsock_write_byte(index: i32) -> u8 {
     let buf = unsafe { WINSOCK_WRITE_BUF };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// Arm the two `IPX_Open_Socket` answers.
@@ -355,28 +359,44 @@ pub fn send_len() -> i32 {
 pub fn send_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_BUF };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of the last bridge address.
 pub fn send_dest_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_DEST };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of the last sent network number.
 pub fn send_net_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_NET };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of the last sent node address.
 pub fn send_node_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_NODE };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// Arm `IPX_Broadcast_Packet95`'s answer.
@@ -398,7 +418,11 @@ pub fn broadcast_len() -> i32 {
 pub fn broadcast_byte(index: i32) -> u8 {
     let buf = unsafe { BROADCAST_BUF };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// Arm `IPX_Start_Listening95`'s answer.
@@ -505,13 +529,7 @@ impl GlobalConn {
     pub fn new(numsend: i32, numreceive: i32, maxlen: i32, product_id: u16) -> Self {
         let mut raw: IPXGlobalConnClass = unsafe { std::mem::zeroed() };
         unsafe {
-            IPXGlobalConnClass::construct(
-                &raw mut raw,
-                numsend,
-                numreceive,
-                maxlen,
-                product_id,
-            )
+            IPXGlobalConnClass::construct(&raw mut raw, numsend, numreceive, maxlen, product_id)
         };
         GlobalConn { raw }
     }
@@ -641,7 +659,11 @@ impl GlobalConn {
     pub fn send_entry_is_ack(&self, index: i32) -> i32 {
         unsafe {
             let entry = CommBufferClass::Get_Send(&raw mut (*self.raw.Queue), index);
-            if entry.is_null() { 0 } else { (*entry).IsACK }
+            if entry.is_null() {
+                0
+            } else {
+                (*entry).IsACK
+            }
         }
     }
 
@@ -649,7 +671,11 @@ impl GlobalConn {
     pub fn receive_entry_is_read(&self, index: i32) -> i32 {
         unsafe {
             let entry = CommBufferClass::Get_Receive(&raw mut (*self.raw.Queue), index);
-            if entry.is_null() { 0 } else { (*entry).IsRead }
+            if entry.is_null() {
+                0
+            } else {
+                (*entry).IsRead
+            }
         }
     }
 
@@ -657,17 +683,16 @@ impl GlobalConn {
     pub fn receive_entry_is_ack(&self, index: i32) -> i32 {
         unsafe {
             let entry = CommBufferClass::Get_Receive(&raw mut (*self.raw.Queue), index);
-            if entry.is_null() { 0 } else { (*entry).IsACK }
+            if entry.is_null() {
+                0
+            } else {
+                (*entry).IsACK
+            }
         }
     }
 
     /// `Send_Packet` (`IPXGCONN.CPP:118-167`).
-    pub fn send_packet(
-        &mut self,
-        buf: &mut [u8],
-        address: Option<&Address>,
-        ack_req: bool,
-    ) -> i32 {
+    pub fn send_packet(&mut self, buf: &mut [u8], address: Option<&Address>, ack_req: bool) -> i32 {
         let mut raw_address = match address {
             Some(a) => address_to_raw(a),
             None => unsafe { std::mem::zeroed() },
@@ -718,11 +743,7 @@ impl GlobalConn {
         if result == 0 {
             return None;
         }
-        Some((
-            length.max(0) as usize,
-            raw_to_address(&address),
-            product_id,
-        ))
+        Some((length.max(0) as usize, raw_to_address(&address), product_id))
     }
 
     /// The shipped protected `Send` (`IPXGCONN.CPP:402-448`), exposed for the
@@ -829,7 +850,9 @@ pub unsafe extern "C" fn cnc_ipxgconn_create(
     maxlen: i32,
     product_id: u16,
 ) -> *mut GlobalConn {
-    Box::into_raw(Box::new(GlobalConn::new(numsend, numreceive, maxlen, product_id)))
+    Box::into_raw(Box::new(GlobalConn::new(
+        numsend, numreceive, maxlen, product_id,
+    )))
 }
 
 /// # Safety
@@ -855,14 +878,17 @@ pub unsafe extern "C" fn cnc_ipxgconn_is_bridge(handle: *const GlobalConn) -> i3
 
 /// One byte of `BridgeNet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxgconn_bridge_net_byte(
-    handle: *const GlobalConn,
-    index: i32,
-) -> u8 {
-    let Some(conn) = handle.as_ref() else { return 0 };
+pub unsafe extern "C" fn cnc_ipxgconn_bridge_net_byte(handle: *const GlobalConn, index: i32) -> u8 {
+    let Some(conn) = handle.as_ref() else {
+        return 0;
+    };
     let bytes = conn.bridge_net();
     let i = index.max(0) as usize;
-    if i < bytes.len() { bytes[i] } else { 0 }
+    if i < bytes.len() {
+        bytes[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of `BridgeNode`.
@@ -871,10 +897,16 @@ pub unsafe extern "C" fn cnc_ipxgconn_bridge_node_byte(
     handle: *const GlobalConn,
     index: i32,
 ) -> u8 {
-    let Some(conn) = handle.as_ref() else { return 0 };
+    let Some(conn) = handle.as_ref() else {
+        return 0;
+    };
     let bytes = conn.bridge_node();
     let i = index.max(0) as usize;
-    if i < bytes.len() { bytes[i] } else { 0 }
+    if i < bytes.len() {
+        bytes[i]
+    } else {
+        0
+    }
 }
 
 /// `MagicNum`.
@@ -970,7 +1002,9 @@ pub unsafe extern "C" fn cnc_ipxgconn_receive_entry_is_read(
     handle: *const GlobalConn,
     index: i32,
 ) -> i32 {
-    handle.as_ref().map_or(0, |c| c.receive_entry_is_read(index))
+    handle
+        .as_ref()
+        .map_or(0, |c| c.receive_entry_is_read(index))
 }
 
 /// `IsACK` of the queued receive entry.
@@ -996,7 +1030,9 @@ pub unsafe extern "C" fn cnc_ipxgconn_send_packet_public(
     address_node: *const u8,
     ack_req: i32,
 ) -> i32 {
-    let Some(conn) = handle.as_mut() else { return 0 };
+    let Some(conn) = handle.as_mut() else {
+        return 0;
+    };
     let slice = unsafe { std::slice::from_raw_parts_mut(buf, length.max(0) as usize) };
     let address = if address_net.is_null() || address_node.is_null() {
         None
@@ -1022,7 +1058,9 @@ pub unsafe extern "C" fn cnc_ipxgconn_receive_packet(
     address_net: *const u8,
     address_node: *const u8,
 ) -> i32 {
-    let Some(conn) = handle.as_mut() else { return 0 };
+    let Some(conn) = handle.as_mut() else {
+        return 0;
+    };
     let slice = unsafe { std::slice::from_raw_parts_mut(buf, length.max(0) as usize) };
     let mut address = Address::default();
     copy_into(&mut address.network, address_net);
@@ -1045,7 +1083,9 @@ pub unsafe extern "C" fn cnc_ipxgconn_get_packet(
     out_node: *mut u8,
     out_product: *mut u16,
 ) -> i32 {
-    let Some(conn) = handle.as_mut() else { return 0 };
+    let Some(conn) = handle.as_mut() else {
+        return 0;
+    };
     let slice = unsafe { std::slice::from_raw_parts_mut(buf, length.max(0) as usize) };
     match conn.get_packet(slice) {
         Some((len, address, product)) => {
@@ -1076,7 +1116,9 @@ pub unsafe extern "C" fn cnc_ipxgconn_send(
     address_net: *const u8,
     address_node: *const u8,
 ) -> i32 {
-    let Some(conn) = handle.as_mut() else { return 0 };
+    let Some(conn) = handle.as_mut() else {
+        return 0;
+    };
     let slice = unsafe { std::slice::from_raw_parts_mut(buf, length.max(0) as usize) };
     let mut address = Address::default();
     copy_into(&mut address.network, address_net);
@@ -1086,9 +1128,7 @@ pub unsafe extern "C" fn cnc_ipxgconn_send(
 
 /// `Service_Receive_Queue`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxgconn_service_receive_queue(
-    handle: *mut GlobalConn,
-) -> i32 {
+pub unsafe extern "C" fn cnc_ipxgconn_service_receive_queue(handle: *mut GlobalConn) -> i32 {
     handle.as_mut().map_or(0, |c| c.service_receive_queue())
 }
 

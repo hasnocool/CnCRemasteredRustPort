@@ -19,8 +19,8 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 mod generated {
     use crate::fx::*;
@@ -40,7 +40,8 @@ impl fixed {
         if denominator == 0 {
             *Self::Data_Raw_mut(this) = 0;
         } else {
-            *Self::Data_Raw_mut(this) = (((numerator as i64) * 65536) / (denominator as i64)) as u32;
+            *Self::Data_Raw_mut(this) =
+                (((numerator as i64) * 65536) / (denominator as i64)) as u32;
         }
     }
     pub unsafe fn Data_Raw(this: *const Self) -> u32 {
@@ -297,11 +298,7 @@ impl FootClass {
         true
     }
     pub unsafe fn Assign_Destination(_this: *mut Self, _destination: u16) {}
-    pub unsafe fn Can_Enter_Cell(
-        _this: *const Self,
-        _cell: i16,
-        _facing: FacingType,
-    ) -> MoveType {
+    pub unsafe fn Can_Enter_Cell(_this: *const Self, _cell: i16, _facing: FacingType) -> MoveType {
         MoveType_MOVE_NO
     }
     pub unsafe fn Stun(_this: *mut Self) {}
@@ -336,11 +333,7 @@ impl FootClass {
     ) -> bool {
         false
     }
-    pub unsafe fn Active_Click_With_19(
-        _this: *mut Self,
-        _action: ActionType,
-        _cell: i16,
-    ) -> bool {
+    pub unsafe fn Active_Click_With_19(_this: *mut Self, _action: ActionType, _cell: i16) -> bool {
         false
     }
     pub unsafe fn Mission_Enter(_this: *mut Self) -> i32 {
@@ -473,7 +466,11 @@ impl HouseClass {
     pub unsafe fn Flag_Attach_2(_this: *mut Self, _cell: i16, _set_home: bool) -> bool {
         false
     }
-    pub unsafe fn Flag_Attach_3(_this: *mut Self, _object: *mut UnitClass, _set_home: bool) -> bool {
+    pub unsafe fn Flag_Attach_3(
+        _this: *mut Self,
+        _object: *mut UnitClass,
+        _set_home: bool,
+    ) -> bool {
         false
     }
     pub unsafe fn Flag_Remove(_this: *mut Self, _target: u16, _set_home: bool) -> bool {
@@ -736,11 +733,7 @@ pub unsafe fn Wide_Area_Damage_195(
     _warhead: WarheadType,
 ) {
 }
-pub unsafe fn Combat_Anim_206(
-    _damage: i32,
-    _warhead: WarheadType,
-    _land: LandType,
-) -> AnimType {
+pub unsafe fn Combat_Anim_206(_damage: i32, _warhead: WarheadType, _land: LandType) -> AnimType {
     AnimType_ANIM_NONE
 }
 pub unsafe fn Get_Image_Data_191() -> *mut std::ffi::c_void {
@@ -817,14 +810,13 @@ pub unsafe fn strtok_214(string: *mut c_char, delimiters: *const c_char) -> *mut
 
 pub mod fx {
     pub use super::{
-        As_Target_186, As_Target_198, As_Techno_107, CC_Draw_Shape_194, Combat_Anim_206,
-        Coord_Cell_105, Coord_Spillage_List_190, Dir_Facing_189, Facing_Dir_188,
+        rand_212, strtok_214, As_Target_186, As_Target_198, As_Techno_107, CC_Draw_Shape_194,
+        Combat_Anim_206, Coord_Cell_105, Coord_Spillage_List_190, Dir_Facing_189, Facing_Dir_188,
         Find_Or_Make_216, Get_Build_Frame_Height_193, Get_Image_Data_191,
         Is_Legacy_Render_Enabled_218, Logic_Switch_Player_Context_200,
-        Logic_Switch_Player_Context_203, On_Special_Weapon_Targetting_202,
-        Percent_Chance_187, Shake_The_Screen_196, Sound_Effect_199, Speak_204,
-        Target_Legal_185, Text_String_205, Unselect_All_201, Wide_Area_Damage_195, rand_212,
-        strtok_214,
+        Logic_Switch_Player_Context_203, On_Special_Weapon_Targetting_202, Percent_Chance_187,
+        Shake_The_Screen_196, Sound_Effect_199, Speak_204, Target_Legal_185, Text_String_205,
+        Unselect_All_201, Wide_Area_Damage_195,
     };
 }
 
@@ -843,7 +835,9 @@ pub struct Unit {
 
 impl Unit {
     pub unsafe fn new(type_: UnitType, house: HousesType) -> Unit {
-        let mut unit: Unit = Unit { raw: std::mem::zeroed() };
+        let mut unit: Unit = Unit {
+            raw: std::mem::zeroed(),
+        };
         static mut STUB_HOUSES: std::cell::LazyCell<[HouseClass; 20]> =
             std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
         if house >= 0 && house < 20 {
@@ -971,7 +965,12 @@ pub unsafe extern "C" fn cnc_unit_mission_hunt(unit: *mut Unit) -> i32 {
     (*unit).raw.Mission_Hunt()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_unit_tiberium_check(unit: *mut Unit, center: *mut i16, x: i32, y: i32) -> i32 {
+pub unsafe extern "C" fn cnc_unit_tiberium_check(
+    unit: *mut Unit,
+    center: *mut i16,
+    x: i32,
+    y: i32,
+) -> i32 {
     UnitClass::Tiberium_Check(&mut (*unit).raw, center, x, y)
 }
 #[no_mangle]

@@ -1,14 +1,15 @@
 use cnc_score_td::{
-    cnc_score_td_call_back_delay, cnc_score_td_free_score, cnc_score_td_infantry_man, cnc_score_td_multi_presentation,
-    cnc_score_td_new_score, cnc_score_td_presentation, cnc_score_td_push_key_at,
-    cnc_score_td_reset, cnc_score_td_score_field, cnc_score_td_set_build_level,
-    cnc_score_td_set_down, cnc_score_td_set_hall_available, cnc_score_td_set_hall_entry,
-    cnc_score_td_set_house_stats, cnc_score_td_set_jurassic, cnc_score_td_set_logic,
-    cnc_score_td_set_mplayer, cnc_score_td_set_mplayer_cur_game, cnc_score_td_set_player_house,
-    cnc_score_td_set_scenario, cnc_score_td_set_thingies, mplayer_score, record, snapshot_hall,
-    DoType_DO_GUN_DEATH, DoType_DO_WALK, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD,
-    HousesType_HOUSE_NEUTRAL, InfantryType_INFANTRY_C1, InfantryType_INFANTRY_E1,
-    InfantryType_INFANTRY_E5, OP_PLAY_SAMPLE, TXT_SCORE_TIME, TXT_SCORE_TIMEFORMAT1,
+    cnc_score_td_call_back_delay, cnc_score_td_free_score, cnc_score_td_infantry_man,
+    cnc_score_td_multi_presentation, cnc_score_td_new_score, cnc_score_td_presentation,
+    cnc_score_td_push_key_at, cnc_score_td_reset, cnc_score_td_score_field,
+    cnc_score_td_set_build_level, cnc_score_td_set_down, cnc_score_td_set_hall_available,
+    cnc_score_td_set_hall_entry, cnc_score_td_set_house_stats, cnc_score_td_set_jurassic,
+    cnc_score_td_set_logic, cnc_score_td_set_mplayer, cnc_score_td_set_mplayer_cur_game,
+    cnc_score_td_set_player_house, cnc_score_td_set_scenario, cnc_score_td_set_thingies,
+    mplayer_score, record, snapshot_hall, DoType_DO_GUN_DEATH, DoType_DO_WALK,
+    HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD, HousesType_HOUSE_NEUTRAL,
+    InfantryType_INFANTRY_C1, InfantryType_INFANTRY_E1, InfantryType_INFANTRY_E5, OP_PLAY_SAMPLE,
+    TXT_SCORE_TIME, TXT_SCORE_TIMEFORMAT1,
 };
 use std::ffi::c_char;
 

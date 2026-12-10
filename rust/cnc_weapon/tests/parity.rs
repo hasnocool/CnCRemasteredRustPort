@@ -14,24 +14,19 @@
 // (`HEAP.CPP:471-478`).
 
 use cnc_weapon::{
-    allowed_threats, armor_from_name, as_pointer, bullet_add, bullet_ptr,
-    bullets_reset, delete_weapon, destruct_weapon, heap_capacity, heap_count,
-    heap_id, heap_ptr, ini_destroy, ini_new, ini_put, init, is_wall_destroyer,
-    name, new_weapon, read_ini, size, snapshot, warhead_add, warhead_ptr,
-    warheads_reset, weapon_from_name, fixed, AnimType_ANIM_NONE,
-    ArmorType_ARMOR_ALUMINUM, ArmorType_ARMOR_COUNT, ArmorType_ARMOR_FIRST,
-    ArmorType_ARMOR_NONE, ArmorType_ARMOR_STEEL, ArmorType_ARMOR_WOOD,
-    BulletType_BULLET_CANNON, BulletType_BULLET_COUNT,
-    BulletType_BULLET_NUKE_DOWN, BulletType_BULLET_NONE,
-    MPHType_MPH_IMMOBILE, MPHType_MPH_LIGHT_SPEED, MPHType_MPH_MEDIUM,
-    ThreatType_THREAT_AIR, ThreatType_THREAT_BOATS,
-    ThreatType_THREAT_BUILDINGS, ThreatType_THREAT_INFANTRY,
-    ThreatType_THREAT_NORMAL, ThreatType_THREAT_VEHICLES,
-    VocType_VOC_ACKNOWL, VocType_VOC_NONE, WarheadType_WARHEAD_COUNT,
-    WarheadType_WARHEAD_HE, WarheadType_WARHEAD_NUKE,
-    WarheadType_WARHEAD_NONE, WarheadType_WARHEAD_SA, WeaponTypeClass,
-    WeaponType_WEAPON_ACK_ACK, WeaponType_WEAPON_COLT45, WeaponType_WEAPON_COUNT,
-    WeaponType_WEAPON_NONE, WeaponType_WEAPON_REDEYE, SNAPSHOT_LEN,
+    allowed_threats, armor_from_name, as_pointer, bullet_add, bullet_ptr, bullets_reset,
+    delete_weapon, destruct_weapon, fixed, heap_capacity, heap_count, heap_id, heap_ptr,
+    ini_destroy, ini_new, ini_put, init, is_wall_destroyer, name, new_weapon, read_ini, size,
+    snapshot, warhead_add, warhead_ptr, warheads_reset, weapon_from_name, AnimType_ANIM_NONE,
+    ArmorType_ARMOR_ALUMINUM, ArmorType_ARMOR_COUNT, ArmorType_ARMOR_FIRST, ArmorType_ARMOR_NONE,
+    ArmorType_ARMOR_STEEL, ArmorType_ARMOR_WOOD, BulletType_BULLET_CANNON, BulletType_BULLET_COUNT,
+    BulletType_BULLET_NONE, BulletType_BULLET_NUKE_DOWN, MPHType_MPH_IMMOBILE,
+    MPHType_MPH_LIGHT_SPEED, MPHType_MPH_MEDIUM, ThreatType_THREAT_AIR, ThreatType_THREAT_BOATS,
+    ThreatType_THREAT_BUILDINGS, ThreatType_THREAT_INFANTRY, ThreatType_THREAT_NORMAL,
+    ThreatType_THREAT_VEHICLES, VocType_VOC_ACKNOWL, VocType_VOC_NONE, WarheadType_WARHEAD_COUNT,
+    WarheadType_WARHEAD_HE, WarheadType_WARHEAD_NONE, WarheadType_WARHEAD_NUKE,
+    WarheadType_WARHEAD_SA, WeaponTypeClass, WeaponType_WEAPON_ACK_ACK, WeaponType_WEAPON_COLT45,
+    WeaponType_WEAPON_COUNT, WeaponType_WEAPON_NONE, WeaponType_WEAPON_REDEYE, SNAPSHOT_LEN,
 };
 
 // The heap and the foreign tables are process-global, so every test that
@@ -168,11 +163,7 @@ fn the_constructor_is_the_shipped_initialiser() {
     assert_eq!(values[13], AnimType_ANIM_NONE as i64, "Anim");
 
     unsafe {
-        assert_eq!(
-            std::ffi::CStr::from_ptr(name(weapon)),
-            c"COLT45",
-            "Name"
-        );
+        assert_eq!(std::ffi::CStr::from_ptr(name(weapon)), c"COLT45", "Name");
         delete_weapon(weapon);
     }
 }
@@ -291,19 +282,44 @@ fn read_ini_reads_every_shipped_key() {
     let weapon = fresh(c"COLT45");
     let ini = ini_new();
     unsafe {
-        ini_put(ini, c"COLT45".as_ptr(), c"Supress".as_ptr(), c"yes".as_ptr());
+        ini_put(
+            ini,
+            c"COLT45".as_ptr(),
+            c"Supress".as_ptr(),
+            c"yes".as_ptr(),
+        );
         ini_put(ini, c"COLT45".as_ptr(), c"Burst".as_ptr(), c"3".as_ptr());
         ini_put(ini, c"COLT45".as_ptr(), c"Damage".as_ptr(), c"7".as_ptr());
         ini_put(ini, c"COLT45".as_ptr(), c"Speed".as_ptr(), c"50".as_ptr());
         ini_put(ini, c"COLT45".as_ptr(), c"ROF".as_ptr(), c"9".as_ptr());
         ini_put(ini, c"COLT45".as_ptr(), c"Range".as_ptr(), c"1.5".as_ptr());
-        ini_put(ini, c"COLT45".as_ptr(), c"Report".as_ptr(), c"ACKNO".as_ptr());
-        ini_put(ini, c"COLT45".as_ptr(), c"Anim".as_ptr(), c"FBALL1".as_ptr());
+        ini_put(
+            ini,
+            c"COLT45".as_ptr(),
+            c"Report".as_ptr(),
+            c"ACKNO".as_ptr(),
+        );
+        ini_put(
+            ini,
+            c"COLT45".as_ptr(),
+            c"Anim".as_ptr(),
+            c"FBALL1".as_ptr(),
+        );
         ini_put(ini, c"COLT45".as_ptr(), c"Camera".as_ptr(), c"yes".as_ptr());
         ini_put(ini, c"COLT45".as_ptr(), c"Charges".as_ptr(), c"1".as_ptr());
-        ini_put(ini, c"COLT45".as_ptr(), c"TurboBoost".as_ptr(), c"yes".as_ptr());
+        ini_put(
+            ini,
+            c"COLT45".as_ptr(),
+            c"TurboBoost".as_ptr(),
+            c"yes".as_ptr(),
+        );
         ini_put(ini, c"COLT45".as_ptr(), c"Warhead".as_ptr(), c"HE".as_ptr());
-        ini_put(ini, c"COLT45".as_ptr(), c"Projectile".as_ptr(), c"CANNON".as_ptr());
+        ini_put(
+            ini,
+            c"COLT45".as_ptr(),
+            c"Projectile".as_ptr(),
+            c"CANNON".as_ptr(),
+        );
         assert!(read_ini(weapon, ini));
 
         let values = snapshot(weapon);

@@ -29,8 +29,8 @@ pub mod generated {
     include!("generated.rs");
 }
 
-pub use generated::*;
 use generated as g;
+pub use generated::*;
 
 pub const KIND_OBJECT: u32 = 0;
 pub const KIND_TECHNO: u32 = 1;
@@ -240,7 +240,12 @@ pub unsafe extern "C" fn cnc_ioobj_set_teamtype_count(ptr: *mut c_void, count: i
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ioobj_set_teamtype_member(ptr: *mut c_void, index: i32, class: *mut c_void, quantity: i32) {
+pub unsafe extern "C" fn cnc_ioobj_set_teamtype_member(
+    ptr: *mut c_void,
+    index: i32,
+    class: *mut c_void,
+    quantity: i32,
+) {
     if !ptr.is_null() && index >= 0 && index < 5 {
         let t = &mut (*(ptr as *mut g::TeamTypeClass)).Members[index as usize];
         t.Class = class as *mut g::TechnoTypeClass;
@@ -271,7 +276,12 @@ pub unsafe extern "C" fn cnc_ioobj_set_house_class(ptr: *mut c_void, class: *mut
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ioobj_set_house_fields(ptr: *mut c_void, remap: i32, actlike: i32, credits: i32) {
+pub unsafe extern "C" fn cnc_ioobj_set_house_fields(
+    ptr: *mut c_void,
+    remap: i32,
+    actlike: i32,
+    credits: i32,
+) {
     if !ptr.is_null() {
         let h = &mut *(ptr as *mut g::HouseClass);
         h.RemapColor = remap;
@@ -420,7 +430,12 @@ pub unsafe extern "C" fn cnc_ioobj_decode(kind: u32, ptr: *mut c_void) {
 // ---------------------------------------------------------------- snapshots
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ioobj_snapshot(kind: u32, ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ioobj_snapshot(
+    kind: u32,
+    ptr: *mut c_void,
+    out: *mut i64,
+    len: i32,
+) -> i32 {
     if ptr.is_null() {
         return 0;
     }
@@ -496,7 +511,11 @@ pub unsafe extern "C" fn cnc_ioobj_snapshot(kind: u32, ptr: *mut c_void, out: *m
         }
         KIND_HOUSE => {
             let p = &*(ptr as *const g::HouseClass);
-            let class_house = if p.Class.is_null() { -1 } else { (*p.Class).House as i64 };
+            let class_house = if p.Class.is_null() {
+                -1
+            } else {
+                (*p.Class).House as i64
+            };
             vec![
                 p.RemapColor as i64,
                 p.ActLike as i64,

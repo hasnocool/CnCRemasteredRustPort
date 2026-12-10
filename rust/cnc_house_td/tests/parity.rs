@@ -38,7 +38,10 @@ fn pinned_shipped_values() {
 
 fn ctor_defaults() {
     let h = new_house(HousesType_HOUSE_GOOD);
-    assert_eq!(unsafe { HouseClass::to_HousesType_6(&h.raw) }, HousesType_HOUSE_GOOD);
+    assert_eq!(
+        unsafe { HouseClass::to_HousesType_6(&h.raw) },
+        HousesType_HOUSE_GOOD
+    );
     assert_eq!(h.raw.Allies, 1 << HousesType_HOUSE_GOOD);
     assert_eq!(h.raw.Tiberium, 0);
     assert_eq!(h.raw.Credits, 0);
@@ -109,13 +112,22 @@ fn capacity_and_fractions() {
 
 fn allies_make_and_check() {
     let mut h = new_house(HousesType_HOUSE_GOOD);
-    assert_eq!(unsafe { HouseClass::Get_Allies(&h.raw) }, 1 << HousesType_HOUSE_GOOD);
+    assert_eq!(
+        unsafe { HouseClass::Get_Allies(&h.raw) },
+        1 << HousesType_HOUSE_GOOD
+    );
     assert!(!unsafe { HouseClass::Is_Ally_26(&h.raw, HousesType_HOUSE_BAD) });
     unsafe { HouseClass::Make_Ally_22(&mut h.raw, HousesType_HOUSE_BAD) };
-    assert_eq!(unsafe { HouseClass::Get_Allies(&h.raw) }, (1 << HousesType_HOUSE_GOOD) | (1 << HousesType_HOUSE_BAD));
+    assert_eq!(
+        unsafe { HouseClass::Get_Allies(&h.raw) },
+        (1 << HousesType_HOUSE_GOOD) | (1 << HousesType_HOUSE_BAD)
+    );
     assert!(unsafe { HouseClass::Is_Ally_26(&h.raw, HousesType_HOUSE_BAD) });
     unsafe { HouseClass::Make_Enemy_24(&mut h.raw, HousesType_HOUSE_BAD) };
-    assert_eq!(unsafe { HouseClass::Get_Allies(&h.raw) }, 1 << HousesType_HOUSE_GOOD);
+    assert_eq!(
+        unsafe { HouseClass::Get_Allies(&h.raw) },
+        1 << HousesType_HOUSE_GOOD
+    );
     assert!(!unsafe { HouseClass::Is_Ally_26(&h.raw, HousesType_HOUSE_BAD) });
 }
 
@@ -123,7 +135,16 @@ fn handicap_applies_rule_diff() {
     unsafe {
         cnc_house_td_set_game_to_play(0);
         cnc_house_td_set_rule_diff(
-            DiffType_DIFF_NORMAL as i32, 1.5, 0.5, 2.0, 0.25, 3.0, 0.75, 1.25, 42.0, 7.0,
+            DiffType_DIFF_NORMAL as i32,
+            1.5,
+            0.5,
+            2.0,
+            0.25,
+            3.0,
+            0.75,
+            1.25,
+            42.0,
+            7.0,
         );
     }
     let mut h = new_house(HousesType_HOUSE_GOOD);
@@ -174,9 +195,15 @@ fn production_factory_gates() {
     unsafe {
         *HouseClass::Factory_Counter(&mut h.raw, RTTIType_RTTI_UNIT) = 3;
     }
-    assert_eq!(unsafe { HouseClass::Factory_Count(&h.raw, RTTIType_RTTI_UNIT) }, 3);
+    assert_eq!(
+        unsafe { HouseClass::Factory_Count(&h.raw, RTTIType_RTTI_UNIT) },
+        3
+    );
     // Factory_Counter reads the *Factories counts (0 from the ctor).
-    assert_eq!(unsafe { HouseClass::Factory_Count(&h.raw, RTTIType_RTTI_BUILDING) }, 0);
+    assert_eq!(
+        unsafe { HouseClass::Factory_Count(&h.raw, RTTIType_RTTI_BUILDING) },
+        0
+    );
 }
 
 fn quantities_and_tracking() {
@@ -206,7 +233,15 @@ fn quantities_and_tracking() {
 fn can_build_and_read_ini() {
     // One sequential pass over the shared globals (Rule/BuildLevel/Houses).
     unsafe {
-        cnc_house_td_set_building_type(StructType_STRUCT_REFINERY as i32, 1, 2000, 0, 1, 0, 1 << HousesType_HOUSE_GOOD);
+        cnc_house_td_set_building_type(
+            StructType_STRUCT_REFINERY as i32,
+            1,
+            2000,
+            0,
+            1,
+            0,
+            1 << HousesType_HOUSE_GOOD,
+        );
         let table = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_71);
         table[StructType_STRUCT_REFINERY as usize].Ownable = 1 << HousesType_HOUSE_GOOD;
         cnc_house_td_set_build_level(5);
@@ -226,7 +261,11 @@ fn can_build_and_read_ini() {
     let mut human = new_house(HousesType_HOUSE_GOOD);
     human.raw.IsHuman = 1;
     assert!(!unsafe {
-        HouseClass::Can_Build_32(&human.raw, StructType_STRUCT_REFINERY, HousesType_HOUSE_GOOD)
+        HouseClass::Can_Build_32(
+            &human.raw,
+            StructType_STRUCT_REFINERY,
+            HousesType_HOUSE_GOOD,
+        )
     });
     unsafe {
         let table = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_71);

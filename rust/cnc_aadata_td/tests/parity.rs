@@ -11,14 +11,25 @@ fn counts_and_names() {
     let names = ["TRAN", "A10", "HELI", "C17", "ORCA"];
     for (i, n) in names.iter().enumerate() {
         let p = unsafe { as_reference(i as AircraftType) };
-        let ini = unsafe { std::ffi::CStr::from_ptr((*p).IniName.as_ptr()) }.to_str().unwrap();
+        let ini = unsafe { std::ffi::CStr::from_ptr((*p).IniName.as_ptr()) }
+            .to_str()
+            .unwrap();
         assert_eq!(ini, *n);
     }
 }
 #[test]
 fn from_name_cases() {
     init();
-    for (s, want) in [("TRAN", 0), ("A10", 1), ("HELI", 2), ("C17", 3), ("ORCA", 4), ("tran", 0), ("XXXX", -1), ("", -1)] {
+    for (s, want) in [
+        ("TRAN", 0),
+        ("A10", 1),
+        ("HELI", 2),
+        ("C17", 3),
+        ("ORCA", 4),
+        ("tran", 0),
+        ("XXXX", -1),
+        ("", -1),
+    ] {
         let c = CString::new(s).unwrap();
         assert_eq!(from_name(c.as_ptr()) as i32, want, "{s}");
     }

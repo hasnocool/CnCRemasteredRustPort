@@ -146,9 +146,7 @@ impl Udp {
     }
 
     pub fn broadcast_byte(&self, index: i32, offset: i32) -> u8 {
-        unsafe {
-            generated::UDPInterfaceClass::stub_broadcast_byte(self.raw, index, offset)
-        }
+        unsafe { generated::UDPInterfaceClass::stub_broadcast_byte(self.raw, index, offset) }
     }
 
     pub fn local_byte(&self, index: i32, offset: i32) -> u8 {
@@ -156,17 +154,11 @@ impl Udp {
     }
 
     pub fn packet_len(&self, incoming: bool, index: i32) -> i32 {
-        unsafe {
-            generated::UDPInterfaceClass::stub_packet_len(self.raw, incoming, index)
-        }
+        unsafe { generated::UDPInterfaceClass::stub_packet_len(self.raw, incoming, index) }
     }
 
     pub fn packet_byte(&self, incoming: bool, index: i32, offset: i32) -> u8 {
-        unsafe {
-            generated::UDPInterfaceClass::stub_packet_byte(
-                self.raw, incoming, index, offset,
-            )
-        }
+        unsafe { generated::UDPInterfaceClass::stub_packet_byte(self.raw, incoming, index, offset) }
     }
 
     pub fn packet_address_byte(&self, incoming: bool, index: i32, offset: i32) -> u8 {
@@ -226,10 +218,7 @@ pub unsafe extern "C" fn cnc_wspudp_destroy(udp: *mut Udp) {
 /// # Safety
 /// `udp` must be live; `address` must be a NUL-terminated dotted quad.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspudp_set_broadcast_address(
-    udp: *mut Udp,
-    address: *const c_char,
-) {
+pub unsafe extern "C" fn cnc_wspudp_set_broadcast_address(udp: *mut Udp, address: *const c_char) {
     if udp.is_null() || address.is_null() {
         return;
     }
@@ -250,11 +239,7 @@ pub unsafe extern "C" fn cnc_wspudp_open_socket(udp: *mut Udp) -> i32 {
 /// # Safety
 /// `udp` must be live and `buffer` readable for `length` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspudp_broadcast(
-    udp: *mut Udp,
-    buffer: *const u8,
-    length: i32,
-) {
+pub unsafe extern "C" fn cnc_wspudp_broadcast(udp: *mut Udp, buffer: *const u8, length: i32) {
     if udp.is_null() || buffer.is_null() || length < 0 {
         return;
     }
@@ -307,33 +292,21 @@ pub unsafe extern "C" fn cnc_wspudp_out_count(udp: *mut Udp) -> i32 {
 /// # Safety
 /// `udp` must be live and the indexes in range.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspudp_broadcast_byte(
-    udp: *mut Udp,
-    index: i32,
-    offset: i32,
-) -> u8 {
+pub unsafe extern "C" fn cnc_wspudp_broadcast_byte(udp: *mut Udp, index: i32, offset: i32) -> u8 {
     (*udp).broadcast_byte(index, offset)
 }
 
 /// # Safety
 /// `udp` must be live and the indexes in range.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspudp_local_byte(
-    udp: *mut Udp,
-    index: i32,
-    offset: i32,
-) -> u8 {
+pub unsafe extern "C" fn cnc_wspudp_local_byte(udp: *mut Udp, index: i32, offset: i32) -> u8 {
     (*udp).local_byte(index, offset)
 }
 
 /// # Safety
 /// `udp` must be live and the indexes in range.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspudp_packet_len(
-    udp: *mut Udp,
-    incoming: i32,
-    index: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_wspudp_packet_len(udp: *mut Udp, incoming: i32, index: i32) -> i32 {
     (*udp).packet_len(incoming != 0, index)
 }
 

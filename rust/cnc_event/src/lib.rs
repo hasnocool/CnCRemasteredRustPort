@@ -123,7 +123,10 @@ impl Event {
     /// `EventClass(SpecialClass)` (`EVENT.CPP:151`).
     pub fn new_special(bits: u32, padding: [u8; 128]) -> Self {
         let e = Self::alloc();
-        let data = generated::SpecialClass { Bits: bits, SaveLoadPadding: padding };
+        let data = generated::SpecialClass {
+            Bits: bits,
+            SaveLoadPadding: padding,
+        };
         unsafe { generated::EventClass::construct_1(e.raw, data) };
         e
     }
@@ -131,9 +134,7 @@ impl Event {
     /// `EventClass(EventType, TargetClass)` (`EVENT.CPP:177`).
     pub fn new_target(type_: u8, target: i32) -> Self {
         let e = Self::alloc();
-        unsafe {
-            generated::EventClass::construct_3(e.raw, type_, target_from_target(target))
-        };
+        unsafe { generated::EventClass::construct_3(e.raw, type_, target_from_target(target)) };
         e
     }
 
@@ -301,7 +302,12 @@ impl Event {
     pub fn megamission(&self) -> (i32, i8, i32, i32) {
         unsafe {
             let m = &(*self.raw).Data.MegaMission;
-            (whom(&m.Whom), m.Mission, whom(&m.Target), whom(&m.Destination))
+            (
+                whom(&m.Whom),
+                m.Mission,
+                whom(&m.Target),
+                whom(&m.Destination),
+            )
         }
     }
 
@@ -346,7 +352,12 @@ impl Event {
 
     /// `Data.Variable` fields: (Pointer, Size).
     pub fn variable(&self) -> (*mut c_void, u64) {
-        unsafe { ((*self.raw).Data.Variable.Pointer, (*self.raw).Data.Variable.Size) }
+        unsafe {
+            (
+                (*self.raw).Data.Variable.Pointer,
+                (*self.raw).Data.Variable.Size,
+            )
+        }
     }
 }
 
@@ -436,7 +447,12 @@ pub unsafe extern "C" fn cnc_event_new_megamission(
     target: i32,
     destination: i32,
 ) -> *mut Event {
-    Box::into_raw(Box::new(Event::new_megamission(src, mission, target, destination)))
+    Box::into_raw(Box::new(Event::new_megamission(
+        src,
+        mission,
+        target,
+        destination,
+    )))
 }
 
 #[no_mangle]
@@ -449,7 +465,12 @@ pub unsafe extern "C" fn cnc_event_new_megamission_f(
     maxspeed: u8,
 ) -> *mut Event {
     Box::into_raw(Box::new(Event::new_megamission_f(
-        src, mission, target, destination, speed, maxspeed,
+        src,
+        mission,
+        target,
+        destination,
+        speed,
+        maxspeed,
     )))
 }
 

@@ -40,9 +40,8 @@ fn add_file(name: &str) {
 /// `ExpandNames` (`EXPAND.CPP:105-122`): eight GDI names then eight Soviet
 /// names, in shipped order.
 const EXPAND_NAMES: [&str; 16] = [
-    "SCG20EA", "SCG21EA", "SCG22EA", "SCG23EA", "SCG24EA", "SCG26EA", "SCG27EA",
-    "SCG28EA", "SCU31EA", "SCU32EA", "SCU33EA", "SCU34EA", "SCU35EA", "SCU36EA",
-    "SCU37EA", "SCU38EA",
+    "SCG20EA", "SCG21EA", "SCG22EA", "SCG23EA", "SCG24EA", "SCG26EA", "SCG27EA", "SCG28EA",
+    "SCU31EA", "SCU32EA", "SCU33EA", "SCU34EA", "SCU35EA", "SCU36EA", "SCU37EA", "SCU38EA",
 ];
 
 fn add_expansion_files() {
@@ -112,7 +111,11 @@ fn outcome() -> (i32, i32) {
 fn scenario_name() -> String {
     let mut buffer = [0 as c_char; 256];
     unsafe { cnc_expand_scenario_name(buffer.as_mut_ptr(), buffer.len() as i32) };
-    let bytes: Vec<u8> = buffer.iter().take_while(|byte| **byte != 0).map(|b| *b as u8).collect();
+    let bytes: Vec<u8> = buffer
+        .iter()
+        .take_while(|byte| **byte != 0)
+        .map(|b| *b as u8)
+        .collect();
     String::from_utf8_lossy(&bytes).into_owned()
 }
 
@@ -150,18 +153,33 @@ fn the_geometry_is_the_shipped_win32_layout() {
     let ok = find_gadget(200).expect("the ok button");
     let cancel = find_gadget(201).expect("the cancel button");
     let list = find_gadget(202).expect("the list");
-    assert_eq!((ok.C, ok.D), (40 + 40, 50 + 300 - 50),
-               "ok at OPTION_X+40, OPTION_Y+OPTION_HEIGHT-50");
-    assert_eq!((cancel.C, cancel.D), (40 + 560 - 85, 300),
-               "cancel at OPTION_X+OPTION_WIDTH-85");
-    assert_eq!((list.C, list.D, list.E, list.F), (75, 80, 490, 215),
-               "the list at OPTION_X+35, OPTION_Y+30 sized width-70, height-85");
+    assert_eq!(
+        (ok.C, ok.D),
+        (40 + 40, 50 + 300 - 50),
+        "ok at OPTION_X+40, OPTION_Y+OPTION_HEIGHT-50"
+    );
+    assert_eq!(
+        (cancel.C, cancel.D),
+        (40 + 560 - 85, 300),
+        "cancel at OPTION_X+OPTION_WIDTH-85"
+    );
+    assert_eq!(
+        (list.C, list.D, list.E, list.F),
+        (75, 80, 490, 215),
+        "the list at OPTION_X+35, OPTION_Y+30 sized width-70, height-85"
+    );
     assert_eq!(list.G, 9, "the font-derived LineHeight input");
     assert_eq!(list.H, (215 - 1) / 9, "LineCount = (h-1)/LineHeight");
-    assert_eq!((ok.E, ok.F), (20, 12),
-               "TXT_OK measures 2*6+8 wide and FontHeight+FontYSpacing+2 high");
-    assert_eq!((cancel.E, cancel.F), (44, 12),
-               "TXT_CANCEL measures 6*6+8 wide");
+    assert_eq!(
+        (ok.E, ok.F),
+        (20, 12),
+        "TXT_OK measures 2*6+8 wide and FontHeight+FontYSpacing+2 high"
+    );
+    assert_eq!(
+        (cancel.E, cancel.F),
+        (44, 12),
+        "TXT_CANCEL measures 6*6+8 wide"
+    );
 }
 
 #[test]
@@ -182,18 +200,30 @@ fn the_first_entry_is_painted_with_the_gradient_rules() {
     assert_eq!(text(name), "SCG20EA.INI");
 
     let fill = find_kind(CNC_EV_FILL).expect("the selected-entry shadow");
-    assert_eq!((fill.A, fill.B, fill.C, fill.D), (76, 81, 563, 89),
-               "(X+1,Y+1) .. (X+Width-2, Y+LineHeight-1)");
+    assert_eq!(
+        (fill.A, fill.B, fill.C, fill.D),
+        (76, 81, 563, 89),
+        "(X+1,Y+1) .. (X+Width-2, Y+LineHeight-1)"
+    );
     assert_eq!(fill.E, 1, "the shipped shadow colour");
 
     let print = find_kind(CNC_EV_PRINT).expect("the entry text");
-    assert_eq!((print.A, print.B), (176, 81), "the entry is printed at x+100");
+    assert_eq!(
+        (print.A, print.B),
+        (176, 81),
+        "the entry is printed at x+100"
+    );
     assert_eq!(print.C, 0, "TBLACK back");
-    assert_eq!(print.D as u32, 0x2016,
-               "TPF_BUTTON | BRIGHT_COLOR, centred bit cleared");
+    assert_eq!(
+        print.D as u32, 0x2016,
+        "TPF_BUTTON | BRIGHT_COLOR, centred bit cleared"
+    );
     assert_eq!(print.E, 488, "the clipping width is Width-2");
-    assert_eq!(text(print), "Allies: Scenario",
-               "TXT_ALLIES 473 then the INI name");
+    assert_eq!(
+        text(print),
+        "Allies: Scenario",
+        "TXT_ALLIES 473 then the INI name"
+    );
 }
 
 #[test]
@@ -216,8 +246,11 @@ fn cancel_still_leaves_the_scan_state() {
     set_file_text("[Basic]\r\nName=Scenario\r\n");
     add_key(201 | 0x8000);
     assert!(!expansion_dialog());
-    assert_eq!(outcome(), (35, 8),
-               "the scan leaves the last index 35 and the reset house");
+    assert_eq!(
+        outcome(),
+        (35, 8),
+        "the scan leaves the last index 35 and the reset house"
+    );
     let item = find_kind(CNC_EV_ITEM).expect("the first item");
     assert_eq!(item.B, 8, "HOUSE_GOOD 8");
 }
@@ -277,8 +310,11 @@ fn the_ini_default_is_the_missing_entry_value() {
     add_key(200 | 0x8000);
     assert!(expansion_dialog());
     let item = find_kind(CNC_EV_ITEM).unwrap();
-    assert_eq!(text(item), "x",
-               "the missing [Basic] Name entry leaves the default");
+    assert_eq!(
+        text(item),
+        "x",
+        "the missing [Basic] Name entry leaves the default"
+    );
 }
 
 #[test]

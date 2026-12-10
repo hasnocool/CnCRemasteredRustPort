@@ -6,7 +6,9 @@ static CLOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 fn take_clock() -> std::sync::MutexGuard<'static, ()> {
     CLOCK.lock().unwrap_or_else(|e| e.into_inner())
 }
-fn xy(x: u32, y: u32) -> u32 { x | (y << 16) }
+fn xy(x: u32, y: u32) -> u32 {
+    x | (y << 16)
+}
 
 fn reset() {
     set_frame(0);
@@ -51,7 +53,9 @@ fn unlimbo_arms_fuse_and_flies() {
     bullet_type_set_field(slot, 1, 10); // ROT
     let house = make_house(false, false, false, HOUSE_NONE);
     let ty = make_techno_type(0x7100, false, false);
-    let air = make_aircraft(9, house, ty, xy(0x4080, 0x1080), 300, 100, unsafe { std::mem::transmute(3i8) });
+    let air = make_aircraft(9, house, ty, xy(0x4080, 0x1080), 300, 100, unsafe {
+        std::mem::transmute(3i8)
+    });
     register_object(air as *mut ObjectClass);
     let mut b = Bullet::new(5, 0, air as *mut TechnoClass, 100, WARHEAD_AP, 40);
     b.set_coord(xy(0x1080, 0x2080));
@@ -86,7 +90,9 @@ fn occupy_gigundo_list() {
         loop {
             let v = *list.add(i);
             vals.push(v);
-            if v == 32767 { break; }
+            if v == 32767 {
+                break;
+            }
             i += 1;
         }
     }

@@ -70,14 +70,19 @@ pub fn build_frame_height(dataptr: *const std::ffi::c_void) -> u16 {
 }
 
 /// Copy the palette out of a keyframe block when its flag bit is set.
-pub fn build_frame_palette(dataptr: *const std::ffi::c_void,
-                           palette: *mut std::ffi::c_void) -> bool {
+pub fn build_frame_palette(
+    dataptr: *const std::ffi::c_void,
+    palette: *mut std::ffi::c_void,
+) -> bool {
     unsafe { Get_Build_Frame_Palette_42(dataptr, palette) }
 }
 
 /// Build one frame from a compressed keyframe block.
-pub fn build_frame(dataptr: *const std::ffi::c_void, framenumber: u16,
-                   buffptr: *mut std::ffi::c_void) -> u64 {
+pub fn build_frame(
+    dataptr: *const std::ffi::c_void,
+    framenumber: u16,
+    buffptr: *mut std::ffi::c_void,
+) -> u64 {
     unsafe { Build_Frame_29(dataptr, framenumber, buffptr) }
 }
 
@@ -138,8 +143,10 @@ pub fn shape_header_data(ptr: *mut std::ffi::c_void) -> *mut std::ffi::c_void {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_keyframe_td_build_frame(
-    dataptr: *const std::ffi::c_void, framenumber: u16,
-    buffptr: *mut std::ffi::c_void) -> u64 {
+    dataptr: *const std::ffi::c_void,
+    framenumber: u16,
+    buffptr: *mut std::ffi::c_void,
+) -> u64 {
     Build_Frame_29(dataptr, framenumber, buffptr)
 }
 
@@ -170,7 +177,9 @@ pub unsafe extern "C" fn cnc_keyframe_td_frame_height(dataptr: *const std::ffi::
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_keyframe_td_frame_palette(
-    dataptr: *const std::ffi::c_void, palette: *mut std::ffi::c_void) -> i32 {
+    dataptr: *const std::ffi::c_void,
+    palette: *mut std::ffi::c_void,
+) -> i32 {
     Get_Build_Frame_Palette_42(dataptr, palette) as i32
 }
 

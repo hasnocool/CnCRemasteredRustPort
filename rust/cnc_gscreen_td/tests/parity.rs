@@ -99,7 +99,11 @@ fn init_clears_and_resets_the_button_list() {
         let r = *cnc_gscreen_td_record();
         assert_eq!(r.ShadowClears, 1);
         assert_eq!(r.HiddenClears, 1);
-        assert_eq!(cnc_gscreen_td_flags(page) & 2, 2, "Init_Clear sets IsToRedraw");
+        assert_eq!(
+            cnc_gscreen_td_flags(page) & 2,
+            2,
+            "Init_Clear sets IsToRedraw"
+        );
         cnc_gscreen_td_destroy_gadget(gadget);
         cnc_gscreen_td_destroy(page);
     }
@@ -255,7 +259,10 @@ fn render_draws_once_and_clears_both_flags() {
         assert_eq!(r.SetLogicPages[0], 1);
         assert_eq!(r.SetLogicPages[1], 0);
         assert_eq!(r.DrawItCalls, 1);
-        assert_eq!(r.DrawItForced[0], 1, "the constructor asked for a full redraw");
+        assert_eq!(
+            r.DrawItForced[0], 1,
+            "the constructor asked for a full redraw"
+        );
         assert_eq!(r.MsgWidthCalls, 1);
         assert_eq!(r.MsgWidth, 0, "Lepton_To_Cell(24) is 0");
         assert_eq!(r.MsgDrawCalls, 1);

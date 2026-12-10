@@ -19,7 +19,16 @@ fn constructor_geometry_and_line_count() {
     unsafe {
         cnc_list_font_set(11, 2);
         cnc_list_frame_set(12, 9);
-        let l = cnc_list_create(7, 10, 20, 100, 49, 0x0123, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_create(
+            7,
+            10,
+            20,
+            100,
+            49,
+            0x0123,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         // LineHeight = 11 + 2 - 1 = 12; LineCount = (49-1)/12 = 4.
         assert_eq!(cnc_list_get_line_height(l), 12);
         assert_eq!(cnc_list_get_line_count(l), 4);
@@ -39,7 +48,16 @@ fn add_activates_scroll_bar_and_narrows() {
     unsafe {
         cnc_list_font_set(10, 1);
         cnc_list_frame_set(12, 9);
-        let l = cnc_list_create(1, 0, 0, 100, 41, 0, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_create(
+            1,
+            0,
+            0,
+            100,
+            41,
+            0,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         // LineHeight 10, LineCount 4: fifth item activates the bar.
         for (i, s) in ["a", "b", "c", "d", "e"].iter().enumerate() {
             assert_eq!(cnc_list_add_item_text(l, text(s)), i as i32);
@@ -60,7 +78,16 @@ fn selection_and_view_bounds() {
     unsafe {
         cnc_list_font_set(10, 1);
         cnc_list_frame_set(12, 9);
-        let l = cnc_list_create(1, 0, 0, 100, 41, 0, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_create(
+            1,
+            0,
+            0,
+            100,
+            41,
+            0,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         for s in ["a", "b", "c", "d", "e", "f"] {
             cnc_list_add_item_text(l, text(s));
         }
@@ -86,7 +113,16 @@ fn draw_entry_flags_and_fill() {
         cnc_list_frame_set(12, 9);
         cnc_list_scheme_set(77);
         cnc_list_record_reset();
-        let l = cnc_list_create(1, 0, 0, 100, 41, 0, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_create(
+            1,
+            0,
+            0,
+            100,
+            41,
+            0,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         cnc_list_add_item_text(l, text("hello"));
         cnc_list_draw_entry(l, 0, 1, 1, 98, 1);
         let rec = &*cnc_list_record_get();

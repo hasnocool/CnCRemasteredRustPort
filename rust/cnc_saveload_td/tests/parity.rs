@@ -2,8 +2,12 @@
 use cnc_saveload_td::*;
 use std::ffi::{c_char, c_void, CString};
 static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-fn lock() -> std::sync::MutexGuard<'static, ()> { LOCK.lock().unwrap_or_else(|e| e.into_inner()) }
-fn cs(s: &str) -> CString { CString::new(s).unwrap() }
+fn lock() -> std::sync::MutexGuard<'static, ()> {
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+fn cs(s: &str) -> CString {
+    CString::new(s).unwrap()
+}
 fn setup_globals() {
     heap_names_init();
     file_clear();
@@ -20,11 +24,19 @@ fn setup_globals() {
     selection_clear();
     // misc scalars
     unsafe {
-        global_set_pub(0, 777); global_set_pub(1, 55); global_set_pub(2, 3); global_set_pub(3, 99);
-        global_set_pub(4, 1); global_set_pub(5, 2);
+        global_set_pub(0, 777);
+        global_set_pub(1, 55);
+        global_set_pub(2, 3);
+        global_set_pub(3, 99);
+        global_set_pub(4, 1);
+        global_set_pub(5, 2);
     }
-    for i in 0..28 { array_set_pub(0, i, (i * 3) as i64); }
-    for i in 0..4 { array_set_pub(1, i, (100 + i) as i64); }
+    for i in 0..28 {
+        array_set_pub(0, i, (i * 3) as i64);
+    }
+    for i in 0..4 {
+        array_set_pub(1, i, (100 + i) as i64);
+    }
     str_set_pub(0, cs("WIN.VQ"));
     str_set_pub(1, cs("LOSE.VQ"));
     str_set_pub(2, cs("BRIEF.VQ"));
@@ -32,9 +44,21 @@ fn setup_globals() {
     str_set_pub(4, cs("Briefing text here"));
 }
 // small local wrappers via C ABI-style pub fns in generated (globals are pub statics)
-fn global_set_pub(f: i32, v: i64) { unsafe { cnc_saveload_td_global_set(f, v); } }
-fn array_set_pub(f: i32, i: i32, v: i64) { unsafe { cnc_saveload_td_array_set(f, i, v); } }
-fn str_set_pub(f: i32, v: CString) { unsafe { cnc_saveload_td_str_set(f, v.as_ptr()); } }
+fn global_set_pub(f: i32, v: i64) {
+    unsafe {
+        cnc_saveload_td_global_set(f, v);
+    }
+}
+fn array_set_pub(f: i32, i: i32, v: i64) {
+    unsafe {
+        cnc_saveload_td_array_set(f, i, v);
+    }
+}
+fn str_set_pub(f: i32, v: CString) {
+    unsafe {
+        cnc_saveload_td_str_set(f, v.as_ptr());
+    }
+}
 #[test]
 fn version_matches_shipped_formula() {
     let _g = lock();
@@ -53,7 +77,10 @@ fn vtable_get_set() {
         Set_VTable_78(buf.as_mut_ptr() as *mut c_void, 16, sentinel);
         assert_eq!(Get_VTable_77(buf.as_mut_ptr() as *mut c_void, 16), sentinel);
         // stored at offset 12
-        assert_eq!(u32::from_ne_bytes(buf[12..16].try_into().unwrap()), 0x1234_5678u32);
+        assert_eq!(
+            u32::from_ne_bytes(buf[12..16].try_into().unwrap()),
+            0x1234_5678u32
+        );
     }
 }
 #[test]
@@ -98,8 +125,12 @@ fn misc_roundtrip() {
         FileClass::Close(file);
     }
     // scramble globals, then load back
-    set_scenario(99); set_frame(1);
-    unsafe { global_set_pub(0, 0); array_set_pub(0, 0, 0); }
+    set_scenario(99);
+    set_frame(1);
+    unsafe {
+        global_set_pub(0, 0);
+        array_set_pub(0, 0, 0);
+    }
     selection_clear();
     set_player_ptr(std::ptr::null_mut());
     unsafe {
@@ -109,7 +140,9 @@ fn misc_roundtrip() {
     }
     assert_eq!(scenario(), 7);
     assert_eq!(frame(), 12345);
-    assert_eq!(player_house(), unsafe { HouseClass::As_Pointer(HousesType_HOUSE_GOOD) });
+    assert_eq!(player_house(), unsafe {
+        HouseClass::As_Pointer(HousesType_HOUSE_GOOD)
+    });
     assert_eq!(unsafe { global_get_pub(0) }, 777);
     assert_eq!(unsafe { array_get_pub(0, 5) }, 15);
     assert_eq!(selection_count(0), 1);
@@ -117,11 +150,20 @@ fn misc_roundtrip() {
     assert_eq!(selection_count(2), 2);
     assert_eq!(selection_get(2, 1), obj1);
     let win = unsafe { str_get_pub(0) };
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(win) }.to_str().unwrap(), "WIN.VQ");
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(win) }.to_str().unwrap(),
+        "WIN.VQ"
+    );
 }
-fn global_get_pub(f: i32) -> i64 { unsafe { cnc_saveload_td_global_get(f) } }
-fn array_get_pub(f: i32, i: i32) -> i64 { unsafe { cnc_saveload_td_array_get(f, i) } }
-fn str_get_pub(f: i32) -> *const c_char { unsafe { cnc_saveload_td_str_get(f) } }
+fn global_get_pub(f: i32) -> i64 {
+    unsafe { cnc_saveload_td_global_get(f) }
+}
+fn array_get_pub(f: i32, i: i32) -> i64 {
+    unsafe { cnc_saveload_td_array_get(f, i) }
+}
+fn str_get_pub(f: i32) -> *const c_char {
+    unsafe { cnc_saveload_td_str_get(f) }
+}
 #[test]
 fn read_write_object() {
     let _g = lock();
@@ -134,21 +176,37 @@ fn read_write_object() {
         FileClass::Close(file);
         let mut out = [0u8; 32];
         assert_ne!(FileClass::Open_2(file, cs("OBJ.DAT").as_ptr(), 0), 0);
-        assert!(Read_Object_71(out.as_mut_ptr() as *mut c_void, 32, file, false));
+        assert!(Read_Object_71(
+            out.as_mut_ptr() as *mut c_void,
+            32,
+            file,
+            false
+        ));
         assert_eq!(out, data.as_slice());
         FileClass::Close(file);
         // wrong size rejected
         assert_ne!(FileClass::Open_2(file, cs("OBJ.DAT").as_ptr(), 0), 0);
-        assert!(!Read_Object_71(out.as_mut_ptr() as *mut c_void, 16, file, false));
+        assert!(!Read_Object_71(
+            out.as_mut_ptr() as *mut c_void,
+            16,
+            file,
+            false
+        ));
         FileClass::Close(file);
         // has_vtable: first 4 data bytes skipped as vtable dummy, rest read
-        let mut vdata = vec![0xAAu8; 4]; vdata.extend_from_slice(&data[..28]);
+        let mut vdata = vec![0xAAu8; 4];
+        vdata.extend_from_slice(&data[..28]);
         assert_ne!(FileClass::Open_2(file, cs("OBJ2.DAT").as_ptr(), 1), 0);
         assert!(Write_Object_72(vdata.as_ptr() as *mut c_void, 32, file));
         FileClass::Close(file);
         let mut out2 = [0u8; 32];
         assert_ne!(FileClass::Open_2(file, cs("OBJ2.DAT").as_ptr(), 0), 0);
-        assert!(Read_Object_71(out2.as_mut_ptr() as *mut c_void, 32, file, true));
+        assert!(Read_Object_71(
+            out2.as_mut_ptr() as *mut c_void,
+            32,
+            file,
+            true
+        ));
         assert_eq!(&out2[4..], &data[..28]);
         FileClass::Close(file);
     }
@@ -158,21 +216,39 @@ fn save_load_game_roundtrip() {
     let _g = lock();
     setup_globals();
     let descr = cs("My Save Game");
-    unsafe { assert!(Save_Game_52(cs("TESTSAV.DAT").as_ptr(), descr.as_ptr())); }
+    unsafe {
+        assert!(Save_Game_52(cs("TESTSAV.DAT").as_ptr(), descr.as_ptr()));
+    }
     assert!(file_exists(cs("TESTSAV.DAT").as_ptr()));
     // scramble
     set_scenario(42);
     set_required_cd(5);
-    unsafe { assert!(Load_Game_59(cs("TESTSAV.DAT").as_ptr())); }
+    unsafe {
+        assert!(Load_Game_59(cs("TESTSAV.DAT").as_ptr()));
+    }
     assert_eq!(scenario(), 7);
     assert_eq!(frame(), 12345);
     assert_eq!(required_cd(), 0); // GOOD house, scenario 7 (<20)
-    // savefile info
+                                  // savefile info
     let mut buf = vec![0u8; 128];
     let (mut scen, mut house) = (0u32, 0 as HousesType);
-    unsafe { assert!(Save_Game_50(3, cs("By Id").as_ptr() as *mut c_char)); }
-    unsafe { assert!(Get_Savefile_Info_73(3, buf.as_mut_ptr() as *mut c_char, &mut scen, &mut house)); }
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(buf.as_ptr() as *const c_char) }.to_str().unwrap(), "By Id");
+    unsafe {
+        assert!(Save_Game_50(3, cs("By Id").as_ptr() as *mut c_char));
+    }
+    unsafe {
+        assert!(Get_Savefile_Info_73(
+            3,
+            buf.as_mut_ptr() as *mut c_char,
+            &mut scen,
+            &mut house
+        ));
+    }
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(buf.as_ptr() as *const c_char) }
+            .to_str()
+            .unwrap(),
+        "By Id"
+    );
     assert_eq!(scen, 7);
     assert_eq!(house, HousesType_HOUSE_GOOD);
 }
@@ -181,13 +257,21 @@ fn save_game_fail_paths() {
     let _g = lock();
     setup_globals();
     set_fail_open(true);
-    unsafe { assert!(!Save_Game_52(cs("NOPE.DAT").as_ptr(), cs("x").as_ptr())); }
+    unsafe {
+        assert!(!Save_Game_52(cs("NOPE.DAT").as_ptr(), cs("x").as_ptr()));
+    }
     set_fail_open(false);
     heap_fail_save(0, true); // Houses.Save fails
-    unsafe { assert!(!Save_Game_52(cs("FAIL1.DAT").as_ptr(), cs("x").as_ptr())); }
+    unsafe {
+        assert!(!Save_Game_52(cs("FAIL1.DAT").as_ptr(), cs("x").as_ptr()));
+    }
     heap_fail_clear();
-    unsafe { assert!(Save_Game_52(cs("OK.DAT").as_ptr(), cs("x").as_ptr())); }
+    unsafe {
+        assert!(Save_Game_52(cs("OK.DAT").as_ptr(), cs("x").as_ptr()));
+    }
     heap_fail_load(5, true); // Anims.Load fails
-    unsafe { assert!(!Load_Game_59(cs("OK.DAT").as_ptr())); }
+    unsafe {
+        assert!(!Load_Game_59(cs("OK.DAT").as_ptr()));
+    }
     heap_fail_clear();
 }

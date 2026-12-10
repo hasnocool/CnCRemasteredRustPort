@@ -78,8 +78,7 @@ impl SinkPipe {
         let mut raw: generated::Pipe = unsafe { std::mem::zeroed() };
         let state = std::rc::Rc::new(SinkState { data: Vec::new() });
         unsafe {
-            raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState)
-                .cast::<c_void>();
+            raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
             raw.Kind = generated::PipeKind::Sink;
         }
         Self { raw, state }
@@ -312,7 +311,11 @@ pub unsafe extern "C" fn cnc_shapipe_destroy(handle: *mut ShaPipe) {
 /// # Safety
 /// `handle` must be live and `source` readable for `slen` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_shapipe_put_alias(handle: *mut ShaPipe, source: *const c_void, slen: i32) -> i32 {
+pub unsafe extern "C" fn cnc_shapipe_put_alias(
+    handle: *mut ShaPipe,
+    source: *const c_void,
+    slen: i32,
+) -> i32 {
     cnc_shapipe_put(handle, source, slen)
 }
 

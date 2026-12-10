@@ -8,8 +8,8 @@
 // `Rule`'s static initialisation (`GLOBALS.CPP:316`).
 
 use cnc_rules_td::{
-    difficulty_default, rules_default, DifficultyClass, RulesClass, DIFF_COUNT,
-    DiffType_DIFF_COUNT, DiffType_DIFF_EASY, DiffType_DIFF_HARD, DiffType_DIFF_NORMAL,
+    difficulty_default, rules_default, DiffType_DIFF_COUNT, DiffType_DIFF_EASY, DiffType_DIFF_HARD,
+    DiffType_DIFF_NORMAL, DifficultyClass, RulesClass, DIFF_COUNT,
 };
 
 fn difficulty_values(d: &DifficultyClass) -> [f32; 12] {

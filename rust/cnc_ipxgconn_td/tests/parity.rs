@@ -50,9 +50,7 @@ fn header(magic: u16, code: u8, id: u32, address: Address, product: u16) -> Glob
 }
 
 fn bytes_of<T>(value: &mut T) -> &mut [u8] {
-    unsafe {
-        std::slice::from_raw_parts_mut(value as *mut T as *mut u8, std::mem::size_of::<T>())
-    }
+    unsafe { std::slice::from_raw_parts_mut(value as *mut T as *mut u8, std::mem::size_of::<T>()) }
 }
 
 fn packet_bytes(packet: &mut GlobalHeaderType) -> &mut [u8] {
@@ -154,7 +152,13 @@ fn receive_packet_queues_data_and_stamps_the_sender() {
     for code in [DATA_ACK, DATA_NOACK] {
         reset_stub();
         let mut conn = make();
-        let mut packet = header(GLOBAL_MAGICNUM, code, 7, Address::broadcast(), COMMAND_AND_CONQUER);
+        let mut packet = header(
+            GLOBAL_MAGICNUM,
+            code,
+            7,
+            Address::broadcast(),
+            COMMAND_AND_CONQUER,
+        );
         assert_eq!(conn.receive_packet(packet_bytes(&mut packet), &sender), 1);
         assert_eq!(conn.num_receive(), 1);
         assert_eq!(conn.receive_entry_byte(0, 8), 1);
@@ -341,7 +345,13 @@ fn service_receive_queue_sends_the_global_ack() {
     let _g = fresh();
     let mut conn = make();
     let sender = addr([1, 2, 3, 4], [5, 6, 7, 8, 9, 10]);
-    let mut packet = header(GLOBAL_MAGICNUM, DATA_ACK, 0x11223344, Address::broadcast(), 0xaa01);
+    let mut packet = header(
+        GLOBAL_MAGICNUM,
+        DATA_ACK,
+        0x11223344,
+        Address::broadcast(),
+        0xaa01,
+    );
     let mut wire = packet_bytes(&mut packet).to_vec();
     assert_eq!(conn.receive_packet(&mut wire, &sender), 1);
     assert_eq!(conn.service_receive_queue(), 1);
@@ -370,7 +380,13 @@ fn service_receive_queue_unqueues_a_consumed_packet() {
     let mut conn = make();
     let sender = addr([1, 2, 3, 4], [5, 6, 7, 8, 9, 10]);
     for id in 0..2u32 {
-        let mut packet = header(GLOBAL_MAGICNUM, DATA_NOACK, id, Address::broadcast(), 0xaa01);
+        let mut packet = header(
+            GLOBAL_MAGICNUM,
+            DATA_NOACK,
+            id,
+            Address::broadcast(),
+            0xaa01,
+        );
         let mut wire = packet_bytes(&mut packet).to_vec();
         assert_eq!(conn.receive_packet(&mut wire, &sender), 1);
     }

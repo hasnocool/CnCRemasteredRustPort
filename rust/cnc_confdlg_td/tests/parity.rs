@@ -76,8 +76,14 @@ fn run_int(text: i32, keys: &[i32]) -> bool {
 #[test]
 fn the_private_enum_is_the_shipped_pair() {
     // `CONFDLG.H:42-44`.
-    assert_eq!(cnc_confdlg_td::ConfirmationClass_ConfirmationClassEnum_BUTTON_YES, 1);
-    assert_eq!(cnc_confdlg_td::ConfirmationClass_ConfirmationClassEnum_BUTTON_NO, 2);
+    assert_eq!(
+        cnc_confdlg_td::ConfirmationClass_ConfirmationClassEnum_BUTTON_YES,
+        1
+    );
+    assert_eq!(
+        cnc_confdlg_td::ConfirmationClass_ConfirmationClassEnum_BUTTON_NO,
+        2
+    );
 }
 
 #[test]

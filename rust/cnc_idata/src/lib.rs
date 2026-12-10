@@ -15,7 +15,12 @@
 //! The translation is `src/generated.rs`; `generated/idata.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -82,10 +87,7 @@ pub unsafe fn full_name(infantry: *const InfantryTypeClass) -> i32 {
 ///
 /// # Safety
 /// `infantry` must be live and `ini` point at a live `CCINIClass`.
-pub unsafe fn read_ini(
-    infantry: *mut InfantryTypeClass,
-    ini: *mut CCINIClass,
-) -> bool {
+pub unsafe fn read_ini(infantry: *mut InfantryTypeClass, ini: *mut CCINIClass) -> bool {
     generated::InfantryTypeClass::Read_INI(infantry, ini)
 }
 
@@ -93,11 +95,7 @@ pub unsafe fn read_ini(
 ///
 /// # Safety
 /// `infantry` must be live.
-pub unsafe fn dimensions(
-    infantry: *const InfantryTypeClass,
-    width: &mut i32,
-    height: &mut i32,
-) {
+pub unsafe fn dimensions(infantry: *const InfantryTypeClass, width: &mut i32, height: &mut i32) {
     generated::InfantryTypeClass::Dimensions(infantry, width, height)
 }
 
@@ -159,10 +157,24 @@ pub unsafe fn construct_fresh(
     let mut value: InfantryTypeClass = std::mem::zeroed();
     generated::InfantryTypeClass::construct(
         &raw mut value,
-        type_, name, ininame, verticaloffset, primaryoffset, is_female,
-        is_crawling, is_civilian, is_remap_override, is_nominal, is_theater,
-        pip, control, virtual_control, firelaunch, pronelaunch,
-        override_remap, horizontaloffset,
+        type_,
+        name,
+        ininame,
+        verticaloffset,
+        primaryoffset,
+        is_female,
+        is_crawling,
+        is_civilian,
+        is_remap_override,
+        is_nominal,
+        is_theater,
+        pip,
+        control,
+        virtual_control,
+        firelaunch,
+        pronelaunch,
+        override_remap,
+        horizontaloffset,
     );
     Box::into_raw(Box::new(value))
 }
@@ -189,7 +201,8 @@ pub unsafe fn controls_checksum(controls: *const DoInfoStruct) -> i64 {
     let mut sum: i64 = 0;
     for index in 0..DO_COUNT {
         let entry = &*controls.add(index);
-        sum = sum.wrapping_mul(31)
+        sum = sum
+            .wrapping_mul(31)
             .wrapping_add(entry.Frame as i64)
             .wrapping_add((entry.Count as i64) * 1000)
             .wrapping_add((entry.Jump as i64) * 1000000);
@@ -382,8 +395,13 @@ pub fn ini_section(index: usize) -> String {
     unsafe {
         let bytes = &generated::IdataIniSection_29_get_mut()[index];
         let length = bytes.iter().position(|&c| c == 0).unwrap_or(bytes.len());
-        String::from_utf8_lossy(&bytes[..length].iter().map(|&c| c as u8).collect::<Vec<u8>>())
-            .into_owned()
+        String::from_utf8_lossy(
+            &bytes[..length]
+                .iter()
+                .map(|&c| c as u8)
+                .collect::<Vec<u8>>(),
+        )
+        .into_owned()
     }
 }
 
@@ -391,8 +409,13 @@ pub fn ini_entry(index: usize) -> String {
     unsafe {
         let bytes = &generated::IdataIniEntry_30_get_mut()[index];
         let length = bytes.iter().position(|&c| c == 0).unwrap_or(bytes.len());
-        String::from_utf8_lossy(&bytes[..length].iter().map(|&c| c as u8).collect::<Vec<u8>>())
-            .into_owned()
+        String::from_utf8_lossy(
+            &bytes[..length]
+                .iter()
+                .map(|&c| c as u8)
+                .collect::<Vec<u8>>(),
+        )
+        .into_owned()
     }
 }
 
@@ -407,9 +430,7 @@ pub fn ini_default(index: usize) -> i32 {
 /// # Safety
 /// `type_` must be a valid `InfantryType` index and `Init_Heap` must have run.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_idata_as_reference(
-    type_: InfantryType,
-) -> *mut InfantryTypeClass {
+pub unsafe extern "C" fn cnc_idata_as_reference(type_: InfantryType) -> *mut InfantryTypeClass {
     as_reference(type_)
 }
 
@@ -575,16 +596,12 @@ pub extern "C" fn cnc_idata_ini_calls() -> i32 {
 
 #[no_mangle]
 pub extern "C" fn cnc_idata_ini_section(index: i32) -> *const c_char {
-    unsafe {
-        generated::IdataIniSection_29_get_mut()[index as usize].as_ptr()
-    }
+    unsafe { generated::IdataIniSection_29_get_mut()[index as usize].as_ptr() }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_idata_ini_entry(index: i32) -> *const c_char {
-    unsafe {
-        generated::IdataIniEntry_30_get_mut()[index as usize].as_ptr()
-    }
+    unsafe { generated::IdataIniEntry_30_get_mut()[index as usize].as_ptr() }
 }
 
 #[no_mangle]
@@ -595,9 +612,7 @@ pub extern "C" fn cnc_idata_ini_default(index: i32) -> i32 {
 /// # Safety
 /// `infantry` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_idata_ini_name(
-    infantry: *const InfantryTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_idata_ini_name(infantry: *const InfantryTypeClass) -> *const c_char {
     ini_name(infantry)
 }
 
@@ -634,10 +649,24 @@ pub unsafe extern "C" fn cnc_idata_construct(
     horizontaloffset: i32,
 ) -> *mut InfantryTypeClass {
     construct_fresh(
-        type_, name, ininame, verticaloffset, primaryoffset, is_female,
-        is_crawling, is_civilian, is_remap_override, is_nominal, is_theater,
-        pip, control, virtual_control, firelaunch, pronelaunch,
-        override_remap, horizontaloffset,
+        type_,
+        name,
+        ininame,
+        verticaloffset,
+        primaryoffset,
+        is_female,
+        is_crawling,
+        is_civilian,
+        is_remap_override,
+        is_nominal,
+        is_theater,
+        pip,
+        control,
+        virtual_control,
+        firelaunch,
+        pronelaunch,
+        override_remap,
+        horizontaloffset,
     )
 }
 

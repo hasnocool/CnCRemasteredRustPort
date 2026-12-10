@@ -27,14 +27,12 @@ mod generated {
 
 /// The house the player is, as Tiberian Dawn's `Defines.H` spells them.
 pub use generated::HousesType;
-/// `HOUSE_GOOD` is 0 here, not the Red Alert 8.
-pub use generated::HousesType_HOUSE_GOOD as HOUSE_GOOD;
-/// No house.
-pub use generated::HousesType_HOUSE_NONE as HOUSE_NONE;
 /// The Brotherhood of Nod.
 pub use generated::HousesType_HOUSE_BAD as HOUSE_BAD;
-/// Civilians.
-pub use generated::HousesType_HOUSE_NEUTRAL as HOUSE_NEUTRAL;
+/// The number of houses, which is the length of every array indexed by one.
+pub use generated::HousesType_HOUSE_COUNT as HOUSE_COUNT;
+/// `HOUSE_GOOD` is 0 here, not the Red Alert 8.
+pub use generated::HousesType_HOUSE_GOOD as HOUSE_GOOD;
 /// The Disaster Containment Team.
 pub use generated::HousesType_HOUSE_JP as HOUSE_JP;
 /// Multi-player house #1.
@@ -49,19 +47,21 @@ pub use generated::HousesType_HOUSE_MULTI4 as HOUSE_MULTI4;
 pub use generated::HousesType_HOUSE_MULTI5 as HOUSE_MULTI5;
 /// Multi-player house #6.
 pub use generated::HousesType_HOUSE_MULTI6 as HOUSE_MULTI6;
-/// The number of houses, which is the length of every array indexed by one.
-pub use generated::HousesType_HOUSE_COUNT as HOUSE_COUNT;
+/// Civilians.
+pub use generated::HousesType_HOUSE_NEUTRAL as HOUSE_NEUTRAL;
+/// No house.
+pub use generated::HousesType_HOUSE_NONE as HOUSE_NONE;
 
 /// Which scenario slot the player occupies.
 pub use generated::ScenarioPlayerEnum;
-/// No slot.
-pub use generated::ScenarioPlayerEnum_SCEN_PLAYER_NONE as SCEN_PLAYER_NONE;
+/// The number of slots.
+pub use generated::ScenarioPlayerEnum_SCEN_PLAYER_COUNT as SCEN_PLAYER_COUNT;
 /// The GDI slot, which `Choose_Side` picks.
 pub use generated::ScenarioPlayerEnum_SCEN_PLAYER_GDI as SCEN_PLAYER_GDI;
 /// The Nod slot.
 pub use generated::ScenarioPlayerEnum_SCEN_PLAYER_NOD as SCEN_PLAYER_NOD;
-/// The number of slots.
-pub use generated::ScenarioPlayerEnum_SCEN_PLAYER_COUNT as SCEN_PLAYER_COUNT;
+/// No slot.
+pub use generated::ScenarioPlayerEnum_SCEN_PLAYER_NONE as SCEN_PLAYER_NONE;
 
 /// `Whom`: which side the player is, the game-wide global.
 pub fn whom() -> HousesType {

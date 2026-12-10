@@ -10,7 +10,12 @@
 //! The translation is `src/generated.rs`; `generated/warhead.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -39,9 +44,9 @@ pub fn init() {
 /// `name` must be a valid C string that outlives the object.
 pub unsafe fn new_warhead(name: *const c_char) -> *mut WarheadTypeClass {
     init();
-    let pointer = generated::WarheadTypeClass::operator_new_3(
-        std::mem::size_of::<WarheadTypeClass>(),
-    ) as *mut WarheadTypeClass;
+    let pointer =
+        generated::WarheadTypeClass::operator_new_3(std::mem::size_of::<WarheadTypeClass>())
+            as *mut WarheadTypeClass;
     if !pointer.is_null() {
         generated::WarheadTypeClass::construct_1(pointer, name);
     }
@@ -72,10 +77,7 @@ pub unsafe fn as_pointer(warhead: WarheadType) -> *mut WarheadTypeClass {
 ///
 /// # Safety
 /// Both pointers must be live.
-pub unsafe fn read_ini(
-    warhead: *mut WarheadTypeClass,
-    ini: *mut CCINIClass,
-) -> bool {
+pub unsafe fn read_ini(warhead: *mut WarheadTypeClass, ini: *mut CCINIClass) -> bool {
     generated::WarheadTypeClass::Read_INI(warhead, ini)
 }
 
@@ -164,8 +166,7 @@ pub unsafe fn snapshot(warhead: *const WarheadTypeClass) -> [i64; SNAPSHOT_LEN] 
     out[4] = warhead.IsTiberiumDestroyer as i64;
     out[5] = warhead.IsOrganic as i64;
     for index in 0..5 {
-        out[6 + index] =
-            generated::fixed::Raw_Bits(&warhead.Modifier[index]) as i64;
+        out[6 + index] = generated::fixed::Raw_Bits(&warhead.Modifier[index]) as i64;
     }
     out[11] = warhead.ExplosionSet as i64;
     out[12] = warhead.InfantryDeath as i64;
@@ -179,9 +180,7 @@ pub unsafe fn snapshot(warhead: *const WarheadTypeClass) -> [i64; SNAPSHOT_LEN] 
 /// # Safety
 /// `name` must be a valid C string that outlives the object.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_warhead_create(
-    name: *const c_char,
-) -> *mut WarheadTypeClass {
+pub unsafe extern "C" fn cnc_warhead_create(name: *const c_char) -> *mut WarheadTypeClass {
     new_warhead(name)
 }
 
@@ -195,9 +194,7 @@ pub unsafe extern "C" fn cnc_warhead_destroy(warhead: *mut WarheadTypeClass) {
 /// # Safety
 /// `warhead` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_warhead_name(
-    warhead: *const WarheadTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_warhead_name(warhead: *const WarheadTypeClass) -> *const c_char {
     generated::WarheadTypeClass::Name(warhead)
 }
 
@@ -230,9 +227,7 @@ pub unsafe extern "C" fn cnc_warhead_read_ini(
 /// # Safety
 /// The heap must hold at least `warhead` entries.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_warhead_as_pointer(
-    warhead: WarheadType,
-) -> *mut WarheadTypeClass {
+pub unsafe extern "C" fn cnc_warhead_as_pointer(warhead: WarheadType) -> *mut WarheadTypeClass {
     as_pointer(warhead)
 }
 
@@ -249,18 +244,14 @@ pub extern "C" fn cnc_warhead_heap_capacity() -> i32 {
 /// # Safety
 /// `index` must be inside the active pointer list.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_warhead_heap_ptr(
-    index: i32,
-) -> *mut WarheadTypeClass {
+pub unsafe extern "C" fn cnc_warhead_heap_ptr(index: i32) -> *mut WarheadTypeClass {
     heap_ptr(index)
 }
 
 /// # Safety
 /// `pointer` must be null or belong to the warhead heap.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_warhead_heap_id(
-    pointer: *const WarheadTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_warhead_heap_id(pointer: *const WarheadTypeClass) -> i32 {
     heap_id(pointer)
 }
 

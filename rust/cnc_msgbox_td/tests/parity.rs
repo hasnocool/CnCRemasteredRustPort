@@ -3,9 +3,9 @@
 // the citations name the lines it came from.
 
 use cnc_msgbox_td::{
-    push_input, record, reset_record, set_surfaces_restored, MessageBox,
-    MsgBoxRecord, CC_GREEN, KN_ESC, KN_LEFT, KN_RETURN, KN_RIGHT, TPF_6PT_GRAD,
-    TPF_NOSHADOW, TPF_USE_GRAD_PAL, TXT_NONE, TXT_OK,
+    push_input, record, reset_record, set_surfaces_restored, MessageBox, MsgBoxRecord, CC_GREEN,
+    KN_ESC, KN_LEFT, KN_RETURN, KN_RIGHT, TPF_6PT_GRAD, TPF_NOSHADOW, TPF_USE_GRAD_PAL, TXT_NONE,
+    TXT_OK,
 };
 
 fn serial() -> std::sync::MutexGuard<'static, ()> {
@@ -35,14 +35,20 @@ fn one_button_dialog_geometry_is_the_shipped_arithmetic() {
     assert_eq!(r.BoxCalls, 1);
     assert_eq!((r.BoxX, r.BoxY, r.BoxW, r.BoxH), (115, 64, 90, 71));
     assert_eq!(r.CaptionCalls, 1);
-    assert_eq!((r.CaptionID, r.CaptionX, r.CaptionY, r.CaptionW), (7, 115, 64, 90));
+    assert_eq!(
+        (r.CaptionID, r.CaptionX, r.CaptionY, r.CaptionW),
+        (7, 115, 64, 90)
+    );
     assert_eq!(r.FormatCalls, 1);
     assert_eq!(r.FormatMaxW, 255);
 
     assert_eq!(r.AddCalls, 0);
     assert_eq!(r.VisitCalls, 1);
     assert_eq!(r.VisitID[0], 1);
-    assert_eq!((r.VisitX[0], r.VisitY[0], r.VisitW[0], r.VisitH[0]), (145, 118, 30, 12));
+    assert_eq!(
+        (r.VisitX[0], r.VisitY[0], r.VisitW[0], r.VisitH[0]),
+        (145, 118, 30, 12)
+    );
 
     assert_eq!(r.HideMouse, 1);
     assert_eq!(r.ShowMouse, 1);
@@ -53,10 +59,7 @@ fn one_button_dialog_geometry_is_the_shipped_arithmetic() {
     // The prologue print, the three button-constructor prints and the body
     // print: `TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_NOSHADOW` is the shipped flags.
     assert_eq!(r.TextPrintCalls, 5);
-    assert_eq!(
-        TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_NOSHADOW,
-        0x4016
-    );
+    assert_eq!(TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_NOSHADOW, 0x4016);
     assert_eq!((TXT_NONE, TXT_OK, CC_GREEN), (0, 37, 3));
 }
 
@@ -162,7 +165,12 @@ fn preserve_saves_and_restores_the_screen() {
     );
     assert_eq!(r.BufferRestoreCalls, 1);
     assert_eq!(
-        (r.BufferRestoreX, r.BufferRestoreY, r.BufferRestoreW, r.BufferRestoreH),
+        (
+            r.BufferRestoreX,
+            r.BufferRestoreY,
+            r.BufferRestoreW,
+            r.BufferRestoreH
+        ),
         (115, 64, 90, 71)
     );
     assert_eq!(r.HideMouse, 2);

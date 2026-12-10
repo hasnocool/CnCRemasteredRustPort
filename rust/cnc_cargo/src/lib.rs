@@ -158,10 +158,7 @@ pub unsafe extern "C" fn cnc_cargo_free(cargo: *mut Cargo) {
 /// # Safety
 /// `cargo` must be live; `object` a live closure `FootClass` or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_attach(
-    cargo: *mut Cargo,
-    object: *mut FootClass,
-) {
+pub unsafe extern "C" fn cnc_cargo_attach(cargo: *mut Cargo, object: *mut FootClass) {
     (*cargo).attach(object);
 }
 
@@ -229,10 +226,7 @@ pub unsafe extern "C" fn cnc_unit_next(unit: *const FootClass) -> *mut FootClass
 /// # Safety
 /// `unit` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_unit_set_next(
-    unit: *mut FootClass,
-    next: *mut FootClass,
-) {
+pub unsafe extern "C" fn cnc_unit_set_next(unit: *mut FootClass, next: *mut FootClass) {
     unit_set_next(unit, next);
 }
 

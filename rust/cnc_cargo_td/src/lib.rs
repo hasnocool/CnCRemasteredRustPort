@@ -81,51 +81,43 @@ pub unsafe extern "C" fn cnc_cargo_td_quantity(cargo: *const CargoClass) -> i32 
 /// Write the count directly, so the harness can exercise a stale or
 /// inconsistent value.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_set_quantity(cargo: *mut CargoClass,
-                                                   value: i32) {
+pub unsafe extern "C" fn cnc_cargo_td_set_quantity(cargo: *mut CargoClass, value: i32) {
     (*cargo).Quantity = (value & 0xff) as u8;
 }
 
 /// The head of the hold, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_hold(cargo: *const CargoClass)
-                                           -> *mut FootClass {
+pub unsafe extern "C" fn cnc_cargo_td_hold(cargo: *const CargoClass) -> *mut FootClass {
     (*cargo).CargoHold
 }
 
 /// `CargoClass::How_Many`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_how_many(cargo: *const CargoClass)
-                                               -> i32 {
+pub unsafe extern "C" fn cnc_cargo_td_how_many(cargo: *const CargoClass) -> i32 {
     CargoClass::How_Many(cargo)
 }
 
 /// `CargoClass::Is_Something_Attached`, as 1/0.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_is_something_attached(
-    cargo: *const CargoClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_cargo_td_is_something_attached(cargo: *const CargoClass) -> i32 {
     CargoClass::Is_Something_Attached(cargo) as i32
 }
 
 /// `CargoClass::Attach`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_attach(cargo: *mut CargoClass,
-                                             object: *mut FootClass) {
+pub unsafe extern "C" fn cnc_cargo_td_attach(cargo: *mut CargoClass, object: *mut FootClass) {
     CargoClass::Attach(cargo, object);
 }
 
 /// `CargoClass::Detach_Object`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_detach(cargo: *mut CargoClass)
-                                             -> *mut FootClass {
+pub unsafe extern "C" fn cnc_cargo_td_detach(cargo: *mut CargoClass) -> *mut FootClass {
     CargoClass::Detach_Object(cargo)
 }
 
 /// `CargoClass::Attached_Object`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_attached(cargo: *const CargoClass)
-                                               -> *mut FootClass {
+pub unsafe extern "C" fn cnc_cargo_td_attached(cargo: *const CargoClass) -> *mut FootClass {
     CargoClass::Attached_Object(cargo)
 }
 
@@ -156,22 +148,19 @@ pub unsafe extern "C" fn cnc_cargo_td_node_id(node: *const FootClass) -> i32 {
 
 /// A node's `Limbo` call count.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_node_limbo_calls(node: *const FootClass)
-                                                       -> i32 {
+pub unsafe extern "C" fn cnc_cargo_td_node_limbo_calls(node: *const FootClass) -> i32 {
     (*node).LimboCalls
 }
 
 /// The next node in the chain, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_node_next(node: *const FootClass)
-                                                -> *mut FootClass {
+pub unsafe extern "C" fn cnc_cargo_td_node_next(node: *const FootClass) -> *mut FootClass {
     (*node).Next as *mut FootClass
 }
 
 /// Link one node to the next, the way the harness builds a pre-chained
 /// object.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cargo_td_node_set_next(node: *mut FootClass,
-                                                    next: *mut FootClass) {
+pub unsafe extern "C" fn cnc_cargo_td_node_set_next(node: *mut FootClass, next: *mut FootClass) {
     (*node).Next = next as *mut ObjectClass;
 }

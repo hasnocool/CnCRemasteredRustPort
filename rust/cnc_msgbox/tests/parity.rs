@@ -3,9 +3,8 @@
 // the citations name the lines it came from.
 
 use cnc_msgbox::{
-    push_input, record, reset_record, set_surfaces_restored, MessageBox,
-    MsgBoxRecord, KN_ESC, KN_LEFT, KN_RETURN, KN_RIGHT, RESFACTOR, TPF_BUTTON,
-    TPF_CENTER, TPF_TEXT, TXT_NONE, TXT_OK,
+    push_input, record, reset_record, set_surfaces_restored, MessageBox, MsgBoxRecord, KN_ESC,
+    KN_LEFT, KN_RETURN, KN_RIGHT, RESFACTOR, TPF_BUTTON, TPF_CENTER, TPF_TEXT, TXT_NONE, TXT_OK,
 };
 
 fn serial() -> std::sync::MutexGuard<'static, ()> {
@@ -34,7 +33,10 @@ fn one_button_dialog_geometry_is_the_shipped_arithmetic() {
     assert_eq!(result, 0);
     assert_eq!(r.BoxCalls, 1);
     assert_eq!((r.BoxX, r.BoxY, r.BoxW, r.BoxH), (190, 134, 260, 131));
-    assert_eq!((r.CaptionID, r.CaptionX, r.CaptionY, r.CaptionW), (7, 190, 134, 260));
+    assert_eq!(
+        (r.CaptionID, r.CaptionX, r.CaptionY, r.CaptionW),
+        (7, 190, 134, 260)
+    );
 
     assert_eq!(r.FormatCalls, 1);
     assert_eq!(r.FormatMaxW, 510);
@@ -42,7 +44,10 @@ fn one_button_dialog_geometry_is_the_shipped_arithmetic() {
 
     assert_eq!(r.VisitCalls, 2);
     assert_eq!(r.VisitID[0], 1);
-    assert_eq!((r.VisitX[0], r.VisitY[0], r.VisitW[0], r.VisitH[0]), (290, 221, 60, 12));
+    assert_eq!(
+        (r.VisitX[0], r.VisitY[0], r.VisitW[0], r.VisitH[0]),
+        (290, 221, 60, 12)
+    );
 
     // The one-line body is centred and printed with TPF_TEXT|TPF_CENTER;
     // a one-button dialog has no construction turn-on.
@@ -162,7 +167,12 @@ fn preserve_saves_and_restores_the_screen() {
     );
     assert_eq!(r.BufferRestoreCalls, 1);
     assert_eq!(
-        (r.BufferRestoreX, r.BufferRestoreY, r.BufferRestoreW, r.BufferRestoreH),
+        (
+            r.BufferRestoreX,
+            r.BufferRestoreY,
+            r.BufferRestoreW,
+            r.BufferRestoreH
+        ),
         (190, 134, 260, 131)
     );
     assert_eq!(r.HideMouse, 3);

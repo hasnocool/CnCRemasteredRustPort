@@ -22,7 +22,7 @@
 
 use std::ffi::{c_char, c_void, CStr, CString};
 
-use cnc_support::libcshim::{cnc_free, cnc_fclose};
+use cnc_support::libcshim::{cnc_fclose, cnc_free};
 
 mod generated {
     use cnc_support::{libcshim::*, postfix::*};

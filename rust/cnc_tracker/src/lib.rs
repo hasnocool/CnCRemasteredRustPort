@@ -340,8 +340,16 @@ pub unsafe fn setup(scenario: i32) {
     reset_record();
 
     let collections: [*mut generated::TrackerCollection; 10] = [
-        houses(), teams(), team_types(), units(), vessels(),
-        aircraft(), buildings(), bullets(), infantry(), anims(),
+        houses(),
+        teams(),
+        team_types(),
+        units(),
+        vessels(),
+        aircraft(),
+        buildings(),
+        bullets(),
+        infantry(),
+        anims(),
     ];
     for (kind, cell) in collections.into_iter().enumerate() {
         core::ptr::write(cell, blank_collection(kind as i32, scenario));
@@ -391,7 +399,6 @@ pub unsafe fn detach_this_from_all(target: i64, all: bool) {
 pub fn record() -> TrackerRecord {
     unsafe { (&raw const RECORD).read() }
 }
-
 
 pub fn trigger_id(index: i32) -> i32 {
     unsafe {

@@ -11,7 +11,12 @@
 //! The translation is `src/generated.rs`; `generated/bbdata.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -47,9 +52,8 @@ pub fn init_heap() {
 /// `name` must be a valid C string that outlives the object.
 pub unsafe fn new_bullet(name: *const c_char) -> *mut BulletTypeClass {
     init();
-    let pointer = generated::BulletTypeClass::operator_new_3(
-        std::mem::size_of::<BulletTypeClass>(),
-    ) as *mut BulletTypeClass;
+    let pointer = generated::BulletTypeClass::operator_new_3(std::mem::size_of::<BulletTypeClass>())
+        as *mut BulletTypeClass;
     if !pointer.is_null() {
         generated::BulletTypeClass::construct_2(pointer, name);
     }
@@ -87,10 +91,7 @@ pub fn one_time() {
 ///
 /// # Safety
 /// Both pointers must be live.
-pub unsafe fn read_ini(
-    bullet: *mut BulletTypeClass,
-    ini: *mut CCINIClass,
-) -> bool {
+pub unsafe fn read_ini(bullet: *mut BulletTypeClass, ini: *mut CCINIClass) -> bool {
     generated::BulletTypeClass::Read_INI(bullet, ini)
 }
 
@@ -129,12 +130,8 @@ pub fn free_all() {
     init();
     while heap_count() > 0 {
         unsafe {
-            let pointer =
-                generated::TFixedIHeapClass::Ptr(generated::BulletTypes_7_get(), 0);
-            generated::TFixedIHeapClass::Free(
-                generated::BulletTypes_7_get_mut(),
-                pointer,
-            );
+            let pointer = generated::TFixedIHeapClass::Ptr(generated::BulletTypes_7_get(), 0);
+            generated::TFixedIHeapClass::Free(generated::BulletTypes_7_get_mut(), pointer);
         }
     }
 }
@@ -260,9 +257,7 @@ pub unsafe extern "C" fn cnc_bbdata_name(bullet: *const BulletTypeClass) -> *con
 /// # Safety
 /// `bullet` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bbdata_graphic_name(
-    bullet: *const BulletTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_bbdata_graphic_name(bullet: *const BulletTypeClass) -> *const c_char {
     graphic_name(bullet)
 }
 
@@ -295,9 +290,7 @@ pub unsafe extern "C" fn cnc_bbdata_read_ini(
 /// # Safety
 /// The heap must hold at least `bullet` entries.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bbdata_as_reference(
-    bullet: BulletType,
-) -> *mut BulletTypeClass {
+pub unsafe extern "C" fn cnc_bbdata_as_reference(bullet: BulletType) -> *mut BulletTypeClass {
     as_reference(bullet)
 }
 
@@ -324,18 +317,14 @@ pub extern "C" fn cnc_bbdata_heap_capacity() -> i32 {
 /// # Safety
 /// `index` must be inside the active pointer list.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bbdata_heap_ptr(
-    index: i32,
-) -> *mut BulletTypeClass {
+pub unsafe extern "C" fn cnc_bbdata_heap_ptr(index: i32) -> *mut BulletTypeClass {
     heap_ptr(index)
 }
 
 /// # Safety
 /// `pointer` must be null or belong to the bullet heap.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bbdata_heap_id(
-    pointer: *const BulletTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_bbdata_heap_id(pointer: *const BulletTypeClass) -> i32 {
     heap_id(pointer)
 }
 

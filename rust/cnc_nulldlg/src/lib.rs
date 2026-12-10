@@ -31,24 +31,24 @@ pub use generated::GameEnum as GameType;
 /// The underlying generated enum type.
 pub use generated::GameEnum;
 
-/// Not multiplayer.
-pub use generated::GameEnum_GAME_NORMAL as GAME_NORMAL;
-/// Modem game.
-pub use generated::GameEnum_GAME_MODEM as GAME_MODEM;
-/// NULL-modem.
-pub use generated::GameEnum_GAME_NULL_MODEM as GAME_NULL_MODEM;
-/// IPX network game.
-pub use generated::GameEnum_GAME_IPX as GAME_IPX;
+/// Multiplayer game controlled by the GlyphX engine.
+pub use generated::GameEnum_GAME_GLYPHX_MULTIPLAYER as GAME_GLYPHX_MULTIPLAYER;
 /// Internet H2H.
 pub use generated::GameEnum_GAME_INTERNET as GAME_INTERNET;
+/// IPX network game.
+pub use generated::GameEnum_GAME_IPX as GAME_IPX;
+/// Modem game.
+pub use generated::GameEnum_GAME_MODEM as GAME_MODEM;
+/// MPath network game.
+pub use generated::GameEnum_GAME_MPATH as GAME_MPATH;
+/// Not multiplayer.
+pub use generated::GameEnum_GAME_NORMAL as GAME_NORMAL;
+/// NULL-modem.
+pub use generated::GameEnum_GAME_NULL_MODEM as GAME_NULL_MODEM;
 /// 1 player vs. AIs.
 pub use generated::GameEnum_GAME_SKIRMISH as GAME_SKIRMISH;
 /// TEN network game.
 pub use generated::GameEnum_GAME_TEN as GAME_TEN;
-/// MPath network game.
-pub use generated::GameEnum_GAME_MPATH as GAME_MPATH;
-/// Multiplayer game controlled by the GlyphX engine.
-pub use generated::GameEnum_GAME_GLYPHX_MULTIPLAYER as GAME_GLYPHX_MULTIPLAYER;
 
 /// `Select_Serial_Dialog`: the shipped serial-dialog stub -- it returns
 /// `GAME_NORMAL` unconditionally. The whole of the module.

@@ -62,12 +62,7 @@ impl PKey {
     /// original takes is unused by that body, so the typed API takes none.
     pub fn generate(bits: i32, fast: &mut PKey, slow: &mut PKey) {
         unsafe {
-            generated::PKey::Generate(
-                std::ptr::null_mut(),
-                bits,
-                &mut fast.raw,
-                &mut slow.raw,
-            )
+            generated::PKey::Generate(std::ptr::null_mut(), bits, &mut fast.raw, &mut slow.raw)
         }
     }
 

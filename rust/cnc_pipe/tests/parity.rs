@@ -25,7 +25,7 @@ fn put_to_null_detaches_and_clears_backlink() {
     head.put_to(&mut tail);
     // Detach
     head.put_off(); // calls Put_To(nullptr)
-    // After detach, head has no downstream; a Put goes to the end-of-chain path.
+                    // After detach, head has no downstream; a Put goes to the end-of-chain path.
     let mut buf = [0u8; 5];
     assert_eq!(head.put(&mut buf), 5);
 }

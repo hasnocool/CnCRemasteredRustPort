@@ -253,7 +253,11 @@ pub(crate) fn rec_do_uncloak() {
 
 pub(crate) fn rec_can_fire(target: i32, which: i32) -> i32 {
     let c = config();
-    let result = if which == 0 { c.FirePrimary } else { c.FireSecondary };
+    let result = if which == 0 {
+        c.FirePrimary
+    } else {
+        c.FireSecondary
+    };
     let r = record();
     let i = r.CanFireCalls;
     if i >= 0 && i < 16 {
@@ -479,11 +483,11 @@ impl Default for TarCom {
 pub type TarComHandle = TarCom;
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_create(
-    classid: i8,
-    house: i8,
-) -> *mut TarComHandle {
-    Box::into_raw(Box::new(TarCom::new(classid as UnitType, house as HousesType)))
+pub unsafe extern "C" fn cnc_tarcom_td_create(classid: i8, house: i8) -> *mut TarComHandle {
+    Box::into_raw(Box::new(TarCom::new(
+        classid as UnitType,
+        house as HousesType,
+    )))
 }
 
 #[no_mangle]
@@ -571,30 +575,22 @@ pub unsafe extern "C" fn cnc_tarcom_td_get_coord(value: *const TarComHandle) -> 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_primary_current(
-    value: *const TarComHandle,
-) -> u8 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_primary_current(value: *const TarComHandle) -> u8 {
     (*value).primary_current()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_primary_desired(
-    value: *const TarComHandle,
-) -> u8 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_primary_desired(value: *const TarComHandle) -> u8 {
     (*value).primary_desired()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_secondary_current(
-    value: *const TarComHandle,
-) -> u8 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_secondary_current(value: *const TarComHandle) -> u8 {
     (*value).secondary_current()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_secondary_desired(
-    value: *const TarComHandle,
-) -> u8 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_secondary_desired(value: *const TarComHandle) -> u8 {
     (*value).secondary_desired()
 }
 
@@ -629,34 +625,22 @@ pub unsafe extern "C" fn cnc_tarcom_td_set_coord(value: *mut TarComHandle, v: u3
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_set_primary_current(
-    value: *mut TarComHandle,
-    v: u8,
-) {
+pub unsafe extern "C" fn cnc_tarcom_td_set_primary_current(value: *mut TarComHandle, v: u8) {
     (*value).set_primary_current(v);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_set_primary_desired(
-    value: *mut TarComHandle,
-    v: u8,
-) {
+pub unsafe extern "C" fn cnc_tarcom_td_set_primary_desired(value: *mut TarComHandle, v: u8) {
     (*value).set_primary_desired(v);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_set_secondary_current(
-    value: *mut TarComHandle,
-    v: u8,
-) {
+pub unsafe extern "C" fn cnc_tarcom_td_set_secondary_current(value: *mut TarComHandle, v: u8) {
     (*value).set_secondary_current(v);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_set_secondary_desired(
-    value: *mut TarComHandle,
-    v: u8,
-) {
+pub unsafe extern "C" fn cnc_tarcom_td_set_secondary_desired(value: *mut TarComHandle, v: u8) {
     (*value).set_secondary_desired(v);
 }
 
@@ -666,30 +650,22 @@ pub unsafe extern "C" fn cnc_tarcom_td_get_class_type(value: *const TarComHandle
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_class_primary(
-    value: *const TarComHandle,
-) -> i8 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_class_primary(value: *const TarComHandle) -> i8 {
     (*value).class_primary()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_class_secondary(
-    value: *const TarComHandle,
-) -> i8 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_class_secondary(value: *const TarComHandle) -> i8 {
     (*value).class_secondary()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_class_is_fire_anim(
-    value: *const TarComHandle,
-) -> u32 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_class_is_fire_anim(value: *const TarComHandle) -> u32 {
     (*value).class_is_fire_anim()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_class_is_lock_turret(
-    value: *const TarComHandle,
-) -> u32 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_class_is_lock_turret(value: *const TarComHandle) -> u32 {
     (*value).class_is_lock_turret()
 }
 
@@ -701,8 +677,6 @@ pub unsafe extern "C" fn cnc_tarcom_td_get_class_is_turret_equipped(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tarcom_td_get_class_speed(
-    value: *const TarComHandle,
-) -> i8 {
+pub unsafe extern "C" fn cnc_tarcom_td_get_class_speed(value: *const TarComHandle) -> i8 {
     (*value).class_speed()
 }

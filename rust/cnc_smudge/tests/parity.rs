@@ -32,10 +32,7 @@ fn cell_at(x: i32, y: i32) -> i32 {
 fn cell_coord(cell: i32) -> u32 {
     let x = (cell & 0x7F) as u32;
     let y = ((cell >> 7) & 0x7F) as u32;
-    (CELL_LEPTON_W as u32 / 2)
-        | (x << 8)
-        | (((CELL_LEPTON_W as u32 / 2) << 16))
-        | (y << 24)
+    (CELL_LEPTON_W as u32 / 2) | (x << 8) | ((CELL_LEPTON_W as u32 / 2) << 16) | (y << 24)
 }
 
 /// A coordinate with a chosen lepton pair inside a chosen cell.
@@ -110,18 +107,13 @@ fn the_type_table_is_the_shipped_sdata_record() {
         ("BIB2", 3, 2, true, false),
         ("BIB3", 2, 2, true, false),
     ];
-    for (slot, (name, width, height, is_bib, is_crater)) in
-        expected.iter().enumerate()
-    {
+    for (slot, (name, width, height, is_bib, is_crater)) in expected.iter().enumerate() {
         unsafe {
             assert_eq!(type_name(slot as i32), *name, "SDATA.CPP type {slot}");
             assert_eq!(cnc_smudge_type_width(slot as i32), *width);
             assert_eq!(cnc_smudge_type_height(slot as i32), *height);
             assert_eq!(cnc_smudge_type_isbib(slot as i32), i32::from(*is_bib));
-            assert_eq!(
-                cnc_smudge_type_iscrater(slot as i32),
-                i32::from(*is_crater)
-            );
+            assert_eq!(cnc_smudge_type_iscrater(slot as i32), i32::from(*is_crater));
         }
     }
 }
@@ -367,7 +359,11 @@ fn mark_up_touches_no_cell_and_clears_the_down_flag() {
             0,
         );
         let object = cnc_smudge_prepare(SMUDGE_CRATER3 as i32, cell_coord(cell));
-        assert_eq!(cnc_smudge_mark(object, MARK_UP as i32), 0, "only MARK_DOWN places");
+        assert_eq!(
+            cnc_smudge_mark(object, MARK_UP as i32),
+            0,
+            "only MARK_DOWN places"
+        );
         assert_eq!(cnc_smudge_is_down(object), 0);
         assert_eq!(cell_smudge(cell), SMUDGE_CRATER3 as i32);
         assert_eq!(cell_data(cell), 1);
@@ -405,7 +401,11 @@ fn read_ini_parses_and_places_one_object_per_entry() {
         for probe in [258, 259, 260, 261, 386, 387, 388, 389] {
             assert_eq!(cell_smudge(probe), SMUDGE_BIB1 as i32);
         }
-        assert_eq!(cell_smudge(300), SMUDGE_NONE as i32, "an unknown type places nothing");
+        assert_eq!(
+            cell_smudge(300),
+            SMUDGE_NONE as i32,
+            "an unknown type places nothing"
+        );
         assert_eq!(cell_smudge(301), SMUDGE_CRATER1 as i32);
         assert_eq!(
             cell_data(301),
@@ -415,7 +415,11 @@ fn read_ini_parses_and_places_one_object_per_entry() {
         assert_eq!(cell_data(302), 0, "a zero data value changes nothing");
         assert_eq!(cell_smudge(303), SMUDGE_CRATER1 as i32);
         assert_eq!(cell_data(303), 9, "a matching CRATER1 applies its data");
-        assert_eq!(cnc_smudge_pool_active(), 0, "every placed object deleted itself");
+        assert_eq!(
+            cnc_smudge_pool_active(),
+            0,
+            "every placed object deleted itself"
+        );
     }
 }
 
@@ -430,14 +434,43 @@ fn write_ini_emits_the_non_bib_cells_in_order() {
             CString::new("999").unwrap().as_ptr(),
             CString::new("stale,999,0").unwrap().as_ptr(),
         );
-        cnc_smudge_map_cell_set(129, SMUDGE_CRATER1 as i32, 2, HOUSE_NONE as i32, OVERLAY_NONE as i32, 0);
-        cnc_smudge_map_cell_set(300, SMUDGE_SCORCH2 as i32, 9, HOUSE_NONE as i32, OVERLAY_NONE as i32, 0);
-        cnc_smudge_map_cell_set(500, SMUDGE_BIB1 as i32, 0, HOUSE_USSR as i32, OVERLAY_NONE as i32, 0);
+        cnc_smudge_map_cell_set(
+            129,
+            SMUDGE_CRATER1 as i32,
+            2,
+            HOUSE_NONE as i32,
+            OVERLAY_NONE as i32,
+            0,
+        );
+        cnc_smudge_map_cell_set(
+            300,
+            SMUDGE_SCORCH2 as i32,
+            9,
+            HOUSE_NONE as i32,
+            OVERLAY_NONE as i32,
+            0,
+        );
+        cnc_smudge_map_cell_set(
+            500,
+            SMUDGE_BIB1 as i32,
+            0,
+            HOUSE_USSR as i32,
+            OVERLAY_NONE as i32,
+            0,
+        );
         cnc_smudge_write_ini();
 
-        assert_eq!(cnc_smudge_ini_count(section.as_ptr()), 2, "the bib is skipped");
-        let key0 = CStr::from_ptr(cnc_smudge_ini_entry(section.as_ptr(), 0)).to_string_lossy().into_owned();
-        let key1 = CStr::from_ptr(cnc_smudge_ini_entry(section.as_ptr(), 1)).to_string_lossy().into_owned();
+        assert_eq!(
+            cnc_smudge_ini_count(section.as_ptr()),
+            2,
+            "the bib is skipped"
+        );
+        let key0 = CStr::from_ptr(cnc_smudge_ini_entry(section.as_ptr(), 0))
+            .to_string_lossy()
+            .into_owned();
+        let key1 = CStr::from_ptr(cnc_smudge_ini_entry(section.as_ptr(), 1))
+            .to_string_lossy()
+            .into_owned();
         assert_eq!(key0, "129");
         assert_eq!(key1, "300");
         let value = |key: &str| -> String {

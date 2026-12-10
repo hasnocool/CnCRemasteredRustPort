@@ -70,21 +70,42 @@ fn type_records_are_shipped() {
         let _guard = serial();
         reset();
         let types = unsafe { overlay_types_mut() };
-        assert_eq!(unsafe { CStr::from_ptr(types[0].IniName.as_ptr()) }.to_bytes(), b"CONC");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[0].IniName.as_ptr()) }.to_bytes(),
+            b"CONC"
+        );
         assert_eq!(types[0].Land, 1);
         assert_eq!(types[0].IsWall, false);
-        assert_eq!(unsafe { CStr::from_ptr(types[1].IniName.as_ptr()) }.to_bytes(), b"SBAG");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[1].IniName.as_ptr()) }.to_bytes(),
+            b"SBAG"
+        );
         assert_eq!(types[1].Land, 4);
         assert_eq!(types[1].IsWall, true);
-        assert_eq!(unsafe { CStr::from_ptr(types[6].IniName.as_ptr()) }.to_bytes(), b"TI1");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[6].IniName.as_ptr()) }.to_bytes(),
+            b"TI1"
+        );
         assert_eq!(types[6].Land, 5);
-        assert_eq!(unsafe { CStr::from_ptr(types[18].IniName.as_ptr()) }.to_bytes(), b"ROAD");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[18].IniName.as_ptr()) }.to_bytes(),
+            b"ROAD"
+        );
         assert_eq!(types[18].Land, 1);
-        assert_eq!(unsafe { CStr::from_ptr(types[19].IniName.as_ptr()) }.to_bytes(), b"SQUISH");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[19].IniName.as_ptr()) }.to_bytes(),
+            b"SQUISH"
+        );
         assert_eq!(types[19].Land, 0);
-        assert_eq!(unsafe { CStr::from_ptr(types[28].IniName.as_ptr()) }.to_bytes(), b"WCRATE");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[28].IniName.as_ptr()) }.to_bytes(),
+            b"WCRATE"
+        );
         assert_eq!(types[28].IsCrate, true);
-        assert_eq!(unsafe { CStr::from_ptr(types[29].IniName.as_ptr()) }.to_bytes(), b"SCRATE");
+        assert_eq!(
+            unsafe { CStr::from_ptr(types[29].IniName.as_ptr()) }.to_bytes(),
+            b"SCRATE"
+        );
         assert_eq!(types[29].IsCrate, true);
         assert_eq!(types[2].IsCrushable, true);
         assert_eq!(types[20].IsCrushable, true);

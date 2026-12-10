@@ -53,8 +53,8 @@ fn the_table_walk_is_the_shipped_permutation() {
         *d = sim_random();
     }
     assert_eq!(draws[0], 0xCE);
-    assert_eq!(draws[254], 0x6A);   // table[255]
-    assert_eq!(draws[255], 0x47);   // table[0] -- the byte wrap
+    assert_eq!(draws[254], 0x6A); // table[255]
+    assert_eq!(draws[255], 0x47); // table[0] -- the byte wrap
 
     let mut seen = [false; 256];
     for &v in &draws {

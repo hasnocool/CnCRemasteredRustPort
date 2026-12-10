@@ -44,8 +44,8 @@ mod generated {
     include!("generated.rs");
 }
 
-pub use generated::*;
 pub use generated::CNC_Audio_Record as AudioRecord;
+pub use generated::*;
 
 /// `SampleType` and `Debug_Quiet`, the two gates `Is_Speaking` reads.
 pub fn configure(sample_type: u32, debug_quiet: bool) {
@@ -56,12 +56,8 @@ pub fn configure(sample_type: u32, debug_quiet: bool) {
 }
 
 /// `Sound_Effect(VocType, fixed, int, signed short, HousesType)`.
-pub fn sound_effect(voc: i32, volume: i32, variation: i32, pan: i16,
-                    house: i32) -> i32 {
-    unsafe {
-        Sound_Effect_41(voc as VocType, volume, variation, pan,
-                        house as HousesType)
-    }
+pub fn sound_effect(voc: i32, volume: i32, variation: i32, pan: i16, house: i32) -> i32 {
+    unsafe { Sound_Effect_41(voc as VocType, volume, variation, pan, house as HousesType) }
 }
 
 /// `Sound_Effect(VocType, COORDINATE, int, HousesType)`.
@@ -142,17 +138,25 @@ pub unsafe extern "C" fn cnc_audio_configure(sample_type: u32, debug_quiet: i32)
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_audio_sound_effect(voc: i32, volume: i32,
-                                                variation: i32, pan: i32,
-                                                house: i32) -> i32 {
+pub unsafe extern "C" fn cnc_audio_sound_effect(
+    voc: i32,
+    volume: i32,
+    variation: i32,
+    pan: i32,
+    house: i32,
+) -> i32 {
     sound_effect(voc, volume, variation, pan as i16, house)
 }
 
 /// # Safety
 /// Nothing.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_audio_sound_effect_at(voc: i32, coord: u32,
-                                                   variation: i32, house: i32) {
+pub unsafe extern "C" fn cnc_audio_sound_effect_at(
+    voc: i32,
+    coord: u32,
+    variation: i32,
+    house: i32,
+) {
     sound_effect_at(voc, coord, variation, house)
 }
 
@@ -180,8 +184,7 @@ pub unsafe extern "C" fn cnc_audio_speech_name(voice: i32) -> *const c_char {
 /// # Safety
 /// `house` is only forwarded to the recorder, never dereferenced.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_audio_speak(voice: i32, house: *mut c_void,
-                                         coord: u32) {
+pub unsafe extern "C" fn cnc_audio_speak(voice: i32, house: *mut c_void, coord: u32) {
     speak(voice, house, coord)
 }
 

@@ -158,10 +158,7 @@ pub unsafe extern "C" fn cnc_template_init() {
 /// deletes itself, exactly as the shipped code does; the returned pointer is
 /// then only an observation of the allocation that was made.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_template_new(
-    template_type: u16,
-    pos: i32,
-) -> *mut TemplateClass {
+pub unsafe extern "C" fn cnc_template_new(template_type: u16, pos: i32) -> *mut TemplateClass {
     let size = std::mem::size_of::<TemplateClass>();
     let memory = TemplateClass::operator_new_1(size) as *mut TemplateClass;
     if memory.is_null() {
@@ -347,7 +344,10 @@ pub unsafe extern "C" fn cnc_template_pool_active() -> i32 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_template_pool_id(object: *const TemplateClass) -> i32 {
-    TemplateHeapClass::ID(generated::templates_mut(), object as *const std::ffi::c_void)
+    TemplateHeapClass::ID(
+        generated::templates_mut(),
+        object as *const std::ffi::c_void,
+    )
 }
 
 /// The reached template object fields.
@@ -417,6 +417,8 @@ pub unsafe extern "C" fn cnc_template_class_height(object: *const TemplateClass)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_template_class_image(object: *const TemplateClass) -> *const std::ffi::c_void {
+pub unsafe extern "C" fn cnc_template_class_image(
+    object: *const TemplateClass,
+) -> *const std::ffi::c_void {
     (*(*object).Class).ImageData
 }

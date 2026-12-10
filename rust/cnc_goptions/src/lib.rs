@@ -157,7 +157,9 @@ static mut OUT_LIST: EventListClass = EventListClass {};
 static mut SESSION: SessionClass = SessionClass {
     Type: 0,
     Players: PlayerListClass {
-        Items: [PlayerStub { Player: PlayerStub_PlayerInfo { ID: 0 } }; 8],
+        Items: [PlayerStub {
+            Player: PlayerStub_PlayerInfo { ID: 0 },
+        }; 8],
         N: 0,
     },
 };
@@ -165,7 +167,9 @@ static mut SCEN: ScenarioClass = ScenarioClass {
     ScenarioName: std::ptr::null_mut(),
     BriefMovie: std::ptr::null_mut(),
 };
-static mut ALL_SURFACES: AllSurfacesClass = AllSurfacesClass { SurfacesRestored: false };
+static mut ALL_SURFACES: AllSurfacesClass = AllSurfacesClass {
+    SurfacesRestored: false,
+};
 static mut BREAKOUT_ALLOWED: bool = false;
 static mut PLAYER_RESTARTS: bool = false;
 static mut FONT_HEIGHT: i32 = 8;
@@ -187,23 +191,57 @@ static mut SCHEME: RemapControlType = RemapControlType {
     Bar: 0,
 };
 
-pub fn seen_buff() -> *mut GraphicViewPortClass { &raw mut SEEN_BUFF }
-pub fn hid_page() -> *mut GraphicViewPortClass { &raw mut HID_PAGE }
-pub fn keyboard() -> *mut *mut KeyboardClass { &raw mut KEYBOARD_PTR }
-pub fn map() -> *mut MapClass { &raw mut MAP_OBJ }
-pub fn theme() -> *mut ThemeClass { &raw mut THEME_OBJ }
-pub fn black_palette() -> *mut PaletteClass { &raw mut BLACK_PALETTE }
-pub fn white_palette() -> *mut PaletteClass { &raw mut WHITE_PALETTE }
-pub fn game_palette() -> *mut PaletteClass { &raw mut GAME_PALETTE }
-pub fn out_list() -> *mut EventListClass { &raw mut OUT_LIST }
-pub fn session() -> *mut SessionClass { &raw mut SESSION }
-pub fn scen() -> *mut ScenarioClass { &raw mut SCEN }
-pub fn all_surfaces() -> *mut AllSurfacesClass { &raw mut ALL_SURFACES }
-pub fn breakout_allowed() -> *mut bool { &raw mut BREAKOUT_ALLOWED }
-pub fn player_restarts() -> *mut bool { &raw mut PLAYER_RESTARTS }
-pub fn font_height() -> *mut i32 { &raw mut FONT_HEIGHT }
-pub fn font_spacing() -> *mut i32 { &raw mut FONT_Y_SPACING }
-pub fn color_scheme() -> *mut RemapControlType { &raw mut SCHEME }
+pub fn seen_buff() -> *mut GraphicViewPortClass {
+    &raw mut SEEN_BUFF
+}
+pub fn hid_page() -> *mut GraphicViewPortClass {
+    &raw mut HID_PAGE
+}
+pub fn keyboard() -> *mut *mut KeyboardClass {
+    &raw mut KEYBOARD_PTR
+}
+pub fn map() -> *mut MapClass {
+    &raw mut MAP_OBJ
+}
+pub fn theme() -> *mut ThemeClass {
+    &raw mut THEME_OBJ
+}
+pub fn black_palette() -> *mut PaletteClass {
+    &raw mut BLACK_PALETTE
+}
+pub fn white_palette() -> *mut PaletteClass {
+    &raw mut WHITE_PALETTE
+}
+pub fn game_palette() -> *mut PaletteClass {
+    &raw mut GAME_PALETTE
+}
+pub fn out_list() -> *mut EventListClass {
+    &raw mut OUT_LIST
+}
+pub fn session() -> *mut SessionClass {
+    &raw mut SESSION
+}
+pub fn scen() -> *mut ScenarioClass {
+    &raw mut SCEN
+}
+pub fn all_surfaces() -> *mut AllSurfacesClass {
+    &raw mut ALL_SURFACES
+}
+pub fn breakout_allowed() -> *mut bool {
+    &raw mut BREAKOUT_ALLOWED
+}
+pub fn player_restarts() -> *mut bool {
+    &raw mut PLAYER_RESTARTS
+}
+pub fn font_height() -> *mut i32 {
+    &raw mut FONT_HEIGHT
+}
+pub fn font_spacing() -> *mut i32 {
+    &raw mut FONT_Y_SPACING
+}
+pub fn color_scheme() -> *mut RemapControlType {
+    &raw mut SCHEME
+}
 
 // ---------------------------------------------------------------------------
 // The closure the generated code calls (mirrors `goptionsstub.cpp`).
@@ -238,7 +276,14 @@ pub unsafe fn keyboard_clear(_this: *mut KeyboardClass) {
     RECORD.KeyboardClearCalls += 1;
 }
 
-pub unsafe fn rec_fancy(text: i32, x: i32, y: i32, fore: *mut RemapControlType, back: u32, flag: u16) {
+pub unsafe fn rec_fancy(
+    text: i32,
+    x: i32,
+    y: i32,
+    fore: *mut RemapControlType,
+    back: u32,
+    flag: u16,
+) {
     if RECORD.FancyCalls == 0 {
         RECORD.FancyText = text;
         RECORD.FancyX = x;
@@ -250,8 +295,12 @@ pub unsafe fn rec_fancy(text: i32, x: i32, y: i32, fore: *mut RemapControlType, 
     RECORD.FancyCalls += 1;
 }
 
-pub unsafe fn seen_width(_this: *mut GraphicViewPortClass) -> i32 { SEEN_W }
-pub unsafe fn seen_height(_this: *mut GraphicViewPortClass) -> i32 { SEEN_H }
+pub unsafe fn seen_width(_this: *mut GraphicViewPortClass) -> i32 {
+    SEEN_W
+}
+pub unsafe fn seen_height(_this: *mut GraphicViewPortClass) -> i32 {
+    SEEN_H
+}
 
 pub unsafe fn hid_clear(_this: *mut GraphicViewPortClass) {
     RECORD.HidClearCalls += 1;
@@ -286,8 +335,12 @@ pub unsafe fn rec_caption(id: i32, x: i32, y: i32, w: i32) {
     RECORD.CaptionCalls += 1;
 }
 
-pub unsafe fn rec_hide_mouse() { RECORD.HideMouseCalls += 1; }
-pub unsafe fn rec_show_mouse() { RECORD.ShowMouseCalls += 1; }
+pub unsafe fn rec_hide_mouse() {
+    RECORD.HideMouseCalls += 1;
+}
+pub unsafe fn rec_show_mouse() {
+    RECORD.ShowMouseCalls += 1;
+}
 
 pub unsafe fn hilite_tab(id: i32) {
     RECORD.HiliteTabCalls += 1;
@@ -297,20 +350,46 @@ pub unsafe fn hilite_tab(id: i32) {
 pub unsafe fn rec_button(id: i32, text: i32, style: i32, x: i32, y: i32, w: i32, h: i32) {
     if RECORD.ButtonCreations < 8 {
         RECORD.Buttons[RECORD.ButtonCreations as usize] = CNC_GOptions_Button {
-            id, text, style, x, y, w, h,
+            id,
+            text,
+            style,
+            x,
+            y,
+            w,
+            h,
         };
     }
     RECORD.ButtonCreations += 1;
 }
 
 pub unsafe fn rec_add_tail(
-    this_kind: i32, this_id: i32, this_x: i32, this_y: i32, this_w: i32, this_h: i32,
-    list_kind: i32, list_id: i32, list_x: i32, list_y: i32, list_w: i32, list_h: i32,
+    this_kind: i32,
+    this_id: i32,
+    this_x: i32,
+    this_y: i32,
+    this_w: i32,
+    this_h: i32,
+    list_kind: i32,
+    list_id: i32,
+    list_x: i32,
+    list_y: i32,
+    list_w: i32,
+    list_h: i32,
 ) {
     if RECORD.AddTailCalls < 16 {
         RECORD.AddTail[RECORD.AddTailCalls as usize] = CNC_GOptions_AddTail {
-            this_kind, this_id, this_x, this_y, this_w, this_h,
-            list_kind, list_id, list_x, list_y, list_w, list_h,
+            this_kind,
+            this_id,
+            this_x,
+            this_y,
+            this_w,
+            this_h,
+            list_kind,
+            list_id,
+            list_x,
+            list_y,
+            list_w,
+            list_h,
         };
     }
     RECORD.AddTailCalls += 1;
@@ -324,11 +403,25 @@ pub unsafe fn rec_draw_all(forced: i32) {
 }
 
 pub unsafe fn rec_draw_visit(
-    kind: i32, id: i32, x: i32, y: i32, w: i32, h: i32, redrew: i32, repaint: i32,
+    kind: i32,
+    id: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    redrew: i32,
+    repaint: i32,
 ) {
     if RECORD.VisitCalls < 32 {
         RECORD.Visits[RECORD.VisitCalls as usize] = CNC_GOptions_Visit {
-            kind, id, x, y, w, h, redrew, repaint,
+            kind,
+            id,
+            x,
+            y,
+            w,
+            h,
+            redrew,
+            repaint,
         };
     }
     RECORD.VisitCalls += 1;
@@ -384,7 +477,13 @@ pub unsafe fn game_controls_process(_this: *mut GameControlsClass) {
     RECORD.GameControlsCalls += 1;
 }
 
-pub unsafe fn message_box_process(_this: *mut WWMessageBox, a0: i32, a1: i32, a2: i32, a3: i32) -> i32 {
+pub unsafe fn message_box_process(
+    _this: *mut WWMessageBox,
+    a0: i32,
+    a1: i32,
+    a2: i32,
+    a3: i32,
+) -> i32 {
     RECORD.MessageBoxCalls += 1;
     RECORD.MBArgs0 = a0;
     RECORD.MBArgs1 = a1;
@@ -557,15 +656,41 @@ pub fn push_input(key: i32) {
     }
 }
 
-pub fn set_main_loop(result: i32) { unsafe { MAIN_LOOP_RESULT = result; } }
-pub fn set_load_result(result: i32) { unsafe { LOAD_RESULT = result; } }
-pub fn set_restate_result(result: i32) { unsafe { RESTATE_RESULT = result; } }
-pub fn set_surrender_result(result: i32) { unsafe { SURRENDER_RESULT = result; } }
-pub fn set_message_box_result(result: i32) { unsafe { MESSAGE_BOX_RESULT = result; } }
-pub fn set_session_type(ty: i32) { unsafe { SESSION.Type = ty; } }
+pub fn set_main_loop(result: i32) {
+    unsafe {
+        MAIN_LOOP_RESULT = result;
+    }
+}
+pub fn set_load_result(result: i32) {
+    unsafe {
+        LOAD_RESULT = result;
+    }
+}
+pub fn set_restate_result(result: i32) {
+    unsafe {
+        RESTATE_RESULT = result;
+    }
+}
+pub fn set_surrender_result(result: i32) {
+    unsafe {
+        SURRENDER_RESULT = result;
+    }
+}
+pub fn set_message_box_result(result: i32) {
+    unsafe {
+        MESSAGE_BOX_RESULT = result;
+    }
+}
+pub fn set_session_type(ty: i32) {
+    unsafe {
+        SESSION.Type = ty;
+    }
+}
 
 pub fn set_players(count: i32) {
-    unsafe { SESSION.Players.N = count; }
+    unsafe {
+        SESSION.Players.N = count;
+    }
 }
 
 pub fn set_player(index: i32, id: i32, defeated: i32) {
@@ -594,7 +719,9 @@ pub fn set_seen(width: i32, height: i32) {
 }
 
 pub fn set_surfaces(restored: bool) {
-    unsafe { ALL_SURFACES.SurfacesRestored = restored; }
+    unsafe {
+        ALL_SURFACES.SurfacesRestored = restored;
+    }
 }
 
 pub fn set_flags(breakout: bool, restarts: bool) {
@@ -604,8 +731,12 @@ pub fn set_flags(breakout: bool, restarts: bool) {
     }
 }
 
-pub fn breakout_get() -> bool { unsafe { BREAKOUT_ALLOWED } }
-pub fn restarts_get() -> bool { unsafe { PLAYER_RESTARTS } }
+pub fn breakout_get() -> bool {
+    unsafe { BREAKOUT_ALLOWED }
+}
+pub fn restarts_get() -> bool {
+    unsafe { PLAYER_RESTARTS }
+}
 
 // ---------------------------------------------------------------------------
 // Safe wrapper over the generated dialog object.
@@ -715,19 +846,33 @@ pub extern "C" fn cnc_goptions_push_input(key: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_main_loop(result: i32) { set_main_loop(result); }
+pub extern "C" fn cnc_goptions_set_main_loop(result: i32) {
+    set_main_loop(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_load_result(result: i32) { set_load_result(result); }
+pub extern "C" fn cnc_goptions_set_load_result(result: i32) {
+    set_load_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_restate(result: i32) { set_restate_result(result); }
+pub extern "C" fn cnc_goptions_set_restate(result: i32) {
+    set_restate_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_surrender(result: i32) { set_surrender_result(result); }
+pub extern "C" fn cnc_goptions_set_surrender(result: i32) {
+    set_surrender_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_message_box(result: i32) { set_message_box_result(result); }
+pub extern "C" fn cnc_goptions_set_message_box(result: i32) {
+    set_message_box_result(result);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_session_type(ty: i32) { set_session_type(ty); }
+pub extern "C" fn cnc_goptions_set_session_type(ty: i32) {
+    set_session_type(ty);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_players(count: i32) { set_players(count); }
+pub extern "C" fn cnc_goptions_set_players(count: i32) {
+    set_players(count);
+}
 #[no_mangle]
 pub extern "C" fn cnc_goptions_set_player(index: i32, id: i32, defeated: i32) {
     set_player(index, id, defeated);
@@ -737,17 +882,25 @@ pub extern "C" fn cnc_goptions_set_scen(scenario: *mut c_char, brief: *mut c_cha
     set_scen(scenario, brief);
 }
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_seen(width: i32, height: i32) { set_seen(width, height); }
+pub extern "C" fn cnc_goptions_set_seen(width: i32, height: i32) {
+    set_seen(width, height);
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_set_surfaces(restored: i32) { set_surfaces(restored != 0); }
+pub extern "C" fn cnc_goptions_set_surfaces(restored: i32) {
+    set_surfaces(restored != 0);
+}
 #[no_mangle]
 pub extern "C" fn cnc_goptions_set_flags(breakout: i32, restarts: i32) {
     set_flags(breakout != 0, restarts != 0);
 }
 #[no_mangle]
-pub extern "C" fn cnc_goptions_breakout_get() -> i32 { breakout_get() as i32 }
+pub extern "C" fn cnc_goptions_breakout_get() -> i32 {
+    breakout_get() as i32
+}
 #[no_mangle]
-pub extern "C" fn cnc_goptions_restarts_get() -> i32 { restarts_get() as i32 }
+pub extern "C" fn cnc_goptions_restarts_get() -> i32 {
+    restarts_get() as i32
+}
 
 #[no_mangle]
 pub extern "C" fn cnc_goptions_redraw_get() -> i32 {
@@ -756,10 +909,14 @@ pub extern "C" fn cnc_goptions_redraw_get() -> i32 {
 
 #[no_mangle]
 pub extern "C" fn cnc_goptions_redraw_set(value: i32) {
-    unsafe { *RedrawOptionsMenu_30_get_mut() = value != 0; }
+    unsafe {
+        *RedrawOptionsMenu_30_get_mut() = value != 0;
+    }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_goptions_init_globals() {
-    unsafe { __cpp2rust_init_globals(); }
+    unsafe {
+        __cpp2rust_init_globals();
+    }
 }

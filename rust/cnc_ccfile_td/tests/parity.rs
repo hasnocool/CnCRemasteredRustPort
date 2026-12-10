@@ -114,7 +114,11 @@ fn a_resident_member_copies_from_ram() {
     let (from_disk, pointer, start, position, length) = f.state();
     assert!(!from_disk);
     assert!(pointer.is_null());
-    assert_eq!((start, position, length), (0, 0, 0), "Close clears the fields");
+    assert_eq!(
+        (start, position, length),
+        (0, 0, 0),
+        "Close clears the fields"
+    );
 }
 
 /// The seek arithmetic (`CCFILE.CPP:279-293`): the three origins, then `+pos`,
@@ -158,8 +162,13 @@ fn a_disk_member_reads_through_the_archive() {
 
     let mut out = [0 as c_char; 512];
     assert!(unsafe { cnc_ccfile_td_file_name(&f, out.as_mut_ptr(), 512) } > 0);
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(out.as_ptr()) }.to_str().unwrap(),
-               requested, "Set_Name restored the requested name");
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(out.as_ptr()) }
+            .to_str()
+            .unwrap(),
+        requested,
+        "Set_Name restored the requested name"
+    );
 
     let mut buf = [0u8; 8];
     assert_eq!(unsafe { f.read(buf.as_mut_ptr() as *mut c_void, 8) }, 8);
@@ -199,12 +208,18 @@ fn the_compat_shim_opens_by_index() {
         assert!(h >= 0, "a slot was free");
         assert_eq!(cnc_ccfile_td_file_size(h), 8);
         let mut buf = [0u8; 4];
-        assert_eq!(cnc_ccfile_td_read_file(h, buf.as_mut_ptr() as *mut c_void, 4), 4);
+        assert_eq!(
+            cnc_ccfile_td_read_file(h, buf.as_mut_ptr() as *mut c_void, 4),
+            4
+        );
         assert_eq!(&buf, b"0123");
         assert_eq!(cnc_ccfile_td_seek_file(h, 4, SEEK_SET), 4);
         cnc_ccfile_td_close_file(h);
         assert_eq!(cnc_ccfile_td_file_size(h), 0);
-        assert_eq!(cnc_ccfile_td_open_file(cname("missing.bin").as_ptr(), READ_MODE), -1);
+        assert_eq!(
+            cnc_ccfile_td_open_file(cname("missing.bin").as_ptr(), READ_MODE),
+            -1
+        );
         cnc_ccfile_td_wwdos_shutdown();
         cnc_ccfile_td_unfragment_file_cache();
         assert!(cnc_ccfile_td_load_alloc_data(name_ptr(&n)).is_null());

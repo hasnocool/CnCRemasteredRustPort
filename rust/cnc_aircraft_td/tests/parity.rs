@@ -49,7 +49,10 @@ fn ctor_defaults() {
     let air = new_air(AircraftType_AIRCRAFT_ORCA, HousesType_HOUSE_GOOD);
     assert_eq!(air.raw.Ammo, 6);
     assert_eq!(air.raw.Altitude, 24); // FLIGHT_LEVEL
-    assert_eq!(unsafe { AircraftClass::to_AircraftType(&air.raw) }, AircraftType_AIRCRAFT_ORCA);
+    assert_eq!(
+        unsafe { AircraftClass::to_AircraftType(&air.raw) },
+        AircraftType_AIRCRAFT_ORCA
+    );
     assert_eq!(unsafe { air.raw.What_Am_I() }, RTTIType_RTTI_AIRCRAFT);
     assert_eq!(unsafe { AircraftClass::Validate(&air.raw) }, 0);
     assert_eq!(unsafe { air.raw.As_Target() }, 0xFFFF);

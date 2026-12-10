@@ -46,9 +46,7 @@ mod generated {
     include!("generated.rs");
 }
 
-pub use generated::{
-    fixed, CellClass, CrateClass, MapClass, OverlayType, RulesClass, SpeedType,
-};
+pub use generated::{fixed, CellClass, CrateClass, MapClass, OverlayType, RulesClass, SpeedType};
 
 /// `DEFINES.H:3123`'s tick rate.
 pub const TICKS_PER_SECOND: i32 = 15;
@@ -143,9 +141,7 @@ impl Crate {
 
     /// The countdown's remaining ticks, through the shipped conversion.
     pub fn timer_value(&self) -> u32 {
-        unsafe {
-            generated::CDTimerClass_FrameTimerClass_::Value(&raw const self.raw.Timer)
-        }
+        unsafe { generated::CDTimerClass_FrameTimerClass_::Value(&raw const self.raw.Timer) }
     }
 
     /// The countdown's armed value, in ticks.
@@ -204,11 +200,7 @@ pub fn set_rule(crate_time: i32, water_num: i32, water_den: i32) {
     unsafe {
         let rule = generated::crate_rule_mut();
         generated::fixed::construct_1(&raw mut rule.CrateTime, crate_time);
-        generated::fixed::construct_2(
-            &raw mut rule.WaterCrateChance,
-            water_num,
-            water_den,
-        );
+        generated::fixed::construct_2(&raw mut rule.WaterCrateChance, water_num, water_den);
     }
 }
 
@@ -220,8 +212,7 @@ pub fn crate_time() -> i32 {
 /// `Rule.WaterCrateChance`, converted to a whole percentage.
 pub fn water_crate_chance() -> i32 {
     unsafe {
-        generated::fixed::to_u32(&raw const generated::crate_rule_mut().WaterCrateChance)
-            as i32
+        generated::fixed::to_u32(&raw const generated::crate_rule_mut().WaterCrateChance) as i32
     }
 }
 

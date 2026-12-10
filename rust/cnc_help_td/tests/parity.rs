@@ -68,11 +68,23 @@ fn the_flattened_layout_is_the_shipped_one() {
     let _serial = serial();
     assert_eq!(size_of::<u32>(), 4, "COORDINATE is the Win32 unsigned long");
     assert_eq!(size_of::<i16>(), 2, "CELL is signed short");
-    assert_eq!(offset_of!(HelpClass, TacticalCoord), 0, "the prefix starts here");
-    assert_eq!(offset_of!(HelpClass, IsToRedraw), 20, "the DisplayClass fields are first");
+    assert_eq!(
+        offset_of!(HelpClass, TacticalCoord),
+        0,
+        "the prefix starts here"
+    );
+    assert_eq!(
+        offset_of!(HelpClass, IsToRedraw),
+        20,
+        "the DisplayClass fields are first"
+    );
     assert_eq!(offset_of!(HelpClass, X), 52, "the module's position field");
     assert_eq!(offset_of!(HelpClass, Text), 72, "the module's text field");
-    assert_eq!(size_of::<HelpClass>(), 80, "48 bytes of prefix plus twelve words");
+    assert_eq!(
+        size_of::<HelpClass>(),
+        80,
+        "48 bytes of prefix plus twelve words"
+    );
 }
 
 /// `Overlap_List` puts `REFRESH_EOL` first with no text or a live timer
@@ -92,7 +104,10 @@ fn the_overlap_list_starts_with_refresh_eol_while_the_timer_runs() {
     help.help_text(100, 10, 20, 5, false, 0);
     help.set_text(100);
     let filled = help.overlap_list_values();
-    assert_ne!(filled[0], REFRESH_EOL, "a measured list replaces the sentinel");
+    assert_ne!(
+        filled[0], REFRESH_EOL,
+        "a measured list replaces the sentinel"
+    );
     set_inputs(60, 0, 0, 8, 1);
     let kept = help.overlap_list_values();
     assert_eq!(kept[0], filled[0], "a live timer keeps the measured list");
@@ -109,7 +124,11 @@ fn help_text_records_the_position_timer_and_cost_only_on_change() {
     assert_eq!(help.x(), -7, "x == -1 takes Get_Mouse_X");
     assert_eq!(help.y(), -9, "y == -1 takes Get_Mouse_Y");
     assert!(!help.is_right(), "movement coordinates are left-placed");
-    assert_eq!(rec().TimerSetValue[1], HELP_DELAY, "the delayed pop-up is 60");
+    assert_eq!(
+        rec().TimerSetValue[1],
+        HELP_DELAY,
+        "the delayed pop-up is 60"
+    );
     assert_eq!(HELP_DELAY, 60, "TIMER_SECOND * 1");
 
     help.help_text(101, 40, 50, BLACK, true, 1234);
@@ -124,7 +143,11 @@ fn help_text_records_the_position_timer_and_cost_only_on_change() {
     let sets = rec().TimerSetCalls;
     help.help_text(101, 1, 2, 3, false, 0);
     assert_eq!(help.x(), 40, "an unchanged text keeps the position");
-    assert_eq!(rec().TimerSetCalls, sets, "an unchanged text keeps the timer");
+    assert_eq!(
+        rec().TimerSetCalls,
+        sets,
+        "an unchanged text keeps the timer"
+    );
 }
 
 /// `Help_Text` refreshes the cells under the old text (`HELP.CPP:225-227`).
@@ -188,10 +211,18 @@ fn draw_it_prints_under_the_shipped_gate_and_colours() {
     assert_eq!(rec().FancyKind[0], 0, "the text-number renderer");
     assert_eq!(rec().FancyTextNum[0], 100, "the text number");
     assert_eq!(rec().FancyBack[0], BLACK as u32, "back is BLACK");
-    assert_eq!(rec().FancyFlag[0], HELP_TEXT_FLAGS as u32, "TPF_MAP|TPF_NOSHADOW");
+    assert_eq!(
+        rec().FancyFlag[0],
+        HELP_TEXT_FLAGS as u32,
+        "TPF_MAP|TPF_NOSHADOW"
+    );
     assert_eq!(HELP_TEXT_FLAGS, 0x17, "0x0007|0x0010");
     assert_eq!(rec().RectCalls, 1, "the text box");
-    assert_eq!(rec().RectColor[0], help.color(), "the box is the text colour");
+    assert_eq!(
+        rec().RectColor[0],
+        help.color(),
+        "the box is the text colour"
+    );
     assert_eq!(rec().UnlockCalls, 1, "the logic page is unlocked");
 
     // A cost adds `$<cost>`, a second box, and the underline.
@@ -207,8 +238,11 @@ fn draw_it_prints_under_the_shipped_gate_and_colours() {
     assert_eq!(rec().LineCalls, 1, "the cost adds the underline");
     assert_eq!(rec().LineColor[0], BLACK, "the underline is BLACK");
     // `$1234` measures 5 * 7 = 35, so `MIN(width+1, Width) - 1` is Width - 1.
-    assert_eq!(rec().LineDX[0], help.draw_x() + help.width() - 1,
-        "the underline is MIN(width+1, Width) - 1");
+    assert_eq!(
+        rec().LineDX[0],
+        help.draw_x() + help.width() - 1,
+        "the underline is MIN(width+1, Width) - 1"
+    );
 
     // A failed lock prints nothing; an unexpired unforced draw prints nothing.
     reset();
@@ -219,7 +253,11 @@ fn draw_it_prints_under_the_shipped_gate_and_colours() {
     reset();
     set_inputs(60, 0, 0, 8, 1);
     help.draw_it(false);
-    assert_eq!(rec().LockCalls, 0, "an unexpired unforced draw prints nothing");
+    assert_eq!(
+        rec().LockCalls,
+        0,
+        "an unexpired unforced draw prints nothing"
+    );
 }
 
 /// `Set_Text`'s three placements and the cost's line count (`HELP.CPP:314-341`).
@@ -282,13 +320,23 @@ fn the_map_resets_pass_through_the_base_and_none_is_a_no_op() {
     help.help_text(100, 10, 20, 5, false, 0);
 
     let mut distance = 7;
-    assert!(help.scroll_map(0, &mut distance, false), "a dry scroll succeeds");
+    assert!(
+        help.scroll_map(0, &mut distance, false),
+        "a dry scroll succeeds"
+    );
     assert_eq!(help.text(), 100, "a dry scroll keeps the text");
     assert_eq!(rec().BaseScrollMapCalls, 1, "the base scroll is called");
-    assert_eq!(rec().BaseScrollDistance[0], 7, "the distance passes through");
+    assert_eq!(
+        rec().BaseScrollDistance[0],
+        7,
+        "the distance passes through"
+    );
 
     let mut distance = 9;
-    assert!(help.scroll_map(0, &mut distance, true), "a real scroll succeeds");
+    assert!(
+        help.scroll_map(0, &mut distance, true),
+        "a real scroll succeeds"
+    );
     assert_eq!(help.text(), 0, "a real scroll resets through Help_Text");
 
     reset();
@@ -301,6 +349,10 @@ fn the_map_resets_pass_through_the_base_and_none_is_a_no_op() {
     reset();
     help.help_text(100, 10, 20, 5, false, 0);
     help.init_clear();
-    assert_eq!(help.text(), 100, "Init_Clear's Set_Text(TXT_NONE) is a no-op");
+    assert_eq!(
+        help.text(),
+        100,
+        "Init_Clear's Set_Text(TXT_NONE) is a no-op"
+    );
     assert_eq!(rec().BaseInitClearCalls, 1, "the base clear is called");
 }

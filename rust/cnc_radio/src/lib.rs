@@ -152,10 +152,15 @@ impl Radio {
     /// establishes one unless it is already talking to someone else
     /// (`RADIO_NEGATIVE`); everything else forwards to the flattened base,
     /// which answers `ROGER` only to `RADIO_REDRAW`.
-    pub fn receive_message(&mut self, from: *mut Radio, message: RadioMessageType,
-                           param: &mut i64) -> RadioMessageType {
+    pub fn receive_message(
+        &mut self,
+        from: *mut Radio,
+        message: RadioMessageType,
+        param: &mut i64,
+    ) -> RadioMessageType {
         unsafe {
-            self.raw.Receive_Message(from as *mut generated::RadioClass, message, param)
+            self.raw
+                .Receive_Message(from as *mut generated::RadioClass, message, param)
         }
     }
 
@@ -163,20 +168,28 @@ impl Radio {
     /// is already tuned to; no target at all answers `RADIO_STATIC`. `HELLO`
     /// first breaks any existing contact, then asks, and only a `ROGER` answer
     /// establishes the new one.
-    pub fn transmit_message(&mut self, message: RadioMessageType, param: &mut i64,
-                            to: *mut Radio) -> RadioMessageType {
+    pub fn transmit_message(
+        &mut self,
+        message: RadioMessageType,
+        param: &mut i64,
+        to: *mut Radio,
+    ) -> RadioMessageType {
         unsafe {
-            self.raw.Transmit_Message_7(message, param,
-                                        to as *mut generated::RadioClass)
+            self.raw
+                .Transmit_Message_7(message, param, to as *mut generated::RadioClass)
         }
     }
 
     /// `Transmit_Message(message, to)`: the overload that forwards the global
     /// `LParam` as the parameter.
-    pub fn transmit_message_with_lparam(&mut self, message: RadioMessageType,
-                                        to: *mut Radio) -> RadioMessageType {
+    pub fn transmit_message_with_lparam(
+        &mut self,
+        message: RadioMessageType,
+        to: *mut Radio,
+    ) -> RadioMessageType {
         unsafe {
-            self.raw.Transmit_Message_8(message, to as *mut generated::RadioClass)
+            self.raw
+                .Transmit_Message_8(message, to as *mut generated::RadioClass)
         }
     }
 
@@ -285,7 +298,9 @@ pub unsafe extern "C" fn cnc_radio_old_message(handle: *const Radio, index: i32)
 /// `handle` must be live, or null.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_radio_in_radio_contact(handle: *const Radio) -> i32 {
-    handle.as_ref().map_or(0, |r| i32::from(r.in_radio_contact()))
+    handle
+        .as_ref()
+        .map_or(0, |r| i32::from(r.in_radio_contact()))
 }
 
 /// Whether `Radio` is the exact target handle.
@@ -293,8 +308,7 @@ pub unsafe extern "C" fn cnc_radio_in_radio_contact(handle: *const Radio) -> i32
 /// # Safety
 /// Both handles must be live, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_radio_radio_is(handle: *const Radio,
-                                            target: *const Radio) -> i32 {
+pub unsafe extern "C" fn cnc_radio_radio_is(handle: *const Radio, target: *const Radio) -> i32 {
     match handle.as_ref() {
         Some(r) => i32::from(r.radio_target() == target as *mut Radio),
         None => 0,
@@ -355,9 +369,12 @@ pub unsafe extern "C" fn cnc_radio_mark_calls(handle: *const Radio) -> u32 {
 /// # Safety
 /// `handle` must be live; `from` null or live; `param` non-null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_radio_receive(handle: *mut Radio, from: *mut Radio,
-                                           message: i32,
-                                           param: *mut i64) -> i32 {
+pub unsafe extern "C" fn cnc_radio_receive(
+    handle: *mut Radio,
+    from: *mut Radio,
+    message: i32,
+    param: *mut i64,
+) -> i32 {
     let Some(r) = handle.as_mut() else { return 0 };
     let Some(p) = param.as_mut() else { return 0 };
     r.receive_message(from, message as u8, p) as i32
@@ -368,9 +385,12 @@ pub unsafe extern "C" fn cnc_radio_receive(handle: *mut Radio, from: *mut Radio,
 /// # Safety
 /// `handle` must be live; `to` null or live; `param` non-null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_radio_transmit(handle: *mut Radio, message: i32,
-                                            param: *mut i64,
-                                            to: *mut Radio) -> i32 {
+pub unsafe extern "C" fn cnc_radio_transmit(
+    handle: *mut Radio,
+    message: i32,
+    param: *mut i64,
+    to: *mut Radio,
+) -> i32 {
     let Some(r) = handle.as_mut() else { return 0 };
     let Some(p) = param.as_mut() else { return 0 };
     r.transmit_message(message as u8, p, to) as i32
@@ -381,9 +401,11 @@ pub unsafe extern "C" fn cnc_radio_transmit(handle: *mut Radio, message: i32,
 /// # Safety
 /// `handle` must be live; `to` null or live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_radio_transmit_with_lparam(handle: *mut Radio,
-                                                        message: i32,
-                                                        to: *mut Radio) -> i32 {
+pub unsafe extern "C" fn cnc_radio_transmit_with_lparam(
+    handle: *mut Radio,
+    message: i32,
+    to: *mut Radio,
+) -> i32 {
     match handle.as_mut() {
         Some(r) => r.transmit_message_with_lparam(message as u8, to) as i32,
         None => 0,

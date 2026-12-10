@@ -14,20 +14,18 @@
 //     through Save_Settings.
 
 use cnc_goptions::{
-    cnc_goptions_adjust, cnc_goptions_breakout_get, cnc_goptions_create,
-    cnc_goptions_destroy, cnc_goptions_fields, cnc_goptions_init_globals,
-    cnc_goptions_process, cnc_goptions_push_input, cnc_goptions_record,
-    cnc_goptions_record_reset, cnc_goptions_restarts_get, cnc_goptions_set_flags,
-    cnc_goptions_set_load_result, cnc_goptions_set_main_loop, cnc_goptions_set_message_box,
-    cnc_goptions_set_player, cnc_goptions_set_players, cnc_goptions_set_restate,
-    cnc_goptions_set_scen, cnc_goptions_set_seen, cnc_goptions_set_session_type,
-    cnc_goptions_set_surrender, CNC_GOptions_Record, BUTTON_COUNT, BUTTON_DELETE,
-    BUTTON_GAME, BUTTON_LOAD, BUTTON_QUIT, BUTTON_RESUME, BUTTON_RESTATE, BUTTON_SAVE,
-    GAME_INTERNET, GAME_NORMAL, GAME_SKIRMISH, KN_BUTTON, KN_DOWN, KN_ESC, KN_RETURN,
-    KN_UP, LEFTPRESS, RESFACTOR, RIGHTPRESS, TPF_BUTTON, TPF_TEXT, TXT_CANCEL,
-    TXT_CONFIRM_EXIT, TXT_DELETE_MISSION, TXT_GAME_CONTROLS, TXT_LOAD_MISSION,
-    TXT_QUIT_MISSION, TXT_RESTATE_MISSION, TXT_RESIGN, TXT_RESUME_MISSION,
-    TXT_SAVE_MISSION, WINDOW_EDITOR,
+    cnc_goptions_adjust, cnc_goptions_breakout_get, cnc_goptions_create, cnc_goptions_destroy,
+    cnc_goptions_fields, cnc_goptions_init_globals, cnc_goptions_process, cnc_goptions_push_input,
+    cnc_goptions_record, cnc_goptions_record_reset, cnc_goptions_restarts_get,
+    cnc_goptions_set_flags, cnc_goptions_set_load_result, cnc_goptions_set_main_loop,
+    cnc_goptions_set_message_box, cnc_goptions_set_player, cnc_goptions_set_players,
+    cnc_goptions_set_restate, cnc_goptions_set_scen, cnc_goptions_set_seen,
+    cnc_goptions_set_session_type, cnc_goptions_set_surrender, CNC_GOptions_Record, BUTTON_COUNT,
+    BUTTON_DELETE, BUTTON_GAME, BUTTON_LOAD, BUTTON_QUIT, BUTTON_RESTATE, BUTTON_RESUME,
+    BUTTON_SAVE, GAME_INTERNET, GAME_NORMAL, GAME_SKIRMISH, KN_BUTTON, KN_DOWN, KN_ESC, KN_RETURN,
+    KN_UP, LEFTPRESS, RESFACTOR, RIGHTPRESS, TPF_BUTTON, TPF_TEXT, TXT_CANCEL, TXT_CONFIRM_EXIT,
+    TXT_DELETE_MISSION, TXT_GAME_CONTROLS, TXT_LOAD_MISSION, TXT_QUIT_MISSION, TXT_RESIGN,
+    TXT_RESTATE_MISSION, TXT_RESUME_MISSION, TXT_SAVE_MISSION, WINDOW_EDITOR,
 };
 use std::ffi::c_char;
 
@@ -148,10 +146,7 @@ fn adjust_variables_uses_resfactor_and_seen_size() {
 fn normal_resume_cycles_and_saves() {
     let _serial = serial();
     reset();
-    let rec = run(
-        GAME_NORMAL,
-        &[KN_DOWN, KN_UP, BUTTON_RESUME | KN_BUTTON],
-    );
+    let rec = run(GAME_NORMAL, &[KN_DOWN, KN_UP, BUTTON_RESUME | KN_BUTTON]);
     assert_eq!(rec.ButtonCreations, 7);
     let ids: Vec<i32> = rec.Buttons[..7].iter().map(|b| b.id).collect();
     let texts: Vec<i32> = rec.Buttons[..7].iter().map(|b| b.text).collect();

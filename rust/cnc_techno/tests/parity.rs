@@ -10,8 +10,30 @@ fn new_techno() -> Techno {
     t
 }
 fn new_type() -> TechnoType {
-    TechnoType::new(RTTIType_RTTI_UNITTYPE, 0, 0, c"TEST".as_ptr(), 0, 0, 0, 0, 0, 0,
-        false, false, true, true, false, false, false, false, true, false, 32, 0)
+    TechnoType::new(
+        RTTIType_RTTI_UNITTYPE,
+        0,
+        0,
+        c"TEST".as_ptr(),
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        32,
+        0,
+    )
 }
 fn attach(t: &mut Techno, ty: &TechnoType) {
     t.raw.StoredType = &ty.raw as *const TechnoTypeClass as *const ObjectTypeClass;
@@ -91,4 +113,6 @@ fn parity_all() {
 }
 
 #[test]
-fn parity() { parity_all(); }
+fn parity() {
+    parity_all();
+}

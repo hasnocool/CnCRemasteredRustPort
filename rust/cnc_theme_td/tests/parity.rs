@@ -47,7 +47,9 @@ fn cstr(pointer: *const std::ffi::c_char) -> String {
     if pointer.is_null() {
         return String::new();
     }
-    unsafe { CStr::from_ptr(pointer) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(pointer) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn record() -> ThemeRecord {
@@ -64,7 +66,10 @@ fn the_table_is_the_shipped_one() {
 
     let first = theme_data(0);
     assert_eq!(cstr(first.Name), "AIRSTRIK");
-    assert_eq!((first.Fullname, first.Scenario, first.Duration), (627, 0, 200));
+    assert_eq!(
+        (first.Fullname, first.Scenario, first.Duration),
+        (627, 0, 200)
+    );
     assert!(!first.Normal && !first.Variation && !first.Repeat && first.Available);
 
     let last = theme_data(36);
@@ -117,7 +122,12 @@ fn play_song_streams_aud_or_var() {
     assert_eq!(theme.current(), 1);
     let rec = record();
     assert_eq!(rec.StreamVolume, 0xFF);
-    assert_eq!(CStr::from_bytes_until_nul(&rec.StreamName).unwrap().to_bytes(), b"AIRSTRIK.AUD");
+    assert_eq!(
+        CStr::from_bytes_until_nul(&rec.StreamName)
+            .unwrap()
+            .to_bytes(),
+        b"AIRSTRIK.AUD"
+    );
 
     // `_themes[14].Variation` is true; with `Special.IsVariation` and the file
     // present the name is the `.VAR` one.
@@ -126,7 +136,12 @@ fn play_song_streams_aud_or_var() {
     set_file_available(true);
     theme.play_song(14);
     let rec = record();
-    assert_eq!(CStr::from_bytes_until_nul(&rec.StreamName).unwrap().to_bytes(), b"AOI.VAR");
+    assert_eq!(
+        CStr::from_bytes_until_nul(&rec.StreamName)
+            .unwrap()
+            .to_bytes(),
+        b"AOI.VAR"
+    );
 
     // Without the file the shipped fallback is `.AUD`.
     let mut theme = reset();
@@ -134,7 +149,12 @@ fn play_song_streams_aud_or_var() {
     set_file_available(false);
     theme.play_song(14);
     let rec = record();
-    assert_eq!(CStr::from_bytes_until_nul(&rec.StreamName).unwrap().to_bytes(), b"AOI.AUD");
+    assert_eq!(
+        CStr::from_bytes_until_nul(&rec.StreamName)
+            .unwrap()
+            .to_bytes(),
+        b"AOI.AUD"
+    );
     set_file_available(true);
     set_special(false, false);
 }

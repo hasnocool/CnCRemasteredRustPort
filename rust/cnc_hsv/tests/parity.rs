@@ -108,7 +108,11 @@ fn set_converts_then_registers_in_the_current_palette() {
     red.set(61);
     assert_eq!(
         current_palette_entry(61),
-        cnc_palette::Rgb { red: 63, green: 0, blue: 0 }
+        cnc_palette::Rgb {
+            red: 63,
+            green: 0,
+            blue: 0
+        }
     );
 
     // What lands in the palette is exactly what `to_rgb` computes.
@@ -117,6 +121,10 @@ fn set_converts_then_registers_in_the_current_palette() {
     let rgb = colour.to_rgb();
     assert_eq!(
         current_palette_entry(62),
-        cnc_palette::Rgb { red: rgb.red, green: rgb.green, blue: rgb.blue }
+        cnc_palette::Rgb {
+            red: rgb.red,
+            green: rgb.green,
+            blue: rgb.blue
+        }
     );
 }

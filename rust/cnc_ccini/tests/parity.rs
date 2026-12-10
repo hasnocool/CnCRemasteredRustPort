@@ -119,7 +119,10 @@ Trigger=TRIGGER3\r\n";
     let mut ini = CcIni::new();
     assert_eq!(ini.load(text, false), 1);
 
-    assert_eq!(get_in(&ini, DATA, KIND_BUILDINGS, entry(b"Buildings\0"), -1), 0b11);
+    assert_eq!(
+        get_in(&ini, DATA, KIND_BUILDINGS, entry(b"Buildings\0"), -1),
+        0b11
+    );
     assert_eq!(get_in(&ini, DATA, KIND_UNIT, entry(b"Unit\0"), -1), 0); // HTANK
     assert_eq!(get_in(&ini, DATA, KIND_ANIM, entry(b"Anim\0"), -1), 2); // MOVE_FLASH
     assert_eq!(get_in(&ini, DATA, KIND_ARMOR, entry(b"Armor\0"), -1), 4); // CONCRETE
@@ -139,7 +142,10 @@ Trigger=TRIGGER3\r\n";
     assert_eq!(get_in(&ini, DATA, KIND_WEAPON, entry(b"Weapon\0"), -1), 4); // SCUD
     let allies = (1 << 3) | (1 << 0) | (1 << 1) | (1 << 5) | (1 << 6) | (1 << 7) | (1 << 8);
     let soviet = (1 << 2) | (1 << 4) | (1 << 9);
-    assert_eq!(get_in(&ini, DATA, KIND_OWNERS, entry(b"Owners\0"), 0), allies | soviet);
+    assert_eq!(
+        get_in(&ini, DATA, KIND_OWNERS, entry(b"Owners\0"), 0),
+        allies | soviet
+    );
     assert_eq!(get_in(&ini, DATA, KIND_CRATE, entry(b"Crate\0"), -1), 3); // ARMOR
 
     let trigger = ini.get_trigger(DATA, entry(b"Trigger\0"));
@@ -160,7 +166,12 @@ fn missing_entries_return_the_defaults() {
         42, -1, -1, 0, 42, 42, 42, 40, 42, 42, 42, 42, 42, 42, -1, 42, 42, 42, 42,
     ];
     for (kind, want) in expected.iter().enumerate() {
-        assert_eq!(get(&ini, kind as i32, entry(b"Missing\0"), 42), *want, "kind {}", kind);
+        assert_eq!(
+            get(&ini, kind as i32, entry(b"Missing\0"), 42),
+            *want,
+            "kind {}",
+            kind
+        );
     }
     assert!(ini.get_trigger(DATA, entry(b"Missing\0")).is_null());
 }
@@ -169,7 +180,10 @@ fn missing_entries_return_the_defaults() {
 fn unknown_names_fall_back_to_none_or_default() {
     let mut ini = CcIni::new();
     assert_eq!(
-        ini.load(b"[Data]\r\nUnit=NOSUCH\r\nArmor=NOSUCH\r\nHouse=NOSUCH\r\n", false),
+        ini.load(
+            b"[Data]\r\nUnit=NOSUCH\r\nArmor=NOSUCH\r\nHouse=NOSUCH\r\n",
+            false
+        ),
         1
     );
     assert_eq!(get_in(&ini, DATA, KIND_UNIT, entry(b"Unit\0"), 99), -1);
@@ -187,7 +201,10 @@ fn owners_group_words_round_trip() {
     assert!(text.contains("Owners=allies,soviet\r\n"));
     let mut back = CcIni::new();
     assert_eq!(back.load(text.as_bytes(), false), 1);
-    assert_eq!(get(&back, KIND_OWNERS, entry(b"Owners\0"), 0), allies | soviet);
+    assert_eq!(
+        get(&back, KIND_OWNERS, entry(b"Owners\0"), 0),
+        allies | soviet
+    );
 }
 
 #[test]

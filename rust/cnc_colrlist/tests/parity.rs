@@ -22,7 +22,9 @@ use cnc_colrlist::*;
 static SERIAL: Mutex<()> = Mutex::new(());
 
 fn serial() -> MutexGuard<'static, ()> {
-    SERIAL.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    SERIAL
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
 fn color(value: u8) -> RemapControlType {
@@ -74,7 +76,10 @@ fn add_item_appends_the_colour_before_the_text() {
 
     // The base returns `List.Count()-1`.
     assert_eq!(list.add_item(first.as_ptr(), &red as *const _ as *mut _), 0);
-    assert_eq!(list.add_item(second.as_ptr(), &blue as *const _ as *mut _), 1);
+    assert_eq!(
+        list.add_item(second.as_ptr(), &blue as *const _ as *mut _),
+        1
+    );
     assert_eq!(list.count(), 2);
     assert_eq!(list.colors_count(), 2);
     assert!(list.is_to_repaint());

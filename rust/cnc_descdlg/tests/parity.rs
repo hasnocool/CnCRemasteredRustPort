@@ -16,11 +16,11 @@
 // explicitly, so edit.X = 48 + (216-180)/2 = 66.
 
 use cnc_descdlg::{
-    cnc_descdlg_process, cnc_descdlg_push_input, cnc_descdlg_record,
-    cnc_descdlg_record_reset, BoxStyleEnum_BOXSTYLE_BORDER, DescdlgRecord, BUTTON_CANCEL,
-    BUTTON_EDIT, BUTTON_OPTIONS, BUTTON_Y, EDIT_W, EDIT_Y, KN_BUTTON, KN_ESC, KN_RETURN,
-    LEFTPRESS, OPTION_HEIGHT, OPTION_WIDTH, OPTION_X, OPTION_Y, RIGHTPRESS, TPF_6PT_GRAD,
-    TPF_BUTTON, TXT_CANCEL, TXT_MISSION_DESCRIPTION, TXT_OK, WINDOW_EDITOR,
+    cnc_descdlg_process, cnc_descdlg_push_input, cnc_descdlg_record, cnc_descdlg_record_reset,
+    BoxStyleEnum_BOXSTYLE_BORDER, DescdlgRecord, BUTTON_CANCEL, BUTTON_EDIT, BUTTON_OPTIONS,
+    BUTTON_Y, EDIT_W, EDIT_Y, KN_BUTTON, KN_ESC, KN_RETURN, LEFTPRESS, OPTION_HEIGHT, OPTION_WIDTH,
+    OPTION_X, OPTION_Y, RIGHTPRESS, TPF_6PT_GRAD, TPF_BUTTON, TXT_CANCEL, TXT_MISSION_DESCRIPTION,
+    TXT_OK, WINDOW_EDITOR,
 };
 use std::ffi::c_char;
 
@@ -113,10 +113,7 @@ fn the_button_positions_follow_the_shipped_formula() {
 
     // cancelbtn.Width = String_Pixel_Width("Cancel") + 8 = 44.
     assert_eq!(first.list_w, 44);
-    assert_eq!(
-        first.list_x,
-        OPTION_X + ((OPTION_WIDTH - 20) / 3) * 2
-    );
+    assert_eq!(first.list_x, OPTION_X + ((OPTION_WIDTH - 20) / 3) * 2);
     assert_eq!(first.list_x, 178);
     assert_eq!(first.list_y, BUTTON_Y);
 }
@@ -127,7 +124,10 @@ fn the_edit_box_uses_the_shipped_width_and_position() {
     let edit = record.AddTail[1];
     assert_eq!(edit.list_kind, 4);
     assert_eq!(edit.list_id, BUTTON_EDIT as i32);
-    assert_eq!(edit.list_w, EDIT_W, "the constructor passes EDIT_W explicitly");
+    assert_eq!(
+        edit.list_w, EDIT_W,
+        "the constructor passes EDIT_W explicitly"
+    );
     assert_eq!(edit.list_h, 9, "FontHeight+1 with the shim's 8 px font");
     assert_eq!(edit.list_x, OPTION_X + (OPTION_WIDTH - EDIT_W) / 2);
     assert_eq!(edit.list_x, 66);
@@ -155,7 +155,12 @@ fn the_tail_calls_are_the_shipped_sequence() {
     );
     let background = record.AddTail[3];
     assert_eq!(
-        (background.list_x, background.list_y, background.list_w, background.list_h),
+        (
+            background.list_x,
+            background.list_y,
+            background.list_w,
+            background.list_h
+        ),
         (0, 0, 320, 200)
     );
 
@@ -209,7 +214,10 @@ fn return_trims_the_description_and_ends() {
 
 #[test]
 fn the_ok_button_key_is_equivalent_to_return() {
-    assert_eq!(run_string("  hi  ", &[BUTTON_OPTIONS as i32 | KN_BUTTON]), "hi");
+    assert_eq!(
+        run_string("  hi  ", &[BUTTON_OPTIONS as i32 | KN_BUTTON]),
+        "hi"
+    );
     let record = run("  hi  ", &[BUTTON_OPTIONS as i32 | KN_BUTTON]);
     assert_eq!(record.InputKeys[0], 0x8001);
     assert_eq!(record.CallBacks, 1);
@@ -225,7 +233,10 @@ fn escape_clears_the_description_then_ends() {
 
 #[test]
 fn the_cancel_button_key_is_equivalent_to_escape() {
-    assert_eq!(run_string("  hi  ", &[BUTTON_CANCEL as i32 | KN_BUTTON]), "");
+    assert_eq!(
+        run_string("  hi  ", &[BUTTON_CANCEL as i32 | KN_BUTTON]),
+        ""
+    );
     let record = run("  hi  ", &[BUTTON_CANCEL as i32 | KN_BUTTON]);
     assert_eq!(record.InputKeys[0], 0x8002);
 }

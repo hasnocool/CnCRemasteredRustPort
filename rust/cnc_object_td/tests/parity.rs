@@ -13,8 +13,18 @@ fn make_type(immune: bool, sentient: bool, max_strength: u16, name: i32) -> Obje
         let mut raw: ObjectTypeClass = std::mem::zeroed();
         ObjectTypeClass::construct(
             &raw mut raw,
-            sentient, false, false, false, true, true, false, immune,
-            name, b"TEST\0".as_ptr() as *const std::ffi::c_char, 0, max_strength,
+            sentient,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            immune,
+            name,
+            b"TEST\0".as_ptr() as *const std::ffi::c_char,
+            0,
+            max_strength,
         );
         raw
     }
@@ -43,8 +53,18 @@ fn shipped_constants() {
 fn parity_suite() {
     // --- ObjectTypeClass ctor + one-line queries (OBJECT.CPP:111-269)
     let ty = ObjectType::new(
-        true, false, true, false, true, true, false, true,
-        42, b"ABCD\0".as_ptr() as *const std::ffi::c_char, 3, 77,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        42,
+        b"ABCD\0".as_ptr() as *const std::ffi::c_char,
+        3,
+        77,
     );
     assert_eq!(ty.is_sentient(), 1);
     assert_eq!(ty.is_flammable(), 0);

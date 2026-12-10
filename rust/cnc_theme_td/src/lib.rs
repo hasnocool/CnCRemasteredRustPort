@@ -113,13 +113,18 @@ static mut RECORD: ThemeRecord = ThemeRecord {
     FadeTicks: 0,
 };
 
-static mut OPTIONS: generated::GameOptionsClass =
-    generated::GameOptionsClass { ScoreVolume: 255, IsScoreRepeat: 0, IsScoreShuffle: 0 };
+static mut OPTIONS: generated::GameOptionsClass = generated::GameOptionsClass {
+    ScoreVolume: 255,
+    IsScoreRepeat: 0,
+    IsScoreShuffle: 0,
+};
 static mut SCORES_PRESENT: bool = true;
 static mut SAMPLE_TYPE: i32 = 1;
 static mut DEBUG_QUIET: bool = false;
-static mut SPECIAL: generated::SpecialClass =
-    generated::SpecialClass { IsVariation: false, IsJurassic: false };
+static mut SPECIAL: generated::SpecialClass = generated::SpecialClass {
+    IsVariation: false,
+    IsJurassic: false,
+};
 static mut SCENARIO: u32 = 1;
 static mut GAME_TO_PLAY: i32 = 0;
 
@@ -268,23 +273,33 @@ pub fn theme_data(index: i32) -> generated::ThemeClass_ThemeControl {
 }
 
 pub fn set_theme_available(index: i32, value: bool) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Available = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Available = value;
+    }
 }
 
 pub fn set_theme_normal(index: i32, value: bool) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Normal = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Normal = value;
+    }
 }
 
 pub fn set_theme_repeat(index: i32, value: bool) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Repeat = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Repeat = value;
+    }
 }
 
 pub fn set_theme_scenario(index: i32, value: i32) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Scenario = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Scenario = value;
+    }
 }
 
 pub fn set_theme_variation(index: i32, value: bool) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Variation = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Variation = value;
+    }
 }
 
 /// The score engine: the three shipped fields and the shipped members.
@@ -582,7 +597,12 @@ pub extern "C" fn cnc_theme_td_set_audio(
     debug_quiet: i32,
     status_result: i32,
 ) {
-    set_audio(scores_present != 0, sample_type, debug_quiet != 0, status_result);
+    set_audio(
+        scores_present != 0,
+        sample_type,
+        debug_quiet != 0,
+        status_result,
+    );
 }
 
 #[no_mangle]

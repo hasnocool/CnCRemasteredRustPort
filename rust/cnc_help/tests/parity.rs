@@ -114,8 +114,11 @@ fn the_cost_line_prints_dollar_cost_and_underlines_black() {
 
     assert_eq!(record().PrintCalls, 2);
     assert_eq!(record().PrintKind[1], 1);
-    let cost: Vec<u8> = record().PrintString[1].iter()
-        .take_while(|c| **c != 0).map(|c| *c as u8).collect();
+    let cost: Vec<u8> = record().PrintString[1]
+        .iter()
+        .take_while(|c| **c != 0)
+        .map(|c| *c as u8)
+        .collect();
     assert_eq!(cost, b"$1234");
     assert_eq!(record().RectCalls, 2);
     assert_eq!(record().LineCalls, 1);

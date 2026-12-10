@@ -9,14 +9,12 @@
 
 use cnc_gamedlg_td::{
     cnc_gamedlg_td_process, cnc_gamedlg_td_push_input, cnc_gamedlg_td_record,
-    cnc_gamedlg_td_record_reset, GamedlgRecord, BUTTON_OK, BUTTON_SCROLLRATE,
-    BUTTON_SOUND, BUTTON_SPEED, BUTTON_VISUAL, CC_GREEN, DIALOG_H, DIALOG_W,
-    DIALOG_X, DIALOG_Y, KN_BUTTON, KN_DOWN, KN_ESC, KN_LEFT, KN_RETURN,
-    KN_RIGHT, MAX_SCROLL_SETTING, MAX_SPEED_SETTING, TBLACK, TPF_6PT_GRAD,
-    TPF_BRIGHT_COLOR, TPF_CENTER, TPF_NOSHADOW, TPF_RIGHT, TPF_USE_GRAD_PAL,
-    TXT_FASTER, TXT_GAME_CONTROLS, TXT_NO_SOUND_CARD, TXT_OPTIONS_MENU,
-    TXT_SCROLLRATE, TXT_SLOWER, TXT_SOUND_CONTROLS, TXT_SPEED,
-    TXT_VISUAL_CONTROLS,
+    cnc_gamedlg_td_record_reset, GamedlgRecord, BUTTON_OK, BUTTON_SCROLLRATE, BUTTON_SOUND,
+    BUTTON_SPEED, BUTTON_VISUAL, CC_GREEN, DIALOG_H, DIALOG_W, DIALOG_X, DIALOG_Y, KN_BUTTON,
+    KN_DOWN, KN_ESC, KN_LEFT, KN_RETURN, KN_RIGHT, MAX_SCROLL_SETTING, MAX_SPEED_SETTING, TBLACK,
+    TPF_6PT_GRAD, TPF_BRIGHT_COLOR, TPF_CENTER, TPF_NOSHADOW, TPF_RIGHT, TPF_USE_GRAD_PAL,
+    TXT_FASTER, TXT_GAME_CONTROLS, TXT_NO_SOUND_CARD, TXT_OPTIONS_MENU, TXT_SCROLLRATE, TXT_SLOWER,
+    TXT_SOUND_CONTROLS, TXT_SPEED, TXT_VISUAL_CONTROLS,
 };
 
 /// The recorders and the option globals are process-global (the differential
@@ -129,7 +127,10 @@ fn the_five_gadget_list_is_built_in_shipped_order() {
     );
 
     // Speed slider: 212x6 at (54, 71).
-    assert_eq!((record.AddTail[0].this_kind, record.AddTail[0].this_id), (5, 100));
+    assert_eq!(
+        (record.AddTail[0].this_kind, record.AddTail[0].this_id),
+        (5, 100)
+    );
     assert_eq!(
         (
             record.AddTail[0].this_x,
@@ -196,7 +197,10 @@ fn the_slider_state_is_bound_and_converted_by_the_shipped_arithmetic() {
         let entry = record.Slider[index];
         assert_eq!((entry.op, entry.id), (2, 100 + index as i32));
         assert_eq!((entry.value, entry.cur, entry.max), (1, 0, 255));
-        assert_eq!((entry.thumb, entry.thumb_size, entry.thumb_start), (1, 4, 0));
+        assert_eq!(
+            (entry.thumb, entry.thumb_size, entry.thumb_start),
+            (1, 4, 0)
+        );
     }
 
     // `Set_Maximum(7)`: the thumb becomes 30 pixels.
@@ -231,14 +235,8 @@ fn the_labels_are_painted_with_the_shipped_ids_and_styles() {
 
     // Speed label: bright because the speed slider holds the focus.
     let entry = record.Fancy[1];
-    assert_eq!(
-        (entry.text, entry.x, entry.y),
-        (TXT_SPEED, 54, 71 - 7)
-    );
-    assert_eq!(
-        (entry.fore, entry.back),
-        (CC_GREEN as i32, TBLACK as i32)
-    );
+    assert_eq!((entry.text, entry.x, entry.y), (TXT_SPEED, 54, 71 - 7));
+    assert_eq!((entry.fore, entry.back), (CC_GREEN as i32, TBLACK as i32));
     assert_eq!(
         entry.flag as u16,
         TPF_6PT_GRAD | TPF_NOSHADOW | TPF_USE_GRAD_PAL | TPF_BRIGHT_COLOR
@@ -434,7 +432,10 @@ fn the_factor_two_layout_doubles_the_dialog_and_its_gadgets() {
     );
     assert_eq!(record.CaptionW, 464);
     let ok = record.AddTail[0];
-    assert_eq!((ok.list_x, ok.list_y, ok.list_w, ok.list_h), (280, 313, 80, 12));
+    assert_eq!(
+        (ok.list_x, ok.list_y, ok.list_w, ok.list_h),
+        (280, 313, 80, 12)
+    );
     let speed = record.AddTail[0];
     assert_eq!(
         (speed.this_x, speed.this_y, speed.this_w, speed.this_h),

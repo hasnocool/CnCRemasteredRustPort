@@ -7,14 +7,14 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 use cnc_support::libcshim::{cnc_atoi, cnc_strchr, cnc_strlen, cnc_strncpy};
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 mod generated {
+    use crate::fx::*;
     use crate::libcshim::*;
     use crate::postfix::*;
-    use crate::fx::*;
     include!("generated.rs");
 }
 
@@ -281,12 +281,7 @@ impl SuperClass {
         (*this).IsSuspended = on as u32;
         on
     }
-    pub unsafe fn Enable(
-        this: *mut Self,
-        _onetime: bool,
-        _player: bool,
-        _quiet: bool,
-    ) -> bool {
+    pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
         (*this).IsPresent = 1;
         true
     }
@@ -683,7 +678,11 @@ pub unsafe fn Recalculate_Placement_Distances_107() {}
 static mut STRTOK_STATE: *mut c_char = std::ptr::null_mut();
 
 pub unsafe fn strtok_113(string: *mut c_char, delimiters: *const c_char) -> *mut c_char {
-    let mut current = if string.is_null() { STRTOK_STATE } else { string };
+    let mut current = if string.is_null() {
+        STRTOK_STATE
+    } else {
+        string
+    };
     if current.is_null() {
         return std::ptr::null_mut();
     }
@@ -756,7 +755,11 @@ pub unsafe fn WWGetPrivateProfileString_111(
     _profile: *mut c_char,
 ) -> *mut c_char {
     if size > 0 && !buffer.is_null() {
-        cnc_strncpy(buffer, if def.is_null() { c"".as_ptr() } else { def }, size as usize);
+        cnc_strncpy(
+            buffer,
+            if def.is_null() { c"".as_ptr() } else { def },
+            size as usize,
+        );
         *buffer.offset(size as isize - 1) = 0;
     }
     buffer
@@ -783,32 +786,28 @@ pub unsafe fn WWWritePrivateProfileString_116(
 /// Free functions the generated bodies call, re-exported into the module.
 pub mod fx {
     pub use super::{
-        As_Cell_105, As_Target_125, As_Techno_118, As_Unit_104, Bound_127,
-        Cardinal_To_Fixed_94, Coord_Scatter_150, Create_Air_Reinforcement_128,
-        Create_Special_Reinforcement_100, Direction_149, Distance_143,
-        Explosion_Damage_137, Facing_Dir_133, Fetch_Techno_Type_122, IRandom_98,
-        Logic_Switch_Player_Context_96, MPlayerID_To_ColorIndex_135, Name_From_Source_115,
-        On_Achievement_Event_129, On_Defeated_Message_134, On_Message_103, On_Ping_130,
-        Recalculate_Placement_Distances_107, Scan_Place_Object_99, Sidebar_Glyphx_Add_106,
-        Sidebar_Glyphx_Abandon_Production_124, Sidebar_Glyphx_Factory_Link_123,
-        Sound_Effect_126, Sound_Effect_131, Source_From_Name_112, Speak_101, Speak_108,
-        Speak_109, Target_Legal_97, Text_String_102, Unselect_All_132, Validate_Error_95,
-        WWGetPrivateProfileInt_110, WWGetPrivateProfileString_111,
-        WWWritePrivateProfileInt_114, WWWritePrivateProfileString_116, cnc_strcat,
-        Adjacent_Cell_139, Adjacent_Cell_152, Adjacent_Cell_156, As_Target_157,
-        As_Target_159, Base_Is_Attacked_150, CC_Draw_Shape_134, Coord_Add_128,
-        Coord_Spillage_List_132, Death_Announcement_145, Dir_Diff_153, Dir_Facing_130,
-        Direction8_160, Direction_151, Direction_176, Explosion_Damage_147,
-        Facing_Dir_129, Facing_To_32_133, Fixed_To_Cardinal_127,
-        Get_Build_Frame_Count_158, Get_Build_Frame_Height_138, Shake_The_Screen_148,
-        Sim_Random_Pick_141, Sound_Effect_142, Sound_Effect_146, Speak_168,
-        Target_Legal_155, Validate_Error_161, WWGetPrivateProfileString_170,
-        WWWritePrivateProfileString_173, XYP_Coord_149, rand_169, strtok_171,
-        Coord_Cell_84, Cell_Coord_83,
-        stricmp_136, strtok_113,
+        cnc_strcat, rand_169, stricmp_136, strtok_113, strtok_171, Adjacent_Cell_139,
+        Adjacent_Cell_152, Adjacent_Cell_156, As_Cell_105, As_Target_125, As_Target_157,
+        As_Target_159, As_Techno_118, As_Unit_104, Base_Is_Attacked_150, Bound_127,
+        CC_Draw_Shape_134, Cardinal_To_Fixed_94, Cell_Coord_83, Coord_Add_128, Coord_Cell_84,
+        Coord_Scatter_150, Coord_Spillage_List_132, Create_Air_Reinforcement_128,
+        Create_Special_Reinforcement_100, Death_Announcement_145, Dir_Diff_153, Dir_Facing_130,
+        Direction8_160, Direction_149, Direction_151, Direction_176, Distance_143,
+        Explosion_Damage_137, Explosion_Damage_147, Facing_Dir_129, Facing_Dir_133,
+        Facing_To_32_133, Fetch_Techno_Type_122, Fixed_To_Cardinal_127, Get_Build_Frame_Count_158,
+        Get_Build_Frame_Height_138, IRandom_98, Logic_Switch_Player_Context_96,
+        MPlayerID_To_ColorIndex_135, Name_From_Source_115, On_Achievement_Event_129,
+        On_Defeated_Message_134, On_Message_103, On_Ping_130, Recalculate_Placement_Distances_107,
+        Scan_Place_Object_99, Shake_The_Screen_148, Sidebar_Glyphx_Abandon_Production_124,
+        Sidebar_Glyphx_Add_106, Sidebar_Glyphx_Factory_Link_123, Sim_Random_Pick_141,
+        Sound_Effect_126, Sound_Effect_131, Sound_Effect_142, Sound_Effect_146,
+        Source_From_Name_112, Speak_101, Speak_108, Speak_109, Speak_168, Target_Legal_155,
+        Target_Legal_97, Text_String_102, Unselect_All_132, Validate_Error_161, Validate_Error_95,
+        WWGetPrivateProfileInt_110, WWGetPrivateProfileString_111, WWGetPrivateProfileString_170,
+        WWWritePrivateProfileInt_114, WWWritePrivateProfileString_116,
+        WWWritePrivateProfileString_173, XYP_Coord_149,
     };
 }
-
 
 // ---------------------------------------------------------------------------
 // Unit-closure recorders (mirroring `unitstub.cpp` method for method).
@@ -822,7 +821,9 @@ impl AbstractClass {
 impl ObjectClass {
     pub unsafe fn Class_Of(_this: *const Self) -> *const TechnoTypeClass {
         static DUMMY: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-        (*DUMMY.get_or_init(|| Box::leak(Box::new(unsafe { std::mem::zeroed() })) as *const TechnoTypeClass as usize) as *const TechnoTypeClass)
+        (*DUMMY.get_or_init(|| {
+            Box::leak(Box::new(unsafe { std::mem::zeroed() })) as *const TechnoTypeClass as usize
+        }) as *const TechnoTypeClass)
     }
     pub unsafe fn Mark(_this: *const Self, _mark: MarkType) {}
     pub unsafe fn Can_Enter_Cell(_this: *const Self, _cell: i16, _facing: FacingType) -> MoveType {
@@ -1176,10 +1177,19 @@ impl CellClass {
 }
 
 impl MapClass {
-    pub unsafe fn Calculated_Cell(_this: *const Self, _source: SourceType, _house: HousesType) -> i16 {
+    pub unsafe fn Calculated_Cell(
+        _this: *const Self,
+        _source: SourceType,
+        _house: HousesType,
+    ) -> i16 {
         0
     }
-    pub unsafe fn Coord_To_Pixel(_this: *const Self, _coord: u32, _x: *mut i32, _y: *mut i32) -> bool {
+    pub unsafe fn Coord_To_Pixel(
+        _this: *const Self,
+        _coord: u32,
+        _x: *mut i32,
+        _y: *mut i32,
+    ) -> bool {
         false
     }
     pub unsafe fn Nearby_Location_28(_this: *mut Self, _cell: i16) -> u32 {
@@ -1222,7 +1232,8 @@ pub unsafe fn As_Target_157(cell: i16) -> u16 {
     (((KindType_KIND_CELL as u32) << 12) | (cell as u16 as u32)) as u16
 }
 pub unsafe fn As_Target_159(coord: u32) -> u16 {
-    (((KindType_KIND_CELL as u32) << 12) | (((coord >> 8) & 0xFF) | ((coord >> 26) & 0x3F)) as u32) as u16
+    (((KindType_KIND_CELL as u32) << 12) | (((coord >> 8) & 0xFF) | ((coord >> 26) & 0x3F)) as u32)
+        as u16
 }
 pub unsafe fn Base_Is_Attacked_150(_source: *mut TechnoClass) -> bool {
     false
@@ -1276,7 +1287,19 @@ pub unsafe fn Facing_Dir_129(facing: i32) -> DirType {
     facing as DirType
 }
 pub unsafe fn Facing_To_32_133(facing: DirType) -> i32 {
-    static FACING32: [u8; 256] = [0,0,0,0,0,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,6,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,9,9,9,9,9,9,9,10,10,10,10,10,10,10,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14,14,14,15,15,15,15,15,15,15,15,15,16,16,16,16,16,16,16,16,16,16,16,17,17,17,17,17,17,17,17,17,18,18,18,18,18,18,18,18,18,19,19,19,19,19,19,19,19,19,19,20,20,20,20,20,20,21,21,21,21,21,21,21,22,22,22,22,22,22,22,23,23,23,23,23,23,23,24,24,24,24,24,24,24,25,25,25,25,25,25,25,26,26,26,26,26,26,26,27,27,27,27,27,27,27,28,28,28,28,28,28,28,28,29,29,29,29,29,29,29,29,30,30,30,30,30,30,30,30,30,31,31,31,31,31,31,31,31,31,0,0,0,0,0,0];
+    static FACING32: [u8; 256] = [
+        0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3,
+        3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7,
+        8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11,
+        11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14,
+        14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+        16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19,
+        19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22,
+        22, 22, 22, 23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25,
+        25, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28,
+        29, 29, 29, 29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30, 31, 31, 31, 31, 31, 31,
+        31, 31, 31, 0, 0, 0, 0, 0, 0,
+    ];
     FACING32[facing as usize] as i32
 }
 pub unsafe fn Fixed_To_Cardinal_127(_cardinal: i32, _fixed: i32) -> i32 {
@@ -1369,7 +1392,9 @@ pub unsafe fn strtok_171(string: *mut c_char, delimiters: *const c_char) -> *mut
 impl BulletTypeClass {
     pub unsafe fn As_Reference(_type: BulletType) -> *const BulletTypeClass {
         static DUMMY: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-        (*DUMMY.get_or_init(|| Box::leak(Box::new(unsafe { std::mem::zeroed() })) as *const BulletTypeClass as usize) as *const BulletTypeClass)
+        (*DUMMY.get_or_init(|| {
+            Box::leak(Box::new(unsafe { std::mem::zeroed() })) as *const BulletTypeClass as usize
+        }) as *const BulletTypeClass)
     }
 }
 
@@ -1417,7 +1442,9 @@ pub struct Unit {
 
 impl Unit {
     pub unsafe fn new(type_: UnitType, house: HousesType) -> Unit {
-        let mut unit: Unit = Unit { raw: std::mem::zeroed() };
+        let mut unit: Unit = Unit {
+            raw: std::mem::zeroed(),
+        };
         let types = std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_100);
         unit.raw.Class = &types[(type_ as usize).min(21)] as *const UnitTypeClass;
         static mut STUB_HOUSES: std::cell::LazyCell<[HouseClass; 10]> =
@@ -1545,7 +1572,12 @@ pub unsafe extern "C" fn cnc_unit_td_mission_attack(unit: *mut Unit) -> i32 {
     (*unit).raw.Mission_Attack()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_unit_td_tiberium_check(unit: *mut Unit, center: *mut i16, x: i32, y: i32) -> i32 {
+pub unsafe extern "C" fn cnc_unit_td_tiberium_check(
+    unit: *mut Unit,
+    center: *mut i16,
+    x: i32,
+    y: i32,
+) -> i32 {
     UnitClass::Tiberium_Check(&mut (*unit).raw, center, x, y)
 }
 #[no_mangle]

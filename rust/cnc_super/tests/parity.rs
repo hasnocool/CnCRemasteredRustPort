@@ -53,7 +53,10 @@ fn a_new_weapon_is_absent_unready_and_unarmed() {
     assert_eq!(s.old_stage(), -1, "nothing has been drawn yet");
     assert_eq!(s.anim_stage(), 0);
     assert_eq!(s.control_value(), 0);
-    assert!(s.control_active(), "the timer was armed, but counts from zero");
+    assert!(
+        s.control_active(),
+        "the timer was armed, but counts from zero"
+    );
     assert_eq!(s.charging_voice(), CHARGING);
     assert_eq!(s.ready_voice(), READY);
     assert_eq!(s.impatient_voice(), IMPATIENT);
@@ -71,7 +74,11 @@ fn enable_arms_the_countdown_at_the_current_frame() {
     assert!(s.is_present());
     assert!(!s.is_ready());
     assert!(!s.is_one_time());
-    assert_eq!(s.control_value(), 100, "a fresh countdown is the full delay");
+    assert_eq!(
+        s.control_value(),
+        100,
+        "a fresh countdown is the full delay"
+    );
     assert_eq!(s.anim_stage(), 0);
     // A second enable does not re-arm.
     assert!(!s.enable(false, false, false));
@@ -97,7 +104,10 @@ fn the_stage_is_fifty_four_times_the_fraction_remaining() {
     // The stage follows `AI`, not the clock read.
     set_frame(100);
     assert!(!s.is_ready(), "nothing has processed the expiry yet");
-    assert!(s.ai(false), "the first AI after the stage clamps reports it");
+    assert!(
+        s.ai(false),
+        "the first AI after the stage clamps reports it"
+    );
     assert!(s.is_ready());
     assert_eq!(s.anim_stage(), 54, "a ready weapon answers the full stage");
     assert!(!s.ai(false), "and a ready weapon reports no further redraw");
@@ -178,7 +188,10 @@ fn discharging_a_one_time_weapon_removes_it() {
     set_frame(10);
     s.ai(false);
     assert!(s.is_ready());
-    assert!(s.discharged(false), "a one-time weapon's discharge removes it");
+    assert!(
+        s.discharged(false),
+        "a one-time weapon's discharge removes it"
+    );
     assert!(!s.is_present());
     assert!(!s.is_one_time(), "and it is no longer a one-time weapon");
 }
@@ -222,7 +235,11 @@ fn suspend_freezes_the_ticks_and_reports_the_stale_stage_once() {
     assert!(s.ai(false), "the stale stage is reported once");
     assert_eq!(s.old_stage(), -1);
     assert!(!s.ai(false), "and only once");
-    assert_eq!(s.anim_stage(), 16, "the stage itself is unchanged by the pause");
+    assert_eq!(
+        s.anim_stage(),
+        16,
+        "the stage itself is unchanged by the pause"
+    );
 
     assert!(s.suspend(false));
     assert!(s.control_active());
@@ -265,7 +282,11 @@ fn impatient_click_picks_the_voice_by_the_timer() {
     s.suspend(true);
     cnc_super::reset_speak();
     s.impatient_click();
-    assert_eq!(cnc_super::last_speak(), SUSPENDED as i32, "the timer is paused");
+    assert_eq!(
+        cnc_super::last_speak(),
+        SUSPENDED as i32,
+        "the timer is paused"
+    );
 }
 
 #[test]
@@ -275,7 +296,10 @@ fn a_one_time_weapon_refuses_an_ordinary_removal() {
     cnc_super::reset_speak();
     let mut s = weapon(10, true);
     s.enable(true, false, false);
-    assert!(!s.remove(false), "only a forced removal takes a one-time weapon");
+    assert!(
+        !s.remove(false),
+        "only a forced removal takes a one-time weapon"
+    );
     assert!(s.is_present());
     assert!(s.remove(true));
     assert!(!s.is_present());

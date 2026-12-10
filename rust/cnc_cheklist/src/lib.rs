@@ -37,11 +37,11 @@ mod generated {
 }
 
 pub use generated::{
-    CheckListClass, CheckListClass_CheckListClassEnum_CHECK_CHAR,
-    CheckListClass_CheckListClassEnum_UNCHECK_CHAR, CheckObject, RemapControlType,
-    anon_0_TPF_BRIGHT_COLOR, anon_0_TPF_MEDIUM_COLOR, anon_0_TPF_USE_GRAD_PAL,
-    anon_1_KEYBOARD, anon_1_LEFTPRESS, anon_1_LEFTRELEASE, KeyNumType, KeyNumType_KN_BUTTON,
-    KeyNumType_KN_DOWN, KeyNumType_KN_NONE, KeyNumType_KN_UP,
+    anon_0_TPF_BRIGHT_COLOR, anon_0_TPF_MEDIUM_COLOR, anon_0_TPF_USE_GRAD_PAL, anon_1_KEYBOARD,
+    anon_1_LEFTPRESS, anon_1_LEFTRELEASE, CheckListClass,
+    CheckListClass_CheckListClassEnum_CHECK_CHAR, CheckListClass_CheckListClassEnum_UNCHECK_CHAR,
+    CheckObject, KeyNumType, KeyNumType_KN_BUTTON, KeyNumType_KN_DOWN, KeyNumType_KN_NONE,
+    KeyNumType_KN_UP, RemapControlType,
 };
 
 use std::ffi::c_char;
@@ -447,7 +447,14 @@ impl CheckList {
     /// (`CHEKLIST.CPP:322-361`).
     pub fn draw_entry(&mut self, index: i32, x: i32, y: i32, width: i32, selected: bool) {
         unsafe {
-            generated::CheckListClass::Draw_Entry(&mut self.raw, index, x, y, width, selected as i32)
+            generated::CheckListClass::Draw_Entry(
+                &mut self.raw,
+                index,
+                x,
+                y,
+                width,
+                selected as i32,
+            )
         }
     }
 
@@ -457,9 +464,7 @@ impl CheckList {
     }
 
     pub fn count(&self) -> i32 {
-        unsafe {
-            generated::DynamicVectorClass_const_char_ptr_::Count(&raw const self.raw.List)
-        }
+        unsafe { generated::DynamicVectorClass_const_char_ptr_::Count(&raw const self.raw.List) }
     }
 
     pub fn item_at(&self, index: i32) -> *const c_char {
@@ -533,10 +538,7 @@ pub unsafe extern "C" fn cnc_cheklist_destructor(list: *mut CheckList) {
 /// # Safety
 /// `list` must be a live pointer from `cnc_cheklist_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cheklist_add_item(
-    list: *mut CheckList,
-    text: *const c_char,
-) -> i32 {
+pub unsafe extern "C" fn cnc_cheklist_add_item(list: *mut CheckList, text: *const c_char) -> i32 {
     (*list).add_item(text)
 }
 
@@ -544,9 +546,7 @@ pub unsafe extern "C" fn cnc_cheklist_add_item(
 /// `list` must be a live pointer from `cnc_cheklist_create`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_cheklist_add_item_int(list: *mut CheckList, text: i32) -> i32 {
-    unsafe {
-        generated::CheckListClass::Add_Item_3(&mut (*list).raw, text)
-    }
+    unsafe { generated::CheckListClass::Add_Item_3(&mut (*list).raw, text) }
 }
 
 /// # Safety
@@ -587,19 +587,13 @@ pub unsafe extern "C" fn cnc_cheklist_set_selected_index_text(
 /// `list` must be a live pointer from `cnc_cheklist_create`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_cheklist_set_selected_index_int(list: *mut CheckList, index: i32) {
-    unsafe {
-        generated::CheckListClass::Set_Selected_Index_10(&mut (*list).raw, index)
-    }
+    unsafe { generated::CheckListClass::Set_Selected_Index_10(&mut (*list).raw, index) }
 }
 
 /// # Safety
 /// `list` must be a live pointer from `cnc_cheklist_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cheklist_check_item(
-    list: *mut CheckList,
-    index: i32,
-    checked: i32,
-) {
+pub unsafe extern "C" fn cnc_cheklist_check_item(list: *mut CheckList, index: i32, checked: i32) {
     (*list).check_item(index, checked != 0)
 }
 

@@ -17,14 +17,12 @@
 // 20-unit thumb, and the measured button geometry is 60x12 and 80x12.
 
 use cnc_visudlg::{
-    cnc_visudlg_push_input, cnc_visudlg_record, cnc_visudlg_record_reset,
-    cnc_visudlg_process, cnc_visudlg_set_session_type, VisuDlgEvent, VisuDlgRecord,
-    BUTTON_BRIGHTNESS, BUTTON_OPTIONS, BUTTON_RESET, KN_BUTTON, KN_DOWN, KN_ESC,
-    KN_LEFT, KN_RETURN, KN_RIGHT, KN_UP, OPTION_HEIGHT, OPTION_WIDTH, OPTION_X,
-    OPTION_Y, SLIDER_HEIGHT, SLIDER_WIDTH, SLIDER_X, SLIDER_Y,
-    SLIDER_Y_SPACING, TEXT_X, TEXT_Y, TPF_BRIGHT_COLOR, TPF_RIGHT, TPF_TEXT,
-    TXT_BRIGHTNESS, TXT_COLOR, TXT_CONTRAST, TXT_OK, TXT_RESET_MENU, TXT_TINT,
-    TXT_VISUAL_CONTROLS, BUTTON_Y, TBLACK,
+    cnc_visudlg_process, cnc_visudlg_push_input, cnc_visudlg_record, cnc_visudlg_record_reset,
+    cnc_visudlg_set_session_type, VisuDlgEvent, VisuDlgRecord, BUTTON_BRIGHTNESS, BUTTON_OPTIONS,
+    BUTTON_RESET, BUTTON_Y, KN_BUTTON, KN_DOWN, KN_ESC, KN_LEFT, KN_RETURN, KN_RIGHT, KN_UP,
+    OPTION_HEIGHT, OPTION_WIDTH, OPTION_X, OPTION_Y, SLIDER_HEIGHT, SLIDER_WIDTH, SLIDER_X,
+    SLIDER_Y, SLIDER_Y_SPACING, TBLACK, TEXT_X, TEXT_Y, TPF_BRIGHT_COLOR, TPF_RIGHT, TPF_TEXT,
+    TXT_BRIGHTNESS, TXT_COLOR, TXT_CONTRAST, TXT_OK, TXT_RESET_MENU, TXT_TINT, TXT_VISUAL_CONTROLS,
 };
 
 /// The recorder and the options store are process-global (the differential
@@ -212,7 +210,11 @@ fn the_titles_are_printed_at_the_shipped_positions() {
         assert_eq!(title.v[1], SLIDER_X - 8);
         assert_eq!(title.v[2], TEXT_Y + SLIDER_Y_SPACING * index as i32);
         assert_eq!(title.v[3], TBLACK as i32);
-        let bright = if index == 0 { TPF_BRIGHT_COLOR } else { TPF_TEXT };
+        let bright = if index == 0 {
+            TPF_BRIGHT_COLOR
+        } else {
+            TPF_TEXT
+        };
         assert_eq!(title.v[4], (TPF_TEXT | TPF_RIGHT | bright) as i32);
     }
 }
@@ -223,13 +225,22 @@ fn the_window_paint_is_recorded_once() {
     let record = run(&[KN_ESC]);
     let boxes = events(&record, KIND_DIALOG_BOX);
     assert_eq!(boxes.len(), 1);
-    assert_eq!((boxes[0].v[0], boxes[0].v[1], boxes[0].v[2], boxes[0].v[3]),
-        (OPTION_X, OPTION_Y, OPTION_WIDTH, OPTION_HEIGHT));
+    assert_eq!(
+        (boxes[0].v[0], boxes[0].v[1], boxes[0].v[2], boxes[0].v[3]),
+        (OPTION_X, OPTION_Y, OPTION_WIDTH, OPTION_HEIGHT)
+    );
 
     let captions = events(&record, KIND_CAPTION);
     assert_eq!(captions.len(), 1);
-    assert_eq!((captions[0].v[0], captions[0].v[1], captions[0].v[2], captions[0].v[3]),
-        (TXT_VISUAL_CONTROLS, OPTION_X, OPTION_Y, OPTION_WIDTH));
+    assert_eq!(
+        (
+            captions[0].v[0],
+            captions[0].v[1],
+            captions[0].v[2],
+            captions[0].v[3]
+        ),
+        (TXT_VISUAL_CONTROLS, OPTION_X, OPTION_Y, OPTION_WIDTH)
+    );
 
     // One hide/show per display pass and one per partial pass.
     assert_eq!(events(&record, KIND_HIDE_MOUSE).len(), 2);
@@ -277,7 +288,10 @@ fn escape_ends_without_changing_the_options() {
 fn the_options_button_key_ends_like_escape() {
     let _serial = serial();
     let record = run(&[(BUTTON_OPTIONS | KN_BUTTON)]);
-    assert_eq!(events(&record, KIND_INPUT)[0].v[0], BUTTON_OPTIONS | KN_BUTTON);
+    assert_eq!(
+        events(&record, KIND_INPUT)[0].v[0],
+        BUTTON_OPTIONS | KN_BUTTON
+    );
     assert_eq!(events(&record, KIND_OPTION).len(), 4, "only the four reads");
 }
 
@@ -287,15 +301,20 @@ fn left_bumps_the_brightness_down_to_108() {
     let record = run(&[KN_LEFT, KN_ESC]);
     let bumps = events(&record, KIND_SLIDER_BUMP);
     assert_eq!(bumps.len(), 1);
-    assert_eq!((bumps[0].v[0], bumps[0].v[1], bumps[0].v[2], bumps[0].v[3]),
-        (BUTTON_BRIGHTNESS, 1, 1, 108));
+    assert_eq!(
+        (bumps[0].v[0], bumps[0].v[1], bumps[0].v[2], bumps[0].v[3]),
+        (BUTTON_BRIGHTNESS, 1, 1, 108)
+    );
 
     let sets: Vec<_> = events(&record, KIND_OPTION)
         .into_iter()
         .filter(|e| e.v[0] == 4)
         .collect();
     assert_eq!(sets.len(), 1, "the arrow key stores the bumped slider");
-    assert_eq!(sets[0].v[1], 30208, "fixed(_1_4) + fixed(_1_2) * fixed(108,256)");
+    assert_eq!(
+        sets[0].v[1], 30208,
+        "fixed(_1_4) + fixed(_1_2) * fixed(108,256)"
+    );
 }
 
 #[test]
@@ -320,7 +339,10 @@ fn down_moves_the_selection_and_repaints_the_partial_pass() {
     assert_eq!(events(&record, KIND_FANCY_TEXT).len(), 8);
     // The second pass's first title is no longer the bright one.
     let titles = events(&record, KIND_FANCY_TEXT);
-    assert_eq!(titles[0].v[4], (TPF_TEXT | TPF_RIGHT | TPF_BRIGHT_COLOR) as i32);
+    assert_eq!(
+        titles[0].v[4],
+        (TPF_TEXT | TPF_RIGHT | TPF_BRIGHT_COLOR) as i32
+    );
     assert_eq!(titles[4].v[4], (TPF_TEXT | TPF_RIGHT | TPF_TEXT) as i32);
 }
 

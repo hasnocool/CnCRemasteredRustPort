@@ -17,7 +17,12 @@
 //! The translation is `src/generated.rs`; `generated/idata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -168,50 +173,94 @@ pub unsafe fn snapshot(unit: *const InfantryTypeClass) -> [i64; SNAPSHOT_LEN] {
     let u = &*unit;
     let mut out = [0i64; SNAPSHOT_LEN];
     let mut at = 0usize;
-    out[at] = u.Name as i64; at += 1;
+    out[at] = u.Name as i64;
+    at += 1;
     for value in [
-        u.IsCrushable, u.IsStealthy, u.IsSelectable, u.IsLegalTarget,
-        u.IsInsignificant, u.IsImmune, u.IsFlammable, u.IsSentient,
+        u.IsCrushable,
+        u.IsStealthy,
+        u.IsSelectable,
+        u.IsLegalTarget,
+        u.IsInsignificant,
+        u.IsImmune,
+        u.IsFlammable,
+        u.IsSentient,
     ] {
-        out[at] = value as i64; at += 1;
+        out[at] = value as i64;
+        at += 1;
     }
-    out[at] = u.Armor as i64; at += 1;
-    out[at] = u.MaxStrength as i64; at += 1;
-    out[at] = (u.ImageData as usize != 0) as i64; at += 1;
-    out[at] = (u.RadarIcon as usize != 0) as i64; at += 1;
+    out[at] = u.Armor as i64;
+    at += 1;
+    out[at] = u.MaxStrength as i64;
+    at += 1;
+    out[at] = (u.ImageData as usize != 0) as i64;
+    at += 1;
+    out[at] = (u.RadarIcon as usize != 0) as i64;
+    at += 1;
     for value in [
-        u.IsLeader, u.IsScanner, u.IsNominal, u.IsTheater,
-        u.IsTurretEquipped, u.IsTwoShooter, u.IsRepairable, u.IsBuildable,
-        u.IsCrew, u.IsTransporter,
+        u.IsLeader,
+        u.IsScanner,
+        u.IsNominal,
+        u.IsTheater,
+        u.IsTurretEquipped,
+        u.IsTwoShooter,
+        u.IsRepairable,
+        u.IsBuildable,
+        u.IsCrew,
+        u.IsTransporter,
     ] {
-        out[at] = value as i64; at += 1;
+        out[at] = value as i64;
+        at += 1;
     }
-    out[at] = u.SightRange as i64; at += 1;
-    out[at] = u.Cost as i64; at += 1;
-    out[at] = u.Scenario as i64; at += 1;
-    out[at] = u.Level as i64; at += 1;
-    out[at] = u.Pre as i64; at += 1;
-    out[at] = u.Risk as i64; at += 1;
-    out[at] = u.Reward as i64; at += 1;
-    out[at] = u.MaxSpeed as i64; at += 1;
-    out[at] = u.MaxAmmo as i64; at += 1;
-    out[at] = u.Ownable as i64; at += 1;
-    out[at] = (u.CameoData as usize != 0) as i64; at += 1;
-    out[at] = u.Primary as i64; at += 1;
-    out[at] = u.Secondary as i64; at += 1;
+    out[at] = u.SightRange as i64;
+    at += 1;
+    out[at] = u.Cost as i64;
+    at += 1;
+    out[at] = u.Scenario as i64;
+    at += 1;
+    out[at] = u.Level as i64;
+    at += 1;
+    out[at] = u.Pre as i64;
+    at += 1;
+    out[at] = u.Risk as i64;
+    at += 1;
+    out[at] = u.Reward as i64;
+    at += 1;
+    out[at] = u.MaxSpeed as i64;
+    at += 1;
+    out[at] = u.MaxAmmo as i64;
+    at += 1;
+    out[at] = u.Ownable as i64;
+    at += 1;
+    out[at] = (u.CameoData as usize != 0) as i64;
+    at += 1;
+    out[at] = u.Primary as i64;
+    at += 1;
+    out[at] = u.Secondary as i64;
+    at += 1;
     for value in [
-        u.IsFemale, u.IsCrawling, u.IsCapture, u.IsFraidyCat,
-        u.IsCivilian, u.IsAvoidingTiberium,
+        u.IsFemale,
+        u.IsCrawling,
+        u.IsCapture,
+        u.IsFraidyCat,
+        u.IsCivilian,
+        u.IsAvoidingTiberium,
     ] {
-        out[at] = value as i64; at += 1;
+        out[at] = value as i64;
+        at += 1;
     }
-    out[at] = u.Type as i64; at += 1;
-    out[at] = u.FireLaunch as i64; at += 1;
-    out[at] = u.ProneLaunch as i64; at += 1;
+    out[at] = u.Type as i64;
+    at += 1;
+    out[at] = u.FireLaunch as i64;
+    at += 1;
+    out[at] = u.ProneLaunch as i64;
+    at += 1;
     for control in &u.DoControls {
-        out[at] = control.Frame as i64; at += 1;
-        out[at] = control.Count as i64; at += 1;
-        out[at] = control.Jump as i64; at += 1;
+        out[at] = control.Frame as i64;
+        at += 1;
+        out[at] = control.Count as i64;
+        at += 1;
+        out[at] = control.Jump as i64;
+        at += 1;
     }
     out
 }
@@ -348,7 +397,11 @@ pub extern "C" fn cnc_idata_td_create_calls() -> i32 {
 #[no_mangle]
 pub extern "C" fn cnc_idata_td_create_field(index: i32, field: i32) -> i32 {
     let (type_, house) = create_record(index as usize);
-    if field == 0 { type_ } else { house }
+    if field == 0 {
+        type_
+    } else {
+        house
+    }
 }
 
 #[no_mangle]
@@ -388,26 +441,20 @@ pub unsafe extern "C" fn cnc_idata_td_who_can_build_me(
 /// # Safety
 /// `unit` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_idata_td_ini_name(
-    unit: *const InfantryTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_idata_td_ini_name(unit: *const InfantryTypeClass) -> *const c_char {
     ini_name(unit)
 }
 
 /// # Safety
 /// `unit` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_idata_td_image_data(
-    unit: *const InfantryTypeClass,
-) -> usize {
+pub unsafe extern "C" fn cnc_idata_td_image_data(unit: *const InfantryTypeClass) -> usize {
     image_data(unit)
 }
 
 /// # Safety
 /// `unit` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_idata_td_cameo_data(
-    unit: *const InfantryTypeClass,
-) -> usize {
+pub unsafe extern "C" fn cnc_idata_td_cameo_data(unit: *const InfantryTypeClass) -> usize {
     cameo_data(unit)
 }

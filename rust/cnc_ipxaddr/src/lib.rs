@@ -89,18 +89,19 @@ pub fn from_network_node(net: &NetNumType, node: &NetNodeType) -> IPXAddressClas
 /// `IPXAddressClass::IPXAddressClass(IPXHeaderType *)` — the Source fields.
 pub fn from_header(header: &IPXHEADER) -> IPXAddressClass {
     let mut value: IPXAddressClass = unsafe { std::mem::zeroed() };
-    unsafe { IPXAddressClass::construct_1(&raw mut value, (header as *const IPXHEADER) as *mut IPXHEADER) };
+    unsafe {
+        IPXAddressClass::construct_1(
+            &raw mut value,
+            (header as *const IPXHEADER) as *mut IPXHEADER,
+        )
+    };
     value
 }
 
 impl IPXAddressClass {
     /// `IPXAddressClass::Set_Address(NetNumType, NetNodeType)`.
     pub unsafe fn set_network_node(&mut self, net: &NetNumType, node: &NetNodeType) {
-        IPXAddressClass::Set_Address_4(
-            self,
-            net.as_ptr() as *mut u8,
-            node.as_ptr() as *mut u8,
-        );
+        IPXAddressClass::Set_Address_4(self, net.as_ptr() as *mut u8, node.as_ptr() as *mut u8);
     }
 
     /// `IPXAddressClass::Set_Address(IPXHeaderType *)`. A null header takes the
@@ -123,10 +124,7 @@ impl IPXAddressClass {
 
     /// `IPXAddressClass::Get_Address(IPXHeaderType *)` — writes the Dest fields.
     pub unsafe fn write_header(&self, header: &mut IPXHEADER) {
-        IPXAddressClass::Get_Address_7(
-            self as *const Self as *mut Self,
-            header as *mut IPXHEADER,
-        );
+        IPXAddressClass::Get_Address_7(self as *const Self as *mut Self, header as *mut IPXHEADER);
     }
 
     /// `IPXAddressClass::Is_Broadcast` — all ten bytes `0xff`.

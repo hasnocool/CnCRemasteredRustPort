@@ -271,7 +271,10 @@ pub struct House {
 impl House {
     pub fn new(tiberium: i64, credits: i64) -> Self {
         Self {
-            raw: generated::HouseClass { Tiberium: tiberium, Credits: credits },
+            raw: generated::HouseClass {
+                Tiberium: tiberium,
+                Credits: credits,
+            },
         }
     }
 
@@ -414,7 +417,11 @@ pub unsafe extern "C" fn cnc_credits_ai(
     let mut house = House::new(tiberium, credits);
     (*credit).ai(
         forced != 0,
-        if has_player != 0 { Some(&mut house) } else { None },
+        if has_player != 0 {
+            Some(&mut house)
+        } else {
+            None
+        },
         logic_only != 0,
     );
 }

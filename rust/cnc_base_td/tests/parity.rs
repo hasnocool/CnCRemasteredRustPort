@@ -77,14 +77,15 @@ fn read_ini_inverts_the_player_house_and_reads_the_nodes() {
     assert_eq!(base.house() as i32, HOUSE_BAD as i32);
     assert_eq!(
         nodes(&mut base),
-        vec![(STRUCT_WEAP as i32, 1234), (STRUCT_POWER as i32, 5678),
-             (STRUCT_GTOWER as i32, 9012)]
+        vec![
+            (STRUCT_WEAP as i32, 1234),
+            (STRUCT_POWER as i32, 5678),
+            (STRUCT_GTOWER as i32, 9012)
+        ]
     );
 
     let mut fresh = Base::new();
-    let mut buffer = ini_buffer(
-        "[BASIC]\r\nPlayer=BadGuy\r\n[Base]\r\nCount=1\r\n000=WEAP,42\r\n",
-    );
+    let mut buffer = ini_buffer("[BASIC]\r\nPlayer=BadGuy\r\n[Base]\r\nCount=1\r\n000=WEAP,42\r\n");
     fresh.read_ini(buffer.as_mut_ptr() as *mut c_char);
     assert_eq!(fresh.house() as i32, HOUSE_GOOD as i32);
     assert_eq!(nodes(&mut fresh), vec![(STRUCT_WEAP as i32, 42)]);
@@ -185,12 +186,8 @@ fn get_building_rejects_the_wrong_coord_rtti_or_type() {
     let mut base = Base::new();
     base.add_node(STRUCT_WEAP, coord);
 
-    let wrong_coord = unsafe {
-        cnc_base_td_building_new(STRUCT_WEAP as i32, 0x0000_0200, 1)
-    };
-    let wrong_type = unsafe {
-        cnc_base_td_building_new(STRUCT_POWER as i32, coord, 2)
-    };
+    let wrong_coord = unsafe { cnc_base_td_building_new(STRUCT_WEAP as i32, 0x0000_0200, 1) };
+    let wrong_type = unsafe { cnc_base_td_building_new(STRUCT_POWER as i32, coord, 2) };
     let wrong_rtti = unsafe { cnc_base_td_object_new(RTTI_UNIT as i32, coord) };
 
     unsafe {

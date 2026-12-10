@@ -56,10 +56,14 @@ fn ctor_defaults() {
 fn sort_y_and_as_target() {
     let mut u = new_unit();
     u.raw.Coord = 0x1234_5678;
-    assert_eq!(unsafe { u.raw.Sort_Y() }, 0x1234_5678u32.wrapping_add(0x0080_0000));
+    assert_eq!(
+        unsafe { u.raw.Sort_Y() },
+        0x1234_5678u32.wrapping_add(0x0080_0000)
+    );
     assert_eq!(
         unsafe { ObjectClass::As_Target(&u.raw as *const UnitClass as *const ObjectClass) },
-        (((KindType_KIND_CELL as u32) << 12) | (unsafe { Coord_Cell_72(0x1234_5678) } as u16 as u32)) as u16
+        (((KindType_KIND_CELL as u32) << 12)
+            | (unsafe { Coord_Cell_72(0x1234_5678) } as u16 as u32)) as u16
     );
 }
 
@@ -77,9 +81,15 @@ fn pip_and_crew() {
 
 fn flag_attach_remove_and_limbo() {
     let mut u = new_unit();
-    assert_eq!(unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_GOOD) }, true);
+    assert_eq!(
+        unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_GOOD) },
+        true
+    );
     assert_eq!(u.raw.Flagged, HousesType_HOUSE_GOOD);
-    assert_eq!(unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_BAD) }, false);
+    assert_eq!(
+        unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_BAD) },
+        false
+    );
     assert_eq!(unsafe { UnitClass::Flag_Remove(&mut u.raw) }, true);
     assert_eq!(u.raw.Flagged, HousesType_HOUSE_NONE);
     assert_eq!(unsafe { UnitClass::Flag_Remove(&mut u.raw) }, false);
@@ -109,4 +119,6 @@ fn parity_all() {
 }
 
 #[test]
-fn parity() { parity_all(); }
+fn parity() {
+    parity_all();
+}

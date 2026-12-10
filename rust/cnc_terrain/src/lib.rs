@@ -197,7 +197,10 @@ static mut IS_THEATER_SHAPE: bool = false;
 static mut FRAME: i64 = 1000;
 static mut RULE: RuleStub = RuleStub { GrowthRate: 2 };
 static mut SCEN: ScenStub = ScenStub { Theater: 0 };
-static mut MAP: MapClass = MapClass { FadingLight: [0; 256], UnitShadow: [0; 256] };
+static mut MAP: MapClass = MapClass {
+    FadingLight: [0; 256],
+    UnitShadow: [0; 256],
+};
 static mut TERRAINS: TerrainPool = TerrainPool {};
 static mut TERRAIN_TYPES: TerrainTypeTable = TerrainTypeTable {};
 static mut TYPE_TABLE: [TerrainTypeClass; 64] = [TerrainTypeClass {
@@ -212,7 +215,9 @@ static mut TYPE_TABLE: [TerrainTypeClass; 64] = [TerrainTypeClass {
     RadarData: std::ptr::null(),
 }; 64];
 static mut CELLS: [CellClass; MAP_CELL_TOTAL as usize] = [CellClass {
-    Flag: CellClass_FlagStruct { Occupy: CellClass_OccupyFlags { Monolith: false } },
+    Flag: CellClass_FlagStruct {
+        Occupy: CellClass_OccupyFlags { Monolith: false },
+    },
 }; MAP_CELL_TOTAL as usize];
 static mut POOL_USED: [bool; 16] = [false; 16];
 static mut POOL_PTRS: [*mut TerrainClass; 16] = [std::ptr::null_mut(); 16];
@@ -227,7 +232,10 @@ struct IniEntry {
     Terrain: i32,
     Name: [c_char; 16],
 }
-static mut INI_ENTRIES: [IniEntry; 16] = [IniEntry { Terrain: 0, Name: [0; 16] }; 16];
+static mut INI_ENTRIES: [IniEntry; 16] = [IniEntry {
+    Terrain: 0,
+    Name: [0; 16],
+}; 16];
 static mut INI_ENTRY_COUNT: i32 = 0;
 
 fn rec_mut() -> &'static mut Record {
@@ -374,8 +382,13 @@ pub unsafe fn rec_object_ai() {
 pub unsafe fn rec_object_detach_all() {
     rec_mut().DetachAll_Calls += 1;
 }
-pub unsafe fn rec_object_take_damage(damage: *mut i32, distance: i32, warhead: WarheadType,
-    source: *mut TechnoClass, forced: bool) -> ResultType {
+pub unsafe fn rec_object_take_damage(
+    damage: *mut i32,
+    distance: i32,
+    warhead: WarheadType,
+    source: *mut TechnoClass,
+    forced: bool,
+) -> ResultType {
     unsafe {
         let r = rec_mut();
         r.TakeDamage_Calls += 1;
@@ -424,19 +437,31 @@ pub unsafe fn rec_map_pick_up(cell: i16, object: *mut ObjectClass) {
     let r = rec_mut();
     r.MapPickUp_Calls += 1;
     r.MapPickUp_LastCell = cell as i32;
-    r.MapPickUp_LastId = if object.is_null() { -1 } else { unsafe { (*object).ID } };
+    r.MapPickUp_LastId = if object.is_null() {
+        -1
+    } else {
+        unsafe { (*object).ID }
+    };
 }
 pub unsafe fn rec_map_place_down(cell: i16, object: *mut ObjectClass) {
     let r = rec_mut();
     r.MapPlaceDown_Calls += 1;
     r.MapPlaceDown_LastCell = cell as i32;
-    r.MapPlaceDown_LastId = if object.is_null() { -1 } else { unsafe { (*object).ID } };
+    r.MapPlaceDown_LastId = if object.is_null() {
+        -1
+    } else {
+        unsafe { (*object).ID }
+    };
 }
 pub unsafe fn rec_map_refresh_cells(cell: i16, list: *const i16) {
     let r = rec_mut();
     r.MapRefresh_Calls += 1;
     r.MapRefresh_LastCell = cell as i32;
-    r.MapRefresh_FirstValue = if list.is_null() { -999 } else { unsafe { *list as i32 } };
+    r.MapRefresh_FirstValue = if list.is_null() {
+        -999
+    } else {
+        unsafe { *list as i32 }
+    };
 }
 pub unsafe fn rec_map_zone_reset(flags: i32) {
     let r = rec_mut();
@@ -489,9 +514,17 @@ pub unsafe fn rec_anim_attach(type_: i32) {
 pub unsafe fn rec_shorten_anims(_terrain: *mut TerrainClass) {
     rec_mut().ShortenAnims_Calls += 1;
 }
-pub unsafe fn rec_draw_shape(_object: *const TerrainClass, shapefile: *const c_void,
-    shapenum: i32, x: i32, y: i32, window: WindowNumberType, flags: ShapeFlags_Type,
-    fading: *const c_void, ghost: *const c_void) {
+pub unsafe fn rec_draw_shape(
+    _object: *const TerrainClass,
+    shapefile: *const c_void,
+    shapenum: i32,
+    x: i32,
+    y: i32,
+    window: WindowNumberType,
+    flags: ShapeFlags_Type,
+    fading: *const c_void,
+    ghost: *const c_void,
+) {
     unsafe {
         let r = rec_mut();
         r.DrawShape_Calls += 1;
@@ -501,8 +534,10 @@ pub unsafe fn rec_draw_shape(_object: *const TerrainClass, shapefile: *const c_v
         r.DrawShape_LastWindow = window as i32;
         r.DrawShape_LastFlags = flags as i32;
         r.DrawShape_TheaterAtCall = (*(&raw const IS_THEATER_SHAPE)) as i32;
-        r.DrawShape_FadingIsMap = (fading == ((*(&raw const MAP)).FadingLight.as_ptr() as *const c_void)) as i32;
-        r.DrawShape_GhostIsMap = (ghost == ((*(&raw const MAP)).UnitShadow.as_ptr() as *const c_void)) as i32;
+        r.DrawShape_FadingIsMap =
+            (fading == ((*(&raw const MAP)).FadingLight.as_ptr() as *const c_void)) as i32;
+        r.DrawShape_GhostIsMap =
+            (ghost == ((*(&raw const MAP)).UnitShadow.as_ptr() as *const c_void)) as i32;
         r.DrawShape_ShapeNull = shapefile.is_null() as i32;
     }
 }
@@ -589,8 +624,16 @@ pub fn set_growth_rate(value: i64) {
 pub fn set_theater(value: i32) {
     unsafe { SCEN.Theater = value }
 }
-pub fn set_type(index: usize, type_: TerrainType, center_base: u32, theater: i32, water: u32,
-    immune: u32, armor: ArmorType, max_strength: u16) {
+pub fn set_type(
+    index: usize,
+    type_: TerrainType,
+    center_base: u32,
+    theater: i32,
+    water: u32,
+    immune: u32,
+    armor: ArmorType,
+    max_strength: u16,
+) {
     unsafe {
         let t = &mut (*(&raw mut TYPE_TABLE))[index];
         t.Type = type_;
@@ -773,9 +816,17 @@ impl Terrain {
         unsafe { TerrainClass::to_TerrainType(self.ptr.cast_const()) }
     }
 
-    pub fn take_damage(&mut self, damage: &mut i32, distance: i32, warhead: WarheadType,
-        source: *mut TechnoClass, forced: bool) -> ResultType {
-        unsafe { TerrainClass::Take_Damage(&mut *self.ptr, damage, distance, warhead, source, forced) }
+    pub fn take_damage(
+        &mut self,
+        damage: &mut i32,
+        distance: i32,
+        warhead: WarheadType,
+        source: *mut TechnoClass,
+        forced: bool,
+    ) -> ResultType {
+        unsafe {
+            TerrainClass::Take_Damage(&mut *self.ptr, damage, distance, warhead, source, forced)
+        }
     }
     pub fn mark(&mut self, mark: MarkType) -> bool {
         unsafe { TerrainClass::Mark(&mut *self.ptr, mark) }
@@ -826,7 +877,9 @@ pub struct Ini {
 
 impl Ini {
     pub fn new() -> Self {
-        Ini { inner: unsafe { std::mem::zeroed() } }
+        Ini {
+            inner: unsafe { std::mem::zeroed() },
+        }
     }
     pub fn read(&mut self) {
         unsafe { TerrainClass::Read_INI(&raw mut self.inner) }
@@ -855,10 +908,26 @@ pub unsafe extern "C" fn cnc_terrain_destroy(terrain: *mut TerrainHandle) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_terrain_take_damage(terrain: *mut TerrainHandle, damage: *mut i32,
-    distance: i32, warhead: i8, source_null: i32, forced: i32) -> u8 {
-    let source = if source_null != 0 { std::ptr::null_mut() } else { &raw mut TECHNO_DUMMY };
-    (*terrain).take_damage(&mut *damage, distance, warhead as WarheadType, source, forced != 0)
+pub unsafe extern "C" fn cnc_terrain_take_damage(
+    terrain: *mut TerrainHandle,
+    damage: *mut i32,
+    distance: i32,
+    warhead: i8,
+    source_null: i32,
+    forced: i32,
+) -> u8 {
+    let source = if source_null != 0 {
+        std::ptr::null_mut()
+    } else {
+        &raw mut TECHNO_DUMMY
+    };
+    (*terrain).take_damage(
+        &mut *damage,
+        distance,
+        warhead as WarheadType,
+        source,
+        forced != 0,
+    )
 }
 
 static mut TECHNO_DUMMY: TechnoClass = TechnoClass {};
@@ -869,12 +938,21 @@ pub unsafe extern "C" fn cnc_terrain_mark(terrain: *mut TerrainHandle, mark: u8)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_terrain_draw_it(terrain: *const TerrainHandle, x: i32, y: i32, window: u8) {
+pub unsafe extern "C" fn cnc_terrain_draw_it(
+    terrain: *const TerrainHandle,
+    x: i32,
+    y: i32,
+    window: u8,
+) {
     (*terrain).draw_it(x, y, window)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_terrain_can_enter_cell(terrain: *const TerrainHandle, cell: i16, facing: i8) -> u8 {
+pub unsafe extern "C" fn cnc_terrain_can_enter_cell(
+    terrain: *const TerrainHandle,
+    cell: i16,
+    facing: i8,
+) -> u8 {
     (*terrain).can_enter_cell(cell, facing as FacingType)
 }
 
@@ -894,7 +972,11 @@ pub unsafe extern "C" fn cnc_terrain_ai(terrain: *mut TerrainHandle) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_terrain_unlimbo(terrain: *mut TerrainHandle, coord: u32, dir: i32) -> u32 {
+pub unsafe extern "C" fn cnc_terrain_unlimbo(
+    terrain: *mut TerrainHandle,
+    coord: u32,
+    dir: i32,
+) -> u32 {
     (*terrain).unlimbo(coord, dir as DirType) as u32
 }
 
@@ -991,7 +1073,11 @@ pub unsafe extern "C" fn cnc_terrain_set_rate(terrain: *mut TerrainHandle, rate:
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_terrain_set_timer(terrain: *mut TerrainHandle, started: i64, delay: i64) {
+pub unsafe extern "C" fn cnc_terrain_set_timer(
+    terrain: *mut TerrainHandle,
+    started: i64,
+    delay: i64,
+) {
     (*terrain).set_timer(started, delay)
 }
 
@@ -1086,10 +1172,26 @@ pub extern "C" fn cnc_terrain_set_theater(value: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_terrain_set_type(index: i32, type_: i8, center_base: u32, theater: i32,
-    water: i32, immune: i32, armor: u8, max_strength: i32) {
-    set_type(index as usize, type_ as TerrainType, center_base, theater, water as u32,
-        immune as u32, armor, max_strength as u16)
+pub extern "C" fn cnc_terrain_set_type(
+    index: i32,
+    type_: i8,
+    center_base: u32,
+    theater: i32,
+    water: i32,
+    immune: i32,
+    armor: u8,
+    max_strength: i32,
+) {
+    set_type(
+        index as usize,
+        type_ as TerrainType,
+        center_base,
+        theater,
+        water as u32,
+        immune as u32,
+        armor,
+        max_strength as u16,
+    )
 }
 
 #[no_mangle]
@@ -1174,7 +1276,11 @@ pub extern "C" fn cnc_terrain_set_as_coord_value(value: u32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_terrain_set_ini_entry(index: i32, terrain: i32, name: *const c_char) {
-    let bytes = if name.is_null() { &[][..] } else { unsafe { CStr::from_ptr(name).to_bytes() } };
+    let bytes = if name.is_null() {
+        &[][..]
+    } else {
+        unsafe { CStr::from_ptr(name).to_bytes() }
+    };
     set_ini_entry(index as usize, terrain, bytes)
 }
 

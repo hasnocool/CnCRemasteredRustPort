@@ -44,17 +44,17 @@ fn write_tiny(path: &std::path::Path) {
     buf.extend_from_slice(&0u16.to_le_bytes());
     buf.extend_from_slice(&0u16.to_le_bytes());
     buf.extend_from_slice(&(off_bits as u32).to_le_bytes());
-    buf.extend_from_slice(&40u32.to_le_bytes());          // biSize
-    buf.extend_from_slice(&2i32.to_le_bytes());           // biWidth
-    buf.extend_from_slice(&2i32.to_le_bytes());           // biHeight
-    buf.extend_from_slice(&1u16.to_le_bytes());           // biPlanes
-    buf.extend_from_slice(&8u16.to_le_bytes());           // biBitCount
-    buf.extend_from_slice(&0u32.to_le_bytes());           // biCompression
+    buf.extend_from_slice(&40u32.to_le_bytes()); // biSize
+    buf.extend_from_slice(&2i32.to_le_bytes()); // biWidth
+    buf.extend_from_slice(&2i32.to_le_bytes()); // biHeight
+    buf.extend_from_slice(&1u16.to_le_bytes()); // biPlanes
+    buf.extend_from_slice(&8u16.to_le_bytes()); // biBitCount
+    buf.extend_from_slice(&0u32.to_le_bytes()); // biCompression
     buf.extend_from_slice(&(pixels.len() as u32).to_le_bytes()); // biSizeImage
-    buf.extend_from_slice(&0i32.to_le_bytes());           // biXPelsPerMeter
-    buf.extend_from_slice(&0i32.to_le_bytes());           // biYPelsPerMeter
-    buf.extend_from_slice(&0u32.to_le_bytes());           // biClrUsed
-    buf.extend_from_slice(&0u32.to_le_bytes());           // biClrImportant
+    buf.extend_from_slice(&0i32.to_le_bytes()); // biXPelsPerMeter
+    buf.extend_from_slice(&0i32.to_le_bytes()); // biYPelsPerMeter
+    buf.extend_from_slice(&0u32.to_le_bytes()); // biClrUsed
+    buf.extend_from_slice(&0u32.to_le_bytes()); // biClrImportant
     assert_eq!(buf.len(), 14 + 40);
     buf.extend_from_slice(&pal);
     buf.extend_from_slice(&pixels);
@@ -88,13 +88,21 @@ fn init_reads_the_four_blocks_in_order() {
     assert_eq!(&reads[0].bytes[..2], b"BM", "and it is a BMP");
     assert_eq!(reads[1].requested, 40, "the BITMAPINFOHEADER");
     assert_eq!(reads[1].count, 40);
-    assert_eq!(reads[2].requested, 1024,
-               "the colour table, as 1<<8 entries of RGBQUAD");
+    assert_eq!(
+        reads[2].requested, 1024,
+        "the colour table, as 1<<8 entries of RGBQUAD"
+    );
     assert_eq!(reads[2].count, 1024);
-    assert_eq!(reads[3].requested, 4,
-               "the pixels, as bfSize - bfOffBits -- which for this file is 4");
+    assert_eq!(
+        reads[3].requested, 4,
+        "the pixels, as bfSize - bfOffBits -- which for this file is 4"
+    );
     assert_eq!(reads[3].count, 4);
-    assert_eq!(&reads[3].bytes[..4], &[0, 1, 2, 3], "and they are the file's own");
+    assert_eq!(
+        &reads[3].bytes[..4],
+        &[0, 1, 2, 3],
+        "and they are the file's own"
+    );
 
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -161,8 +169,12 @@ fn init_builds_the_palette_with_the_shipped_channel_order() {
         let expected_red = (i & 0xFF) as u8;
         let expected_green = ((i * 3) & 0xFF) as u8;
         let expected_blue = ((i * 7) & 0xFF) as u8;
-        assert_eq!(e, [expected_red, expected_green, expected_blue, 0],
-                   "entry {} is the colour table's four bytes, in its order", i);
+        assert_eq!(
+            e,
+            [expected_red, expected_green, expected_blue, 0],
+            "entry {} is the colour table's four bytes, in its order",
+            i
+        );
     }
 
     let _ = std::fs::remove_dir_all(&dir);
@@ -182,8 +194,10 @@ fn a_missing_file_fails_at_the_open() {
     let _lock = recorder();
     reset_recorder();
     let mut bmp = Bmp8::new();
-    assert!(!bmp.init(name.to_str().unwrap()),
-            "a missing file fails at CreateFile, as the shipped `!hFile` check does");
+    assert!(
+        !bmp.init(name.to_str().unwrap()),
+        "a missing file fails at CreateFile, as the shipped `!hFile` check does"
+    );
     assert!(bmp.dib_header().is_none(), "so nothing was built");
     assert!(bmp.palette().is_none());
     assert_eq!(bmp.reads().len(), 0, "and nothing was read");
@@ -213,7 +227,10 @@ fn a_short_file_reads_what_is_there() {
     let _lock = recorder();
     reset_recorder();
     let mut bmp = Bmp8::new();
-    assert!(bmp.init(name), "the loader reports success: it has no failure path here");
+    assert!(
+        bmp.init(name),
+        "the loader reports success: it has no failure path here"
+    );
     let reads = bmp.reads();
     assert_eq!(reads.len(), 4, "four reads, as before");
     assert_eq!(reads[0].count, 14, "the header is present");

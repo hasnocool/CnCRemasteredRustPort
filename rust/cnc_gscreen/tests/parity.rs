@@ -18,13 +18,12 @@
 //   `Blit_Display` always calls `Shadow_Blit` (`:463-482`).
 
 use cnc_gscreen::{
-    cnc_gscreen_add_button, cnc_gscreen_blit_display, cnc_gscreen_create,
-    cnc_gscreen_destroy, cnc_gscreen_destroy_gadget, cnc_gscreen_flag_to_redraw,
-    cnc_gscreen_flags, cnc_gscreen_init, cnc_gscreen_input, cnc_gscreen_make_gadget,
-    cnc_gscreen_one_time, cnc_gscreen_push_input, cnc_gscreen_push_key, cnc_gscreen_record,
-    cnc_gscreen_record_reset, cnc_gscreen_remove_button, cnc_gscreen_render,
-    cnc_gscreen_set_seen_width, ICON_PIXEL_W, KN_BUTTON, KN_NONE, LEFTPRESS, LEFTRELEASE,
-    RIGHTPRESS, THEATER_NONE,
+    cnc_gscreen_add_button, cnc_gscreen_blit_display, cnc_gscreen_create, cnc_gscreen_destroy,
+    cnc_gscreen_destroy_gadget, cnc_gscreen_flag_to_redraw, cnc_gscreen_flags, cnc_gscreen_init,
+    cnc_gscreen_input, cnc_gscreen_make_gadget, cnc_gscreen_one_time, cnc_gscreen_push_input,
+    cnc_gscreen_push_key, cnc_gscreen_record, cnc_gscreen_record_reset, cnc_gscreen_remove_button,
+    cnc_gscreen_render, cnc_gscreen_set_seen_width, ICON_PIXEL_W, KN_BUTTON, KN_NONE, LEFTPRESS,
+    LEFTRELEASE, RIGHTPRESS, THEATER_NONE,
 };
 
 /// The recorder and the input queues are process-global (the differential
@@ -114,7 +113,10 @@ fn render_shadow_blits_and_clears_the_flags() {
         assert_eq!(r.ToBufferCalls, 1, "SeenPage is copied to the shadow page");
         assert_eq!(r.ShowMouseCalls, 1);
         assert_eq!(r.DrawItCalls, 1);
-        assert_eq!(r.DrawItForced[0], 1, "the constructor asked for a full redraw");
+        assert_eq!(
+            r.DrawItForced[0], 1,
+            "the constructor asked for a full redraw"
+        );
         assert_eq!(r.SetLogicCalls, 2);
         assert_eq!(r.SetLogicPages[0], 1);
         assert_eq!(r.SetLogicPages[1], 0);
@@ -124,7 +126,11 @@ fn render_shadow_blits_and_clears_the_flags() {
         assert_eq!(cnc_gscreen_flags(page), 0);
 
         cnc_gscreen_render(page);
-        assert_eq!((*cnc_gscreen_record()).BStartCalls, 1, "a clean render does nothing");
+        assert_eq!(
+            (*cnc_gscreen_record()).BStartCalls,
+            1,
+            "a clean render does nothing"
+        );
 
         cnc_gscreen_flag_to_redraw(page, true);
         cnc_gscreen_render(page);

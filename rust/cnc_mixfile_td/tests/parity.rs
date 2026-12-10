@@ -83,9 +83,18 @@ fn build_mix(files: &[Entry]) -> Vec<u8> {
 
 fn sample_files() -> Vec<Entry> {
     vec![
-        Entry { name: "FILE000.BIN", data: fill(13, 0x1234) },
-        Entry { name: "FILE001.BIN", data: fill(50, 0x5678) },
-        Entry { name: "ONLY.TXT", data: fill(5, 0x9abc) },
+        Entry {
+            name: "FILE000.BIN",
+            data: fill(13, 0x1234),
+        },
+        Entry {
+            name: "FILE001.BIN",
+            data: fill(50, 0x5678),
+        },
+        Entry {
+            name: "ONLY.TXT",
+            data: fill(5, 0x9abc),
+        },
     ]
 }
 
@@ -261,8 +270,14 @@ fn a_missing_file_is_not_linked_and_remembers_its_name() {
 #[test]
 fn two_archives_share_one_list_and_unlink_on_drop() {
     with_list(|| {
-        let first_files = vec![Entry { name: "ALPHA.BIN", data: fill(9, 1) }];
-        let second_files = vec![Entry { name: "BETA.BIN", data: fill(7, 2) }];
+        let first_files = vec![Entry {
+            name: "ALPHA.BIN",
+            data: fill(9, 1),
+        }];
+        let second_files = vec![Entry {
+            name: "BETA.BIN",
+            data: fill(7, 2),
+        }];
         let first_path = "/tmp/cnc_mixfile_td_list_a.mix";
         let second_path = "/tmp/cnc_mixfile_td_list_b.mix";
         write_mix(first_path, &build_mix(&first_files));
@@ -291,8 +306,14 @@ fn two_archives_share_one_list_and_unlink_on_drop() {
 fn a_zero_length_entry_is_still_indexed_and_found() {
     with_list(|| {
         let files = vec![
-            Entry { name: "EMPTY.BIN", data: Vec::new() },
-            Entry { name: "DATA.BIN", data: vec![7, 8, 9] },
+            Entry {
+                name: "EMPTY.BIN",
+                data: Vec::new(),
+            },
+            Entry {
+                name: "DATA.BIN",
+                data: vec![7, 8, 9],
+            },
         ];
         let bytes = build_mix(&files);
         let path = "/tmp/cnc_mixfile_td_zero.mix";

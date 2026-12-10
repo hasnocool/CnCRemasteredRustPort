@@ -45,8 +45,8 @@ mod generated {
 }
 
 pub use generated::{
-    CNC_Radar_Event, CNC_Radar_Record as Record, GraphicBufferClass,
-    GraphicViewPortClass, HouseClass, RadarClass,
+    CNC_Radar_Event, CNC_Radar_Record as Record, GraphicBufferClass, GraphicViewPortClass,
+    HouseClass, RadarClass,
 };
 
 /// `DEFINES.H`.
@@ -253,12 +253,7 @@ pub fn set_house_kills(house: i32, other: i32, units: i32, buildings: i32) {
 /// Set a house's human/defeated/GPS flags.
 pub fn set_house_flags(house: i32, human: bool, defeated: bool, gps: bool) {
     unsafe {
-        generated::CNC_Radar_Set_House_Flags_115(
-            house,
-            human as i32,
-            defeated as i32,
-            gps as i32,
-        )
+        generated::CNC_Radar_Set_House_Flags_115(house, human as i32, defeated as i32, gps as i32)
     }
 }
 
@@ -330,12 +325,7 @@ pub fn make_infantry(ty: i32, house: i32, coord: u32, visible: bool) -> *mut c_v
 /// Make a techno pool object.
 pub fn make_techno(rtti: i32, coord: u32, visible: bool, selected: bool) -> *mut c_void {
     unsafe {
-        generated::CNC_Radar_Make_Techno_129(
-            rtti,
-            coord as i32,
-            visible as i32,
-            selected as i32,
-        )
+        generated::CNC_Radar_Make_Techno_129(rtti, coord as i32, visible as i32, selected as i32)
     }
 }
 
@@ -361,13 +351,7 @@ pub fn set_overlay_icon(overlay: i32, icon_id: i32) {
 
 /// Set an overlay type's radar-visible / tiberium flags.
 pub fn set_overlay_flags(overlay: i32, visible: bool, tiberium: bool) {
-    unsafe {
-        generated::CNC_Radar_Set_Overlay_Flags_134(
-            overlay,
-            visible as i32,
-            tiberium as i32,
-        )
-    }
+    unsafe { generated::CNC_Radar_Set_Overlay_Flags_134(overlay, visible as i32, tiberium as i32) }
 }
 
 /// Set a template type's iconset id (-1 for no image data).
@@ -653,14 +637,7 @@ pub fn radar_pixel(cell: i32) {
 
 /// `Click_In_Radar` -- `RADAR.CPP:1185`.
 pub fn click_in_radar(x: &mut i32, y: &mut i32, change: bool) -> i32 {
-    unsafe {
-        generated::RadarClass::Click_In_Radar(
-            map_ptr() as *const RadarClass,
-            x,
-            y,
-            change,
-        )
-    }
+    unsafe { generated::RadarClass::Click_In_Radar(map_ptr() as *const RadarClass, x, y, change) }
 }
 
 /// `Click_Cell_Calc` -- `RADAR.CPP:1234`.
@@ -670,9 +647,7 @@ pub fn click_cell_calc(x: i32, y: i32) -> i32 {
 
 /// `Map_Cell` -- `RADAR.CPP:1267`.
 pub fn map_cell(cell: i32, house: i32, check_radar_spied: bool, and_for_allies: bool) -> bool {
-    unsafe {
-        (*map_ptr()).Map_Cell(cell, house_ptr(house), check_radar_spied, and_for_allies)
-    }
+    unsafe { (*map_ptr()).Map_Cell(cell, house_ptr(house), check_radar_spied, and_for_allies) }
 }
 
 /// `Cursor_Cell` -- `RADAR.CPP:1278`.
@@ -687,9 +662,7 @@ pub fn mark_radar(x1: i32, y1: i32, x2: i32, y2: i32, value: i32, barlen: i32) {
 
 /// `Cell_XY_To_Radar_Pixel` -- `RADAR.CPP:1374`.
 pub fn cell_xy_to_radar_pixel(cellx: i32, celly: i32, x: &mut i32, y: &mut i32) {
-    unsafe {
-        generated::RadarClass::Cell_XY_To_Radar_Pixel(map_ptr(), cellx, celly, x, y)
-    }
+    unsafe { generated::RadarClass::Cell_XY_To_Radar_Pixel(map_ptr(), cellx, celly, x, y) }
 }
 
 /// `Jam_Cell` -- `RADAR.CPP:1397`.
@@ -906,11 +879,7 @@ pub unsafe extern "C" fn cnc_radar_radar_pixel(cell: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_radar_click_in_radar(
-    x: *mut i32,
-    y: *mut i32,
-    change: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_radar_click_in_radar(x: *mut i32, y: *mut i32, change: i32) -> i32 {
     if x.is_null() || y.is_null() {
         return 0;
     }
@@ -1401,7 +1370,17 @@ pub unsafe extern "C" fn cnc_radar_set_radar_view(
     zoomed: i32,
 ) {
     set_radar_view(
-        x, y, cell_w, cell_h, cell, zoom, base_x, base_y, width, height, zoomed != 0,
+        x,
+        y,
+        cell_w,
+        cell_h,
+        cell,
+        zoom,
+        base_x,
+        base_y,
+        width,
+        height,
+        zoomed != 0,
     );
 }
 

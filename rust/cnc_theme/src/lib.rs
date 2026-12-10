@@ -114,8 +114,11 @@ static mut RECORD: ThemeRecord = ThemeRecord {
     FadeTicks: 0,
 };
 
-static mut OPTIONS: generated::GameOptionsClass =
-    generated::GameOptionsClass { ScoreVolume: 255, IsScoreRepeat: 0, IsScoreShuffle: 0 };
+static mut OPTIONS: generated::GameOptionsClass = generated::GameOptionsClass {
+    ScoreVolume: 255,
+    IsScoreRepeat: 0,
+    IsScoreShuffle: 0,
+};
 static mut SCORES_PRESENT: bool = true;
 static mut SAMPLE_TYPE: i32 = 1;
 static mut DEBUG_QUIET: bool = false;
@@ -275,23 +278,33 @@ pub fn theme_data(index: i32) -> generated::ThemeClass_ThemeControl {
 }
 
 pub fn set_theme_available(index: i32, value: bool) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Available = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Available = value;
+    }
 }
 
 pub fn set_theme_normal(index: i32, value: bool) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Normal = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Normal = value;
+    }
 }
 
 pub fn set_theme_repeat(index: i32, value: bool) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Repeat = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Repeat = value;
+    }
 }
 
 pub fn set_theme_scenario(index: i32, value: i32) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Scenario = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Scenario = value;
+    }
 }
 
 pub fn set_theme_owner(index: i32, value: i32) {
-    unsafe { generated::_themes_18_get_mut()[index as usize].Owner = value; }
+    unsafe {
+        generated::_themes_18_get_mut()[index as usize].Owner = value;
+    }
 }
 
 /// The score engine: the three shipped fields and the shipped members.
@@ -368,7 +381,9 @@ impl Theme {
     }
 
     pub fn set_theme_data(&mut self, theme: i32, scenario: i32, owners: i32) {
-        unsafe { generated::ThemeClass::Set_Theme_Data(&mut self.raw, theme as c_char, scenario, owners) }
+        unsafe {
+            generated::ThemeClass::Set_Theme_Data(&mut self.raw, theme as c_char, scenario, owners)
+        }
     }
 
     pub fn stop(&mut self) {
@@ -574,7 +589,12 @@ pub unsafe extern "C" fn cnc_theme_scan() {
 /// # Safety
 /// `theme` must be a live pointer from `cnc_theme_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_theme_set_theme_data(theme: *mut Theme, index: i32, scenario: i32, owners: i32) {
+pub unsafe extern "C" fn cnc_theme_set_theme_data(
+    theme: *mut Theme,
+    index: i32,
+    scenario: i32,
+    owners: i32,
+) {
     if !theme.is_null() {
         (*theme).set_theme_data(index, scenario, owners);
     }
@@ -631,7 +651,12 @@ pub extern "C" fn cnc_theme_set_audio(
     debug_quiet: i32,
     status_result: i32,
 ) {
-    set_audio(scores_present != 0, sample_type, debug_quiet != 0, status_result);
+    set_audio(
+        scores_present != 0,
+        sample_type,
+        debug_quiet != 0,
+        status_result,
+    );
 }
 
 #[no_mangle]

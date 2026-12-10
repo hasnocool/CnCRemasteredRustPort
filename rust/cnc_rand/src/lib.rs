@@ -79,7 +79,9 @@ pub fn fixed_to_cardinal(base: u32, fixed: u32) -> u32 {
 /// continues from wherever the last draw left it, which is the shipped
 /// behaviour.
 pub fn reset_index() {
-    unsafe { *generated::SimRandIndex_1_get_mut() = 0; }
+    unsafe {
+        *generated::SimRandIndex_1_get_mut() = 0;
+    }
 }
 
 /// The current table-walk index, `0..=255`.

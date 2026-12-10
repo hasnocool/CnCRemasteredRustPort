@@ -519,11 +519,7 @@ pub unsafe extern "C" fn cnc_mouse_mouse_small(mouse: *mut Mouse, small: i32) {
 /// # Safety
 /// `mouse` must be a live pointer from `cnc_mouse_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mouse_set_default_mouse(
-    mouse: *mut Mouse,
-    shape: i32,
-    small: i32,
-) {
+pub unsafe extern "C" fn cnc_mouse_set_default_mouse(mouse: *mut Mouse, shape: i32, small: i32) {
     (*mouse).set_default_mouse(shape as MouseType, small != 0);
 }
 

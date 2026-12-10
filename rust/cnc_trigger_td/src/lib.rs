@@ -7,14 +7,14 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 use cnc_support::libcshim::{cnc_atoi, cnc_strchr, cnc_strlen, cnc_strncpy};
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 mod generated {
+    use crate::fx::*;
     use crate::libcshim::*;
     use crate::postfix::*;
-    use crate::fx::*;
     include!("generated.rs");
 }
 
@@ -156,7 +156,11 @@ pub unsafe fn WWWritePrivateProfileString_33(
 static mut STRTOK_STATE: *mut c_char = std::ptr::null_mut();
 
 pub unsafe fn strtok_30(string: *mut c_char, delimiters: *const c_char) -> *mut c_char {
-    let mut current = if string.is_null() { STRTOK_STATE } else { string };
+    let mut current = if string.is_null() {
+        STRTOK_STATE
+    } else {
+        string
+    };
     if current.is_null() {
         return std::ptr::null_mut();
     }
@@ -187,8 +191,8 @@ pub unsafe fn atol_31(text: *const c_char) -> i64 {
 /// Free functions the generated bodies call, re-exported into the module.
 pub mod fx {
     pub use super::{
-        atol_31, strtok_30, Cell_Coord_26, Do_Reinforcements_27,
-        WWGetPrivateProfileString_29, WWWritePrivateProfileString_33,
+        atol_31, strtok_30, Cell_Coord_26, Do_Reinforcements_27, WWGetPrivateProfileString_29,
+        WWWritePrivateProfileString_33,
     };
 }
 // ---------------------------------------------------------------------------
@@ -219,16 +223,14 @@ pub const ACTION_WIN: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_W
 pub const ACTION_LOSE: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_LOSE;
 pub const ACTION_BEGIN_PRODUCTION: TriggerClass_ActionType =
     TriggerClass_ActionType_ACTION_BEGIN_PRODUCTION;
-pub const ACTION_CREATE_TEAM: TriggerClass_ActionType =
-    TriggerClass_ActionType_ACTION_CREATE_TEAM;
+pub const ACTION_CREATE_TEAM: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_CREATE_TEAM;
 pub const ACTION_DESTROY_TEAM: TriggerClass_ActionType =
     TriggerClass_ActionType_ACTION_DESTROY_TEAM;
 pub const ACTION_ALL_HUNT: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_ALL_HUNT;
 pub const ACTION_REINFORCEMENTS: TriggerClass_ActionType =
     TriggerClass_ActionType_ACTION_REINFORCEMENTS;
 pub const ACTION_DZ: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_DZ;
-pub const ACTION_AIRSTRIKE: TriggerClass_ActionType =
-    TriggerClass_ActionType_ACTION_AIRSTRIKE;
+pub const ACTION_AIRSTRIKE: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_AIRSTRIKE;
 pub const ACTION_NUKE: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_NUKE;
 pub const ACTION_ION: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_ION;
 pub const ACTION_DESTROY_XXXX: TriggerClass_ActionType =
@@ -237,15 +239,13 @@ pub const ACTION_DESTROY_YYYY: TriggerClass_ActionType =
     TriggerClass_ActionType_ACTION_DESTROY_YYYY;
 pub const ACTION_DESTROY_ZZZZ: TriggerClass_ActionType =
     TriggerClass_ActionType_ACTION_DESTROY_ZZZZ;
-pub const ACTION_AUTOCREATE: TriggerClass_ActionType =
-    TriggerClass_ActionType_ACTION_AUTOCREATE;
+pub const ACTION_AUTOCREATE: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_AUTOCREATE;
 pub const ACTION_WINLOSE: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_WINLOSE;
 pub const ACTION_ALLOWWIN: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_ALLOWWIN;
 pub const ACTION_COUNT: TriggerClass_ActionType = TriggerClass_ActionType_ACTION_COUNT;
 
 pub const VOLATILE: TriggerClass_PersistantType = TriggerClass_PersistantType_VOLATILE;
-pub const SEMIPERSISTANT: TriggerClass_PersistantType =
-    TriggerClass_PersistantType_SEMIPERSISTANT;
+pub const SEMIPERSISTANT: TriggerClass_PersistantType = TriggerClass_PersistantType_SEMIPERSISTANT;
 pub const PERSISTANT: TriggerClass_PersistantType = TriggerClass_PersistantType_PERSISTANT;
 pub const TICKS_PER_SECOND: i32 = 15;
 
@@ -378,8 +378,8 @@ pub fn reset_world() {
 /// `new TriggerClass()`: the pool's `operator new` plus the constructor.
 pub fn create() -> *mut TriggerClass {
     unsafe {
-        let ptr = TriggerClass::operator_new(std::mem::size_of::<TriggerClass>())
-            as *mut TriggerClass;
+        let ptr =
+            TriggerClass::operator_new(std::mem::size_of::<TriggerClass>()) as *mut TriggerClass;
         if !ptr.is_null() {
             TriggerClass::construct(ptr);
         }
@@ -490,11 +490,7 @@ pub unsafe extern "C" fn cnc_trigger_td_get(pointer: *const TriggerClass, field:
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigger_td_set(
-    pointer: *mut TriggerClass,
-    field: i32,
-    value: i64,
-) {
+pub unsafe extern "C" fn cnc_trigger_td_set(pointer: *mut TriggerClass, field: i32, value: i64) {
     match field {
         0 => (*pointer).IsActive = value as u32,
         1 => (*pointer).IsPersistant = value as TriggerClass_PersistantType,
@@ -512,10 +508,7 @@ pub unsafe extern "C" fn cnc_trigger_td_name(pointer: *const TriggerClass) -> *c
     TriggerClass::Get_Name(pointer)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigger_td_set_name(
-    pointer: *mut TriggerClass,
-    name: *const c_char,
-) {
+pub unsafe extern "C" fn cnc_trigger_td_set_name(pointer: *mut TriggerClass, name: *const c_char) {
     TriggerClass::Set_Name(pointer, name)
 }
 #[no_mangle]
@@ -845,7 +838,9 @@ pub unsafe extern "C" fn cnc_trigger_td_unit_set_trigger(
     (*pointer).Trigger = trigger
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_trigger_td_unit_trigger(pointer: *const UnitClass) -> *mut TriggerClass {
+pub unsafe extern "C" fn cnc_trigger_td_unit_trigger(
+    pointer: *const UnitClass,
+) -> *mut TriggerClass {
     (*pointer).Trigger
 }
 #[no_mangle]

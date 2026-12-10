@@ -56,7 +56,6 @@ pub const SEEK_CUR: i32 = 1;
 /// Relative to the end.
 pub const SEEK_END: i32 = 2;
 
-
 /// The pointer a zero-length buffer is handed.
 ///
 /// An empty Rust slice's `as_ptr` is `NonNull::dangling`, which is not
@@ -101,7 +100,10 @@ impl Buffer {
                 backing.len() as i64,
             )
         };
-        Self { raw, _backing: backing }
+        Self {
+            raw,
+            _backing: backing,
+        }
     }
 
     /// `Is_Valid`.
@@ -153,17 +155,21 @@ impl BufferStraw {
                 backing.len() as i32,
             )
         };
-        Self { raw, _backing: Some(backing) }
+        Self {
+            raw,
+            _backing: Some(backing),
+        }
     }
 
     /// `BufferStraw(Buffer const &buffer)`: a straw over an owning buffer, which
     /// the caller keeps alive.
     pub fn from_buffer(buffer: &Buffer) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
-        unsafe {
-            generated::BufferStraw::construct_1(&mut raw, &buffer.raw as *const _)
-        };
-        Self { raw, _backing: None }
+        unsafe { generated::BufferStraw::construct_1(&mut raw, &buffer.raw as *const _) };
+        Self {
+            raw,
+            _backing: None,
+        }
     }
 
     /// `Is_Valid`: a straw is valid when its buffer is.
@@ -177,9 +183,11 @@ impl BufferStraw {
             return 0;
         }
         unsafe {
-            generated::BufferStraw::Get(&mut self.raw,
-                                        dest.as_mut_ptr() as *mut c_void,
-                                        dest.len() as i32)
+            generated::BufferStraw::Get(
+                &mut self.raw,
+                dest.as_mut_ptr() as *mut c_void,
+                dest.len() as i32,
+            )
         }
     }
 }
@@ -207,7 +215,10 @@ impl BufferPipe {
         let mut raw = unsafe { std::mem::zeroed() };
         let (ptr, len) = buffer_view(bytes);
         unsafe { generated::BufferPipe::construct_2(&mut raw, ptr as *mut c_void, len as i32) };
-        Self { raw, _backing: None }
+        Self {
+            raw,
+            _backing: None,
+        }
     }
 
     /// A pipe over a buffer this wrapper owns, so the object can allocate or
@@ -222,16 +233,20 @@ impl BufferPipe {
                 len as i32,
             )
         };
-        Self { raw, _backing: Some(backing) }
+        Self {
+            raw,
+            _backing: Some(backing),
+        }
     }
 
     /// `BufferPipe(Buffer const &buffer)`.
     pub fn from_buffer(buffer: &Buffer) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
-        unsafe {
-            generated::BufferPipe::construct_1(&mut raw, &buffer.raw as *const _)
-        };
-        Self { raw, _backing: None }
+        unsafe { generated::BufferPipe::construct_1(&mut raw, &buffer.raw as *const _) };
+        Self {
+            raw,
+            _backing: None,
+        }
     }
 
     /// `Is_Valid`.
@@ -245,16 +260,20 @@ impl BufferPipe {
             return 0;
         }
         unsafe {
-            generated::BufferPipe::Put(&mut self.raw,
-                                       src.as_ptr() as *const c_void,
-                                       src.len() as i32)
+            generated::BufferPipe::Put(
+                &mut self.raw,
+                src.as_ptr() as *const c_void,
+                src.len() as i32,
+            )
         }
     }
 
     /// The bytes the object has written into the buffer it owns, up to the
     /// object's own position.
     pub fn written(&self) -> &[u8] {
-        let Some(backing) = self._backing.as_deref() else { return &[] };
+        let Some(backing) = self._backing.as_deref() else {
+            return &[];
+        };
         let take = std::cmp::min(unsafe { self.raw.Index }.max(0) as usize, backing.len());
         &backing[..take]
     }
@@ -276,10 +295,7 @@ impl FileStraw {
     pub fn new(file: &mut FileObject) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe {
-            generated::FileStraw::construct_2(
-                &mut raw,
-                &mut file.raw as *mut generated::FileClass,
-            )
+            generated::FileStraw::construct_2(&mut raw, &mut file.raw as *mut generated::FileClass)
         };
         Self { raw }
     }
@@ -291,9 +307,11 @@ impl FileStraw {
             return 0;
         }
         unsafe {
-            generated::FileStraw::Get(&mut self.raw,
-                                      dest.as_mut_ptr() as *mut c_void,
-                                      dest.len() as i32)
+            generated::FileStraw::Get(
+                &mut self.raw,
+                dest.as_mut_ptr() as *mut c_void,
+                dest.len() as i32,
+            )
         }
     }
 }
@@ -324,10 +342,7 @@ impl FilePipe {
     pub fn new(file: &mut FileObject) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe {
-            generated::FilePipe::construct_2(
-                &mut raw,
-                &mut file.raw as *mut generated::FileClass,
-            )
+            generated::FilePipe::construct_2(&mut raw, &mut file.raw as *mut generated::FileClass)
         };
         Self { raw }
     }
@@ -340,9 +355,11 @@ impl FilePipe {
             return 0;
         }
         unsafe {
-            generated::FilePipe::Put(&mut self.raw,
-                                     src.as_ptr() as *const c_void,
-                                     src.len() as i32)
+            generated::FilePipe::Put(
+                &mut self.raw,
+                src.as_ptr() as *const c_void,
+                src.len() as i32,
+            )
         }
     }
 
@@ -414,9 +431,11 @@ impl FileObject {
             return 0;
         }
         unsafe {
-            generated::FileClass::Read(&mut self.raw,
-                                       dest.as_mut_ptr() as *mut c_void,
-                                       dest.len() as i32)
+            generated::FileClass::Read(
+                &mut self.raw,
+                dest.as_mut_ptr() as *mut c_void,
+                dest.len() as i32,
+            )
         }
     }
 
@@ -441,9 +460,11 @@ impl FileObject {
             return 0;
         }
         unsafe {
-            generated::FileClass::Write(&mut self.raw,
-                                        src.as_ptr() as *const c_void,
-                                        src.len() as i32)
+            generated::FileClass::Write(
+                &mut self.raw,
+                src.as_ptr() as *const c_void,
+                src.len() as i32,
+            )
         }
     }
 
@@ -481,8 +502,10 @@ impl Drop for FileObject {
 /// # Safety
 /// `buffer` must be readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_buffer_straw(buffer: *const c_void,
-                                                len: i32) -> *mut BufferStraw {
+pub unsafe extern "C" fn cnc_xstraw_buffer_straw(
+    buffer: *const c_void,
+    len: i32,
+) -> *mut BufferStraw {
     let bytes = unsafe { std::slice::from_raw_parts(buffer as *const u8, len.max(0) as usize) };
     Box::into_raw(Box::new(BufferStraw::over(bytes)))
 }
@@ -510,8 +533,11 @@ pub unsafe extern "C" fn cnc_xstraw_buffer_straw_is_valid(handle: *const BufferS
 /// # Safety
 /// `handle` must be live and `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_buffer_straw_get(handle: *mut BufferStraw,
-                                                    out: *mut c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_buffer_straw_get(
+    handle: *mut BufferStraw,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(s) => {
             let bytes =
@@ -527,8 +553,7 @@ pub unsafe extern "C" fn cnc_xstraw_buffer_straw_get(handle: *mut BufferStraw,
 /// # Safety
 /// `buffer` must be writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_buffer_pipe(buffer: *mut c_void,
-                                               len: i32) -> *mut BufferPipe {
+pub unsafe extern "C" fn cnc_xstraw_buffer_pipe(buffer: *mut c_void, len: i32) -> *mut BufferPipe {
     let bytes = unsafe { std::slice::from_raw_parts_mut(buffer as *mut u8, len.max(0) as usize) };
     Box::into_raw(Box::new(BufferPipe::over(bytes)))
 }
@@ -556,8 +581,11 @@ pub unsafe extern "C" fn cnc_xstraw_buffer_pipe_is_valid(handle: *const BufferPi
 /// # Safety
 /// `handle` must be live and `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_buffer_pipe_put(handle: *mut BufferPipe,
-                                                   src: *const c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_buffer_pipe_put(
+    handle: *mut BufferPipe,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(p) => {
             let bytes =
@@ -594,8 +622,11 @@ pub unsafe extern "C" fn cnc_xstraw_file_straw_destroy(handle: *mut FileStraw) {
 /// # Safety
 /// `handle` must be live and `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_file_straw_get(handle: *mut FileStraw,
-                                                  out: *mut c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_file_straw_get(
+    handle: *mut FileStraw,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(s) => {
             let bytes =
@@ -632,8 +663,11 @@ pub unsafe extern "C" fn cnc_xstraw_file_pipe_destroy(handle: *mut FilePipe) {
 /// # Safety
 /// `handle` must be live and `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_file_pipe_put(handle: *mut FilePipe,
-                                                 src: *const c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_file_pipe_put(
+    handle: *mut FilePipe,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(p) => {
             let bytes =
@@ -669,8 +703,7 @@ pub unsafe extern "C" fn cnc_xstraw_file_object(filename: *const c_char) -> *mut
         while *filename.add(len) != 0 {
             len += 1;
         }
-        std::str::from_utf8_unchecked(std::slice::from_raw_parts(
-            filename.cast::<u8>(), len))
+        std::str::from_utf8_unchecked(std::slice::from_raw_parts(filename.cast::<u8>(), len))
     };
     Box::into_raw(Box::new(FileObject::with_name(name)))
 }
@@ -689,8 +722,7 @@ pub unsafe extern "C" fn cnc_xstraw_file_object_destroy(handle: *mut FileObject)
 /// # Safety
 /// `handle` must be live, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_file_object_is_available(
-    handle: *const FileObject) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_file_object_is_available(handle: *const FileObject) -> i32 {
     handle.as_ref().map_or(0, |f| i32::from(f.is_available()))
 }
 
@@ -708,8 +740,7 @@ pub unsafe extern "C" fn cnc_xstraw_file_object_is_open(handle: *const FileObjec
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_file_object_open(handle: *mut FileObject,
-                                                   rights: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_file_object_open(handle: *mut FileObject, rights: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => i32::from(f.open(rights)),
         None => 0,
@@ -721,8 +752,11 @@ pub unsafe extern "C" fn cnc_xstraw_file_object_open(handle: *mut FileObject,
 /// # Safety
 /// `handle` must be live and `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_file_object_read(handle: *mut FileObject,
-                                                    out: *mut c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_file_object_read(
+    handle: *mut FileObject,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let bytes =
@@ -738,8 +772,11 @@ pub unsafe extern "C" fn cnc_xstraw_file_object_read(handle: *mut FileObject,
 /// # Safety
 /// `handle` must be live and `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_file_object_write(handle: *mut FileObject,
-                                                     src: *const c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_file_object_write(
+    handle: *mut FileObject,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let bytes =
@@ -755,8 +792,11 @@ pub unsafe extern "C" fn cnc_xstraw_file_object_write(handle: *mut FileObject,
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xstraw_file_object_seek(handle: *mut FileObject,
-                                                    pos: i32, dir: i32) -> i32 {
+pub unsafe extern "C" fn cnc_xstraw_file_object_seek(
+    handle: *mut FileObject,
+    pos: i32,
+    dir: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => f.seek(pos, dir),
         None => 0,

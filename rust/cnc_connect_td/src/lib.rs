@@ -62,11 +62,22 @@ impl Connection {
     /// retry_delta, unsigned long max_retries, unsigned long timeout)`
     /// (`CONNECT.CPP:79-125`): `MaxPacketLen` is `maxlen + sizeof(CommHeaderType)`,
     /// the five settings are stored, and the staging buffer is allocated.
-    pub fn new(maxlen: i32, magicnum: u16, retry_delta: u32, max_retries: u32, timeout: u32) -> Self {
+    pub fn new(
+        maxlen: i32,
+        magicnum: u16,
+        retry_delta: u32,
+        max_retries: u32,
+        timeout: u32,
+    ) -> Self {
         let mut raw: generated::ConnectionClass = unsafe { std::mem::zeroed() };
         unsafe {
             generated::ConnectionClass::construct(
-                &mut raw, maxlen, magicnum, retry_delta, max_retries, timeout,
+                &mut raw,
+                maxlen,
+                magicnum,
+                retry_delta,
+                max_retries,
+                timeout,
             )
         };
         Self { raw }
@@ -169,7 +180,11 @@ pub extern "C" fn cnc_connect_new(
     timeout: u32,
 ) -> *mut Connection {
     Box::into_raw(Box::new(Connection::new(
-        maxlen, magicnum, retry_delta, max_retries, timeout,
+        maxlen,
+        magicnum,
+        retry_delta,
+        max_retries,
+        timeout,
     )))
 }
 

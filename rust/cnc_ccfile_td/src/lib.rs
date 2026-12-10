@@ -223,7 +223,9 @@ pub unsafe extern "C" fn cnc_ccfile_td_destroy(handle: *mut GameFile) {
 /// `handle` must be live, or null.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ccfile_td_is_available(handle: *mut GameFile, forced: i32) -> i32 {
-    handle.as_mut().map_or(0, |f| i32::from(f.is_available(forced != 0)))
+    handle
+        .as_mut()
+        .map_or(0, |f| i32::from(f.is_available(forced != 0)))
 }
 
 /// # Safety
@@ -237,7 +239,9 @@ pub unsafe extern "C" fn cnc_ccfile_td_is_open(handle: *const GameFile) -> i32 {
 /// `handle` must be live, or null.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ccfile_td_is_pointer_resident(handle: *const GameFile) -> i32 {
-    handle.as_ref().map_or(0, |f| i32::from(f.is_pointer_resident()))
+    handle
+        .as_ref()
+        .map_or(0, |f| i32::from(f.is_pointer_resident()))
 }
 
 /// # Safety
@@ -257,25 +261,35 @@ pub unsafe extern "C" fn cnc_ccfile_td_open(handle: *mut GameFile, rights: i32) 
 /// # Safety
 /// `handle` must be live and `filename` NUL-terminated, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_open_named(handle: *mut GameFile,
-                                                 filename: *const c_char,
-                                                 rights: i32) -> i32 {
-    handle.as_mut().map_or(0, |f| i32::from(f.open_named(filename, rights)))
+pub unsafe extern "C" fn cnc_ccfile_td_open_named(
+    handle: *mut GameFile,
+    filename: *const c_char,
+    rights: i32,
+) -> i32 {
+    handle
+        .as_mut()
+        .map_or(0, |f| i32::from(f.open_named(filename, rights)))
 }
 
 /// # Safety
 /// `handle` must be live; `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_read(handle: *mut GameFile, out: *mut c_void,
-                                            len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ccfile_td_read(
+    handle: *mut GameFile,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
     handle.as_mut().map_or(0, |f| f.read(out, len))
 }
 
 /// # Safety
 /// `handle` must be live; `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_write(handle: *mut GameFile, src: *const c_void,
-                                             len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ccfile_td_write(
+    handle: *mut GameFile,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     handle.as_mut().map_or(0, |f| f.write(src, len))
 }
 
@@ -305,8 +319,11 @@ pub unsafe extern "C" fn cnc_ccfile_td_close(handle: *mut GameFile) {
 /// # Safety
 /// `handle` must be live; `out` writable for `capacity` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_file_name(handle: *const GameFile, out: *mut c_char,
-                                                 capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ccfile_td_file_name(
+    handle: *const GameFile,
+    out: *mut c_char,
+    capacity: i32,
+) -> i32 {
     let Some(f) = handle.as_ref() else { return 0 };
     let name = f.file_name();
     if name.is_null() || out.is_null() || capacity < 1 {
@@ -328,9 +345,13 @@ pub unsafe extern "C" fn cnc_ccfile_td_file_name(handle: *const GameFile, out: *
 /// # Safety
 /// `handle` must be live and `filename` NUL-terminated, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_set_name(handle: *mut GameFile,
-                                                filename: *const c_char) -> i32 {
-    handle.as_mut().map_or(0, |f| i32::from(!f.set_name(filename).is_null()))
+pub unsafe extern "C" fn cnc_ccfile_td_set_name(
+    handle: *mut GameFile,
+    filename: *const c_char,
+) -> i32 {
+    handle
+        .as_mut()
+        .map_or(0, |f| i32::from(!f.set_name(filename).is_null()))
 }
 
 /// The five shipped fields: `FromDisk`, `Pointer`, `Start`, `Position`,
@@ -339,18 +360,32 @@ pub unsafe extern "C" fn cnc_ccfile_td_set_name(handle: *mut GameFile,
 /// # Safety
 /// `handle` must be live, or null; the three out-pointers may be null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_state(handle: *const GameFile, from_disk: *mut i32,
-                                             pointer: *mut *mut c_void,
-                                             start: *mut i32, position: *mut i32,
-                                             length: *mut i32) {
+pub unsafe extern "C" fn cnc_ccfile_td_state(
+    handle: *const GameFile,
+    from_disk: *mut i32,
+    pointer: *mut *mut c_void,
+    start: *mut i32,
+    position: *mut i32,
+    length: *mut i32,
+) {
     if let Some(f) = handle.as_ref() {
         let (fd, ptr, st, pos, len) = f.state();
         unsafe {
-            if !from_disk.is_null() { *from_disk = i32::from(fd); }
-            if !pointer.is_null() { *pointer = ptr; }
-            if !start.is_null() { *start = st; }
-            if !position.is_null() { *position = pos; }
-            if !length.is_null() { *length = len; }
+            if !from_disk.is_null() {
+                *from_disk = i32::from(fd);
+            }
+            if !pointer.is_null() {
+                *pointer = ptr;
+            }
+            if !start.is_null() {
+                *start = st;
+            }
+            if !position.is_null() {
+                *position = pos;
+            }
+            if !length.is_null() {
+                *length = len;
+            }
         }
     }
 }
@@ -358,13 +393,20 @@ pub unsafe extern "C" fn cnc_ccfile_td_state(handle: *const GameFile, from_disk:
 /// # Safety
 /// `handle` must be live, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_bias(handle: *const GameFile, start: *mut i32,
-                                            length: *mut i32) {
+pub unsafe extern "C" fn cnc_ccfile_td_bias(
+    handle: *const GameFile,
+    start: *mut i32,
+    length: *mut i32,
+) {
     if let Some(f) = handle.as_ref() {
         let (s, l) = f.bias();
         unsafe {
-            if !start.is_null() { *start = s; }
-            if !length.is_null() { *length = l; }
+            if !start.is_null() {
+                *start = s;
+            }
+            if !length.is_null() {
+                *length = l;
+            }
         }
     }
 }
@@ -389,8 +431,7 @@ pub unsafe extern "C" fn cnc_ccfile_td_close_file(handle: i32) {
 /// `handle` must be an index the shim returned, or -1; `buf` writable for
 /// `bytes`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_read_file(handle: i32, buf: *mut c_void,
-                                                 bytes: u32) -> i32 {
+pub unsafe extern "C" fn cnc_ccfile_td_read_file(handle: i32, buf: *mut c_void, bytes: u32) -> i32 {
     Read_File_9(handle, buf, bytes)
 }
 
@@ -398,8 +439,11 @@ pub unsafe extern "C" fn cnc_ccfile_td_read_file(handle: i32, buf: *mut c_void,
 /// `handle` must be an index the shim returned, or -1; `buf` readable for
 /// `bytes`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_write_file(handle: i32, buf: *const c_void,
-                                                  bytes: u32) -> i32 {
+pub unsafe extern "C" fn cnc_ccfile_td_write_file(
+    handle: i32,
+    buf: *const c_void,
+    bytes: u32,
+) -> i32 {
     Write_File_10(handle, buf, bytes)
 }
 
@@ -420,8 +464,7 @@ pub unsafe extern "C" fn cnc_ccfile_td_file_size(handle: i32) -> u32 {
 /// # Safety
 /// `handle` must be an index the shim returned, or -1.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccfile_td_seek_file(handle: i32, offset: i32,
-                                                 starting: i32) -> u32 {
+pub unsafe extern "C" fn cnc_ccfile_td_seek_file(handle: i32, offset: i32, starting: i32) -> u32 {
     Seek_File_15(handle, offset, starting)
 }
 

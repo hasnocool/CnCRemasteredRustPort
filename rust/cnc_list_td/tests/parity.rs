@@ -20,7 +20,16 @@ fn constructor_geometry_line_count_and_fancy_call() {
         cnc_list_td_font_set(11, 2);
         cnc_list_td_frame_set(12, 9);
         cnc_list_td_record_reset();
-        let l = cnc_list_td_create(7, 10, 20, 100, 49, 0x0123, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_td_create(
+            7,
+            10,
+            20,
+            100,
+            49,
+            0x0123,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         // LineHeight = 11 + 2 - 1 = 12; LineCount = (49-1)/12 = 4.
         assert_eq!(cnc_list_td_get_line_height(l), 12);
         assert_eq!(cnc_list_td_get_line_count(l), 4);
@@ -47,7 +56,16 @@ fn add_activates_scroll_bar_and_narrows() {
     unsafe {
         cnc_list_td_font_set(10, 1);
         cnc_list_td_frame_set(12, 9);
-        let l = cnc_list_td_create(1, 0, 0, 100, 41, 0, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_td_create(
+            1,
+            0,
+            0,
+            100,
+            41,
+            0,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         // LineHeight 10, LineCount 4: fifth item activates the bar.
         for (i, s) in ["a", "b", "c", "d", "e"].iter().enumerate() {
             assert_eq!(cnc_list_td_add_item_text(l, text(s)), i as i32);
@@ -68,7 +86,16 @@ fn selection_keeps_old_out_of_range_and_view_goes_negative() {
     unsafe {
         cnc_list_td_font_set(10, 1);
         cnc_list_td_frame_set(12, 9);
-        let l = cnc_list_td_create(1, 0, 0, 100, 41, 0, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_td_create(
+            1,
+            0,
+            0,
+            100,
+            41,
+            0,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         for s in ["a", "b", "c", "d", "e", "f"] {
             cnc_list_td_add_item_text(l, text(s));
         }
@@ -87,7 +114,16 @@ fn selection_keeps_old_out_of_range_and_view_goes_negative() {
         cnc_list_td_destroy(l);
 
         // Short list: Count 1 < LineCount 4, Bound(0, 0, -3) = -3.
-        let small = cnc_list_td_create(2, 0, 0, 100, 41, 0, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let small = cnc_list_td_create(
+            2,
+            0,
+            0,
+            100,
+            41,
+            0,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         cnc_list_td_add_item_text(small, text("only"));
         assert_eq!(cnc_list_td_set_view_index(small, 0), 1);
         assert_eq!(cnc_list_td_get_current_top_index(small), -3);
@@ -102,7 +138,16 @@ fn draw_entry_gradient_and_plain_colours() {
         cnc_list_td_font_set(10, 1);
         cnc_list_td_frame_set(12, 9);
         // Gradient branch: 0x0123 & TPF_6PT_GRAD (0x0006) != 0.
-        let l = cnc_list_td_create(1, 0, 0, 100, 41, 0x0123, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let l = cnc_list_td_create(
+            1,
+            0,
+            0,
+            100,
+            41,
+            0x0123,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         cnc_list_td_add_item_text(l, text("hello"));
         cnc_list_td_record_reset();
         cnc_list_td_draw_entry(l, 0, 1, 1, 98, 1);
@@ -116,7 +161,16 @@ fn draw_entry_gradient_and_plain_colours() {
         cnc_list_td_destroy(l);
 
         // Plain branch: flags 0, BLUE selected / WHITE unselected, no fill.
-        let plain = cnc_list_td_create(1, 0, 0, 100, 41, 0, &UP as *const u8 as *const _, &DOWN as *const u8 as *const _);
+        let plain = cnc_list_td_create(
+            1,
+            0,
+            0,
+            100,
+            41,
+            0,
+            &UP as *const u8 as *const _,
+            &DOWN as *const u8 as *const _,
+        );
         cnc_list_td_add_item_text(plain, text("hello"));
         cnc_list_td_record_reset();
         cnc_list_td_draw_entry(plain, 0, 1, 1, 98, 1);

@@ -8,7 +8,7 @@
 use std::ffi::{c_char, c_void};
 
 use crate::generated::*;
-use crate::{fixed_raw, RulesClass, CCINIClass};
+use crate::{fixed_raw, CCINIClass, RulesClass};
 
 /// One `i64` per `RulesClass` scalar (177) plus three `DifficultyClass`
 /// records (36).
@@ -45,10 +45,7 @@ pub unsafe extern "C" fn cnc_rules_free(value: *mut RulesClass) {
 
 /// `RulesClass::Process` (`RULES.CPP:319-344`).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rules_process(
-    value: *mut RulesClass,
-    ini: *mut CCINIClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_rules_process(value: *mut RulesClass, ini: *mut CCINIClass) -> i32 {
     unsafe { RulesClass::Process(value, ini) as i32 }
 }
 
@@ -90,11 +87,7 @@ pub unsafe extern "C" fn cnc_rules_set_rule_mcv(is_mcv: i32) {
 
 /// The full `RulesClass` snapshot, field order as `RULES.H`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rules_snapshot(
-    p: *const RulesClass,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_rules_snapshot(p: *const RulesClass, out: *mut i64, len: i32) -> i32 {
     if p.is_null() {
         return 0;
     }

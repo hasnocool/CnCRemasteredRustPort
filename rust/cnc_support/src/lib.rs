@@ -10,6 +10,15 @@
 //!
 //! `goto_block` is the macro cpp2rust uses to lower C's `goto`/labels; it
 //! expands to its argument, which is already valid Rust.
+//! # SyncCell contract (generated code)
+//!
+//! Generated crates model C++ globals with `SyncCell<T>` and hand out
+//! `&'static mut T` via raw-pointer casts. This is sound **only** under a
+//! single-threaded-access assumption: no concurrent reads/writes of the same
+//! global from multiple threads. The original C++ is single-threaded game
+//! logic; ports must preserve that (no parallel harness threads touching the
+//! same globals), or replace the escape with interior mutability.
+
 
 pub mod libcshim;
 

@@ -72,7 +72,7 @@ fn trigger_scan_orders_the_shipped_events() {
         assert_eq!(rec().trigger_springs, 12);
         let spring = |event: i32| 5 * 100000 + event;
         let expected = vec![
-            15 * 100000,                 // Scen.Do_Fade_AI
+            15 * 100000, // Scen.Do_Fade_AI
             spring(TEventType_TEVENT_GLOBAL_SET as i32),
             spring(TEventType_TEVENT_GLOBAL_CLEAR as i32),
             spring(TEventType_TEVENT_ALL_BRIDGES_DESTROYED as i32),
@@ -85,10 +85,10 @@ fn trigger_scan_orders_the_shipped_events() {
             spring(TEventType_TEVENT_ALL_BRIDGES_DESTROYED as i32),
             spring(TEventType_TEVENT_TIME as i32),
             spring(TEventType_TEVENT_MISSION_TIMER_EXPIRED as i32),
-            10 * 100000 + 1,             // Map.Flag_To_Redraw(true)
-            16 * 100000,                 // ChronalVortex.AI
-            12 * 100000,                 // HouseClass::Recalc_Attributes
-            9 * 100000,                  // Map.Logic
+            10 * 100000 + 1, // Map.Flag_To_Redraw(true)
+            16 * 100000,     // ChronalVortex.AI
+            12 * 100000,     // HouseClass::Recalc_Attributes
+            9 * 100000,      // Map.Logic
         ];
         assert_eq!(events(), expected);
     }
@@ -260,19 +260,11 @@ fn detach_purges_only_the_matching_trigger() {
         add_trigger(1);
         add_trigger(2);
         let mut logic = LogicClass::default();
-        LogicClass::Detach(
-            &mut logic,
-            Build_Target_3(RTTIType_RTTI_TRIGGER, 1),
-            true,
-        );
+        LogicClass::Detach(&mut logic, Build_Target_3(RTTIType_RTTI_TRIGGER, 1), true);
         assert_eq!(trigger_count(), 2);
         assert_eq!(trigger_id(0), 0);
         assert_eq!(trigger_id(1), 2);
-        LogicClass::Detach(
-            &mut logic,
-            Build_Target_3(RTTIType_RTTI_UNIT, 0),
-            true,
-        );
+        LogicClass::Detach(&mut logic, Build_Target_3(RTTIType_RTTI_UNIT, 0), true);
         assert_eq!(trigger_count(), 2);
     }
 }

@@ -56,7 +56,10 @@ fn shipped_initialisers_and_mutations() {
     assert!(sysmem.Ptr.is_null());
     let seen = unsafe { SeenBuff_208_get() };
     assert!(std::ptr::eq(seen.Buffer, unsafe { VisiblePage_206_get() }));
-    assert_eq!((seen.X, seen.Y, seen.Width, seen.Height), (0, 0, 1536, 1536));
+    assert_eq!(
+        (seen.X, seen.Y, seen.Width, seen.Height),
+        (0, 0, 1536, 1536)
+    );
     let hid = unsafe { HidPage_210_get() };
     assert!(std::ptr::eq(hid.Buffer, unsafe { HiddenPage_207_get() }));
     assert_eq!((hid.Width, hid.Height), (1536, 1536));
@@ -116,7 +119,9 @@ fn shipped_initialisers_and_mutations() {
     assert_eq!(serial_names.len(), 108);
     assert!(!serial_names[107].is_null());
     assert_eq!(
-        unsafe { CStr::from_ptr(serial_names[107]) }.to_str().unwrap(),
+        unsafe { CStr::from_ptr(serial_names[107]) }
+            .to_str()
+            .unwrap(),
         "LAST_COMMAND"
     );
 

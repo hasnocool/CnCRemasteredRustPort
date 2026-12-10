@@ -65,7 +65,10 @@ impl BooleanVector {
     /// bytes.
     pub fn with_buffer(size: u32, buffer: &mut [u8]) -> Self {
         let needed = ((size + 7) / 8) as usize;
-        assert!(buffer.len() >= needed, "buffer too small for the boolean vector");
+        assert!(
+            buffer.len() >= needed,
+            "buffer too small for the boolean vector"
+        );
         let raw = Box::into_raw(Box::new(unsafe {
             std::mem::zeroed::<BooleanVectorClass>()
         }));
@@ -218,10 +221,7 @@ pub unsafe extern "C" fn cnc_vector_copy(source: *mut BooleanVector) -> *mut Boo
 /// # Safety
 /// `object` and `source` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vector_assign(
-    object: *mut BooleanVector,
-    source: *mut BooleanVector,
-) {
+pub unsafe extern "C" fn cnc_vector_assign(object: *mut BooleanVector, source: *mut BooleanVector) {
     (*object).assign(&*source);
 }
 
@@ -291,11 +291,7 @@ pub unsafe extern "C" fn cnc_vector_get(object: *mut BooleanVector, index: i32) 
 /// # Safety
 /// `object` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vector_set(
-    object: *mut BooleanVector,
-    index: i32,
-    value: i32,
-) {
+pub unsafe extern "C" fn cnc_vector_set(object: *mut BooleanVector, index: i32, value: i32) {
     (*object).set(index, value != 0);
 }
 

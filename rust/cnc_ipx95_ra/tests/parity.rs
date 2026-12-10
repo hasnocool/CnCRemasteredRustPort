@@ -19,19 +19,17 @@
 //! `bool WindowsNT = false;`. The Tiberian Dawn twin defines neither.
 
 use cnc_ipx95_ra::{
-    ipx_broadcast_packet, ipx_close_socket, ipx_close_socket95,
-    ipx_get_connection_number, ipx_get_connection_number95,
-    ipx_get_local_target, ipx_get_local_target95, ipx_get_outstanding_buffer95,
-    ipx_initialise, ipx_open_socket, ipx_open_socket95, ipx_send_packet95,
-    ipx_shut_down95, ipx_start_listening95, load_ipx_dll, unload_ipx_dll,
+    ipx_broadcast_packet, ipx_close_socket, ipx_close_socket95, ipx_get_connection_number,
+    ipx_get_connection_number95, ipx_get_local_target, ipx_get_local_target95,
+    ipx_get_outstanding_buffer95, ipx_initialise, ipx_open_socket, ipx_open_socket95,
+    ipx_send_packet95, ipx_shut_down95, ipx_start_listening95, load_ipx_dll, unload_ipx_dll,
     windows_nt,
 };
 
 /// `IPX_Initialise` is `0`: the protocol is not there.
 #[test]
 fn ipx_initialise_says_no() {
-    assert!(!ipx_initialise(),
-            "the stub answers 0, which is \"no IPX\"");
+    assert!(!ipx_initialise(), "the stub answers 0, which is \"no IPX\"");
 }
 
 /// The ten `*95` API stubs answer `0`/`false` -- this is the unavailable API,
@@ -40,17 +38,30 @@ fn ipx_initialise_says_no() {
 fn the_api_stubs_all_answer_zero() {
     let mut buffer = [0x11u8; 16];
     assert!(!ipx_get_outstanding_buffer95(&mut buffer));
-    assert_eq!(ipx_send_packet95(
-        buffer.as_mut_ptr(), buffer.as_mut_ptr(), 16,
-        buffer.as_mut_ptr(), buffer.as_mut_ptr()), 0);
+    assert_eq!(
+        ipx_send_packet95(
+            buffer.as_mut_ptr(),
+            buffer.as_mut_ptr(),
+            16,
+            buffer.as_mut_ptr(),
+            buffer.as_mut_ptr()
+        ),
+        0
+    );
     assert_eq!(ipx_broadcast_packet95_ptr(), 0);
     assert!(!ipx_start_listening95());
     assert_eq!(ipx_open_socket95(0x0451), 0);
     ipx_close_socket95(0x0451);
     assert_eq!(ipx_get_connection_number95(), 0);
-    assert_eq!(ipx_get_local_target95(
-        buffer.as_mut_ptr(), buffer.as_mut_ptr(), 0x0451,
-        buffer.as_mut_ptr()), 0);
+    assert_eq!(
+        ipx_get_local_target95(
+            buffer.as_mut_ptr(),
+            buffer.as_mut_ptr(),
+            0x0451,
+            buffer.as_mut_ptr()
+        ),
+        0
+    );
     ipx_shut_down95();
 }
 
@@ -66,10 +77,16 @@ fn ipx_broadcast_packet95_ptr() -> i32 {
 /// disagree.
 #[test]
 fn opening_a_socket_fails_where_the_api_stub_answers_zero() {
-    assert_eq!(ipx_open_socket(0x869C), -1,
-               "the wrapper answers -1: no socket can be opened");
-    assert_eq!(ipx_open_socket95(0x869C), 0,
-               "while the API stub it would call answers 0");
+    assert_eq!(
+        ipx_open_socket(0x869C),
+        -1,
+        "the wrapper answers -1: no socket can be opened"
+    );
+    assert_eq!(
+        ipx_open_socket95(0x869C),
+        0,
+        "while the API stub it would call answers 0"
+    );
     assert_ne!(ipx_open_socket(0x869C), ipx_open_socket95(0x869C));
 }
 
@@ -77,15 +94,21 @@ fn opening_a_socket_fails_where_the_api_stub_answers_zero() {
 /// exception that proves the halves are separate functions.
 #[test]
 fn closing_a_socket_succeeds() {
-    assert_eq!(ipx_close_socket(0x869C), 0,
-               "closing is a success even though nothing was opened");
+    assert_eq!(
+        ipx_close_socket(0x869C),
+        0,
+        "closing is a success even though nothing was opened"
+    );
 }
 
 /// `IPX_Get_Connection_Number` is `-1`, again unlike its API stub's `0`.
 #[test]
 fn there_is_no_connection_number() {
-    assert_eq!(ipx_get_connection_number(), -1,
-               "no connection, so no number");
+    assert_eq!(
+        ipx_get_connection_number(),
+        -1,
+        "no connection, so no number"
+    );
     assert_eq!(ipx_get_connection_number95(), 0);
 }
 
@@ -97,14 +120,19 @@ fn the_remaining_wrappers_answer_zero() {
     let mut net = [0u8; 4];
     let mut node = [0u8; 6];
     let mut bridge = [0u8; 6];
-    assert_eq!(ipx_get_local_target(&mut net, &mut node, 0x0451, &mut bridge), 0);
+    assert_eq!(
+        ipx_get_local_target(&mut net, &mut node, 0x0451, &mut bridge),
+        0
+    );
 }
 
 /// `Load_IPX_Dll` is false: the shipped body is `return false;`.
 #[test]
 fn the_dll_never_loads() {
-    assert!(!load_ipx_dll(),
-            "the shipped source answers false and the loading path is dead");
+    assert!(
+        !load_ipx_dll(),
+        "the shipped source answers false and the loading path is dead"
+    );
 }
 
 /// `Unload_IPX_Dll` returns nothing; calling it must not change the world it can

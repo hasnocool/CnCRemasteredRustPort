@@ -22,21 +22,18 @@ use cnc_goptions_td::{
     cnc_goptions_td_fields, cnc_goptions_td_init_globals, cnc_goptions_td_process,
     cnc_goptions_td_push_input, cnc_goptions_td_record, cnc_goptions_td_record_reset,
     cnc_goptions_td_restarts_get, cnc_goptions_td_set_confirmation,
-    cnc_goptions_td_set_file_available, cnc_goptions_td_set_flags,
-    cnc_goptions_td_set_game, cnc_goptions_td_set_load_result,
-    cnc_goptions_td_set_main_loop, cnc_goptions_td_set_message_box,
-    cnc_goptions_td_set_restate, cnc_goptions_td_set_scen, cnc_goptions_td_set_seen,
-    cnc_goptions_td_set_surrender, cnc_goptions_td_set_version_number,
-    cnc_goptions_td_set_window, CNC_GOptions_Record, BOXSTYLE_GREEN_BORDER_VALUE,
-    BUTTON_COUNT, BUTTON_DELETE, BUTTON_LOAD, BUTTON_QUIT, BUTTON_RESUME,
-    BUTTON_RESTATE, BUTTON_SAVE, CC_GREEN, DKGREY, GAME_INTERNET, GAME_NORMAL,
-    KN_BUTTON, KN_DOWN, KN_ESC, KN_RETURN, KN_UP, LEFTPRESS, RIGHTPRESS,
-    SHAPE_CENTER, TPF_6POINT, TPF_6PT_GRAD, TPF_CENTER, TPF_NOSHADOW, TPF_RIGHT,
+    cnc_goptions_td_set_file_available, cnc_goptions_td_set_flags, cnc_goptions_td_set_game,
+    cnc_goptions_td_set_load_result, cnc_goptions_td_set_main_loop,
+    cnc_goptions_td_set_message_box, cnc_goptions_td_set_restate, cnc_goptions_td_set_scen,
+    cnc_goptions_td_set_seen, cnc_goptions_td_set_surrender, cnc_goptions_td_set_version_number,
+    cnc_goptions_td_set_window, CNC_GOptions_Record, BOXSTYLE_GREEN_BORDER_VALUE, BUTTON_COUNT,
+    BUTTON_DELETE, BUTTON_LOAD, BUTTON_QUIT, BUTTON_RESTATE, BUTTON_RESUME, BUTTON_SAVE, CC_GREEN,
+    DKGREY, GAME_INTERNET, GAME_NORMAL, KN_BUTTON, KN_DOWN, KN_ESC, KN_RETURN, KN_UP, LEFTPRESS,
+    RIGHTPRESS, SHAPE_CENTER, TPF_6POINT, TPF_6PT_GRAD, TPF_CENTER, TPF_NOSHADOW, TPF_RIGHT,
     TPF_USE_GRAD_PAL, TXT_ABORT, TXT_CANCEL, TXT_CONFIRM_EXIT, TXT_DELETE_MISSION,
-    TXT_GAME_CONTROLS, TXT_LOAD_MISSION, TXT_OPTIONS, TXT_QUIT_MISSION,
-    TXT_RESTART, TXT_RESTATE_MISSION, TXT_RESIGN, TXT_RESUME_MISSION,
-    TXT_SAVE_MISSION, TXT_VIDEO, WINDOW_EDITOR, WINDOW_MAIN, WINDOWHEIGHT,
-    WINDOWWIDTH, WINDOWX, WINDOWY,
+    TXT_GAME_CONTROLS, TXT_LOAD_MISSION, TXT_OPTIONS, TXT_QUIT_MISSION, TXT_RESIGN, TXT_RESTART,
+    TXT_RESTATE_MISSION, TXT_RESUME_MISSION, TXT_SAVE_MISSION, TXT_VIDEO, WINDOWHEIGHT,
+    WINDOWWIDTH, WINDOWX, WINDOWY, WINDOW_EDITOR, WINDOW_MAIN,
 };
 use std::ffi::c_char;
 
@@ -220,10 +217,7 @@ fn draw_caption_selects_filigree_frames() {
 fn normal_resume_cycles_without_save_settings() {
     let _serial = serial();
     reset();
-    let rec = run(
-        GAME_NORMAL,
-        &[KN_DOWN, KN_UP, BUTTON_RESUME | KN_BUTTON],
-    );
+    let rec = run(GAME_NORMAL, &[KN_DOWN, KN_UP, BUTTON_RESUME | KN_BUTTON]);
     assert_eq!(rec.ButtonCreations, 7);
     let ids: Vec<i32> = rec.Buttons[..7].iter().map(|b| b.id).collect();
     let texts: Vec<i32> = rec.Buttons[..7].iter().map(|b| b.text).collect();

@@ -11,7 +11,6 @@ use cnc_rndstraw::{RandomStraw, SEED_BUFFER_BYTES};
 fn seed_buffer_is_two_thousand_forty_eight_bits() {
     let straw = RandomStraw::new();
     assert_eq!(straw.seed_bits_needed(), 2048);
-
 }
 
 /// A cleared straw serves the cleared buffer's bytes through `RandomClass`'s

@@ -48,11 +48,7 @@ pub const FIXED_QUARTER_RAW: u32 = 16384;
 fn fixed_stat(raw: u32) -> Fixed {
     let mut value: Fixed = unsafe { std::mem::zeroed() };
     unsafe {
-        std::ptr::copy_nonoverlapping(
-            &raw as *const u32,
-            &mut value as *mut Fixed as *mut u32,
-            1,
-        );
+        std::ptr::copy_nonoverlapping(&raw as *const u32, &mut value as *mut Fixed as *mut u32, 1);
     }
     value
 }
@@ -76,11 +72,7 @@ pub fn fixed_from_raw(raw: u32) -> Fixed {
 pub fn fixed_to_raw(value: &Fixed) -> u32 {
     let mut raw = 0_u32;
     unsafe {
-        std::ptr::copy_nonoverlapping(
-            value as *const Fixed as *const u32,
-            &mut raw as *mut u32,
-            1,
-        );
+        std::ptr::copy_nonoverlapping(value as *const Fixed as *const u32, &mut raw as *mut u32, 1);
     }
     raw
 }
@@ -152,7 +144,9 @@ fn cstr(value: *const c_char) -> String {
     if value.is_null() {
         return String::new();
     }
-    unsafe { CStr::from_ptr(value) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(value) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 #[repr(C)]
@@ -196,7 +190,9 @@ pub fn record() -> OptionsRecord {
 
 pub fn reset_engine() {
     *STATE.lock().unwrap() = State::default();
-    unsafe { *(&raw mut SLOW_PALETTE) = 0; }
+    unsafe {
+        *(&raw mut SLOW_PALETTE) = 0;
+    }
 }
 
 pub fn set_score_vol(volume: i32) {
@@ -274,11 +270,7 @@ pub unsafe fn ini_get_int(section: *const c_char, entry: *const c_char, def: i32
     state.ini_reads += 1;
     state.ini_ints.get(&key).copied().unwrap_or(def)
 }
-pub unsafe fn ini_get_fixed_bits(
-    section: *const c_char,
-    entry: *const c_char,
-    def: u32,
-) -> u32 {
+pub unsafe fn ini_get_fixed_bits(section: *const c_char, entry: *const c_char, def: u32) -> u32 {
     let key = (cstr(section), cstr(entry));
     let mut state = STATE.lock().unwrap();
     state.ini_reads += 1;
@@ -318,7 +310,9 @@ pub fn slow_palette() -> i32 {
     unsafe { SLOW_PALETTE }
 }
 pub fn set_slow_palette(value: i32) {
-    unsafe { *(&raw mut SLOW_PALETTE) = value; }
+    unsafe {
+        *(&raw mut SLOW_PALETTE) = value;
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -337,20 +331,48 @@ impl Options {
         Self { raw }
     }
 
-    pub fn game_speed(&self) -> u32 { self.raw.GameSpeed }
-    pub fn scroll_rate(&self) -> i32 { self.raw.ScrollRate }
-    pub fn volume_raw(&self) -> u32 { fixed_to_raw(&self.raw.Volume) }
-    pub fn score_volume_raw(&self) -> u32 { fixed_to_raw(&self.raw.ScoreVolume) }
-    pub fn brightness_raw(&self) -> u32 { fixed_to_raw(&self.raw.Brightness) }
-    pub fn saturation_raw(&self) -> u32 { fixed_to_raw(&self.raw.Saturation) }
-    pub fn contrast_raw(&self) -> u32 { fixed_to_raw(&self.raw.Contrast) }
-    pub fn tint_raw(&self) -> u32 { fixed_to_raw(&self.raw.Tint) }
-    pub fn auto_scroll(&self) -> bool { self.raw.AutoScroll != 0 }
-    pub fn is_score_repeat(&self) -> bool { self.raw.IsScoreRepeat != 0 }
-    pub fn is_score_shuffle(&self) -> bool { self.raw.IsScoreShuffle != 0 }
-    pub fn is_palette_scroll(&self) -> bool { self.raw.IsPaletteScroll != 0 }
-    pub fn key_force_move1(&self) -> u32 { self.raw.KeyForceMove1 as u32 }
-    pub fn key_team10(&self) -> u32 { self.raw.KeyTeam10 as u32 }
+    pub fn game_speed(&self) -> u32 {
+        self.raw.GameSpeed
+    }
+    pub fn scroll_rate(&self) -> i32 {
+        self.raw.ScrollRate
+    }
+    pub fn volume_raw(&self) -> u32 {
+        fixed_to_raw(&self.raw.Volume)
+    }
+    pub fn score_volume_raw(&self) -> u32 {
+        fixed_to_raw(&self.raw.ScoreVolume)
+    }
+    pub fn brightness_raw(&self) -> u32 {
+        fixed_to_raw(&self.raw.Brightness)
+    }
+    pub fn saturation_raw(&self) -> u32 {
+        fixed_to_raw(&self.raw.Saturation)
+    }
+    pub fn contrast_raw(&self) -> u32 {
+        fixed_to_raw(&self.raw.Contrast)
+    }
+    pub fn tint_raw(&self) -> u32 {
+        fixed_to_raw(&self.raw.Tint)
+    }
+    pub fn auto_scroll(&self) -> bool {
+        self.raw.AutoScroll != 0
+    }
+    pub fn is_score_repeat(&self) -> bool {
+        self.raw.IsScoreRepeat != 0
+    }
+    pub fn is_score_shuffle(&self) -> bool {
+        self.raw.IsScoreShuffle != 0
+    }
+    pub fn is_palette_scroll(&self) -> bool {
+        self.raw.IsPaletteScroll != 0
+    }
+    pub fn key_force_move1(&self) -> u32 {
+        self.raw.KeyForceMove1 as u32
+    }
+    pub fn key_team10(&self) -> u32 {
+        self.raw.KeyTeam10 as u32
+    }
 
     pub fn set_brightness_raw(&mut self, raw: u32) {
         let mut value = fixed_stat(raw);
@@ -398,15 +420,33 @@ impl Options {
         fixed_to_raw(&value)
     }
 
-    pub fn one_time(&mut self) { unsafe { generated::OptionsClass::One_Time(&mut self.raw) } }
-    pub fn set_shuffle(&mut self, on: i32) { unsafe { generated::OptionsClass::Set_Shuffle(&mut self.raw, on) } }
-    pub fn set_repeat(&mut self, on: i32) { unsafe { generated::OptionsClass::Set_Repeat(&mut self.raw, on) } }
-    pub fn load_settings(&mut self) { unsafe { generated::OptionsClass::Load_Settings(&mut self.raw) } }
-    pub fn save_settings(&mut self) { unsafe { generated::OptionsClass::Save_Settings(&mut self.raw) } }
-    pub fn set(&mut self) { unsafe { generated::OptionsClass::Set(&mut self.raw) } }
-    pub fn fixup_palette(&self) { unsafe { generated::OptionsClass::Fixup_Palette(&self.raw) } }
-    pub fn normalize_delay(&self, delay: i32) -> i32 { unsafe { generated::OptionsClass::Normalize_Delay(&self.raw, delay) } }
-    pub fn normalize_volume(&self, volume: i32) -> i32 { unsafe { generated::OptionsClass::Normalize_Volume(&self.raw, volume) } }
+    pub fn one_time(&mut self) {
+        unsafe { generated::OptionsClass::One_Time(&mut self.raw) }
+    }
+    pub fn set_shuffle(&mut self, on: i32) {
+        unsafe { generated::OptionsClass::Set_Shuffle(&mut self.raw, on) }
+    }
+    pub fn set_repeat(&mut self, on: i32) {
+        unsafe { generated::OptionsClass::Set_Repeat(&mut self.raw, on) }
+    }
+    pub fn load_settings(&mut self) {
+        unsafe { generated::OptionsClass::Load_Settings(&mut self.raw) }
+    }
+    pub fn save_settings(&mut self) {
+        unsafe { generated::OptionsClass::Save_Settings(&mut self.raw) }
+    }
+    pub fn set(&mut self) {
+        unsafe { generated::OptionsClass::Set(&mut self.raw) }
+    }
+    pub fn fixup_palette(&self) {
+        unsafe { generated::OptionsClass::Fixup_Palette(&self.raw) }
+    }
+    pub fn normalize_delay(&self, delay: i32) -> i32 {
+        unsafe { generated::OptionsClass::Normalize_Delay(&self.raw, delay) }
+    }
+    pub fn normalize_volume(&self, volume: i32) -> i32 {
+        unsafe { generated::OptionsClass::Normalize_Volume(&self.raw, volume) }
+    }
 }
 
 impl Default for Options {
@@ -419,26 +459,59 @@ impl Default for Options {
 // The harness script.
 // ---------------------------------------------------------------------------
 
-pub fn set_file_available(on: bool) { STATE.lock().unwrap().file_available = on; }
-pub fn set_file_text(text: &str) { STATE.lock().unwrap().file_text = text.as_bytes().to_vec(); }
-pub fn set_theme_playing(on: bool) { STATE.lock().unwrap().theme_playing = on; }
+pub fn set_file_available(on: bool) {
+    STATE.lock().unwrap().file_available = on;
+}
+pub fn set_file_text(text: &str) {
+    STATE.lock().unwrap().file_text = text.as_bytes().to_vec();
+}
+pub fn set_theme_playing(on: bool) {
+    STATE.lock().unwrap().theme_playing = on;
+}
 pub fn set_ini_int(section: &str, entry: &str, value: i32) {
-    STATE.lock().unwrap().ini_ints.insert((section.into(), entry.into()), value);
+    STATE
+        .lock()
+        .unwrap()
+        .ini_ints
+        .insert((section.into(), entry.into()), value);
 }
 pub fn set_ini_fixed_raw(section: &str, entry: &str, value: u32) {
-    STATE.lock().unwrap().ini_fixed.insert((section.into(), entry.into()), value);
+    STATE
+        .lock()
+        .unwrap()
+        .ini_fixed
+        .insert((section.into(), entry.into()), value);
 }
 pub fn set_ini_bool(section: &str, entry: &str, value: i32) {
-    STATE.lock().unwrap().ini_bools.insert((section.into(), entry.into()), value);
+    STATE
+        .lock()
+        .unwrap()
+        .ini_bools
+        .insert((section.into(), entry.into()), value);
 }
 pub fn ini_lookup_int(section: &str, entry: &str) -> i32 {
-    *STATE.lock().unwrap().ini_ints.get(&(section.into(), entry.into())).unwrap_or(&-1)
+    *STATE
+        .lock()
+        .unwrap()
+        .ini_ints
+        .get(&(section.into(), entry.into()))
+        .unwrap_or(&-1)
 }
 pub fn ini_lookup_fixed_raw(section: &str, entry: &str) -> u32 {
-    *STATE.lock().unwrap().ini_fixed.get(&(section.into(), entry.into())).unwrap_or(&0xFFFF_FFFF)
+    *STATE
+        .lock()
+        .unwrap()
+        .ini_fixed
+        .get(&(section.into(), entry.into()))
+        .unwrap_or(&0xFFFF_FFFF)
 }
 pub fn ini_lookup_bool(section: &str, entry: &str) -> i32 {
-    *STATE.lock().unwrap().ini_bools.get(&(section.into(), entry.into())).unwrap_or(&-1)
+    *STATE
+        .lock()
+        .unwrap()
+        .ini_bools
+        .get(&(section.into(), entry.into()))
+        .unwrap_or(&-1)
 }
 
 // ---------------------------------------------------------------------------
@@ -446,54 +519,93 @@ pub fn ini_lookup_bool(section: &str, entry: &str) -> i32 {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub extern "C" fn cnc_options_create() -> *mut Options { Box::into_raw(Box::new(Options::new())) }
-#[no_mangle]
-pub unsafe extern "C" fn cnc_options_destroy(options: *mut Options) {
-    if !options.is_null() { drop(Box::from_raw(options)); }
+pub extern "C" fn cnc_options_create() -> *mut Options {
+    Box::into_raw(Box::new(Options::new()))
 }
 #[no_mangle]
-pub extern "C" fn cnc_options_record() -> OptionsRecord { record() }
+pub unsafe extern "C" fn cnc_options_destroy(options: *mut Options) {
+    if !options.is_null() {
+        drop(Box::from_raw(options));
+    }
+}
 #[no_mangle]
-pub extern "C" fn cnc_options_reset_engine() { reset_engine() }
+pub extern "C" fn cnc_options_record() -> OptionsRecord {
+    record()
+}
 #[no_mangle]
-pub extern "C" fn cnc_options_set_file_available(on: i32) { set_file_available(on != 0) }
+pub extern "C" fn cnc_options_reset_engine() {
+    reset_engine()
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_file_text(text: *const c_char) { set_file_text(&cstr(text)) }
+pub extern "C" fn cnc_options_set_file_available(on: i32) {
+    set_file_available(on != 0)
+}
 #[no_mangle]
-pub extern "C" fn cnc_options_set_theme_playing(on: i32) { set_theme_playing(on != 0) }
+pub unsafe extern "C" fn cnc_options_set_file_text(text: *const c_char) {
+    set_file_text(&cstr(text))
+}
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_ini_int(section: *const c_char, entry: *const c_char, value: i32) {
+pub extern "C" fn cnc_options_set_theme_playing(on: i32) {
+    set_theme_playing(on != 0)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_options_set_ini_int(
+    section: *const c_char,
+    entry: *const c_char,
+    value: i32,
+) {
     set_ini_int(&cstr(section), &cstr(entry), value)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_ini_fixed(section: *const c_char, entry: *const c_char, value: u32) {
+pub unsafe extern "C" fn cnc_options_set_ini_fixed(
+    section: *const c_char,
+    entry: *const c_char,
+    value: u32,
+) {
     set_ini_fixed_raw(&cstr(section), &cstr(entry), value)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_ini_bool(section: *const c_char, entry: *const c_char, value: i32) {
+pub unsafe extern "C" fn cnc_options_set_ini_bool(
+    section: *const c_char,
+    entry: *const c_char,
+    value: i32,
+) {
     set_ini_bool(&cstr(section), &cstr(entry), value)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_ini_get_int(section: *const c_char, entry: *const c_char) -> i32 {
+pub unsafe extern "C" fn cnc_options_ini_get_int(
+    section: *const c_char,
+    entry: *const c_char,
+) -> i32 {
     ini_lookup_int(&cstr(section), &cstr(entry))
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_ini_get_fixed(section: *const c_char, entry: *const c_char) -> u32 {
+pub unsafe extern "C" fn cnc_options_ini_get_fixed(
+    section: *const c_char,
+    entry: *const c_char,
+) -> u32 {
     ini_lookup_fixed_raw(&cstr(section), &cstr(entry))
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_ini_get_bool(section: *const c_char, entry: *const c_char) -> i32 {
+pub unsafe extern "C" fn cnc_options_ini_get_bool(
+    section: *const c_char,
+    entry: *const c_char,
+) -> i32 {
     ini_lookup_bool(&cstr(section), &cstr(entry))
 }
 #[no_mangle]
-pub extern "C" fn cnc_options_slow_palette() -> i32 { slow_palette() }
+pub extern "C" fn cnc_options_slow_palette() -> i32 {
+    slow_palette()
+}
 
 macro_rules! getter {
     ($name:ident, $method:ident, $ty:ty) => {
         /// # Safety
         /// `options` must be a live pointer from `cnc_options_create`.
         #[no_mangle]
-        pub unsafe extern "C" fn $name(options: *mut Options) -> $ty { (*options).$method() }
+        pub unsafe extern "C" fn $name(options: *mut Options) -> $ty {
+            (*options).$method()
+        }
     };
 }
 getter!(cnc_options_game_speed, game_speed, u32);
@@ -516,7 +628,9 @@ macro_rules! bool_getter {
         /// # Safety
         /// `options` must be a live pointer from `cnc_options_create`.
         #[no_mangle]
-        pub unsafe extern "C" fn $name(options: *mut Options) -> i32 { (*options).$method() as i32 }
+        pub unsafe extern "C" fn $name(options: *mut Options) -> i32 {
+            (*options).$method() as i32
+        }
     };
 }
 bool_getter!(cnc_options_auto_scroll, auto_scroll);
@@ -529,7 +643,9 @@ macro_rules! setter_raw {
         /// # Safety
         /// `options` must be a live pointer from `cnc_options_create`.
         #[no_mangle]
-        pub unsafe extern "C" fn $name(options: *mut Options, raw: u32) { (*options).$method(raw) }
+        pub unsafe extern "C" fn $name(options: *mut Options, raw: u32) {
+            (*options).$method(raw)
+        }
     };
 }
 setter_raw!(cnc_options_set_brightness, set_brightness_raw);
@@ -540,35 +656,53 @@ setter_raw!(cnc_options_set_tint, set_tint_raw);
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_sound_volume(options: *mut Options, raw: u32, feedback: i32) {
+pub unsafe extern "C" fn cnc_options_set_sound_volume(
+    options: *mut Options,
+    raw: u32,
+    feedback: i32,
+) {
     (*options).set_sound_volume_raw(raw, feedback != 0)
 }
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_score_volume(options: *mut Options, raw: u32, feedback: i32) {
+pub unsafe extern "C" fn cnc_options_set_score_volume(
+    options: *mut Options,
+    raw: u32,
+    feedback: i32,
+) {
     (*options).set_score_volume_raw(raw, feedback != 0)
 }
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_load(options: *mut Options) { (*options).load_settings() }
+pub unsafe extern "C" fn cnc_options_load(options: *mut Options) {
+    (*options).load_settings()
+}
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_save(options: *mut Options) { (*options).save_settings() }
+pub unsafe extern "C" fn cnc_options_save(options: *mut Options) {
+    (*options).save_settings()
+}
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set(options: *mut Options) { (*options).set() }
+pub unsafe extern "C" fn cnc_options_set(options: *mut Options) {
+    (*options).set()
+}
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_one_time(options: *mut Options) { (*options).one_time() }
+pub unsafe extern "C" fn cnc_options_one_time(options: *mut Options) {
+    (*options).one_time()
+}
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_fixup_palette(options: *mut Options) { (*options).fixup_palette() }
+pub unsafe extern "C" fn cnc_options_fixup_palette(options: *mut Options) {
+    (*options).fixup_palette()
+}
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
@@ -584,11 +718,15 @@ pub unsafe extern "C" fn cnc_options_normalize_volume(options: *mut Options, vol
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_repeat(options: *mut Options, on: i32) { (*options).set_repeat(on) }
+pub unsafe extern "C" fn cnc_options_set_repeat(options: *mut Options, on: i32) {
+    (*options).set_repeat(on)
+}
 /// # Safety
 /// `options` must be a live pointer from `cnc_options_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_options_set_shuffle(options: *mut Options, on: i32) { (*options).set_shuffle(on) }
+pub unsafe extern "C" fn cnc_options_set_shuffle(options: *mut Options, on: i32) {
+    (*options).set_shuffle(on)
+}
 
 impl PartialEq for generated::fixed {
     fn eq(&self, other: &Self) -> bool {

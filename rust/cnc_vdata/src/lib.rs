@@ -17,7 +17,12 @@
 //! The translation is `src/generated.rs`; `generated/vdata.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -314,9 +319,7 @@ pub fn unlimbo_record(index: usize) -> (i32, u32, i32) {
 /// # Safety
 /// `type_` must be a valid `VesselType` index and `Init_Heap` must have run.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vdata_as_reference(
-    type_: VesselType,
-) -> *mut VesselTypeClass {
+pub unsafe extern "C" fn cnc_vdata_as_reference(type_: VesselType) -> *mut VesselTypeClass {
     as_reference(type_)
 }
 
@@ -470,9 +473,7 @@ pub extern "C" fn cnc_vdata_unlimbo_field(index: i32, field: i32) -> i64 {
 /// # Safety
 /// `vessel` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vdata_ini_name(
-    vessel: *const VesselTypeClass,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_vdata_ini_name(vessel: *const VesselTypeClass) -> *const c_char {
     ini_name(vessel)
 }
 
@@ -496,9 +497,20 @@ pub unsafe extern "C" fn cnc_vdata_construct(
     toffset: i32,
 ) -> *mut VesselTypeClass {
     construct_fresh(
-        type_, name, ininame, exp, verticaloffset, primaryoffset,
-        primarylateral, secondaryoffset, secondarylateral, is_eight,
-        is_nominal, is_turret_equipped, rotation, toffset,
+        type_,
+        name,
+        ininame,
+        exp,
+        verticaloffset,
+        primaryoffset,
+        primarylateral,
+        secondaryoffset,
+        secondarylateral,
+        is_eight,
+        is_nominal,
+        is_turret_equipped,
+        rotation,
+        toffset,
     )
 }
 

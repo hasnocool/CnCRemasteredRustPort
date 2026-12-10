@@ -16,20 +16,18 @@
 // 648, and SAVE runs the loop with an empty description.
 
 use cnc_loaddlg_td::{
-    cnc_loaddlg_td_process, cnc_loaddlg_td_push_input, cnc_loaddlg_td_push_message,
-    cnc_loaddlg_td_record, cnc_loaddlg_td_record_reset, cnc_loaddlg_td_savegame_name,
-    savegame_name, anon_28_BUTTON_CANCEL, anon_28_BUTTON_DELETE, anon_28_BUTTON_EDIT,
-    anon_28_BUTTON_LIST, anon_28_BUTTON_LOAD, anon_28_BUTTON_SAVE,
-    CNC_LoadDlg_Record, LoadOptionsClass_OperationModeEnum_LOAD,
-    LoadOptionsClass_OperationModeEnum_SAVE, LoadOptionsClass_OperationModeEnum_WWDELETE,
-    CC_GREEN, GAME_NORMAL, KEYBOARD, KN_BUTTON, KN_ESC, KN_NONE, KN_RETURN, LEFTRELEASE,
-    LEFTPRESS, SAVE_GAME_DISK_SPACE, TPF_6PT_GRAD, TPF_CENTER, TPF_NOSHADOW,
-    TPF_USE_GRAD_PAL, TXT_CANCEL, TXT_DELETE_BUTTON, TXT_DELETE_FILE_QUERY,
-    TXT_DELETE_MISSION, TXT_ERROR_LOADING_GAME, TXT_ERROR_SAVING_GAME,
-    TXT_GAME_WAS_SAVED, TXT_LOAD_BUTTON, TXT_LOAD_MISSION, TXT_LOADING,
-    TXT_MISSION_DESCRIPTION, TXT_MUSTENTER_DESCRIPTION, TXT_NO, TXT_NO_SAVES, TXT_NONE,
-    TXT_OBSOLETE_SAVEGAME, TXT_SAVE_BUTTON, TXT_SAVE_MISSION, TXT_SPACE_CANT_SAVE,
-    TXT_YES,
+    anon_28_BUTTON_CANCEL, anon_28_BUTTON_DELETE, anon_28_BUTTON_EDIT, anon_28_BUTTON_LIST,
+    anon_28_BUTTON_LOAD, anon_28_BUTTON_SAVE, cnc_loaddlg_td_process, cnc_loaddlg_td_push_input,
+    cnc_loaddlg_td_push_message, cnc_loaddlg_td_record, cnc_loaddlg_td_record_reset,
+    cnc_loaddlg_td_savegame_name, savegame_name, CNC_LoadDlg_Record,
+    LoadOptionsClass_OperationModeEnum_LOAD, LoadOptionsClass_OperationModeEnum_SAVE,
+    LoadOptionsClass_OperationModeEnum_WWDELETE, CC_GREEN, GAME_NORMAL, KEYBOARD, KN_BUTTON,
+    KN_ESC, KN_NONE, KN_RETURN, LEFTPRESS, LEFTRELEASE, SAVE_GAME_DISK_SPACE, TPF_6PT_GRAD,
+    TPF_CENTER, TPF_NOSHADOW, TPF_USE_GRAD_PAL, TXT_CANCEL, TXT_DELETE_BUTTON,
+    TXT_DELETE_FILE_QUERY, TXT_DELETE_MISSION, TXT_ERROR_LOADING_GAME, TXT_ERROR_SAVING_GAME,
+    TXT_GAME_WAS_SAVED, TXT_LOADING, TXT_LOAD_BUTTON, TXT_LOAD_MISSION, TXT_MISSION_DESCRIPTION,
+    TXT_MUSTENTER_DESCRIPTION, TXT_NO, TXT_NONE, TXT_NO_SAVES, TXT_OBSOLETE_SAVEGAME,
+    TXT_SAVE_BUTTON, TXT_SAVE_MISSION, TXT_SPACE_CANT_SAVE, TXT_YES,
 };
 use std::ffi::c_char;
 
@@ -109,7 +107,10 @@ fn the_shipped_constants_are_the_headers() {
         (TPF_6PT_GRAD, TPF_NOSHADOW, TPF_CENTER, TPF_USE_GRAD_PAL),
         (0x0006, 0x0010, 0x0100, 0x4000)
     );
-    assert_eq!((KN_NONE, KN_RETURN, KN_ESC, KN_BUTTON), (0, 0x100D, 0x101B, 0x8000));
+    assert_eq!(
+        (KN_NONE, KN_RETURN, KN_ESC, KN_BUTTON),
+        (0, 0x100D, 0x101B, 0x8000)
+    );
     assert_eq!((LEFTPRESS, LEFTRELEASE, KEYBOARD), (1, 4, 256));
     assert_eq!(GAME_NORMAL, 0);
     assert_eq!(CC_GREEN, 3);
@@ -136,15 +137,28 @@ fn the_save_dialog_uses_the_shipped_geometry() {
 
     assert_eq!(record.DialogBoxCalls, 1);
     assert_eq!(
-        (record.DialogX, record.DialogY, record.DialogW, record.DialogH),
+        (
+            record.DialogX,
+            record.DialogY,
+            record.DialogW,
+            record.DialogH
+        ),
         (35, 22, 250, 156)
     );
     assert_eq!(record.CaptionCalls, 1);
     assert_eq!(
-        (record.CaptionID, record.CaptionX, record.CaptionY, record.CaptionW),
+        (
+            record.CaptionID,
+            record.CaptionX,
+            record.CaptionY,
+            record.CaptionW
+        ),
         (TXT_SAVE_MISSION, 35, 22, 250)
     );
-    assert_eq!(record.FancyCalls, 5, "four constructor measurements + the label");
+    assert_eq!(
+        record.FancyCalls, 5,
+        "four constructor measurements + the label"
+    );
     assert_eq!(record.FancyText, TXT_MISSION_DESCRIPTION);
     assert_eq!(
         (record.FancyX, record.FancyY),
@@ -292,11 +306,7 @@ fn list_edit_and_unknown_keys_continue() {
         anon_28_BUTTON_EDIT as i32 | KN_BUTTON,
         0x1234,
     ] {
-        let (result, record) = run(
-            LoadOptionsClass_OperationModeEnum_SAVE,
-            &[key, KN_ESC],
-            &[],
-        );
+        let (result, record) = run(LoadOptionsClass_OperationModeEnum_SAVE, &[key, KN_ESC], &[]);
         assert_eq!(result, 0);
         assert_eq!(record.InputCalls, 2);
         assert_eq!(record.InputKeys[0], key);

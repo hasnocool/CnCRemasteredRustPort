@@ -143,9 +143,7 @@ mod generated {
 
         /// The two static shape pointers `One_Time` fetched.
         pub fn shapes() -> [*const c_void; 2] {
-            unsafe {
-                [*PowerShape_5_get(), *PowerBarShape_6_get()]
-            }
+            unsafe { [*PowerShape_5_get(), *PowerBarShape_6_get()] }
         }
     }
 
@@ -279,8 +277,7 @@ pub unsafe fn rec_mouse_shape(mouse: MouseType, _wwsmall: bool) -> bool {
     true
 }
 
-pub unsafe fn rec_help(text: i32, x: i32, y: i32, color: i32,
-                       _quick: bool, _cost: i32) {
+pub unsafe fn rec_help(text: i32, x: i32, y: i32, color: i32, _quick: bool, _cost: i32) {
     let i = RECORD.HelpCalls;
     if i < 16 {
         RECORD.HelpText[i as usize] = text;
@@ -299,7 +296,11 @@ pub unsafe fn rec_action(flags: u32, key: i32) -> i32 {
         RECORD.ActionRet[i as usize] = if flags != 0 { 1 } else { 0 };
     }
     RECORD.ActionCalls += 1;
-    if flags != 0 { 1 } else { 0 }
+    if flags != 0 {
+        1
+    } else {
+        0
+    }
 }
 
 pub unsafe fn rec_retrieve(which: i32, name: i32) {
@@ -338,9 +339,15 @@ pub unsafe fn fill_rect(x1: i32, y1: i32, x2: i32, y2: i32, color: u8) {
 }
 
 /// The shape identity the lookup handed out, recorded without a display.
-pub unsafe fn rec_draw_shape(shapefile: *const c_void, shapenum: i32, x: i32,
-                             y: i32, window: WindowNumberType, flags: u16,
-                             fadingdata: *const c_void) {
+pub unsafe fn rec_draw_shape(
+    shapefile: *const c_void,
+    shapenum: i32,
+    x: i32,
+    y: i32,
+    window: WindowNumberType,
+    flags: u16,
+    fadingdata: *const c_void,
+) {
     let mut which = 0;
     if shapefile == BAR_SHAPE_PTR {
         which = 1;
@@ -348,9 +355,7 @@ pub unsafe fn rec_draw_shape(shapefile: *const c_void, shapenum: i32, x: i32,
         which = 2;
     }
     let mut fading = 0;
-    if !fadingdata.is_null()
-        && fadingdata == FADING_RED.as_ptr() as *const c_void
-    {
+    if !fadingdata.is_null() && fadingdata == FADING_RED.as_ptr() as *const c_void {
         fading = 1;
     }
     let i = RECORD.DrawCalls;

@@ -53,5 +53,8 @@ fn the_entry_points_leave_caller_state_untouched() {
 
     assert_eq!(guard, before, "the ending entry points are stateless");
     guard[0] = 0x5B;
-    assert_ne!(guard, before, "the guard is writable memory, not a constant");
+    assert_ne!(
+        guard, before,
+        "the guard is writable memory, not a constant"
+    );
 }

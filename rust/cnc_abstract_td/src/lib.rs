@@ -188,10 +188,7 @@ impl AbstractType {
         let this = &mut self.raw as *mut generated::AbstractTypeClass
             as *const generated::AbstractTypeClass;
         unsafe {
-            generated::AbstractTypeClass::Set_Name(
-                this,
-                buffer.as_ptr() as *const std::ffi::c_char,
-            )
+            generated::AbstractTypeClass::Set_Name(this, buffer.as_ptr() as *const std::ffi::c_char)
         }
     }
 
@@ -232,9 +229,7 @@ pub fn set_coord_target(slot: usize, target: u16, coord: u32) {
 }
 
 pub fn set_building_target(slot: usize, target: u16, active: bool, size: i32, coord: u32) {
-    unsafe {
-        generated::cnc_set_building_target(slot as i32, target, active as i32, size, coord)
-    }
+    unsafe { generated::cnc_set_building_target(slot as i32, target, active as i32, size, coord) }
 }
 
 pub fn destruct_calls() -> i32 {
@@ -299,7 +294,10 @@ pub unsafe extern "C" fn cnc_abstract_td_distance_object(
 /// # Safety
 /// `object` must be a live pointer from `cnc_abstract_td_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_abstract_td_distance_target(object: *mut Abstract, target: u16) -> i32 {
+pub unsafe extern "C" fn cnc_abstract_td_distance_target(
+    object: *mut Abstract,
+    target: u16,
+) -> i32 {
     if object.is_null() {
         return 0;
     }
@@ -464,10 +462,7 @@ pub unsafe extern "C" fn cnc_abstract_td_type_name(object: *mut AbstractType) ->
 /// `object` must be a live pointer from `cnc_abstract_td_type_create`; `out`
 /// must have room for nine bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_abstract_td_type_ini_name(
-    object: *mut AbstractType,
-    out: *mut u8,
-) {
+pub unsafe extern "C" fn cnc_abstract_td_type_ini_name(object: *mut AbstractType, out: *mut u8) {
     if object.is_null() || out.is_null() {
         return;
     }

@@ -33,8 +33,7 @@ mod generated {
 }
 
 use generated::{
-    GaugeClass, GraphicViewPortClass, KeyNumType, RemapControlType,
-    ShapeButtonClass, SliderClass,
+    GaugeClass, GraphicViewPortClass, KeyNumType, RemapControlType, ShapeButtonClass, SliderClass,
 };
 
 /// The shipped `ColorType`/style values this unit passes.
@@ -239,15 +238,7 @@ impl Slider {
     pub fn new(id: u32, x: i32, y: i32, w: i32, h: i32, belong_to_list: bool) -> Self {
         let mut raw: SliderClass = unsafe { std::mem::zeroed() };
         unsafe {
-            SliderClass::construct(
-                &mut raw,
-                id,
-                x,
-                y,
-                w,
-                h,
-                belong_to_list as i32,
-            );
+            SliderClass::construct(&mut raw, id, x, y, w, h, belong_to_list as i32);
         }
         Self { raw }
     }
@@ -414,14 +405,7 @@ pub extern "C" fn cnc_slider_create(
     h: i32,
     belong_to_list: i32,
 ) -> *mut Slider {
-    Box::into_raw(Box::new(Slider::new(
-        id,
-        x,
-        y,
-        w,
-        h,
-        belong_to_list != 0,
-    )))
+    Box::into_raw(Box::new(Slider::new(id, x, y, w, h, belong_to_list != 0)))
 }
 
 /// # Safety
@@ -496,11 +480,7 @@ pub unsafe extern "C" fn cnc_slider_step(slider: *mut Slider, up: i32) -> i32 {
 /// # Safety
 /// `slider` must be a live pointer from `cnc_slider_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_slider_action(
-    slider: *mut Slider,
-    flags: u32,
-    key: *mut u32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_slider_action(slider: *mut Slider, flags: u32, key: *mut u32) -> i32 {
     if slider.is_null() || key.is_null() {
         return 0;
     }

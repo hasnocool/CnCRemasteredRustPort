@@ -191,15 +191,7 @@ impl Gadget {
     pub fn new(x: i32, y: i32, w: i32, h: i32, flags: u32, sticky: bool) -> Self {
         let mut raw: generated::GadgetClass = unsafe { std::mem::zeroed() };
         unsafe {
-            generated::GadgetClass::construct_2(
-                &mut raw,
-                x,
-                y,
-                w,
-                h,
-                flags,
-                sticky as i32,
-            );
+            generated::GadgetClass::construct_2(&mut raw, x, y, w, h, flags, sticky as i32);
         }
         Self { raw }
     }
@@ -246,9 +238,7 @@ impl Gadget {
 
     /// `GADGET.CPP:327-341`: the click test and the base `Action` call.
     pub fn clicked_on(&mut self, key: &mut i32, flags: u32, mousex: i32, mousey: i32) -> bool {
-        unsafe {
-            self.raw.Clicked_On(key, flags, mousex, mousey) != 0
-        }
+        unsafe { self.raw.Clicked_On(key, flags, mousex, mousey) != 0 }
     }
 
     /// `GADGET.CPP:351-365`.
@@ -560,11 +550,7 @@ pub unsafe extern "C" fn cnc_gadget_clicked_on(
 /// # Safety
 /// `gadget` and `key` must be live pointers.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_gadget_action(
-    gadget: *mut Gadget,
-    flags: u32,
-    key: *mut i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_gadget_action(gadget: *mut Gadget, flags: u32, key: *mut i32) -> i32 {
     (*gadget).action(flags, &mut *key) as i32
 }
 

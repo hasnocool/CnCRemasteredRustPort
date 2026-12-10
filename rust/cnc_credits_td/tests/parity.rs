@@ -151,7 +151,10 @@ fn the_countdown_delays_one_tick_then_steps() {
     credit.ai(false, Some(&mut house), false);
     assert_eq!(credit.countdown(), 1);
     assert_eq!(credit.current(), 0, "the tick was consumed, not stepped");
-    assert!(!credit.is_to_redraw(), "an early return leaves the flag alone");
+    assert!(
+        !credit.is_to_redraw(),
+        "an early return leaves the flag alone"
+    );
     assert_eq!(draw_record().MapCalls, 0);
 
     credit.ai(false, Some(&mut house), false);
@@ -255,7 +258,10 @@ fn graphic_logic_is_gated_by_forced_or_the_redraw_flag() {
     credit.graphic_logic(false);
 
     let record = draw_record();
-    assert_eq!(record.ResolutionCalls, 1, "the factor is computed before the gate");
+    assert_eq!(
+        record.ResolutionCalls, 1,
+        "the factor is computed before the gate"
+    );
     assert_eq!(record.TabCalls, 0);
     assert_eq!(record.PrintCalls, 0);
     assert_eq!(record.SoundCalls, 0);

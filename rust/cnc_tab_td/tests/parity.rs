@@ -7,9 +7,9 @@
 // `WIN32LIB/WWSTD.H:203`. The display recorder stands in for the screen.
 
 use cnc_tab_td::{
-    draw_record, reset_draw_record, set_debug_map, set_scroll_mod, set_width, Tab, EVA_WIDTH_NARROW,
-    EVA_WIDTH_WIDE, HILITE_TEXT_FLAGS, KN_LMOUSE, KN_NONE, MOUSE_NORMAL, SHAPE_NORMAL,
-    SHIPPED_TAB_HEIGHT, TBLACK, TXT_TAB_BUTTON_CONTROLS, WINDOW_MAIN,
+    draw_record, reset_draw_record, set_debug_map, set_scroll_mod, set_width, Tab,
+    EVA_WIDTH_NARROW, EVA_WIDTH_WIDE, HILITE_TEXT_FLAGS, KN_LMOUSE, KN_NONE, MOUSE_NORMAL,
+    SHAPE_NORMAL, SHIPPED_TAB_HEIGHT, TBLACK, TXT_TAB_BUTTON_CONTROLS, WINDOW_MAIN,
 };
 
 /// The display recorder and the closure inputs are process-global (the
@@ -66,7 +66,10 @@ fn one_time_sizes_the_tab_from_the_display_width() {
         .iter()
         .map(|&c| c as u8)
         .collect();
-    assert_eq!(name, b"TABS.SHP\0", "One_Time reads off the shipped TABS.SHP");
+    assert_eq!(
+        name, b"TABS.SHP\0",
+        "One_Time reads off the shipped TABS.SHP"
+    );
     assert_eq!(record.ShapeCalls, 0);
 
     reset(640);
@@ -121,7 +124,10 @@ fn the_credits_tab_draws_shape_zero_at_the_shipped_x() {
 
     let record = draw_record();
     assert_eq!(record.ShapeCalls, 1);
-    assert_eq!((record.ShapeNum[0], record.ShapeX[0], record.ShapeY[0]), (0, 320, 0));
+    assert_eq!(
+        (record.ShapeNum[0], record.ShapeX[0], record.ShapeY[0]),
+        (0, 320, 0)
+    );
     assert_eq!(record.ShapeWindow[0], WINDOW_MAIN as i32);
     assert_eq!(record.ShapeFlags[0], SHAPE_NORMAL as i32);
     assert_eq!(record.TextCalls, 0);
@@ -135,7 +141,10 @@ fn hilite_draws_shape_one_and_prints_the_controls_label() {
 
     let record = draw_record();
     assert_eq!(record.ShapeCalls, 1);
-    assert_eq!((record.ShapeNum[0], record.ShapeX[0], record.ShapeY[0]), (1, 0, 0));
+    assert_eq!(
+        (record.ShapeNum[0], record.ShapeX[0], record.ShapeY[0]),
+        (1, 0, 0)
+    );
     assert_eq!(record.ShapeWindow[0], WINDOW_MAIN as i32);
     assert_eq!(record.ShapeFlags[0], SHAPE_NORMAL as i32);
 
@@ -172,7 +181,10 @@ fn a_left_tab_click_queues_the_options_dialog() {
     assert_eq!(record.MouseShapeSmall[0], 0);
     assert_eq!(record.CreditsAICalls, 1);
     assert_eq!(record.BaseAICalls, 1);
-    assert_eq!((record.BaseAIInput[0], record.BaseAIX[0], record.BaseAIY[0]), (KN_NONE as i32, 10, 4));
+    assert_eq!(
+        (record.BaseAIInput[0], record.BaseAIX[0], record.BaseAIY[0]),
+        (KN_NONE as i32, 10, 4)
+    );
 }
 
 #[test]
@@ -217,7 +229,10 @@ fn the_scroll_modification_gates_the_top_row() {
     let key = tab.ai(KN_LMOUSE, 10, 0);
     assert_eq!(key, KN_LMOUSE);
     let record = draw_record();
-    assert_eq!(record.MouseShapeCalls, 0, "y == 0 without the modification is dead");
+    assert_eq!(
+        record.MouseShapeCalls, 0,
+        "y == 0 without the modification is dead"
+    );
     assert_eq!(record.CreditsAICalls, 1);
     assert_eq!(record.BaseAICalls, 1);
 
@@ -226,7 +241,10 @@ fn the_scroll_modification_gates_the_top_row() {
     let key = tab.ai(KN_LMOUSE, 10, 0);
     assert_eq!(key, KN_NONE, "the opened top row selects the left tab");
     let record = draw_record();
-    assert_eq!(record.MouseShapeCalls, 1, "the modification opens the top row");
+    assert_eq!(
+        record.MouseShapeCalls, 1,
+        "the modification opens the top row"
+    );
     assert_eq!(record.QueueOptionsCalls, 1);
     assert_eq!(record.BaseAIInput[0], KN_NONE as i32);
 }

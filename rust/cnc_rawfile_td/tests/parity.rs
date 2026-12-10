@@ -9,16 +9,23 @@ use std::path::{Path, PathBuf};
 
 fn scratch(tag: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!(
-        "cnc_rawfile_test_{}_{}_{}", tag, std::process::id(),
+        "cnc_rawfile_test_{}_{}_{}",
+        tag,
+        std::process::id(),
         std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
 }
 
 fn pattern(n: usize, seed: u8) -> Vec<u8> {
-    (0..n).map(|i| (i as u8).wrapping_mul(31).wrapping_add(seed)).collect()
+    (0..n)
+        .map(|i| (i as u8).wrapping_mul(31).wrapping_add(seed))
+        .collect()
 }
 
 fn seed_file(dir: &Path, name: &str, bytes: &[u8]) -> PathBuf {
@@ -47,8 +54,10 @@ fn a_default_object_has_no_name_and_read_rights() {
     assert!(!f.is_open());
     assert!(!f.is_available(false));
     assert_eq!(f.set_name(None), None);
-    assert_eq!(f.set_name(Some(path.to_str().unwrap())),
-               Some(path.to_str().unwrap().to_string()));
+    assert_eq!(
+        f.set_name(Some(path.to_str().unwrap())),
+        Some(path.to_str().unwrap().to_string())
+    );
     assert!(f.is_available(false));
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -240,14 +249,18 @@ fn set_name_switches_and_clears_the_associated_file() {
     let a = seed_file(&dir, "a.bin", &pattern(8, 11));
     let b = seed_file(&dir, "b.bin", &pattern(8, 13));
     let mut f = RawFile::with_name(a.to_str().unwrap());
-    assert_eq!(f.set_name(Some(b.to_str().unwrap())),
-               Some(b.to_str().unwrap().to_string()));
+    assert_eq!(
+        f.set_name(Some(b.to_str().unwrap())),
+        Some(b.to_str().unwrap().to_string())
+    );
     assert_eq!(f.file_name(), b.to_str().unwrap());
     assert_eq!(f.set_name(None), None);
     assert_eq!(f.file_name(), "");
     assert!(!f.is_available(false));
-    assert_eq!(f.set_name(Some(a.to_str().unwrap())),
-               Some(a.to_str().unwrap().to_string()));
+    assert_eq!(
+        f.set_name(Some(a.to_str().unwrap())),
+        Some(a.to_str().unwrap().to_string())
+    );
     assert!(f.open(READ));
     let mut buf = [0u8; 3];
     assert_eq!(f.read(&mut buf), 3);

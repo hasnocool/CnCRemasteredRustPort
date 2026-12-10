@@ -12,7 +12,12 @@
 //! `OVERLAY_COUNT` 30, `GAME_NORMAL` 0, `OVERLAY_MAX` 1, and the map is
 //! 128 by 128 cells.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -214,7 +219,9 @@ pub unsafe extern "C" fn cnc_overlay_cell_set(
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_overlay_type_name(slot: i32) -> *const c_char {
-    generated::overlay_types_mut()[slot as usize].IniName.as_ptr()
+    generated::overlay_types_mut()[slot as usize]
+        .IniName
+        .as_ptr()
 }
 
 #[no_mangle]
@@ -258,11 +265,7 @@ pub unsafe extern "C" fn cnc_overlay_pool_active() -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_overlay_make(
-    type_: i8,
-    pos: i16,
-    house: i8,
-) -> *mut OverlayClass {
+pub unsafe extern "C" fn cnc_overlay_make(type_: i8, pos: i16, house: i8) -> *mut OverlayClass {
     let object = cnc_overlay_pool_alloc();
     if !object.is_null() {
         OverlayClass::construct_1(object, type_, pos, house);
@@ -296,10 +299,7 @@ pub unsafe extern "C" fn cnc_overlay_shape_buffer_size() -> i64 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_overlay_cell_snapshot(
-    index: i32,
-    out: *mut CellSnapshot,
-) -> i32 {
+pub unsafe extern "C" fn cnc_overlay_cell_snapshot(index: i32, out: *mut CellSnapshot) -> i32 {
     let cell = &map_mut().Array[index as usize];
     *out = CellSnapshot {
         Overlay: cell.Overlay,
@@ -359,11 +359,30 @@ pub fn crate_count() -> i32 {
     unsafe { cnc_overlay_crate_count() }
 }
 
-pub fn cell_set(index: i32, overlay: i8, overlay_data: u8, owner: i8,
-                smudge: i8, smudge_data: u8, land: i8) {
+pub fn cell_set(
+    index: i32,
+    overlay: i8,
+    overlay_data: u8,
+    owner: i8,
+    smudge: i8,
+    smudge_data: u8,
+    land: i8,
+) {
     unsafe {
-        cnc_overlay_cell_set(index, overlay, overlay_data, owner, smudge,
-                             smudge_data, land, 0, 0, 0, 0, 0)
+        cnc_overlay_cell_set(
+            index,
+            overlay,
+            overlay_data,
+            owner,
+            smudge,
+            smudge_data,
+            land,
+            0,
+            0,
+            0,
+            0,
+            0,
+        )
     }
 }
 

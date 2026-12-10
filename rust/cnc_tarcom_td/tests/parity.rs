@@ -16,14 +16,13 @@
 // needs that), so every test that runs the AI holds this for its whole body.
 
 use cnc_tarcom_td::{
-    config_apply, config_ref, record_ref, record_reset, CNC_TarCom_Config,
-    DirType_DIR_E, DirType_DIR_N, DirType_DIR_NE, DirType_DIR_S, DirType_DIR_W,
-    FacingClass, FireErrorType_FIRE_AMMO, FireErrorType_FIRE_CLOAKED,
-    FireErrorType_FIRE_FACING, FireErrorType_FIRE_OK, FireErrorType_FIRE_RANGE,
-    HousesType_HOUSE_BAD, HousesType_HOUSE_COUNT, HousesType_HOUSE_NONE,
-    RTTIType_RTTI_INFANTRY, RTTIType_RTTI_UNIT, SpeedType_SPEED_TRACK,
-    SpeedType_SPEED_WHEEL, TarCom, UnitType_UNIT_BIKE, UnitType_UNIT_COUNT,
-    UnitType_UNIT_FTANK, UnitType_UNIT_JEEP, UnitType_UNIT_MSAM, UnitType_UNIT_MTANK, UnitType_UNIT_NONE,
+    config_apply, config_ref, record_ref, record_reset, CNC_TarCom_Config, DirType_DIR_E,
+    DirType_DIR_N, DirType_DIR_NE, DirType_DIR_S, DirType_DIR_W, FacingClass,
+    FireErrorType_FIRE_AMMO, FireErrorType_FIRE_CLOAKED, FireErrorType_FIRE_FACING,
+    FireErrorType_FIRE_OK, FireErrorType_FIRE_RANGE, HousesType_HOUSE_BAD, HousesType_HOUSE_COUNT,
+    HousesType_HOUSE_NONE, RTTIType_RTTI_INFANTRY, RTTIType_RTTI_UNIT, SpeedType_SPEED_TRACK,
+    SpeedType_SPEED_WHEEL, TarCom, UnitType_UNIT_BIKE, UnitType_UNIT_COUNT, UnitType_UNIT_FTANK,
+    UnitType_UNIT_JEEP, UnitType_UNIT_MSAM, UnitType_UNIT_MTANK, UnitType_UNIT_NONE,
     WeaponType_WEAPON_75MM, WeaponType_WEAPON_DRAGON, WeaponType_WEAPON_M60MG,
     WeaponType_WEAPON_NONE, WEAPON_COUNT,
 };
@@ -149,14 +148,29 @@ fn the_flattened_layout_is_the_closure_layout() {
     // Pointer, three u32, two u16, FacingClass (two u8), u32, FacingClass.
     assert_eq!(std::mem::size_of::<cnc_tarcom_td::TarComClass>(), 40);
     assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, Class), 0);
-    assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, IsFiring), 8);
-    assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, IsRotating), 12);
-    assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, IsDriving), 16);
+    assert_eq!(
+        std::mem::offset_of!(cnc_tarcom_td::TarComClass, IsFiring),
+        8
+    );
+    assert_eq!(
+        std::mem::offset_of!(cnc_tarcom_td::TarComClass, IsRotating),
+        12
+    );
+    assert_eq!(
+        std::mem::offset_of!(cnc_tarcom_td::TarComClass, IsDriving),
+        16
+    );
     assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, NavCom), 20);
     assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, TarCom), 22);
-    assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, PrimaryFacing), 24);
+    assert_eq!(
+        std::mem::offset_of!(cnc_tarcom_td::TarComClass, PrimaryFacing),
+        24
+    );
     assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, Coord), 28);
-    assert_eq!(std::mem::offset_of!(cnc_tarcom_td::TarComClass, SecondaryFacing), 32);
+    assert_eq!(
+        std::mem::offset_of!(cnc_tarcom_td::TarComClass, SecondaryFacing),
+        32
+    );
 }
 
 #[test]

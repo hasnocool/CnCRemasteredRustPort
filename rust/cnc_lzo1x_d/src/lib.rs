@@ -37,10 +37,7 @@ pub const LZO_E_OUTPUT_OVERRUN: i32 = -3;
 /// `in_` must be readable for `in_len` bytes, `out` writable for `out_len`
 /// bytes, and `out_len` a valid pointer (the original's `wrkmem` is unused by
 /// the decompressor).
-pub unsafe fn decompress(
-    input: &[u8],
-    out: &mut [u8],
-) -> (i32, usize) {
+pub unsafe fn decompress(input: &[u8], out: &mut [u8]) -> (i32, usize) {
     let mut out_len: u32 = 0;
     let rc = generated::lzo1x_decompress_0(
         input.as_ptr(),

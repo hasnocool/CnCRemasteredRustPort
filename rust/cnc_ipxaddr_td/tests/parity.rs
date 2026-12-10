@@ -12,9 +12,7 @@
 //   operator==    :318-345 node-only compare when either network is all zero
 //   operator>     :423     memcmp(this, &addr, 10) > 0 (network is high order)
 
-use cnc_ipxaddr_td::{
-    from_header, from_network_node, new_broadcast, IPXAddressClass, IPXHEADER,
-};
+use cnc_ipxaddr_td::{from_header, from_network_node, new_broadcast, IPXAddressClass, IPXHEADER};
 
 fn header(source_net: [u8; 4], source_node: [u8; 6]) -> IPXHEADER {
     let mut value: IPXHEADER = unsafe { std::mem::zeroed() };
@@ -34,7 +32,10 @@ fn the_default_constructor_builds_the_broadcast_address() {
 #[test]
 fn a_real_address_is_not_broadcast() {
     let mut address = from_network_node(&[1, 2, 3, 4], &[5, 6, 7, 8, 9, 10]);
-    assert_eq!(unsafe { address.network_node() }, ([1, 2, 3, 4], [5, 6, 7, 8, 9, 10]));
+    assert_eq!(
+        unsafe { address.network_node() },
+        ([1, 2, 3, 4], [5, 6, 7, 8, 9, 10])
+    );
     assert!(!unsafe { address.is_broadcast() });
 }
 
@@ -57,25 +58,37 @@ fn a_single_non_ff_byte_defeats_broadcast() {
 fn the_header_constructor_takes_the_source_fields() {
     let h = header([9, 8, 7, 6], [1, 2, 3, 4, 5, 6]);
     let address = from_header(&h);
-    assert_eq!(unsafe { address.network_node() }, ([9, 8, 7, 6], [1, 2, 3, 4, 5, 6]));
+    assert_eq!(
+        unsafe { address.network_node() },
+        ([9, 8, 7, 6], [1, 2, 3, 4, 5, 6])
+    );
 }
 
 #[test]
 fn set_address_overwrites_both_fields() {
     let mut address = from_network_node(&[1, 1, 1, 1], &[1; 6]);
     unsafe { address.set_network_node(&[2, 3, 4, 5], &[6, 7, 8, 9, 10, 11]) };
-    assert_eq!(unsafe { address.network_node() }, ([2, 3, 4, 5], [6, 7, 8, 9, 10, 11]));
+    assert_eq!(
+        unsafe { address.network_node() },
+        ([2, 3, 4, 5], [6, 7, 8, 9, 10, 11])
+    );
 }
 
 #[test]
 fn set_address_from_header_and_from_null() {
     let mut address = from_network_node(&[1, 2, 3, 4], &[5, 6, 7, 8, 9, 10]);
 
-    let h = header([0x10, 0x20, 0x30, 0x40], [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]);
+    let h = header(
+        [0x10, 0x20, 0x30, 0x40],
+        [0x11, 0x22, 0x33, 0x44, 0x55, 0x66],
+    );
     unsafe { address.set_header((&h as *const IPXHEADER) as *mut IPXHEADER) };
     assert_eq!(
         unsafe { address.network_node() },
-        ([0x10, 0x20, 0x30, 0x40], [0x11, 0x22, 0x33, 0x44, 0x55, 0x66])
+        (
+            [0x10, 0x20, 0x30, 0x40],
+            [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]
+        )
     );
 
     // `:202-203`: the shipped else branch, "address is meaningless when using
@@ -110,12 +123,24 @@ fn equality_falls_back_to_the_node_when_a_network_number_is_zero() {
     // `IPXADDR.CPP:322-334`: either network all zero -> compare node only.
     let mut a = from_network_node(&[0, 0, 0, 0], &[7, 7, 7, 7, 7, 7]);
     let mut b = from_network_node(&[9, 9, 9, 9], &[7, 7, 7, 7, 7, 7]);
-    assert_eq!(unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut b) }, 1);
-    assert_eq!(unsafe { IPXAddressClass::operator_ne(&raw mut a, &raw mut b) }, 0);
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut b) },
+        1
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_ne(&raw mut a, &raw mut b) },
+        0
+    );
 
     let mut c = from_network_node(&[0, 0, 0, 0], &[7, 7, 7, 7, 7, 6]);
-    assert_eq!(unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut c) }, 0);
-    assert_eq!(unsafe { IPXAddressClass::operator_ne(&raw mut a, &raw mut c) }, 1);
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut c) },
+        0
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_ne(&raw mut a, &raw mut c) },
+        1
+    );
 }
 
 #[test]
@@ -123,10 +148,16 @@ fn equality_compares_both_fields_otherwise() {
     // `IPXADDR.CPP:343-345`.
     let mut a = from_network_node(&[1, 2, 3, 4], &[5, 6, 7, 8, 9, 10]);
     let mut b = from_network_node(&[1, 2, 3, 4], &[5, 6, 7, 8, 9, 10]);
-    assert_eq!(unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut b) }, 1);
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut b) },
+        1
+    );
 
     let mut c = from_network_node(&[1, 2, 3, 5], &[5, 6, 7, 8, 9, 10]);
-    assert_eq!(unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut c) }, 0);
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_eq(&raw mut a, &raw mut c) },
+        0
+    );
 }
 
 #[test]
@@ -136,17 +167,47 @@ fn relational_operators_are_a_ten_byte_memcmp() {
     let mut low = from_network_node(&[0, 0, 0, 1], &[0xff; 6]);
     let mut high = from_network_node(&[0, 0, 0, 2], &[0; 6]);
 
-    assert_eq!(unsafe { IPXAddressClass::operator_gt(&raw mut high, &raw mut low) }, 1);
-    assert_eq!(unsafe { IPXAddressClass::operator_lt(&raw mut high, &raw mut low) }, 0);
-    assert_eq!(unsafe { IPXAddressClass::operator_ge(&raw mut high, &raw mut low) }, 1);
-    assert_eq!(unsafe { IPXAddressClass::operator_le(&raw mut high, &raw mut low) }, 0);
-    assert_eq!(unsafe { IPXAddressClass::operator_gt(&raw mut low, &raw mut high) }, 0);
-    assert_eq!(unsafe { IPXAddressClass::operator_lt(&raw mut low, &raw mut high) }, 1);
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_gt(&raw mut high, &raw mut low) },
+        1
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_lt(&raw mut high, &raw mut low) },
+        0
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_ge(&raw mut high, &raw mut low) },
+        1
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_le(&raw mut high, &raw mut low) },
+        0
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_gt(&raw mut low, &raw mut high) },
+        0
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_lt(&raw mut low, &raw mut high) },
+        1
+    );
 
     // Equal objects: >= and <= are both true, > and < both false.
     let mut same = from_network_node(&[0, 0, 0, 1], &[0xff; 6]);
-    assert_eq!(unsafe { IPXAddressClass::operator_ge(&raw mut low, &raw mut same) }, 1);
-    assert_eq!(unsafe { IPXAddressClass::operator_le(&raw mut low, &raw mut same) }, 1);
-    assert_eq!(unsafe { IPXAddressClass::operator_gt(&raw mut low, &raw mut same) }, 0);
-    assert_eq!(unsafe { IPXAddressClass::operator_lt(&raw mut low, &raw mut same) }, 0);
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_ge(&raw mut low, &raw mut same) },
+        1
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_le(&raw mut low, &raw mut same) },
+        1
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_gt(&raw mut low, &raw mut same) },
+        0
+    );
+    assert_eq!(
+        unsafe { IPXAddressClass::operator_lt(&raw mut low, &raw mut same) },
+        0
+    );
 }

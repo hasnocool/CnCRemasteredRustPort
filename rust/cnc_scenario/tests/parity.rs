@@ -49,12 +49,12 @@ fn scenario_parity() {
     // Stub Percent_Chance is false (-> 'E') and CCFileClass files are
     // unavailable (-> variation 'X' when none requested).
     let cases: &[(i32, i32, i32, i32, &str)] = &[
-        (1, 1, 0, 0, "SCG01EA.INI"),   // Greece, East, A
-        (5, 0, 1, 1, "SCS05WB.INI"),   // Spain, West, B
-        (13, 2, 0, 2, "SCU13EC.INI"),  // USSR, East, C
-        (7, 3, 1, 3, "SCJ07WD.INI"),   // JP, West, D
-        (2, 6, 0, 0, "SCM02EA.INI"),   // multiplayer default prefix M
-        (4, 1, 0, -1, "SCG04EX.INI"),  // no variation available -> X
+        (1, 1, 0, 0, "SCG01EA.INI"),  // Greece, East, A
+        (5, 0, 1, 1, "SCS05WB.INI"),  // Spain, West, B
+        (13, 2, 0, 2, "SCU13EC.INI"), // USSR, East, C
+        (7, 3, 1, 3, "SCJ07WD.INI"),  // JP, West, D
+        (2, 6, 0, 0, "SCM02EA.INI"),  // multiplayer default prefix M
+        (4, 1, 0, -1, "SCG04EX.INI"), // no variation available -> X
     ];
     for &(scen, player, dir, var, expect) in cases {
         cnc_scenario_set_name_int(s as *mut _, scen, player, dir, var);
@@ -106,7 +106,10 @@ fn scenario_parity() {
         xy(15, 15),
     ];
     for facing in 0..8 {
-        assert_eq!(cnc_scenario_clip_move(xy(20, 20), facing, 5), expect[facing as usize]);
+        assert_eq!(
+            cnc_scenario_clip_move(xy(20, 20), facing, 5),
+            expect[facing as usize]
+        );
     }
     assert_eq!(cnc_scenario_clip_move(xy(2, 2), 6, 5), xy(0, 2)); // W clipped
     assert_eq!(cnc_scenario_clip_move(xy(20, 20), 0, 30), xy(20, 0)); // N clipped

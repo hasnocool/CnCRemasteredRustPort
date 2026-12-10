@@ -68,7 +68,13 @@ impl Flasher {
     /// Player `index`'s count, which the 2019 per-player change keeps separate
     /// from the total.
     pub fn count_for(&self, index: usize) -> u32 {
-        unsafe { self.raw.FlashCountPerPlayer.get(index).copied().unwrap_or(0) }
+        unsafe {
+            self.raw
+                .FlashCountPerPlayer
+                .get(index)
+                .copied()
+                .unwrap_or(0)
+        }
     }
 
     /// Set player `index`'s count.
@@ -172,8 +178,7 @@ pub unsafe extern "C" fn cnc_flasher_count_for(handle: *const Flasher, index: i3
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_flasher_set_count_for(handle: *mut Flasher, index: i32,
-                                                  count: u32) {
+pub unsafe extern "C" fn cnc_flasher_set_count_for(handle: *mut Flasher, index: i32, count: u32) {
     if let Some(f) = handle.as_mut() {
         if index >= 0 {
             f.set_count_for(index as usize, count);

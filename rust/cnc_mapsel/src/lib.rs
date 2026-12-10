@@ -180,10 +180,8 @@ impl MapPalette {
     /// The three guns of one colour index.
     pub fn color(&self, index: usize) -> (u8, u8, u8) {
         unsafe {
-            let rgb = &*generated::PaletteClass::operator_index_3(
-                &raw const self.raw,
-                index as u32,
-            );
+            let rgb =
+                &*generated::PaletteClass::operator_index_3(&raw const self.raw, index as u32);
             (rgb.Red, rgb.Green, rgb.Blue)
         }
     }
@@ -211,10 +209,8 @@ pub fn map_point(house: usize, scenario: usize, selection: usize) -> Option<(i32
 /// `RGBClass` constructor (which scales them to the 0..63 gun range).
 pub fn set_game_palette_entry(index: u32, red: u8, green: u8, blue: u8) {
     unsafe {
-        let slot = generated::PaletteClass::operator_index_2(
-            &raw mut generated::GamePalette_1,
-            index,
-        );
+        let slot =
+            generated::PaletteClass::operator_index_2(&raw mut generated::GamePalette_1, index);
         generated::RGBClass::construct_1(slot, red, green, blue);
     }
 }
@@ -223,10 +219,8 @@ pub fn set_game_palette_entry(index: u32, red: u8, green: u8, blue: u8) {
 pub fn reset_game_palette() {
     unsafe {
         for index in 0..256u32 {
-            let slot = generated::PaletteClass::operator_index_2(
-                &raw mut generated::GamePalette_1,
-                index,
-            );
+            let slot =
+                generated::PaletteClass::operator_index_2(&raw mut generated::GamePalette_1, index);
             (*slot).Red = 0;
             (*slot).Green = 0;
             (*slot).Blue = 0;
@@ -239,10 +233,7 @@ pub fn reset_game_palette() {
 /// tick and delay counters are separate and stay put.
 pub fn reset_state() {
     unsafe {
-        generated::CDTimerClass_SystemTimerClass_::construct_1(
-            generated::_ftimer_13_get_mut(),
-            0,
-        );
+        generated::CDTimerClass_SystemTimerClass_::construct_1(generated::_ftimer_13_get_mut(), 0);
         *generated::_up_14_get_mut() = false;
         *generated::val_15_get_mut() = 255;
     }
@@ -275,10 +266,7 @@ pub unsafe extern "C" fn cnc_mapsel_free_palette(palette: *mut std::ffi::c_void)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapsel_cycle(
-    time: i32,
-    palette: *mut std::ffi::c_void,
-) {
+pub unsafe extern "C" fn cnc_mapsel_cycle(time: i32, palette: *mut std::ffi::c_void) {
     if palette.is_null() {
         return;
     }
@@ -286,9 +274,7 @@ pub unsafe extern "C" fn cnc_mapsel_cycle(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapsel_palette_set_calls(
-    palette: *const std::ffi::c_void,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mapsel_palette_set_calls(palette: *const std::ffi::c_void) -> i32 {
     if palette.is_null() {
         return 0;
     }
@@ -354,10 +340,7 @@ pub unsafe extern "C" fn cnc_mapsel_delay_total() -> i32 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_mapsel_set_game_color(index: u32, red: u8, green: u8, blue: u8) {
-    let slot = generated::PaletteClass::operator_index_2(
-        &raw mut generated::GamePalette_1,
-        index,
-    );
+    let slot = generated::PaletteClass::operator_index_2(&raw mut generated::GamePalette_1, index);
     generated::RGBClass::construct_1(slot, red, green, blue);
 }
 

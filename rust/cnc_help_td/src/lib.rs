@@ -318,8 +318,7 @@ pub(crate) fn rec_draw_line(sx: i32, sy: i32, dx: i32, dy: i32, color: u8) {
     rec.LineCalls += 1;
 }
 
-pub(crate) fn rec_fancy_text_number(num: i32, x: u32, y: u32, fore: u32,
-                                   back: u32, flag: u16) {
+pub(crate) fn rec_fancy_text_number(num: i32, x: u32, y: u32, fore: u32, back: u32, flag: u16) {
     let rec = unsafe { record_ref() };
     let i = rec.FancyCalls;
     if i < 4 {
@@ -335,8 +334,14 @@ pub(crate) fn rec_fancy_text_number(num: i32, x: u32, y: u32, fore: u32,
     rec.FancyCalls += 1;
 }
 
-pub(crate) fn rec_fancy_text_string(text: *const c_char, x: u32, y: u32,
-                                    fore: u32, back: u32, flag: u16) {
+pub(crate) fn rec_fancy_text_string(
+    text: *const c_char,
+    x: u32,
+    y: u32,
+    fore: u32,
+    back: u32,
+    flag: u16,
+) {
     let rec = unsafe { record_ref() };
     let i = rec.FancyCalls;
     if i < 4 {
@@ -405,8 +410,7 @@ pub(crate) fn rec_refresh_cells(cell: i16, list: *const i16) {
     rec.RefreshCalls += 1;
 }
 
-pub(crate) fn rec_text_overlap_list(text: *const c_char, x: i32, y: i32,
-                                    lines: i32) -> *const i16 {
+pub(crate) fn rec_text_overlap_list(text: *const c_char, x: i32, y: i32, lines: i32) -> *const i16 {
     let rec = unsafe { record_ref() };
     let i = rec.OverlapListCalls;
     if i < 4 {
@@ -433,8 +437,8 @@ pub(crate) fn rec_text_overlap_list(text: *const c_char, x: i32, y: i32,
             } else {
                 (unsafe { *text.add(j % len) }) as u8
             };
-            OVERLAP[j] = (((j as i32 * 37 + x * 3 + y * 5 + lines * 11
-                + ch as i32) & 0x7FFF) as i16);
+            OVERLAP[j] =
+                (((j as i32 * 37 + x * 3 + y * 5 + lines * 11 + ch as i32) & 0x7FFF) as i16);
         }
         OVERLAP.as_ptr()
     }
@@ -523,8 +527,7 @@ impl Help {
     }
 
     /// `Help_Text`: record the new text, position and timer delay.
-    pub fn help_text(&mut self, text: i32, x: i32, y: i32, color: i32,
-                     quick: bool, cost: i32) {
+    pub fn help_text(&mut self, text: i32, x: i32, y: i32, color: i32, quick: bool, cost: i32) {
         unsafe { HelpClass::Help_Text(&raw mut self.inner, text, x, y, color, quick, cost) }
     }
 
@@ -563,22 +566,52 @@ impl Help {
         unsafe { self.inner.Set_Tactical_Position(coord) }
     }
 
-    pub fn text(&self) -> i32 { self.inner.Text }
-    pub fn x(&self) -> i32 { self.inner.X }
-    pub fn y(&self) -> i32 { self.inner.Y }
-    pub fn draw_x(&self) -> i32 { self.inner.DrawX }
-    pub fn draw_y(&self) -> i32 { self.inner.DrawY }
-    pub fn width(&self) -> i32 { self.inner.Width }
-    pub fn color(&self) -> i32 { self.inner.Color }
-    pub fn cost(&self) -> i32 { self.inner.Cost }
-    pub fn is_right(&self) -> bool { self.inner.IsRight != 0 }
-    pub fn tactical_coord(&self) -> u32 { self.inner.TacticalCoord }
+    pub fn text(&self) -> i32 {
+        self.inner.Text
+    }
+    pub fn x(&self) -> i32 {
+        self.inner.X
+    }
+    pub fn y(&self) -> i32 {
+        self.inner.Y
+    }
+    pub fn draw_x(&self) -> i32 {
+        self.inner.DrawX
+    }
+    pub fn draw_y(&self) -> i32 {
+        self.inner.DrawY
+    }
+    pub fn width(&self) -> i32 {
+        self.inner.Width
+    }
+    pub fn color(&self) -> i32 {
+        self.inner.Color
+    }
+    pub fn cost(&self) -> i32 {
+        self.inner.Cost
+    }
+    pub fn is_right(&self) -> bool {
+        self.inner.IsRight != 0
+    }
+    pub fn tactical_coord(&self) -> u32 {
+        self.inner.TacticalCoord
+    }
 
-    pub fn set_text_number(&mut self, text: i32) { self.inner.Text = text; }
-    pub fn set_x(&mut self, x: i32) { self.inner.X = x; }
-    pub fn set_y(&mut self, y: i32) { self.inner.Y = y; }
-    pub fn set_color(&mut self, color: i32) { self.inner.Color = color; }
-    pub fn set_tactical_coord(&mut self, coord: u32) { self.inner.TacticalCoord = coord; }
+    pub fn set_text_number(&mut self, text: i32) {
+        self.inner.Text = text;
+    }
+    pub fn set_x(&mut self, x: i32) {
+        self.inner.X = x;
+    }
+    pub fn set_y(&mut self, y: i32) {
+        self.inner.Y = y;
+    }
+    pub fn set_color(&mut self, color: i32) {
+        self.inner.Color = color;
+    }
+    pub fn set_tactical_coord(&mut self, coord: u32) {
+        self.inner.TacticalCoord = coord;
+    }
     pub fn set_tac_pixel(&mut self, x: i32, y: i32) {
         self.inner.TacPixelX = x;
         self.inner.TacPixelY = y;
@@ -587,7 +620,9 @@ impl Help {
         self.inner.TacLeptonWidth = width;
         self.inner.TacLeptonHeight = height;
     }
-    pub fn set_is_right(&mut self, flag: bool) { self.inner.IsRight = flag as u32; }
+    pub fn set_is_right(&mut self, flag: bool) {
+        self.inner.IsRight = flag as u32;
+    }
 
     /// The 30-entry refresh list, for the harness and the parity tests.
     pub fn overlap_list_values(&self) -> [i16; 30] {
@@ -595,8 +630,13 @@ impl Help {
     }
 }
 
-pub fn set_inputs(timer_time: i32, mouse_x: i32, mouse_y: i32,
-                  font_height_value: i32, lock_result: i32) {
+pub fn set_inputs(
+    timer_time: i32,
+    mouse_x: i32,
+    mouse_y: i32,
+    font_height_value: i32,
+    lock_result: i32,
+) {
     let rec = unsafe { record_ref() };
     rec.TimerTime = timer_time;
     rec.MouseX = mouse_x;
@@ -631,14 +671,20 @@ pub unsafe extern "C" fn cnc_help_td_init_clear(help: *mut Help) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_help_text(help: *mut Help, text: i32,
-    x: i32, y: i32, color: i32, quick: i32, cost: i32) {
+pub unsafe extern "C" fn cnc_help_td_help_text(
+    help: *mut Help,
+    text: i32,
+    x: i32,
+    y: i32,
+    color: i32,
+    quick: i32,
+    cost: i32,
+) {
     (*help).help_text(text, x, y, color, quick != 0, cost);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_ai(help: *mut Help, key: u32, x: i32,
-                                        y: i32) -> u32 {
+pub unsafe extern "C" fn cnc_help_td_ai(help: *mut Help, key: u32, x: i32, y: i32) -> u32 {
     let mut k = key;
     (*help).ai(&mut k, x, y);
     k
@@ -660,14 +706,17 @@ pub unsafe extern "C" fn cnc_help_td_set_cost(help: *mut Help, cost: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_scroll_map(help: *mut Help, facing: u8,
-    distance: *mut i32, really: i32) -> i32 {
+pub unsafe extern "C" fn cnc_help_td_scroll_map(
+    help: *mut Help,
+    facing: u8,
+    distance: *mut i32,
+    really: i32,
+) -> i32 {
     (*help).scroll_map(facing, &mut *distance, really != 0) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_set_tactical_position(help: *mut Help,
-                                                           coord: u32) {
+pub unsafe extern "C" fn cnc_help_td_set_tactical_position(help: *mut Help, coord: u32) {
     (*help).set_tactical_position(coord);
 }
 
@@ -742,20 +791,17 @@ pub unsafe extern "C" fn cnc_help_td_set_color(help: *mut Help, color: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_set_tactical_coord(help: *mut Help,
-                                                        coord: u32) {
+pub unsafe extern "C" fn cnc_help_td_set_tactical_coord(help: *mut Help, coord: u32) {
     (*help).set_tactical_coord(coord);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_set_tac_pixel(help: *mut Help, x: i32,
-                                                   y: i32) {
+pub unsafe extern "C" fn cnc_help_td_set_tac_pixel(help: *mut Help, x: i32, y: i32) {
     (*help).set_tac_pixel(x, y);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_set_tac_lepton(help: *mut Help, w: i32,
-                                                    h: i32) {
+pub unsafe extern "C" fn cnc_help_td_set_tac_lepton(help: *mut Help, w: i32, h: i32) {
     (*help).set_tac_lepton(w, h);
 }
 
@@ -765,8 +811,7 @@ pub unsafe extern "C" fn cnc_help_td_set_is_right(help: *mut Help, flag: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_overlap_list_value(help: *const Help,
-                                                        index: i32) -> i32 {
+pub unsafe extern "C" fn cnc_help_td_overlap_list_value(help: *const Help, index: i32) -> i32 {
     (*help).overlap_list_values()[index as usize] as i32
 }
 
@@ -781,8 +826,13 @@ pub unsafe extern "C" fn cnc_help_td_reset() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_help_td_set_inputs(timer_time: i32, mouse_x: i32,
-    mouse_y: i32, font_height_value: i32, lock_result: i32) {
+pub unsafe extern "C" fn cnc_help_td_set_inputs(
+    timer_time: i32,
+    mouse_x: i32,
+    mouse_y: i32,
+    font_height_value: i32,
+    lock_result: i32,
+) {
     set_inputs(timer_time, mouse_x, mouse_y, font_height_value, lock_result);
 }
 

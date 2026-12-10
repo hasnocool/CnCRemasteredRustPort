@@ -24,8 +24,11 @@ use cnc_cominit::HRESULT;
 /// `winerror.h`'s `typedef long HRESULT;`, narrowed to the shipped 32 bits.
 #[test]
 fn hresult_is_the_shipped_four_bytes() {
-    assert_eq!(std::mem::size_of::<HRESULT>(), 4,
-               "the shipped Windows long is 32 bits; this host's long is 64");
+    assert_eq!(
+        std::mem::size_of::<HRESULT>(),
+        4,
+        "the shipped Windows long is 32 bits; this host's long is 64"
+    );
 }
 
 /// `HRESULT` is signed: the shipped typedef is `long`, not `unsigned long`, and
@@ -43,6 +46,9 @@ fn hresult_is_signed() {
 /// That is what makes the load-time construction the whole of the state.
 #[test]
 fn the_class_has_no_state() {
-    assert_eq!(std::mem::size_of::<cnc_cominit::ComInit>(), 0,
-               "an empty class is zero-sized; the shipped class is empty");
+    assert_eq!(
+        std::mem::size_of::<cnc_cominit::ComInit>(),
+        0,
+        "an empty class is zero-sized; the shipped class is empty"
+    );
 }

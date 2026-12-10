@@ -36,9 +36,9 @@ mod generated {
 
 pub use generated::*;
 pub use generated::{
-    BaseClass, BaseNodeClass, BuildingClass, BuildingTypeClass, CCINIClass,
-    CellClass, DynamicVectorClass_BaseNodeClass_, HouseClass, HouseTypeClass,
-    MapClass, ObjectClass, Pipe, RTTIType, Straw, StructType,
+    BaseClass, BaseNodeClass, BuildingClass, BuildingTypeClass, CCINIClass, CellClass,
+    DynamicVectorClass_BaseNodeClass_, HouseClass, HouseTypeClass, MapClass, ObjectClass, Pipe,
+    RTTIType, Straw, StructType,
 };
 
 use std::ffi::{c_char, CStr};
@@ -103,9 +103,9 @@ static mut STRTOK_NEXT: *mut c_char = std::ptr::null_mut();
 static mut MAP_CELLS: *mut CellClass = std::ptr::null_mut();
 
 const HOUSE_NAMES: [&str; HOUSE_COUNT] = [
-    "Spain", "Greece", "USSR", "England", "Ukraine", "Germany", "France",
-    "Turkey", "GoodGuy", "BadGuy", "Neutral", "Special", "Multi1", "Multi2",
-    "Multi3", "Multi4", "Multi5", "Multi6", "Multi7", "Multi8",
+    "Spain", "Greece", "USSR", "England", "Ukraine", "Germany", "France", "Turkey", "GoodGuy",
+    "BadGuy", "Neutral", "Special", "Multi1", "Multi2", "Multi3", "Multi4", "Multi5", "Multi6",
+    "Multi7", "Multi8",
 ];
 
 fn set_name<const N: usize>(dst: &mut [c_char; N], src: &str) {
@@ -171,8 +171,7 @@ fn clear_cells() {
 }
 
 fn set_player_ptr(value: *mut HouseClass) {
-    *std::cell::LazyCell::force_mut(unsafe { &mut *&raw mut generated::PlayerPtr_6 }) =
-        value;
+    *std::cell::LazyCell::force_mut(unsafe { &mut *&raw mut generated::PlayerPtr_6 }) = value;
 }
 
 fn cstr<'a>(value: *const c_char) -> Option<&'a str> {
@@ -229,8 +228,7 @@ fn parse_int(value: &str) -> i32 {
         return i32::from_str_radix(rest.trim(), 16).unwrap_or(0);
     }
     if value.ends_with('h') || value.ends_with('H') {
-        return i32::from_str_radix(value[..value.len() - 1].trim_start(), 16)
-            .unwrap_or(0);
+        return i32::from_str_radix(value[..value.len() - 1].trim_start(), 16).unwrap_or(0);
     }
     let trimmed = value.trim_start_matches(|c| c == ' ' || c == '\t');
     let digits: String = trimmed
@@ -457,7 +455,15 @@ impl CCINIClass {
         defvalue: i8,
     ) -> i8 {
         let mut buffer = [0 as c_char; 128];
-        if CCINIClass::Get_String(_this, section, entry, c"".as_ptr(), buffer.as_mut_ptr(), 128) != 0 {
+        if CCINIClass::Get_String(
+            _this,
+            section,
+            entry,
+            c"".as_ptr(),
+            buffer.as_mut_ptr(),
+            128,
+        ) != 0
+        {
             return HouseTypeClass::From_Name(buffer.as_ptr());
         }
         defvalue
@@ -639,9 +645,7 @@ pub fn node_count(base: &BaseClass) -> i32 {
 }
 
 pub fn node(base: &BaseClass, index: i32) -> BaseNodeClass {
-    unsafe {
-        *DynamicVectorClass_BaseNodeClass_::operator_index_6(&base.Nodes, index)
-    }
+    unsafe { *DynamicVectorClass_BaseNodeClass_::operator_index_6(&base.Nodes, index) }
 }
 
 pub fn save(base: &BaseClass, buffer: &mut [u8]) -> i32 {
@@ -685,9 +689,7 @@ pub unsafe extern "C" fn cnc_base_ini_set(
     entry: *const c_char,
     value: *const c_char,
 ) {
-    if let (Some(section), Some(entry), Some(value)) =
-        (cstr(section), cstr(entry), cstr(value))
-    {
+    if let (Some(section), Some(entry), Some(value)) = (cstr(section), cstr(entry), cstr(value)) {
         ini_set(section, entry, value);
     }
 }
@@ -759,7 +761,9 @@ pub unsafe extern "C" fn cnc_base_set_building_type(type_: i32, name: *const c_c
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_base_building_from_name(name: *const c_char) -> i32 {
-    cstr(name).map(|name| building_from_name(name) as i32).unwrap_or(-1)
+    cstr(name)
+        .map(|name| building_from_name(name) as i32)
+        .unwrap_or(-1)
 }
 
 #[no_mangle]
@@ -768,12 +772,7 @@ pub unsafe extern "C" fn cnc_base_mono_count() -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_set_occupier(
-    cell: i32,
-    rtti: i32,
-    type_: i32,
-    coord: u32,
-) {
+pub unsafe extern "C" fn cnc_base_set_occupier(cell: i32, rtti: i32, type_: i32, coord: u32) {
     set_occupier(cell as i16, rtti as u8, type_ as i8, coord);
 }
 
@@ -811,11 +810,7 @@ pub unsafe extern "C" fn cnc_base_init(base: *mut BaseClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_add_node(
-    base: *mut BaseClass,
-    type_: i32,
-    cell: i32,
-) {
+pub unsafe extern "C" fn cnc_base_add_node(base: *mut BaseClass, type_: i32, cell: i32) {
     add_node(&mut *base, type_ as i8, cell as i16);
 }
 
@@ -850,10 +845,7 @@ pub unsafe extern "C" fn cnc_base_is_built(base: *const BaseClass, index: i32) -
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_get_building_type(
-    base: *const BaseClass,
-    index: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_base_get_building_type(base: *const BaseClass, index: i32) -> i32 {
     let building = BaseClass::Get_Building(base, index);
     if building.is_null() {
         -100
@@ -863,10 +855,7 @@ pub unsafe extern "C" fn cnc_base_get_building_type(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_get_building_coord(
-    base: *const BaseClass,
-    index: i32,
-) -> u32 {
+pub unsafe extern "C" fn cnc_base_get_building_coord(base: *const BaseClass, index: i32) -> u32 {
     let building = BaseClass::Get_Building(base, index);
     if building.is_null() {
         0
@@ -882,10 +871,7 @@ pub unsafe extern "C" fn cnc_base_get_node_by_index(base: *mut BaseClass, index:
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_get_node_by_cell(
-    base: *mut BaseClass,
-    cell: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_base_get_node_by_cell(base: *mut BaseClass, cell: i32) -> i32 {
     let node = BaseClass::Get_Node_16(base, cell as i16);
     node_index(base, node)
 }
@@ -914,10 +900,8 @@ unsafe fn node_index(base: *mut BaseClass, node: *mut BaseNodeClass) -> i32 {
     }
     let count = DynamicVectorClass_BaseNodeClass_::Count(&raw const (*base).Nodes);
     for index in 0..count {
-        let item = DynamicVectorClass_BaseNodeClass_::operator_index_5(
-            &raw mut (*base).Nodes,
-            index,
-        );
+        let item =
+            DynamicVectorClass_BaseNodeClass_::operator_index_5(&raw mut (*base).Nodes, index);
         if item == node {
             return index;
         }
@@ -926,10 +910,7 @@ unsafe fn node_index(base: *mut BaseClass, node: *mut BaseNodeClass) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_base_next_buildable(
-    base: *mut BaseClass,
-    type_: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_base_next_buildable(base: *mut BaseClass, type_: i32) -> i32 {
     let node = BaseClass::Next_Buildable(base, type_ as i8);
     node_index(base, node)
 }

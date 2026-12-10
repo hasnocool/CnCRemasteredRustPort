@@ -95,7 +95,14 @@ struct SlotScript {
 
 impl SlotScript {
     fn new() -> Self {
-        SlotScript { send_rc: 1, receive_rc: 1, service_rc: 1, global_send_rc: 1, global_receive_rc: 1, ..Default::default() }
+        SlotScript {
+            send_rc: 1,
+            receive_rc: 1,
+            service_rc: 1,
+            global_send_rc: 1,
+            global_receive_rc: 1,
+            ..Default::default()
+        }
     }
 }
 
@@ -156,7 +163,11 @@ fn lock() -> std::sync::MutexGuard<'static, State> {
 /// Reset every scripted answer, the slot counter, and the call log.
 pub fn reset_state() {
     let mut st = lock();
-    let entries: Vec<*mut SendQueueType> = st.send_entries.values().map(|v| *v as *mut SendQueueType).collect();
+    let entries: Vec<*mut SendQueueType> = st
+        .send_entries
+        .values()
+        .map(|v| *v as *mut SendQueueType)
+        .collect();
     for e in entries {
         unsafe {
             let boxed = Box::from_raw(e);
@@ -174,13 +185,27 @@ pub fn take_log() -> String {
     std::mem::take(&mut lock().log)
 }
 
-pub fn set_ipx_installed(v: i32) { lock().ipx_installed = v; }
-pub fn set_connection_number(v: i32) { lock().conn_number = v; }
-pub fn set_session_type(v: i32) { lock().session_type = v; }
-pub fn set_winsock_connected(v: i32) { lock().winsock_connected = v; }
-pub fn set_special_from_wchat(v: i32) { lock().special_from_wchat = v; }
-pub fn set_start_listening_result(v: i32) { lock().start_listening_rc = v; }
-pub fn set_stop_listening_result(v: i32) { lock().stop_listening_rc = v; }
+pub fn set_ipx_installed(v: i32) {
+    lock().ipx_installed = v;
+}
+pub fn set_connection_number(v: i32) {
+    lock().conn_number = v;
+}
+pub fn set_session_type(v: i32) {
+    lock().session_type = v;
+}
+pub fn set_winsock_connected(v: i32) {
+    lock().winsock_connected = v;
+}
+pub fn set_special_from_wchat(v: i32) {
+    lock().special_from_wchat = v;
+}
+pub fn set_start_listening_result(v: i32) {
+    lock().start_listening_rc = v;
+}
+pub fn set_stop_listening_result(v: i32) {
+    lock().stop_listening_rc = v;
+}
 
 pub fn script_queue(slot: i32, num_send: i32, max_send: i32, num_receive: i32, avg_resp: u64) {
     let mut st = lock();
@@ -224,10 +249,27 @@ pub fn script_global_get(slot: i32, data: &[u8], addr10: [u8; 10], product: u16)
     s.global_get_rc = 1;
 }
 
-pub fn script_get_send(slot: i32, index: i32, present: bool, code: u8, is_ack: u32, first_time: u64, buffer: &[u8]) {
+pub fn script_get_send(
+    slot: i32,
+    index: i32,
+    present: bool,
+    code: u8,
+    is_ack: u32,
+    first_time: u64,
+    buffer: &[u8],
+) {
     let mut st = lock();
     let s = st.slot(slot);
-    s.get_sends.insert(index, GetSendScript { present, code, is_ack, first_time, buffer: buffer.to_vec() });
+    s.get_sends.insert(
+        index,
+        GetSendScript {
+            present,
+            code,
+            is_ack,
+            first_time,
+            buffer: buffer.to_vec(),
+        },
+    );
 }
 
 pub fn winsock_push_packet(data: &[u8]) {
@@ -301,13 +343,24 @@ pub extern "C" fn cnc_ipxmgr_queue_slot_create() -> i32 {
 /// Connection construction record.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_conn_create_record(
-    slot: i32, id: i32, name: *const c_char, has_address: i32,
-    is_broadcast: i32, magic: u16, maxlen: i32,
+    slot: i32,
+    id: i32,
+    name: *const c_char,
+    has_address: i32,
+    is_broadcast: i32,
+    magic: u16,
+    maxlen: i32,
 ) {
     let mut st = lock();
     st.log(format!(
         "conn_create slot={} id={} name={} has_addr={} bcast={} magic={:#06x} maxlen={}",
-        slot, id, cstr_text(name), has_address, is_broadcast, magic, maxlen
+        slot,
+        id,
+        cstr_text(name),
+        has_address,
+        is_broadcast,
+        magic,
+        maxlen
     ));
 }
 
@@ -319,19 +372,41 @@ pub extern "C" fn cnc_ipxmgr_conn_init_record(slot: i32) {
 
 /// Private `Send_Packet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_conn_send_packet(slot: i32, buf: *mut c_void, buflen: i32, ack_req: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_conn_send_packet(
+    slot: i32,
+    buf: *mut c_void,
+    buflen: i32,
+    ack_req: i32,
+) -> i32 {
     let mut st = lock();
     let rc = st.slot(slot).send_rc;
-    st.log(format!("conn_send slot={} {} ack={} -> {}", slot, buf_preview(buf, buflen), ack_req, rc));
+    st.log(format!(
+        "conn_send slot={} {} ack={} -> {}",
+        slot,
+        buf_preview(buf, buflen),
+        ack_req,
+        rc
+    ));
     rc
 }
 
 /// Private `Get_Packet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_conn_get_packet(slot: i32, buf: *mut c_void, buflen: *mut i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_conn_get_packet(
+    slot: i32,
+    buf: *mut c_void,
+    buflen: *mut i32,
+) -> i32 {
     let mut st = lock();
-    let (rc, data) = { let s = st.slot(slot); (s.get_rc, s.get_data.clone()) };
-    let in_len = if buflen.is_null() { -1 } else { unsafe { *buflen } };
+    let (rc, data) = {
+        let s = st.slot(slot);
+        (s.get_rc, s.get_data.clone())
+    };
+    let in_len = if buflen.is_null() {
+        -1
+    } else {
+        unsafe { *buflen }
+    };
     if rc != 0 && !buf.is_null() {
         let n = data.len().min(1024);
         unsafe { std::ptr::copy_nonoverlapping(data.as_ptr(), buf as *mut u8, n) };
@@ -339,16 +414,31 @@ pub unsafe extern "C" fn cnc_ipxmgr_conn_get_packet(slot: i32, buf: *mut c_void,
             unsafe { *buflen = n as i32 };
         }
     }
-    st.log(format!("conn_get slot={} buflen_in={} -> {} datalen={}", slot, in_len, rc, data.len()));
+    st.log(format!(
+        "conn_get slot={} buflen_in={} -> {} datalen={}",
+        slot,
+        in_len,
+        rc,
+        data.len()
+    ));
     rc
 }
 
 /// Private `Receive_Packet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_conn_receive_packet(slot: i32, buf: *mut c_void, buflen: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_conn_receive_packet(
+    slot: i32,
+    buf: *mut c_void,
+    buflen: i32,
+) -> i32 {
     let mut st = lock();
     let rc = st.slot(slot).receive_rc;
-    st.log(format!("conn_receive slot={} {} -> {}", slot, buf_preview(buf, buflen), rc));
+    st.log(format!(
+        "conn_receive slot={} {} -> {}",
+        slot,
+        buf_preview(buf, buflen),
+        rc
+    ));
     rc
 }
 
@@ -363,29 +453,64 @@ pub extern "C" fn cnc_ipxmgr_conn_service(slot: i32) -> i32 {
 
 /// Global `Send_Packet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_global_send_packet(slot: i32, buf: *mut c_void, buflen: i32, address: *mut c_void, ack_req: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_global_send_packet(
+    slot: i32,
+    buf: *mut c_void,
+    buflen: i32,
+    address: *mut c_void,
+    ack_req: i32,
+) -> i32 {
     let mut st = lock();
     let rc = st.slot(slot).global_send_rc;
-    st.log(format!("global_send slot={} {} ack={} addr={} -> {}", slot, buf_preview(buf, buflen), ack_req, addr_text(address), rc));
+    st.log(format!(
+        "global_send slot={} {} ack={} addr={} -> {}",
+        slot,
+        buf_preview(buf, buflen),
+        ack_req,
+        addr_text(address),
+        rc
+    ));
     rc
 }
 
 /// Global `Receive_Packet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_global_receive_packet(slot: i32, buf: *mut c_void, buflen: i32, address: *mut c_void) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_global_receive_packet(
+    slot: i32,
+    buf: *mut c_void,
+    buflen: i32,
+    address: *mut c_void,
+) -> i32 {
     let mut st = lock();
     let rc = st.slot(slot).global_receive_rc;
-    st.log(format!("global_receive slot={} {} addr={} -> {}", slot, buf_preview(buf, buflen), addr_text(address), rc));
+    st.log(format!(
+        "global_receive slot={} {} addr={} -> {}",
+        slot,
+        buf_preview(buf, buflen),
+        addr_text(address),
+        rc
+    ));
     rc
 }
 
 /// Global `Get_Packet`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_global_get_packet(slot: i32, buf: *mut c_void, buflen: *mut i32, address: *mut c_void, product_id: *mut u16) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_global_get_packet(
+    slot: i32,
+    buf: *mut c_void,
+    buflen: *mut i32,
+    address: *mut c_void,
+    product_id: *mut u16,
+) -> i32 {
     let mut st = lock();
     let (rc, data, mut addr, prod) = {
         let s = st.slot(slot);
-        (s.global_get_rc, s.global_get_data.clone(), s.global_get_addr, s.global_get_product)
+        (
+            s.global_get_rc,
+            s.global_get_data.clone(),
+            s.global_get_addr,
+            s.global_get_product,
+        )
     };
     if rc != 0 {
         if !buf.is_null() {
@@ -398,27 +523,49 @@ pub unsafe extern "C" fn cnc_ipxmgr_global_get_packet(slot: i32, buf: *mut c_voi
         if !address.is_null() {
             let mut a = generated::IPXAddressClass::default();
             generated::IPXAddressClass::construct_0(&mut a);
-            generated::IPXAddressClass::Set_Address_2(&mut a, addr.as_mut_ptr(), addr[4..].as_ptr() as *mut u8);
-            unsafe { *(address as *mut generated::IPXAddressClass) = a; }
+            generated::IPXAddressClass::Set_Address_2(
+                &mut a,
+                addr.as_mut_ptr(),
+                addr[4..].as_ptr() as *mut u8,
+            );
+            unsafe {
+                *(address as *mut generated::IPXAddressClass) = a;
+            }
         }
         if !product_id.is_null() {
             unsafe { *product_id = prod };
         }
     }
-    st.log(format!("global_get slot={} -> {} datalen={} product={:#06x}", slot, rc, data.len(), prod));
+    st.log(format!(
+        "global_get slot={} -> {} datalen={} product={:#06x}",
+        slot,
+        rc,
+        data.len(),
+        prod
+    ));
     rc
 }
 
 /// Global `Set_Bridge` record.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_global_set_bridge_record(slot: i32, bridge: *mut u8) {
-    let net = if bridge.is_null() { [0u8; 4] } else { unsafe { *(bridge as *const [u8; 4]) } };
+    let net = if bridge.is_null() {
+        [0u8; 4]
+    } else {
+        unsafe { *(bridge as *const [u8; 4]) }
+    };
     lock().log(format!("set_bridge slot={} net={}", slot, hex_bytes(&net)));
 }
 
 /// `IPXConnClass::Configure` record.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_conn_configure_record(socket: u16, conn_num: i32, handler: i32, packetlen: i32, ptrmask: i32) {
+pub extern "C" fn cnc_ipxmgr_conn_configure_record(
+    socket: u16,
+    conn_num: i32,
+    handler: i32,
+    packetlen: i32,
+    ptrmask: i32,
+) {
     lock().log(format!(
         "configure socket={:#06x} conn_num={} handler={} packetlen={} mask={}",
         socket, conn_num, handler, packetlen, ptrmask
@@ -487,17 +634,32 @@ pub extern "C" fn cnc_ipxmgr_queue_reset_response_time(slot: i32) {
 
 /// Queue `Configure_Debug`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_queue_configure_debug(slot: i32, type_offset: i32, type_size: i32, first_name: *const c_char, namestart: i32, namecount: i32) {
+pub unsafe extern "C" fn cnc_ipxmgr_queue_configure_debug(
+    slot: i32,
+    type_offset: i32,
+    type_size: i32,
+    first_name: *const c_char,
+    namestart: i32,
+    namecount: i32,
+) {
     lock().log(format!(
         "queue_configure_debug slot={} off={} size={} name0={} start={} count={}",
-        slot, type_offset, type_size, cstr_text(first_name), namestart, namecount
+        slot,
+        type_offset,
+        type_size,
+        cstr_text(first_name),
+        namestart,
+        namecount
     ));
 }
 
 /// Queue `Mono_Debug_Print`.
 #[no_mangle]
 pub extern "C" fn cnc_ipxmgr_queue_mono_debug_print(slot: i32, refresh: i32) {
-    lock().log(format!("queue_mono_debug_print slot={} refresh={}", slot, refresh));
+    lock().log(format!(
+        "queue_mono_debug_print slot={} refresh={}",
+        slot, refresh
+    ));
 }
 
 /// Queue `UnQueue_Send`.
@@ -513,7 +675,11 @@ pub extern "C" fn cnc_ipxmgr_queue_get_send(slot: i32, index: i32) -> *mut c_voi
     let script = st.slot(slot).get_sends.get(&index).cloned();
     let entry = match script {
         Some(s) if s.present => {
-            if let Some(p) = st.send_entries.get(&(slot, index)).map(|v| *v as *mut SendQueueType) {
+            if let Some(p) = st
+                .send_entries
+                .get(&(slot, index))
+                .map(|v| *v as *mut SendQueueType)
+            {
                 p
             } else {
                 let mut buf = s.buffer.clone();
@@ -543,7 +709,12 @@ pub extern "C" fn cnc_ipxmgr_queue_get_send(slot: i32, index: i32) -> *mut c_voi
         }
         _ => std::ptr::null_mut(),
     };
-    st.log(format!("queue_get_send slot={} idx={} -> {}", slot, index, if entry.is_null() { "null" } else { "entry" }));
+    st.log(format!(
+        "queue_get_send slot={} idx={} -> {}",
+        slot,
+        index,
+        if entry.is_null() { "null" } else { "entry" }
+    ));
     entry as *mut c_void
 }
 
@@ -563,7 +734,11 @@ pub unsafe extern "C" fn cnc_ipxmgr_winsock_read(buf: *mut c_void, len: i32) -> 
             if !buf.is_null() && n > 0 {
                 std::ptr::copy_nonoverlapping(pkt.as_ptr(), buf as *mut u8, n);
             }
-            st.log(format!("winsock_read -> {} data={}", n, hex_bytes(&pkt[..n.min(16)])));
+            st.log(format!(
+                "winsock_read -> {} data={}",
+                n,
+                hex_bytes(&pkt[..n.min(16)])
+            ));
             n as i32
         }
         None => {
@@ -609,7 +784,11 @@ fn new_address(net: &[u8; 4], node: &[u8; 6]) -> *mut generated::IPXAddressClass
     let p = Box::leak(boxed) as *mut generated::IPXAddressClass;
     unsafe {
         generated::IPXAddressClass::construct_0(p);
-        generated::IPXAddressClass::Set_Address_2(p, net.as_ptr() as *mut u8, node.as_ptr() as *mut u8);
+        generated::IPXAddressClass::Set_Address_2(
+            p,
+            net.as_ptr() as *mut u8,
+            node.as_ptr() as *mut u8,
+        );
     }
     p
 }
@@ -626,12 +805,24 @@ fn read_address(p: *const generated::IPXAddressClass, net_out: *mut u8, node_out
 /// Allocate and construct an `IPXManagerClass`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_create(
-    glb_maxlen: i32, pvt_maxlen: i32, glb_num_packets: i32,
-    pvt_num_packets: i32, socket: u16, product_id: u16,
+    glb_maxlen: i32,
+    pvt_maxlen: i32,
+    glb_num_packets: i32,
+    pvt_num_packets: i32,
+    socket: u16,
+    product_id: u16,
 ) -> *mut c_void {
     let boxed: Box<generated::IPXManagerClass> = Box::new(std::mem::zeroed());
     let p = Box::leak(boxed) as *mut generated::IPXManagerClass;
-    generated::IPXManagerClass::construct(p, glb_maxlen, pvt_maxlen, glb_num_packets, pvt_num_packets, socket, product_id);
+    generated::IPXManagerClass::construct(
+        p,
+        glb_maxlen,
+        pvt_maxlen,
+        glb_num_packets,
+        pvt_num_packets,
+        socket,
+        product_id,
+    );
     p as *mut c_void
 }
 
@@ -660,13 +851,24 @@ pub unsafe extern "C" fn cnc_ipxmgr_is_ipx(handle: *mut c_void) -> i32 {
 
 /// `IPXManagerClass::Set_Timing`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_set_timing(handle: *mut c_void, retrydelta: u64, maxretries: u64, timeout: u64) {
+pub unsafe extern "C" fn cnc_ipxmgr_set_timing(
+    handle: *mut c_void,
+    retrydelta: u64,
+    maxretries: u64,
+    timeout: u64,
+) {
     generated::IPXManagerClass::Set_Timing(handle as *mut _, retrydelta, maxretries, timeout);
 }
 
 /// `IPXManagerClass::Create_Connection` from raw address bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_create_connection(handle: *mut c_void, id: i32, name: *mut c_char, net: *const u8, node: *const u8) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_create_connection(
+    handle: *mut c_void,
+    id: i32,
+    name: *mut c_char,
+    net: *const u8,
+    node: *const u8,
+) -> i32 {
     let mut net_a = [0u8; 4];
     let mut node_a = [0u8; 6];
     if !net.is_null() {
@@ -699,7 +901,12 @@ pub unsafe extern "C" fn cnc_ipxmgr_connection_id(handle: *mut c_void, index: i3
 
 /// `IPXManagerClass::Connection_Name`: copies the name out, returns found.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_connection_name(handle: *mut c_void, id: i32, out: *mut c_char, capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_connection_name(
+    handle: *mut c_void,
+    id: i32,
+    out: *mut c_char,
+    capacity: i32,
+) -> i32 {
     let p = generated::IPXManagerClass::Connection_Name(handle as *mut _, id);
     if p.is_null() {
         return 0;
@@ -718,7 +925,12 @@ pub unsafe extern "C" fn cnc_ipxmgr_connection_name(handle: *mut c_void, id: i32
 
 /// `IPXManagerClass::Connection_Address`: copies net/node out, returns found.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_connection_address(handle: *mut c_void, id: i32, net_out: *mut u8, node_out: *mut u8) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_connection_address(
+    handle: *mut c_void,
+    id: i32,
+    net_out: *mut u8,
+    node_out: *mut u8,
+) -> i32 {
     let p = generated::IPXManagerClass::Connection_Address(handle as *mut _, id);
     if p.is_null() {
         return 0;
@@ -735,13 +947,25 @@ pub unsafe extern "C" fn cnc_ipxmgr_connection_index(handle: *mut c_void, id: i3
 
 /// `IPXManagerClass::Set_Connection_Parms`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_set_connection_parms(handle: *mut c_void, index: i32, id: i32, name: *mut c_char) {
+pub unsafe extern "C" fn cnc_ipxmgr_set_connection_parms(
+    handle: *mut c_void,
+    index: i32,
+    id: i32,
+    name: *mut c_char,
+) {
     generated::IPXManagerClass::Set_Connection_Parms(handle as *mut _, index, id, name);
 }
 
 /// `IPXManagerClass::Send_Global_Message` (net/node NULL = broadcast).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_send_global_message(handle: *mut c_void, buf: *mut c_void, buflen: i32, ack_req: i32, net: *const u8, node: *const u8) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_send_global_message(
+    handle: *mut c_void,
+    buf: *mut c_void,
+    buflen: i32,
+    ack_req: i32,
+    net: *const u8,
+    node: *const u8,
+) -> i32 {
     let addr = if net.is_null() {
         std::ptr::null_mut()
     } else {
@@ -758,11 +982,24 @@ pub unsafe extern "C" fn cnc_ipxmgr_send_global_message(handle: *mut c_void, buf
 
 /// `IPXManagerClass::Get_Global_Message`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_get_global_message(handle: *mut c_void, buf: *mut c_void, buflen: *mut i32, net_out: *mut u8, node_out: *mut u8, product_out: *mut u16) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_get_global_message(
+    handle: *mut c_void,
+    buf: *mut c_void,
+    buflen: *mut i32,
+    net_out: *mut u8,
+    node_out: *mut u8,
+    product_out: *mut u16,
+) -> i32 {
     let addr_box: Box<generated::IPXAddressClass> = Box::new(generated::IPXAddressClass::default());
     let addr = Box::leak(addr_box) as *mut generated::IPXAddressClass;
     generated::IPXAddressClass::construct_0(addr);
-    let rc = generated::IPXManagerClass::Get_Global_Message(handle as *mut _, buf, buflen, addr, product_out);
+    let rc = generated::IPXManagerClass::Get_Global_Message(
+        handle as *mut _,
+        buf,
+        buflen,
+        addr,
+        product_out,
+    );
     if rc != 0 {
         read_address(addr, net_out, node_out);
     }
@@ -771,13 +1008,30 @@ pub unsafe extern "C" fn cnc_ipxmgr_get_global_message(handle: *mut c_void, buf:
 
 /// `IPXManagerClass::Send_Private_Message`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_send_private_message(handle: *mut c_void, buf: *mut c_void, buflen: i32, ack_req: i32, conn_id: i32) -> i32 {
-    generated::IPXManagerClass::Send_Private_Message(handle as *mut _, buf, buflen, ack_req, conn_id)
+pub unsafe extern "C" fn cnc_ipxmgr_send_private_message(
+    handle: *mut c_void,
+    buf: *mut c_void,
+    buflen: i32,
+    ack_req: i32,
+    conn_id: i32,
+) -> i32 {
+    generated::IPXManagerClass::Send_Private_Message(
+        handle as *mut _,
+        buf,
+        buflen,
+        ack_req,
+        conn_id,
+    )
 }
 
 /// `IPXManagerClass::Get_Private_Message`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_get_private_message(handle: *mut c_void, buf: *mut c_void, buflen: *mut i32, conn_id_out: *mut i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_get_private_message(
+    handle: *mut c_void,
+    buf: *mut c_void,
+    buflen: *mut i32,
+    conn_id_out: *mut i32,
+) -> i32 {
     generated::IPXManagerClass::Get_Private_Message(handle as *mut _, buf, buflen, conn_id_out)
 }
 
@@ -843,7 +1097,11 @@ pub unsafe extern "C" fn cnc_ipxmgr_reset_response_time(handle: *mut c_void) {
 
 /// `IPXManagerClass::Oldest_Send`: copies the returned buffer out, returns length or -1.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_oldest_send(handle: *mut c_void, out: *mut u8, capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxmgr_oldest_send(
+    handle: *mut c_void,
+    out: *mut u8,
+    capacity: i32,
+) -> i32 {
     let p = generated::IPXManagerClass::Oldest_Send(handle as *mut _);
     if p.is_null() {
         return -1;
@@ -863,14 +1121,34 @@ pub unsafe extern "C" fn cnc_ipxmgr_set_bridge(handle: *mut c_void, net: *const 
 
 /// `IPXManagerClass::Configure_Debug` (first_name is names[0]).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_configure_debug(handle: *mut c_void, index: i32, type_offset: i32, type_size: i32, first_name: *mut c_char, namestart: i32, namecount: i32) {
+pub unsafe extern "C" fn cnc_ipxmgr_configure_debug(
+    handle: *mut c_void,
+    index: i32,
+    type_offset: i32,
+    type_size: i32,
+    first_name: *mut c_char,
+    namestart: i32,
+    namecount: i32,
+) {
     let mut names: [*mut c_char; 1] = [first_name];
-    generated::IPXManagerClass::Configure_Debug(handle as *mut _, index, type_offset, type_size, names.as_mut_ptr(), namestart, namecount);
+    generated::IPXManagerClass::Configure_Debug(
+        handle as *mut _,
+        index,
+        type_offset,
+        type_size,
+        names.as_mut_ptr(),
+        namestart,
+        namecount,
+    );
 }
 
 /// `IPXManagerClass::Mono_Debug_Print`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_mono_debug_print(handle: *mut c_void, index: i32, refresh: i32) {
+pub unsafe extern "C" fn cnc_ipxmgr_mono_debug_print(
+    handle: *mut c_void,
+    index: i32,
+    refresh: i32,
+) {
     generated::IPXManagerClass::Mono_Debug_Print(handle as *mut _, index, refresh);
 }
 
@@ -880,7 +1158,9 @@ pub unsafe extern "C" fn cnc_ipxmgr_mono_debug_print(handle: *mut c_void, index:
 
 /// `reset_state`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_reset_state() { reset_state(); }
+pub extern "C" fn cnc_ipxmgr_reset_state() {
+    reset_state();
+}
 
 /// `take_log` into a caller buffer; returns the log length.
 #[no_mangle]
@@ -900,39 +1180,69 @@ pub unsafe extern "C" fn cnc_ipxmgr_log_copy(out: *mut c_char, capacity: i32) ->
 
 /// `set_ipx_installed`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_set_ipx_installed(v: i32) { set_ipx_installed(v); }
+pub extern "C" fn cnc_ipxmgr_set_ipx_installed(v: i32) {
+    set_ipx_installed(v);
+}
 /// `set_connection_number`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_set_connection_number(v: i32) { set_connection_number(v); }
+pub extern "C" fn cnc_ipxmgr_set_connection_number(v: i32) {
+    set_connection_number(v);
+}
 /// `set_session_type`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_set_session_type(v: i32) { set_session_type(v); }
+pub extern "C" fn cnc_ipxmgr_set_session_type(v: i32) {
+    set_session_type(v);
+}
 /// `set_winsock_connected`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_set_winsock_connected(v: i32) { set_winsock_connected(v); }
+pub extern "C" fn cnc_ipxmgr_set_winsock_connected(v: i32) {
+    set_winsock_connected(v);
+}
 /// `set_special_from_wchat`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_set_special_from_wchat(v: i32) { set_special_from_wchat(v); }
+pub extern "C" fn cnc_ipxmgr_set_special_from_wchat(v: i32) {
+    set_special_from_wchat(v);
+}
 /// `set_start_listening_result`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_set_start_listening_result(v: i32) { set_start_listening_result(v); }
+pub extern "C" fn cnc_ipxmgr_set_start_listening_result(v: i32) {
+    set_start_listening_result(v);
+}
 /// `set_stop_listening_result`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_set_stop_listening_result(v: i32) { set_stop_listening_result(v); }
+pub extern "C" fn cnc_ipxmgr_set_stop_listening_result(v: i32) {
+    set_stop_listening_result(v);
+}
 /// `script_queue`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_script_queue(slot: i32, num_send: i32, max_send: i32, num_receive: i32, avg_resp: u64) {
+pub extern "C" fn cnc_ipxmgr_script_queue(
+    slot: i32,
+    num_send: i32,
+    max_send: i32,
+    num_receive: i32,
+    avg_resp: u64,
+) {
     script_queue(slot, num_send, max_send, num_receive, avg_resp);
 }
 /// `script_conn`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_script_conn(slot: i32, send_rc: i32, get_rc: i32, receive_rc: i32, service_rc: i32) {
+pub extern "C" fn cnc_ipxmgr_script_conn(
+    slot: i32,
+    send_rc: i32,
+    get_rc: i32,
+    receive_rc: i32,
+    service_rc: i32,
+) {
     script_conn(slot, send_rc, get_rc, receive_rc, service_rc);
 }
 /// `script_conn_get_data`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_script_conn_get_data(slot: i32, data: *const u8, len: i32) {
-    let slice = if data.is_null() || len <= 0 { &[][..] } else { std::slice::from_raw_parts(data, len as usize) };
+    let slice = if data.is_null() || len <= 0 {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(data, len as usize)
+    };
     script_conn_get_data(slot, slice);
 }
 /// `script_global`.
@@ -942,8 +1252,18 @@ pub extern "C" fn cnc_ipxmgr_script_global(slot: i32, send_rc: i32, receive_rc: 
 }
 /// `script_global_get`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_script_global_get(slot: i32, data: *const u8, len: i32, addr10: *const u8, product: u16) {
-    let slice = if data.is_null() || len <= 0 { &[][..] } else { std::slice::from_raw_parts(data, len as usize) };
+pub unsafe extern "C" fn cnc_ipxmgr_script_global_get(
+    slot: i32,
+    data: *const u8,
+    len: i32,
+    addr10: *const u8,
+    product: u16,
+) {
+    let slice = if data.is_null() || len <= 0 {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(data, len as usize)
+    };
     let mut a = [0u8; 10];
     if !addr10.is_null() {
         std::ptr::copy_nonoverlapping(addr10, a.as_mut_ptr(), 10);
@@ -952,13 +1272,30 @@ pub unsafe extern "C" fn cnc_ipxmgr_script_global_get(slot: i32, data: *const u8
 }
 /// `script_get_send`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxmgr_script_get_send(slot: i32, index: i32, present: i32, code: u8, is_ack: u32, first_time: u64, data: *const u8, len: i32) {
-    let slice = if data.is_null() || len <= 0 { &[][..] } else { std::slice::from_raw_parts(data, len as usize) };
+pub unsafe extern "C" fn cnc_ipxmgr_script_get_send(
+    slot: i32,
+    index: i32,
+    present: i32,
+    code: u8,
+    is_ack: u32,
+    first_time: u64,
+    data: *const u8,
+    len: i32,
+) {
+    let slice = if data.is_null() || len <= 0 {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(data, len as usize)
+    };
     script_get_send(slot, index, present != 0, code, is_ack, first_time, slice);
 }
 /// `winsock_push_packet`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_winsock_push_packet(data: *const u8, len: i32) {
-    let slice = if data.is_null() || len <= 0 { &[][..] } else { std::slice::from_raw_parts(data, len as usize) };
+    let slice = if data.is_null() || len <= 0 {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(data, len as usize)
+    };
     winsock_push_packet(slice);
 }

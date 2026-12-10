@@ -163,8 +163,7 @@ pub struct FileClassCallbacks {
     pub is_open: Option<unsafe extern "C" fn(ctx: *mut c_void) -> i32>,
     pub is_available: Option<unsafe extern "C" fn(ctx: *mut c_void, forced: i32) -> i32>,
     pub open: Option<unsafe extern "C" fn(ctx: *mut c_void, rights: i32) -> i32>,
-    pub read: Option<unsafe extern "C" fn(ctx: *mut c_void, buffer: *mut c_void,
-                                           size: i64) -> i64>,
+    pub read: Option<unsafe extern "C" fn(ctx: *mut c_void, buffer: *mut c_void, size: i64) -> i64>,
     pub close: Option<unsafe extern "C" fn(ctx: *mut c_void)>,
 }
 
@@ -297,12 +296,7 @@ pub unsafe extern "C" fn cnc_readline_read_line(
     }
     let mut end = false;
     let n = unsafe {
-        generated::Read_Line_4(
-            source as *mut (dyn GetSource + '_),
-            buffer,
-            len,
-            &mut end,
-        )
+        generated::Read_Line_4(source as *mut (dyn GetSource + '_), buffer, len, &mut end)
     };
     if !eof.is_null() {
         unsafe { *eof = i32::from(end) };

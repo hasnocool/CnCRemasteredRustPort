@@ -8,14 +8,13 @@
 // conversion, and the bump step of 20 units.
 
 use cnc_visudlg_td::{
-    cnc_visudlg_td_init, cnc_visudlg_td_process, cnc_visudlg_td_push_input,
-    cnc_visudlg_td_record, cnc_visudlg_td_record_reset, cnc_visudlg_td_set_game_type,
-    cnc_visudlg_td_set_screen, VisuDlgEvent, VisuDlgRecord, BUTTON_BRIGHTNESS,
-    BUTTON_COLOR, BUTTON_CONTRAST, BUTTON_OPTIONS, BUTTON_RESET, BUTTON_TINT, CC_GREEN,
-    CNC_RESTORE_SURFACES_KEY, KN_BUTTON, KN_DOWN, KN_LEFT, KN_RIGHT, KN_UP, OPTION_HEIGHT,
-    OPTION_WIDTH, OPTION_X, OPTION_Y, TEXT_X, TEXT_Y, TPF_6PT_GRAD, TPF_BRIGHT_COLOR,
-    TPF_NOSHADOW, TPF_RIGHT, TPF_USE_GRAD_PAL, SLIDER_HEIGHT, SLIDER_WIDTH, SLIDER_X,
-    SLIDER_Y, SLIDER_Y_SPACING, BUTTON_Y,
+    cnc_visudlg_td_init, cnc_visudlg_td_process, cnc_visudlg_td_push_input, cnc_visudlg_td_record,
+    cnc_visudlg_td_record_reset, cnc_visudlg_td_set_game_type, cnc_visudlg_td_set_screen,
+    VisuDlgEvent, VisuDlgRecord, BUTTON_BRIGHTNESS, BUTTON_COLOR, BUTTON_CONTRAST, BUTTON_OPTIONS,
+    BUTTON_RESET, BUTTON_TINT, BUTTON_Y, CC_GREEN, CNC_RESTORE_SURFACES_KEY, KN_BUTTON, KN_DOWN,
+    KN_LEFT, KN_RIGHT, KN_UP, OPTION_HEIGHT, OPTION_WIDTH, OPTION_X, OPTION_Y, SLIDER_HEIGHT,
+    SLIDER_WIDTH, SLIDER_X, SLIDER_Y, SLIDER_Y_SPACING, TEXT_X, TEXT_Y, TPF_6PT_GRAD,
+    TPF_BRIGHT_COLOR, TPF_NOSHADOW, TPF_RIGHT, TPF_USE_GRAD_PAL,
 };
 
 const KIND_LOGIC_PAGE: i32 = 1;
@@ -165,7 +164,14 @@ fn escape_paints_the_dialog_and_ends() {
     // Both text buttons are measured through the font fixture.
     let options = event(KIND_TEXT_BUTTON, 0);
     assert_eq!(
-        (options.v[0], options.v[1], options.v[2], options.v[4], options.v[5], options.v[6]),
+        (
+            options.v[0],
+            options.v[1],
+            options.v[2],
+            options.v[4],
+            options.v[5],
+            options.v[6]
+        ),
         (6, 59, 22, 141, 86, 12)
     );
     let reset = event(KIND_TEXT_BUTTON, 1);
@@ -174,23 +180,33 @@ fn escape_paints_the_dialog_and_ends() {
     // Four sliders at the shipped grid, seeded at 128 with a 20-unit thumb.
     assert_eq!(count_kind(KIND_SLIDER_CREATE), 4);
     let tint = event(KIND_SLIDER_CREATE, 3);
-    assert_eq!((tint.v[0], tint.v[1], tint.v[2], tint.v[3], tint.v[4], tint.v[5]),
-        (4, 157, 102, 70, 5, 0));
+    assert_eq!(
+        (tint.v[0], tint.v[1], tint.v[2], tint.v[3], tint.v[4], tint.v[5]),
+        (4, 157, 102, 70, 5, 0)
+    );
     let seed = event(KIND_SLIDER_VALUE, 0);
     assert_eq!((seed.v[0], seed.v[1], seed.v[2]), (1, 128, 1));
     let thumb = event(KIND_SLIDER_THUMB, 1);
     assert_eq!((thumb.v[0], thumb.v[1], thumb.v[2]), (1, 20, 5));
     let shape = event(KIND_SLIDER_SHAPE, 0);
-    assert_eq!((shape.v[0], shape.v[1], shape.v[2], shape.v[3], shape.v[4]),
-        (1, 229, 69, 151, 69));
+    assert_eq!(
+        (shape.v[0], shape.v[1], shape.v[2], shape.v[3], shape.v[4]),
+        (1, 229, 69, 151, 69)
+    );
 
     // The eight-gadget list: reset, four sliders, the dialog, the background.
     assert_eq!(count_kind(KIND_ADD_TAIL), 7);
     let first = event(KIND_ADD_TAIL, 0);
-    assert_eq!((first.v[1], first.v[2], first.v[7], first.v[8]), (5, 67, 6, 167));
+    assert_eq!(
+        (first.v[1], first.v[2], first.v[7], first.v[8]),
+        (5, 67, 6, 167)
+    );
     assert_eq!(count_kind(KIND_DRAW_VISIT), 8);
     let visit = event(KIND_DRAW_VISIT, 0);
-    assert_eq!((visit.v[0], visit.v[1], visit.v[2], visit.v[3]), (3, 6, 167, 141));
+    assert_eq!(
+        (visit.v[0], visit.v[1], visit.v[2], visit.v[3]),
+        (3, 6, 167, 141)
+    );
     let slider_visit = event(KIND_DRAW_VISIT, 2);
     assert_eq!((slider_visit.v[0], slider_visit.v[1]), (5, 1));
     let dialog_visit = event(KIND_DRAW_VISIT, 6);
@@ -198,8 +214,10 @@ fn escape_paints_the_dialog_and_ends() {
 
     // The four titles, right-justified at SLIDER_X-8, the selected one bright.
     let title = event(KIND_FANCY_TEXT, 0);
-    assert_eq!((title.v[0], title.v[1], title.v[2], title.v[3], title.v[4]),
-        (72, 149, 69, 3, 0));
+    assert_eq!(
+        (title.v[0], title.v[1], title.v[2], title.v[3], title.v[4]),
+        (72, 149, 69, 3, 0)
+    );
     assert_eq!(
         title.v[5],
         (TPF_6PT_GRAD | TPF_RIGHT | TPF_NOSHADOW | TPF_BRIGHT_COLOR) as i32
@@ -207,11 +225,17 @@ fn escape_paints_the_dialog_and_ends() {
     let tint_title = event(KIND_FANCY_TEXT, 3);
     assert_eq!(
         (tint_title.v[2], tint_title.v[5]),
-        (102, (TPF_6PT_GRAD | TPF_RIGHT | TPF_NOSHADOW | TPF_USE_GRAD_PAL) as i32)
+        (
+            102,
+            (TPF_6PT_GRAD | TPF_RIGHT | TPF_NOSHADOW | TPF_USE_GRAD_PAL) as i32
+        )
     );
 
     let box_ = event(KIND_DIALOG_BOX, 0);
-    assert_eq!((box_.v[0], box_.v[1], box_.v[2], box_.v[3]), (52, 39, 216, 122));
+    assert_eq!(
+        (box_.v[0], box_.v[1], box_.v[2], box_.v[3]),
+        (52, 39, 216, 122)
+    );
     let caption = event(KIND_CAPTION, 0);
     assert_eq!((caption.v[0], caption.v[3]), (62, 216));
 
@@ -219,7 +243,10 @@ fn escape_paints_the_dialog_and_ends() {
     assert_eq!(count_kind(KIND_HIDE_MOUSE), 2);
     assert_eq!(count_kind(KIND_SHOW_MOUSE), 2);
     assert_eq!(count_kind(KIND_OPTION), 4);
-    assert_eq!(event(KIND_OPTION, 0).v, [0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    assert_eq!(
+        event(KIND_OPTION, 0).v,
+        [0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    );
     assert_eq!(event(KIND_OPTION, 2).v[1], 128);
     assert_eq!(event(KIND_INPUT, 0).v[0], 0x101B);
     assert_eq!(count_kind(KIND_CAPTION), 1);
@@ -244,7 +271,15 @@ fn left_and_right_bump_the_brightness_by_the_thumb() {
 fn the_reset_button_restores_every_setting_to_128() {
     let _serial = serial();
     run(
-        &[KN_LEFT, KN_DOWN, KN_DOWN, KN_DOWN, KN_DOWN, 5 | KN_BUTTON, 0x101B],
+        &[
+            KN_LEFT,
+            KN_DOWN,
+            KN_DOWN,
+            KN_DOWN,
+            KN_DOWN,
+            5 | KN_BUTTON,
+            0x101B,
+        ],
         0,
         320,
         200,
@@ -254,8 +289,16 @@ fn the_reset_button_restores_every_setting_to_128() {
     assert_eq!(event(KIND_SLIDER_VALUE, 4).v[1], 108);
     let values: Vec<i32> = (5..9).map(|i| event(KIND_SLIDER_VALUE, i).v[1]).collect();
     assert_eq!(values, vec![128, 128, 128, 128]);
-    assert_eq!(event(KIND_SLIDER_VALUE, 5).v[2], 1, "brightness changed back");
-    assert_eq!(event(KIND_SLIDER_VALUE, 6).v[2], 0, "contrast was already 128");
+    assert_eq!(
+        event(KIND_SLIDER_VALUE, 5).v[2],
+        1,
+        "brightness changed back"
+    );
+    assert_eq!(
+        event(KIND_SLIDER_VALUE, 6).v[2],
+        0,
+        "contrast was already 128"
+    );
 
     // The store writes the four 128 settings.
     let ops: Vec<i32> = (5..9).map(|i| event(KIND_OPTION, i).v[0]).collect();
@@ -313,7 +356,11 @@ fn a_surface_restore_repaints_the_dialog() {
     assert_eq!(count_kind(KIND_DIALOG_BOX), 2);
     assert_eq!(count_kind(KIND_DRAW_ALL), 2);
     assert_eq!(count_kind(KIND_CAPTION), 2);
-    assert_eq!(event(KIND_INPUT, 0).v[0], 0x1234, "the sentinel is consumed");
+    assert_eq!(
+        event(KIND_INPUT, 0).v[0],
+        0x1234,
+        "the sentinel is consumed"
+    );
     assert_eq!(event(KIND_INPUT, 1).v[0], 0x101B);
 }
 
@@ -345,9 +392,15 @@ fn the_640x400_dialog_builds_the_doubled_grid() {
     let reset = event(KIND_TEXT_BUTTON, 1);
     assert_eq!(reset.v[5], 80);
     let tint = event(KIND_SLIDER_CREATE, 3);
-    assert_eq!((tint.v[1], tint.v[2], tint.v[3], tint.v[4]), (314, 204, 140, 10));
+    assert_eq!(
+        (tint.v[1], tint.v[2], tint.v[3], tint.v[4]),
+        (314, 204, 140, 10)
+    );
     let box_ = event(KIND_DIALOG_BOX, 0);
-    assert_eq!((box_.v[0], box_.v[1], box_.v[2], box_.v[3]), (104, 78, 432, 244));
+    assert_eq!(
+        (box_.v[0], box_.v[1], box_.v[2], box_.v[3]),
+        (104, 78, 432, 244)
+    );
     // The button x follows the doubled dialog width: 104 + (432-86-30).
     let visit = event(KIND_DRAW_VISIT, 0);
     assert_eq!(visit.v[2], 420);

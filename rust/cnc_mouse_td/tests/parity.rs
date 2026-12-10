@@ -10,8 +10,8 @@
 use cnc_mouse_td::{
     base_record, display_record, mouse_control, mouse_shapes, reset_base_record,
     reset_display_record, set_file_available, set_load_null, set_mix_null, set_ticks,
-    test_reset_statics, Mouse, MouseControlEntry, MOUSE_AREA_GUARD, MOUSE_CAN_SELECT,
-    MOUSE_COUNT, MOUSE_DEPLOY, MOUSE_ENTER, MOUSE_NORMAL,
+    test_reset_statics, Mouse, MouseControlEntry, MOUSE_AREA_GUARD, MOUSE_CAN_SELECT, MOUSE_COUNT,
+    MOUSE_DEPLOY, MOUSE_ENTER, MOUSE_NORMAL,
 };
 
 /// The statics are process-global, so every test holds this for its whole body.
@@ -71,7 +71,10 @@ fn the_constructor_starts_at_the_normal_pointer() {
     assert_eq!(mouse.normal_shape(), MOUSE_NORMAL);
     assert_eq!(mouse.frame(), 0);
     assert!(!mouse.is_small());
-    assert!(mouse_shapes().is_null(), "nothing loads MOUSE.SHP in the constructor");
+    assert!(
+        mouse_shapes().is_null(),
+        "nothing loads MOUSE.SHP in the constructor"
+    );
 }
 
 #[test]
@@ -85,7 +88,10 @@ fn the_first_override_always_succeeds_and_arms_the_timer() {
     let record = display_record();
     assert_eq!(record.CursorCalls, 1);
     assert_eq!((record.CursorX[0], record.CursorY[0]), (15, 12));
-    assert_eq!(record.ExtractShape[0], 119, "StartFrame + Frame/4 with Frame 0");
+    assert_eq!(
+        record.ExtractShape[0], 119,
+        "StartFrame + Frame/4 with Frame 0"
+    );
     assert_eq!(record.ExtractNull[0], 1, "the shapes pointer is still null");
     assert_eq!(mouse.current_shape(), MOUSE_ENTER);
     assert_eq!(mouse.frame(), 0);
@@ -131,7 +137,10 @@ fn one_time_falls_back_to_the_mix_file() {
     assert_eq!(record.MixCalls, 1);
     assert_eq!(&record.MixName, b"MOUSE.SHP\0\0\0\0\0\0\0");
     assert_eq!(record.MixNull, 0);
-    assert!(!mouse_shapes().is_null(), "the mix lookup supplied the shapes");
+    assert!(
+        !mouse_shapes().is_null(),
+        "the mix lookup supplied the shapes"
+    );
 }
 
 #[test]
@@ -203,7 +212,11 @@ fn set_default_and_revert_track_the_normal_shape() {
     assert_eq!(mouse.normal_shape(), MOUSE_ENTER);
 
     mouse.revert_mouse_shape();
-    assert_eq!(mouse.current_shape(), MOUSE_ENTER, "revert uses NormalMouseShape");
+    assert_eq!(
+        mouse.current_shape(),
+        MOUSE_ENTER,
+        "revert uses NormalMouseShape"
+    );
 
     let record = display_record();
     assert_eq!(record.CursorCalls, 3);
@@ -220,7 +233,11 @@ fn override_forces_small_off_when_the_entry_has_no_small_frame() {
     let mut mouse = Mouse::new();
     assert!(mouse.override_mouse_shape(MOUSE_DEPLOY, true));
     assert!(!mouse.is_small(), "MOUSE_DEPLOY has SmallFrame -1");
-    assert_eq!(display_record().ExtractShape[0], 53, "the start frame, not a small one");
+    assert_eq!(
+        display_record().ExtractShape[0],
+        53,
+        "the start frame, not a small one"
+    );
 }
 
 #[test]
@@ -277,7 +294,11 @@ fn mouse_small_without_a_small_frame_uses_the_normal_entry() {
     let record = display_record();
     assert_eq!(record.CursorCalls, 1);
     assert_eq!(record.ExtractShape[0], 0, "MOUSE_NORMAL's start frame");
-    assert_eq!((record.CursorX[0], record.CursorY[0]), (0, 0), "MOUSE_NORMAL's hotspot");
+    assert_eq!(
+        (record.CursorX[0], record.CursorY[0]),
+        (0, 0),
+        "MOUSE_NORMAL's hotspot"
+    );
     assert!(mouse.is_small());
 }
 
@@ -300,7 +321,10 @@ fn ai_advances_the_frame_by_start_frame_plus_frame() {
         assert_eq!(mouse.ai(0x42, 5, 6), 0x42, "AI forwards the key unchanged");
         assert_eq!(mouse.frame(), *frame);
         let record = display_record();
-        assert_eq!(record.ExtractShape[step], *shape, "StartFrame + Frame, not Frame/4");
+        assert_eq!(
+            record.ExtractShape[step], *shape,
+            "StartFrame + Frame, not Frame/4"
+        );
         assert_eq!((record.CursorX[step], record.CursorY[step]), (15, 12));
     }
 
@@ -327,7 +351,10 @@ fn ai_skips_the_pointer_when_small_has_no_small_frame() {
     assert_eq!(mouse.ai(1, 2, 3), 1);
     assert_eq!(mouse.frame(), 1, "the frame still advances");
     let record = display_record();
-    assert_eq!(record.ExtractCalls, 0, "no small frame, so no shape was fetched");
+    assert_eq!(
+        record.ExtractCalls, 0,
+        "no small frame, so no shape was fetched"
+    );
     assert_eq!(record.CursorCalls, 0);
     assert_eq!(base_record().AICalls, 1);
 }

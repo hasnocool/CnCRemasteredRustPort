@@ -32,7 +32,12 @@
 //! `Warheads` is the shipped `CONST.CPP:111` table; the overlay table is
 //! rules input and starts with no wall configured.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -67,12 +72,7 @@ pub fn warhead(index: i32) -> WarheadTypeClass {
 }
 
 /// `Modify_Damage(damage, warhead, armor, distance)`.
-pub fn modify_damage(
-    damage: i32,
-    warhead: WarheadType,
-    armor: ArmorType,
-    distance: i32,
-) -> i32 {
+pub fn modify_damage(damage: i32, warhead: WarheadType, armor: ArmorType, distance: i32) -> i32 {
     unsafe { generated::Modify_Damage_14(damage, warhead, armor, distance) }
 }
 
@@ -209,7 +209,12 @@ pub unsafe extern "C" fn cnc_combat_td_explosion_damage(
     source: *mut ObjectClass,
     warhead: i32,
 ) {
-    explosion_damage(coord, strength, source as *mut TechnoClass, warhead as WarheadType);
+    explosion_damage(
+        coord,
+        strength,
+        source as *mut TechnoClass,
+        warhead as WarheadType,
+    );
 }
 
 #[no_mangle]

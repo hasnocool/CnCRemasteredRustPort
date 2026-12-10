@@ -21,8 +21,8 @@
 #![allow(static_mut_refs)]
 
 pub use cnc_support::libcshim;
-use std::ffi::c_void;
 pub use cnc_support::postfix;
+use std::ffi::c_void;
 
 extern "C" {
     fn malloc(size: usize) -> *mut c_void;
@@ -305,7 +305,11 @@ pub unsafe extern "C" fn cnc_iomap_reset_global() {
     *LastTheater_get_mut() = THEATER_NONE;
     (*Scen_get_mut()).Theater = THEATER_NONE;
     for o in OBJECT_TABLE.iter_mut() {
-        *o = ObjectClass { IsActive: false, TargetValue: 0, Id: 0 };
+        *o = ObjectClass {
+            IsActive: false,
+            TargetValue: 0,
+            Id: 0,
+        };
     }
     CURSOR_BUF = [0; 256];
     cnc_iomap_stub_reset();
@@ -324,11 +328,19 @@ pub unsafe extern "C" fn cnc_iomap_init_cells() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_mouse_load(file: *mut Straw) -> i32 {
-    if MouseClass::Load(map_global(), file) { 1 } else { 0 }
+    if MouseClass::Load(map_global(), file) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_mouse_save(file: *mut Pipe) -> i32 {
-    if MouseClass::Save(map_global() as *const MouseClass, file) { 1 } else { 0 }
+    if MouseClass::Save(map_global() as *const MouseClass, file) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_display_code_pointers() {
@@ -359,7 +371,11 @@ pub unsafe extern "C" fn cnc_iomap_cell_decode_pointers(cell: i16) {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_cell_should_save(cell: i16) -> i32 {
     let c = MapClass::operator_index_4(map_as_map() as *const MapClass, cell as i32);
-    if CellClass::Should_Save(c) { 1 } else { 0 }
+    if CellClass::Should_Save(c) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_set_scen_theater(value: i32) {
@@ -449,7 +465,11 @@ pub unsafe extern "C" fn cnc_iomap_cell_set(cell: i16, field: i32, value: i64) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_iomap_cell_set_overlapper(cell: i16, index: i32, obj: *mut ObjectClass) {
+pub unsafe extern "C" fn cnc_iomap_cell_set_overlapper(
+    cell: i16,
+    index: i32,
+    obj: *mut ObjectClass,
+) {
     let c = MapClass::operator_index_3(map_as_map(), cell as i32);
     if index >= 0 && index < 6 {
         (*c).Overlapper[index as usize] = obj;
@@ -535,7 +555,11 @@ pub unsafe extern "C" fn cnc_iomap_pipe_len(pipe: *mut Pipe) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_pipe_bytes(pipe: *mut Pipe, out: *mut u8, len: i32) -> i32 {
-    let n = if len < (*pipe).Length { len } else { (*pipe).Length };
+    let n = if len < (*pipe).Length {
+        len
+    } else {
+        (*pipe).Length
+    };
     std::ptr::copy_nonoverlapping((*pipe).Buffer.as_ptr(), out, n as usize);
     n
 }
@@ -573,10 +597,18 @@ pub unsafe extern "C" fn cnc_iomap_cursor_size_to_save() {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_cell_load(cell: i16, file: *mut Straw) -> i32 {
     let c = MapClass::operator_index_3(map_as_map(), cell as i32);
-    if CellClass::Load(c, file) { 1 } else { 0 }
+    if CellClass::Load(c, file) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_cell_save(cell: i16, file: *mut Pipe) -> i32 {
     let c = MapClass::operator_index_4(map_as_map() as *const MapClass, cell as i32);
-    if CellClass::Save(c, file) { 1 } else { 0 }
+    if CellClass::Save(c, file) {
+        1
+    } else {
+        0
+    }
 }

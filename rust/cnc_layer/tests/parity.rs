@@ -65,8 +65,7 @@ fn sort_is_one_bubble_pass_not_a_full_sort() {
     );
 
     let mut layer = Layer::new();
-    let objects: Vec<LayerObject> =
-        [10, 30, 20].iter().map(|v| LayerObject::new(*v)).collect();
+    let objects: Vec<LayerObject> = [10, 30, 20].iter().map(|v| LayerObject::new(*v)).collect();
     for object in &objects {
         assert!(layer.submit(object, false));
     }
@@ -218,7 +217,11 @@ fn init_clears_the_vector_back_to_empty() {
 #[test]
 fn the_growth_step_setter_returns_its_new_value() {
     let mut layer = Layer::new();
-    assert_eq!(layer.set_growth_step(4), 4, "VECTOR.H:162 returns the assignment");
+    assert_eq!(
+        layer.set_growth_step(4),
+        4,
+        "VECTOR.H:162 returns the assignment"
+    );
     assert_eq!(layer.growth_step(), 4);
     assert_eq!(layer.set_growth_step(10), 10);
 }

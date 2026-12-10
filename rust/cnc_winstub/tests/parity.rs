@@ -112,7 +112,10 @@ fn set_palette_copies_interp_table() {
         cnc_winstub_set_palette(pal.as_mut_ptr(), 0, 0);
         assert_eq!(cnc_winstub_get_palette_counter(), 6);
         let mut table = vec![0u8; 65536];
-        assert_eq!(cnc_winstub_interp_table_copy(table.as_mut_ptr(), 65536), 65536);
+        assert_eq!(
+            cnc_winstub_interp_table_copy(table.as_mut_ptr(), 65536),
+            65536
+        );
         assert_eq!(table, src);
         cnc_winstub_set_palettes_read(0);
     }
@@ -126,9 +129,10 @@ fn globals_and_noop_stubs() {
     assert_eq!(cell(&s, 0), 0x400 + 50); // CCFocusMessage = WM_USER+50
     assert_eq!(cell(&s, 1), -1); // DebugFile = INVALID_HANDLE_VALUE
     assert_eq!(cell(&s, 2), 1); // DebugColour
-    // ColourLookup (9 entries, RGB bytes as shipped).
+                                // ColourLookup (9 entries, RGB bytes as shipped).
     let expect: [i64; 27] = [
-        0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 0, 63, 63, 0, 63, 63, 63, 0, 0, 63, 63, 32, 32, 32, 63, 63, 63,
+        0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 0, 63, 63, 0, 63, 63, 63, 0, 0, 63, 63, 32, 32, 32, 63, 63,
+        63,
     ];
     assert_eq!(&s[7..34], &expect[..]);
 
@@ -146,7 +150,12 @@ fn globals_and_noop_stubs() {
         cnc_winstub_output(1, 2);
         cnc_winstub_check_for_focus_loss();
         cnc_winstub_wwdebug_string(b"hi\0".as_ptr() as *mut i8);
-        cnc_winstub_window_dialog_box(std::ptr::null_mut(), b"x\0".as_ptr() as *const i8, std::ptr::null_mut(), 0);
+        cnc_winstub_window_dialog_box(
+            std::ptr::null_mut(),
+            b"x\0".as_ptr() as *const i8,
+            std::ptr::null_mut(),
+            0,
+        );
         cnc_winstub_colour_debug(3);
     }
     assert_eq!(snap(), before);
@@ -187,13 +196,28 @@ fn memory_error_handler_sequence() {
         cnc_winstub_msgbox_copy_a(a.as_mut_ptr(), 128);
         cnc_winstub_msgbox_copy_b(b.as_mut_ptr(), 128);
     }
-    let sa = unsafe { std::ffi::CStr::from_ptr(a.as_ptr()) }.to_str().unwrap().to_owned();
-    let sb = unsafe { std::ffi::CStr::from_ptr(b.as_ptr()) }.to_str().unwrap().to_owned();
+    let sa = unsafe { std::ffi::CStr::from_ptr(a.as_ptr()) }
+        .to_str()
+        .unwrap()
+        .to_owned();
+    let sb = unsafe { std::ffi::CStr::from_ptr(b.as_ptr()) }
+        .to_str()
+        .unwrap()
+        .to_owned();
     assert_eq!(sa, "Error - out of memory.");
     assert_eq!(sb, "Abort");
 }
 
-fn pcx_header(id: u8, version: u8, pixelsize: u8, x: i16, y: i16, w: i16, h: i16, bpl: i16) -> Vec<u8> {
+fn pcx_header(
+    id: u8,
+    version: u8,
+    pixelsize: u8,
+    x: i16,
+    y: i16,
+    w: i16,
+    h: i16,
+    bpl: i16,
+) -> Vec<u8> {
     let hdr = PCX_HEADER {
         id: id as i8,
         version: version as i8,
@@ -215,11 +239,7 @@ fn pcx_header(id: u8, version: u8, pixelsize: u8, x: i16, y: i16, w: i16, h: i16
     let size = std::mem::size_of::<PCX_HEADER>();
     let mut v = vec![0u8; size];
     unsafe {
-        std::ptr::copy_nonoverlapping(
-            &hdr as *const PCX_HEADER as *const u8,
-            v.as_mut_ptr(),
-            size,
-        );
+        std::ptr::copy_nonoverlapping(&hdr as *const PCX_HEADER as *const u8, v.as_mut_ptr(), size);
     }
     v
 }
@@ -229,7 +249,9 @@ fn pcx_equal_width_rle_and_palette() {
     let _g = LOCK.lock().unwrap();
     let mut data = pcx_header(10, 5, 8, 0, 0, 3, 1, 4);
     // 8 pixels: AA BB | CC CC CC DD EE FF (RLE + literal runs via RLE)
-    data.extend_from_slice(&[0xC1, 0xAA, 0xC1, 0xBB, 0xC3, 0xCC, 0xC1, 0xDD, 0xC1, 0xEE, 0xC1, 0xFF]);
+    data.extend_from_slice(&[
+        0xC1, 0xAA, 0xC1, 0xBB, 0xC3, 0xCC, 0xC1, 0xDD, 0xC1, 0xEE, 0xC1, 0xFF,
+    ]);
     // Palette at end: 768 bytes, values (i%32)*4 -> after >>2: i%32.
     let pal_start = data.len();
     for i in 0..768 {
@@ -281,7 +303,10 @@ fn pcx_unequal_width_and_buff_branch() {
     };
     assert!(!pic.is_null());
     let buf = unsafe { cnc_winstub_pic_buffer(pic) };
-    assert_eq!(unsafe { std::slice::from_raw_parts(buf, 8) }, [0x11, 0x12, 0x13, 0x14, 0x21, 0x22, 0x23, 0x24]);
+    assert_eq!(
+        unsafe { std::slice::from_raw_parts(buf, 8) },
+        [0x11, 0x12, 0x13, 0x14, 0x21, 0x22, 0x23, 0x24]
+    );
     unsafe { cnc_winstub_pic_destroy(pic) };
 
     // Buff branch: caller buffer + Size caps height at Size/width - 1.
@@ -316,13 +341,23 @@ fn pcx_validation_and_load_title_screen() {
     bad.extend_from_slice(&[0xC8, 0x55]);
     register_file("parity_bad.pcx", bad);
     let pic = unsafe {
-        cnc_winstub_read_pcx_file(b"parity_bad.pcx\0".as_ptr() as *mut i8, std::ptr::null_mut(), std::ptr::null_mut(), 0)
+        cnc_winstub_read_pcx_file(
+            b"parity_bad.pcx\0".as_ptr() as *mut i8,
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            0,
+        )
     };
     assert!(pic.is_null());
 
     // Missing file -> NULL.
     let pic = unsafe {
-        cnc_winstub_read_pcx_file(b"parity_missing.pcx\0".as_ptr() as *mut i8, std::ptr::null_mut(), std::ptr::null_mut(), 0)
+        cnc_winstub_read_pcx_file(
+            b"parity_missing.pcx\0".as_ptr() as *mut i8,
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            0,
+        )
     };
     assert!(pic.is_null());
 
@@ -331,7 +366,12 @@ fn pcx_validation_and_load_title_screen() {
     data.extend_from_slice(&[0xC2, 0x77]);
     register_file("parity_and.pcx", data);
     let pic = unsafe {
-        cnc_winstub_read_pcx_file(b"parity_and.pcx\0".as_ptr() as *mut i8, std::ptr::null_mut(), std::ptr::null_mut(), 0)
+        cnc_winstub_read_pcx_file(
+            b"parity_and.pcx\0".as_ptr() as *mut i8,
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            0,
+        )
     };
     assert!(!pic.is_null());
     unsafe { cnc_winstub_pic_destroy(pic) };

@@ -12,9 +12,7 @@
 //! rather than a long positive one; and `Rotation_Adjust` reports a *redraw*, not
 //! a rotation, so a step that stays inside the same 32-valued facing reports false.
 
-use cnc_facing::{
-    dir_to_32, Facing, DIR_E, DIR_N, DIR_NE, DIR_NW, DIR_SE, DIR_S, DIR_SW, DIR_W,
-};
+use cnc_facing::{dir_to_32, Facing, DIR_E, DIR_N, DIR_NE, DIR_NW, DIR_S, DIR_SE, DIR_SW, DIR_W};
 
 /// Both facings start at north, and nothing is rotating.
 #[test]
@@ -62,16 +60,19 @@ fn the_difference_is_a_signed_char_over_a_wrapping_type() {
     // East to west the long way round is +96 (east -> north-west via south), and
     // the short way is -32... but the type wraps at 256, so the subtraction is
     // taken modulo 256 and then read as signed.
-    f.set_current(DIR_W);          // 6 << 5 == 192
-    f.set_desired(DIR_E);          // 2 << 5 == 64
-    // 64 - 192 == -128, which is exactly what a signed char holds.
-    assert_eq!(f.difference(), -128,
-               "the subtraction wraps and is then read as a signed char");
-    f.set_desired(DIR_NW);         // 7 << 5 == 224
-    // 224 - 192 == 32.
+    f.set_current(DIR_W); // 6 << 5 == 192
+    f.set_desired(DIR_E); // 2 << 5 == 64
+                          // 64 - 192 == -128, which is exactly what a signed char holds.
+    assert_eq!(
+        f.difference(),
+        -128,
+        "the subtraction wraps and is then read as a signed char"
+    );
+    f.set_desired(DIR_NW); // 7 << 5 == 224
+                           // 224 - 192 == 32.
     assert_eq!(f.difference(), 32);
-    f.set_desired(DIR_N);          // 0
-    // 0 - 192 == -192, which wraps to 64 as a signed char.
+    f.set_desired(DIR_N); // 0
+                          // 0 - 192 == -192, which wraps to 64 as a signed char.
     assert_eq!(f.difference(), 64, "and -192 wraps to 64");
 }
 
@@ -83,19 +84,26 @@ fn a_rotation_steps_toward_the_desired_and_snaps_when_close() {
     // A rate of 32 from north-east toward south-west: the difference is -96, so
     // the current facing steps *down* by 32.
     let mut f = Facing::new();
-    f.set_current(DIR_NE);         // 32
-    f.set_desired(DIR_SW);         // 160
+    f.set_current(DIR_NE); // 32
+    f.set_desired(DIR_SW); // 160
     assert_eq!(f.difference(), -128);
     assert!(f.rotation_adjust(32), "and it reports a redraw");
-    assert_eq!(f.current(), 0, "the step wraps past north, which is what the type does");
-    assert_eq!(f.difference(), -96,
-               "160 as a signed char is -96, so that is what is left to turn");
+    assert_eq!(
+        f.current(),
+        0,
+        "the step wraps past north, which is what the type does"
+    );
+    assert_eq!(
+        f.difference(),
+        -96,
+        "160 as a signed char is -96, so that is what is left to turn"
+    );
 
     // And the snap: a rate larger than the remaining difference lands on the
     // desired facing exactly.
     let mut g = Facing::new();
-    g.set_current(DIR_E);          // 64
-    g.set_desired(DIR_SE);         // 96
+    g.set_current(DIR_E); // 64
+    g.set_desired(DIR_SE); // 96
     assert!(g.rotation_adjust(200), "the rate is clamped to 127");
     assert_eq!(g.current(), DIR_SE, "and it snapped to the desired facing");
     assert!(!g.is_rotating(), "so it is no longer turning");
@@ -116,7 +124,10 @@ fn a_rotation_reports_a_redraw_not_a_step() {
     let mut f = Facing::new();
     f.set_current(0);
     f.set_desired(5);
-    assert!(!f.rotation_adjust(3), "the facing moved but the 32-value did not");
+    assert!(
+        !f.rotation_adjust(3),
+        "the facing moved but the 32-value did not"
+    );
     assert_eq!(f.current(), 3, "and the facing did move");
     assert!(f.is_rotating(), "and the turn is not finished");
 
@@ -124,7 +135,10 @@ fn a_rotation_reports_a_redraw_not_a_step() {
     let mut g = Facing::new();
     g.set_current(0);
     g.set_desired(5);
-    assert!(g.rotation_adjust(5), "across a 32-value boundary, it reports true");
+    assert!(
+        g.rotation_adjust(5),
+        "across a 32-value boundary, it reports true"
+    );
     assert_eq!(g.current(), 5);
 }
 
@@ -155,12 +169,15 @@ fn dir_to_32_is_the_shipped_table() {
 /// than the desired one.
 #[test]
 fn the_difference_against_a_given_facing() {
-    let f = Facing::facing(DIR_N);          // 0
-    assert_eq!(f.difference_to(DIR_S), -128,
-               "north to south is half a turn, and half a turn wraps to -128");
+    let f = Facing::facing(DIR_N); // 0
+    assert_eq!(
+        f.difference_to(DIR_S),
+        -128,
+        "north to south is half a turn, and half a turn wraps to -128"
+    );
     assert_eq!(f.difference_to(DIR_N), 0);
-    let g = Facing::facing(DIR_SW);         // 160
-    // 32 - 160 == -128, which a signed char holds exactly.
+    let g = Facing::facing(DIR_SW); // 160
+                                    // 32 - 160 == -128, which a signed char holds exactly.
     assert_eq!(g.difference_to(DIR_NE), -128);
     // And the same turn taken the other way round, which is what the wrap buys.
     assert_eq!(g.difference_to(DIR_NW), 64);

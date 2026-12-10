@@ -11,9 +11,8 @@ use cnc_special_td::{
     cnc_special_td_record_reset, cnc_special_td_set_flags, cnc_special_td_set_game,
     cnc_special_td_set_main_loop, ColorType_GREEN, ColorType_TBLACK,
     GadgetClass_FlagEnum_LEFTPRESS, GadgetClass_FlagEnum_LEFTRELEASE,
-    GadgetClass_FlagEnum_RIGHTPRESS, GameEnum_GAME_NORMAL, MouseType_MOUSE_NORMAL,
-    SpecialRecord, TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_NOSHADOW,
-    TextPrintType_TPF_USE_GRAD_PAL,
+    GadgetClass_FlagEnum_RIGHTPRESS, GameEnum_GAME_NORMAL, MouseType_MOUSE_NORMAL, SpecialRecord,
+    TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_NOSHADOW, TextPrintType_TPF_USE_GRAD_PAL,
 };
 
 /// The dialog mutates process-global recorders, so every test holds this for
@@ -31,8 +30,8 @@ fn run(flags: [i32; 13], game: i32, main_loop: i32, keys: &[i32]) -> SpecialReco
     unsafe {
         cnc_special_td_record_reset();
         cnc_special_td_set_flags(
-            flags[0], flags[1], flags[2], flags[3], flags[4], flags[5], flags[6],
-            flags[7], flags[8], flags[9], flags[10], flags[11], flags[12],
+            flags[0], flags[1], flags[2], flags[3], flags[4], flags[5], flags[6], flags[7],
+            flags[8], flags[9], flags[10], flags[11], flags[12],
         );
         cnc_special_td_set_game(game);
         cnc_special_td_set_main_loop(main_loop);
@@ -72,7 +71,12 @@ fn the_shipped_geometry_is_236_by_162_at_42_19() {
     assert_eq!((record.DialogW, record.DialogH), (236, 162));
     assert_eq!(record.CaptionCalls, 1);
     assert_eq!(
-        (record.CaptionID, record.CaptionX, record.CaptionY, record.CaptionW),
+        (
+            record.CaptionID,
+            record.CaptionX,
+            record.CaptionY,
+            record.CaptionW
+        ),
         (600, 42, 19, 236)
     );
 }
@@ -154,7 +158,10 @@ fn five_checked_boxes_paint_their_diagonals() {
     assert_eq!(record.ShowMouse, 11);
     assert_eq!(record.BoxCalls, 10);
     assert_eq!(record.FillCalls, 10);
-    assert_eq!(record.LineCalls, 10, "five checked boxes draw two lines each");
+    assert_eq!(
+        record.LineCalls, 10,
+        "five checked boxes draw two lines each"
+    );
     for i in 0..10 {
         assert_eq!(record.BoxStyle[i], 6);
         assert_eq!(record.BoxFilled[i], 0);
@@ -179,10 +186,7 @@ fn escape_posts_the_edited_flags() {
     assert_eq!(record.MapFlagComplete, 1);
     assert_eq!(record.MapRenderCalls, 1);
     assert_eq!(record.EventCalls, 1);
-    assert_eq!(
-        record.EventSpecial,
-        [1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1]
-    );
+    assert_eq!(record.EventSpecial, [1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1]);
 }
 
 #[test]
@@ -231,7 +235,10 @@ fn the_non_normal_game_uses_main_loop_instead_of_call_back() {
     let record = run(BASE, 4, 1, &[]);
     assert_eq!(record.CallBacks, 0);
     assert_eq!(record.MainLoops, 1);
-    assert_eq!(record.InputCalls, 1, "the false process flag still finishes the pass");
+    assert_eq!(
+        record.InputCalls, 1,
+        "the false process flag still finishes the pass"
+    );
     assert_eq!(record.EventCalls, 0, "the empty queue is KN_NONE");
     assert_eq!(record.MapRenderCalls, 1);
 }

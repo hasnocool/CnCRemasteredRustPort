@@ -19,7 +19,12 @@
 //! The translation is `src/generated.rs`; `generated/bdata_td.raw.rs` is the
 //! raw cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -113,7 +118,11 @@ unsafe fn snapshot_of(building: *const BuildingTypeClass) -> [i64; SNAPSHOT_LEN]
     out[43] = b.IsUnsellable as i64;
     out[44] = b.ToBuild as i64;
     out[45] = b.ExitPoint as i64;
-    out[46] = if b.ExitList.is_null() { 0 } else { *b.ExitList as i64 };
+    out[46] = if b.ExitList.is_null() {
+        0
+    } else {
+        *b.ExitList as i64
+    };
     out[47] = b.Type as i64;
     out[48] = b.CanEnter as i64;
     out[49] = b.StartFace as i64;
@@ -227,7 +236,10 @@ pub unsafe fn repair_step(type_: StructType) -> i32 {
 /// # Safety
 /// `type_` must be a valid `StructType` index.
 pub unsafe fn occupy_hash(type_: StructType, placement: bool) -> u32 {
-    list_hash(BuildingTypeClass::Occupy_List(as_reference(type_), placement)) as u32
+    list_hash(BuildingTypeClass::Occupy_List(
+        as_reference(type_),
+        placement,
+    )) as u32
 }
 
 /// The hash of `Overlap_List`.
@@ -311,7 +323,12 @@ pub fn setup_who_can_build() {
 /// # Safety
 /// `type_` must be a valid `StructType` index and [`setup_who_can_build`]
 /// must have run.
-pub unsafe fn who_can_build_me(type_: StructType, intheory: bool, legal: bool, house: HousesType) -> bool {
+pub unsafe fn who_can_build_me(
+    type_: StructType,
+    intheory: bool,
+    legal: bool,
+    house: HousesType,
+) -> bool {
     !BuildingTypeClass::Who_Can_Build_Me(as_reference(type_), intheory, legal, house).is_null()
 }
 

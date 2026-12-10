@@ -77,7 +77,10 @@ fn the_shipped_send_always_answers_zero() {
         );
     }
     // The dead `#if (0)//PG` path is never reached, so null pointers are safe.
-    assert_eq!(case.send(std::ptr::null_mut(), 0, std::ptr::null_mut(), 0), 0);
+    assert_eq!(
+        case.send(std::ptr::null_mut(), 0, std::ptr::null_mut(), 0),
+        0
+    );
 }
 
 #[test]
@@ -90,5 +93,8 @@ fn the_shipped_init_stores_the_port_handle() {
     assert_eq!(conn.port_handle(), expected);
     // `Init` runs `ConnectionClass::Init()` first and stores the handle after;
     // the unit's own `Send` remains the constant answer.
-    assert_eq!(conn.send(std::ptr::null_mut(), 0, std::ptr::null_mut(), 0), 0);
+    assert_eq!(
+        conn.send(std::ptr::null_mut(), 0, std::ptr::null_mut(), 0),
+        0
+    );
 }

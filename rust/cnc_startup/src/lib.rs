@@ -49,15 +49,15 @@ pub const MB_ICONSTOP: i32 = 0x0010;
 pub const MB_ICONEXCLAMATION: i32 = 0x0030;
 pub const GBC_VIDEOMEM: i32 = GBCEnum_GBC_VIDEOMEM as i32;
 pub const GBC_VISIBLE: i32 = GBCEnum_GBC_VISIBLE as i32;
-pub use generated::GameEnum_GAME_NORMAL as GAME_NORMAL;
-pub use generated::GameEnum_GAME_MODEM as GAME_MODEM;
-pub use generated::GameEnum_GAME_NULL_MODEM as GAME_NULL_MODEM;
-pub use generated::GameEnum_GAME_IPX as GAME_IPX;
+pub use generated::GameEnum_GAME_GLYPHX_MULTIPLAYER as GAME_GLYPHX_MULTIPLAYER;
 pub use generated::GameEnum_GAME_INTERNET as GAME_INTERNET;
+pub use generated::GameEnum_GAME_IPX as GAME_IPX;
+pub use generated::GameEnum_GAME_MODEM as GAME_MODEM;
+pub use generated::GameEnum_GAME_MPATH as GAME_MPATH;
+pub use generated::GameEnum_GAME_NORMAL as GAME_NORMAL;
+pub use generated::GameEnum_GAME_NULL_MODEM as GAME_NULL_MODEM;
 pub use generated::GameEnum_GAME_SKIRMISH as GAME_SKIRMISH;
 pub use generated::GameEnum_GAME_TEN as GAME_TEN;
-pub use generated::GameEnum_GAME_MPATH as GAME_MPATH;
-pub use generated::GameEnum_GAME_GLYPHX_MULTIPLAYER as GAME_GLYPHX_MULTIPLAYER;
 
 use std::ffi::{c_char, c_void};
 
@@ -107,17 +107,42 @@ pub fn snapshot_values() -> Vec<i64> {
     unsafe {
         let r = &*StubRecord_2_get();
         let ints = [
-            r.RamFreeCalls, r.ParseCalls, r.DiskCalls, r.ConfigReadCalls,
-            r.CreateWindowCalls, r.AudioInitCalls, r.VideoModeCalls,
-            r.MainGameCalls, r.SoundEndCalls, r.FreeHeapsCalls,
-            r.DLLShutdownCalls, r.MFCDFreeAllCalls, r.GlyphXPrintCalls,
-            r.MessageBoxCalls, r.PostMessageCalls, r.GetModuleFileNameCalls,
-            r.CheckWChatCalls, r.CompressedShapesCalls, r.KeyboardNews,
-            r.TimerNews, r.MouseNews, r.KeyboardChecks, r.KeyboardGets,
-            r.IniLoads, r.IniSaves, r.IniPutBools, r.OptionsAdjustCalls,
-            r.SetSocketCalls, r.ClearCalls, r.SeenAttachCalls,
-            r.LastVideoWidth, r.LastVideoHeight, r.LastCreateWidth,
-            r.LastCreateHeight, r.LastMessageBoxType, r.LastPostMessage,
+            r.RamFreeCalls,
+            r.ParseCalls,
+            r.DiskCalls,
+            r.ConfigReadCalls,
+            r.CreateWindowCalls,
+            r.AudioInitCalls,
+            r.VideoModeCalls,
+            r.MainGameCalls,
+            r.SoundEndCalls,
+            r.FreeHeapsCalls,
+            r.DLLShutdownCalls,
+            r.MFCDFreeAllCalls,
+            r.GlyphXPrintCalls,
+            r.MessageBoxCalls,
+            r.PostMessageCalls,
+            r.GetModuleFileNameCalls,
+            r.CheckWChatCalls,
+            r.CompressedShapesCalls,
+            r.KeyboardNews,
+            r.TimerNews,
+            r.MouseNews,
+            r.KeyboardChecks,
+            r.KeyboardGets,
+            r.IniLoads,
+            r.IniSaves,
+            r.IniPutBools,
+            r.OptionsAdjustCalls,
+            r.SetSocketCalls,
+            r.ClearCalls,
+            r.SeenAttachCalls,
+            r.LastVideoWidth,
+            r.LastVideoHeight,
+            r.LastCreateWidth,
+            r.LastCreateHeight,
+            r.LastMessageBoxType,
+            r.LastPostMessage,
             r.MainGameArgc,
         ];
         for x in ints {
@@ -294,7 +319,7 @@ pub fn set_video_results(results: &[bool]) {
 }
 
 pub fn set_exe_path(path: &str) {
-    let c = std::ffi::CString::new(path).unwrap();
+    let c = std::ffi::CString::new(path).unwrap_or_default();
     unsafe {
         let dst = StubExePath_48_get_mut().as_mut_ptr();
         std::ptr::copy_nonoverlapping(c.as_ptr(), dst, path.len().min(255));
@@ -307,9 +332,9 @@ pub fn ini_clear() {
 }
 
 pub fn ini_set(section: &str, entry: &str, value: &str) {
-    let s = std::ffi::CString::new(section).unwrap();
-    let e = std::ffi::CString::new(entry).unwrap();
-    let v = std::ffi::CString::new(value).unwrap();
+    let s = std::ffi::CString::new(section).unwrap_or_default();
+    let e = std::ffi::CString::new(entry).unwrap_or_default();
+    let v = std::ffi::CString::new(value).unwrap_or_default();
     unsafe { Stub_INI_Set_52(s.as_ptr(), e.as_ptr(), v.as_ptr()) }
 }
 
@@ -406,7 +431,7 @@ pub fn dll_main(instance: *mut c_void, reason: u32, reserved: *mut c_void) -> bo
 
 /// `DLL_Startup` (`STARTUP.CPP:170-815`, WIN32 spelling).
 pub fn dll_startup(command_line: &str) -> i32 {
-    let c = std::ffi::CString::new(command_line).unwrap();
+    let c = std::ffi::CString::new(command_line).unwrap_or_default();
     unsafe { DLL_Startup_83(c.as_ptr()) }
 }
 
@@ -418,14 +443,14 @@ pub fn init_ddraw() -> bool {
 /// `Prog_End` (`STARTUP.CPP:969-995`). `fatal=true` dereferences null in
 /// the shipped code; callers must not pass it in-process.
 pub fn prog_end(why: Option<&str>, fatal: bool) {
-    let c = why.map(|s| std::ffi::CString::new(s).unwrap());
+    let c = why.map(|s| std::ffi::CString::new(s).unwrap_or_default());
     let ptr = c.as_ref().map(|s| s.as_ptr()).unwrap_or(std::ptr::null());
     unsafe { Prog_End_88(ptr, fatal) }
 }
 
 /// `Print_Error_Exit` (`STARTUP.CPP:1023-1031`).
 pub fn print_error_exit(text: &str) {
-    let c = std::ffi::CString::new(text).unwrap();
+    let c = std::ffi::CString::new(text).unwrap_or_default();
     unsafe { Print_Error_Exit_86(c.as_ptr() as *mut c_char) }
 }
 
@@ -433,7 +458,7 @@ pub fn print_error_exit(text: &str) {
 /// `Prog_End(text, true)`, which dereferences null by design, so this
 /// wrapper exists for completeness and must not be called in-process.
 pub fn print_error_end_exit(text: &str) {
-    let c = std::ffi::CString::new(text).unwrap();
+    let c = std::ffi::CString::new(text).unwrap_or_default();
     unsafe { Print_Error_End_Exit_85(c.as_ptr() as *mut c_char) }
 }
 
@@ -535,7 +560,11 @@ pub unsafe extern "C" fn cnc_startup_ini_clear() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_startup_ini_set(section: *const c_char, entry: *const c_char, value: *const c_char) {
+pub unsafe extern "C" fn cnc_startup_ini_set(
+    section: *const c_char,
+    entry: *const c_char,
+    value: *const c_char,
+) {
     unsafe {
         let s = std::ffi::CStr::from_ptr(section).to_string_lossy();
         let e = std::ffi::CStr::from_ptr(entry).to_string_lossy();
@@ -605,7 +634,11 @@ pub unsafe extern "C" fn cnc_startup_alloc_wwmouse(x: i32, y: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_startup_dll_main(instance: *mut c_void, reason: u32, reserved: *mut c_void) -> i32 {
+pub unsafe extern "C" fn cnc_startup_dll_main(
+    instance: *mut c_void,
+    reason: u32,
+    reserved: *mut c_void,
+) -> i32 {
     dll_main(instance, reason, reserved) as i32
 }
 

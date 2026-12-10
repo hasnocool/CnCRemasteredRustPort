@@ -193,11 +193,7 @@ pub unsafe extern "C" fn cnc_toggle_destroy(toggle: *mut Toggle) {
 /// # Safety
 /// `toggle` must be a live pointer from `cnc_toggle_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_toggle_action(
-    toggle: *mut Toggle,
-    flags: u32,
-    key: *mut u32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_toggle_action(toggle: *mut Toggle, flags: u32, key: *mut u32) -> i32 {
     if toggle.is_null() || key.is_null() {
         return 0;
     }

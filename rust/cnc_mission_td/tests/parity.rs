@@ -7,13 +7,12 @@
 // records the call instead, and these tests pin the shipped ordering.
 
 use cnc_mission_td::{
-    MISSION_AMBUSH, MISSION_ATTACK, MISSION_CAPTURE, MISSION_CONSTRUCTION,
-    MISSION_COUNT, MISSION_DECONSTRUCTION, MISSION_ENTER, MISSION_FIRST,
-    MISSION_GUARD, MISSION_GUARD_AREA, MISSION_HARVEST, MISSION_HUNT,
-    MISSION_MISSILE, MISSION_MOVE, MISSION_NONE, MISSION_REPAIR, MISSION_RESCUE,
-    MISSION_RETREAT, MISSION_RETURN, MISSION_SABOTAGE, MISSION_SLEEP,
-    MISSION_STICKY, MISSION_STOP, MISSION_TIMED_HUNT, MISSION_UNLOAD, Mission,
-    TICKS_PER_MINUTE, TICKS_PER_SECOND,
+    Mission, MISSION_AMBUSH, MISSION_ATTACK, MISSION_CAPTURE, MISSION_CONSTRUCTION, MISSION_COUNT,
+    MISSION_DECONSTRUCTION, MISSION_ENTER, MISSION_FIRST, MISSION_GUARD, MISSION_GUARD_AREA,
+    MISSION_HARVEST, MISSION_HUNT, MISSION_MISSILE, MISSION_MOVE, MISSION_NONE, MISSION_REPAIR,
+    MISSION_RESCUE, MISSION_RETREAT, MISSION_RETURN, MISSION_SABOTAGE, MISSION_SLEEP,
+    MISSION_STICKY, MISSION_STOP, MISSION_TIMED_HUNT, MISSION_UNLOAD, TICKS_PER_MINUTE,
+    TICKS_PER_SECOND,
 };
 
 /// The frame clock is process-global (the differential needs that), so every
@@ -62,7 +61,10 @@ fn the_flattened_layout_is_the_shipped_one() {
     // three `char` missions, the `char` status, and the two four-byte timer
     // counters.
     assert_eq!(std::mem::size_of::<cnc_mission_td::ObjectClass>(), 8);
-    assert_eq!(std::mem::size_of::<cnc_mission_td::TCountDownTimerClass>(), 8);
+    assert_eq!(
+        std::mem::size_of::<cnc_mission_td::TCountDownTimerClass>(),
+        8
+    );
     // short + i32 + three i8 + char + padding + 8 = 20 bytes.
     assert_eq!(std::mem::size_of::<cnc_mission_td::MissionClass>(), 20);
 }
@@ -226,7 +228,10 @@ fn the_name_table_is_the_shipped_twenty_two_slots() {
     }
     assert_eq!(Mission::mission_name(MISSION_NONE), "None");
     assert_eq!(Mission::mission_from_name(None), MISSION_NONE);
-    assert_eq!(Mission::mission_from_name(Some("not a mission")), MISSION_NONE);
+    assert_eq!(
+        Mission::mission_from_name(Some("not a mission")),
+        MISSION_NONE
+    );
     // The compare is case-insensitive, like the shipped `stricmp`.
     assert_eq!(Mission::mission_from_name(Some("gUaRd")), MISSION_GUARD);
 }

@@ -58,12 +58,7 @@ pub fn get_private_profile_hex(section: &CStr, entry: &CStr, profile: &mut [u8])
 }
 
 /// Read `[section] entry` as a decimal integer, `def` when the entry is absent.
-pub fn get_private_profile_int(
-    section: &CStr,
-    entry: &CStr,
-    def: i32,
-    profile: &mut [u8],
-) -> i32 {
+pub fn get_private_profile_int(section: &CStr, entry: &CStr, def: i32, profile: &mut [u8]) -> i32 {
     unsafe {
         generated::WWGetPrivateProfileInt(
             section.as_ptr(),
@@ -126,7 +121,10 @@ pub fn write_private_profile_int(
     profile: &mut [u8],
 ) -> bool {
     // A 32-bit decimal, its '=', and CRLF; the section may also be appended.
-    require_room(profile, section.to_bytes().len() + entry.to_bytes().len() + 16);
+    require_room(
+        profile,
+        section.to_bytes().len() + entry.to_bytes().len() + 16,
+    );
     unsafe {
         generated::WWWritePrivateProfileInt(
             section.as_ptr(),
@@ -187,11 +185,7 @@ pub fn write_private_profile_string(
 
 /// Delete `[section] entry`, as `WWWritePrivateProfileString(section, entry,
 /// NULL, ...)` does.
-pub fn delete_private_profile_entry(
-    section: &CStr,
-    entry: &CStr,
-    profile: &mut [u8],
-) -> bool {
+pub fn delete_private_profile_entry(section: &CStr, entry: &CStr, profile: &mut [u8]) -> bool {
     unsafe {
         generated::WWWritePrivateProfileString(
             section.as_ptr(),
@@ -232,12 +226,7 @@ pub fn read_bin_buffer() -> *mut c_char {
 
 /// `Read_Bin_Init`: bind the read cursor to `buffer` and reset it.
 pub fn read_bin_init(buffer: &mut [u8]) -> bool {
-    unsafe {
-        generated::Read_Bin_Init(
-            buffer.as_mut_ptr() as *mut c_char,
-            buffer.len() as i32,
-        )
-    }
+    unsafe { generated::Read_Bin_Init(buffer.as_mut_ptr() as *mut c_char, buffer.len() as i32) }
 }
 
 /// `Read_Bin_Length`: the furthest position the cursor has reached, or -1 when
@@ -248,7 +237,10 @@ pub fn read_bin_length(buffer: &mut [u8]) -> i32 {
 
 /// `Read_Bin_Num`: read `length` bytes into `num`.
 pub fn read_bin_num(buffer: &mut [u8], num: &mut [u8], length: usize) -> bool {
-    assert!(length <= num.len(), "the destination is shorter than {length}");
+    assert!(
+        length <= num.len(),
+        "the destination is shorter than {length}"
+    );
     unsafe {
         generated::Read_Bin_Num(
             num.as_mut_ptr() as *mut c_void,
@@ -265,9 +257,7 @@ pub fn read_bin_pos(buffer: &mut [u8]) -> i32 {
 
 /// `Read_Bin_PosSet`: move the read cursor and return its new position.
 pub fn read_bin_pos_set(buffer: &mut [u8], pos: u32) -> i32 {
-    unsafe {
-        generated::Read_Bin_PosSet(pos, buffer.as_mut_ptr() as *mut c_char)
-    }
+    unsafe { generated::Read_Bin_PosSet(pos, buffer.as_mut_ptr() as *mut c_char) }
 }
 
 /// `Read_Bin_String`: read a length-prefixed string into `string`.
@@ -294,12 +284,7 @@ pub fn write_bin_buffer() -> *mut c_char {
 
 /// `Write_Bin_Init`: bind the write cursor to `buffer` and reset it.
 pub fn write_bin_init(buffer: &mut [u8]) -> bool {
-    unsafe {
-        generated::Write_Bin_Init(
-            buffer.as_mut_ptr() as *mut c_char,
-            buffer.len() as i32,
-        )
-    }
+    unsafe { generated::Write_Bin_Init(buffer.as_mut_ptr() as *mut c_char, buffer.len() as i32) }
 }
 
 /// `Write_Bin_Length`: the furthest position the cursor has reached, or -1 when
@@ -328,9 +313,7 @@ pub fn write_bin_pos(buffer: &mut [u8]) -> i32 {
 
 /// `Write_Bin_PosSet`: move the write cursor and return its new position.
 pub fn write_bin_pos_set(buffer: &mut [u8], pos: u32) -> i32 {
-    unsafe {
-        generated::Write_Bin_PosSet(pos, buffer.as_mut_ptr() as *mut c_char)
-    }
+    unsafe { generated::Write_Bin_PosSet(pos, buffer.as_mut_ptr() as *mut c_char) }
 }
 
 /// `Write_Bin_String`: write a length-prefixed string of `length` bytes.
@@ -398,9 +381,8 @@ pub unsafe extern "C" fn cnc_profile_get_string(
     retlen: i32,
     profile: *mut c_char,
 ) -> i64 {
-    let answer = generated::WWGetPrivateProfileString(
-        section, entry, def, retbuffer, retlen, profile,
-    );
+    let answer =
+        generated::WWGetPrivateProfileString(section, entry, def, retbuffer, retlen, profile);
     if answer.is_null() {
         -1
     } else if !retbuffer.is_null() && answer == retbuffer {
@@ -426,10 +408,7 @@ pub unsafe extern "C" fn cnc_profile_read_bin_buffer() -> *mut c_char {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_profile_read_bin_init(
-    buffer: *mut c_char,
-    length: i32,
-) -> bool {
+pub unsafe extern "C" fn cnc_profile_read_bin_init(buffer: *mut c_char, length: i32) -> bool {
     generated::Read_Bin_Init(buffer, length)
 }
 
@@ -453,10 +432,7 @@ pub unsafe extern "C" fn cnc_profile_read_bin_pos(buffer: *mut c_char) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_profile_read_bin_pos_set(
-    pos: u32,
-    buffer: *mut c_char,
-) -> i32 {
+pub unsafe extern "C" fn cnc_profile_read_bin_pos_set(pos: u32, buffer: *mut c_char) -> i32 {
     generated::Read_Bin_PosSet(pos, buffer)
 }
 
@@ -474,10 +450,7 @@ pub unsafe extern "C" fn cnc_profile_write_bin_buffer() -> *mut c_char {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_profile_write_bin_init(
-    buffer: *mut c_char,
-    length: i32,
-) -> bool {
+pub unsafe extern "C" fn cnc_profile_write_bin_init(buffer: *mut c_char, length: i32) -> bool {
     generated::Write_Bin_Init(buffer, length)
 }
 
@@ -501,10 +474,7 @@ pub unsafe extern "C" fn cnc_profile_write_bin_pos(buffer: *mut c_char) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_profile_write_bin_pos_set(
-    pos: u32,
-    buffer: *mut c_char,
-) -> i32 {
+pub unsafe extern "C" fn cnc_profile_write_bin_pos_set(pos: u32, buffer: *mut c_char) -> i32 {
     generated::Write_Bin_PosSet(pos, buffer)
 }
 
@@ -520,6 +490,12 @@ pub unsafe extern "C" fn cnc_profile_write_bin_string(
 #[test]
 fn the_crate_is_wired() {
     let mut profile = b"[Sound]\r\nCard=0x220\r\nIRQ=0\r\nDMA=0\r\n\0".to_vec();
-    assert_eq!(get_private_profile_hex(c"Sound", c"Card", &mut profile), 0x220);
-    assert_eq!(get_private_profile_int(c"Sound", c"IRQ", 0, &mut profile), 0);
+    assert_eq!(
+        get_private_profile_hex(c"Sound", c"Card", &mut profile),
+        0x220
+    );
+    assert_eq!(
+        get_private_profile_int(c"Sound", c"IRQ", 0, &mut profile),
+        0
+    );
 }

@@ -392,8 +392,11 @@ pub unsafe fn rec_call_back() {
 
 pub unsafe fn rec_set_logic_page(page: &mut GraphicViewPortClass) {
     RECORD.LogicPageSets += 1;
-    RECORD.LastLogicPage =
-        if (page as *mut GraphicViewPortClass) == (&raw mut HID_PAGE) { 0 } else { 1 };
+    RECORD.LastLogicPage = if (page as *mut GraphicViewPortClass) == (&raw mut HID_PAGE) {
+        0
+    } else {
+        1
+    };
 }
 
 unsafe fn copy_c_string(dest: &mut [c_char], source: *const c_char) {
@@ -441,14 +444,7 @@ pub unsafe fn rec_draw_caption(id: i32, x: i32, y: i32, w: i32) {
     RECORD.CaptionCalls += 1;
 }
 
-pub unsafe fn rec_fancy_text_id(
-    text: i32,
-    x: i32,
-    y: i32,
-    fore: u32,
-    back: u32,
-    flags: i32,
-) {
+pub unsafe fn rec_fancy_text_id(text: i32, x: i32, y: i32, fore: u32, back: u32, flags: i32) {
     let index = RECORD.FancyCalls as usize;
     if index < 8 {
         RECORD.Fancy[index] = MenusFancy {
@@ -522,9 +518,18 @@ pub unsafe fn string_pixel_width(text: *const c_char) -> i32 {
 }
 
 pub unsafe fn rec_add_tail(
-    this_kind: i32, this_id: i32, this_x: i32, this_y: i32, this_w: i32,
-    this_h: i32, list_kind: i32, list_id: i32, list_x: i32, list_y: i32,
-    list_w: i32, list_h: i32,
+    this_kind: i32,
+    this_id: i32,
+    this_x: i32,
+    this_y: i32,
+    this_w: i32,
+    this_h: i32,
+    list_kind: i32,
+    list_id: i32,
+    list_x: i32,
+    list_y: i32,
+    list_w: i32,
+    list_h: i32,
 ) {
     let index = RECORD.AddTailCalls as usize;
     if index < 8 {
@@ -556,13 +561,26 @@ pub unsafe fn rec_draw_all(forced: i32) {
 }
 
 pub unsafe fn rec_draw_visit(
-    kind: i32, id: i32, x: i32, y: i32, w: i32, h: i32, redrew: i32,
+    kind: i32,
+    id: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    redrew: i32,
     repaint: i32,
 ) {
     let index = RECORD.VisitCalls as usize;
     if index < 16 {
         RECORD.Visit[index] = MenusVisit {
-            kind, id, x, y, w, h, redrew, repaint,
+            kind,
+            id,
+            x,
+            y,
+            w,
+            h,
+            redrew,
+            repaint,
         };
     }
     if RECORD.DrawAllCalls > 0 && RECORD.DrawAllCalls <= 8 {

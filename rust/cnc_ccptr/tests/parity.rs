@@ -58,7 +58,10 @@ fn greater_is_a_case_insensitive_name_comparison() {
 
     // "beta" > "alpha": the first bytes differ after folding, 98 > 97.
     assert!(heap.greater(1, 0), "\"beta\" > \"alpha\"");
-    assert!(!heap.greater(0, 1), "\"alpha\" is not greater than \"beta\"");
+    assert!(
+        !heap.greater(0, 1),
+        "\"alpha\" is not greater than \"beta\""
+    );
 
     // "ALPHA" and "alpha" fold equal; strict greater is false both ways.
     assert!(!heap.greater(0, 2), "\"alpha\" > \"ALPHA\" is false");
@@ -69,7 +72,10 @@ fn greater_is_a_case_insensitive_name_comparison() {
 
     // "Zebra" > "apple": 'z' folds to 122, 'a' is 97.
     assert!(heap.greater(3, 4), "\"Zebra\" > \"apple\"");
-    assert!(!heap.greater(4, 3), "\"apple\" is not greater than \"Zebra\"");
+    assert!(
+        !heap.greater(4, 3),
+        "\"apple\" is not greater than \"Zebra\""
+    );
 
     // The prefix is shorter, so it compares NUL (0) against space (32).
     assert!(!heap.greater(0, 5), "\"alpha\" > \"alpha \" is false");

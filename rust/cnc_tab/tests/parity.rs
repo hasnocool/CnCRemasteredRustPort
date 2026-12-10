@@ -8,11 +8,11 @@
 // recorders stand in for the screen, the mix file and the countdown clock.
 
 use cnc_tab::{
-    draw_record, metal_scheme_color, reset_draw_record, set_debug_map,
-    set_map_flasher_timer, set_map_money_flash_timer, set_mission_timer, set_timer_warning,
-    set_width, Tab, CREDITS_SHAPE_X, EVA_WIDTH, HILITE_TEXT_FLAGS, KN_LMOUSE, KN_NONE,
-    MOUSE_NORMAL, RESFACTOR, SHAPE_NORMAL, SHIPPED_TIMER_WARNING, TAB_HEIGHT, TBLACK,
-    TICKS_PER_MINUTE, TXT_TAB_BUTTON_CONTROLS, TXT_TAB_SIDEBAR, WINDOW_MAIN,
+    draw_record, metal_scheme_color, reset_draw_record, set_debug_map, set_map_flasher_timer,
+    set_map_money_flash_timer, set_mission_timer, set_timer_warning, set_width, Tab,
+    CREDITS_SHAPE_X, EVA_WIDTH, HILITE_TEXT_FLAGS, KN_LMOUSE, KN_NONE, MOUSE_NORMAL, RESFACTOR,
+    SHAPE_NORMAL, SHIPPED_TIMER_WARNING, TAB_HEIGHT, TBLACK, TICKS_PER_MINUTE,
+    TXT_TAB_BUTTON_CONTROLS, TXT_TAB_SIDEBAR, WINDOW_MAIN,
 };
 
 /// The display recorder and the closure inputs are process-global (the
@@ -138,7 +138,10 @@ fn the_credits_tab_draws_the_flash_shape_at_480() {
 
     let record = draw_record();
     assert_eq!(record.ShapeCalls, 1, "a stopped mission timer draws once");
-    assert_eq!(record.ShapeNum[0], 6, "MoneyFlashTimer <= 1 selects shape 6");
+    assert_eq!(
+        record.ShapeNum[0], 6,
+        "MoneyFlashTimer <= 1 selects shape 6"
+    );
     assert_eq!((record.ShapeX[0], record.ShapeY[0]), (480, 0));
     assert_eq!(record.ShapeWindow[0], WINDOW_MAIN as i32);
     assert_eq!(record.ShapeFlags[0], SHAPE_NORMAL as i32);
@@ -163,7 +166,10 @@ fn the_warning_shape_is_selected_by_the_mission_timer() {
     Tab::draw_credits_tab();
 
     let record = draw_record();
-    assert_eq!(record.ShapeCalls, 2, "an active timer draws the warning too");
+    assert_eq!(
+        record.ShapeCalls, 2,
+        "an active timer draws the warning too"
+    );
     assert_eq!(record.ShapeNum[0], 6);
     assert_eq!(record.ShapeNum[1], 4, "100 < 900*2 flashes the warning");
     assert_eq!((record.ShapeX[1], record.ShapeY[1]), (320, 0));
@@ -192,7 +198,10 @@ fn hilite_draws_shape_one_and_prints_the_controls_label() {
 
     let record = draw_record();
     assert_eq!(record.ShapeCalls, 1);
-    assert_eq!((record.ShapeNum[0], record.ShapeX[0], record.ShapeY[0]), (1, 0, 0));
+    assert_eq!(
+        (record.ShapeNum[0], record.ShapeX[0], record.ShapeY[0]),
+        (1, 0, 0)
+    );
     assert_eq!(record.ShapeWindow[0], WINDOW_MAIN as i32);
     assert_eq!(record.ShapeFlags[0], SHAPE_NORMAL as i32);
 

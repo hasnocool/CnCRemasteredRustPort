@@ -130,9 +130,15 @@ pub unsafe extern "C" fn cnc_lzw_compress(
     out_ptr: *mut c_void,
     out_len: i32,
 ) -> i32 {
-    if in_len.is_negative() || out_len.is_negative() { return -1; }
-    if in_len > 0 && in_ptr.is_null() { return -1; }
-    if out_len > 0 && out_ptr.is_null() { return -1; }
+    if in_len.is_negative() || out_len.is_negative() {
+        return -1;
+    }
+    if in_len > 0 && in_ptr.is_null() {
+        return -1;
+    }
+    if out_len > 0 && out_ptr.is_null() {
+        return -1;
+    }
     // SAFETY: lengths and nulls checked above; a zero length never
     // dereferences its pointer.
     let input: &[u8] = if in_len == 0 {
@@ -160,9 +166,15 @@ pub unsafe extern "C" fn cnc_lzw_uncompress(
     out_ptr: *mut c_void,
     out_len: i32,
 ) -> i32 {
-    if in_len.is_negative() || out_len.is_negative() { return -1; }
-    if in_len > 0 && in_ptr.is_null() { return -1; }
-    if out_len > 0 && out_ptr.is_null() { return -1; }
+    if in_len.is_negative() || out_len.is_negative() {
+        return -1;
+    }
+    if in_len > 0 && in_ptr.is_null() {
+        return -1;
+    }
+    if out_len > 0 && out_ptr.is_null() {
+        return -1;
+    }
     let input: &[u8] = if in_len == 0 {
         &[]
     } else {

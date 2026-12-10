@@ -53,8 +53,8 @@ mod generated {
 }
 
 pub use generated::{
-    fixed, CCINIClass, CDTimerClass_FrameTimerClass_, MissionClass,
-    MissionControlClass, MissionType, ObjectClass, RTTIType,
+    fixed, CCINIClass, CDTimerClass_FrameTimerClass_, MissionClass, MissionControlClass,
+    MissionType, ObjectClass, RTTIType,
 };
 
 /// `DEFINES.H:2146-2147`'s clock.
@@ -110,8 +110,7 @@ pub fn frame() -> i32 {
 /// The `MissionControl` table entry, at the shipped defaults.
 pub fn control(index: usize) -> &'static mut MissionControlClass {
     unsafe {
-        let table =
-            std::cell::LazyCell::force_mut(&mut *&raw mut generated::MissionControl_7);
+        let table = std::cell::LazyCell::force_mut(&mut *&raw mut generated::MissionControl_7);
         &mut table[index]
     }
 }
@@ -174,7 +173,11 @@ pub fn ini_set(section: &str, entry: &str, value: &str) {
 fn copy_text(field: &mut [u8], text: &str) {
     let bytes = text.as_bytes();
     let limit = field.len() - 1;
-    let count = if bytes.len() < limit { bytes.len() } else { limit };
+    let count = if bytes.len() < limit {
+        bytes.len()
+    } else {
+        limit
+    };
     field[..count].copy_from_slice(&bytes[..count]);
     field[count] = 0;
 }
@@ -368,9 +371,7 @@ impl Mission {
                 let mut buffer: Vec<u8> = text.as_bytes().to_vec();
                 buffer.push(0);
                 unsafe {
-                    MissionClass::Mission_From_Name(
-                        buffer.as_ptr() as *const std::ffi::c_char
-                    )
+                    MissionClass::Mission_From_Name(buffer.as_ptr() as *const std::ffi::c_char)
                 }
             }
         }
@@ -548,9 +549,7 @@ pub unsafe extern "C" fn cnc_mission_restore_mission(mission: *mut Mission) -> i
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mission_mission_from_name(
-    name: *const std::ffi::c_char,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mission_mission_from_name(name: *const std::ffi::c_char) -> i32 {
     MissionClass::Mission_From_Name(name) as i32
 }
 
@@ -560,10 +559,7 @@ pub unsafe extern "C" fn cnc_mission_mission_name(value: i32) -> *const std::ffi
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mission_mission_delay(
-    mission: *mut Mission,
-    value: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mission_mission_delay(mission: *mut Mission, value: i32) -> i32 {
     (*mission).mission_delay(value as MissionType)
 }
 
@@ -646,12 +642,7 @@ pub extern "C" fn cnc_mission_control_name(index: i32) -> *const std::ffi::c_cha
 #[no_mangle]
 pub extern "C" fn cnc_mission_control_read_ini(index: i32) -> i32 {
     let mut ini: CCINIClass = unsafe { std::mem::zeroed() };
-    unsafe {
-        MissionControlClass::Read_INI(
-            &raw mut *control(index as usize),
-            &raw mut ini,
-        ) as i32
-    }
+    unsafe { MissionControlClass::Read_INI(&raw mut *control(index as usize), &raw mut ini) as i32 }
 }
 
 #[no_mangle]

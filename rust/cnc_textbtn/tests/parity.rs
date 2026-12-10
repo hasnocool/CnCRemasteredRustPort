@@ -41,21 +41,24 @@ fn the_shipped_style_values_are_the_defines_h_bitmap() {
 fn the_shipped_constructors_set_the_base_and_the_size() {
     let _serial = serial();
     let mut text = b"Go\0".to_vec();
-    let button = unsafe {
-        TextButton::new(9, bytes(&mut text), 0x0102, 10, 20, -1, -1, true)
-    };
+    let button = unsafe { TextButton::new(9, bytes(&mut text), 0x0102, 10, 20, -1, -1, true) };
     assert_eq!((button.x(), button.y()), (10, 20));
     assert_eq!((button.width(), button.height()), (20, 17));
     assert_eq!(button.id(), 9);
-    assert_eq!(button.flags(), 5, "ToggleClass passes LEFTPRESS|LEFTRELEASE");
+    assert_eq!(
+        button.flags(),
+        5,
+        "ToggleClass passes LEFTPRESS|LEFTRELEASE"
+    );
     assert!(button.is_black_border());
     assert_eq!(button.print_flags(), 0x0102);
     assert_eq!(button.string_bytes(), b"Go");
-    assert!(!button.is_to_repaint(), "the char-pointer constructor stores only");
+    assert!(
+        !button.is_to_repaint(),
+        "the char-pointer constructor stores only"
+    );
 
-    let fixed = unsafe {
-        TextButton::new(1, bytes(&mut text), 2, 5, 6, 30, 12, false)
-    };
+    let fixed = unsafe { TextButton::new(1, bytes(&mut text), 2, 5, 6, 30, 12, false) };
     assert_eq!((fixed.width(), fixed.height()), (30, 12));
 }
 
@@ -63,8 +66,10 @@ fn the_shipped_constructors_set_the_base_and_the_size() {
 fn the_default_constructor_is_toggleclass_zero_and_tpf_8point() {
     let _serial = serial();
     let button = unsafe { TextButton::new_default() };
-    assert_eq!((button.x(), button.y(), button.width(), button.height()),
-               (0, 0, 0, 0));
+    assert_eq!(
+        (button.x(), button.y(), button.width(), button.height()),
+        (0, 0, 0, 0)
+    );
     assert_eq!(button.id(), 0);
     assert_eq!(button.flags(), 5);
     assert_eq!(button.print_flags(), anon_0_TPF_8POINT as u16);
@@ -79,7 +84,10 @@ fn the_text_id_constructor_routes_through_text_string_and_flags_redraw() {
     let button = unsafe { TextButton::new_text_id(3, 77, 2, 0, 0, -1, -1, false) };
     assert_eq!(button.string_bytes(), b"T77", "the stub's per-id mapping");
     assert_eq!(button.width(), 26, "three bytes, six pixels each, + 8");
-    assert!(button.is_to_repaint(), "Set_Text(char) calls Flag_To_Redraw");
+    assert!(
+        button.is_to_repaint(),
+        "Set_Text(char) calls Flag_To_Redraw"
+    );
     unsafe {
         assert_eq!(TEXTBTN_RECORD.text_string_calls, 1);
         assert_eq!(TEXTBTN_RECORD.text_string_id, 77);
@@ -88,7 +96,10 @@ fn the_text_id_constructor_routes_through_text_string_and_flags_redraw() {
     unsafe { reset_record() };
     let none = unsafe { TextButton::new_text_id(4, 0, 2, 0, 0, -1, -1, false) };
     assert!(none.string().is_null(), "TXT_NONE is 0");
-    assert!(!none.is_to_repaint(), "TXT_NONE never reaches Set_Text(char)");
+    assert!(
+        !none.is_to_repaint(),
+        "TXT_NONE never reaches Set_Text(char)"
+    );
     unsafe {
         assert_eq!(TEXTBTN_RECORD.text_string_calls, 0);
     }
@@ -135,13 +146,22 @@ fn the_forced_draw_hides_boxes_and_shows_in_that_order() {
         assert!(button.draw_me(true));
         let record = &*cnc_textbtn_record();
         assert_eq!(record.hide_calls, 1);
-        assert_eq!((record.hide_x1, record.hide_y1, record.hide_x2, record.hide_y2),
-                   (10, 20, 39, 31));
+        assert_eq!(
+            (
+                record.hide_x1,
+                record.hide_y1,
+                record.hide_x2,
+                record.hide_y2
+            ),
+            (10, 20, 39, 31)
+        );
         assert_eq!(record.show_calls, 1);
         assert_eq!(record.rect_calls, 0, "no border without IsBlackBorder");
         assert_eq!(record.box_calls, 1);
-        assert_eq!((record.box_x, record.box_y, record.box_w, record.box_h),
-                   (10, 20, 30, 12));
+        assert_eq!(
+            (record.box_x, record.box_y, record.box_w, record.box_h),
+            (10, 20, 30, 12)
+        );
         assert_eq!(record.box_style, BoxStyleEnum_BOXSTYLE_RAISED as i32);
         assert_eq!(record.box_filled, 1, "Draw_Background passes true");
         assert_eq!(record.fancy_calls, 1);
@@ -157,9 +177,16 @@ fn the_border_is_the_shipped_rect_and_black_colour() {
         let mut button = TextButton::new(1, bytes(&mut text), 2, 10, 20, 30, 12, true);
         button.draw_background();
         assert_eq!(TEXTBTN_RECORD.rect_calls, 1);
-        assert_eq!((TEXTBTN_RECORD.rect_x1, TEXTBTN_RECORD.rect_y1,
-                    TEXTBTN_RECORD.rect_x2, TEXTBTN_RECORD.rect_y2),
-                   (9, 19, 42, 34), "X-1, Y-1, X+Width+2, Y+Height+2");
+        assert_eq!(
+            (
+                TEXTBTN_RECORD.rect_x1,
+                TEXTBTN_RECORD.rect_y1,
+                TEXTBTN_RECORD.rect_x2,
+                TEXTBTN_RECORD.rect_y2
+            ),
+            (9, 19, 42, 34),
+            "X-1, Y-1, X+Width+2, Y+Height+2"
+        );
         assert_eq!(TEXTBTN_RECORD.rect_color, ColorType_BLACK as i32);
     }
 }
@@ -182,8 +209,10 @@ fn the_background_style_follows_the_disabled_and_pressed_flags() {
         button.set_disabled(true);
         reset_record();
         button.draw_background();
-        assert_eq!(TEXTBTN_RECORD.box_style,
-                   BoxStyleEnum_BOXSTYLE_DIS_RAISED as i32);
+        assert_eq!(
+            TEXTBTN_RECORD.box_style,
+            BoxStyleEnum_BOXSTYLE_DIS_RAISED as i32
+        );
     }
 }
 
@@ -195,31 +224,48 @@ fn the_text_position_and_style_are_the_shipped_arithmetic() {
     unsafe {
         textbtn_set_color_scheme(scheme);
         let mut button = TextButton::new(
-            1, bytes(&mut text), anon_0_TPF_8POINT as u16, 10, 20, 30, 12,
-            false);
+            1,
+            bytes(&mut text),
+            anon_0_TPF_8POINT as u16,
+            10,
+            20,
+            30,
+            12,
+            false,
+        );
 
         reset_record();
         button.draw_text(bytes(&mut text));
-        assert_eq!((TEXTBTN_RECORD.fancy_x, TEXTBTN_RECORD.fancy_y), (24, 21),
-                   "X + (Width >> 1) - 1, Y + 1");
+        assert_eq!(
+            (TEXTBTN_RECORD.fancy_x, TEXTBTN_RECORD.fancy_y),
+            (24, 21),
+            "X + (Width >> 1) - 1, Y + 1"
+        );
         assert_eq!(TEXTBTN_RECORD.fancy_back, ColorType_TBLACK);
         assert_eq!(TEXTBTN_RECORD.fancy_fore_is_scheme, 1);
-        assert_eq!(TEXTBTN_RECORD.fancy_flag,
-                   (0x0002 | 0x4000 | 0x1000 | 0x0100) as u16,
-                   "style | USE_GRAD_PAL | MEDIUM_COLOR | CENTER");
+        assert_eq!(
+            TEXTBTN_RECORD.fancy_flag,
+            (0x0002 | 0x4000 | 0x1000 | 0x0100) as u16,
+            "style | USE_GRAD_PAL | MEDIUM_COLOR | CENTER"
+        );
 
         button.set_on(true);
         reset_record();
         button.draw_text(bytes(&mut text));
-        assert_eq!(TEXTBTN_RECORD.fancy_flag,
-                   (0x0002 | 0x4000 | 0x2000 | 0x0100) as u16,
-                   "IsOn selects BRIGHT_COLOR");
+        assert_eq!(
+            TEXTBTN_RECORD.fancy_flag,
+            (0x0002 | 0x4000 | 0x2000 | 0x0100) as u16,
+            "IsOn selects BRIGHT_COLOR"
+        );
 
         button.set_disabled(true);
         reset_record();
         button.draw_text(bytes(&mut text));
-        assert_eq!(TEXTBTN_RECORD.fancy_flag,
-                   (0x0002 | 0x0100) as u16, "disabled adds no colour bits");
+        assert_eq!(
+            TEXTBTN_RECORD.fancy_flag,
+            (0x0002 | 0x0100) as u16,
+            "disabled adds no colour bits"
+        );
     }
 }
 
@@ -239,8 +285,10 @@ fn draw_text_gates_on_the_stored_string_not_the_argument() {
         reset_record();
         button.draw_text(argument);
         assert_eq!(TEXTBTN_RECORD.fancy_calls, 1);
-        assert_eq!(TEXTBTN_RECORD.fancy_text, argument,
-                   "the argument is printed; the stored string only gates");
+        assert_eq!(
+            TEXTBTN_RECORD.fancy_text, argument,
+            "the argument is printed; the stored string only gates"
+        );
     }
 }
 
@@ -263,8 +311,11 @@ fn set_text_stores_and_resizes_exactly_as_shipped() {
 
         button.set_text(std::ptr::null(), true);
         assert!(button.string().is_null());
-        assert_eq!((button.width(), button.height()), (14, 17),
-                   "resize is gated on the stored string, not the argument");
+        assert_eq!(
+            (button.width(), button.height()),
+            (14, 17),
+            "resize is gated on the stored string, not the argument"
+        );
     }
 }
 

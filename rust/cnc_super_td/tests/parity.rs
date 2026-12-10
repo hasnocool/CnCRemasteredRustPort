@@ -43,10 +43,20 @@ fn voices() -> Vec<i32> {
     }
 }
 
-fn weapon(recharge: i32, recharge_voice: Vox, charging_voice: Vox,
-          impatient_voice: Vox, suspend_voice: Vox) -> Super {
-    Super::new(recharge, recharge_voice, charging_voice, impatient_voice,
-               suspend_voice)
+fn weapon(
+    recharge: i32,
+    recharge_voice: Vox,
+    charging_voice: Vox,
+    impatient_voice: Vox,
+    suspend_voice: Vox,
+) -> Super {
+    Super::new(
+        recharge,
+        recharge_voice,
+        charging_voice,
+        impatient_voice,
+        suspend_voice,
+    )
 }
 
 /// The shipped enums, at their `DEFINES.H` values.
@@ -72,13 +82,19 @@ fn the_fixed_scalers_are_the_shipped_assembly() {
     assert_eq!(fixed_to_cardinal(102, 64), 26);
     assert_eq!(fixed_to_cardinal(102, 128), 51);
     assert_eq!(fixed_to_cardinal(102, 256), 102);
-    assert_eq!(fixed_to_cardinal(0x0FFFFFFF, 0xFF), 0xFFFF,
-               "the high-byte test answers 0xFFFF");
+    assert_eq!(
+        fixed_to_cardinal(0x0FFFFFFF, 0xFF),
+        0xFFFF,
+        "the high-byte test answers 0xFFFF"
+    );
     // `or ebx,ebx; jz fini; shl eax,8; xor edx,edx; div ebx; fini:`.
     assert_eq!(cardinal_to_fixed(100, 25), 64);
     assert_eq!(cardinal_to_fixed(100, 99), 253);
-    assert_eq!(cardinal_to_fixed(0, 25), 25,
-               "a zero base returns the cardinal unchanged");
+    assert_eq!(
+        cardinal_to_fixed(0, 25),
+        25,
+        "a zero base returns the cardinal unchanged"
+    );
 }
 
 /// A new weapon is absent, unready and at stage zero.
@@ -86,8 +102,13 @@ fn the_fixed_scalers_are_the_shipped_assembly() {
 fn a_new_weapon_is_absent() {
     let _serial = serial();
     reset();
-    let s = weapon(100, VOX_ION_CHARGING, VOX_ION_READY, VOX_NOT_READY,
-                   VOX_SUSPENDED);
+    let s = weapon(
+        100,
+        VOX_ION_CHARGING,
+        VOX_ION_READY,
+        VOX_NOT_READY,
+        VOX_SUSPENDED,
+    );
     assert!(!s.is_present());
     assert!(!s.is_ready());
     assert!(!s.is_one_time());
@@ -111,8 +132,10 @@ fn enable_starts_the_charge() {
     assert!(!s.is_one_time());
     assert_eq!(s.control_time(), 100, "the countdown is the recharge time");
     assert_eq!(s.anim_stage(), 0, "no frames have passed");
-    assert!(!s.enable(false, false, false),
-            "a second Enable fails while present");
+    assert!(
+        !s.enable(false, false, false),
+        "a second Enable fails while present"
+    );
 
     unsafe { set_frame(25) };
     assert_eq!(s.control_time(), 75);
@@ -129,11 +152,19 @@ fn enable_starts_the_charge() {
 fn ai_reports_stage_changes_and_expiry() {
     let _serial = serial();
     reset();
-    let mut s = weapon(100, VOX_ION_READY, VOX_ION_CHARGING, VOX_NOT_READY,
-                       VOX_SUSPENDED);
+    let mut s = weapon(
+        100,
+        VOX_ION_READY,
+        VOX_ION_CHARGING,
+        VOX_NOT_READY,
+        VOX_SUSPENDED,
+    );
     assert!(s.enable(false, true, false));
-    assert_eq!(voices(), vec![i32::from(VOX_ION_CHARGING)],
-               "the player hears the charging voice");
+    assert_eq!(
+        voices(),
+        vec![i32::from(VOX_ION_CHARGING)],
+        "the player hears the charging voice"
+    );
 
     unsafe { set_frame(20) };
     assert!(s.ai(true), "the stage moved off the -1 sentinel");
@@ -149,9 +180,11 @@ fn ai_reports_stage_changes_and_expiry() {
     assert_eq!(s.control_time(), 0);
     assert_eq!(s.anim_stage(), ANIMATION_STAGES);
     assert_eq!(s.old_stage(), 26, "expiry does not move the stage");
-    assert_eq!(voices(),
-               vec![i32::from(VOX_ION_CHARGING), i32::from(VOX_ION_READY)],
-               "the player hears the ready voice");
+    assert_eq!(
+        voices(),
+        vec![i32::from(VOX_ION_CHARGING), i32::from(VOX_ION_READY)],
+        "the player hears the ready voice"
+    );
     assert!(!s.ai(true), "a ready weapon reports nothing");
 }
 
@@ -166,8 +199,11 @@ fn suspend_resumes_where_it_stopped() {
     assert!(s.suspend(true));
     assert!(s.is_suspended());
     assert!(!s.suspend(true), "already suspended");
-    assert_eq!(s.anim_stage(), 20,
-               "the shipped stage uses SuspendTime, 80 left is 20 charged");
+    assert_eq!(
+        s.anim_stage(),
+        20,
+        "the shipped stage uses SuspendTime, 80 left is 20 charged"
+    );
     unsafe { set_frame(70) };
     assert_eq!(s.control_time(), 30, "the countdown kept running");
     assert_eq!(s.anim_stage(), 20, "but the displayed stage did not");
@@ -199,12 +235,17 @@ fn quiet_enable_suspends_only_an_ordinary_weapon() {
     assert!(normal.is_suspended(), "quiet starts suspended");
     assert_eq!(normal.control_time(), 100);
     assert_eq!(normal.anim_stage(), 0);
-    assert!(voices().is_empty(), "quiet also suppresses the charging voice");
+    assert!(
+        voices().is_empty(),
+        "quiet also suppresses the charging voice"
+    );
 
     let mut one = weapon(100, VOX_NONE, VOX_NONE, VOX_NONE, VOX_NONE);
     assert!(one.enable(true, false, true));
-    assert!(!one.is_suspended(),
-            "the one-time flag refuses the quiet Suspend");
+    assert!(
+        !one.is_suspended(),
+        "the one-time flag refuses the quiet Suspend"
+    );
 }
 
 /// `Remove` refuses a one-time weapon unless forced, and clears ready+present.
@@ -239,8 +280,10 @@ fn discharged_recharges_or_removes() {
     unsafe { set_frame(10) };
     normal.forced_charge(false);
     assert!(normal.is_ready());
-    assert!(!normal.discharged(false),
-            "the ordinary weapon recharges and answers false");
+    assert!(
+        !normal.discharged(false),
+        "the ordinary weapon recharges and answers false"
+    );
     assert!(!normal.is_ready());
     assert_eq!(normal.control_time(), 50, "the countdown restarted");
     assert_eq!(normal.old_stage(), -1);
@@ -260,8 +303,7 @@ fn discharged_recharges_or_removes() {
 fn forced_charge_fills_and_announces() {
     let _serial = serial();
     reset();
-    let mut s = weapon(100, VOX_ION_READY, VOX_ION_CHARGING, VOX_NONE,
-                       VOX_NONE);
+    let mut s = weapon(100, VOX_ION_READY, VOX_ION_CHARGING, VOX_NONE, VOX_NONE);
     s.forced_charge(true);
     assert!(!s.is_ready(), "an absent weapon refuses the charge");
     assert!(voices().is_empty());
@@ -282,13 +324,14 @@ fn forced_charge_fills_and_announces() {
 fn impatient_click_picks_the_shipped_voice() {
     let _serial = serial();
     reset();
-    let mut s = weapon(100, VOX_NONE, VOX_NONE, VOX_NOT_READY,
-                       VOX_SUSPENDED);
+    let mut s = weapon(100, VOX_NONE, VOX_NONE, VOX_NOT_READY, VOX_SUSPENDED);
     s.impatient_click();
     assert_eq!(voices(), vec![i32::from(VOX_NOT_READY)]);
     unsafe { reset_fixture() };
-    assert!(s.enable(false, false, true),
-            "quiet enable suspends the ordinary weapon");
+    assert!(
+        s.enable(false, false, true),
+        "quiet enable suspends the ordinary weapon"
+    );
     assert!(s.is_suspended());
     s.impatient_click();
     assert_eq!(voices(), vec![i32::from(VOX_SUSPENDED)]);
@@ -310,7 +353,10 @@ fn ai_reports_the_suspension_once() {
     assert!(s.ai(false), "the first stage is a change");
     assert_eq!(s.old_stage(), 20);
     assert!(s.suspend(true));
-    assert!(s.ai(false), "the suspension resets the stage and reports it");
+    assert!(
+        s.ai(false),
+        "the suspension resets the stage and reports it"
+    );
     assert_eq!(s.old_stage(), -1);
     assert!(!s.ai(false), "and only once");
 }

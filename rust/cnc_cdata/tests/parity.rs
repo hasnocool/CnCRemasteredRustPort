@@ -10,20 +10,17 @@
 // `:2758-2768` / `:2926-2940` / `:2946-2960` / `:1171-1200`.
 
 use cnc_cdata::{
-    as_reference, construct_fresh, coord_fixup, create_and_place, create_calls,
-    create_cell, create_one_of, create_type, destroy, from_name, heap_count,
-    init_theater, land_type, name, occupy_list, one_time, snapshot,
-    ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_NONE, HousesType_HOUSE_COUNT,
-    HousesType_HOUSE_GOOD, HousesType_HOUSE_NONE, LandType_LAND_BEACH,
-    LandType_LAND_CLEAR, LandType_LAND_COUNT, LandType_LAND_NONE,
-    LandType_LAND_RIVER, LandType_LAND_ROUGH, LandType_LAND_WATER,
-    RTTIType_RTTI_TEMPLATETYPE, TemplateTypeClass,
-    TemplateType_TEMPLATE_CLEAR1, TemplateType_TEMPLATE_COUNT,
-    TemplateType_TEMPLATE_FIRST, TemplateType_TEMPLATE_NONE,
-    TemplateType_TEMPLATE_SHORE01, TemplateType_TEMPLATE_WATER,
-    TemplateType_TEMPLATE_XTRA0016, TheaterType_THEATER_COUNT,
-    TheaterType_THEATER_INTERIOR, TheaterType_THEATER_NONE,
-    TheaterType_THEATER_SNOW, TheaterType_THEATER_TEMPERATE, SNAPSHOT_LEN,
+    as_reference, construct_fresh, coord_fixup, create_and_place, create_calls, create_cell,
+    create_one_of, create_type, destroy, from_name, heap_count, init_theater, land_type, name,
+    occupy_list, one_time, snapshot, ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_NONE,
+    HousesType_HOUSE_COUNT, HousesType_HOUSE_GOOD, HousesType_HOUSE_NONE, LandType_LAND_BEACH,
+    LandType_LAND_CLEAR, LandType_LAND_COUNT, LandType_LAND_NONE, LandType_LAND_RIVER,
+    LandType_LAND_ROUGH, LandType_LAND_WATER, RTTIType_RTTI_TEMPLATETYPE, TemplateTypeClass,
+    TemplateType_TEMPLATE_CLEAR1, TemplateType_TEMPLATE_COUNT, TemplateType_TEMPLATE_FIRST,
+    TemplateType_TEMPLATE_NONE, TemplateType_TEMPLATE_SHORE01, TemplateType_TEMPLATE_WATER,
+    TemplateType_TEMPLATE_XTRA0016, TheaterType_THEATER_COUNT, TheaterType_THEATER_INTERIOR,
+    TheaterType_THEATER_NONE, TheaterType_THEATER_SNOW, TheaterType_THEATER_TEMPERATE,
+    SNAPSHOT_LEN,
 };
 
 // `Init`, the heap and the creation recorders mutate shared state, so every
@@ -214,10 +211,7 @@ fn the_constructor_is_the_shipped_initialiser() {
         )
     };
     assert!(!type_.is_null());
-    assert_eq!(
-        c_string(unsafe { name(type_) }),
-        "ABCDEFGHIJKLMNOPQRSTUVW"
-    );
+    assert_eq!(c_string(unsafe { name(type_) }), "ABCDEFGHIJKLMNOPQRSTUVW");
     let values = unsafe { snapshot(type_) };
     assert_eq!(values[0], 23, "RTTI_TEMPLATETYPE");
     assert_eq!(values[1], 1, "ID");
@@ -239,9 +233,8 @@ fn the_constructor_is_the_shipped_initialiser() {
 fn the_creation_routines_record_their_arguments() {
     let _serial = serial();
     let before = create_calls();
-    let placed = unsafe {
-        create_and_place(TemplateType_TEMPLATE_CLEAR1, 1234, HousesType_HOUSE_GOOD)
-    };
+    let placed =
+        unsafe { create_and_place(TemplateType_TEMPLATE_CLEAR1, 1234, HousesType_HOUSE_GOOD) };
     assert!(placed);
     let created = unsafe { create_one_of(TemplateType_TEMPLATE_CLEAR1, std::ptr::null_mut()) };
     assert!(!created.is_null());

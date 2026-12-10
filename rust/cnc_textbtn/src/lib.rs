@@ -273,8 +273,7 @@ pub unsafe fn rec_fancy_text_print(
     TEXTBTN_RECORD.fancy_calls += 1;
 }
 
-pub unsafe fn rec_draw_box(x: i32, y: i32, w: i32, h: i32,
-                           style: u32, filled: bool) {
+pub unsafe fn rec_draw_box(x: i32, y: i32, w: i32, h: i32, style: u32, filled: bool) {
     if TEXTBTN_RECORD.box_calls < 1 {
         TEXTBTN_RECORD.box_x = x;
         TEXTBTN_RECORD.box_y = y;
@@ -320,14 +319,30 @@ pub struct TextButton {
 impl TextButton {
     /// `TextButtonClass(unsigned id, char const * text, TextPrintType style,
     /// int x, int y, int w, int h, int blackborder)`.
-    pub unsafe fn new(id: u32, text: *const c_char, style: u16, x: i32,
-                      y: i32, w: i32, h: i32, blackborder: bool) -> Self {
+    pub unsafe fn new(
+        id: u32,
+        text: *const c_char,
+        style: u16,
+        x: i32,
+        y: i32,
+        w: i32,
+        h: i32,
+        blackborder: bool,
+    ) -> Self {
         let mut button = TextButton {
             inner: std::mem::zeroed(),
         };
         TextButtonClass::construct_1(
-            &raw mut button.inner, id, text, style, x, y, w, h,
-            blackborder as i32);
+            &raw mut button.inner,
+            id,
+            text,
+            style,
+            x,
+            y,
+            w,
+            h,
+            blackborder as i32,
+        );
         button
     }
 
@@ -341,15 +356,30 @@ impl TextButton {
     }
 
     /// `TextButtonClass(unsigned id, int text, TextPrintType style, ...)`.
-    pub unsafe fn new_text_id(id: u32, text_id: i32, style: u16, x: i32,
-                              y: i32, w: i32, h: i32,
-                              blackborder: bool) -> Self {
+    pub unsafe fn new_text_id(
+        id: u32,
+        text_id: i32,
+        style: u16,
+        x: i32,
+        y: i32,
+        w: i32,
+        h: i32,
+        blackborder: bool,
+    ) -> Self {
         let mut button = TextButton {
             inner: std::mem::zeroed(),
         };
         TextButtonClass::construct_2(
-            &raw mut button.inner, id, text_id, style, x, y, w, h,
-            blackborder as i32);
+            &raw mut button.inner,
+            id,
+            text_id,
+            style,
+            x,
+            y,
+            w,
+            h,
+            blackborder as i32,
+        );
         button
     }
 
@@ -383,19 +413,45 @@ impl TextButton {
         TextButtonClass::Set_Style(&mut self.inner, style)
     }
 
-    pub fn x(&self) -> i32 { self.inner.X }
-    pub fn y(&self) -> i32 { self.inner.Y }
-    pub fn width(&self) -> i32 { self.inner.Width }
-    pub fn height(&self) -> i32 { self.inner.Height }
-    pub fn id(&self) -> u32 { self.inner.ID }
-    pub fn flags(&self) -> u32 { self.inner.Flags }
-    pub fn is_pressed(&self) -> bool { self.inner.IsPressed != 0 }
-    pub fn is_on(&self) -> bool { self.inner.IsOn != 0 }
-    pub fn is_disabled(&self) -> bool { self.inner.IsDisabled != 0 }
-    pub fn is_to_repaint(&self) -> bool { self.inner.IsToRepaint != 0 }
-    pub fn is_black_border(&self) -> bool { self.inner.IsBlackBorder != 0 }
-    pub fn print_flags(&self) -> u16 { self.inner.PrintFlags }
-    pub fn string(&self) -> *const c_char { self.inner.String }
+    pub fn x(&self) -> i32 {
+        self.inner.X
+    }
+    pub fn y(&self) -> i32 {
+        self.inner.Y
+    }
+    pub fn width(&self) -> i32 {
+        self.inner.Width
+    }
+    pub fn height(&self) -> i32 {
+        self.inner.Height
+    }
+    pub fn id(&self) -> u32 {
+        self.inner.ID
+    }
+    pub fn flags(&self) -> u32 {
+        self.inner.Flags
+    }
+    pub fn is_pressed(&self) -> bool {
+        self.inner.IsPressed != 0
+    }
+    pub fn is_on(&self) -> bool {
+        self.inner.IsOn != 0
+    }
+    pub fn is_disabled(&self) -> bool {
+        self.inner.IsDisabled != 0
+    }
+    pub fn is_to_repaint(&self) -> bool {
+        self.inner.IsToRepaint != 0
+    }
+    pub fn is_black_border(&self) -> bool {
+        self.inner.IsBlackBorder != 0
+    }
+    pub fn print_flags(&self) -> u16 {
+        self.inner.PrintFlags
+    }
+    pub fn string(&self) -> *const c_char {
+        self.inner.String
+    }
 
     /// The stored string as bytes, for comparison without a screen.
     pub fn string_bytes(&self) -> &[u8] {
@@ -437,11 +493,25 @@ pub type Handle = TextButton;
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_textbtn_make(
-    id: u32, text: *const c_char, style: u16, x: i32, y: i32, w: i32,
-    h: i32, blackborder: i32,
+    id: u32,
+    text: *const c_char,
+    style: u16,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    blackborder: i32,
 ) -> *mut Handle {
     Box::into_raw(Box::new(TextButton::new(
-        id, text, style, x, y, w, h, blackborder != 0)))
+        id,
+        text,
+        style,
+        x,
+        y,
+        w,
+        h,
+        blackborder != 0,
+    )))
 }
 
 #[no_mangle]
@@ -451,11 +521,25 @@ pub unsafe extern "C" fn cnc_textbtn_make_default() -> *mut Handle {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_textbtn_make_id(
-    id: u32, text_id: i32, style: u16, x: i32, y: i32, w: i32, h: i32,
+    id: u32,
+    text_id: i32,
+    style: u16,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
     blackborder: i32,
 ) -> *mut Handle {
     Box::into_raw(Box::new(TextButton::new_text_id(
-        id, text_id, style, x, y, w, h, blackborder != 0)))
+        id,
+        text_id,
+        style,
+        x,
+        y,
+        w,
+        h,
+        blackborder != 0,
+    )))
 }
 
 #[no_mangle]
@@ -511,16 +595,12 @@ pub unsafe extern "C" fn cnc_textbtn_is_disabled(button: *const Handle) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_is_to_repaint(
-    button: *const Handle,
-) -> i32 {
+pub unsafe extern "C" fn cnc_textbtn_is_to_repaint(button: *const Handle) -> i32 {
     (*button).is_to_repaint() as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_is_black_border(
-    button: *const Handle,
-) -> i32 {
+pub unsafe extern "C" fn cnc_textbtn_is_black_border(button: *const Handle) -> i32 {
     (*button).is_black_border() as i32
 }
 
@@ -530,15 +610,12 @@ pub unsafe extern "C" fn cnc_textbtn_print_flags(button: *const Handle) -> u16 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_string(
-    button: *const Handle,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_textbtn_string(button: *const Handle) -> *const c_char {
     (*button).string()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_set_pressed(button: *mut Handle,
-                                                  pressed: i32) {
+pub unsafe extern "C" fn cnc_textbtn_set_pressed(button: *mut Handle, pressed: i32) {
     (*button).set_pressed(pressed != 0);
 }
 
@@ -548,40 +625,36 @@ pub unsafe extern "C" fn cnc_textbtn_set_on(button: *mut Handle, on: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_set_disabled(button: *mut Handle,
-                                                   disabled: i32) {
+pub unsafe extern "C" fn cnc_textbtn_set_disabled(button: *mut Handle, disabled: i32) {
     (*button).set_disabled(disabled != 0);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_set_to_repaint(button: *mut Handle,
-                                                     repaint: i32) {
+pub unsafe extern "C" fn cnc_textbtn_set_to_repaint(button: *mut Handle, repaint: i32) {
     (*button).set_to_repaint(repaint != 0);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_set_style(button: *mut Handle,
-                                                style: u16) {
+pub unsafe extern "C" fn cnc_textbtn_set_style(button: *mut Handle, style: u16) {
     (*button).set_style(style);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_set_text(button: *mut Handle,
-                                               text: *const c_char,
-                                               resize: i32) {
+pub unsafe extern "C" fn cnc_textbtn_set_text(
+    button: *mut Handle,
+    text: *const c_char,
+    resize: i32,
+) {
     (*button).set_text(text, resize != 0);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_set_text_id(button: *mut Handle,
-                                                  text_id: i32,
-                                                  resize: i32) {
+pub unsafe extern "C" fn cnc_textbtn_set_text_id(button: *mut Handle, text_id: i32, resize: i32) {
     (*button).set_text_id(text_id, resize != 0);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_draw_me(button: *mut Handle,
-                                              forced: i32) -> i32 {
+pub unsafe extern "C" fn cnc_textbtn_draw_me(button: *mut Handle, forced: i32) -> i32 {
     (*button).draw_me(forced != 0) as i32
 }
 
@@ -591,8 +664,7 @@ pub unsafe extern "C" fn cnc_textbtn_draw_background(button: *mut Handle) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_draw_text(button: *mut Handle,
-                                                text: *const c_char) {
+pub unsafe extern "C" fn cnc_textbtn_draw_text(button: *mut Handle, text: *const c_char) {
     (*button).draw_text(text);
 }
 
@@ -602,9 +674,7 @@ pub unsafe extern "C" fn cnc_textbtn_set_font(height: i8, y_spacing: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_set_color_scheme(
-    scheme: *mut RemapControlType,
-) {
+pub unsafe extern "C" fn cnc_textbtn_set_color_scheme(scheme: *mut RemapControlType) {
     generated::textbtn_set_color_scheme(scheme);
 }
 
@@ -624,9 +694,7 @@ pub unsafe extern "C" fn cnc_textbtn_record() -> *const TextbtnRecord {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_textbtn_pixel_width_of(
-    text: *const c_char,
-) -> u32 {
+pub unsafe extern "C" fn cnc_textbtn_pixel_width_of(text: *const c_char) -> u32 {
     if text.is_null() {
         0
     } else {
@@ -643,17 +711,31 @@ mod tests {
         let mut text = b"button\0".to_vec();
         let button = unsafe {
             TextButton::new(
-                7, text.as_mut_ptr() as *const c_char, 0x0102, 10, 20,
-                -1, -1, false)
+                7,
+                text.as_mut_ptr() as *const c_char,
+                0x0102,
+                10,
+                20,
+                -1,
+                -1,
+                false,
+            )
         };
         assert_eq!(button.x(), 10);
         assert_eq!(button.y(), 20);
-        assert_eq!(button.width(), 44, "`button` is six bytes, six pixels each + 8");
+        assert_eq!(
+            button.width(),
+            44,
+            "`button` is six bytes, six pixels each + 8"
+        );
         assert_eq!(button.height(), 17, "12 + 3 + 2");
         assert_eq!(button.print_flags(), 0x0102);
         assert_eq!(button.string_bytes(), b"button");
         assert_eq!(button.flags(), 5);
-        assert!(!button.is_to_repaint(), "the char-pointer constructor never calls Set_Text");
+        assert!(
+            !button.is_to_repaint(),
+            "the char-pointer constructor never calls Set_Text"
+        );
         assert!(!button.is_black_border());
         text[0] = b'B';
         assert_eq!(button.string_bytes(), b"Button", "the text is not copied");
@@ -662,8 +744,10 @@ mod tests {
     #[test]
     fn the_default_constructor_is_not_flagged() {
         let button = unsafe { TextButton::new_default() };
-        assert_eq!((button.x(), button.y(), button.width(), button.height()),
-                   (0, 0, 0, 0));
+        assert_eq!(
+            (button.x(), button.y(), button.width(), button.height()),
+            (0, 0, 0, 0)
+        );
         assert_eq!(button.print_flags(), 2);
         assert_eq!(button.flags(), 5);
         assert!(!button.is_to_repaint());
@@ -674,11 +758,18 @@ mod tests {
     fn the_text_id_constructor_ignores_txt_none() {
         let none = unsafe { TextButton::new_text_id(1, 0, 2, 0, 0, -1, -1, false) };
         assert!(none.string().is_null(), "TXT_NONE is 0");
-        assert!(!none.is_to_repaint(), "TXT_NONE never reaches Set_Text(char)");
+        assert!(
+            !none.is_to_repaint(),
+            "TXT_NONE never reaches Set_Text(char)"
+        );
 
         let named = unsafe { TextButton::new_text_id(2, 77, 2, 0, 0, -1, -1, false) };
         assert_eq!(named.string_bytes(), b"T77");
-        assert_eq!(named.width(), 26, "`T77` is three bytes, six pixels each + 8");
+        assert_eq!(
+            named.width(),
+            26,
+            "`T77` is three bytes, six pixels each + 8"
+        );
     }
 
     #[test]
@@ -689,18 +780,34 @@ mod tests {
             generated::textbtn_set_color_scheme(scheme);
             reset_record();
             let mut button = TextButton::new(
-                1, text.as_mut_ptr() as *const c_char, 0x0002, 10, 20, 30, 12,
-                false);
+                1,
+                text.as_mut_ptr() as *const c_char,
+                0x0002,
+                10,
+                20,
+                30,
+                12,
+                false,
+            );
             assert!(button.draw_me(true));
             let record = &*cnc_textbtn_record();
             assert_eq!(record.hide_calls, 1);
-            assert_eq!((record.hide_x1, record.hide_y1, record.hide_x2, record.hide_y2),
-                       (10, 20, 39, 31));
+            assert_eq!(
+                (
+                    record.hide_x1,
+                    record.hide_y1,
+                    record.hide_x2,
+                    record.hide_y2
+                ),
+                (10, 20, 39, 31)
+            );
             assert_eq!(record.show_calls, 1);
             assert_eq!(record.rect_calls, 0);
             assert_eq!(record.box_calls, 1);
-            assert_eq!((record.box_x, record.box_y, record.box_w, record.box_h),
-                       (10, 20, 30, 12));
+            assert_eq!(
+                (record.box_x, record.box_y, record.box_w, record.box_h),
+                (10, 20, 30, 12)
+            );
             assert_eq!(record.box_style, 1);
             assert_eq!(record.box_filled, 1);
             assert_eq!(record.fancy_calls, 1);

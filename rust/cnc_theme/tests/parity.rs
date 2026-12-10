@@ -19,8 +19,8 @@
 use cnc_theme::{
     reset_record, set_audio, set_file_available, set_options, set_player, set_scenario,
     set_theme_available, set_theme_normal, set_theme_owner, set_theme_repeat, set_theme_scenario,
-    text_string, theme_data, Theme, ThemeRecord, THEME_COUNT, THEME_FIRST, THEME_LAST,
-    THEME_NONE, THEME_PICK_ANOTHER, THEME_QUIET, TIMER_SECOND,
+    text_string, theme_data, Theme, ThemeRecord, THEME_COUNT, THEME_FIRST, THEME_LAST, THEME_NONE,
+    THEME_PICK_ANOTHER, THEME_QUIET, TIMER_SECOND,
 };
 use std::ffi::{CStr, CString};
 
@@ -44,7 +44,9 @@ fn cstr(pointer: *const std::ffi::c_char) -> String {
     if pointer.is_null() {
         return String::new();
     }
-    unsafe { CStr::from_ptr(pointer) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(pointer) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn record() -> ThemeRecord {
@@ -60,7 +62,10 @@ fn the_table_is_the_shipped_one() {
 
     let first = theme_data(0);
     assert_eq!(cstr(first.Name), "BIGF226M");
-    assert_eq!((first.Fullname, first.Scenario, first.Duration), (435, 0, 307));
+    assert_eq!(
+        (first.Fullname, first.Scenario, first.Duration),
+        (435, 0, 307)
+    );
     assert!(first.Normal && first.Available && !first.Repeat);
     assert_eq!(first.Owner, 491); // HOUSEF_ALLIES
 
@@ -114,7 +119,12 @@ fn play_song_streams_the_aud_name_at_ff() {
     let record = record();
     assert_eq!(record.StreamCalls, 1);
     assert_eq!(record.StreamVolume, 0xFF);
-    assert_eq!(CStr::from_bytes_until_nul(&record.StreamName).unwrap().to_bytes(), b"BIGF226M.AUD");
+    assert_eq!(
+        CStr::from_bytes_until_nul(&record.StreamName)
+            .unwrap()
+            .to_bytes(),
+        b"BIGF226M.AUD"
+    );
 }
 
 #[test]

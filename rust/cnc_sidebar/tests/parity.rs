@@ -180,7 +180,10 @@ fn init_io_buttons_and_zoom_gate() {
     sb.IsRadarActive = false;
     set_is_zoomable(false);
     unsafe {
-        *Session_17_get_mut() = SessionStub { Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32, Play: 0 };
+        *Session_17_get_mut() = SessionStub {
+            Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32,
+            Play: 0,
+        };
         SidebarClass::Init_IO(&mut *sb);
     }
     let st = statics_snapshot(Some(&sb));
@@ -192,7 +195,12 @@ fn add_routing_speech_and_gates() {
     let _g = serial();
     let mut sb = new_sidebar();
     unsafe {
-        assert!(SidebarClass::Add(&mut *sb, RTTIType_RTTI_BUILDINGTYPE, 3, true));
+        assert!(SidebarClass::Add(
+            &mut *sb,
+            RTTIType_RTTI_BUILDINGTYPE,
+            3,
+            true
+        ));
         assert!(SidebarClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 9, false));
         assert!(!SidebarClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 9, false));
         assert!(SidebarClass::Add(&mut *sb, RTTIType_RTTI_SPECIAL, 2, false));
@@ -321,7 +329,10 @@ fn scroll_bounds_and_scold() {
     unsafe {
         for i in 0..6 {
             assert!(SidebarClass_StripClass::Add(
-                &mut sb.Column[1], RTTIType_RTTI_UNIT, i, false
+                &mut sb.Column[1],
+                RTTIType_RTTI_UNIT,
+                i,
+                false
             ));
         }
         // Strip Scroll checks TopIndex (advanced by AI), not Scroller:
@@ -332,7 +343,10 @@ fn scroll_bounds_and_scold() {
         assert!(SidebarClass_StripClass_Scroll(&mut sb.Column[1], false));
         assert_eq!(sb.Column[1].Scroller, 3);
         sb.Column[1].TopIndex = 2;
-        assert!(!SidebarClass_StripClass_Scroll(&mut sb.Column[1], false), "2+4 >= 6");
+        assert!(
+            !SidebarClass_StripClass_Scroll(&mut sb.Column[1], false),
+            "2+4 >= 6"
+        );
         // Scroll up requires TopIndex != 0.
         assert!(SidebarClass_StripClass_Scroll(&mut sb.Column[1], true));
         assert_eq!(sb.Column[1].Scroller, 2);
@@ -361,7 +375,12 @@ fn strip_ai_scroll_animation_and_flash() {
     let col = &mut sb.Column[1];
     unsafe {
         for i in 0..6 {
-            assert!(SidebarClass_StripClass::Add(col, RTTIType_RTTI_UNIT, i, false));
+            assert!(SidebarClass_StripClass::Add(
+                col,
+                RTTIType_RTTI_UNIT,
+                i,
+                false
+            ));
         }
         assert!(SidebarClass_StripClass::Scroll(col, false));
         let mut input: KeyNumType = 0;
@@ -402,8 +421,18 @@ fn strip_ai_completed_factory() {
     set_factory_pool(2, true, false, true, true, RTTIType_RTTI_UNIT as i32, 0);
     unsafe {
         let col = &mut sb.Column[1];
-        assert!(SidebarClass_StripClass::Add(col, RTTIType_RTTI_UNIT, 5, false));
-        assert!(SidebarClass_StripClass::Factory_Link(col, 2, RTTIType_RTTI_UNIT, 5));
+        assert!(SidebarClass_StripClass::Add(
+            col,
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
+        assert!(SidebarClass_StripClass::Factory_Link(
+            col,
+            2,
+            RTTIType_RTTI_UNIT,
+            5
+        ));
         let mut input: KeyNumType = 0;
         assert!(SidebarClass_StripClass::AI(col, &mut input, 0, 0), "redraw");
     }
@@ -420,12 +449,28 @@ fn factory_link_abandon_both_levels() {
     let mut sb = new_sidebar();
     unsafe {
         assert!(SidebarClass::Add(&mut *sb, RTTIType_RTTI_UNIT, 5, false));
-        assert!(SidebarClass::Factory_Link(&mut *sb, 3, RTTIType_RTTI_UNIT, 5));
+        assert!(SidebarClass::Factory_Link(
+            &mut *sb,
+            3,
+            RTTIType_RTTI_UNIT,
+            5
+        ));
         assert_eq!(sb.Column[1].Buildables[0].Factory, 3);
         assert_eq!(sb.Column[1].IsBuilding, 1);
-        assert_eq!(sb.Column[1].IsToRedraw, 1, "strip Factory_Link flags redraw");
-        assert!(SidebarClass::Abandon_Production(&mut *sb, RTTIType_RTTI_UNIT, 3));
-        assert!(!SidebarClass::Abandon_Production(&mut *sb, RTTIType_RTTI_UNIT, 3));
+        assert_eq!(
+            sb.Column[1].IsToRedraw, 1,
+            "strip Factory_Link flags redraw"
+        );
+        assert!(SidebarClass::Abandon_Production(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            3
+        ));
+        assert!(!SidebarClass::Abandon_Production(
+            &mut *sb,
+            RTTIType_RTTI_UNIT,
+            3
+        ));
     }
     assert_eq!(sb.Column[1].Buildables[0].Factory, -1);
     assert_eq!(sb.Column[1].IsBuilding, 0);
@@ -441,9 +486,24 @@ fn strip_recalc_phases() {
     set_house_super(&mut *h, 2, true, true, 0);
     unsafe {
         let col = &mut sb.Column[1];
-        assert!(SidebarClass_StripClass::Add(col, RTTIType_RTTI_UNIT, 5, false));
-        assert!(SidebarClass_StripClass::Add(col, RTTIType_RTTI_SPECIAL, 2, false));
-        assert!(SidebarClass_StripClass::Add(col, RTTIType_RTTI_SPECIAL, 9, false));
+        assert!(SidebarClass_StripClass::Add(
+            col,
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
+        assert!(SidebarClass_StripClass::Add(
+            col,
+            RTTIType_RTTI_SPECIAL,
+            2,
+            false
+        ));
+        assert!(SidebarClass_StripClass::Add(
+            col,
+            RTTIType_RTTI_SPECIAL,
+            9,
+            false
+        ));
     }
     // Tech absent: unit removed (redraw), special-2 kept, special-9 removed.
     set_tech(false, false, 0, 0, 0);
@@ -454,7 +514,10 @@ fn strip_recalc_phases() {
     assert_eq!(sb.Column[1].TopIndex, 0);
     // Sidebar Recalc routes both columns; glyphx session early-outs.
     unsafe {
-        *Session_17_get_mut() = SessionStub { Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32, Play: 0 };
+        *Session_17_get_mut() = SessionStub {
+            Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32,
+            Play: 0,
+        };
         sb.IsToRedraw = 0;
         SidebarClass::Recalc(&mut *sb);
         assert_eq!(sb.IsToRedraw, 0);
@@ -482,7 +545,12 @@ fn strip_draw_cameo_and_production() {
     set_tech(true, true, 3, 100, 0xCA0E0);
     unsafe {
         let col = &mut sb.Column[1];
-        assert!(SidebarClass_StripClass::Add(col, RTTIType_RTTI_UNIT, 5, false));
+        assert!(SidebarClass_StripClass::Add(
+            col,
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
         SidebarClass_StripClass::Draw_It(col, false);
     }
     let stub = stub_snapshot();
@@ -500,7 +568,12 @@ fn strip_draw_cameo_and_production() {
     set_factory_pool(2, true, false, true, true, RTTIType_RTTI_UNIT as i32, 5);
     unsafe {
         let col = &mut sb.Column[1];
-        assert!(SidebarClass_StripClass::Factory_Link(col, 2, RTTIType_RTTI_UNIT, 5));
+        assert!(SidebarClass_StripClass::Factory_Link(
+            col,
+            2,
+            RTTIType_RTTI_UNIT,
+            5
+        ));
         col.IsToRedraw = 1;
         SidebarClass_StripClass::Draw_It(col, false);
     }
@@ -531,7 +604,12 @@ fn strip_draw_darken_and_clock() {
     set_hack_prevented(true);
     unsafe {
         let col = &mut sb.Column[1];
-        assert!(SidebarClass_StripClass::Add(col, RTTIType_RTTI_UNIT, 5, false));
+        assert!(SidebarClass_StripClass::Add(
+            col,
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
         SidebarClass_StripClass::Draw_It(col, false);
     }
     let stub = stub_snapshot();
@@ -545,7 +623,12 @@ fn strip_draw_darken_and_clock() {
     set_factory_pool(2, true, false, false, true, RTTIType_RTTI_UNIT as i32, 2);
     unsafe {
         let col = &mut sb.Column[1];
-        assert!(SidebarClass_StripClass::Factory_Link(col, 2, RTTIType_RTTI_UNIT, 5));
+        assert!(SidebarClass_StripClass::Factory_Link(
+            col,
+            2,
+            RTTIType_RTTI_UNIT,
+            5
+        ));
         col.IsToRedraw = 1;
         SidebarClass_StripClass::Draw_It(col, false);
     }
@@ -593,7 +676,10 @@ fn sidebar_draw_and_ai_paths() {
     assert_eq!(stub[16], 1, "PowerClass::AI at end");
     // GlyphX session: AI delegates straight to PowerClass.
     unsafe {
-        *Session_17_get_mut() = SessionStub { Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32, Play: 0 };
+        *Session_17_get_mut() = SessionStub {
+            Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32,
+            Play: 0,
+        };
         let mut input: KeyNumType = 0;
         SidebarClass::AI(&mut *sb, &mut input, 0, 0);
     }
@@ -610,7 +696,12 @@ fn select_action_tech_paths() {
     set_player(&mut h);
     set_tech(true, true, 0, 100, 0xCA0E0);
     unsafe {
-        assert!(SidebarClass_StripClass::Add(&mut sb.Column[1], RTTIType_RTTI_UNIT, 5, false));
+        assert!(SidebarClass_StripClass::Add(
+            &mut sb.Column[1],
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
         let sel = &mut SelectButton_42_get_mut()[1][0];
         SidebarClass_StripClass_SelectClass::Set_Owner(sel, &mut sb.Column[1], 0);
         assert_eq!(sel.X, 566);
@@ -642,7 +733,12 @@ fn select_action_factory_paths() {
     set_player(&mut h);
     set_tech(true, true, 0, 100, 0);
     unsafe {
-        assert!(SidebarClass_StripClass::Add(&mut sb.Column[1], RTTIType_RTTI_UNIT, 5, false));
+        assert!(SidebarClass_StripClass::Add(
+            &mut sb.Column[1],
+            RTTIType_RTTI_UNIT,
+            5,
+            false
+        ));
         let sel = &mut SelectButton_42_get_mut()[1][0];
         SidebarClass_StripClass_SelectClass::Set_Owner(sel, &mut sb.Column[1], 0);
         let mut input: KeyNumType = 0;
@@ -655,7 +751,12 @@ fn select_action_factory_paths() {
         assert_eq!(stub_snapshot()[1], 2, "VOX_NO_FACTORY");
         // Linked factory building: LEFTPRESS -> VOX_NO_FACTORY (no event).
         set_factory_pool(2, false, false, false, true, RTTIType_RTTI_UNIT as i32, 0);
-        assert!(SidebarClass_StripClass::Factory_Link(&mut sb.Column[1], 2, RTTIType_RTTI_UNIT, 5));
+        assert!(SidebarClass_StripClass::Factory_Link(
+            &mut sb.Column[1],
+            2,
+            RTTIType_RTTI_UNIT,
+            5
+        ));
         let ev_before = stub_snapshot()[4];
         SidebarClass_StripClass_SelectClass::Action(sel, 0x0001, &mut input);
         assert_eq!(stub_snapshot()[1], 2);
@@ -683,7 +784,12 @@ fn select_action_special_paths() {
     set_tech(false, false, 0, 0, 0);
     unsafe {
         // Sonar pulse (spc 0), ready: SPECIAL_PLACE event.
-        assert!(SidebarClass_StripClass::Add(&mut sb.Column[1], RTTIType_RTTI_SPECIAL, 0, false));
+        assert!(SidebarClass_StripClass::Add(
+            &mut sb.Column[1],
+            RTTIType_RTTI_SPECIAL,
+            0,
+            false
+        ));
         h.SuperWeapon[0].Ready = true;
         let sel = &mut SelectButton_42_get_mut()[1][0];
         SidebarClass_StripClass_SelectClass::Set_Owner(sel, &mut sb.Column[1], 0);
@@ -696,7 +802,12 @@ fn select_action_special_paths() {
         SidebarClass_StripClass_SelectClass::Action(sel, 0x0008, &mut input);
         assert_eq!(stub_snapshot()[30], 100);
         // Nuclear (spc 1) ready: targeting mode + VOX_SELECT_TARGET.
-        assert!(SidebarClass_StripClass::Add(&mut sb.Column[1], RTTIType_RTTI_SPECIAL, 1, false));
+        assert!(SidebarClass_StripClass::Add(
+            &mut sb.Column[1],
+            RTTIType_RTTI_SPECIAL,
+            1,
+            false
+        ));
         h.SuperWeapon[1].Ready = true;
         let sel1 = &mut SelectButton_42_get_mut()[1][1];
         SidebarClass_StripClass_SelectClass::Set_Owner(sel1, &mut sb.Column[1], 1);

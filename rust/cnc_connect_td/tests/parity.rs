@@ -88,7 +88,9 @@ fn the_command_table_is_the_shipped_table() {
 #[test]
 fn out_of_range_commands_have_no_name() {
     for command in [-2, -1, PACKET_COUNT, PACKET_COUNT + 1, 1000] {
-        assert!(Connection::command_name(command).is_none(),
-                "command {command} should have no name");
+        assert!(
+            Connection::command_name(command).is_none(),
+            "command {command} should have no name"
+        );
     }
 }

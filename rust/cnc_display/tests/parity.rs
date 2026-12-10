@@ -62,12 +62,23 @@ fn coord_pixel_conversions() {
         let tac = XY_Coord_30(10 * 256, 8 * 256);
         (*ptr).TacticalCoord = tac;
         (*ptr).DesiredTacticalCoord = tac;
-        assert_eq!(DisplayClass::Pixel_To_Coord(ptr, 34, 34), XY_Coord_30(11 * 256, 9 * 256));
-        assert_eq!(DisplayClass::Click_Cell_Calc(ptr, 34, 34), XY_Cell_29(11, 9));
+        assert_eq!(
+            DisplayClass::Pixel_To_Coord(ptr, 34, 34),
+            XY_Coord_30(11 * 256, 9 * 256)
+        );
+        assert_eq!(
+            DisplayClass::Click_Cell_Calc(ptr, 34, 34),
+            XY_Cell_29(11, 9)
+        );
         assert_eq!(DisplayClass::Click_Cell_Calc(ptr, 0, 0), -1);
         let mut x = -1;
         let mut y = -1;
-        assert!(DisplayClass::Coord_To_Pixel(ptr, XY_Coord_30(11 * 256, 9 * 256), &mut x, &mut y));
+        assert!(DisplayClass::Coord_To_Pixel(
+            ptr,
+            XY_Coord_30(11 * 256, 9 * 256),
+            &mut x,
+            &mut y
+        ));
         assert_eq!((x, y), (24, 24));
     }
 }
@@ -111,14 +122,24 @@ fn scroll_edges() {
         DisplayClass::Set_Tactical_Position(ptr, XY_Coord_30(20 * 256, 20 * 256));
         *ScenarioInit_86_get_mut() = 0;
         let mut dist = 256;
-        assert!(DisplayClass::Scroll_Map(ptr, DirType_DIR_E, &mut dist, true));
+        assert!(DisplayClass::Scroll_Map(
+            ptr,
+            DirType_DIR_E,
+            &mut dist,
+            true
+        ));
         assert_eq!(dist, 256);
         // Shipped Set_Tactical_Position ignores its input coordinate
         // (xx/yy start at 0), so Desired becomes the map origin.
         assert_eq!((*ptr).DesiredTacticalCoord, 0);
         assert_eq!((*ptr).TacticalCoord, 0); // origin bug above: input ignored
         let mut zero = 0;
-        assert!(!DisplayClass::Scroll_Map(ptr, DirType_DIR_N, &mut zero, true));
+        assert!(!DisplayClass::Scroll_Map(
+            ptr,
+            DirType_DIR_N,
+            &mut zero,
+            true
+        ));
     }
 }
 
@@ -134,7 +155,9 @@ fn shadow_and_map_cell() {
         DisplayClass::Set_View_Dimensions(ptr, 0, 0, 16, 12);
         for dy in -1i32..=1 {
             for dx in -1i32..=1 {
-                if dx == 0 && dy == 0 { continue; }
+                if dx == 0 && dy == 0 {
+                    continue;
+                }
                 let cell = XY_Cell_29(10 + dx, 10 + dy);
                 let c = display_cell(ptr, cell as i32);
                 CellClass::Set_Mapped(c, player, true);
@@ -166,14 +189,24 @@ fn proximity_check() {
         let list: [i16; 2] = [0, 32767];
         let trycell = XY_Cell_29(10, 10);
         assert!(!DisplayClass::Passes_Proximity_Check(
-            ptr, bt as *const ObjectTypeClass, HousesType_HOUSE_SPAIN, list.as_ptr(), trycell));
+            ptr,
+            bt as *const ObjectTypeClass,
+            HousesType_HOUSE_SPAIN,
+            list.as_ptr(),
+            trycell
+        ));
         let base = new_object(5);
         (*(base as *mut TechnoClass)).House = player;
         (*(base as *mut TechnoClass)).Class = bt as *const TechnoTypeClass;
         let east = display_cell(ptr, XY_Cell_29(11, 10) as i32);
         (*east).BuildingPtr = base as *mut BuildingClass;
         assert!(DisplayClass::Passes_Proximity_Check(
-            ptr, bt as *const ObjectTypeClass, HousesType_HOUSE_SPAIN, list.as_ptr(), trycell));
+            ptr,
+            bt as *const ObjectTypeClass,
+            HousesType_HOUSE_SPAIN,
+            list.as_ptr(),
+            trycell
+        ));
     }
 }
 
@@ -184,11 +217,32 @@ fn mouse_up_shapes() {
     let ptr = &*d as *const DisplayClass as *mut DisplayClass;
     let cell = unsafe { XY_Cell_29(10, 10) };
     unsafe {
-        DisplayClass::Mouse_Left_Up(ptr, cell, true, std::ptr::null_mut(), ActionType_ACTION_REPAIR, false);
+        DisplayClass::Mouse_Left_Up(
+            ptr,
+            cell,
+            true,
+            std::ptr::null_mut(),
+            ActionType_ACTION_REPAIR,
+            false,
+        );
         assert_eq!((*ptr).LastMouseShape, MouseType_MOUSE_NO_REPAIR as i32);
-        DisplayClass::Mouse_Left_Up(ptr, cell, false, std::ptr::null_mut(), ActionType_ACTION_SELECT, false);
+        DisplayClass::Mouse_Left_Up(
+            ptr,
+            cell,
+            false,
+            std::ptr::null_mut(),
+            ActionType_ACTION_SELECT,
+            false,
+        );
         assert_eq!((*ptr).LastMouseShape, MouseType_MOUSE_CAN_SELECT as i32);
-        DisplayClass::Mouse_Left_Up(ptr, cell, false, std::ptr::null_mut(), ActionType_ACTION_NUKE_BOMB, false);
+        DisplayClass::Mouse_Left_Up(
+            ptr,
+            cell,
+            false,
+            std::ptr::null_mut(),
+            ActionType_ACTION_NUKE_BOMB,
+            false,
+        );
         assert_eq!((*ptr).LastMouseShape, MouseType_MOUSE_NUCLEAR_BOMB as i32);
     }
 }
@@ -202,7 +256,12 @@ fn ini_roundtrip() {
     let ini_ptr = &*ini as *const CCINIClass as *mut CCINIClass;
     unsafe {
         let set = |sec: &[u8], entry: &[u8], v: i32| {
-            CCINIClass::Stub_Set_Int(ini_ptr, sec.as_ptr() as *const c_char, entry.as_ptr() as *const c_char, v);
+            CCINIClass::Stub_Set_Int(
+                ini_ptr,
+                sec.as_ptr() as *const c_char,
+                entry.as_ptr() as *const c_char,
+                v,
+            );
         };
         set(b"Map\0", b"X\0", 2);
         set(b"Map\0", b"Y\0", 3);
@@ -216,8 +275,24 @@ fn ini_roundtrip() {
         let out = new_ini();
         let out_ptr = &*out as *const CCINIClass as *mut CCINIClass;
         DisplayClass::Write_INI(ptr, out_ptr);
-        assert_eq!(CCINIClass::Get_Int(out_ptr, b"Map\0".as_ptr() as *const c_char, b"Width\0".as_ptr() as *const c_char, -1), 50);
-        assert_eq!(CCINIClass::Get_Int(out_ptr, b"Waypoints\0".as_ptr() as *const c_char, b"98\0".as_ptr() as *const c_char, -1), 1234);
+        assert_eq!(
+            CCINIClass::Get_Int(
+                out_ptr,
+                b"Map\0".as_ptr() as *const c_char,
+                b"Width\0".as_ptr() as *const c_char,
+                -1
+            ),
+            50
+        );
+        assert_eq!(
+            CCINIClass::Get_Int(
+                out_ptr,
+                b"Waypoints\0".as_ptr() as *const c_char,
+                b"98\0".as_ptr() as *const c_char,
+                -1
+            ),
+            1234
+        );
     }
 }
 
@@ -234,7 +309,14 @@ fn calculated_cell_north() {
     unsafe {
         Stub_Set_Random_Values_154(rv.as_ptr(), 1);
         let cell = DisplayClass::Calculated_Cell(
-            ptr, SourceType_SOURCE_NORTH, -1, -1, SpeedType_SPEED_FOOT, false, MZoneType_MZONE_NORMAL);
+            ptr,
+            SourceType_SOURCE_NORTH,
+            -1,
+            -1,
+            SpeedType_SPEED_FOOT,
+            false,
+            MZoneType_MZONE_NORMAL,
+        );
         assert_eq!(cell, XY_Cell_29(5, -1));
     }
 }
@@ -268,8 +350,12 @@ fn select_these_box() {
         DisplayClass::Submit(ptr, unit, LayerType_LAYER_GROUND);
         DisplayClass::Submit(ptr, far, LayerType_LAYER_GROUND);
         DisplayClass::Select_These(ptr, XY_Coord_30(0, 0), XY_Coord_30(2560, 2560), false);
-        let cur = CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
-        assert_eq!(DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Count_3(cur), 1);
+        let cur =
+            CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
+        assert_eq!(
+            DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Count_3(cur),
+            1
+        );
         let first = *DynamicVectorArrayClass_ObjectClass_ptr__20__0_::operator_index_5(cur, 0);
         assert_eq!(first, unit);
     }

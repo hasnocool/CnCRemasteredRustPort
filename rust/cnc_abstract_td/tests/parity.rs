@@ -204,7 +204,11 @@ fn delete_this_restores_the_first_word_and_runs_the_closure_destructor() {
 
     a.delete_this();
 
-    assert_eq!(a.first_word(), before, "the first word is restored verbatim");
+    assert_eq!(
+        a.first_word(),
+        before,
+        "the first word is restored verbatim"
+    );
     assert_eq!(destruct_calls(), 1);
     assert_eq!(a.coord(), before, "the flattened first word is Coord");
 }

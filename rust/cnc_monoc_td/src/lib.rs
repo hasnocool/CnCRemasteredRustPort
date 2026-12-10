@@ -761,7 +761,14 @@ pub unsafe extern "C" fn cnc_monoc_td_mono_text_print(
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_monoc_td_mono_draw_rect(x: i32, y: i32, w: i32, h: i32, attrib: i32, thick: i32) {
+pub extern "C" fn cnc_monoc_td_mono_draw_rect(
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    attrib: i32,
+    thick: i32,
+) {
     unsafe { generated::Mono_Draw_Rect_10(x, y, w, h, attrib, thick) }
 }
 

@@ -215,9 +215,7 @@ impl CheckBox {
     /// what the base `ToggleClass::Action` decides. `key` is written through
     /// exactly as the shipped reference parameter is.
     pub fn action(&mut self, flags: u32, key: &mut u32) -> bool {
-        unsafe {
-            generated::CheckBoxClass::Action(&mut self.raw, flags, key as *mut u32) != 0
-        }
+        unsafe { generated::CheckBoxClass::Action(&mut self.raw, flags, key as *mut u32) != 0 }
     }
 
     pub fn turn_on(&mut self) {

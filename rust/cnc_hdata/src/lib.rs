@@ -35,8 +35,8 @@ mod generated {
 }
 
 pub use generated::{
-    AbstractTypeClass, HouseTypeClass, CCINIClass, TFixedIHeapClass,
-    RemapControlType, RTTIType, HousesType, PlayerColorType,
+    AbstractTypeClass, CCINIClass, HouseTypeClass, HousesType, PlayerColorType, RTTIType,
+    RemapControlType, TFixedIHeapClass,
 };
 
 use std::sync::Once;
@@ -129,9 +129,8 @@ pub fn biases(house: i32) -> [i32; 7] {
 /// The suffix bytes without the NUL padding.
 pub fn suffix(house: i32) -> &'static [u8] {
     let h = as_reference(house);
-    let bytes = unsafe {
-        std::slice::from_raw_parts(h.Suffix.as_ptr() as *const u8, h.Suffix.len())
-    };
+    let bytes =
+        unsafe { std::slice::from_raw_parts(h.Suffix.as_ptr() as *const u8, h.Suffix.len()) };
     let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
     &bytes[..end]
 }
@@ -139,9 +138,8 @@ pub fn suffix(house: i32) -> &'static [u8] {
 /// The INI name as a byte slice.
 pub fn ini_name(house: i32) -> &'static [u8] {
     let h = as_reference(house);
-    let bytes = unsafe {
-        std::slice::from_raw_parts(h.IniName.as_ptr() as *const u8, h.IniName.len())
-    };
+    let bytes =
+        unsafe { std::slice::from_raw_parts(h.IniName.as_ptr() as *const u8, h.IniName.len()) };
     let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
     &bytes[..end]
 }
@@ -154,12 +152,7 @@ pub fn new_ini() -> CCINIClass {
 /// `CCINIClass::Put_Fixed`, the harness's database writer.
 pub fn ini_put(ini: &mut CCINIClass, section: &std::ffi::CStr, entry: &std::ffi::CStr, value: i32) {
     unsafe {
-        generated::CCINIClass::Put_Fixed(
-            ini,
-            section.as_ptr(),
-            entry.as_ptr(),
-            value,
-        );
+        generated::CCINIClass::Put_Fixed(ini, section.as_ptr(), entry.as_ptr(), value);
     }
 }
 

@@ -80,14 +80,11 @@ pub mod impact {
 /// The speeds `DEFINES.H` carries, spelled as their enumerators.
 pub use generated::{
     MPHType_MPH_FAST as MPH_FAST, MPHType_MPH_IMMOBILE as MPH_IMMOBILE,
-    MPHType_MPH_KINDA_SLOW as MPH_KINDA_SLOW,
-    MPHType_MPH_LIGHT_SPEED as MPH_LIGHT_SPEED,
+    MPHType_MPH_KINDA_SLOW as MPH_KINDA_SLOW, MPHType_MPH_LIGHT_SPEED as MPH_LIGHT_SPEED,
     MPHType_MPH_MEDIUM as MPH_MEDIUM, MPHType_MPH_MEDIUM_FAST as MPH_MEDIUM_FAST,
-    MPHType_MPH_MEDIUM_FASTER as MPH_MEDIUM_FASTER,
-    MPHType_MPH_MEDIUM_SLOW as MPH_MEDIUM_SLOW,
+    MPHType_MPH_MEDIUM_FASTER as MPH_MEDIUM_FASTER, MPHType_MPH_MEDIUM_SLOW as MPH_MEDIUM_SLOW,
     MPHType_MPH_ROCKET as MPH_ROCKET, MPHType_MPH_SLOW as MPH_SLOW,
-    MPHType_MPH_SLOW_ISH as MPH_SLOW_ISH,
-    MPHType_MPH_VERY_FAST as MPH_VERY_FAST,
+    MPHType_MPH_SLOW_ISH as MPH_SLOW_ISH, MPHType_MPH_VERY_FAST as MPH_VERY_FAST,
     MPHType_MPH_VERY_SLOW as MPH_VERY_SLOW,
 };
 
@@ -178,8 +175,7 @@ pub fn fixed_to_cardinal(base: u32, fixed: u32) -> u32 {
 /// `div`, the shipped division, handed back through the caller's storage so both
 /// halves of the test see the same quotient and remainder.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fly_td_div(numer: i32, denom: i32,
-                                        quot: *mut i32, rem: *mut i32) {
+pub unsafe extern "C" fn cnc_fly_td_div(numer: i32, denom: i32, quot: *mut i32, rem: *mut i32) {
     let r = div(numer, denom);
     *quot = r.quot;
     *rem = r.rem;
@@ -211,8 +207,7 @@ pub unsafe extern "C" fn cnc_fly_td_speed_accum(f: *const Fly) -> i32 {
 
 /// Set the throttle.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fly_td_fly_speed(f: *mut Fly, speed: i32,
-                                              maximum: i32) {
+pub unsafe extern "C" fn cnc_fly_td_fly_speed(f: *mut Fly, speed: i32, maximum: i32) {
     (*f).fly_speed(speed, maximum as MPHType)
 }
 
@@ -220,8 +215,7 @@ pub unsafe extern "C" fn cnc_fly_td_fly_speed(f: *mut Fly, speed: i32,
 /// the outcome -- so a caller can test the edge case, which is the coordinate
 /// being put back.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fly_td_physics(f: *mut Fly, coord: *mut u32,
-                                            facing: i32) -> i32 {
+pub unsafe extern "C" fn cnc_fly_td_physics(f: *mut Fly, coord: *mut u32, facing: i32) -> i32 {
     (*f).physics(&mut *coord, facing as DirType) as i32
 }
 

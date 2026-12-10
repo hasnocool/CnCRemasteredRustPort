@@ -10,11 +10,11 @@
 // diminishing-steps curve (`:373-403`).
 
 use cnc_power_td::{
-    cnc_power_td_ai, cnc_power_td_draw_it, cnc_power_td_init_clear,
-    cnc_power_td_one_time, cnc_power_td_power_height,
-    cnc_power_td_refresh_cells, cnc_power_td_record, cnc_power_td_record_reset,
-    cnc_power_td_set_house, cnc_power_td_set_lock, cnc_power_td_set_map,
-    cnc_power_td_set_screen, cnc_power_td_set_sidebar, cnc_power_td_window_get,
+    cnc_power_td_ai, cnc_power_td_draw_it, cnc_power_td_init_clear, cnc_power_td_one_time,
+    cnc_power_td_power_height, cnc_power_td_record, cnc_power_td_record_reset,
+    cnc_power_td_refresh_cells, cnc_power_td_set_house, cnc_power_td_set_lock,
+    cnc_power_td_set_map, cnc_power_td_set_screen, cnc_power_td_set_sidebar,
+    cnc_power_td_window_get,
 };
 
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -116,14 +116,14 @@ fn one_time_factor1_geometry() {
     assert_eq!(g[3], 200 - (20 + 96 + 13)); // PowHeight
     assert_eq!(g[4], 5 << 0); // PowLineSpace
     assert_eq!(g[5], (8 << 0) - 4); // PowLineWidth
-    // The shape lookups: POWER.SHP (factor 0) through the mix file and
-    // PWRBAR.SHP through the hires layer.
+                                    // The shape lookups: POWER.SHP (factor 0) through the mix file and
+                                    // PWRBAR.SHP through the hires layer.
     let r = record();
     assert_eq!(r.RetrieveCalls, 2);
     assert_eq!(r.RetrieveWhich[0], 0); // mix
     assert_eq!(r.RetrieveName[0], 0); // POWER.SHP
     assert_eq!(r.RetrieveWhich[1], 1); // hires
-    // The base One_Time recorded first.
+                                       // The base One_Time recorded first.
     assert_eq!(r.BaseKind[0], 1);
 }
 
@@ -205,8 +205,8 @@ fn draw_it_complete_pins_shapes_windows_and_marker() {
     assert_eq!(r.DrawY[2], 200); // bottom - drain_height + 1 = 199 - 0 + 1
     assert_eq!(r.DrawWindow[2], 0); // WINDOW_MAIN
     assert_eq!(r.DrawFlags[2], 0); // SHAPE_NORMAL
-    // The clip windows: first `[0, 0, 320, bottom-power_height = 199]`,
-    // then the filled-region `[.., 199, 320, 1]` (`WINDOW_CUSTOM` row 6).
+                                   // The clip windows: first `[0, 0, 320, bottom-power_height = 199]`,
+                                   // then the filled-region `[.., 199, 320, 1]` (`WINDOW_CUSTOM` row 6).
     let win = unsafe { std::slice::from_raw_parts(cnc_power_td_window_get(), 64) };
     assert_eq!(&win[48..56], &[0, 199, 320, 1, 0, 0, 0, 0]);
     // PowHeight 71: bottom = 129 + 71 - 1 = 199.
@@ -396,8 +396,8 @@ fn power_height_curve_matches_the_shipped_steps() {
     assert_eq!(ph(100), 11); // (69 - 0) / 6
     assert_eq!(ph(200), 20); // 11 + (69 - 11) / 6 = 11 + 9
     assert_eq!(ph(300), 28); // 20 + (69 - 20) / 6 = 20 + 8
-    // The remainder prorates: one full step's 11 units, scaled by
-    // 50/100 = 5; a remainder alone is `(69 / 6) * 50 / 100`.
+                             // The remainder prorates: one full step's 11 units, scaled by
+                             // 50/100 = 5; a remainder alone is `(69 / 6) * 50 / 100`.
     assert_eq!(ph(50), 5);
     assert_eq!(ph(0), 0);
 }

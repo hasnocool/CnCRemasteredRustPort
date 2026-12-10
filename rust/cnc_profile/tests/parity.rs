@@ -165,7 +165,9 @@ fn an_existing_entry_is_replaced_in_place() {
     assert_eq!(c_prefix(&p), b"[Sound]\r\nCard=7\r\n\0");
 
     let mut p = room(SMALL);
-    assert!(write_private_profile_string(c"Sound", c"Card", c"SB16", &mut p));
+    assert!(write_private_profile_string(
+        c"Sound", c"Card", c"SB16", &mut p
+    ));
     assert_eq!(c_prefix(&p), b"[Sound]\r\nCard=SB16\r\n\0");
 }
 
@@ -174,7 +176,9 @@ fn an_existing_entry_is_replaced_in_place() {
 #[test]
 fn a_new_section_is_appended_with_a_blank_line_and_the_entry_follows() {
     let mut p = room(SMALL);
-    assert!(write_private_profile_string(c"Fresh", c"Value", c"x", &mut p));
+    assert!(write_private_profile_string(
+        c"Fresh", c"Value", c"x", &mut p
+    ));
     assert_eq!(
         c_prefix(&p),
         b"[Sound]\r\nCard=0x220\r\n\r\n[Fresh]\r\nValue=x\r\n\0"
@@ -276,7 +280,10 @@ fn the_write_cursor_accepts_a_write_that_ends_at_the_buffer_end() {
     assert_eq!(buf[4..], word);
     assert_eq!(write_bin_length(&mut buf), 8);
 
-    assert!(!write_bin_num(&mut buf, &word, 1), "the cursor is at the end");
+    assert!(
+        !write_bin_num(&mut buf, &word, 1),
+        "the cursor is at the end"
+    );
     assert_eq!(write_bin_pos(&mut buf), 8);
 }
 
@@ -302,5 +309,8 @@ fn the_buffer_getters_answer_the_bound_buffer() {
     assert!(read_bin_init(&mut buf));
     assert_eq!(read_bin_buffer(), buf.as_mut_ptr() as *mut std::ffi::c_char);
     assert!(write_bin_init(&mut buf));
-    assert_eq!(write_bin_buffer(), buf.as_mut_ptr() as *mut std::ffi::c_char);
+    assert_eq!(
+        write_bin_buffer(),
+        buf.as_mut_ptr() as *mut std::ffi::c_char
+    );
 }

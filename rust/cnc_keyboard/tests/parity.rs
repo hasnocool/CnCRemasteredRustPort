@@ -129,26 +129,17 @@ fn message_handler_queues_the_mouse_buttons_and_coordinates() {
     assert_eq!(drain(&mut k), vec![0x0801, 0x34, 0x12]);
 
     keyboard_message_handler(&mut k, 0x0203, 0, l_param);
-    assert_eq!(
-        drain(&mut k),
-        vec![0x0801, 0x34, 0x12, 0x0801, 0x34, 0x12]
-    );
+    assert_eq!(drain(&mut k), vec![0x0801, 0x34, 0x12, 0x0801, 0x34, 0x12]);
 
     keyboard_message_handler(&mut k, 0x0204, 0, l_param);
     assert_eq!(drain(&mut k), vec![0x02, 0x34, 0x12]);
     keyboard_message_handler(&mut k, 0x0206, 0, l_param);
-    assert_eq!(
-        drain(&mut k),
-        vec![0x0802, 0x34, 0x12, 0x0802, 0x34, 0x12]
-    );
+    assert_eq!(drain(&mut k), vec![0x0802, 0x34, 0x12, 0x0802, 0x34, 0x12]);
 
     keyboard_message_handler(&mut k, 0x0207, 0, l_param);
     assert_eq!(drain(&mut k), vec![0x04, 0x34, 0x12]);
     keyboard_message_handler(&mut k, 0x0209, 0, l_param);
-    assert_eq!(
-        drain(&mut k),
-        vec![0x0804, 0x34, 0x12, 0x0804, 0x34, 0x12]
-    );
+    assert_eq!(drain(&mut k), vec![0x0804, 0x34, 0x12, 0x0804, 0x34, 0x12]);
 }
 
 /// `KEYBOARD.CPP:466`: an unrecognised message falls through the switch and

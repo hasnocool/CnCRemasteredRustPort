@@ -253,8 +253,7 @@ pub unsafe extern "C" fn cnc_bmp8_init(handle: *mut Bmp8, filename: *const c_cha
         while *filename.add(len) != 0 {
             len += 1;
         }
-        std::str::from_utf8_unchecked(std::slice::from_raw_parts(
-            filename.cast::<u8>(), len))
+        std::str::from_utf8_unchecked(std::slice::from_raw_parts(filename.cast::<u8>(), len))
     };
     i32::from(f.init(name))
 }
@@ -348,8 +347,7 @@ pub unsafe extern "C" fn cnc_bmp8_read_meta(handle: *const Bmp8, index: i32) -> 
 /// # Safety
 /// `handle` must be a live file and `index`/`offset` in range.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_bmp8_read_byte(handle: *const Bmp8, index: i32,
-                                            offset: i32) -> i32 {
+pub unsafe extern "C" fn cnc_bmp8_read_byte(handle: *const Bmp8, index: i32, offset: i32) -> i32 {
     let Some(f) = handle.as_ref() else { return -1 };
     let reads = f.reads();
     if index < 0 || index >= reads.len() as i32 || offset < 0 {

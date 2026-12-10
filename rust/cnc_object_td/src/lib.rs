@@ -34,18 +34,14 @@ mod generated {
 }
 
 pub use generated::{
-    AbstractClass, AbstractTypeClass, ActionType, AnimClass, AircraftClass,
-    AnimVector, AircraftVector, ArmorType, BuildingClass, BuildingVector,
-    BulletClass, BulletVector, CellClass, Coord_Cell as generated_coord_cell,
-    DirType, EventType, EventType_EVENT_NONE, FacingType,
-    FacingType_FACING_NONE, FireDataType, FootClass, GameType,
-    GraphicViewPortClass, HouseClass, HouseTypeClass, HouseVector,
-    HousesType, HousesType_HOUSE_NONE,
-    InfantryClass, InfantryVector, LayerType, LogicClass,
-    MapClass, MarkType, MissionType, MonoClass, MoveType, ObjectClass,
-    ObjectTypeClass, RadioMessageType, RTTIType, RTTIType_RTTI_INFANTRY,
-    ResultType, SelectedObjectsType,
-    SpecialClass, TeamClass, TeamVector, TechnoClass, TechnoTypeClass,
+    AbstractClass, AbstractTypeClass, ActionType, AircraftClass, AircraftVector, AnimClass,
+    AnimVector, ArmorType, BuildingClass, BuildingVector, BulletClass, BulletVector, CellClass,
+    Coord_Cell as generated_coord_cell, DirType, EventType, EventType_EVENT_NONE, FacingType,
+    FacingType_FACING_NONE, FireDataType, FootClass, GameType, GraphicViewPortClass, HouseClass,
+    HouseTypeClass, HouseVector, HousesType, HousesType_HOUSE_NONE, InfantryClass, InfantryVector,
+    LayerType, LogicClass, MapClass, MarkType, MissionType, MonoClass, MoveType, ObjectClass,
+    ObjectTypeClass, RTTIType, RTTIType_RTTI_INFANTRY, RadioMessageType, ResultType,
+    SelectedObjectsType, SpecialClass, TeamClass, TeamVector, TechnoClass, TechnoTypeClass,
     TriggerClass, UnitClass, UnitVector, WarheadType, WindowNumberType,
 };
 
@@ -86,17 +82,35 @@ pub struct ObjectType {
 
 impl ObjectType {
     pub fn new(
-        is_sentient: bool, is_flammable: bool, is_crushable: bool,
-        is_stealthy: bool, is_selectable: bool, is_legal_target: bool,
-        is_insignificant: bool, is_immune: bool, name: i32,
-        ini: *const std::ffi::c_char, armor: ArmorType, strength: u16,
+        is_sentient: bool,
+        is_flammable: bool,
+        is_crushable: bool,
+        is_stealthy: bool,
+        is_selectable: bool,
+        is_legal_target: bool,
+        is_insignificant: bool,
+        is_immune: bool,
+        name: i32,
+        ini: *const std::ffi::c_char,
+        armor: ArmorType,
+        strength: u16,
     ) -> Self {
         unsafe {
             let mut raw: ObjectTypeClass = std::mem::zeroed();
             ObjectTypeClass::construct(
-                &raw mut raw, is_sentient, is_flammable, is_crushable,
-                is_stealthy, is_selectable, is_legal_target, is_insignificant,
-                is_immune, name, ini, armor, strength,
+                &raw mut raw,
+                is_sentient,
+                is_flammable,
+                is_crushable,
+                is_stealthy,
+                is_selectable,
+                is_legal_target,
+                is_insignificant,
+                is_immune,
+                name,
+                ini,
+                armor,
+                strength,
             );
             ObjectType { raw }
         }
@@ -135,29 +149,75 @@ impl ObjectType {
     pub fn overlap_list(&self) -> *const i16 {
         unsafe { ObjectTypeClass::Overlap_List(&self.raw) }
     }
-    pub fn name(&self) -> i32 { self.raw.Name }
-    pub fn ini_name(&self) -> [i8; 9] { self.raw.IniName }
-    pub fn armor(&self) -> ArmorType { self.raw.Armor }
-    pub fn max_strength(&self) -> u16 { self.raw.MaxStrength }
-    pub fn is_sentient(&self) -> u32 { self.raw.IsSentient }
-    pub fn is_flammable(&self) -> u32 { self.raw.IsFlammable }
-    pub fn is_crushable(&self) -> u32 { self.raw.IsCrushable }
-    pub fn is_stealthy(&self) -> u32 { self.raw.IsStealthy }
-    pub fn is_selectable(&self) -> u32 { self.raw.IsSelectable }
-    pub fn is_legal_target(&self) -> u32 { self.raw.IsLegalTarget }
-    pub fn is_insignificant(&self) -> u32 { self.raw.IsInsignificant }
-    pub fn is_immune(&self) -> u32 { self.raw.IsImmune }
-    pub fn set_is_selectable(&mut self, v: bool) { self.raw.IsSelectable = v as u32; }
-    pub fn set_is_immune(&mut self, v: bool) { self.raw.IsImmune = v as u32; }
-    pub fn set_is_sentient(&mut self, v: bool) { self.raw.IsSentient = v as u32; }
-    pub fn set_max_strength(&mut self, v: u16) { self.raw.MaxStrength = v; }
-    pub fn set_armor(&mut self, v: ArmorType) { self.raw.Armor = v; }
+    pub fn name(&self) -> i32 {
+        self.raw.Name
+    }
+    pub fn ini_name(&self) -> [i8; 9] {
+        self.raw.IniName
+    }
+    pub fn armor(&self) -> ArmorType {
+        self.raw.Armor
+    }
+    pub fn max_strength(&self) -> u16 {
+        self.raw.MaxStrength
+    }
+    pub fn is_sentient(&self) -> u32 {
+        self.raw.IsSentient
+    }
+    pub fn is_flammable(&self) -> u32 {
+        self.raw.IsFlammable
+    }
+    pub fn is_crushable(&self) -> u32 {
+        self.raw.IsCrushable
+    }
+    pub fn is_stealthy(&self) -> u32 {
+        self.raw.IsStealthy
+    }
+    pub fn is_selectable(&self) -> u32 {
+        self.raw.IsSelectable
+    }
+    pub fn is_legal_target(&self) -> u32 {
+        self.raw.IsLegalTarget
+    }
+    pub fn is_insignificant(&self) -> u32 {
+        self.raw.IsInsignificant
+    }
+    pub fn is_immune(&self) -> u32 {
+        self.raw.IsImmune
+    }
+    pub fn set_is_selectable(&mut self, v: bool) {
+        self.raw.IsSelectable = v as u32;
+    }
+    pub fn set_is_immune(&mut self, v: bool) {
+        self.raw.IsImmune = v as u32;
+    }
+    pub fn set_is_sentient(&mut self, v: bool) {
+        self.raw.IsSentient = v as u32;
+    }
+    pub fn set_max_strength(&mut self, v: u16) {
+        self.raw.MaxStrength = v;
+    }
+    pub fn set_armor(&mut self, v: ArmorType) {
+        self.raw.Armor = v;
+    }
 }
 
 impl Default for ObjectType {
     fn default() -> Self {
-        ObjectType::new(false, false, false, false, true, true, false, false,
-                        0, "".as_ptr() as *const std::ffi::c_char, 0, 0)
+        ObjectType::new(
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            0,
+            "".as_ptr() as *const std::ffi::c_char,
+            0,
+            0,
+        )
     }
 }
 
@@ -171,23 +231,45 @@ impl TechnoType {
         unsafe {
             let mut raw: TechnoTypeClass = std::mem::zeroed();
             ObjectTypeClass::construct(
-                &raw mut *( &raw mut raw as *mut ObjectTypeClass),
-                false, false, false, false, true, true, false, false,
-                0, "".as_ptr() as *const std::ffi::c_char, 0, 0,
+                &raw mut *(&raw mut raw as *mut ObjectTypeClass),
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                0,
+                "".as_ptr() as *const std::ffi::c_char,
+                0,
+                0,
             );
             raw.IsLeader = is_leader as u32;
             TechnoType { raw }
         }
     }
-    pub fn is_leader(&self) -> u32 { self.raw.IsLeader }
-    pub fn set_is_leader(&mut self, v: bool) { self.raw.IsLeader = v as u32; }
+    pub fn is_leader(&self) -> u32 {
+        self.raw.IsLeader
+    }
+    pub fn set_is_leader(&mut self, v: bool) {
+        self.raw.IsLeader = v as u32;
+    }
     pub fn set_is_selectable(&mut self, v: bool) {
         self.raw.IsSelectable = v as u32;
     }
-    pub fn set_is_immune(&mut self, v: bool) { self.raw.IsImmune = v as u32; }
-    pub fn set_is_sentient(&mut self, v: bool) { self.raw.IsSentient = v as u32; }
-    pub fn set_max_strength(&mut self, v: u16) { self.raw.MaxStrength = v; }
-    pub fn set_armor(&mut self, v: ArmorType) { self.raw.Armor = v; }
+    pub fn set_is_immune(&mut self, v: bool) {
+        self.raw.IsImmune = v as u32;
+    }
+    pub fn set_is_sentient(&mut self, v: bool) {
+        self.raw.IsSentient = v as u32;
+    }
+    pub fn set_max_strength(&mut self, v: u16) {
+        self.raw.MaxStrength = v;
+    }
+    pub fn set_armor(&mut self, v: ArmorType) {
+        self.raw.Armor = v;
+    }
 }
 
 /// A house (`HouseClass`, narrowed to the `Class->House` walk).
@@ -199,18 +281,35 @@ pub struct GameHouse {
 impl GameHouse {
     pub fn new(house: HousesType) -> Self {
         GameHouse {
-            raw: HouseClass { Class: std::ptr::null(), DetachCalls: 0, DetachTarget: 0, DetachAll: 0 },
+            raw: HouseClass {
+                Class: std::ptr::null(),
+                DetachCalls: 0,
+                DetachTarget: 0,
+                DetachAll: 0,
+            },
             ty: HouseTypeClass { House: house },
         }
     }
-    pub fn ptr(&mut self) -> *mut HouseClass { &raw mut self.raw }
+    pub fn ptr(&mut self) -> *mut HouseClass {
+        &raw mut self.raw
+    }
     /// Point `Class` at the owned `HouseTypeClass` (call after the
     /// value reaches its final address).
-    pub fn link_class(&mut self) { self.raw.Class = &raw const self.ty; }
-    pub fn house(&self) -> HousesType { self.ty.House }
-    pub fn detach_calls(&self) -> i32 { self.raw.DetachCalls }
-    pub fn detach_target(&self) -> u16 { self.raw.DetachTarget }
-    pub fn detach_all(&self) -> i32 { self.raw.DetachAll }
+    pub fn link_class(&mut self) {
+        self.raw.Class = &raw const self.ty;
+    }
+    pub fn house(&self) -> HousesType {
+        self.ty.House
+    }
+    pub fn detach_calls(&self) -> i32 {
+        self.raw.DetachCalls
+    }
+    pub fn detach_target(&self) -> u16 {
+        self.raw.DetachTarget
+    }
+    pub fn detach_all(&self) -> i32 {
+        self.raw.DetachAll
+    }
 }
 
 /// A trigger recorder.
@@ -220,10 +319,20 @@ pub struct GameTrigger {
 
 impl GameTrigger {
     pub fn new() -> Self {
-        GameTrigger { raw: TriggerClass { SpringCalls: 0, LastEvent: EventType_EVENT_NONE, LastObject: std::ptr::null_mut() } }
+        GameTrigger {
+            raw: TriggerClass {
+                SpringCalls: 0,
+                LastEvent: EventType_EVENT_NONE,
+                LastObject: std::ptr::null_mut(),
+            },
+        }
     }
-    pub fn spring_calls(&self) -> i32 { self.raw.SpringCalls }
-    pub fn last_event(&self) -> EventType { self.raw.LastEvent }
+    pub fn spring_calls(&self) -> i32 {
+        self.raw.SpringCalls
+    }
+    pub fn last_event(&self) -> EventType {
+        self.raw.LastEvent
+    }
 }
 
 /// A mono recorder.
@@ -232,8 +341,12 @@ pub struct GameMono {
 }
 
 impl GameMono {
-    pub fn new() -> Self { GameMono { raw: MonoClass {} } }
-    pub fn ptr(&mut self) -> *mut MonoClass { &raw mut self.raw }
+    pub fn new() -> Self {
+        GameMono { raw: MonoClass {} }
+    }
+    pub fn ptr(&mut self) -> *mut MonoClass {
+        &raw mut self.raw
+    }
 }
 
 /// A viewport recorder (`LogicPage`).
@@ -243,11 +356,28 @@ pub struct GameViewport {
 
 impl GameViewport {
     pub fn new() -> Self {
-        GameViewport { raw: GraphicViewPortClass { DrawLineCalls: 0, LastX1: 0, LastY1: 0, LastX2: 0, LastY2: 0, LastColor: 0 } }
+        GameViewport {
+            raw: GraphicViewPortClass {
+                DrawLineCalls: 0,
+                LastX1: 0,
+                LastY1: 0,
+                LastX2: 0,
+                LastY2: 0,
+                LastColor: 0,
+            },
+        }
     }
-    pub fn draw_line_calls(&self) -> i32 { self.raw.DrawLineCalls }
+    pub fn draw_line_calls(&self) -> i32 {
+        self.raw.DrawLineCalls
+    }
     pub fn last(&self) -> (i32, i32, i32, i32, i32) {
-        (self.raw.LastX1, self.raw.LastY1, self.raw.LastX2, self.raw.LastY2, self.raw.LastColor)
+        (
+            self.raw.LastX1,
+            self.raw.LastY1,
+            self.raw.LastX2,
+            self.raw.LastY2,
+            self.raw.LastColor,
+        )
     }
 }
 
@@ -258,39 +388,101 @@ pub struct GameObject {
 
 impl GameObject {
     pub fn new() -> Self {
-        GameObject { raw: ObjectClass::default() }
+        GameObject {
+            raw: ObjectClass::default(),
+        }
     }
-    pub fn raw(&self) -> *const ObjectClass { &self.raw }
-    pub fn raw_mut(&mut self) -> *mut ObjectClass { &raw mut self.raw }
+    pub fn raw(&self) -> *const ObjectClass {
+        &self.raw
+    }
+    pub fn raw_mut(&mut self) -> *mut ObjectClass {
+        &raw mut self.raw
+    }
 
-    pub fn coord(&self) -> u32 { self.raw.Coord }
-    pub fn set_coord(&mut self, v: u32) { self.raw.Coord = v; }
-    pub fn strength(&self) -> i16 { self.raw.Strength }
-    pub fn set_strength(&mut self, v: i16) { self.raw.Strength = v; }
-    pub fn is_down(&self) -> u32 { self.raw.IsDown }
-    pub fn set_is_down(&mut self, v: bool) { self.raw.IsDown = v as u32; }
-    pub fn is_to_damage(&self) -> u32 { self.raw.IsToDamage }
-    pub fn set_is_to_damage(&mut self, v: bool) { self.raw.IsToDamage = v as u32; }
-    pub fn is_to_display(&self) -> u32 { self.raw.IsToDisplay }
-    pub fn set_is_to_display(&mut self, v: bool) { self.raw.IsToDisplay = v as u32; }
-    pub fn is_in_limbo(&self) -> u32 { self.raw.IsInLimbo }
-    pub fn set_is_in_limbo(&mut self, v: bool) { self.raw.IsInLimbo = v as u32; }
-    pub fn is_selected(&self) -> u32 { self.raw.IsSelected }
-    pub fn set_is_selected(&mut self, v: bool) { self.raw.IsSelected = v as u32; }
-    pub fn is_selected_mask(&self) -> u16 { self.raw.IsSelectedMask }
-    pub fn set_is_selected_mask(&mut self, v: u16) { self.raw.IsSelectedMask = v; }
-    pub fn is_anim_attached(&self) -> u32 { self.raw.IsAnimAttached }
-    pub fn set_is_anim_attached(&mut self, v: bool) { self.raw.IsAnimAttached = v as u32; }
-    pub fn is_active(&self) -> u32 { self.raw.IsActive }
-    pub fn set_is_active(&mut self, v: bool) { self.raw.IsActive = v as u32; }
-    pub fn owner_house(&self) -> HousesType { self.raw.OwnerHouse }
-    pub fn set_owner_house(&mut self, v: HousesType) { self.raw.OwnerHouse = v; }
-    pub fn set_can_enter(&mut self, v: MoveType) { self.raw.CanEnterResult = v; }
-    pub fn set_class_of(&mut self, ty: *const ObjectTypeClass) { self.raw.ClassOf = ty; }
-    pub fn set_trigger(&mut self, t: *mut TriggerClass) { self.raw.Trigger = t; }
-    pub fn set_techno_override(&mut self, v: bool) { self.raw.TechnoOverride = v as i32; }
-    pub fn set_layer_override(&mut self, v: i32) { self.raw.LayerOverride = v; }
-    pub fn set_rtti_override(&mut self, v: i32) { self.raw.RTTIOverride = v; }
+    pub fn coord(&self) -> u32 {
+        self.raw.Coord
+    }
+    pub fn set_coord(&mut self, v: u32) {
+        self.raw.Coord = v;
+    }
+    pub fn strength(&self) -> i16 {
+        self.raw.Strength
+    }
+    pub fn set_strength(&mut self, v: i16) {
+        self.raw.Strength = v;
+    }
+    pub fn is_down(&self) -> u32 {
+        self.raw.IsDown
+    }
+    pub fn set_is_down(&mut self, v: bool) {
+        self.raw.IsDown = v as u32;
+    }
+    pub fn is_to_damage(&self) -> u32 {
+        self.raw.IsToDamage
+    }
+    pub fn set_is_to_damage(&mut self, v: bool) {
+        self.raw.IsToDamage = v as u32;
+    }
+    pub fn is_to_display(&self) -> u32 {
+        self.raw.IsToDisplay
+    }
+    pub fn set_is_to_display(&mut self, v: bool) {
+        self.raw.IsToDisplay = v as u32;
+    }
+    pub fn is_in_limbo(&self) -> u32 {
+        self.raw.IsInLimbo
+    }
+    pub fn set_is_in_limbo(&mut self, v: bool) {
+        self.raw.IsInLimbo = v as u32;
+    }
+    pub fn is_selected(&self) -> u32 {
+        self.raw.IsSelected
+    }
+    pub fn set_is_selected(&mut self, v: bool) {
+        self.raw.IsSelected = v as u32;
+    }
+    pub fn is_selected_mask(&self) -> u16 {
+        self.raw.IsSelectedMask
+    }
+    pub fn set_is_selected_mask(&mut self, v: u16) {
+        self.raw.IsSelectedMask = v;
+    }
+    pub fn is_anim_attached(&self) -> u32 {
+        self.raw.IsAnimAttached
+    }
+    pub fn set_is_anim_attached(&mut self, v: bool) {
+        self.raw.IsAnimAttached = v as u32;
+    }
+    pub fn is_active(&self) -> u32 {
+        self.raw.IsActive
+    }
+    pub fn set_is_active(&mut self, v: bool) {
+        self.raw.IsActive = v as u32;
+    }
+    pub fn owner_house(&self) -> HousesType {
+        self.raw.OwnerHouse
+    }
+    pub fn set_owner_house(&mut self, v: HousesType) {
+        self.raw.OwnerHouse = v;
+    }
+    pub fn set_can_enter(&mut self, v: MoveType) {
+        self.raw.CanEnterResult = v;
+    }
+    pub fn set_class_of(&mut self, ty: *const ObjectTypeClass) {
+        self.raw.ClassOf = ty;
+    }
+    pub fn set_trigger(&mut self, t: *mut TriggerClass) {
+        self.raw.Trigger = t;
+    }
+    pub fn set_techno_override(&mut self, v: bool) {
+        self.raw.TechnoOverride = v as i32;
+    }
+    pub fn set_layer_override(&mut self, v: i32) {
+        self.raw.LayerOverride = v;
+    }
+    pub fn set_rtti_override(&mut self, v: i32) {
+        self.raw.RTTIOverride = v;
+    }
 
     pub fn what_am_i(&self) -> RTTIType {
         unsafe { self.raw.What_Am_I() }
@@ -313,35 +505,69 @@ impl GameObject {
     pub fn get_ownable(&self) -> u8 {
         unsafe { ObjectClass::Get_Ownable(&self.raw) }
     }
-    pub fn can_repair(&self) -> bool { unsafe { ObjectClass::Can_Repair(&self.raw) } }
-    pub fn can_demolish(&self) -> bool { unsafe { ObjectClass::Can_Demolish(&self.raw) } }
-    pub fn can_demolish_unit(&self) -> bool { unsafe { ObjectClass::Can_Demolish_Unit(&self.raw) } }
-    pub fn can_capture(&self) -> bool { unsafe { ObjectClass::Can_Capture(&self.raw) } }
-    pub fn can_player_fire(&self) -> bool { unsafe { ObjectClass::Can_Player_Fire(&self.raw) } }
-    pub fn can_player_move(&self) -> bool { unsafe { ObjectClass::Can_Player_Move(&self.raw) } }
-    pub fn target_coord(&self) -> u32 { unsafe { ObjectClass::Target_Coord(&self.raw) } }
-    pub fn center_coord(&self) -> u32 { unsafe { ObjectClass::Center_Coord(&self.raw) } }
-    pub fn render_coord(&self) -> u32 { unsafe { ObjectClass::Render_Coord(&self.raw) } }
-    pub fn docking_coord(&self) -> u32 { unsafe { ObjectClass::Docking_Coord(&self.raw) } }
-    pub fn sort_y(&self) -> u32 { unsafe { ObjectClass::Sort_Y(&self.raw) } }
+    pub fn can_repair(&self) -> bool {
+        unsafe { ObjectClass::Can_Repair(&self.raw) }
+    }
+    pub fn can_demolish(&self) -> bool {
+        unsafe { ObjectClass::Can_Demolish(&self.raw) }
+    }
+    pub fn can_demolish_unit(&self) -> bool {
+        unsafe { ObjectClass::Can_Demolish_Unit(&self.raw) }
+    }
+    pub fn can_capture(&self) -> bool {
+        unsafe { ObjectClass::Can_Capture(&self.raw) }
+    }
+    pub fn can_player_fire(&self) -> bool {
+        unsafe { ObjectClass::Can_Player_Fire(&self.raw) }
+    }
+    pub fn can_player_move(&self) -> bool {
+        unsafe { ObjectClass::Can_Player_Move(&self.raw) }
+    }
+    pub fn target_coord(&self) -> u32 {
+        unsafe { ObjectClass::Target_Coord(&self.raw) }
+    }
+    pub fn center_coord(&self) -> u32 {
+        unsafe { ObjectClass::Center_Coord(&self.raw) }
+    }
+    pub fn render_coord(&self) -> u32 {
+        unsafe { ObjectClass::Render_Coord(&self.raw) }
+    }
+    pub fn docking_coord(&self) -> u32 {
+        unsafe { ObjectClass::Docking_Coord(&self.raw) }
+    }
+    pub fn sort_y(&self) -> u32 {
+        unsafe { ObjectClass::Sort_Y(&self.raw) }
+    }
     pub fn fire_data(&self, which: i32) -> FireDataType {
         unsafe { ObjectClass::Fire_Data(&self.raw, which) }
     }
     pub fn fire_coord(&self, which: i32) -> u32 {
         unsafe { ObjectClass::Fire_Coord(&self.raw, which) }
     }
-    pub fn health_ratio(&self) -> u32 { unsafe { ObjectClass::Health_Ratio(&self.raw) } }
-    pub fn full_name(&self) -> i32 { unsafe { ObjectClass::Full_Name(&self.raw) } }
-    pub fn value(&self) -> i32 { unsafe { ObjectClass::Value(&self.raw) } }
-    pub fn get_mission(&self) -> MissionType { unsafe { ObjectClass::Get_Mission(&self.raw) } }
+    pub fn health_ratio(&self) -> u32 {
+        unsafe { ObjectClass::Health_Ratio(&self.raw) }
+    }
+    pub fn full_name(&self) -> i32 {
+        unsafe { ObjectClass::Full_Name(&self.raw) }
+    }
+    pub fn value(&self) -> i32 {
+        unsafe { ObjectClass::Value(&self.raw) }
+    }
+    pub fn get_mission(&self) -> MissionType {
+        unsafe { ObjectClass::Get_Mission(&self.raw) }
+    }
     pub fn weapon_range(&self, which: i32) -> i32 {
         unsafe { ObjectClass::Weapon_Range(&self.raw, which) }
     }
     pub fn in_range(&self, coord: u32, dist: i32) -> bool {
         unsafe { ObjectClass::In_Range(&self.raw, coord, dist) }
     }
-    pub fn as_target(&self) -> u16 { unsafe { ObjectClass::As_Target(&self.raw) } }
-    pub fn catch_fire(&mut self) -> bool { unsafe { ObjectClass::Catch_Fire(&raw mut self.raw) } }
+    pub fn as_target(&self) -> u16 {
+        unsafe { ObjectClass::As_Target(&self.raw) }
+    }
+    pub fn catch_fire(&mut self) -> bool {
+        unsafe { ObjectClass::Catch_Fire(&raw mut self.raw) }
+    }
     pub fn exit_object(&mut self) -> i32 {
         unsafe { ObjectClass::Exit_Object(&raw mut self.raw, std::ptr::null_mut()) }
     }
@@ -355,7 +581,9 @@ impl GameObject {
         unsafe { ObjectClass::Who_Can_Build_Me(&self.raw, false, false) }
     }
 
-    pub fn limbo(&mut self) -> bool { unsafe { ObjectClass::Limbo(&raw mut self.raw) } }
+    pub fn limbo(&mut self) -> bool {
+        unsafe { ObjectClass::Limbo(&raw mut self.raw) }
+    }
     pub fn unlimbo(&mut self, coord: u32, dir: DirType) -> bool {
         unsafe { ObjectClass::Unlimbo(&raw mut self.raw, coord, dir) }
     }
@@ -371,7 +599,9 @@ impl GameObject {
     pub fn select(&mut self, allow_mixed: bool) -> bool {
         unsafe { ObjectClass::Select(&raw mut self.raw, allow_mixed) }
     }
-    pub fn unselect(&mut self) { unsafe { ObjectClass::Unselect(&raw mut self.raw) } }
+    pub fn unselect(&mut self) {
+        unsafe { ObjectClass::Unselect(&raw mut self.raw) }
+    }
     pub fn unselect_all_players(&mut self) {
         unsafe { ObjectClass::Unselect_All_Players(&raw mut self.raw) }
     }
@@ -393,10 +623,22 @@ impl GameObject {
     pub fn detach_all(&mut self, all: bool) {
         unsafe { ObjectClass::Detach_All(&raw mut self.raw, all) }
     }
-    pub fn receive_message(&mut self, message: RadioMessageType, param: *mut i64) -> RadioMessageType {
-        unsafe { ObjectClass::Receive_Message(&raw mut self.raw, std::ptr::null_mut(), message, param) }
+    pub fn receive_message(
+        &mut self,
+        message: RadioMessageType,
+        param: *mut i64,
+    ) -> RadioMessageType {
+        unsafe {
+            ObjectClass::Receive_Message(&raw mut self.raw, std::ptr::null_mut(), message, param)
+        }
     }
-    pub fn take_damage(&mut self, damage: *mut i32, distance: i32, warhead: WarheadType, source: *mut TechnoClass) -> ResultType {
+    pub fn take_damage(
+        &mut self,
+        damage: *mut i32,
+        distance: i32,
+        warhead: WarheadType,
+        source: *mut TechnoClass,
+    ) -> ResultType {
         unsafe { ObjectClass::Take_Damage(&raw mut self.raw, damage, distance, warhead, source) }
     }
     pub fn render(&mut self, forced: bool) -> bool {
@@ -405,12 +647,24 @@ impl GameObject {
     pub fn debug_dump(&self, mono: *mut MonoClass) {
         unsafe { ObjectClass::Debug_Dump(&self.raw, mono) }
     }
-    pub fn repair(&mut self, v: i32) { unsafe { ObjectClass::Repair(&raw mut self.raw, v) } }
-    pub fn sell_back(&mut self, v: i32) { unsafe { ObjectClass::Sell_Back(&raw mut self.raw, v) } }
-    pub fn fire_out(&mut self) { unsafe { ObjectClass::Fire_Out(&raw mut self.raw) } }
-    pub fn hidden(&mut self) { unsafe { ObjectClass::Hidden(&raw mut self.raw) } }
-    pub fn look(&mut self, v: bool) { unsafe { ObjectClass::Look(&raw mut self.raw, v) } }
-    pub fn do_shimmer(&mut self) { unsafe { ObjectClass::Do_Shimmer(&raw mut self.raw) } }
+    pub fn repair(&mut self, v: i32) {
+        unsafe { ObjectClass::Repair(&raw mut self.raw, v) }
+    }
+    pub fn sell_back(&mut self, v: i32) {
+        unsafe { ObjectClass::Sell_Back(&raw mut self.raw, v) }
+    }
+    pub fn fire_out(&mut self) {
+        unsafe { ObjectClass::Fire_Out(&raw mut self.raw) }
+    }
+    pub fn hidden(&mut self) {
+        unsafe { ObjectClass::Hidden(&raw mut self.raw) }
+    }
+    pub fn look(&mut self, v: bool) {
+        unsafe { ObjectClass::Look(&raw mut self.raw, v) }
+    }
+    pub fn do_shimmer(&mut self) {
+        unsafe { ObjectClass::Do_Shimmer(&raw mut self.raw) }
+    }
     pub fn scatter(&mut self, c: u32, a: bool, b: bool) {
         unsafe { ObjectClass::Scatter(&raw mut self.raw, c, a, b) }
     }
@@ -423,7 +677,9 @@ impl GameObject {
 }
 
 impl Default for GameObject {
-    fn default() -> Self { GameObject::new() }
+    fn default() -> Self {
+        GameObject::new()
+    }
 }
 
 /// A techno recorder object (the `(TechnoClass *)this` casts).
@@ -435,29 +691,53 @@ impl GameTechno {
     pub fn new() -> Self {
         unsafe {
             let mut raw: TechnoClass = std::mem::zeroed();
-            ObjectClass::construct(&raw mut *( &raw mut raw as *mut ObjectClass));
+            ObjectClass::construct(&raw mut *(&raw mut raw as *mut ObjectClass));
             raw.TechnoOverride = 1;
             GameTechno { raw }
         }
     }
-    pub fn object(&mut self) -> *mut ObjectClass { &raw mut self.raw as *mut ObjectClass }
-    pub fn set_is_loaner(&mut self, v: bool) { self.raw.IsALoaner = v as u32; }
-    pub fn set_risk(&mut self, v: i32) { self.raw.RiskValue = v; }
-    pub fn set_owner(&mut self, v: HousesType) { self.raw.TechnoOwnerHouse = v; }
-    pub fn set_strength(&mut self, v: i16) { self.raw.Strength = v; }
-    pub fn set_coord(&mut self, v: u32) { self.raw.Coord = v; }
-    pub fn set_class_of(&mut self, ty: *const ObjectTypeClass) { self.raw.ClassOf = ty; }
-    pub fn set_is_down(&mut self, v: bool) { self.raw.IsDown = v as u32; }
-    pub fn set_is_active(&mut self, v: bool) { self.raw.IsActive = v as u32; }
-    pub fn set_is_in_limbo(&mut self, v: bool) { self.raw.IsInLimbo = v as u32; }
-    pub fn set_is_to_display(&mut self, v: bool) { self.raw.IsToDisplay = v as u32; }
+    pub fn object(&mut self) -> *mut ObjectClass {
+        &raw mut self.raw as *mut ObjectClass
+    }
+    pub fn set_is_loaner(&mut self, v: bool) {
+        self.raw.IsALoaner = v as u32;
+    }
+    pub fn set_risk(&mut self, v: i32) {
+        self.raw.RiskValue = v;
+    }
+    pub fn set_owner(&mut self, v: HousesType) {
+        self.raw.TechnoOwnerHouse = v;
+    }
+    pub fn set_strength(&mut self, v: i16) {
+        self.raw.Strength = v;
+    }
+    pub fn set_coord(&mut self, v: u32) {
+        self.raw.Coord = v;
+    }
+    pub fn set_class_of(&mut self, ty: *const ObjectTypeClass) {
+        self.raw.ClassOf = ty;
+    }
+    pub fn set_is_down(&mut self, v: bool) {
+        self.raw.IsDown = v as u32;
+    }
+    pub fn set_is_active(&mut self, v: bool) {
+        self.raw.IsActive = v as u32;
+    }
+    pub fn set_is_in_limbo(&mut self, v: bool) {
+        self.raw.IsInLimbo = v as u32;
+    }
+    pub fn set_is_to_display(&mut self, v: bool) {
+        self.raw.IsToDisplay = v as u32;
+    }
     pub fn mark(&mut self, mark: MarkType) -> bool {
         unsafe { ObjectClass::Mark(self.object(), mark) }
     }
     pub fn select(&mut self, allow_mixed: bool) -> bool {
         unsafe { ObjectClass::Select(self.object(), allow_mixed) }
     }
-    pub fn risk(&self) -> i32 { self.raw.RiskValue }
+    pub fn risk(&self) -> i32 {
+        self.raw.RiskValue
+    }
 }
 
 /// A foot recorder object (the `(FootClass *)this` path cast in `Render`).
@@ -469,23 +749,43 @@ impl GameFoot {
     pub fn new() -> Self {
         unsafe {
             let mut raw: FootClass = std::mem::zeroed();
-            ObjectClass::construct(&raw mut *( &raw mut raw as *mut ObjectClass));
+            ObjectClass::construct(&raw mut *(&raw mut raw as *mut ObjectClass));
             raw.RTTIOverride = RTTIType_RTTI_INFANTRY as i32;
-            for p in raw.Path.iter_mut() { *p = FacingType_FACING_NONE; }
+            for p in raw.Path.iter_mut() {
+                *p = FacingType_FACING_NONE;
+            }
             GameFoot { raw }
         }
     }
-    pub fn object(&mut self) -> *mut ObjectClass { &raw mut self.raw as *mut ObjectClass }
-    pub fn set_head(&mut self, v: u32) { self.raw.HeadToCoord = v; }
-    pub fn set_path(&mut self, idx: usize, v: FacingType) {
-        if idx < CONQUER_PATH_MAX { self.raw.Path[idx] = v; }
+    pub fn object(&mut self) -> *mut ObjectClass {
+        &raw mut self.raw as *mut ObjectClass
     }
-    pub fn set_coord(&mut self, v: u32) { self.raw.Coord = v; }
-    pub fn set_class_of(&mut self, ty: *const ObjectTypeClass) { self.raw.ClassOf = ty; }
-    pub fn set_is_down(&mut self, v: bool) { self.raw.IsDown = v as u32; }
-    pub fn set_is_to_display(&mut self, v: bool) { self.raw.IsToDisplay = v as u32; }
-    pub fn set_is_selected_mask(&mut self, v: u16) { self.raw.IsSelectedMask = v; }
-    pub fn set_is_in_limbo(&mut self, v: bool) { self.raw.IsInLimbo = v as u32; }
+    pub fn set_head(&mut self, v: u32) {
+        self.raw.HeadToCoord = v;
+    }
+    pub fn set_path(&mut self, idx: usize, v: FacingType) {
+        if idx < CONQUER_PATH_MAX {
+            self.raw.Path[idx] = v;
+        }
+    }
+    pub fn set_coord(&mut self, v: u32) {
+        self.raw.Coord = v;
+    }
+    pub fn set_class_of(&mut self, ty: *const ObjectTypeClass) {
+        self.raw.ClassOf = ty;
+    }
+    pub fn set_is_down(&mut self, v: bool) {
+        self.raw.IsDown = v as u32;
+    }
+    pub fn set_is_to_display(&mut self, v: bool) {
+        self.raw.IsToDisplay = v as u32;
+    }
+    pub fn set_is_selected_mask(&mut self, v: u16) {
+        self.raw.IsSelectedMask = v;
+    }
+    pub fn set_is_in_limbo(&mut self, v: bool) {
+        self.raw.IsInLimbo = v as u32;
+    }
     pub fn render(&mut self, forced: bool) -> bool {
         unsafe { ObjectClass::Render(self.object(), forced) }
     }
@@ -523,14 +823,32 @@ pub unsafe extern "C" fn cnc_object_td_modify_damage_calls() -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_type_new(
-    sentient: i32, flammable: i32, crushable: i32, stealthy: i32,
-    selectable: i32, legal: i32, insignificant: i32, immune: i32,
-    name: i32, ini: *const std::ffi::c_char, armor: i32, strength: i32,
+    sentient: i32,
+    flammable: i32,
+    crushable: i32,
+    stealthy: i32,
+    selectable: i32,
+    legal: i32,
+    insignificant: i32,
+    immune: i32,
+    name: i32,
+    ini: *const std::ffi::c_char,
+    armor: i32,
+    strength: i32,
 ) -> *mut ObjectType {
     Box::into_raw(Box::new(ObjectType::new(
-        sentient != 0, flammable != 0, crushable != 0, stealthy != 0,
-        selectable != 0, legal != 0, insignificant != 0, immune != 0,
-        name, ini, armor as ArmorType, strength as u16,
+        sentient != 0,
+        flammable != 0,
+        crushable != 0,
+        stealthy != 0,
+        selectable != 0,
+        legal != 0,
+        insignificant != 0,
+        immune != 0,
+        name,
+        ini,
+        armor as ArmorType,
+        strength as u16,
     )))
 }
 #[no_mangle]
@@ -542,7 +860,10 @@ pub unsafe extern "C" fn cnc_object_td_type_name(ty: *const ObjectType) -> i32 {
     (*ty).name()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_td_type_ini_name(ty: *const ObjectType, out: *mut std::ffi::c_char) {
+pub unsafe extern "C" fn cnc_object_td_type_ini_name(
+    ty: *const ObjectType,
+    out: *mut std::ffi::c_char,
+) {
     let bytes = (*ty).ini_name();
     for i in 0..9 {
         *out.add(i) = bytes[i];
@@ -559,14 +880,30 @@ pub unsafe extern "C" fn cnc_object_td_type_max_strength(ty: *const ObjectType) 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_type_flags(ty: *const ObjectType) -> i32 {
     let mut flags: i32 = 0;
-    if (*ty).is_sentient() != 0 { flags += 1; }
-    if (*ty).is_flammable() != 0 { flags += 2; }
-    if (*ty).is_crushable() != 0 { flags += 4; }
-    if (*ty).is_stealthy() != 0 { flags += 8; }
-    if (*ty).is_selectable() != 0 { flags += 16; }
-    if (*ty).is_legal_target() != 0 { flags += 32; }
-    if (*ty).is_insignificant() != 0 { flags += 64; }
-    if (*ty).is_immune() != 0 { flags += 128; }
+    if (*ty).is_sentient() != 0 {
+        flags += 1;
+    }
+    if (*ty).is_flammable() != 0 {
+        flags += 2;
+    }
+    if (*ty).is_crushable() != 0 {
+        flags += 4;
+    }
+    if (*ty).is_stealthy() != 0 {
+        flags += 8;
+    }
+    if (*ty).is_selectable() != 0 {
+        flags += 16;
+    }
+    if (*ty).is_legal_target() != 0 {
+        flags += 32;
+    }
+    if (*ty).is_insignificant() != 0 {
+        flags += 64;
+    }
+    if (*ty).is_immune() != 0 {
+        flags += 128;
+    }
     flags
 }
 #[no_mangle]
@@ -574,7 +911,11 @@ pub unsafe extern "C" fn cnc_object_td_type_max_pips(ty: *const ObjectType) -> i
     (*ty).max_pips()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_td_type_dimensions(ty: *const ObjectType, w: *mut i32, h: *mut i32) {
+pub unsafe extern "C" fn cnc_object_td_type_dimensions(
+    ty: *const ObjectType,
+    w: *mut i32,
+    h: *mut i32,
+) {
     let dims = (*ty).dimensions();
     *w = dims.0;
     *h = dims.1;
@@ -584,20 +925,35 @@ pub unsafe extern "C" fn cnc_object_td_type_cost(ty: *const ObjectType) -> i32 {
     (*ty).cost_of()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_td_type_time_to_build(ty: *const ObjectType, house: i32) -> i32 {
+pub unsafe extern "C" fn cnc_object_td_type_time_to_build(
+    ty: *const ObjectType,
+    house: i32,
+) -> i32 {
     (*ty).time_to_build(house as HousesType)
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_type_who_null(ty: *const ObjectType) -> i32 {
-    if (*ty).who_can_build_me().is_null() { 1 } else { 0 }
+    if (*ty).who_can_build_me().is_null() {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_type_cameo_null(ty: *const ObjectType) -> i32 {
-    if (*ty).get_cameo_data().is_null() { 1 } else { 0 }
+    if (*ty).get_cameo_data().is_null() {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_type_image_null(ty: *const ObjectType) -> i32 {
-    if (*ty).get_image_data().is_null() { 1 } else { 0 }
+    if (*ty).get_image_data().is_null() {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_type_occupy(ty: *const ObjectType, idx: i32) -> i32 {
@@ -688,7 +1044,10 @@ pub unsafe extern "C" fn cnc_object_td_obj_fire_coord(obj: *const GameObject, wh
     (*obj).fire_coord(which)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_td_obj_fire_distance(obj: *const GameObject, which: i32) -> i32 {
+pub unsafe extern "C" fn cnc_object_td_obj_fire_distance(
+    obj: *const GameObject,
+    which: i32,
+) -> i32 {
     (*obj).fire_data(which).Distance
 }
 #[no_mangle]
@@ -701,7 +1060,11 @@ pub unsafe extern "C" fn cnc_object_td_obj_what_am_i(obj: *const GameObject) -> 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_obj_is_techno(obj: *const GameObject) -> i32 {
-    if (*obj).is_techno() { 1 } else { 0 }
+    if (*obj).is_techno() {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_obj_in_which_layer(obj: *const GameObject) -> i32 {
@@ -737,7 +1100,11 @@ pub unsafe extern "C" fn cnc_object_td_obj_set_rtti_override(obj: *mut GameObjec
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_obj_take_damage(
-    obj: *mut GameObject, damage: *mut i32, distance: i32, warhead: i32, source: *mut GameTechno,
+    obj: *mut GameObject,
+    damage: *mut i32,
+    distance: i32,
+    warhead: i32,
+    source: *mut GameTechno,
 ) -> i32 {
     let source_ptr: *mut TechnoClass = if source.is_null() {
         std::ptr::null_mut()
@@ -748,11 +1115,23 @@ pub unsafe extern "C" fn cnc_object_td_obj_take_damage(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_obj_limbo(obj: *mut GameObject) -> i32 {
-    if (*obj).limbo() { 1 } else { 0 }
+    if (*obj).limbo() {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_td_obj_unlimbo(obj: *mut GameObject, coord: u32, dir: i32) -> i32 {
-    if (*obj).unlimbo(coord, dir as DirType) { 1 } else { 0 }
+pub unsafe extern "C" fn cnc_object_td_obj_unlimbo(
+    obj: *mut GameObject,
+    coord: u32,
+    dir: i32,
+) -> i32 {
+    if (*obj).unlimbo(coord, dir as DirType) {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_obj_debug_dump(obj: *mut GameObject, mono: *mut GameMono) {
@@ -767,7 +1146,10 @@ pub unsafe extern "C" fn cnc_object_td_trigger_destroy(trigger: *mut GameTrigger
     drop(Box::from_raw(trigger));
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_td_obj_set_trigger(obj: *mut GameObject, trigger: *mut GameTrigger) {
+pub unsafe extern "C" fn cnc_object_td_obj_set_trigger(
+    obj: *mut GameObject,
+    trigger: *mut GameTrigger,
+) {
     let trigger_ptr: *mut TriggerClass = if trigger.is_null() {
         std::ptr::null_mut()
     } else {
@@ -801,7 +1183,11 @@ pub unsafe extern "C" fn cnc_object_td_techno_risk(techno: *const GameTechno) ->
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_techno_is_techno(techno: *mut GameTechno) -> i32 {
-    if (*(*techno).object()).Is_Techno() { 1 } else { 0 }
+    if (*(*techno).object()).Is_Techno() {
+        1
+    } else {
+        0
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_mono_new() -> *mut GameMono {
@@ -839,13 +1225,17 @@ fn copy_cstr(src: *const std::ffi::c_char, out: *mut std::ffi::c_char, cap: i32)
     let mut i: usize = 0;
     while !i.ge(&(limit - 1)) {
         let byte = unsafe { *src.add(i) };
-        unsafe { *out.add(i) = byte; }
+        unsafe {
+            *out.add(i) = byte;
+        }
         if byte == 0 {
             return;
         }
         i += 1;
     }
-    unsafe { *out.add(limit - 1) = 0; }
+    unsafe {
+        *out.add(limit - 1) = 0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_td_mono_last_text(out: *mut std::ffi::c_char, cap: i32) {

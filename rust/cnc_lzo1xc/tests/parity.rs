@@ -30,7 +30,10 @@ fn round_trips() {
 fn dictionary_is_the_right_size() {
     let dict = cnc_lzo1xc::new_dict();
     assert_eq!(dict.len(), cnc_lzo1xc::MEM_COMPRESS);
-    assert_eq!(cnc_lzo1xc::MEM_COMPRESS, 16384 * std::mem::size_of::<*const u8>());
+    assert_eq!(
+        cnc_lzo1xc::MEM_COMPRESS,
+        16384 * std::mem::size_of::<*const u8>()
+    );
 }
 
 /// An empty payload compresses to the 20-byte literal run; the round trip

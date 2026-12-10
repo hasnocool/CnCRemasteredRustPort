@@ -8,9 +8,8 @@
 // recorder stands in for the screen.
 
 use cnc_checkbox::{
-    draw_record, reset_draw_record, set_mouse, CheckBox, BLACK, BOXSTYLE_DOWN,
-    CHECKBOX_EXTENT, DKGREY, KEYBOARD, KN_BUTTON, KN_NONE, LEFTRELEASE, LEFTPRESS,
-    LTGREEN,
+    draw_record, reset_draw_record, set_mouse, CheckBox, BLACK, BOXSTYLE_DOWN, CHECKBOX_EXTENT,
+    DKGREY, KEYBOARD, KN_BUTTON, KN_NONE, LEFTPRESS, LEFTRELEASE, LTGREEN,
 };
 
 /// The display recorder and the cursor are process-global (the differential
@@ -33,7 +32,10 @@ fn the_shipped_constructor_is_seven_by_seven() {
     assert!(!box_.is_pressed());
     assert!(!box_.is_to_repaint());
     assert!(!box_.is_toggle_type());
-    assert!(box_.is_sticky(), "the toggle constructor passes sticky=true");
+    assert!(
+        box_.is_sticky(),
+        "the toggle constructor passes sticky=true"
+    );
     assert_eq!(box_.flags(), LEFTPRESS | LEFTRELEASE);
 }
 
@@ -62,12 +64,20 @@ fn forced_draw_paints_the_border_and_the_dark_fill() {
     assert_eq!(record.HideMouse, 1);
     assert_eq!(record.ShowMouse, 1);
     assert_eq!(record.BoxCalls, 1);
-    assert_eq!((record.BoxX, record.BoxY, record.BoxW, record.BoxH), (10, 20, 7, 7));
+    assert_eq!(
+        (record.BoxX, record.BoxY, record.BoxW, record.BoxH),
+        (10, 20, 7, 7)
+    );
     assert_eq!(record.BoxStyle, BOXSTYLE_DOWN as i32);
     assert_eq!(record.BoxFilled, 0);
     assert_eq!(record.FillCalls, 1, "an unchecked box fills once");
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (11, 21, 15, 25)
     );
     assert_eq!(record.FillColor[0], DKGREY as i32);
@@ -98,7 +108,10 @@ fn the_repaint_flag_forces_the_next_draw_and_is_cleared() {
     assert!(!box_.is_to_repaint());
     assert_eq!(draw_record().BoxCalls, 1);
 
-    assert!(!box_.draw_me(false), "the flag was consumed by the first draw");
+    assert!(
+        !box_.draw_me(false),
+        "the flag was consumed by the first draw"
+    );
     assert_eq!(draw_record().BoxCalls, 1);
 }
 
@@ -113,12 +126,22 @@ fn a_checked_box_is_filled_light_green() {
     let record = draw_record();
     assert_eq!(record.FillCalls, 2, "the dark fill, then the green one");
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (11, 21, 15, 25)
     );
     assert_eq!(record.FillColor[0], DKGREY as i32);
     assert_eq!(
-        (record.FillX1[1], record.FillY1[1], record.FillX2[1], record.FillY2[1]),
+        (
+            record.FillX1[1],
+            record.FillY1[1],
+            record.FillX2[1],
+            record.FillY2[1]
+        ),
         (11, 21, 15, 25)
     );
     assert_eq!(record.FillColor[1], LTGREEN as i32);
@@ -135,11 +158,21 @@ fn the_paint_coordinates_are_the_shipped_offsets() {
     let record = draw_record();
     assert_eq!((record.BoxX, record.BoxY), (100, 200));
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (101, 201, 105, 205)
     );
     assert_eq!(
-        (record.FillX1[1], record.FillY1[1], record.FillX2[1], record.FillY2[1]),
+        (
+            record.FillX1[1],
+            record.FillY1[1],
+            record.FillX2[1],
+            record.FillY2[1]
+        ),
         (101, 201, 105, 205)
     );
 }
@@ -155,7 +188,10 @@ fn a_left_release_toggles_the_check() {
     // checkbox has already toggled the check and flagged the repaint.
     assert!(!box_.action(LEFTRELEASE, &mut key));
     assert!(box_.is_on());
-    assert_eq!(key, 0xABCD, "the base never writes the key with no flags left");
+    assert_eq!(
+        key, 0xABCD,
+        "the base never writes the key with no flags left"
+    );
     assert!(box_.is_to_repaint(), "Turn_On flags the redraw");
 
     let mut key = 0xABCD;

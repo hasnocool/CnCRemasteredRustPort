@@ -42,8 +42,8 @@ mod generated {
 }
 
 pub use generated::{
-    GScreenClass, GadgetClass, GraphicBufferClass, GraphicViewPortClass,
-    CNC_GScreen_Record as Record,
+    CNC_GScreen_Record as Record, GScreenClass, GadgetClass, GraphicBufferClass,
+    GraphicViewPortClass,
 };
 
 /// `DEFINES.H:305-333`.
@@ -92,14 +92,7 @@ pub unsafe fn destroy(page: *mut GScreenClass) {
 
 /// A plain `GadgetClass` labelled for the record. The caller owns it and
 /// releases it with [`destroy_gadget`].
-pub fn make_gadget(
-    id: u32,
-    kind: u32,
-    x: i32,
-    y: i32,
-    w: i32,
-    h: i32,
-) -> *mut GadgetClass {
+pub fn make_gadget(id: u32, kind: u32, x: i32, y: i32, w: i32, h: i32) -> *mut GadgetClass {
     let gadget: *mut GadgetClass = Box::into_raw(Box::new(unsafe { std::mem::zeroed() }));
     unsafe {
         GadgetClass::construct_1(gadget, x, y, w, h, 0, 0);
@@ -197,7 +190,10 @@ pub unsafe extern "C" fn cnc_gscreen_td_input(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_gscreen_td_add_button(page: *mut GScreenClass, gadget: *mut GadgetClass) {
+pub unsafe extern "C" fn cnc_gscreen_td_add_button(
+    page: *mut GScreenClass,
+    gadget: *mut GadgetClass,
+) {
     (*page).Add_A_Button(gadget);
 }
 

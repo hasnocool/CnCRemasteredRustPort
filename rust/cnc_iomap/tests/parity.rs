@@ -81,7 +81,7 @@ fn cell_code_decode_pointers() {
         assert_eq!(snap[2], 1002);
         assert_eq!(snap[3], -1); // inactive overlapper cleared
         assert_eq!(snap[8], 0x1234); // CTFFlag untouched by Code
-        // Seed decode table.
+                                     // Seed decode table.
         for (target, id) in [(1001i64, 951i64), (1002, 952)] {
             let o = cnc_iomap_object(target as i32);
             cnc_iomap_object_set(o, 1, target);

@@ -140,7 +140,11 @@ fn a_resident_seek_moves_the_virtual_position_and_clamps() {
     assert_eq!(f.seek(0, SEEK_SET), 0);
     assert_eq!(f.seek(4, SEEK_SET), 4);
     assert_eq!(f.seek(2, SEEK_CUR), 6);
-    assert_eq!(f.seek(0, SEEK_END), 16, "SEEK_END starts at Data.Get_Size()");
+    assert_eq!(
+        f.seek(0, SEEK_END),
+        16,
+        "SEEK_END starts at Data.Get_Size()"
+    );
     assert_eq!(f.seek(100, SEEK_SET), 16, "clamped to the size");
     assert_eq!(f.seek(-100, SEEK_CUR), 0, "then +pos, clamped at 0");
 }
@@ -169,8 +173,12 @@ fn a_disk_mixfile_member_is_read_through_a_bias() {
     // The name is the requested one, not the archive's.
     let mut out = [0 as c_char; 512];
     assert!(unsafe { cnc_ccfile_file_name(&f, out.as_mut_ptr(), 512) } > 0);
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(out.as_ptr()) }.to_str().unwrap(),
-               requested);
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(out.as_ptr()) }
+            .to_str()
+            .unwrap(),
+        requested
+    );
 
     assert_eq!(f.size(), 8, "the bias length, not the archive's size");
     let mut buf = [0u8; 8];
@@ -219,13 +227,19 @@ fn the_compat_shim_opens_by_index() {
         assert!(h >= 0);
         assert_eq!(cnc_ccfile_file_size(h), 8, "File_Size through the slot");
         let mut buf = [0u8; 4];
-        assert_eq!(cnc_ccfile_read_file(h, buf.as_mut_ptr() as *mut c_void, 4), 4);
+        assert_eq!(
+            cnc_ccfile_read_file(h, buf.as_mut_ptr() as *mut c_void, 4),
+            4
+        );
         assert_eq!(&buf, b"0123");
         assert_eq!(cnc_ccfile_seek_file(h, 4, SEEK_SET), 4);
         cnc_ccfile_close_file(h);
         assert_eq!(cnc_ccfile_file_size(h), 0, "closed slot reports 0");
-        assert_eq!(cnc_ccfile_open_file(cname("missing.bin").as_ptr(), READ_MODE),
-                   -1, "WWERROR when the open fails");
+        assert_eq!(
+            cnc_ccfile_open_file(cname("missing.bin").as_ptr(), READ_MODE),
+            -1,
+            "WWERROR when the open fails"
+        );
         cnc_ccfile_close_file(-1);
         cnc_ccfile_seek_file(-1, 0, SEEK_SET);
     }

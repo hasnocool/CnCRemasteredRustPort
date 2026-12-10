@@ -12,8 +12,8 @@
 //! `Process_Global_Packet` never dereferences either argument.
 
 use cnc_netdlg::{
-    client_remote_connect, destroy_connection, init_network, process_global_packet,
-    remote_connect, server_remote_connect, GlobalPacketType, IPXAddressClass,
+    client_remote_connect, destroy_connection, init_network, process_global_packet, remote_connect,
+    server_remote_connect, GlobalPacketType, IPXAddressClass,
 };
 
 /// All five predicates answer `false`, as the shipped stubs do.

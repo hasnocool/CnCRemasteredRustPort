@@ -137,12 +137,7 @@ pub unsafe fn push_datum(q_to: i32) -> *mut c_void {
 }
 
 /// Seed a packet the way the unit's send path builds one.
-pub unsafe fn push_packet(
-    q_to: i32,
-    address: u32,
-    data: *const c_void,
-    len: i32,
-) -> i32 {
+pub unsafe fn push_packet(q_to: i32, address: u32, data: *const c_void, len: i32) -> i32 {
     let datum = push_datum(q_to);
     if datum.is_null() {
         return 0;
@@ -163,12 +158,7 @@ pub unsafe fn push_packet(
 }
 
 /// Read the first packet in a queue, as the unit's receive path sees it.
-pub unsafe fn peek_packet(
-    q: i32,
-    address: *mut u32,
-    data: *mut c_void,
-    len: *mut i32,
-) -> i32 {
+pub unsafe fn peek_packet(q: i32, address: *mut u32, data: *mut c_void, len: *mut i32) -> i32 {
     for i in 0..node_count() {
         let p = nodes_ptr().add(i);
         if (*p).queue == q {
@@ -342,12 +332,7 @@ impl MPlayerMan {
     }
 
     /// `Get_Private_Message` (`MPMGRD.CPP:110-141`).
-    pub fn get_private(
-        &mut self,
-        buf: *mut c_void,
-        buflen: *mut i32,
-        conn_id: *mut i32,
-    ) -> i32 {
+    pub fn get_private(&mut self, buf: *mut c_void, buflen: *mut i32, conn_id: *mut i32) -> i32 {
         unsafe { MPlayerManClass::Get_Private_Message(&mut self.raw, buf, buflen, conn_id) }
     }
 
@@ -365,12 +350,7 @@ impl MPlayerMan {
     }
 
     /// `Get_Global_Message` (`MPMGRD.CPP:170-198`).
-    pub fn get_global(
-        &mut self,
-        buf: *mut c_void,
-        buflen: *mut i32,
-        address: *mut i32,
-    ) -> i32 {
+    pub fn get_global(&mut self, buf: *mut c_void, buflen: *mut i32, address: *mut i32) -> i32 {
         unsafe { MPlayerManClass::Get_Global_Message(&mut self.raw, buf, buflen, address) }
     }
 

@@ -17,7 +17,12 @@
 //! The declarations are `REDALERT/FUNCTION.H:783-786`. There is no state, no
 //! vtable and no object model anywhere in the live unit, so the wrapper is
 //! typed entry points over the four fallbacks and nothing more.
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;

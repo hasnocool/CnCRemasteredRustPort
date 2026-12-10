@@ -11,7 +11,8 @@
 
 use cnc_ini::{Ini, SinkPipe, SourceStraw};
 
-const SAMPLE: &[u8] = b"[General]\r\nSpeed=7\r\nName=Bob\r\nGood=yes\r\nHex=$1F4\r\n\r\n[Scores]\r\nA=1\r\n";
+const SAMPLE: &[u8] =
+    b"[General]\r\nSpeed=7\r\nName=Bob\r\nGood=yes\r\nHex=$1F4\r\n\r\n[Scores]\r\nA=1\r\n";
 
 fn load(text: &[u8]) -> Ini {
     let mut source = SourceStraw::new(text.to_vec());
@@ -170,7 +171,10 @@ fn values_are_the_files_bytes_not_utf8() {
     let text = b"[S\xC0]\r\n\x84=7\r\n";
     let ini = load(text);
     assert_eq!(ini.entry_count_raw(b"S\xC0"), 1);
-    assert_eq!(ini.get_entry_raw(b"S\xC0", 0).as_deref(), Some(&b"\x84"[..]));
+    assert_eq!(
+        ini.get_entry_raw(b"S\xC0", 0).as_deref(),
+        Some(&b"\x84"[..])
+    );
     assert_eq!(ini.get_string_raw(b"S\xC0", b"\x84", b"?", 64), vec![b'7']);
 }
 

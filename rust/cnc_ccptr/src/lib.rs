@@ -51,7 +51,9 @@ use std::sync::Mutex;
 static HEAP_LOCK: Mutex<()> = Mutex::new(());
 
 fn lock() -> std::sync::MutexGuard<'static, ()> {
-    HEAP_LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    HEAP_LOCK
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
 /// One `FixedIHeapClass` plus the object storage its slots point into.
@@ -71,7 +73,10 @@ impl Heap {
         let raw = Box::into_raw(Box::new(unsafe {
             std::mem::zeroed::<generated::FixedIHeapClass>()
         }));
-        Heap { raw, objects: Vec::new() }
+        Heap {
+            raw,
+            objects: Vec::new(),
+        }
     }
 
     /// Add one object at the next slot and return that slot index.
@@ -90,11 +95,7 @@ impl Heap {
         let slot = self.objects.len() as i32;
         self.objects.push(pointer);
         unsafe {
-            generated::FixedIHeapClass::Set(
-                self.raw,
-                slot,
-                pointer as *mut c_void,
-            );
+            generated::FixedIHeapClass::Set(self.raw, slot, pointer as *mut c_void);
         }
         slot as usize
     }
@@ -208,11 +209,7 @@ pub unsafe extern "C" fn cnc_ccptr_heap_destroy(heap: *mut Heap) {
 /// `heap` must be a live pointer from `cnc_ccptr_heap_create`, and `name` must
 /// be a NUL-terminated C string.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccptr_heap_push(
-    heap: *mut Heap,
-    id: i32,
-    name: *const c_char,
-) -> i32 {
+pub unsafe extern "C" fn cnc_ccptr_heap_push(heap: *mut Heap, id: i32, name: *const c_char) -> i32 {
     if heap.is_null() || name.is_null() {
         return -1;
     }
@@ -256,11 +253,7 @@ pub unsafe extern "C" fn cnc_ccptr_is_valid(heap: *mut Heap, raw: i32) -> i32 {
 /// `heap` must be a live pointer from `cnc_ccptr_heap_create`, and both IDs
 /// must resolve through it.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccptr_greater(
-    heap: *mut Heap,
-    lhs: i32,
-    rhs: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_ccptr_greater(heap: *mut Heap, lhs: i32, rhs: i32) -> i32 {
     if heap.is_null() {
         return 0;
     }

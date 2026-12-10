@@ -231,7 +231,11 @@ impl CDFile {
         if ptr.is_null() {
             None
         } else {
-            Some(unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned())
+            Some(
+                unsafe { CStr::from_ptr(ptr) }
+                    .to_string_lossy()
+                    .into_owned(),
+            )
         }
     }
 
@@ -342,7 +346,11 @@ pub fn get_search_path(index: i32) -> Option<String> {
     if ptr.is_null() {
         return None;
     }
-    Some(unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned())
+    Some(
+        unsafe { CStr::from_ptr(ptr) }
+            .to_string_lossy()
+            .into_owned(),
+    )
 }
 
 /// `Is_Disk_Inserted`: the shipped function returns true unconditionally; the
@@ -432,7 +440,9 @@ pub unsafe extern "C" fn cnc_cdfile_set_name(
     out: *mut c_char,
     capacity: i32,
 ) -> i32 {
-    let Some(file) = handle.as_mut() else { return 0 };
+    let Some(file) = handle.as_mut() else {
+        return 0;
+    };
     let ptr = file.set_name(&path_from_c(filename));
     copy_out(ptr, out, capacity)
 }
@@ -447,7 +457,9 @@ pub unsafe extern "C" fn cnc_cdfile_file_name(
     out: *mut c_char,
     capacity: i32,
 ) -> i32 {
-    let Some(file) = handle.as_ref() else { return 0 };
+    let Some(file) = handle.as_ref() else {
+        return 0;
+    };
     let ptr = unsafe { BufferIOFileClass::File_Name((&raw const file.raw).cast()) };
     copy_out(ptr, out, capacity)
 }

@@ -49,9 +49,7 @@ mod generated {
     include!("generated.rs");
 }
 
-pub use generated::{
-    MissionClass, MissionType, ObjectClass, TCountDownTimerClass,
-};
+pub use generated::{MissionClass, MissionType, ObjectClass, TCountDownTimerClass};
 
 /// `DEFINES.H:2146-2147`'s clock.
 pub const TICKS_PER_SECOND: i32 = 15;
@@ -371,9 +369,7 @@ pub unsafe extern "C" fn cnc_mission_td_restore_mission(mission: *mut Mission) -
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mission_td_mission_from_name(
-    name: *const std::ffi::c_char,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mission_td_mission_from_name(name: *const std::ffi::c_char) -> i32 {
     MissionClass::Mission_From_Name(name) as i32
 }
 
@@ -383,9 +379,6 @@ pub unsafe extern "C" fn cnc_mission_td_mission_name(value: i32) -> *const std::
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mission_td_mission_delay(
-    mission: *mut Mission,
-    value: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mission_td_mission_delay(mission: *mut Mission, value: i32) -> i32 {
     (*mission).mission_delay(value as MissionType)
 }

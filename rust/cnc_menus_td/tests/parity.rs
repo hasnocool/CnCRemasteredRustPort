@@ -95,23 +95,49 @@ fn title(record: &MenusRecord) -> String {
 #[test]
 fn the_shipped_constants_are_pinned() {
     assert_eq!(
-        (TXT_NONE, TXT_START_NEW_GAME, TXT_INTRO, TXT_LOAD_MISSION,
-         TXT_EXIT_GAME, TXT_MULTIPLAYER_GAME, TXT_NEW_MISSIONS, TXT_INTERNET,
-         TXT_BONUS_MISSIONS),
+        (
+            TXT_NONE,
+            TXT_START_NEW_GAME,
+            TXT_INTRO,
+            TXT_LOAD_MISSION,
+            TXT_EXIT_GAME,
+            TXT_MULTIPLAYER_GAME,
+            TXT_NEW_MISSIONS,
+            TXT_INTERNET,
+            TXT_BONUS_MISSIONS
+        ),
         (0, 25, 26, 53, 64, 210, 711, 732, 749)
     );
     assert_eq!(
-        (BUTTON_EXPAND, BUTTON_START, BUTTON_BONUS, BUTTON_INTERNET,
-         BUTTON_LOAD, BUTTON_MULTI, BUTTON_INTRO, BUTTON_EXIT),
+        (
+            BUTTON_EXPAND,
+            BUTTON_START,
+            BUTTON_BONUS,
+            BUTTON_INTERNET,
+            BUTTON_LOAD,
+            BUTTON_MULTI,
+            BUTTON_INTRO,
+            BUTTON_EXIT
+        ),
         (200, 201, 202, 203, 204, 205, 206, 207)
     );
-    assert_eq!((TPF_6PT_GRAD, TPF_CENTER, TPF_USE_GRAD_PAL, TPF_NOSHADOW),
-               (6, 0x100, 0x4000, 0x10));
-    assert_eq!((TBLACK, CC_GREEN, DKGREY), (0, 3, 13));
-    assert_eq!((KN_UP, KN_DOWN, KN_RETURN, KN_BUTTON), (0x1026, 0x1028, 0x100D, 0x8000));
     assert_eq!(
-        (D_DIALOG_X, D_DIALOG_Y, D_DIALOG_W, D_DIALOG_H,
-         D_DIALOG_X + D_DIALOG_W / 2),
+        (TPF_6PT_GRAD, TPF_CENTER, TPF_USE_GRAD_PAL, TPF_NOSHADOW),
+        (6, 0x100, 0x4000, 0x10)
+    );
+    assert_eq!((TBLACK, CC_GREEN, DKGREY), (0, 3, 13));
+    assert_eq!(
+        (KN_UP, KN_DOWN, KN_RETURN, KN_BUTTON),
+        (0x1026, 0x1028, 0x100D, 0x8000)
+    );
+    assert_eq!(
+        (
+            D_DIALOG_X,
+            D_DIALOG_Y,
+            D_DIALOG_W,
+            D_DIALOG_H,
+            D_DIALOG_X + D_DIALOG_W / 2
+        ),
         (170, 0, 304, 272, 322)
     );
 }
@@ -154,7 +180,10 @@ fn the_button_list_is_built_under_startbtn_without_expansions() {
 
 #[test]
 fn the_expansions_button_appears_first_when_present() {
-    let config = Config { expansions: 1, ..Config::default() };
+    let config = Config {
+        expansions: 1,
+        ..Config::default()
+    };
     let (retval, record) = run(&[BUTTON_START | KN_BUTTON], config);
     assert_eq!(retval, 1);
     assert_eq!(record.AddTailCalls, 7);
@@ -174,7 +203,10 @@ fn the_first_button_is_start_without_expansions_and_expand_with_them() {
     assert_eq!(record.TurnCalls, 1);
     assert_eq!((record.TurnID[0], record.TurnOn[0]), (BUTTON_START, 1));
 
-    let config = Config { expansions: 1, ..Config::default() };
+    let config = Config {
+        expansions: 1,
+        ..Config::default()
+    };
     let (_, record) = run(&[KN_RETURN], config);
     assert_eq!((record.TurnID[0], record.TurnOn[0]), (BUTTON_EXPAND, 1));
 }
@@ -191,7 +223,10 @@ fn the_first_pass_paints_the_title_and_the_dialog() {
     assert_eq!(record.BoxCalls, 1);
     assert_eq!(record.Box, [D_DIALOG_X, D_DIALOG_Y, D_DIALOG_W, D_DIALOG_H]);
     assert_eq!(record.CaptionCalls, 1);
-    assert_eq!(record.Caption, [TXT_NONE, D_DIALOG_X, D_DIALOG_Y, D_DIALOG_W]);
+    assert_eq!(
+        record.Caption,
+        [TXT_NONE, D_DIALOG_X, D_DIALOG_Y, D_DIALOG_W]
+    );
     assert_eq!((record.HideMouse, record.ShowMouse), (1, 1));
     assert_eq!(record.CallBacks, 1);
 
@@ -199,13 +234,19 @@ fn the_first_pass_paints_the_title_and_the_dialog() {
     assert_eq!(record.FancyCalls, 2);
     assert_eq!(record.Fancy[0].kind, 0);
     assert_eq!(record.Fancy[0].id, TXT_NONE);
-    assert_eq!(record.Fancy[0].flags, TPF_CENTER | TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_NOSHADOW);
+    assert_eq!(
+        record.Fancy[0].flags,
+        TPF_CENTER | TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_NOSHADOW
+    );
     assert_eq!(record.Fancy[1].kind, 1);
     assert_eq!(fancy_text(&record, 1), "V.%d%s");
     assert_eq!(record.Fancy[1].x, D_DIALOG_X + D_DIALOG_W - 10);
     assert_eq!(record.Fancy[1].y, D_DIALOG_Y + D_DIALOG_H - 20);
     assert_eq!((record.Fancy[1].fore, record.Fancy[1].back), (13, 0));
-    assert_eq!(record.Fancy[1].flags, TPF_6POINT | TPF_FULLSHADOW | TPF_RIGHT);
+    assert_eq!(
+        record.Fancy[1].flags,
+        TPF_6POINT | TPF_FULLSHADOW | TPF_RIGHT
+    );
     assert_eq!(record.Fancy[1].version, 7);
 }
 
@@ -230,7 +271,13 @@ fn down_moves_the_button_and_return_selects_it() {
     assert_eq!(record.TurnCalls, 5);
     assert_eq!(
         &record.TurnID[..5],
-        &[BUTTON_START, BUTTON_START, BUTTON_BONUS, BUTTON_BONUS, BUTTON_INTERNET]
+        &[
+            BUTTON_START,
+            BUTTON_START,
+            BUTTON_BONUS,
+            BUTTON_BONUS,
+            BUTTON_INTERNET
+        ]
     );
     assert_eq!(&record.TurnOn[..5], &[1, 0, 1, 0, 1]);
     assert_eq!(&record.InputKeys[..3], &[KN_DOWN, KN_DOWN, KN_RETURN]);
@@ -250,7 +297,9 @@ fn up_from_start_wraps_to_the_last_reachable_button() {
 fn down_wraps_at_six_in_both_modes() {
     // Without expansions: 6 -> 7 is not reachable because the check is `> 6`.
     let (retval, record) = run(
-        &[KN_DOWN, KN_DOWN, KN_DOWN, KN_DOWN, KN_DOWN, KN_DOWN, KN_RETURN],
+        &[
+            KN_DOWN, KN_DOWN, KN_DOWN, KN_DOWN, KN_DOWN, KN_DOWN, KN_RETURN,
+        ],
         Config::default(),
     );
     // 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> (6 + 1 > 6 wraps to 1) -> Return 1.
@@ -258,7 +307,10 @@ fn down_wraps_at_six_in_both_modes() {
     assert_eq!(record.TurnID[record.TurnCalls as usize - 1], BUTTON_START);
     let _ = record;
 
-    let config = Config { expansions: 1, ..Config::default() };
+    let config = Config {
+        expansions: 1,
+        ..Config::default()
+    };
     let (retval, record) = run(&[KN_UP, KN_RETURN], config);
     // Expansions: 0 - 1 < 0 wraps to 6.
     assert_eq!(retval, 6);
@@ -299,7 +351,10 @@ fn return_presses_the_current_button_and_selects_it() {
 
 #[test]
 fn a_pending_dde_game_returns_the_internet_button() {
-    let config = Config { dde: 1, ..Config::default() };
+    let config = Config {
+        dde: 1,
+        ..Config::default()
+    };
     let (retval, record) = run(&[], config);
     assert_eq!(retval, BUTTON_INTERNET - BUTTON_EXPAND);
     assert_eq!((record.DdeQueries, record.DdeResult), (1, 1));
@@ -308,7 +363,10 @@ fn a_pending_dde_game_returns_the_internet_button() {
 
 #[test]
 fn running_as_a_dll_ends_the_second_pass_with_minus_one() {
-    let config = Config { running_as_dll: 1, ..Config::default() };
+    let config = Config {
+        running_as_dll: 1,
+        ..Config::default()
+    };
     let (retval, record) = run(&[0x1234, 0], config);
     assert_eq!(retval, -1);
     assert_eq!(record.CallBacks, 2);
@@ -336,7 +394,10 @@ fn a_surface_restore_repaints_the_whole_dialog() {
 
 #[test]
 fn the_mouse_state_loop_shows_the_mouse_until_it_is_clear() {
-    let config = Config { mouse_state: 3, ..Config::default() };
+    let config = Config {
+        mouse_state: 3,
+        ..Config::default()
+    };
     let (_, record) = run(&[BUTTON_EXIT | KN_BUTTON], config);
     // Three `Show_Mouse` calls drain the state, then the paint's own one.
     // The loop queries once per `Show_Mouse`, so the fourth query returns 0.

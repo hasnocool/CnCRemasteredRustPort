@@ -44,9 +44,8 @@ mod generated {
 
 pub use generated::*;
 pub use generated::{
-    AircraftClass, AnimClass, BuildingClass, BulletClass, InfantryClass,
-    KindType, ObjectClass, TeamClass, TeamTypeClass, TechnoClass,
-    TerrainClass, TriggerClass, UnitClass,
+    AircraftClass, AnimClass, BuildingClass, BulletClass, InfantryClass, KindType, ObjectClass,
+    TeamClass, TeamTypeClass, TechnoClass, TerrainClass, TriggerClass, UnitClass,
 };
 
 /// The shipped `TARGET` word (`DEFINES.H:1651`).
@@ -242,20 +241,27 @@ pub unsafe fn slot(kind: i32, index: i32) -> *mut ObjectClass {
         return std::ptr::null_mut();
     }
     match kind {
-        k if k == KIND_UNIT as i32 =>
-            &mut (*units()).Slots[index as usize] as *mut UnitClass as *mut ObjectClass,
-        k if k == KIND_INFANTRY as i32 =>
-            &mut (*infantry()).Slots[index as usize] as *mut InfantryClass as *mut ObjectClass,
-        k if k == KIND_BUILDING as i32 =>
-            &mut (*buildings()).Slots[index as usize] as *mut BuildingClass as *mut ObjectClass,
-        k if k == KIND_AIRCRAFT as i32 =>
-            &mut (*aircraft()).Slots[index as usize] as *mut AircraftClass as *mut ObjectClass,
-        k if k == KIND_TERRAIN as i32 =>
-            &mut (*terrains()).Slots[index as usize] as *mut TerrainClass as *mut ObjectClass,
-        k if k == KIND_BULLET as i32 =>
-            &mut (*bullets()).Slots[index as usize] as *mut BulletClass as *mut ObjectClass,
-        k if k == KIND_ANIMATION as i32 =>
-            &mut (*anims()).Slots[index as usize] as *mut AnimClass as *mut ObjectClass,
+        k if k == KIND_UNIT as i32 => {
+            &mut (*units()).Slots[index as usize] as *mut UnitClass as *mut ObjectClass
+        }
+        k if k == KIND_INFANTRY as i32 => {
+            &mut (*infantry()).Slots[index as usize] as *mut InfantryClass as *mut ObjectClass
+        }
+        k if k == KIND_BUILDING as i32 => {
+            &mut (*buildings()).Slots[index as usize] as *mut BuildingClass as *mut ObjectClass
+        }
+        k if k == KIND_AIRCRAFT as i32 => {
+            &mut (*aircraft()).Slots[index as usize] as *mut AircraftClass as *mut ObjectClass
+        }
+        k if k == KIND_TERRAIN as i32 => {
+            &mut (*terrains()).Slots[index as usize] as *mut TerrainClass as *mut ObjectClass
+        }
+        k if k == KIND_BULLET as i32 => {
+            &mut (*bullets()).Slots[index as usize] as *mut BulletClass as *mut ObjectClass
+        }
+        k if k == KIND_ANIMATION as i32 => {
+            &mut (*anims()).Slots[index as usize] as *mut AnimClass as *mut ObjectClass
+        }
         _ => std::ptr::null_mut(),
     }
 }
@@ -330,23 +336,28 @@ unsafe fn object_code(pointer: *mut ObjectClass) -> i32 {
         if unit == pointer {
             return KIND_UNIT as i32 * 1000 + index;
         }
-        let infantry_slot = &mut (*infantry()).Slots[index as usize] as *mut InfantryClass as *mut ObjectClass;
+        let infantry_slot =
+            &mut (*infantry()).Slots[index as usize] as *mut InfantryClass as *mut ObjectClass;
         if infantry_slot == pointer {
             return KIND_INFANTRY as i32 * 1000 + index;
         }
-        let building = &mut (*buildings()).Slots[index as usize] as *mut BuildingClass as *mut ObjectClass;
+        let building =
+            &mut (*buildings()).Slots[index as usize] as *mut BuildingClass as *mut ObjectClass;
         if building == pointer {
             return KIND_BUILDING as i32 * 1000 + index;
         }
-        let aircraft_slot = &mut (*aircraft()).Slots[index as usize] as *mut AircraftClass as *mut ObjectClass;
+        let aircraft_slot =
+            &mut (*aircraft()).Slots[index as usize] as *mut AircraftClass as *mut ObjectClass;
         if aircraft_slot == pointer {
             return KIND_AIRCRAFT as i32 * 1000 + index;
         }
-        let terrain = &mut (*terrains()).Slots[index as usize] as *mut TerrainClass as *mut ObjectClass;
+        let terrain =
+            &mut (*terrains()).Slots[index as usize] as *mut TerrainClass as *mut ObjectClass;
         if terrain == pointer {
             return KIND_TERRAIN as i32 * 1000 + index;
         }
-        let bullet = &mut (*bullets()).Slots[index as usize] as *mut BulletClass as *mut ObjectClass;
+        let bullet =
+            &mut (*bullets()).Slots[index as usize] as *mut BulletClass as *mut ObjectClass;
         if bullet == pointer {
             return KIND_BULLET as i32 * 1000 + index;
         }
@@ -419,7 +430,14 @@ pub unsafe extern "C" fn cnc_target_td_set_slot(
     target_coord: u32,
     docking_coord: u32,
 ) {
-    set_slot(kind, index, active != 0, techno != 0, target_coord, docking_coord);
+    set_slot(
+        kind,
+        index,
+        active != 0,
+        techno != 0,
+        target_coord,
+        docking_coord,
+    );
 }
 
 #[no_mangle]

@@ -32,8 +32,8 @@ pub mod generated {
     include!("generated.rs");
 }
 
-pub use generated::*;
 use generated as g;
+pub use generated::*;
 
 static FILE_STORAGE: Mutex<Vec<Vec<u8>>> = Mutex::new(Vec::new());
 static MOUSE_OBJ: Mutex<Option<usize>> = Mutex::new(None);
@@ -54,7 +54,7 @@ pub fn register_file(name: &str, data: Vec<u8>) {
     let len = data.len() as i32;
     storage.push(data);
     let stored = storage.last().unwrap();
-    let cname = std::ffi::CString::new(name).unwrap();
+    let cname = std::ffi::CString::new(name).unwrap_or_default();
     unsafe { g::CNC_Winstub_RegisterFile_45(cname.as_ptr(), stored.as_ptr(), len) };
 }
 
@@ -93,12 +93,22 @@ pub unsafe extern "C" fn cnc_winstub_wwdebug_string(s: *mut c_char) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_winstub_create_main_window(instance: *mut c_void, cmd: i32, w: i32, h: i32) {
+pub unsafe extern "C" fn cnc_winstub_create_main_window(
+    instance: *mut c_void,
+    cmd: i32,
+    w: i32,
+    h: i32,
+) {
     g::Create_Main_Window_63(instance, cmd, w, h);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_winstub_window_dialog_box(hinst: *mut c_void, tmpl: *const c_char, owner: *mut c_void, dlg: i64) {
+pub unsafe extern "C" fn cnc_winstub_window_dialog_box(
+    hinst: *mut c_void,
+    tmpl: *const c_char,
+    owner: *mut c_void,
+    dlg: i64,
+) {
     g::Window_Dialog_Box_64(hinst, tmpl, owner, dlg);
 }
 
@@ -113,7 +123,11 @@ pub extern "C" fn cnc_winstub_any_locked() -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_winstub_flag_to_set_palette(palette: *mut u8, numbytes: i64, slowpal: u64) {
+pub unsafe extern "C" fn cnc_winstub_flag_to_set_palette(
+    palette: *mut u8,
+    numbytes: i64,
+    slowpal: u64,
+) {
     g::Flag_To_Set_Palette_73(palette, numbytes, slowpal);
 }
 
@@ -133,12 +147,21 @@ pub extern "C" fn cnc_winstub_memory_error_handler() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_winstub_load_title_screen(name: *mut c_char, viewport: *mut c_void, palette: *mut u8) {
+pub unsafe extern "C" fn cnc_winstub_load_title_screen(
+    name: *mut c_char,
+    viewport: *mut c_void,
+    palette: *mut u8,
+) {
     g::Load_Title_Screen_77(name, viewport as *mut g::GraphicViewPortClass, palette);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_winstub_read_pcx_file(name: *mut c_char, palette: *mut c_char, buff: *mut c_void, size: i64) -> *mut c_void {
+pub unsafe extern "C" fn cnc_winstub_read_pcx_file(
+    name: *mut c_char,
+    palette: *mut c_char,
+    buff: *mut c_void,
+    size: i64,
+) -> *mut c_void {
     g::Read_PCX_File_78(name, palette, buff, size) as *mut c_void
 }
 
@@ -154,12 +177,20 @@ pub unsafe extern "C" fn cnc_winstub_pic_buffer(pic: *mut c_void) -> *mut u8 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_winstub_pic_width(pic: *mut c_void) -> i32 {
-    if pic.is_null() { -1 } else { (*(pic as *mut g::GraphicBufferClass)).Width }
+    if pic.is_null() {
+        -1
+    } else {
+        (*(pic as *mut g::GraphicBufferClass)).Width
+    }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_winstub_pic_height(pic: *mut c_void) -> i32 {
-    if pic.is_null() { -1 } else { (*(pic as *mut g::GraphicBufferClass)).Height }
+    if pic.is_null() {
+        -1
+    } else {
+        (*(pic as *mut g::GraphicBufferClass)).Height
+    }
 }
 
 #[no_mangle]
@@ -206,7 +237,11 @@ pub unsafe extern "C" fn cnc_winstub_viewport_buffer(vp: *mut c_void) -> *mut u8
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_winstub_viewport_blit_calls(vp: *mut c_void) -> i32 {
-    if vp.is_null() { -1 } else { (*(vp as *const g::GraphicViewPortClass)).BlitCalls }
+    if vp.is_null() {
+        -1
+    } else {
+        (*(vp as *const g::GraphicViewPortClass)).BlitCalls
+    }
 }
 
 // ---------------------------------------------------------------- C ABI: setup
@@ -384,15 +419,27 @@ pub unsafe extern "C" fn cnc_winstub_snapshot(out: *mut i64, len: i32) -> i32 {
     cells.push((*g::Map_6_get()).FlagCalls as i64);
     cells.push((*g::Map_6_get()).LastFlag as i64);
     cells.push((!mouse.is_null()) as i64);
-    cells.push(if mouse.is_null() { -1 } else { (*mouse).ClearCalls as i64 });
-    cells.push(if mouse.is_null() { -1 } else { (*mouse).SetCalls as i64 });
+    cells.push(if mouse.is_null() {
+        -1
+    } else {
+        (*mouse).ClearCalls as i64
+    });
+    cells.push(if mouse.is_null() {
+        -1
+    } else {
+        (*mouse).SetCalls as i64
+    });
     cells.push((*g::VisiblePage_8_get()).ClearCalls as i64);
     cells.push((*g::HiddenPage_9_get()).ClearCalls as i64);
     cells.push((*g::SeenBuff_10_get()).LockCount as i64);
     cells.push((*g::HidPage_11_get()).LockCount as i64);
     cells.push((*g::CCPalette_12_get()).SetCalls as i64);
     cells.push((!keyboard.is_null()) as i64);
-    cells.push(if keyboard.is_null() { -1 } else { (*keyboard).CheckCalls as i64 });
+    cells.push(if keyboard.is_null() {
+        -1
+    } else {
+        (*keyboard).CheckCalls as i64
+    });
     cells.push(*g::ReadyToQuit_14_get() as i64);
     cells.push((!main_window.is_null()) as i64);
     cells.push(*g::PalettesRead_18_get() as i64);

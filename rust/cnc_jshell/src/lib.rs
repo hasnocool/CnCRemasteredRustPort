@@ -183,12 +183,7 @@ pub fn conquer_build_translucent_table(
 
 pub fn make_fading_table(palette: &PaletteClass, out: &mut [u8; 256], color: i32, frac: i32) {
     unsafe {
-        generated::Make_Fading_Table_25(
-            palette,
-            out.as_mut_ptr() as *mut c_void,
-            color,
-            frac,
-        );
+        generated::Make_Fading_Table_25(palette, out.as_mut_ptr() as *mut c_void, color, frac);
     }
 }
 
@@ -271,10 +266,7 @@ pub fn nocompress_file(payload: &[u8]) -> Vec<u8> {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_jshell_small_icon(
-    set: *const c_void,
-    iconnum: i32,
-) -> *const u8 {
+pub unsafe extern "C" fn cnc_jshell_small_icon(set: *const c_void, iconnum: i32) -> *const u8 {
     generated::Small_Icon_8(set, iconnum);
     generated::_icon_9_get().as_ptr()
 }

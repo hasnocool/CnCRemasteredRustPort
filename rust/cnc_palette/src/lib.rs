@@ -29,7 +29,11 @@ mod generated {
     // colour through this constructor rather than reaching in.
     impl RGBClass {
         pub fn from_gun(red: u8, green: u8, blue: u8) -> Self {
-            Self { Red: red, Green: green, Blue: blue }
+            Self {
+                Red: red,
+                Green: green,
+                Blue: blue,
+            }
         }
     }
 }
@@ -102,7 +106,11 @@ impl Palette {
     /// An all-black palette, which is what the original's
     /// `PaletteClass(const RGBClass &)` produces from black.
     pub fn new() -> Self {
-        Self::filled(&Rgb { red: 0, green: 0, blue: 0 })
+        Self::filled(&Rgb {
+            red: 0,
+            green: 0,
+            blue: 0,
+        })
     }
 
     /// A palette whose every entry is `rgb`, from
@@ -120,17 +128,20 @@ impl Palette {
 
     /// The entry at `index`, wrapping as the original does.
     pub fn get(&self, index: usize) -> Rgb {
-        unsafe { Rgb::from_raw(&*generated::PaletteClass::operator_index_4(&self.raw, index as u32)) }
+        unsafe {
+            Rgb::from_raw(&*generated::PaletteClass::operator_index_4(
+                &self.raw,
+                index as u32,
+            ))
+        }
     }
 
     /// A mutable reference to the entry at `index`, wrapping as the original
     /// does.
     pub fn get_mut(&mut self, index: usize) -> &mut Rgb {
         unsafe {
-            &mut *(generated::PaletteClass::operator_index_3(
-                &mut self.raw,
-                index as u32,
-            ) as *mut generated::RGBClass as *mut Rgb)
+            &mut *(generated::PaletteClass::operator_index_3(&mut self.raw, index as u32)
+                as *mut generated::RGBClass as *mut Rgb)
         }
     }
 
@@ -141,9 +152,7 @@ impl Palette {
 
     /// `PaletteClass::Adjust(ratio, palette)`: fade toward another palette.
     pub fn adjust_toward(&mut self, ratio: i32, other: &Palette) {
-        unsafe {
-            generated::PaletteClass::Adjust_11(&mut self.raw, ratio, &other.raw)
-        }
+        unsafe { generated::PaletteClass::Adjust_11(&mut self.raw, ratio, &other.raw) }
     }
 
     /// `PaletteClass::Partial_Adjust(ratio, lut)`: fade only the entries the
@@ -159,12 +168,7 @@ impl Palette {
     }
 
     /// `PaletteClass::Partial_Adjust(ratio, palette, lut)`.
-    pub fn partial_adjust_toward(
-        &mut self,
-        ratio: i32,
-        other: &Palette,
-        lut: &[u8; COLOR_COUNT],
-    ) {
+    pub fn partial_adjust_toward(&mut self, ratio: i32, other: &Palette, lut: &[u8; COLOR_COUNT]) {
         unsafe {
             generated::PaletteClass::Partial_Adjust_13(
                 &mut self.raw,
@@ -431,11 +435,7 @@ pub unsafe extern "C" fn cnc_palette_get_data(handle: *const Palette, out: *mut 
     match handle.as_ref() {
         Some(p) => {
             let data = p.data();
-            std::ptr::copy_nonoverlapping(
-                data.as_ptr(),
-                out.cast::<u8>(),
-                data.len(),
-            );
+            std::ptr::copy_nonoverlapping(data.as_ptr(), out.cast::<u8>(), data.len());
             data.len() as i32
         }
         None => 0,
@@ -447,12 +447,7 @@ pub unsafe extern "C" fn cnc_palette_get_data(handle: *const Palette, out: *mut 
 /// # Safety
 /// `rgb` must point at three bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palette_set_current(
-    index: u32,
-    red: u8,
-    green: u8,
-    blue: u8,
-) {
+pub unsafe extern "C" fn cnc_palette_set_current(index: u32, red: u8, green: u8, blue: u8) {
     set_palette_entry(index as usize, &Rgb { red, green, blue });
 }
 

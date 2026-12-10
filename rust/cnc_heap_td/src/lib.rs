@@ -101,14 +101,15 @@ impl FixedHeap {
 
     pub fn id(&self, pointer: *const c_void) -> i32 {
         unsafe {
-            FixedHeapClass::ID((&*self.0) as *const FixedHeapClass as *mut FixedHeapClass, pointer)
+            FixedHeapClass::ID(
+                (&*self.0) as *const FixedHeapClass as *mut FixedHeapClass,
+                pointer,
+            )
         }
     }
 
     pub fn count(&self) -> i32 {
-        unsafe {
-            FixedHeapClass::Count((&*self.0) as *const FixedHeapClass as *mut FixedHeapClass)
-        }
+        unsafe { FixedHeapClass::Count((&*self.0) as *const FixedHeapClass as *mut FixedHeapClass) }
     }
 
     pub fn length(&self) -> i32 {
@@ -118,9 +119,7 @@ impl FixedHeap {
     }
 
     pub fn avail(&self) -> i32 {
-        unsafe {
-            FixedHeapClass::Avail((&*self.0) as *const FixedHeapClass as *mut FixedHeapClass)
-        }
+        unsafe { FixedHeapClass::Avail((&*self.0) as *const FixedHeapClass as *mut FixedHeapClass) }
     }
 }
 

@@ -128,8 +128,8 @@ mod generated {
                 if ca == 0 || cb == 0 {
                     return (ca as i32) - (cb as i32);
                 }
-                let d = (ca as u8).to_ascii_lowercase() as i32
-                    - (cb as u8).to_ascii_lowercase() as i32;
+                let d =
+                    (ca as u8).to_ascii_lowercase() as i32 - (cb as u8).to_ascii_lowercase() as i32;
                 if d != 0 {
                     return d;
                 }
@@ -257,12 +257,7 @@ pub fn obfuscate(s: &str) -> i64 {
 
 /// `Calculate_CRC` (`INIT.CPP:2454`) over a byte slice.
 pub fn calculate_crc(data: &[u8]) -> i64 {
-    unsafe {
-        Calculate_CRC_259(
-            data.as_ptr() as *mut std::ffi::c_void,
-            data.len() as i32,
-        ) as i64
-    }
+    unsafe { Calculate_CRC_259(data.as_ptr() as *mut std::ffi::c_void, data.len() as i32) as i64 }
 }
 
 /// `Parse_Command_Line` (`INIT.CPP:1803`) over owned arguments.
@@ -271,8 +266,10 @@ pub fn parse_command_line(args: &[String]) -> bool {
         .iter()
         .map(|a| std::ffi::CString::new(a.as_str()).unwrap_or_default())
         .collect();
-    let mut argv: Vec<*mut std::ffi::c_char> =
-        cargs.iter_mut().map(|a| a.as_ptr() as *mut std::ffi::c_char).collect();
+    let mut argv: Vec<*mut std::ffi::c_char> = cargs
+        .iter_mut()
+        .map(|a| a.as_ptr() as *mut std::ffi::c_char)
+        .collect();
     if argv.is_empty() {
         return unsafe { Parse_Command_Line_253(0, std::ptr::null_mut()) };
     }

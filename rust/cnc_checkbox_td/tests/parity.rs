@@ -48,12 +48,20 @@ fn forced_draw_paints_the_border_and_the_dark_fill() {
     assert_eq!(record.HideMouse, 1);
     assert_eq!(record.ShowMouse, 1);
     assert_eq!(record.BoxCalls, 1);
-    assert_eq!((record.BoxX, record.BoxY, record.BoxW, record.BoxH), (10, 20, 7, 7));
+    assert_eq!(
+        (record.BoxX, record.BoxY, record.BoxW, record.BoxH),
+        (10, 20, 7, 7)
+    );
     assert_eq!(record.BoxStyle, BOXSTYLE_GREEN_DOWN as i32);
     assert_eq!(record.BoxFilled, 0);
     assert_eq!(record.FillCalls, 1);
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (11, 21, 15, 25)
     );
     assert_eq!(record.FillColor[0], DKGREY as i32);
@@ -86,7 +94,10 @@ fn the_repaint_flag_forces_the_next_draw_and_is_cleared() {
     assert!(!box_.is_to_repaint());
     assert_eq!(draw_record().BoxCalls, 1);
 
-    assert!(!box_.draw_me(false), "the flag was consumed by the first draw");
+    assert!(
+        !box_.draw_me(false),
+        "the flag was consumed by the first draw"
+    );
     assert_eq!(draw_record().BoxCalls, 1);
 }
 
@@ -101,11 +112,21 @@ fn a_checked_box_draws_both_black_diagonals() {
     let record = draw_record();
     assert_eq!(record.LineCalls, 2);
     assert_eq!(
-        (record.LineX1[0], record.LineY1[0], record.LineX2[0], record.LineY2[0]),
+        (
+            record.LineX1[0],
+            record.LineY1[0],
+            record.LineX2[0],
+            record.LineY2[0]
+        ),
         (11, 21, 15, 25)
     );
     assert_eq!(
-        (record.LineX1[1], record.LineY1[1], record.LineX2[1], record.LineY2[1]),
+        (
+            record.LineX1[1],
+            record.LineY1[1],
+            record.LineX2[1],
+            record.LineY2[1]
+        ),
         (15, 21, 11, 25)
     );
     assert_eq!(record.LineColor[0], BLACK as i32);
@@ -123,11 +144,21 @@ fn the_paint_coordinates_are_the_shipped_offsets() {
     let record = draw_record();
     assert_eq!((record.BoxX, record.BoxY), (100, 200));
     assert_eq!(
-        (record.FillX1[0], record.FillY1[0], record.FillX2[0], record.FillY2[0]),
+        (
+            record.FillX1[0],
+            record.FillY1[0],
+            record.FillX2[0],
+            record.FillY2[0]
+        ),
         (101, 201, 105, 205)
     );
     assert_eq!(
-        (record.LineX1[1], record.LineY1[1], record.LineX2[1], record.LineY2[1]),
+        (
+            record.LineX1[1],
+            record.LineY1[1],
+            record.LineX2[1],
+            record.LineY2[1]
+        ),
         (105, 201, 101, 205)
     );
 }

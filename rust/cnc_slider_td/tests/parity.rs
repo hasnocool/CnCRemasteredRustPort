@@ -29,7 +29,10 @@ fn the_shipped_constructor_builds_the_non_list_slider() {
     let slider = Slider::new(7, 10, 20, 100, 20, false);
 
     assert_eq!(slider.id(), 7);
-    assert_eq!((slider.x(), slider.y(), slider.width(), slider.height()), (10, 20, 100, 20));
+    assert_eq!(
+        (slider.x(), slider.y(), slider.width(), slider.height()),
+        (10, 20, 100, 20)
+    );
     assert_eq!(slider.maximum(), GAUGE_MAXIMUM);
     assert_eq!(slider.value(), 0);
     assert_eq!(slider.thumb(), 1);
@@ -137,10 +140,16 @@ fn a_forced_list_draw_paints_the_body_and_the_thumb() {
     assert_eq!(r.HideCalls, 1);
     assert_eq!(r.ShowCalls, 1);
     assert_eq!(r.BoxCalls, 2, "the body and the slider thumb");
-    assert_eq!((r.BoxX[0], r.BoxY[0], r.BoxW[0], r.BoxH[0]), (10, 20, 100, 20));
+    assert_eq!(
+        (r.BoxX[0], r.BoxY[0], r.BoxW[0], r.BoxH[0]),
+        (10, 20, 100, 20)
+    );
     assert_eq!(r.BoxStyle[0], BOXSTYLE_GREEN_DOWN as i32);
     assert_eq!(r.BoxFilled[0], 1);
-    assert_eq!((r.BoxX[1], r.BoxY[1], r.BoxW[1], r.BoxH[1]), (10, 20, 4, 20));
+    assert_eq!(
+        (r.BoxX[1], r.BoxY[1], r.BoxW[1], r.BoxH[1]),
+        (10, 20, 4, 20)
+    );
     assert_eq!(r.BoxStyle[1], BOXSTYLE_GREEN_RAISED as i32);
     assert_eq!(r.FillCalls, 0, "the list slider does not colorize");
 }
@@ -221,7 +230,11 @@ fn action_bumps_when_the_click_is_outside_the_thumb() {
     let mut key = 0;
     assert!(slider.action(LEFTPRESS, &mut key));
     assert_eq!(key, 0, "KN_NONE");
-    assert_eq!(slider.value(), 49, "a click below the thumb bumps up by Thumb=1");
+    assert_eq!(
+        slider.value(),
+        49,
+        "a click below the thumb bumps up by Thumb=1"
+    );
 
     set_mouse(90, 25);
     let mut key = 0;
@@ -292,6 +305,13 @@ fn a_vertical_slider_uses_the_height_for_the_thumb() {
     reset_record();
     assert!(slider.draw_me(true));
     let r = record();
-    assert_eq!((r.BoxX[0], r.BoxY[0], r.BoxW[0], r.BoxH[0]), (10, 20, 20, 100));
-    assert_eq!((r.BoxX[1], r.BoxY[1]), (10, 70), "the thumb is Y+ThumbStart");
+    assert_eq!(
+        (r.BoxX[0], r.BoxY[0], r.BoxW[0], r.BoxH[0]),
+        (10, 20, 20, 100)
+    );
+    assert_eq!(
+        (r.BoxX[1], r.BoxY[1]),
+        (10, 70),
+        "the thumb is Y+ThumbStart"
+    );
 }

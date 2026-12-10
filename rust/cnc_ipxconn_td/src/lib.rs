@@ -281,7 +281,11 @@ pub fn winsock_write_len() -> i32 {
 pub fn winsock_write_byte(index: i32) -> u8 {
     let buf = unsafe { WINSOCK_WRITE_BUF };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// Arm the two `IPX_Open_Socket` answers.
@@ -345,28 +349,44 @@ pub fn send_len() -> i32 {
 pub fn send_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_BUF };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of the last bridge address.
 pub fn send_dest_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_DEST };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of the last sent network number.
 pub fn send_net_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_NET };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of the last sent node address.
 pub fn send_node_byte(index: i32) -> u8 {
     let buf = unsafe { SEND_NODE };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// Arm `IPX_Broadcast_Packet95`'s answer.
@@ -388,7 +408,11 @@ pub fn broadcast_len() -> i32 {
 pub fn broadcast_byte(index: i32) -> u8 {
     let buf = unsafe { BROADCAST_BUF };
     let i = index.max(0) as usize;
-    if i < buf.len() { buf[i] } else { 0 }
+    if i < buf.len() {
+        buf[i]
+    } else {
+        0
+    }
 }
 
 /// Arm `IPX_Start_Listening95`'s answer.
@@ -531,13 +555,7 @@ impl IpxConn {
         let mut net = [0u8; 4];
         let mut node = [0u8; 6];
         let mut addr = self.raw.Address;
-        unsafe {
-            IPXAddressClass::Get_Address(
-                &raw mut addr,
-                net.as_mut_ptr(),
-                node.as_mut_ptr(),
-            )
-        };
+        unsafe { IPXAddressClass::Get_Address(&raw mut addr, net.as_mut_ptr(), node.as_mut_ptr()) };
         Address { network: net, node }
     }
 
@@ -615,12 +633,7 @@ pub fn stop_listening() -> i32 {
 
 /// `IPXConnClass::Broadcast`.
 pub fn broadcast(buf: &mut [u8]) -> i32 {
-    unsafe {
-        IPXConnClass::Broadcast(
-            buf.as_mut_ptr() as *mut c_char,
-            buf.len() as i32,
-        )
-    }
+    unsafe { IPXConnClass::Broadcast(buf.as_mut_ptr() as *mut c_char, buf.len() as i32) }
 }
 
 /// The static `Configured`.
@@ -748,10 +761,16 @@ pub unsafe extern "C" fn cnc_ipxconn_immediate_address_byte(
     handle: *const IpxConn,
     index: i32,
 ) -> u8 {
-    let Some(conn) = handle.as_ref() else { return 0 };
+    let Some(conn) = handle.as_ref() else {
+        return 0;
+    };
     let addr = conn.immediate_address();
     let i = index.max(0) as usize;
-    if i < addr.len() { addr[i] } else { 0 }
+    if i < addr.len() {
+        addr[i]
+    } else {
+        0
+    }
 }
 
 /// `Name`, copied into `out`.
@@ -764,7 +783,9 @@ pub unsafe extern "C" fn cnc_ipxconn_name(
     out: *mut c_char,
     capacity: i32,
 ) -> i32 {
-    let Some(conn) = handle.as_ref() else { return 0 };
+    let Some(conn) = handle.as_ref() else {
+        return 0;
+    };
     let name = conn.name();
     let bytes = name.as_bytes();
     if out.is_null() || capacity <= 0 {
@@ -781,14 +802,17 @@ pub unsafe extern "C" fn cnc_ipxconn_name(
 /// # Safety
 /// `handle` must be live, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxconn_address_net_byte(
-    handle: *const IpxConn,
-    index: i32,
-) -> u8 {
-    let Some(conn) = handle.as_ref() else { return 0 };
+pub unsafe extern "C" fn cnc_ipxconn_address_net_byte(handle: *const IpxConn, index: i32) -> u8 {
+    let Some(conn) = handle.as_ref() else {
+        return 0;
+    };
     let addr = conn.address();
     let i = index.max(0) as usize;
-    if i < addr.network.len() { addr.network[i] } else { 0 }
+    if i < addr.network.len() {
+        addr.network[i]
+    } else {
+        0
+    }
 }
 
 /// One byte of `Address`'s node address.
@@ -796,14 +820,17 @@ pub unsafe extern "C" fn cnc_ipxconn_address_net_byte(
 /// # Safety
 /// `handle` must be live, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxconn_address_node_byte(
-    handle: *const IpxConn,
-    index: i32,
-) -> u8 {
-    let Some(conn) = handle.as_ref() else { return 0 };
+pub unsafe extern "C" fn cnc_ipxconn_address_node_byte(handle: *const IpxConn, index: i32) -> u8 {
+    let Some(conn) = handle.as_ref() else {
+        return 0;
+    };
     let addr = conn.address();
     let i = index.max(0) as usize;
-    if i < addr.node.len() { addr.node[i] } else { 0 }
+    if i < addr.node.len() {
+        addr.node[i]
+    } else {
+        0
+    }
 }
 
 /// `Init`.
@@ -822,13 +849,10 @@ pub unsafe extern "C" fn cnc_ipxconn_init(handle: *mut IpxConn) {
 /// # Safety
 /// `handle` must be live; `buf` readable for `length` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipxconn_send(handle: *mut IpxConn, buf: *mut u8,
-                                          length: i32) -> i32 {
+pub unsafe extern "C" fn cnc_ipxconn_send(handle: *mut IpxConn, buf: *mut u8, length: i32) -> i32 {
     match handle.as_mut() {
         Some(conn) => {
-            let slice = unsafe {
-                std::slice::from_raw_parts_mut(buf, length.max(0) as usize)
-            };
+            let slice = unsafe { std::slice::from_raw_parts_mut(buf, length.max(0) as usize) };
             conn.send(slice)
         }
         None => 0,

@@ -136,8 +136,15 @@ fn a_wall_constructor_places_writes_redraws_and_deletes_itself() {
     unsafe {
         fresh(0, GAME_NORMAL as i32, 1);
         cnc_overlay_type_set(4, 4, LAND_CLEAR as i32, 1, 0, 1);
-        cnc_overlay_map_cell_set(CELL_A, OVERLAY_NONE as i32, 0, HOUSE_NONE as i32,
-                                 LAND_CLEAR as i32, 1, 1);
+        cnc_overlay_map_cell_set(
+            CELL_A,
+            OVERLAY_NONE as i32,
+            0,
+            HOUSE_NONE as i32,
+            LAND_CLEAR as i32,
+            1,
+            1,
+        );
         let object = cnc_overlay_new(4, CELL_A, 2); // HOUSE_USSR
         assert!(!object.is_null());
         assert_eq!(cnc_overlay_pool_active(), 0, "mark-down deleted the object");
@@ -146,10 +153,17 @@ fn a_wall_constructor_places_writes_redraws_and_deletes_itself() {
         assert_eq!(cnc_overlay_cell_redraw(CELL_A), 1);
         assert_eq!(cnc_overlay_cell_recalc(CELL_A), 1);
         assert_eq!(cnc_overlay_cell_wall_updates(CELL_A), 1);
-        assert_eq!(cnc_overlay_cell_owner(CELL_A), 2, "ToOwn is the constructor's house");
+        assert_eq!(
+            cnc_overlay_cell_owner(CELL_A),
+            2,
+            "ToOwn is the constructor's house"
+        );
         assert_eq!(cnc_overlay_map_zone_resets(), 1);
-        assert_eq!(cnc_overlay_map_zone_method(), MZONE_NORMAL as i32,
-                   "a crushable wall resets the normal zone");
+        assert_eq!(
+            cnc_overlay_map_zone_method(),
+            MZONE_NORMAL as i32,
+            "a crushable wall resets the normal zone"
+        );
         assert_eq!(cnc_overlay_map_overlap_up(), 1);
         assert_eq!(cnc_overlay_map_flag_to_redraw(), 1);
     }
@@ -161,11 +175,20 @@ fn an_uncrushable_wall_resets_both_zones() {
     unsafe {
         fresh(0, GAME_NORMAL as i32, 1);
         cnc_overlay_type_set(4, 4, LAND_CLEAR as i32, 1, 0, 0);
-        cnc_overlay_map_cell_set(CELL_A, OVERLAY_NONE as i32, 0, HOUSE_NONE as i32,
-                                 LAND_CLEAR as i32, 1, 1);
+        cnc_overlay_map_cell_set(
+            CELL_A,
+            OVERLAY_NONE as i32,
+            0,
+            HOUSE_NONE as i32,
+            LAND_CLEAR as i32,
+            1,
+            1,
+        );
         cnc_overlay_new(4, CELL_A, HOUSE_NONE as i32);
-        assert_eq!(cnc_overlay_map_zone_method(),
-                   (MZONE_NORMAL | MZONE_CRUSHER) as i32);
+        assert_eq!(
+            cnc_overlay_map_zone_method(),
+            (MZONE_NORMAL | MZONE_CRUSHER) as i32
+        );
     }
 }
 
@@ -175,8 +198,15 @@ fn a_clear_non_wall_cell_takes_the_overlay_and_tiberium_steps() {
     unsafe {
         fresh(0, GAME_NORMAL as i32, 0);
         cnc_overlay_type_set(5, OVERLAY_WOOD_CRATE as i32, LAND_TIBERIUM as i32, 0, 1, 0);
-        cnc_overlay_map_cell_set(CELL_A, OVERLAY_NONE as i32, 0, HOUSE_NONE as i32,
-                                 LAND_CLEAR as i32, 1, 1);
+        cnc_overlay_map_cell_set(
+            CELL_A,
+            OVERLAY_NONE as i32,
+            0,
+            HOUSE_NONE as i32,
+            LAND_CLEAR as i32,
+            1,
+            1,
+        );
         cnc_overlay_new(5, CELL_A, HOUSE_NONE as i32);
         assert_eq!(cnc_overlay_cell_overlay(CELL_A), OVERLAY_WOOD_CRATE as i32);
         assert_eq!(cnc_overlay_cell_overlay_data(CELL_A), 1);
@@ -240,12 +270,22 @@ fn mark_down_on_a_prepared_object_places_and_deletes() {
     unsafe {
         fresh(0, GAME_NORMAL as i32, 1);
         cnc_overlay_type_set(6, 6, LAND_CLEAR as i32, 0, 0, 0);
-        cnc_overlay_map_cell_set(CELL_A, OVERLAY_NONE as i32, 0, HOUSE_NONE as i32,
-                                 LAND_CLEAR as i32, 1, 1);
+        cnc_overlay_map_cell_set(
+            CELL_A,
+            OVERLAY_NONE as i32,
+            0,
+            HOUSE_NONE as i32,
+            LAND_CLEAR as i32,
+            1,
+            1,
+        );
         let object = cnc_overlay_new(6, -1, HOUSE_NONE as i32);
         cnc_overlay_prepare_placed(object, cell_coord(CELL_A), 0);
-        assert_eq!(cnc_overlay_mark(object, MARK_CHANGE), 0,
-                   "change before down is refused");
+        assert_eq!(
+            cnc_overlay_mark(object, MARK_CHANGE),
+            0,
+            "change before down is refused"
+        );
         assert_eq!(cnc_overlay_pool_active(), 1);
         assert_eq!(cnc_overlay_mark(object, MARK_DOWN), 1);
         assert_eq!(cnc_overlay_cell_overlay(CELL_A), 6);
@@ -262,12 +302,23 @@ fn mark_up_clears_down_but_the_overlay_answers_false() {
     unsafe {
         fresh(0, GAME_NORMAL as i32, 0);
         cnc_overlay_type_set(6, 6, LAND_CLEAR as i32, 0, 0, 0);
-        cnc_overlay_map_cell_set(CELL_A, OVERLAY_NONE as i32, 0, HOUSE_NONE as i32,
-                                 LAND_CLEAR as i32, 1, 1);
+        cnc_overlay_map_cell_set(
+            CELL_A,
+            OVERLAY_NONE as i32,
+            0,
+            HOUSE_NONE as i32,
+            LAND_CLEAR as i32,
+            1,
+            1,
+        );
         let object = cnc_overlay_new(6, -1, HOUSE_NONE as i32);
         cnc_overlay_prepare_placed(object, cell_coord(CELL_A), 1);
         assert_eq!(cnc_overlay_mark(object, MARK_UP), 0);
-        assert_eq!(cnc_overlay_is_down(object), 0, "the base mark cleared IsDown");
+        assert_eq!(
+            cnc_overlay_is_down(object),
+            0,
+            "the base mark cleared IsDown"
+        );
         assert_eq!(cnc_overlay_is_active(object), 1);
         assert_eq!(cnc_overlay_pool_active(), 1, "the overlay object survives");
         assert_eq!(cnc_overlay_cell_overlay(CELL_A), OVERLAY_NONE as i32);
@@ -289,9 +340,16 @@ fn read_ini_decompresses_the_overlay_pack_into_cells() {
         assert_eq!(cnc_overlay_cell_overlay(CELL_A), 7);
         assert_eq!(cnc_overlay_cell_redraw(CELL_A), 1);
         assert_eq!(cnc_overlay_cell_recalc(CELL_A), 1);
-        assert_eq!(cnc_overlay_cell_overlay(5), OVERLAY_NONE as i32,
-                   "the top row is skipped");
-        assert_eq!(cnc_overlay_pool_active(), 0, "each constructed overlay deletes");
+        assert_eq!(
+            cnc_overlay_cell_overlay(5),
+            OVERLAY_NONE as i32,
+            "the top row is skipped"
+        );
+        assert_eq!(
+            cnc_overlay_pool_active(),
+            0,
+            "each constructed overlay deletes"
+        );
     }
 }
 
@@ -300,7 +358,14 @@ fn read_ini_skips_crates_in_multiplayer() {
     let _serial = serial();
     unsafe {
         fresh(2, 1, 1);
-        cnc_overlay_type_set(OVERLAY_STEEL_CRATE as i32, OVERLAY_STEEL_CRATE as i32, LAND_CLEAR as i32, 0, 1, 0);
+        cnc_overlay_type_set(
+            OVERLAY_STEEL_CRATE as i32,
+            OVERLAY_STEEL_CRATE as i32,
+            LAND_CLEAR as i32,
+            0,
+            1,
+            0,
+        );
         cnc_overlay_ini_reset();
         let mut pack = [0xFFu8; 16384];
         pack[CELL_A as usize] = OVERLAY_STEEL_CRATE as u8;
@@ -353,17 +418,34 @@ fn write_ini_round_trips_every_cell_overlay_byte() {
         cnc_overlay_ini_reset();
         cnc_overlay_write_ini();
         let mut pack = [0u8; 16384];
-        let len = cnc_overlay_ini_pack(pack.as_mut_ptr() as *mut std::ffi::c_void, pack.len() as i32);
+        let len = cnc_overlay_ini_pack(
+            pack.as_mut_ptr() as *mut std::ffi::c_void,
+            pack.len() as i32,
+        );
         assert_eq!(len, 16384);
         assert_eq!(pack[CELL_A as usize], 7);
         assert_eq!(pack[CELL_B as usize], 3);
         assert_eq!(pack[0], 0xFF);
 
         // And the same bytes read back into a reset map restore the cells.
-        cnc_overlay_map_cell_set(CELL_A, OVERLAY_NONE as i32, 0, HOUSE_NONE as i32,
-                                 LAND_CLEAR as i32, 1, 1);
-        cnc_overlay_map_cell_set(CELL_B, OVERLAY_NONE as i32, 0, HOUSE_NONE as i32,
-                                 LAND_CLEAR as i32, 1, 1);
+        cnc_overlay_map_cell_set(
+            CELL_A,
+            OVERLAY_NONE as i32,
+            0,
+            HOUSE_NONE as i32,
+            LAND_CLEAR as i32,
+            1,
+            1,
+        );
+        cnc_overlay_map_cell_set(
+            CELL_B,
+            OVERLAY_NONE as i32,
+            0,
+            HOUSE_NONE as i32,
+            LAND_CLEAR as i32,
+            1,
+            1,
+        );
         cnc_overlay_type_set(7, 7, LAND_CLEAR as i32, 0, 0, 0);
         cnc_overlay_type_set(3, 3, LAND_CLEAR as i32, 0, 0, 0);
         cnc_overlay_read_ini();

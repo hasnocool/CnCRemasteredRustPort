@@ -11,5 +11,9 @@ fn main() {
     let mut reread = Ini::new();
     let mut src = cnc_ini::SourceStraw::new(s.clone());
     println!("load={}", reread.load(&mut src));
-    println!("port={} ip={:?}", reread.get_int("Net", "Port", -1), reread.get_string("Net", "IP", "?", 32));
+    println!(
+        "port={} ip={:?}",
+        reread.get_int("Net", "Port", -1),
+        reread.get_string("Net", "IP", "?", 32)
+    );
 }

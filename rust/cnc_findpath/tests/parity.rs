@@ -52,9 +52,8 @@ fn find_path_straight_east() {
     let foot = new_foot();
     foot_set_coord(foot, unsafe { Cell_Coord_24(xy(10, 10)) });
     let mut moves = vec![0i8; 64];
-    let result = unsafe {
-        FootClass::Find_Path(foot, xy(15, 10), moves.as_mut_ptr(), 64, MoveType_MOVE_OK)
-    };
+    let result =
+        unsafe { FootClass::Find_Path(foot, xy(15, 10), moves.as_mut_ptr(), 64, MoveType_MOVE_OK) };
     assert!(!result.is_null());
     unsafe {
         assert_eq!((*result).Start, xy(10, 10));
@@ -75,9 +74,8 @@ fn find_path_same_cell() {
     let foot = new_foot();
     foot_set_coord(foot, unsafe { Cell_Coord_24(xy(10, 10)) });
     let mut moves = vec![0i8; 64];
-    let result = unsafe {
-        FootClass::Find_Path(foot, xy(10, 10), moves.as_mut_ptr(), 64, MoveType_MOVE_OK)
-    };
+    let result =
+        unsafe { FootClass::Find_Path(foot, xy(10, 10), moves.as_mut_ptr(), 64, MoveType_MOVE_OK) };
     assert!(!result.is_null());
     unsafe {
         assert_eq!((*result).Length, 1);
@@ -134,7 +132,11 @@ fn optimize_backtrack_pair_packs_to_end() {
     reset_world();
     let foot = new_foot();
     let path = new_path_type();
-    let mut cmd = vec![FacingType_FACING_E, FacingType_FACING_W, FacingType_FACING_NONE];
+    let mut cmd = vec![
+        FacingType_FACING_E,
+        FacingType_FACING_W,
+        FacingType_FACING_NONE,
+    ];
     unsafe {
         (*path).Start = xy(20, 20);
         (*path).Command = cmd.as_mut_ptr();

@@ -11,7 +11,7 @@ use std::ffi::{c_char, CStr, CString};
 
 use cnc_cheklist::{
     bound, record, record_reset, set_line_height, set_mouse_y, set_scheme_shadow, CheckList,
-    CHECK_CHAR, KN_BUTTON, KN_DOWN, KN_NONE, KN_UP, KEYBOARD, LEFTPRESS, LEFTRELEASE,
+    CHECK_CHAR, KEYBOARD, KN_BUTTON, KN_DOWN, KN_NONE, KN_UP, LEFTPRESS, LEFTRELEASE,
     TPF_BRIGHT_COLOR, TPF_MEDIUM_COLOR, TPF_USE_GRAD_PAL, UNCHECK_CHAR,
 };
 
@@ -33,7 +33,14 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
 
 fn fresh(h: i32) -> CheckList {
     set_line_height(10);
-    let mut list = CheckList::new(7, 10, 20, 100, h, (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u16);
+    let mut list = CheckList::new(
+        7,
+        10,
+        20,
+        100,
+        h,
+        (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u16,
+    );
     record_reset();
     list
 }
@@ -42,12 +49,27 @@ fn fresh(h: i32) -> CheckList {
 fn the_shipped_constructor_state() {
     let _serial = serial();
     set_line_height(10);
-    let list = CheckList::new(7, 10, 20, 100, 61, (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u16);
+    let list = CheckList::new(
+        7,
+        10,
+        20,
+        100,
+        61,
+        (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u16,
+    );
     assert_eq!(list.selected_index(), 0, "LIST.CPP:121-122");
     assert_eq!(list.current_top_index(), 0, "LIST.CPP:122");
-    assert_eq!(list.line_height_field(), 10, "LIST.CPP:123-124 via the input");
+    assert_eq!(
+        list.line_height_field(),
+        10,
+        "LIST.CPP:123-124 via the input"
+    );
     assert_eq!(list.line_count(), 6, "LIST.CPP:124: (61-1)/10");
-    assert_eq!(list.text_flags(), (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u16, "LIST.CPP:119");
+    assert_eq!(
+        list.text_flags(),
+        (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u16,
+        "LIST.CPP:119"
+    );
     assert!(!list.is_to_repaint(), "the shipped ctor does not repaint");
 }
 
@@ -281,7 +303,10 @@ fn the_integer_add_item_forwards_through_text_string() {
     let index = list.add_item_int(42);
     assert_eq!(index, 0);
     assert_eq!(list.count(), 1);
-    assert!(rust_str(list.get_item(0)).starts_with("item"), "the stub lookup");
+    assert!(
+        rust_str(list.get_item(0)).starts_with("item"),
+        "the stub lookup"
+    );
     let rec = record();
     unsafe {
         assert_eq!((*rec).TextStringCalls, 1);

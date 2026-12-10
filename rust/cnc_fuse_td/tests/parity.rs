@@ -26,9 +26,7 @@
 //!   unsigned `LEPTON`, so this is a true TD difference -- and it is the value a
 //!   first reading gets wrong.
 
-use cnc_fuse_td::{
-    coord_x, coord_y, distance, make_coordinate, FileObject, Fuse, READ, WRITE,
-};
+use cnc_fuse_td::{coord_x, coord_y, distance, make_coordinate, FileObject, Fuse, READ, WRITE};
 
 /// A coordinate is two lepton halves, and `COORDINATE` is pinned to 32 bits.
 #[test]
@@ -39,7 +37,10 @@ fn a_coordinate_is_two_lepton_halves() {
     assert_eq!(coord_y(coord), 0x5678, "and Y is the high half");
     for (x, y) in [(0u16, 0u16), (0x0102, 0x0304), (0xFFFE, 0x7FFF)] {
         let c = make_coordinate(x, y);
-        assert_eq!((coord_x(c), coord_y(c)), (i32::from(x as i16), i32::from(y as i16)));
+        assert_eq!(
+            (coord_x(c), coord_y(c)),
+            (i32::from(x as i16), i32::from(y as i16))
+        );
     }
 }
 
@@ -60,7 +61,11 @@ fn the_coordinate_readers_are_signed_shorts() {
 fn distance_is_the_shipped_near_metric() {
     let a = make_coordinate(0, 0);
     let b = make_coordinate(100, 0);
-    assert_eq!(distance(a, b), 100, "one axis dominates and it is exactly it");
+    assert_eq!(
+        distance(a, b),
+        100,
+        "one axis dominates and it is exactly it"
+    );
     let c = make_coordinate(100, 100);
     assert_eq!(distance(a, c), 150, "the larger axis plus half the smaller");
     assert_eq!(distance(c, a), 150, "and it is symmetric");
@@ -77,11 +82,23 @@ fn distance_is_the_shipped_near_metric() {
 fn arming_raises_the_time_to_the_arming_delay() {
     let mut f = Fuse::new();
     f.arm_fuse(make_coordinate(0, 0), make_coordinate(0x0400, 0), 5, 40);
-    assert_eq!(f.timer(), 40, "the shorter time was raised to the arming delay");
+    assert_eq!(
+        f.timer(),
+        40,
+        "the shorter time was raised to the arming delay"
+    );
     assert_eq!(f.arming(), 40, "and the arming delay itself");
     assert_eq!(f.head_to(), make_coordinate(0x0400, 0));
-    assert_eq!(f.proximity(), 1024, "starting at the distance to the target");
-    assert_eq!(f.target(), make_coordinate(0x0400, 0), "and Fuse_Target agrees");
+    assert_eq!(
+        f.proximity(),
+        1024,
+        "starting at the distance to the target"
+    );
+    assert_eq!(
+        f.target(),
+        make_coordinate(0x0400, 0),
+        "and Fuse_Target agrees"
+    );
 
     let mut g = Fuse::new();
     g.arm_fuse(make_coordinate(0, 0), make_coordinate(0x0010, 0), 100, 20);
@@ -94,7 +111,12 @@ fn arming_raises_the_time_to_the_arming_delay() {
 #[test]
 fn arming_clamps_to_a_byte() {
     let mut f = Fuse::new();
-    f.arm_fuse(make_coordinate(0, 0), make_coordinate(0x0010, 0), 0x1FF, 0x2FF);
+    f.arm_fuse(
+        make_coordinate(0, 0),
+        make_coordinate(0x0010, 0),
+        0x1FF,
+        0x2FF,
+    );
     assert_eq!(f.timer(), 0xFF, "the timer is clamped to a byte");
     assert_eq!(f.arming(), 0xFF, "and so is the arming delay");
 }
@@ -106,8 +128,10 @@ fn an_unarmed_fuse_reports_true() {
     let mut f = Fuse::new();
     assert_eq!(f.timer(), 0);
     assert_eq!(f.arming(), 0);
-    assert!(f.checkup(make_coordinate(0x0400, 0)),
-            "an unarmed fuse has already gone off: `!Timer` fires");
+    assert!(
+        f.checkup(make_coordinate(0x0400, 0)),
+        "an unarmed fuse has already gone off: `!Timer` fires"
+    );
 }
 
 /// The timer walks down during arming, and **the frame that exhausts arming
@@ -117,13 +141,17 @@ fn the_frame_that_exhausts_arming_returns_false() {
     let mut f = Fuse::new();
     f.arm_fuse(make_coordinate(0, 0), make_coordinate(0, 0), 30, 20);
     for _ in 0..20 {
-        assert!(!f.checkup(make_coordinate(0, 0)),
-                "an arming fuse does not fire however close it is");
+        assert!(
+            !f.checkup(make_coordinate(0, 0)),
+            "an arming fuse does not fire however close it is"
+        );
     }
     assert_eq!(f.arming(), 0, "and the twentieth frame exhausted it");
     assert_eq!(f.timer(), 30 - 20, "while the timer kept walking down");
-    assert!(f.checkup(make_coordinate(0, 0)),
-            "the frame after the exhaustion, standing on the target, fires");
+    assert!(
+        f.checkup(make_coordinate(0, 0)),
+        "the frame after the exhaustion, standing on the target, fires"
+    );
     assert_eq!(f.timer(), 9, "and the timer walked down on it too");
 }
 
@@ -133,12 +161,16 @@ fn a_fuse_with_no_arming_fires_on_the_timer() {
     let mut f = Fuse::new();
     f.arm_fuse(make_coordinate(0, 0), make_coordinate(0x2000, 0x2000), 8, 0);
     for _ in 0..7 {
-        assert!(!f.checkup(make_coordinate(0x0001, 0x0001)),
-                "far from the target, so proximity does not fire it");
+        assert!(
+            !f.checkup(make_coordinate(0x0001, 0x0001)),
+            "far from the target, so proximity does not fire it"
+        );
     }
     assert_eq!(f.timer(), 1);
-    assert!(f.checkup(make_coordinate(0x0001, 0x0001)),
-            "the timer running out fires it");
+    assert!(
+        f.checkup(make_coordinate(0x0001, 0x0001)),
+        "the timer running out fires it"
+    );
 }
 
 /// The closeness test fires in two ways, and the second is the one worth pinning.
@@ -147,38 +179,63 @@ fn the_closeness_test_fires_on_near_and_on_moving_away() {
     // Near enough: inside 16 lepton fires outright, and Proximity is untouched.
     let mut near = Fuse::new();
     near.arm_fuse(make_coordinate(0, 0), make_coordinate(0x0010, 0), 60, 0);
-    assert!(near.checkup(make_coordinate(0x0004, 0)),
-            "inside 16 lepton fires outright");
-    assert_eq!(near.proximity(), 16,
-               "and the early return leaves the armed proximity alone");
+    assert!(
+        near.checkup(make_coordinate(0x0004, 0)),
+        "inside 16 lepton fires outright"
+    );
+    assert_eq!(
+        near.proximity(),
+        16,
+        "and the early return leaves the armed proximity alone"
+    );
 
     // Moving *away* while close fires: the armed proximity was zero (standing on
     // the target), and 200 lepton is larger but still under the icon width.
     let mut passing = Fuse::new();
-    passing.arm_fuse(make_coordinate(0x0200, 0), make_coordinate(0x0200, 0), 60, 0);
+    passing.arm_fuse(
+        make_coordinate(0x0200, 0),
+        make_coordinate(0x0200, 0),
+        60,
+        0,
+    );
     assert_eq!(passing.proximity(), 0, "armed standing on the target");
-    assert!(!passing.checkup(make_coordinate(0x0000, 0)),
-            "moving to 512 lepton does not fire -- past the icon width of 256");
+    assert!(
+        !passing.checkup(make_coordinate(0x0000, 0)),
+        "moving to 512 lepton does not fire -- past the icon width of 256"
+    );
     assert_eq!(passing.proximity(), 512, "and records it");
-    assert!(!passing.checkup(make_coordinate(0x0100, 0)),
-            "256 lepton is at the width, not under it");
+    assert!(
+        !passing.checkup(make_coordinate(0x0100, 0)),
+        "256 lepton is at the width, not under it"
+    );
     assert_eq!(passing.proximity(), 256);
 
     // Within the width and larger than the recorded zero fires.
     let mut passed = Fuse::new();
-    passed.arm_fuse(make_coordinate(0x00C8, 0), make_coordinate(0x00C8, 0), 60, 0);
-    assert!(passed.checkup(make_coordinate(0x0000, 0)),
-            "200 lepton, under the width and larger than zero, fires");
+    passed.arm_fuse(
+        make_coordinate(0x00C8, 0),
+        make_coordinate(0x00C8, 0),
+        60,
+        0,
+    );
+    assert!(
+        passed.checkup(make_coordinate(0x0000, 0)),
+        "200 lepton, under the width and larger than zero, fires"
+    );
 
     // The "record only" path: a proximity smaller than the recorded one.
     let mut shrinking = Fuse::new();
     shrinking.arm_fuse(make_coordinate(0x0064, 0), make_coordinate(0, 0), 60, 0);
     assert_eq!(shrinking.proximity(), 100);
-    assert!(!shrinking.checkup(make_coordinate(0x0032, 0)),
-            "50 lepton is smaller than the recorded 100, so it only records");
+    assert!(
+        !shrinking.checkup(make_coordinate(0x0032, 0)),
+        "50 lepton is smaller than the recorded 100, so it only records"
+    );
     assert_eq!(shrinking.proximity(), 50, "and the new one replaces it");
-    assert!(shrinking.checkup(make_coordinate(0x004B, 0)),
-            "75 lepton is larger than the recorded 50 and under the width, so it fires");
+    assert!(
+        shrinking.checkup(make_coordinate(0x004B, 0)),
+        "75 lepton is larger than the recorded 50 and under the width, so it fires"
+    );
 }
 
 /// `Fuse_Write`/`Fuse_Read` stream the four fields, in the shipped order, through
@@ -198,8 +255,12 @@ fn a_fuse_round_trips_through_a_file() {
     let proximity;
     {
         let mut f = Fuse::new();
-        f.arm_fuse(make_coordinate(0x0123, 0x0456), make_coordinate(0x0ABC, 0x0DEF),
-                   77, 33);
+        f.arm_fuse(
+            make_coordinate(0x0123, 0x0456),
+            make_coordinate(0x0ABC, 0x0DEF),
+            77,
+            33,
+        );
         // Both axes are 2457 apart, so the near-metric is 2457 + 2457/2.
         assert_eq!(f.proximity(), 3685);
         for _ in 0..5 {
@@ -214,13 +275,20 @@ fn a_fuse_round_trips_through_a_file() {
         assert!(file.open(WRITE), "the write mode creates the file");
         f.write(&mut file);
         file.close();
-        assert_eq!(file.size(), 8, "one byte, one byte, four bytes and two bytes");
+        assert_eq!(
+            file.size(),
+            8,
+            "one byte, one byte, four bytes and two bytes"
+        );
     }
     // The arming checkups never reach the closeness test, so `Proximity` is still
     // the armed value and the early `return(true)` on closeness was never taken.
     assert_eq!(timer, 77 - 5);
     assert_eq!(arming, 33 - 5);
-    assert_eq!(proximity, 3685, "the closeness test never ran, so it was not updated");
+    assert_eq!(
+        proximity, 3685,
+        "the closeness test never ran, so it was not updated"
+    );
 
     {
         let mut g = Fuse::new();

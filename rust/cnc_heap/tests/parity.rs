@@ -224,7 +224,10 @@ fn indexed_active_ptr_is_the_allocation_order() {
 fn the_record_width_is_pinned() {
     // `cpp/extracted/heap/heapstub.h`: every instantiated game class is this
     // width; the heap arithmetic is `count * sizeof(T)`.
-    assert_eq!(std::mem::size_of::<HeapRecord>(), cnc_heap::HEAP_RECORD_BYTES);
+    assert_eq!(
+        std::mem::size_of::<HeapRecord>(),
+        cnc_heap::HEAP_RECORD_BYTES
+    );
 }
 
 #[test]

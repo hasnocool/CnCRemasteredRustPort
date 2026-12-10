@@ -6,8 +6,12 @@ static CLOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 fn take_clock() -> std::sync::MutexGuard<'static, ()> {
     CLOCK.lock().unwrap_or_else(|e| e.into_inner())
 }
-fn xy(x: u32, y: u32) -> u32 { x | (y << 16) }
-fn anim_type(v: i8) -> AnimType { unsafe { std::mem::transmute(v) } }
+fn xy(x: u32, y: u32) -> u32 {
+    x | (y << 16)
+}
+fn anim_type(v: i8) -> AnimType {
+    unsafe { std::mem::transmute(v) }
+}
 
 fn reset() {
     set_frame(0);

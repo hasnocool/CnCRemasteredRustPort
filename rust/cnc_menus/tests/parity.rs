@@ -136,7 +136,13 @@ fn check_menu_down_advances_the_selection() {
     unsafe { setup_menu(0, ptrs.as_ptr() as *mut *const c_char, 0xFF, 0, 0) };
     push_input(KN_DOWN);
     let got = unsafe {
-        check_menu(0, ptrs.as_ptr() as *mut *const c_char, std::ptr::null_mut(), 0xFF, 0)
+        check_menu(
+            0,
+            ptrs.as_ptr() as *mut *const c_char,
+            std::ptr::null_mut(),
+            0xFF,
+            0,
+        )
     };
     assert_eq!(got, -1);
     assert_eq!(menu_entry(0, MSELECTED), 2);
@@ -162,7 +168,13 @@ fn check_menu_return_selects_and_flashes() {
     unsafe { setup_menu(0, ptrs.as_ptr() as *mut *const c_char, 0xFF, 0, 0) };
     push_input(KN_RETURN);
     let got = unsafe {
-        check_menu(0, ptrs.as_ptr() as *mut *const c_char, std::ptr::null_mut(), 0xFF, 0)
+        check_menu(
+            0,
+            ptrs.as_ptr() as *mut *const c_char,
+            std::ptr::null_mut(),
+            0xFF,
+            0,
+        )
     };
     assert_eq!(got, 1);
     assert_eq!(menu_entry(0, MSELECTED), 1);
@@ -194,7 +206,13 @@ fn check_menu_mouse_hover_picks_the_row() {
     unsafe { setup_menu(0, ptrs.as_ptr() as *mut *const c_char, 0xFF, 0, 0) };
     set_mouse(40, 17); // my1 = 1, menuskip = 8 -> row 2
     let got = unsafe {
-        check_menu(0, ptrs.as_ptr() as *mut *const c_char, std::ptr::null_mut(), 0xFF, 0)
+        check_menu(
+            0,
+            ptrs.as_ptr() as *mut *const c_char,
+            std::ptr::null_mut(),
+            0xFF,
+            0,
+        )
     };
     assert_eq!(got, -1);
     assert_eq!(menu_entry(0, MSELECTED), 2);
@@ -211,7 +229,13 @@ fn check_menu_letter_selects() {
     unsafe { setup_menu(0, ptrs.as_ptr() as *mut *const c_char, 0xFF, 0, 0) };
     push_input(b'B' as i32);
     let got = unsafe {
-        check_menu(0, ptrs.as_ptr() as *mut *const c_char, std::ptr::null_mut(), 0xFF, 0)
+        check_menu(
+            0,
+            ptrs.as_ptr() as *mut *const c_char,
+            std::ptr::null_mut(),
+            0xFF,
+            0,
+        )
     };
     assert_eq!(got, 1);
     assert_eq!(menu_entry(0, MSELECTED), 1);

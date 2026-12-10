@@ -308,8 +308,18 @@ pub unsafe fn rec_input(key: i32) {
 }
 
 pub unsafe fn rec_add_tail(
-    this_kind: i32, this_id: i32, this_x: i32, this_y: i32, this_w: i32, this_h: i32,
-    list_kind: i32, list_id: i32, list_x: i32, list_y: i32, list_w: i32, list_h: i32,
+    this_kind: i32,
+    this_id: i32,
+    this_x: i32,
+    this_y: i32,
+    this_w: i32,
+    this_h: i32,
+    list_kind: i32,
+    list_id: i32,
+    list_x: i32,
+    list_y: i32,
+    list_w: i32,
+    list_h: i32,
 ) {
     let index = RECORD.AddTailCalls as usize;
     if index < 8 {
@@ -341,7 +351,14 @@ pub unsafe fn rec_draw_all(forced: i32) {
 }
 
 pub unsafe fn rec_draw_visit(
-    kind: i32, id: i32, x: i32, y: i32, w: i32, h: i32, redrew: i32, repaint: i32,
+    kind: i32,
+    id: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+    redrew: i32,
+    repaint: i32,
 ) {
     let index = RECORD.VisitCalls as usize;
     if index < 16 {

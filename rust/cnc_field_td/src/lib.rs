@@ -372,7 +372,11 @@ pub unsafe extern "C" fn cnc_field_td_net_to_host(handle: *mut Field) {
 /// # Safety
 /// `handle` must be a live field and `out` writable for `capacity` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_field_td_wire(handle: *const Field, out: *mut u8, capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_field_td_wire(
+    handle: *const Field,
+    out: *mut u8,
+    capacity: i32,
+) -> i32 {
     match handle.as_ref() {
         Some(f) => {
             let wire = f.wire();

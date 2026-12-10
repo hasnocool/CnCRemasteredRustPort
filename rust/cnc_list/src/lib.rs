@@ -228,7 +228,10 @@ pub unsafe extern "C" fn cnc_list_set_selected_index_int(list: *mut ListClass, i
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_set_selected_index_text(list: *mut ListClass, text: *const c_char) {
+pub unsafe extern "C" fn cnc_list_set_selected_index_text(
+    list: *mut ListClass,
+    text: *const c_char,
+) {
     (*list).Set_Selected_Index_20(text)
 }
 
@@ -323,12 +326,18 @@ pub unsafe extern "C" fn cnc_list_add(list: *mut ListClass, other: *mut c_void) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_add_head(list: *mut ListClass, other: *mut c_void) -> *mut c_void {
+pub unsafe extern "C" fn cnc_list_add_head(
+    list: *mut ListClass,
+    other: *mut c_void,
+) -> *mut c_void {
     (*list).Add_Head(other as *mut LinkClass) as *mut c_void
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_add_tail(list: *mut ListClass, other: *mut c_void) -> *mut c_void {
+pub unsafe extern "C" fn cnc_list_add_tail(
+    list: *mut ListClass,
+    other: *mut c_void,
+) -> *mut c_void {
     (*list).Add_Tail(other as *mut LinkClass) as *mut c_void
 }
 
@@ -340,127 +349,209 @@ pub unsafe extern "C" fn cnc_list_remove(list: *mut ListClass) -> *mut c_void {
 // --- state getters for the harness ------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_x(list: *mut ListClass) -> i32 { (*list).X }
+pub unsafe extern "C" fn cnc_list_get_x(list: *mut ListClass) -> i32 {
+    (*list).X
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_y(list: *mut ListClass) -> i32 { (*list).Y }
+pub unsafe extern "C" fn cnc_list_get_y(list: *mut ListClass) -> i32 {
+    (*list).Y
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_width(list: *mut ListClass) -> i32 { (*list).Width }
+pub unsafe extern "C" fn cnc_list_get_width(list: *mut ListClass) -> i32 {
+    (*list).Width
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_height(list: *mut ListClass) -> i32 { (*list).Height }
+pub unsafe extern "C" fn cnc_list_get_height(list: *mut ListClass) -> i32 {
+    (*list).Height
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_id(list: *mut ListClass) -> u32 { (*list).ID }
+pub unsafe extern "C" fn cnc_list_get_id(list: *mut ListClass) -> u32 {
+    (*list).ID
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_flags(list: *mut ListClass) -> u32 { (*list).Flags }
+pub unsafe extern "C" fn cnc_list_get_flags(list: *mut ListClass) -> u32 {
+    (*list).Flags
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_is_to_repaint(list: *mut ListClass) -> u32 { (*list).IsToRepaint }
+pub unsafe extern "C" fn cnc_list_get_is_to_repaint(list: *mut ListClass) -> u32 {
+    (*list).IsToRepaint
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_is_sticky(list: *mut ListClass) -> u32 { (*list).IsSticky }
+pub unsafe extern "C" fn cnc_list_get_is_sticky(list: *mut ListClass) -> u32 {
+    (*list).IsSticky
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_is_disabled(list: *mut ListClass) -> u32 { (*list).IsDisabled }
+pub unsafe extern "C" fn cnc_list_get_is_disabled(list: *mut ListClass) -> u32 {
+    (*list).IsDisabled
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_text_flags(list: *mut ListClass) -> u32 { (*list).TextFlags as u32 }
+pub unsafe extern "C" fn cnc_list_get_text_flags(list: *mut ListClass) -> u32 {
+    (*list).TextFlags as u32
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_tabs_is_null(list: *mut ListClass) -> i32 { ((*list).Tabs.is_null()) as i32 }
+pub unsafe extern "C" fn cnc_list_get_tabs_is_null(list: *mut ListClass) -> i32 {
+    ((*list).Tabs.is_null()) as i32
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_line_height(list: *mut ListClass) -> i32 { (*list).LineHeight }
+pub unsafe extern "C" fn cnc_list_get_line_height(list: *mut ListClass) -> i32 {
+    (*list).LineHeight
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_line_count(list: *mut ListClass) -> i32 { (*list).LineCount }
+pub unsafe extern "C" fn cnc_list_get_line_count(list: *mut ListClass) -> i32 {
+    (*list).LineCount
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_is_scroll_active(list: *mut ListClass) -> u32 { (*list).IsScrollActive }
+pub unsafe extern "C" fn cnc_list_get_is_scroll_active(list: *mut ListClass) -> u32 {
+    (*list).IsScrollActive
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_selected_index(list: *mut ListClass) -> i32 { (*list).SelectedIndex }
+pub unsafe extern "C" fn cnc_list_get_selected_index(list: *mut ListClass) -> i32 {
+    (*list).SelectedIndex
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_current_top_index(list: *mut ListClass) -> i32 { (*list).CurrentTopIndex }
+pub unsafe extern "C" fn cnc_list_get_current_top_index(list: *mut ListClass) -> i32 {
+    (*list).CurrentTopIndex
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_up_x(list: *mut ListClass) -> i32 { (*list).UpGadget.X }
+pub unsafe extern "C" fn cnc_list_get_up_x(list: *mut ListClass) -> i32 {
+    (*list).UpGadget.X
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_up_y(list: *mut ListClass) -> i32 { (*list).UpGadget.Y }
+pub unsafe extern "C" fn cnc_list_get_up_y(list: *mut ListClass) -> i32 {
+    (*list).UpGadget.Y
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_up_width(list: *mut ListClass) -> i32 { (*list).UpGadget.Width }
+pub unsafe extern "C" fn cnc_list_get_up_width(list: *mut ListClass) -> i32 {
+    (*list).UpGadget.Width
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_up_height(list: *mut ListClass) -> i32 { (*list).UpGadget.Height }
+pub unsafe extern "C" fn cnc_list_get_up_height(list: *mut ListClass) -> i32 {
+    (*list).UpGadget.Height
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_up_is_to_repaint(list: *mut ListClass) -> u32 { (*list).UpGadget.IsToRepaint }
+pub unsafe extern "C" fn cnc_list_get_up_is_to_repaint(list: *mut ListClass) -> u32 {
+    (*list).UpGadget.IsToRepaint
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_down_x(list: *mut ListClass) -> i32 { (*list).DownGadget.X }
+pub unsafe extern "C" fn cnc_list_get_down_x(list: *mut ListClass) -> i32 {
+    (*list).DownGadget.X
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_down_y(list: *mut ListClass) -> i32 { (*list).DownGadget.Y }
+pub unsafe extern "C" fn cnc_list_get_down_y(list: *mut ListClass) -> i32 {
+    (*list).DownGadget.Y
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_down_width(list: *mut ListClass) -> i32 { (*list).DownGadget.Width }
+pub unsafe extern "C" fn cnc_list_get_down_width(list: *mut ListClass) -> i32 {
+    (*list).DownGadget.Width
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_down_height(list: *mut ListClass) -> i32 { (*list).DownGadget.Height }
+pub unsafe extern "C" fn cnc_list_get_down_height(list: *mut ListClass) -> i32 {
+    (*list).DownGadget.Height
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_down_is_to_repaint(list: *mut ListClass) -> u32 { (*list).DownGadget.IsToRepaint }
+pub unsafe extern "C" fn cnc_list_get_down_is_to_repaint(list: *mut ListClass) -> u32 {
+    (*list).DownGadget.IsToRepaint
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_x(list: *mut ListClass) -> i32 { (*list).ScrollGadget.X }
+pub unsafe extern "C" fn cnc_list_get_scroll_x(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.X
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_y(list: *mut ListClass) -> i32 { (*list).ScrollGadget.Y }
+pub unsafe extern "C" fn cnc_list_get_scroll_y(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.Y
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_width(list: *mut ListClass) -> i32 { (*list).ScrollGadget.Width }
+pub unsafe extern "C" fn cnc_list_get_scroll_width(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.Width
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_height(list: *mut ListClass) -> i32 { (*list).ScrollGadget.Height }
+pub unsafe extern "C" fn cnc_list_get_scroll_height(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.Height
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_is_to_repaint(list: *mut ListClass) -> u32 { (*list).ScrollGadget.IsToRepaint }
+pub unsafe extern "C" fn cnc_list_get_scroll_is_to_repaint(list: *mut ListClass) -> u32 {
+    (*list).ScrollGadget.IsToRepaint
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_value(list: *mut ListClass) -> i32 { (*list).ScrollGadget.CurValue }
+pub unsafe extern "C" fn cnc_list_get_scroll_value(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.CurValue
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_maximum(list: *mut ListClass) -> i32 { (*list).ScrollGadget.MaxValue }
+pub unsafe extern "C" fn cnc_list_get_scroll_maximum(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.MaxValue
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_thumb(list: *mut ListClass) -> i32 { (*list).ScrollGadget.Thumb }
+pub unsafe extern "C" fn cnc_list_get_scroll_thumb(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.Thumb
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_thumb_size(list: *mut ListClass) -> i32 { (*list).ScrollGadget.ThumbSize }
+pub unsafe extern "C" fn cnc_list_get_scroll_thumb_size(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.ThumbSize
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_thumb_start(list: *mut ListClass) -> i32 { (*list).ScrollGadget.ThumbStart }
+pub unsafe extern "C" fn cnc_list_get_scroll_thumb_start(list: *mut ListClass) -> i32 {
+    (*list).ScrollGadget.ThumbStart
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_is_horizontal(list: *mut ListClass) -> u32 { (*list).ScrollGadget.IsHorizontal }
+pub unsafe extern "C" fn cnc_list_get_scroll_is_horizontal(list: *mut ListClass) -> u32 {
+    (*list).ScrollGadget.IsHorizontal
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_up_peer_is_list(list: *mut ListClass) -> i32 { ((*list).UpGadget.Peer as *const c_void == list as *const c_void) as i32 }
+pub unsafe extern "C" fn cnc_list_get_up_peer_is_list(list: *mut ListClass) -> i32 {
+    ((*list).UpGadget.Peer as *const c_void == list as *const c_void) as i32
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_down_peer_is_list(list: *mut ListClass) -> i32 { ((*list).DownGadget.Peer as *const c_void == list as *const c_void) as i32 }
+pub unsafe extern "C" fn cnc_list_get_down_peer_is_list(list: *mut ListClass) -> i32 {
+    ((*list).DownGadget.Peer as *const c_void == list as *const c_void) as i32
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_scroll_peer_is_list(list: *mut ListClass) -> i32 { ((*list).ScrollGadget.Peer as *const c_void == list as *const c_void) as i32 }
+pub unsafe extern "C" fn cnc_list_get_scroll_peer_is_list(list: *mut ListClass) -> i32 {
+    ((*list).ScrollGadget.Peer as *const c_void == list as *const c_void) as i32
+}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_list_get_up_peer_is_self_copy(list: *mut ListClass) -> i32 { ((*list).UpGadget.Peer as *const c_void == list as *const c_void) as i32 }
+pub unsafe extern "C" fn cnc_list_get_up_peer_is_self_copy(list: *mut ListClass) -> i32 {
+    ((*list).UpGadget.Peer as *const c_void == list as *const c_void) as i32
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_list_record_get() -> *const CNC_List_Record {

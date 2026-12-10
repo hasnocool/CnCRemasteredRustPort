@@ -123,8 +123,12 @@ mod generated {
         /// The `One_Time` geometry, in shipped field order.
         pub fn geometry(&self) -> [i32; 6] {
             [
-                self.PowX, self.PowY, self.PowWidth, self.PowHeight,
-                self.PowLineSpace, self.PowLineWidth,
+                self.PowX,
+                self.PowY,
+                self.PowWidth,
+                self.PowHeight,
+                self.PowLineSpace,
+                self.PowLineWidth,
             ]
         }
     }
@@ -132,8 +136,7 @@ mod generated {
     /// The lowered static button's shipped `Action`, driven by the parity
     /// tests through this pass-through.
     pub unsafe fn power_button_action_public(flags: u32, key: i32) -> i32 {
-        let btn = PowerButton_5_get()
-            as *const PowerClass_PowerButtonClass
+        let btn = PowerButton_5_get() as *const PowerClass_PowerButtonClass
             as *mut PowerClass_PowerButtonClass;
         let mut key_value: i32 = key;
         (*btn).Action(flags, &mut key_value)
@@ -281,7 +284,11 @@ pub unsafe fn rec_action(flags: u32, key: i32) -> i32 {
         RECORD.ActionRet[i as usize] = if flags != 0 { 1 } else { 0 };
     }
     RECORD.ActionCalls += 1;
-    if flags != 0 { 1 } else { 0 }
+    if flags != 0 {
+        1
+    } else {
+        0
+    }
 }
 
 pub unsafe fn rec_retrieve(which: i32, name: i32) {
@@ -305,8 +312,7 @@ pub unsafe fn rec_unlock() {
     RECORD.UnlockCalls += 1;
 }
 
-pub unsafe fn rec_draw(which: i32, shapenum: i32, x: i32, y: i32, window: i32,
-                       flags: i32) {
+pub unsafe fn rec_draw(which: i32, shapenum: i32, x: i32, y: i32, window: i32, flags: i32) {
     let i = RECORD.DrawCalls;
     if i < 32 {
         RECORD.DrawWhich[i as usize] = which;
@@ -344,8 +350,14 @@ pub unsafe fn hires_retrieve(name: *const std::ffi::c_char) -> *const c_void {
 
 /// `CC_Draw_Shape` (`FUNCTION.H:360`), recorded with the shape identity the
 /// two lookups handed out — the same pointer-compare `powerstub.cpp` does.
-pub unsafe fn rec_draw_shape(shapefile: *const c_void, shapenum: i32, x: i32,
-                             y: i32, window: u8, flags: u16) {
+pub unsafe fn rec_draw_shape(
+    shapefile: *const c_void,
+    shapenum: i32,
+    x: i32,
+    y: i32,
+    window: u8,
+    flags: u16,
+) {
     let mut which = 0;
     if shapefile == HIRES_SHAPE_PTR {
         which = 2;
@@ -368,7 +380,11 @@ pub unsafe fn bound(original: i32, min: i32, max: i32) -> i32 {
 
 /// `CONQUER.CPP:4205-4207`, verbatim over the SeenBuff shim.
 pub unsafe fn get_resolution_factor() -> i32 {
-    if SCREEN_WIDTH == 320 { 0 } else { 1 }
+    if SCREEN_WIDTH == 320 {
+        0
+    } else {
+        1
+    }
 }
 
 /// `HOUSE.CPP:4669-4680`, the shipped branches.

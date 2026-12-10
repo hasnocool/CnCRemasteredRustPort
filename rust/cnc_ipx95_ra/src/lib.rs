@@ -52,13 +52,7 @@ pub fn ipx_shut_down95() {
 
 /// `IPX_Send_Packet95`: the shipped signature takes five arguments and returns
 /// `0` without touching any of them.
-pub fn ipx_send_packet95(
-    a: *mut u8,
-    b: *mut u8,
-    c: i32,
-    d: *mut u8,
-    e: *mut u8,
-) -> i32 {
+pub fn ipx_send_packet95(a: *mut u8, b: *mut u8, c: i32, d: *mut u8, e: *mut u8) -> i32 {
     unsafe { generated::IPX_Send_Packet95_4(a, b, c, d, e) }
 }
 
@@ -88,12 +82,7 @@ pub fn ipx_get_connection_number95() -> i32 {
 }
 
 /// `IPX_Get_Local_Target95`.
-pub fn ipx_get_local_target95(
-    a: *mut u8,
-    b: *mut u8,
-    c: u16,
-    d: *mut u8,
-) -> i32 {
+pub fn ipx_get_local_target95(a: *mut u8, b: *mut u8, c: u16, d: *mut u8) -> i32 {
     unsafe { generated::IPX_Get_Local_Target95_10(a, b, c, d) }
 }
 
@@ -249,10 +238,7 @@ pub unsafe extern "C" fn cnc_ipx95_ra_get_connection_number() -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ipx95_ra_broadcast_packet(
-    buf: *mut u8,
-    buflen: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_ipx95_ra_broadcast_packet(buf: *mut u8, buflen: i32) -> i32 {
     generated::IPX_Broadcast_Packet_16(buf, buflen)
 }
 

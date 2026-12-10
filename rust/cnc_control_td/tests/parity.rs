@@ -8,8 +8,8 @@
 // (`WIN32LIB/KEYBOARD.H:44,530,655`).
 
 use cnc_control_td::{
-    peer_record, reset_peer_record, reset_stuck, stuck_is_set, Control, Gadget, CONTROL_DEFAULT_FLAGS,
-    KN_BUTTON, KN_NONE, LEFT_PRESS, LEFT_RELEASE, RIGHT_PRESS, STICKY_FLAGS,
+    peer_record, reset_peer_record, reset_stuck, stuck_is_set, Control, Gadget,
+    CONTROL_DEFAULT_FLAGS, KN_BUTTON, KN_NONE, LEFT_PRESS, LEFT_RELEASE, RIGHT_PRESS, STICKY_FLAGS,
 };
 
 /// The sticky pointer and the peer recorder are process-global (the
@@ -123,7 +123,11 @@ fn make_peer_links_the_pointer_and_action_notifies_before_writing_the_key() {
         "the peer sees the incoming key, before `ID | KN_BUTTON` is written"
     );
     assert_eq!(record.FromID[0], 5);
-    assert_eq!(key, 5 | KN_BUTTON, "the key is written after the notification");
+    assert_eq!(
+        key,
+        5 | KN_BUTTON,
+        "the key is written after the notification"
+    );
 }
 
 #[test]
@@ -160,7 +164,10 @@ fn two_actions_accumulate_two_notifications() {
     control.action(LEFT_RELEASE, &mut key);
     let record = peer_record();
     assert_eq!(record.Calls, 2);
-    assert_eq!((record.Flags[0], record.Flags[1]), (LEFT_PRESS, LEFT_RELEASE));
+    assert_eq!(
+        (record.Flags[0], record.Flags[1]),
+        (LEFT_PRESS, LEFT_RELEASE)
+    );
     assert_eq!(record.FromID[0], 4);
     assert_eq!(record.FromID[1], 4);
 }

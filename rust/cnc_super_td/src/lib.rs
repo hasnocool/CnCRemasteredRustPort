@@ -49,26 +49,20 @@ mod generated {
 
 pub use generated::{
     SuperClass, TCountDownTimerClass, VoxType, VoxType_VOX_ACCOMPLISHED,
-    VoxType_VOX_AIRSTRIKE_READY, VoxType_VOX_BASE_UNDER_ATTACK,
-    VoxType_VOX_BUILDING, VoxType_VOX_CANCELED, VoxType_VOX_CONSTRUCTION,
-    VoxType_VOX_CONTROL_EXIT, VoxType_VOX_COUNT, VoxType_VOX_DEAD_CIV,
-    VoxType_VOX_DEAD_GDI, VoxType_VOX_DEAD_NOD, VoxType_VOX_DEPLOY,
-    VoxType_VOX_ENEMY_PLANES, VoxType_VOX_ENEMY_STRUCTURE,
-    VoxType_VOX_ENEMY_UNIT, VoxType_VOX_FAIL, VoxType_VOX_FIRST,
-    VoxType_VOX_GDI_CAPTURED, VoxType_VOX_GDI_STRUCTURE,
-    VoxType_VOX_INCOMING_MISSILE, VoxType_VOX_INCOMING_NUKE,
-    VoxType_VOX_ION_CHARGING, VoxType_VOX_ION_READY, VoxType_VOX_LOW_POWER,
-    VoxType_VOX_NEED_HARVESTER, VoxType_VOX_NEED_MO_CAPACITY,
-    VoxType_VOX_NEED_MO_MONEY, VoxType_VOX_NEW_CONSTRUCT, VoxType_VOX_NONE,
-    VoxType_VOX_NOD_CAPTURED, VoxType_VOX_NOD_STRUCTURE,
-    VoxType_VOX_NOT_READY, VoxType_VOX_NO_CASH, VoxType_VOX_NO_FACTORY,
-    VoxType_VOX_NO_POWER, VoxType_VOX_NUKE_AVAILABLE,
-    VoxType_VOX_NUKE_LAUNCHED, VoxType_VOX_PREPARE,
-    VoxType_VOX_PRIMARY_SELECTED, VoxType_VOX_REINFORCEMENTS,
-    VoxType_VOX_REPAIRING, VoxType_VOX_SELECT_TARGET,
-    VoxType_VOX_STRUCTURE_LOST, VoxType_VOX_SUSPENDED,
-    VoxType_VOX_TRANSPORT_LOADED, VoxType_VOX_TRANSPORT_SIGHTED,
-    VoxType_VOX_UNABLE_TO_BUILD, VoxType_VOX_UNIT_LOST,
+    VoxType_VOX_AIRSTRIKE_READY, VoxType_VOX_BASE_UNDER_ATTACK, VoxType_VOX_BUILDING,
+    VoxType_VOX_CANCELED, VoxType_VOX_CONSTRUCTION, VoxType_VOX_CONTROL_EXIT, VoxType_VOX_COUNT,
+    VoxType_VOX_DEAD_CIV, VoxType_VOX_DEAD_GDI, VoxType_VOX_DEAD_NOD, VoxType_VOX_DEPLOY,
+    VoxType_VOX_ENEMY_PLANES, VoxType_VOX_ENEMY_STRUCTURE, VoxType_VOX_ENEMY_UNIT,
+    VoxType_VOX_FAIL, VoxType_VOX_FIRST, VoxType_VOX_GDI_CAPTURED, VoxType_VOX_GDI_STRUCTURE,
+    VoxType_VOX_INCOMING_MISSILE, VoxType_VOX_INCOMING_NUKE, VoxType_VOX_ION_CHARGING,
+    VoxType_VOX_ION_READY, VoxType_VOX_LOW_POWER, VoxType_VOX_NEED_HARVESTER,
+    VoxType_VOX_NEED_MO_CAPACITY, VoxType_VOX_NEED_MO_MONEY, VoxType_VOX_NEW_CONSTRUCT,
+    VoxType_VOX_NOD_CAPTURED, VoxType_VOX_NOD_STRUCTURE, VoxType_VOX_NONE, VoxType_VOX_NOT_READY,
+    VoxType_VOX_NO_CASH, VoxType_VOX_NO_FACTORY, VoxType_VOX_NO_POWER, VoxType_VOX_NUKE_AVAILABLE,
+    VoxType_VOX_NUKE_LAUNCHED, VoxType_VOX_PREPARE, VoxType_VOX_PRIMARY_SELECTED,
+    VoxType_VOX_REINFORCEMENTS, VoxType_VOX_REPAIRING, VoxType_VOX_SELECT_TARGET,
+    VoxType_VOX_STRUCTURE_LOST, VoxType_VOX_SUSPENDED, VoxType_VOX_TRANSPORT_LOADED,
+    VoxType_VOX_TRANSPORT_SIGHTED, VoxType_VOX_UNABLE_TO_BUILD, VoxType_VOX_UNIT_LOST,
     VoxType_VOX_UNIT_READY,
 };
 
@@ -103,7 +97,10 @@ pub struct SuperRecord {
     pub Speak: [i32; 32],
 }
 
-static mut RECORD: SuperRecord = SuperRecord { SpeakCalls: 0, Speak: [0; 32] };
+static mut RECORD: SuperRecord = SuperRecord {
+    SpeakCalls: 0,
+    Speak: [0; 32],
+};
 
 unsafe fn frame_mut() -> &'static mut i32 {
     std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Frame_0))
@@ -144,7 +141,10 @@ pub fn record() -> *const SuperRecord {
 /// Process-global state, like the shipped `Frame`.
 pub unsafe fn reset_fixture() {
     *frame_mut() = 0;
-    RECORD = SuperRecord { SpeakCalls: 0, Speak: [0; 32] };
+    RECORD = SuperRecord {
+        SpeakCalls: 0,
+        Speak: [0; 32],
+    };
 }
 
 // ---------------------------------------------------------------------------
@@ -164,13 +164,23 @@ impl Super {
     /// in: the second is `VoxRecharge` and the third is `VoxCharging`. The
     /// header names those same positions `charging` and `ready`, in the other
     /// order -- see the module comment.
-    pub fn new(recharge: i32, recharge_voice: Vox, charging_voice: Vox,
-               impatient_voice: Vox, suspend_voice: Vox) -> Self {
+    pub fn new(
+        recharge: i32,
+        recharge_voice: Vox,
+        charging_voice: Vox,
+        impatient_voice: Vox,
+        suspend_voice: Vox,
+    ) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe {
-            generated::SuperClass::construct(&raw mut raw, recharge,
-                                             recharge_voice, charging_voice,
-                                             impatient_voice, suspend_voice)
+            generated::SuperClass::construct(
+                &raw mut raw,
+                recharge,
+                recharge_voice,
+                charging_voice,
+                impatient_voice,
+                suspend_voice,
+            )
         };
         Self { raw }
     }
@@ -300,10 +310,20 @@ pub fn cardinal_to_fixed(base: u32, cardinal: u32) -> u32 {
 /// # Safety
 /// All arguments are plain values.
 #[no_mangle]
-pub extern "C" fn cnc_super_td_create(recharge: i32, charging: i32, ready: i32,
-                                      impatient: i32, suspend: i32) -> *mut Super {
-    Box::into_raw(Box::new(Super::new(recharge, charging as Vox, ready as Vox,
-                                      impatient as Vox, suspend as Vox)))
+pub extern "C" fn cnc_super_td_create(
+    recharge: i32,
+    charging: i32,
+    ready: i32,
+    impatient: i32,
+    suspend: i32,
+) -> *mut Super {
+    Box::into_raw(Box::new(Super::new(
+        recharge,
+        charging as Vox,
+        ready as Vox,
+        impatient as Vox,
+        suspend as Vox,
+    )))
 }
 
 /// # Safety
@@ -413,8 +433,12 @@ pub unsafe extern "C" fn cnc_super_td_suspend(handle: *mut Super, on: i32) -> i3
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_super_td_enable(handle: *mut Super, onetime: i32,
-                                             player: i32, quiet: i32) -> i32 {
+pub unsafe extern "C" fn cnc_super_td_enable(
+    handle: *mut Super,
+    onetime: i32,
+    player: i32,
+    quiet: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(s) => i32::from(s.enable(onetime != 0, player != 0, quiet != 0)),
         None => 0,
@@ -426,8 +450,7 @@ pub unsafe extern "C" fn cnc_super_td_enable(handle: *mut Super, onetime: i32,
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_super_td_remove(handle: *mut Super,
-                                             forced: i32) -> i32 {
+pub unsafe extern "C" fn cnc_super_td_remove(handle: *mut Super, forced: i32) -> i32 {
     match handle.as_mut() {
         Some(s) => i32::from(s.remove(forced != 0)),
         None => 0,
@@ -439,8 +462,7 @@ pub unsafe extern "C" fn cnc_super_td_remove(handle: *mut Super,
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_super_td_discharged(handle: *mut Super,
-                                                 player: i32) -> i32 {
+pub unsafe extern "C" fn cnc_super_td_discharged(handle: *mut Super, player: i32) -> i32 {
     match handle.as_mut() {
         Some(s) => i32::from(s.discharged(player != 0)),
         None => 0,
@@ -475,8 +497,7 @@ pub unsafe extern "C" fn cnc_super_td_impatient_click(handle: *const Super) {
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_super_td_forced_charge(handle: *mut Super,
-                                                    player: i32) {
+pub unsafe extern "C" fn cnc_super_td_forced_charge(handle: *mut Super, player: i32) {
     if let Some(s) = handle.as_mut() {
         s.forced_charge(player != 0);
     }
@@ -490,8 +511,7 @@ pub extern "C" fn cnc_super_td_fixed_to_cardinal(base: u32, fixed: u32) -> u32 {
 
 /// `Cardinal_To_Fixed`.
 #[no_mangle]
-pub extern "C" fn cnc_super_td_cardinal_to_fixed(base: u32,
-                                                 cardinal: u32) -> u32 {
+pub extern "C" fn cnc_super_td_cardinal_to_fixed(base: u32, cardinal: u32) -> u32 {
     cardinal_to_fixed(base, cardinal)
 }
 

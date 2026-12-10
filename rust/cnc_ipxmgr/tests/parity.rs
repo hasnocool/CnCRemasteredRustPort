@@ -53,7 +53,11 @@ fn installed_init_and_connections() {
         assert_eq!(IPXManagerClass::Init(m), 1);
         let log = take_log();
         // Socket 0x1234 is stored byte-swapped; Configure sees 0x3412.
-        assert!(log.contains("configure socket=0x3412 conn_num=7"), "log: {}", log);
+        assert!(
+            log.contains("configure socket=0x3412 conn_num=7"),
+            "log: {}",
+            log
+        );
         assert!(log.contains("magic=0x1235"), "global magic in log: {}", log);
 
         let mut addr = IPXAddressClass::default();
@@ -62,7 +66,10 @@ fn installed_init_and_connections() {
         let mut node = [0x22u8; 6];
         IPXAddressClass::Set_Address_2(&mut addr, net.as_mut_ptr(), node.as_mut_ptr());
         let mut name = *b"ALICE\0";
-        assert_eq!(IPXManagerClass::Create_Connection(m, 5, name.as_mut_ptr() as *mut _, &mut addr), 1);
+        assert_eq!(
+            IPXManagerClass::Create_Connection(m, 5, name.as_mut_ptr() as *mut _, &mut addr),
+            1
+        );
         assert_eq!(IPXManagerClass::Num_Connections(m), 1);
         assert_eq!(IPXManagerClass::Connection_ID(m, 0), 5);
         assert_eq!(IPXManagerClass::Connection_Index(m, 5), 0);
@@ -87,7 +94,11 @@ fn internet_session_pretends_ipx() {
         assert_eq!(IPXManagerClass::Init(m), 1);
         assert_eq!(IPXManagerClass::Is_IPX(m), 1);
         let log = take_log();
-        assert!(!log.contains("start_listening"), "no start in internet init: {}", log);
+        assert!(
+            !log.contains("start_listening"),
+            "no start in internet init: {}",
+            log
+        );
     }
     free_manager(m);
 }
@@ -102,7 +113,11 @@ fn socket_byte_swap() {
         IPXManagerClass::Set_Socket(m, 0x00ff);
         assert_eq!(IPXManagerClass::Init(m), 1);
         let log = take_log();
-        assert!(log.contains("configure socket=0xff00"), "swapped socket: {}", log);
+        assert!(
+            log.contains("configure socket=0xff00"),
+            "swapped socket: {}",
+            log
+        );
     }
     free_manager(m);
 }
@@ -118,7 +133,10 @@ fn oldest_send_picks_earliest_ack() {
         let mut addr = IPXAddressClass::default();
         IPXAddressClass::construct_0(&mut addr);
         let mut name = *b"CAROL\0";
-        assert_eq!(IPXManagerClass::Create_Connection(m, 3, name.as_mut_ptr() as *mut _, &mut addr), 1);
+        assert_eq!(
+            IPXManagerClass::Create_Connection(m, 3, name.as_mut_ptr() as *mut _, &mut addr),
+            1
+        );
         // Slot 1 is the private connection (slot 0 is the global channel).
         let mut buf = [0u8; 64];
         buf[0] = 0xAA;
@@ -147,7 +165,11 @@ fn service_routes_winsock_packets() {
         winsock_push_packet(&pkt);
         assert_eq!(IPXManagerClass::Service(m), 1);
         let log = take_log();
-        assert!(log.contains("global_receive slot=0"), "routed to global: {}", log);
+        assert!(
+            log.contains("global_receive slot=0"),
+            "routed to global: {}",
+            log
+        );
         assert_eq!(IPXManagerClass::Get_Bad_Connection(m), CONNECTION_NONE);
     }
     free_manager(m);

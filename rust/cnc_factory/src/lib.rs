@@ -367,9 +367,7 @@ impl Factory {
     }
 
     pub fn timer_value(&self) -> u32 {
-        unsafe {
-            CDTimerClass_FrameTimerClass_::Value(&raw const (*self.ptr).Timer)
-        }
+        unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*self.ptr).Timer) }
     }
 
     pub fn about_to_change(&self) -> bool {
@@ -772,9 +770,7 @@ pub unsafe extern "C" fn cnc_factory_type_time_calls(t: *const TechnoTypeClass) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_factory_type_last_build_house(
-    t: *const TechnoTypeClass,
-) -> i32 {
+pub unsafe extern "C" fn cnc_factory_type_last_build_house(t: *const TechnoTypeClass) -> i32 {
     unsafe { (*t).LastBuildHouse as i32 }
 }
 

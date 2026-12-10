@@ -50,8 +50,12 @@ fn the_tables_are_the_shipped_sizes() {
 fn the_world_overload_is_the_intercept() {
     let _serial = serial();
     reset();
-    sound_effect_at(VocType_VOC_ACKNOWL as i32, 0x1234, 2,
-                    HousesType_HOUSE_USSR as i32);
+    sound_effect_at(
+        VocType_VOC_ACKNOWL as i32,
+        0x1234,
+        2,
+        HousesType_HOUSE_USSR as i32,
+    );
     assert_eq!(record().OnSoundCalls, 1);
     assert_eq!(record().SoundIndex, VocType_VOC_ACKNOWL as i32);
     assert_eq!(record().Variation, 2);
@@ -66,8 +70,13 @@ fn the_general_overload_is_the_intercept() {
     let _serial = serial();
     reset();
     assert_eq!(
-        sound_effect(VocType_VOC_ACKNOWL as i32, 100, 3, 0x7FFF,
-                     HousesType_HOUSE_GREECE as i32),
+        sound_effect(
+            VocType_VOC_ACKNOWL as i32,
+            100,
+            3,
+            0x7FFF,
+            HousesType_HOUSE_GREECE as i32
+        ),
         -1
     );
     assert_eq!(record().OnSoundCalls, 1);
@@ -82,17 +91,27 @@ fn the_general_overload_is_the_intercept() {
 #[test]
 fn voc_from_name_is_case_insensitive() {
     let _serial = serial();
-    assert_eq!(voc_from_name(CStr::from_bytes_with_nul(b"ACKNO\0").unwrap()),
-               VocType_VOC_ACKNOWL as i32);
-    assert_eq!(voc_from_name(CStr::from_bytes_with_nul(b"ackno\0").unwrap()),
-               VocType_VOC_ACKNOWL as i32);
-    assert_eq!(voc_from_name(CStr::from_bytes_with_nul(b"BOMBIT1\0").unwrap()),
-               VocType_VOC_TANYA_CHING as i32);
-    assert_eq!(voc_from_name(CStr::from_bytes_with_nul(b"nope\0").unwrap()),
-               VocType_VOC_NONE as i32);
+    assert_eq!(
+        voc_from_name(CStr::from_bytes_with_nul(b"ACKNO\0").unwrap()),
+        VocType_VOC_ACKNOWL as i32
+    );
+    assert_eq!(
+        voc_from_name(CStr::from_bytes_with_nul(b"ackno\0").unwrap()),
+        VocType_VOC_ACKNOWL as i32
+    );
+    assert_eq!(
+        voc_from_name(CStr::from_bytes_with_nul(b"BOMBIT1\0").unwrap()),
+        VocType_VOC_TANYA_CHING as i32
+    );
+    assert_eq!(
+        voc_from_name(CStr::from_bytes_with_nul(b"nope\0").unwrap()),
+        VocType_VOC_NONE as i32
+    );
     unsafe {
-        assert_eq!(cnc_audio_voc_from_name(std::ptr::null()),
-                   VocType_VOC_NONE as i32);
+        assert_eq!(
+            cnc_audio_voc_from_name(std::ptr::null()),
+            VocType_VOC_NONE as i32
+        );
     }
 }
 
@@ -103,7 +122,10 @@ fn the_names_are_the_table_entries() {
     let _serial = serial();
     assert_eq!(name(voc_name(VocType_VOC_ACKNOWL as i32)), "ACKNO");
     assert_eq!(name(voc_name(VocType_VOC_NONE as i32)), "none");
-    assert_eq!(name(speech_name(VoxType_VOX_ACCOMPLISHED as i32)), "MISNWON1");
+    assert_eq!(
+        name(speech_name(VoxType_VOX_ACCOMPLISHED as i32)),
+        "MISNWON1"
+    );
     assert_eq!(name(speech_name(VoxType_VOX_LOAD1 as i32)), "LOAD1");
     assert_eq!(name(speech_name(VoxType_VOX_NONE as i32)), "none");
 }

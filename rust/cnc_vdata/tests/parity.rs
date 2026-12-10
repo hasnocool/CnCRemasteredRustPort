@@ -13,16 +13,14 @@
 // `:3135-3146` / `:3085-3098` / `:655-680`.
 
 use cnc_vdata::{
-    as_reference, construct_fresh, create_and_place, create_calls, create_one_of,
-    create_record, destroy, dimensions, from_name, heap_count, ini_name,
-    init, init_heap, max_pips, one_time, overlap_list, reset_create, snapshot,
-    turret_adjust, unlimbo_calls, unlimbo_record, VesselTypeClass,
-    VesselType_VESSEL_CA, VesselType_VESSEL_COUNT, VesselType_VESSEL_DD,
-    VesselType_VESSEL_FIRST, VesselType_VESSEL_NONE, VesselType_VESSEL_PT,
-    VesselType_VESSEL_SS, VesselType_VESSEL_TRANSPORT, DirType_DIR_MAX,
-    DirType_DIR_N, DirType_DIR_S, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD,
-    HousesType_HOUSE_NONE, MissionType_MISSION_GUARD, RemapType_REMAP_NORMAL,
-    RTTIType_RTTI_VESSELTYPE, SpeedType_SPEED_FLOAT, SNAPSHOT_LEN,
+    as_reference, construct_fresh, create_and_place, create_calls, create_one_of, create_record,
+    destroy, dimensions, from_name, heap_count, ini_name, init, init_heap, max_pips, one_time,
+    overlap_list, reset_create, snapshot, turret_adjust, unlimbo_calls, unlimbo_record,
+    DirType_DIR_MAX, DirType_DIR_N, DirType_DIR_S, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD,
+    HousesType_HOUSE_NONE, MissionType_MISSION_GUARD, RTTIType_RTTI_VESSELTYPE,
+    RemapType_REMAP_NORMAL, SpeedType_SPEED_FLOAT, VesselTypeClass, VesselType_VESSEL_CA,
+    VesselType_VESSEL_COUNT, VesselType_VESSEL_DD, VesselType_VESSEL_FIRST, VesselType_VESSEL_NONE,
+    VesselType_VESSEL_PT, VesselType_VESSEL_SS, VesselType_VESSEL_TRANSPORT, SNAPSHOT_LEN,
 };
 
 // `Init_Heap` fills the shared heap once; every case then reads it.
@@ -58,13 +56,9 @@ fn field(vessel: *const VesselTypeClass, index: usize) -> i64 {
 const NAMES: [&str; 5] = ["SS", "DD", "CA", "LST", "PT"];
 const TEXT_IDS: [i64; 5] = [379, 380, 381, 382, 383];
 // `[TurretEquipped, Rotation, TurretOffset]` per entry (`VDATA.CPP:55-140`).
-const TURRET: [(i64, i64, i64); 5] = [
-    (0, 8, 14), (1, 8, 14), (1, 8, 14), (0, 0, 0), (1, 8, 14),
-];
+const TURRET: [(i64, i64, i64); 5] = [(0, 8, 14), (1, 8, 14), (1, 8, 14), (0, 0, 0), (1, 8, 14)];
 // `VDATA.CPP:555-590`: the `<IniName>.SHP` token.
-const TOKENS: [i64; 5] = [
-    3277606709, 1806494559, 784890795, 3882640055, 3148380323,
-];
+const TOKENS: [i64; 5] = [3277606709, 1806494559, 784890795, 3882640055, 3148380323];
 
 #[test]
 fn the_enumerators_are_the_shipped_ones() {
@@ -170,8 +164,7 @@ fn overlap_list_is_the_shipped_offset_list() {
     let values: Vec<i16> = (0..17).map(|i| unsafe { *list.add(i) }).collect();
     assert_eq!(
         values,
-        vec![-3, -2, -1, 1, 2, 3, -128, -129, -127, -130, -126,
-             128, 129, 127, 130, 126, 32767]
+        vec![-3, -2, -1, 1, 2, 3, -128, -129, -127, -130, -126, 128, 129, 127, 130, 126, 32767]
     );
 }
 
@@ -196,9 +189,7 @@ fn create_one_of_constructs_the_shipped_type_and_house() {
     house_type.House = HousesType_HOUSE_GOOD;
     let mut house: cnc_vdata::HouseClass = unsafe { std::mem::zeroed() };
     house.Class = &mut house_type;
-    let object = unsafe {
-        create_one_of(entry(VesselType_VESSEL_DD), (&raw mut house).cast())
-    };
+    let object = unsafe { create_one_of(entry(VesselType_VESSEL_DD), (&raw mut house).cast()) };
     assert!(!object.is_null());
     assert_eq!(create_calls(), 1);
     assert_eq!(create_record(0), (1, 8));
@@ -209,9 +200,8 @@ fn create_and_place_uses_the_shipped_cell_coord_and_random_pick() {
     let _guard = serial();
     ensure_heap();
     reset_create();
-    let placed = unsafe {
-        create_and_place(entry(VesselType_VESSEL_CA), 0x0081, HousesType_HOUSE_BAD)
-    };
+    let placed =
+        unsafe { create_and_place(entry(VesselType_VESSEL_CA), 0x0081, HousesType_HOUSE_BAD) };
     assert!(placed);
     assert_eq!(create_calls(), 1);
     assert_eq!(create_record(0), (2, 9));
@@ -228,8 +218,16 @@ fn the_constructor_is_the_shipped_initialiser() {
             380,
             c"DD".as_ptr(),
             cnc_vdata::AnimType_ANIM_FBALL1,
-            0, 0, 0, 0, 0,
-            false, true, true, 8, 14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false,
+            true,
+            true,
+            8,
+            14,
         )
     };
     let values = unsafe { snapshot(fresh) };

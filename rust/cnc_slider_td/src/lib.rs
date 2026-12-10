@@ -63,18 +63,9 @@ impl Slider {
     /// `SliderClass(id, x, y, w, h, belong_to_list)`: a gauge at `x, y`,
     /// optionally building the plus/minus shape buttons.
     pub fn new(id: u32, x: i32, y: i32, w: i32, h: i32, belong_to_list: bool) -> Self {
-        let mut raw: Box<generated::SliderClass> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::SliderClass> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
-            generated::SliderClass::construct(
-                &mut *raw,
-                id,
-                x,
-                y,
-                w,
-                h,
-                belong_to_list as i32,
-            );
+            generated::SliderClass::construct(&mut *raw, id, x, y, w, h, belong_to_list as i32);
         }
         Self { raw }
     }
@@ -204,7 +195,8 @@ impl Slider {
         }
         unsafe {
             (*gadget).Peer
-                == &raw const *self.raw as *mut generated::SliderClass as *mut generated::GadgetClass
+                == &raw const *self.raw as *mut generated::SliderClass
+                    as *mut generated::GadgetClass
         }
     }
 
@@ -274,14 +266,7 @@ pub extern "C" fn cnc_slider_td_create(
     h: i32,
     belong_to_list: i32,
 ) -> *mut Slider {
-    Box::into_raw(Box::new(Slider::new(
-        id,
-        x,
-        y,
-        w,
-        h,
-        belong_to_list != 0,
-    )))
+    Box::into_raw(Box::new(Slider::new(id, x, y, w, h, belong_to_list != 0)))
 }
 
 /// # Safety

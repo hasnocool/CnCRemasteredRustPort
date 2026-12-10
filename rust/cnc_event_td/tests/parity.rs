@@ -27,7 +27,10 @@ fn cstr(s: &str) -> *const c_char {
 }
 
 fn text_of(p: *const c_char) -> String {
-    unsafe { std::ffi::CStr::from_ptr(p) }.to_str().unwrap().to_owned()
+    unsafe { std::ffi::CStr::from_ptr(p) }
+        .to_str()
+        .unwrap()
+        .to_owned()
 }
 
 fn field(p: *mut EventClass, f: i32) -> i64 {
@@ -57,10 +60,33 @@ fn shipped_constants_and_tables() {
     assert_eq!(StructType_STRUCT_REFINERY, 7);
 
     let names = [
-        "EMPTY", "ALLY", "MEGAMISSION", "IDLE", "SCATTER", "DESTRUCT", "DEPLOY",
-        "PLACE", "OPTIONS", "GAMESPEED", "PRODUCE", "SUSPEND", "ABANDON", "PRIMARY",
-        "SPECIAL_PLACE", "EXIT", "ANIMATION", "REPAIR", "SELL", "SPECIAL", "FRAMESYNC",
-        "MESSAGE", "RESPONSE_TIME", "FRAMEINFO", "ARCHIVE", "TIMING", "PROCESS_TIME",
+        "EMPTY",
+        "ALLY",
+        "MEGAMISSION",
+        "IDLE",
+        "SCATTER",
+        "DESTRUCT",
+        "DEPLOY",
+        "PLACE",
+        "OPTIONS",
+        "GAMESPEED",
+        "PRODUCE",
+        "SUSPEND",
+        "ABANDON",
+        "PRIMARY",
+        "SPECIAL_PLACE",
+        "EXIT",
+        "ANIMATION",
+        "REPAIR",
+        "SELL",
+        "SPECIAL",
+        "FRAMESYNC",
+        "MESSAGE",
+        "RESPONSE_TIME",
+        "FRAMEINFO",
+        "ARCHIVE",
+        "TIMING",
+        "PROCESS_TIME",
     ];
     for (i, want) in names.iter().enumerate() {
         assert_eq!(text_of(event_name(i)), *want, "name {i}");
@@ -113,7 +139,10 @@ fn constructors_stamp_id_frame_and_data() {
     let m = new_megamission(3, MISSION_GUARD_AREA, 9, 11);
     assert_eq!(field(m, 0), MEGAMISSION as i64);
     assert_eq!(unsafe { cnc_event_td_data_mega_whom(m) }, 3);
-    assert_eq!(unsafe { cnc_event_td_data_mega_mission(m) }, MISSION_GUARD_AREA as i32);
+    assert_eq!(
+        unsafe { cnc_event_td_data_mega_mission(m) },
+        MISSION_GUARD_AREA as i32
+    );
     assert_eq!(unsafe { cnc_event_td_data_mega_target(m) }, 9);
     assert_eq!(unsafe { cnc_event_td_data_mega_destination(m) }, 11);
     destroy_event(m);
@@ -135,8 +164,14 @@ fn constructors_stamp_id_frame_and_data() {
 
     let a = new_anim(ANIM_BEACON, HOUSE_GOOD, 0x1234, 5);
     assert_eq!(field(a, 0), ANIMATION as i64);
-    assert_eq!(unsafe { cnc_event_td_data_anim_what(a) }, ANIM_BEACON as i32);
-    assert_eq!(unsafe { cnc_event_td_data_anim_owner(a) }, HOUSE_GOOD as i32);
+    assert_eq!(
+        unsafe { cnc_event_td_data_anim_what(a) },
+        ANIM_BEACON as i32
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_data_anim_owner(a) },
+        HOUSE_GOOD as i32
+    );
     assert_eq!(unsafe { cnc_event_td_data_anim_where(a) }, 0x1234);
     assert_eq!(unsafe { cnc_event_td_data_anim_visible(a) }, 5);
     destroy_event(a);
@@ -167,7 +202,11 @@ fn execute_archive_sets_archive_target_only_when_active() {
     register_techno(5, techno);
     let ev = new_navcom(ARCHIVE, 5, 77);
     unsafe { execute(ev) };
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 4) }, 0, "inactive: untouched");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 4) },
+        0,
+        "inactive: untouched"
+    );
     unsafe { cnc_event_td_techno_set(techno, 1, 1) };
     unsafe { execute(ev) };
     assert_eq!(unsafe { cnc_event_td_techno_get(techno, 4) }, 77);
@@ -185,11 +224,23 @@ fn execute_ally_toggles_on_the_mask() {
     }
     let ev = new_general(ALLY, 1);
     unsafe { execute(ev) };
-    assert_eq!(unsafe { cnc_event_td_house_get(h0, 6) }, 1, "was ally: Make_Enemy");
+    assert_eq!(
+        unsafe { cnc_event_td_house_get(h0, 6) },
+        1,
+        "was ally: Make_Enemy"
+    );
     assert_eq!(unsafe { cnc_event_td_house_get(h0, 7) }, 1);
-    assert_eq!(unsafe { cnc_event_td_house_get(h0, 2) }, 0, "mask bit cleared");
+    assert_eq!(
+        unsafe { cnc_event_td_house_get(h0, 2) },
+        0,
+        "mask bit cleared"
+    );
     unsafe { execute(ev) };
-    assert_eq!(unsafe { cnc_event_td_house_get(h0, 4) }, 1, "now foe: Make_Ally");
+    assert_eq!(
+        unsafe { cnc_event_td_house_get(h0, 4) },
+        1,
+        "now foe: Make_Ally"
+    );
     assert_eq!(unsafe { cnc_event_td_house_get(h0, 2) }, 1 << 1);
     destroy_event(ev);
 }
@@ -207,7 +258,10 @@ fn execute_destruct_and_special() {
     unsafe { execute(ev) };
     assert_eq!(unsafe { cnc_event_td_house_get(h0, 8) }, 1, "Flag_To_Die");
     assert_eq!(unsafe { cnc_event_td_house_get(h0, 3) }, 1, "Resigned");
-    assert_eq!(text_of(cnc_event_td_debug_last()), "C&C95 - Resignation packet received\n");
+    assert_eq!(
+        text_of(cnc_event_td_debug_last()),
+        "C&C95 - Resignation packet received\n"
+    );
     destroy_event(ev);
 
     let bits = SPECIAL_IS_VISIBLE_TARGET | (1 << 3);
@@ -219,7 +273,10 @@ fn execute_destruct_and_special() {
     assert_eq!(cnc_event_td_messages_last_color(), 77);
     assert_eq!(cnc_event_td_messages_last_style(), 0x4046);
     assert_eq!(cnc_event_td_messages_last_timeout(), 1200);
-    assert_eq!(text_of(cnc_event_td_messages_last_text()), "GDI changed game options!");
+    assert_eq!(
+        text_of(cnc_event_td_messages_last_text()),
+        "GDI changed game options!"
+    );
     assert_eq!(cnc_event_td_map_redraw_calls(), 1);
     assert_eq!(cnc_event_td_map_last_redraw(), 0);
     destroy_event(ev);
@@ -245,15 +302,27 @@ fn execute_repair_sell_place_produce_family() {
 
     let ev = new_target(SELL, 5);
     unsafe { execute(ev) };
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 6) }, 1, "Sell_Back");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 6) },
+        1,
+        "Sell_Back"
+    );
     destroy_event(ev);
 
     // Enemy-owned techno: sell falls through to the cell test.
     unsafe { cnc_event_td_techno_set_house(techno, h1) };
     let ev = new_target(SELL, 5);
     unsafe { execute(ev) };
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 6) }, 1, "no second Sell_Back");
-    assert_eq!(unsafe { cnc_event_td_house_get(h0, 9) }, 0, "not a cell target");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 6) },
+        1,
+        "no second Sell_Back"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_house_get(h0, 9) },
+        0,
+        "not a cell target"
+    );
     destroy_event(ev);
 
     let cell_target = ((KIND_CELL as u16) << 12) | 9;
@@ -334,17 +403,55 @@ fn execute_megamission_guard_area_clicks_and_detaches() {
 
     let ev = new_megamission(5, MISSION_GUARD_AREA, 9, 11);
     unsafe { execute(ev) };
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 17) }, 1, "transmit");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 18) }, RADIO_OVER_OUT as i64);
-    assert_eq!(unsafe { cnc_event_td_team_removed(team) }, 1, "foot detached from team");
-    assert_eq!(unsafe { cnc_event_td_object_clicked_calls(object) }, 1, "allied click recorded");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 17) },
+        1,
+        "transmit"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 18) },
+        RADIO_OVER_OUT as i64
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_team_removed(team) },
+        1,
+        "foot detached from team"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_object_clicked_calls(object) },
+        1,
+        "allied click recorded"
+    );
     assert_eq!(unsafe { cnc_event_td_object_last_clicked_by(object) }, 0);
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 7) }, 1, "assign mission");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 8) }, MISSION_GUARD_AREA as i64);
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 4) }, 9, "archive = target");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 9) }, 1, "assign target calls");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 10) }, 0, "target cleared");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 12) }, 9, "destination = target");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 7) },
+        1,
+        "assign mission"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 8) },
+        MISSION_GUARD_AREA as i64
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 4) },
+        9,
+        "archive = target"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 9) },
+        1,
+        "assign target calls"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 10) },
+        0,
+        "target cleared"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 12) },
+        9,
+        "destination = target"
+    );
     destroy_event(ev);
 }
 
@@ -369,14 +476,29 @@ fn execute_megamission_enter_refinery_hellos() {
 
     let ev = new_megamission(5, MISSION_ENTER, 9, 0);
     unsafe { execute(ev) };
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 17) }, 1, "only the HELLO transmit");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 18) }, RADIO_HELLO as i64);
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 17) },
+        1,
+        "only the HELLO transmit"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 18) },
+        RADIO_HELLO as i64
+    );
     assert_eq!(
         unsafe { cnc_event_td_techno_transmit_target(techno) },
         building as usize
     );
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 12) }, 0, "destination cleared");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 11) }, 1, "assign destination ran");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 12) },
+        0,
+        "destination cleared"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 11) },
+        1,
+        "assign destination ran"
+    );
     destroy_event(ev);
 }
 
@@ -389,19 +511,39 @@ fn execute_idle_scatter_gates() {
     let idle = new_target(IDLE, 5);
     let scatter = new_target(SCATTER, 5);
     unsafe { execute(idle) };
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 13) }, 0, "inactive idle skipped");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 13) },
+        0,
+        "inactive idle skipped"
+    );
     unsafe { cnc_event_td_techno_set(techno, 1, 1) };
     unsafe { execute(idle) };
     assert_eq!(unsafe { cnc_event_td_techno_get(techno, 13) }, 1);
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 11) }, 1, "assign destination ran");
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 9) }, 1, "assign target ran");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 11) },
+        1,
+        "assign destination ran"
+    );
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 9) },
+        1,
+        "assign target ran"
+    );
     unsafe { cnc_event_td_techno_set(techno, 2, 1) };
     unsafe { execute(scatter) };
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 14) }, 0, "limbo scatter skipped");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 14) },
+        0,
+        "limbo scatter skipped"
+    );
     unsafe { cnc_event_td_techno_set(techno, 2, 0) };
     unsafe { execute(scatter) };
     assert_eq!(unsafe { cnc_event_td_techno_get(techno, 14) }, 1);
-    assert_eq!(unsafe { cnc_event_td_techno_get(techno, 16) }, 1, "forced scatter");
+    assert_eq!(
+        unsafe { cnc_event_td_techno_get(techno, 16) },
+        1,
+        "forced scatter"
+    );
     destroy_event(idle);
     destroy_event(scatter);
 }
@@ -534,7 +676,11 @@ fn execute_process_time_and_invalid_type() {
         cnc_event_td_set_data_process_time(ev, 0x777);
         execute(ev);
     }
-    assert_eq!(cnc_event_td_their_process_time(1), 0x123, "unknown player ignored");
+    assert_eq!(
+        cnc_event_td_their_process_time(1),
+        0x123,
+        "unknown player ignored"
+    );
     destroy_event(ev);
 
     let before = cnc_event_td_debug_calls();
@@ -544,7 +690,10 @@ fn execute_process_time_and_invalid_type() {
         cnc_event_td_set(ev, 4, 3);
         execute(ev);
     }
-    assert!(cnc_event_td_debug_calls() >= before + 4, "packet dump printed");
+    assert!(
+        cnc_event_td_debug_calls() >= before + 4,
+        "packet dump printed"
+    );
     assert_eq!(text_of(cnc_event_td_debug_last()), "\tMPlayer ID = 3\n");
     destroy_event(ev);
 }

@@ -150,8 +150,7 @@ impl MessageList {
     /// `MessageListClass(void)` (`MSGLIST.CPP:71-89`): every static buffer is
     /// marked available and every member is zeroed.
     pub fn new() -> Self {
-        let mut raw: Box<generated::MessageListClass> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::MessageListClass> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
             generated::MessageListClass::construct(&mut *raw);
         }
@@ -218,7 +217,8 @@ impl MessageList {
     pub fn get_edit_buf(&self) -> Option<&CStr> {
         unsafe {
             let ptr = generated::MessageListClass::Get_Edit_Buf(
-                &*self.raw as *const generated::MessageListClass as *mut generated::MessageListClass,
+                &*self.raw as *const generated::MessageListClass
+                    as *mut generated::MessageListClass,
             );
             if ptr.is_null() {
                 None
@@ -250,7 +250,8 @@ impl MessageList {
     pub fn num_messages(&self) -> i32 {
         unsafe {
             generated::MessageListClass::Num_Messages(
-                &*self.raw as *const generated::MessageListClass as *mut generated::MessageListClass,
+                &*self.raw as *const generated::MessageListClass
+                    as *mut generated::MessageListClass,
             )
         }
     }
@@ -275,9 +276,8 @@ impl MessageList {
                         .into_owned(),
                 );
             }
-            node = unsafe {
-                generated::GadgetClass::Get_Next(node as *const generated::GadgetClass)
-            };
+            node =
+                unsafe { generated::GadgetClass::Get_Next(node as *const generated::GadgetClass) };
         }
         texts
     }
@@ -384,14 +384,8 @@ pub unsafe extern "C" fn cnc_msglist_td_add_edit(
     buffer: *mut c_char,
     width: i32,
 ) -> i32 {
-    (!generated::MessageListClass::Add_Edit(
-        &mut *(*list).raw,
-        color,
-        style as u16,
-        buffer,
-        width,
-    )
-    .is_null()) as i32
+    (!generated::MessageListClass::Add_Edit(&mut *(*list).raw, color, style as u16, buffer, width)
+        .is_null()) as i32
 }
 
 /// # Safety

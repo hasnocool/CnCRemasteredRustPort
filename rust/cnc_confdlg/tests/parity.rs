@@ -94,6 +94,9 @@ fn the_private_enum_is_the_shipped_pair() {
 /// `ComInit` is) and no call can leave state behind.
 #[test]
 fn the_class_has_no_state() {
-    assert_eq!(std::mem::size_of::<ConfirmationClass>(), 0,
-               "an empty class is zero-sized; the shipped class is empty");
+    assert_eq!(
+        std::mem::size_of::<ConfirmationClass>(),
+        0,
+        "an empty class is zero-sized; the shipped class is empty"
+    );
 }

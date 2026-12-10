@@ -207,7 +207,19 @@ fn hash_word(word: i32) {
     }
 }
 
-fn rec(op: i32, a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, x1: i32, x2: i32, x3: i32, x4: i32) {
+fn rec(
+    op: i32,
+    a: i32,
+    b: i32,
+    c: i32,
+    d: i32,
+    e: i32,
+    f: i32,
+    x1: i32,
+    x2: i32,
+    x3: i32,
+    x4: i32,
+) {
     hash_word(op);
     hash_word(a);
     hash_word(b);
@@ -553,37 +565,166 @@ pub unsafe fn rec_new_buffer(this: *mut GraphicBufferClass, w: i32, h: i32, _buf
 }
 
 pub unsafe fn rec_clear_page<T>(page: *mut T, color: u8) {
-    rec(OP_CLEAR_PAGE, page_id(page), color as i32, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_CLEAR_PAGE,
+        page_id(page),
+        color as i32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
-pub unsafe fn rec_print_text<T>(page: *mut T, text: *const c_char, x: i32, y: i32, fore: i32, back: i32) -> u64 {
-    rec(OP_PRINT_TEXT, page_id(page), hash_text(text), x, y, fore, back, 0, 0, 0, 0);
+pub unsafe fn rec_print_text<T>(
+    page: *mut T,
+    text: *const c_char,
+    x: i32,
+    y: i32,
+    fore: i32,
+    back: i32,
+) -> u64 {
+    rec(
+        OP_PRINT_TEXT,
+        page_id(page),
+        hash_text(text),
+        x,
+        y,
+        fore,
+        back,
+        0,
+        0,
+        0,
+        0,
+    );
     0
 }
 
-pub unsafe fn rec_print_int<T>(page: *mut T, num: i32, x: i32, y: i32, fore: i32, back: i32) -> u64 {
-    rec(OP_PRINT_INT, page_id(page), num, x, y, fore, back, 0, 0, 0, 0);
+pub unsafe fn rec_print_int<T>(
+    page: *mut T,
+    num: i32,
+    x: i32,
+    y: i32,
+    fore: i32,
+    back: i32,
+) -> u64 {
+    rec(
+        OP_PRINT_INT,
+        page_id(page),
+        num,
+        x,
+        y,
+        fore,
+        back,
+        0,
+        0,
+        0,
+        0,
+    );
     0
 }
 
 pub unsafe fn rec_fill_rect<T>(page: *mut T, sx: i32, sy: i32, dx: i32, dy: i32, color: u8) {
-    rec(OP_FILL_RECT, page_id(page), sx, sy, dx, dy, color as i32, 0, 0, 0, 0);
+    rec(
+        OP_FILL_RECT,
+        page_id(page),
+        sx,
+        sy,
+        dx,
+        dy,
+        color as i32,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
 pub unsafe fn rec_draw_line<T>(page: *mut T, sx: i32, sy: i32, dx: i32, dy: i32, color: u8) {
-    rec(OP_DRAW_LINE, page_id(page), sx, sy, dx, dy, color as i32, 0, 0, 0, 0);
+    rec(
+        OP_DRAW_LINE,
+        page_id(page),
+        sx,
+        sy,
+        dx,
+        dy,
+        color as i32,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
 pub unsafe fn rec_blit_0<T, U>(page: *mut T, dest: *mut U) {
-    rec(OP_BLIT, page_id(page), page_id(dest), 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_BLIT,
+        page_id(page),
+        page_id(dest),
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
-pub unsafe fn rec_blit_1<T, U>(page: *mut T, dest: *mut U, sx: i32, sy: i32, dx: i32, dy: i32, w: i32, h: i32) {
-    rec(OP_BLIT, page_id(page), page_id(dest), sx, sy, dx, dy, w, h, 0, 0);
+pub unsafe fn rec_blit_1<T, U>(
+    page: *mut T,
+    dest: *mut U,
+    sx: i32,
+    sy: i32,
+    dx: i32,
+    dy: i32,
+    w: i32,
+    h: i32,
+) {
+    rec(
+        OP_BLIT,
+        page_id(page),
+        page_id(dest),
+        sx,
+        sy,
+        dx,
+        dy,
+        w,
+        h,
+        0,
+        0,
+    );
 }
 
-pub unsafe fn rec_blit_2<T, U>(page: *mut T, dest: *mut U, sx: i32, sy: i32, dx: i32, dy: i32, w: i32, h: i32, trans: bool) {
-    rec(OP_BLIT, page_id(page), page_id(dest), sx, sy, dx, dy, w, h, if trans { 1 } else { 0 }, 0);
+pub unsafe fn rec_blit_2<T, U>(
+    page: *mut T,
+    dest: *mut U,
+    sx: i32,
+    sy: i32,
+    dx: i32,
+    dy: i32,
+    w: i32,
+    h: i32,
+    trans: bool,
+) {
+    rec(
+        OP_BLIT,
+        page_id(page),
+        page_id(dest),
+        sx,
+        sy,
+        dx,
+        dy,
+        w,
+        h,
+        if trans { 1 } else { 0 },
+        0,
+    );
 }
 
 pub unsafe fn rec_scale<T, U>(
@@ -662,7 +803,19 @@ pub unsafe fn rec_ccfile_construct(this: *mut CCFileClass, name: *const c_char) 
 pub unsafe fn file_open(this: *mut CCFileClass, rights: i32) -> i32 {
     (*this).CNC_OpenMode = rights;
     (*this).CNC_Pos = 0;
-    rec(OP_FILE_OPEN, rights, hash_text((*this).CNC_Name.as_ptr()), 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_FILE_OPEN,
+        rights,
+        hash_text((*this).CNC_Name.as_ptr()),
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
     1
 }
 
@@ -674,11 +827,27 @@ pub unsafe fn file_is_available(this: *mut CCFileClass, _forced: i32) -> i32 {
 }
 
 pub unsafe fn file_read(this: *mut CCFileClass, buffer: *mut c_void, size: i64) -> i64 {
-    rec(OP_FILE_READ, size as i32, (*this).CNC_Pos as i32, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_FILE_READ,
+        size as i32,
+        (*this).CNC_Pos as i32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
     if !buffer.is_null() && size > 0 {
         let pos = (*this).CNC_Pos;
         if pos >= 0 && pos + size <= FILE_SIZE && pos + size <= 4096 {
-            std::ptr::copy_nonoverlapping(FILE_DATA.as_ptr().add(pos as usize), buffer as *mut u8, size as usize);
+            std::ptr::copy_nonoverlapping(
+                FILE_DATA.as_ptr().add(pos as usize),
+                buffer as *mut u8,
+                size as usize,
+            );
         } else {
             std::ptr::write_bytes(buffer as *mut u8, 0, size as usize);
         }
@@ -688,11 +857,27 @@ pub unsafe fn file_read(this: *mut CCFileClass, buffer: *mut c_void, size: i64) 
 }
 
 pub unsafe fn file_write(this: *mut CCFileClass, buffer: *const c_void, size: i64) -> i64 {
-    rec(OP_FILE_WRITE, size as i32, (*this).CNC_Pos as i32, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_FILE_WRITE,
+        size as i32,
+        (*this).CNC_Pos as i32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
     if !buffer.is_null() && size > 0 {
         let pos = (*this).CNC_Pos;
         if pos >= 0 && pos + size <= 4096 {
-            std::ptr::copy_nonoverlapping(buffer as *const u8, FILE_DATA.as_mut_ptr().add(pos as usize), size as usize);
+            std::ptr::copy_nonoverlapping(
+                buffer as *const u8,
+                FILE_DATA.as_mut_ptr().add(pos as usize),
+                size as usize,
+            );
         }
     }
     (*this).CNC_Pos += size;
@@ -704,7 +889,19 @@ pub unsafe fn file_write(this: *mut CCFileClass, buffer: *const c_void, size: i6
 }
 
 pub unsafe fn file_close(this: *mut CCFileClass) {
-    rec(OP_FILE_CLOSE, (*this).CNC_OpenMode, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_FILE_CLOSE,
+        (*this).CNC_OpenMode,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
     (*this).CNC_OpenMode = 0;
 }
 
@@ -756,7 +953,11 @@ pub unsafe fn mix_retrieve(name: *const c_char) -> *const c_void {
         let mut j = 0;
         loop {
             let a = slot[j];
-            let b = if name.is_null() { 0 } else { *name.add(j) as u8 };
+            let b = if name.is_null() {
+                0
+            } else {
+                *name.add(j) as u8
+            };
             if a != b {
                 same = false;
                 break;
@@ -881,7 +1082,19 @@ pub unsafe fn rec_show_mouse() {
 }
 
 pub unsafe fn rec_play_sample(sample: *const c_void, volume: i32, pan: i32) {
-    rec(OP_PLAY_SAMPLE, hash_bytes(sample as *const u8, 32, true) as i32, volume, pan, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_PLAY_SAMPLE,
+        hash_bytes(sample as *const u8, 32, true) as i32,
+        volume,
+        pan,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
 pub unsafe fn rec_sound_effect(sample: i32, volume: i32, pan: i32) {
@@ -928,22 +1141,64 @@ pub unsafe fn rec_draw_shape(
 }
 
 pub unsafe fn shape_count(shapefile: *const c_void) -> i32 {
-    rec(OP_SHAPE_COUNT, hash_bytes(shapefile as *const u8, 32, true) as i32, SHAPE_COUNT_RESULT, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_SHAPE_COUNT,
+        hash_bytes(shapefile as *const u8, 32, true) as i32,
+        SHAPE_COUNT_RESULT,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
     SHAPE_COUNT_RESULT
 }
 
-pub unsafe fn rec_open_animation(name: *const c_char, _buf: *mut c_char, _size: i64, flags: i32, _pal: *mut u8) -> *mut c_void {
+pub unsafe fn rec_open_animation(
+    name: *const c_char,
+    _buf: *mut c_char,
+    _size: i64,
+    flags: i32,
+    _pal: *mut u8,
+) -> *mut c_void {
     rec(OP_OPEN_ANIM, hash_text(name), flags, 0, 0, 0, 0, 0, 0, 0, 0);
     0xA11CE as *mut c_void
 }
 
 pub unsafe fn rec_animate_frame<T>(_handle: *mut c_void, view: *mut T, frame: i32) -> i32 {
-    rec(OP_ANIMATE_FRAME, page_id(view), frame, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_ANIMATE_FRAME,
+        page_id(view),
+        frame,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
     1
 }
 
 pub unsafe fn anim_frame_count(_handle: *mut c_void) -> i32 {
-    rec(OP_ANIM_FRAME_COUNT, ANIM_FRAME_COUNT_RESULT, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_ANIM_FRAME_COUNT,
+        ANIM_FRAME_COUNT_RESULT,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
     ANIM_FRAME_COUNT_RESULT
 }
 
@@ -961,10 +1216,26 @@ pub unsafe fn rec_bit_it_in_scale(
     seen: *mut GraphicViewPortClass,
     delay: i32,
 ) {
-    rec(OP_BIT_IT, x, y, w, h, page_id(src), page_id(dest), page_id(seen), delay, 0, 0);
+    rec(
+        OP_BIT_IT,
+        x,
+        y,
+        w,
+        h,
+        page_id(src),
+        page_id(dest),
+        page_id(seen),
+        delay,
+        0,
+        0,
+    );
 }
 
-pub unsafe fn rec_interpolate_2x_scale(src: *mut GraphicBufferClass, dest: *mut GraphicViewPortClass, pal: *const c_char) {
+pub unsafe fn rec_interpolate_2x_scale(
+    src: *mut GraphicBufferClass,
+    dest: *mut GraphicViewPortClass,
+    pal: *const c_char,
+) {
     rec(
         OP_INTERPOLATE,
         page_id(src),
@@ -988,7 +1259,11 @@ pub unsafe fn rec_set_palette(pal: *mut u8) {
     rec(
         OP_SET_PALETTE,
         palette_id_of(pal),
-        if pal.is_null() { 0 } else { hash_bytes(pal as *const u8, 16, false) as i32 },
+        if pal.is_null() {
+            0
+        } else {
+            hash_bytes(pal as *const u8, 16, false) as i32
+        },
         0,
         0,
         0,
@@ -1015,7 +1290,11 @@ pub unsafe fn rec_set_font(font: *const c_void) -> *mut c_void {
 pub unsafe fn rec_set_font_palette(pal: *const c_void) {
     rec(
         OP_SET_FONT_PALETTE,
-        if pal.is_null() { 0 } else { hash_bytes(pal as *const u8, 16, false) as i32 },
+        if pal.is_null() {
+            0
+        } else {
+            hash_bytes(pal as *const u8, 16, false) as i32
+        },
         0,
         0,
         0,
@@ -1028,16 +1307,58 @@ pub unsafe fn rec_set_font_palette(pal: *const c_void) {
     );
 }
 
-pub unsafe fn rec_increase_palette_luminance(pal: *mut u8, start: i32, end: i32, color: i32, steps: i32) {
-    rec(OP_INCREASE_LUM, palette_id_of(pal), start, end, color, steps, 0, 0, 0, 0, 0);
+pub unsafe fn rec_increase_palette_luminance(
+    pal: *mut u8,
+    start: i32,
+    end: i32,
+    color: i32,
+    steps: i32,
+) {
+    rec(
+        OP_INCREASE_LUM,
+        palette_id_of(pal),
+        start,
+        end,
+        color,
+        steps,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
 pub unsafe fn rec_fade_palette_to(pal: *mut u8, speed: i32, cb: Option<unsafe fn()>) {
-    rec(OP_FADE_PALETTE, palette_id_of(pal), speed, if cb.is_some() { 1 } else { 0 }, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_FADE_PALETTE,
+        palette_id_of(pal),
+        speed,
+        if cb.is_some() { 1 } else { 0 },
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
 pub unsafe fn rec_read_interpolation_palette(name: *const c_char) {
-    rec(OP_READ_INTERP_PAL, hash_text(name), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    rec(
+        OP_READ_INTERP_PAL,
+        hash_text(name),
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    );
 }
 
 fn text_for_id(id: i32) -> &'static str {
@@ -1215,7 +1536,14 @@ pub unsafe fn set_player_house(house: i32) {
     PLAYER_PTR = &raw mut HOUSES[h as usize];
 }
 
-pub unsafe fn set_house_stats(index: i32, units_lost: i32, buildings_lost: i32, harvested: i32, initial_credits: i32, money: i32) {
+pub unsafe fn set_house_stats(
+    index: i32,
+    units_lost: i32,
+    buildings_lost: i32,
+    harvested: i32,
+    initial_credits: i32,
+    money: i32,
+) {
     if !(0..=2).contains(&index) {
         return;
     }
@@ -1237,7 +1565,11 @@ pub unsafe fn set_logic(count: i32, owners: *const i32) {
     }
     LOGIC_COUNT = n;
     for i in 0..n {
-        let owner = if owners.is_null() { 0 } else { *owners.add(i as usize) };
+        let owner = if owners.is_null() {
+            0
+        } else {
+            *owners.add(i as usize)
+        };
         LOGIC_OBJECTS[i as usize].CNC_Owner = owner;
     }
 }
@@ -1290,7 +1622,16 @@ pub unsafe fn set_hall_entry(index: i32, score: i32, level: i32, name: *const c_
     }
 }
 
-pub unsafe fn set_mplayer(index: i32, name: *const c_char, wins: i32, color: i32, k0: i32, k1: i32, k2: i32, k3: i32) {
+pub unsafe fn set_mplayer(
+    index: i32,
+    name: *const c_char,
+    wins: i32,
+    color: i32,
+    k0: i32,
+    k1: i32,
+    k2: i32,
+    k3: i32,
+) {
     if !(0..8).contains(&index) {
         return;
     }
@@ -1368,8 +1709,22 @@ pub unsafe extern "C" fn cnc_score_td_set_player_house(house: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_score_td_set_house_stats(index: i32, units_lost: i32, buildings_lost: i32, harvested: i32, initial_credits: i32, money: i32) {
-    set_house_stats(index, units_lost, buildings_lost, harvested, initial_credits, money);
+pub unsafe extern "C" fn cnc_score_td_set_house_stats(
+    index: i32,
+    units_lost: i32,
+    buildings_lost: i32,
+    harvested: i32,
+    initial_credits: i32,
+    money: i32,
+) {
+    set_house_stats(
+        index,
+        units_lost,
+        buildings_lost,
+        harvested,
+        initial_credits,
+        money,
+    );
 }
 
 #[no_mangle]
@@ -1403,12 +1758,26 @@ pub unsafe extern "C" fn cnc_score_td_set_hall_available(available: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_score_td_set_hall_entry(index: i32, score: i32, level: i32, name: *const c_char) {
+pub unsafe extern "C" fn cnc_score_td_set_hall_entry(
+    index: i32,
+    score: i32,
+    level: i32,
+    name: *const c_char,
+) {
     set_hall_entry(index, score, level, name);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_score_td_set_mplayer(index: i32, name: *const c_char, wins: i32, color: i32, k0: i32, k1: i32, k2: i32, k3: i32) {
+pub unsafe extern "C" fn cnc_score_td_set_mplayer(
+    index: i32,
+    name: *const c_char,
+    wins: i32,
+    color: i32,
+    k0: i32,
+    k1: i32,
+    k2: i32,
+    k3: i32,
+) {
     set_mplayer(index, name, wins, color, k0, k1, k2, k3);
 }
 
@@ -1521,7 +1890,12 @@ pub unsafe extern "C" fn cnc_score_td_animate_score_objs() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_score_td_draw_bar_graphs(i: i32, gkilled: i32, nkilled: i32, ckilled: i32) {
+pub unsafe extern "C" fn cnc_score_td_draw_bar_graphs(
+    i: i32,
+    gkilled: i32,
+    nkilled: i32,
+    ckilled: i32,
+) {
     generated::Draw_Bar_Graphs_100(i, gkilled, nkilled, ckilled);
 }
 

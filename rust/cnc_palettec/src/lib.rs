@@ -44,7 +44,12 @@
 //!   (`palettecstub.cpp`); `CurrentPalette` is aliased as
 //!   `PaletteClass::CurrentPalette` over its first byte
 //!   (`PALETTEC.CPP:108-111`).
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 use std::ffi::{c_char, c_void};
 
@@ -118,12 +123,7 @@ pub unsafe fn rgb_set(this: &RGBClass, color: i32) {
 pub fn hsv_new(hue: i32, saturation: i32, value: i32) -> HSVClass {
     unsafe {
         let mut v: HSVClass = std::mem::zeroed();
-        generated::HSVClass::construct_1(
-            &raw mut v,
-            hue as u8,
-            saturation as u8,
-            value as u8,
-        );
+        generated::HSVClass::construct_1(&raw mut v, hue as u8, saturation as u8, value as u8);
         v
     }
 }
@@ -221,7 +221,11 @@ pub fn palette_closest_color(this: &PaletteClass, rgb: &RGBClass) -> i32 {
 /// `WindowsTimer` installed, the callback must advance its tick count
 /// (`WinTimerClass::Update_Tick_Count`), or the loop waits forever -- exactly
 /// the shipped contract, where the WM_TIMER event interrupts the game.
-pub unsafe fn palette_set(this: &PaletteClass, time: i32, callback: Option<unsafe extern "C" fn()>) {
+pub unsafe fn palette_set(
+    this: &PaletteClass,
+    time: i32,
+    callback: Option<unsafe extern "C" fn()>,
+) {
     generated::PaletteClass::Set(this, time, callback)
 }
 
@@ -254,9 +258,7 @@ pub fn current_palette_bytes_mut() -> &'static mut [u8; CURRENT_PALETTE_BYTES] {
 /// `CurrentPalette`, gun order R,G,B per entry (`palettecstub.cpp`).
 pub fn set_palette(palette: &PaletteClass) {
     unsafe {
-        generated::Set_Palette_6(
-            (&palette.Palette[0] as *const RGBClass) as *mut std::ffi::c_void,
-        )
+        generated::Set_Palette_6((&palette.Palette[0] as *const RGBClass) as *mut std::ffi::c_void)
     }
 }
 
@@ -365,7 +367,11 @@ pub fn record() -> PalettecRecord {
 /// `RGB.CPP:44`).
 pub fn reset() {
     unsafe {
-        std::ptr::write_bytes(generated::CurrentPalette_5_get_mut().as_mut_ptr(), 0, CURRENT_PALETTE_BYTES);
+        std::ptr::write_bytes(
+            generated::CurrentPalette_5_get_mut().as_mut_ptr(),
+            0,
+            CURRENT_PALETTE_BYTES,
+        );
         *generated::WindowsTimer_4_get_mut() = std::ptr::null_mut();
     }
 }
@@ -387,12 +393,19 @@ pub extern "C" fn cnc_palettec_rgb_new(red: i32, green: i32, blue: i32) -> RGBCl
 /// # Safety
 /// Both pointers must be valid.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_rgb_adjust(this_: *mut RGBClass, ratio: i32, rgb: *const RGBClass) {
+pub unsafe extern "C" fn cnc_palettec_rgb_adjust(
+    this_: *mut RGBClass,
+    ratio: i32,
+    rgb: *const RGBClass,
+) {
     rgb_adjust(&mut *this_, ratio, &*rgb)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_rgb_difference(this_: *const RGBClass, rgb: *const RGBClass) -> i32 {
+pub unsafe extern "C" fn cnc_palettec_rgb_difference(
+    this_: *const RGBClass,
+    rgb: *const RGBClass,
+) -> i32 {
     rgb_difference(&*this_, &*rgb)
 }
 
@@ -440,19 +453,28 @@ pub unsafe extern "C" fn cnc_palettec_palette_free(palette: *mut PaletteClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_palette_eq(this_: *const PaletteClass, palette: *const PaletteClass) -> i32 {
+pub unsafe extern "C" fn cnc_palettec_palette_eq(
+    this_: *const PaletteClass,
+    palette: *const PaletteClass,
+) -> i32 {
     palette_eq(&*this_, &*palette) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_palette_ne(this_: *const PaletteClass, palette: *const PaletteClass) -> i32 {
+pub unsafe extern "C" fn cnc_palettec_palette_ne(
+    this_: *const PaletteClass,
+    palette: *const PaletteClass,
+) -> i32 {
     palette_ne(&*this_, &*palette) as i32
 }
 
 /// # Safety
 /// `this_` must be a live palette; `index` is reduced modulo `COLOR_COUNT`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_palette_index(this_: *mut PaletteClass, index: u32) -> *mut RGBClass {
+pub unsafe extern "C" fn cnc_palettec_palette_index(
+    this_: *mut PaletteClass,
+    index: u32,
+) -> *mut RGBClass {
     palette_index_mut(&mut *this_, index)
 }
 
@@ -466,14 +488,22 @@ pub unsafe extern "C" fn cnc_palettec_palette_adjust(this_: *mut PaletteClass, r
 /// # Safety
 /// Both palettes must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_palette_adjust_to(this_: *mut PaletteClass, ratio: i32, palette: *const PaletteClass) {
+pub unsafe extern "C" fn cnc_palettec_palette_adjust_to(
+    this_: *mut PaletteClass,
+    ratio: i32,
+    palette: *const PaletteClass,
+) {
     palette_adjust_to(&mut *this_, ratio, &*palette)
 }
 
 /// # Safety
 /// `this_` must be live; `lut` readable for `COLOR_COUNT` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_palette_partial_adjust(this_: *mut PaletteClass, ratio: i32, lut: *mut c_char) {
+pub unsafe extern "C" fn cnc_palettec_palette_partial_adjust(
+    this_: *mut PaletteClass,
+    ratio: i32,
+    lut: *mut c_char,
+) {
     palette_partial_adjust(&mut *this_, ratio, lut)
 }
 
@@ -490,7 +520,10 @@ pub unsafe extern "C" fn cnc_palettec_palette_partial_adjust_to(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_palettec_palette_closest_color(this_: *const PaletteClass, rgb: *const RGBClass) -> i32 {
+pub unsafe extern "C" fn cnc_palettec_palette_closest_color(
+    this_: *const PaletteClass,
+    rgb: *const RGBClass,
+) -> i32 {
     palette_closest_color(&*this_, &*rgb)
 }
 

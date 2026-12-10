@@ -12,16 +12,15 @@
 // `:1987-1996`; the theater suffixes are `CONST.CPP:282-287`.
 
 use cnc_sdata_td::{
-    as_reference, construct_fresh, create_and_place, create_calls,
-    create_one_of, create_record, destroy,
-    draw_calls, draw_it, draw_record, from_name, ini_name, init,
-    init_theater, occupy_list, one_time, reset_create, reset_draw, set_last_theater,
-    snapshot, SmudgeTypeClass, SmudgeType_SMUDGE_BIB1, SmudgeType_SMUDGE_BIB2,
-    SmudgeType_SMUDGE_BIB3, SmudgeType_SMUDGE_COUNT, SmudgeType_SMUDGE_CRATER1,
-    SmudgeType_SMUDGE_CRATER2, SmudgeType_SMUDGE_CRATER6, SmudgeType_SMUDGE_FIRST,
-    SmudgeType_SMUDGE_NONE, SmudgeType_SMUDGE_SCORCH1, SmudgeType_SMUDGE_SCORCH6,
-    TheaterType_THEATER_COUNT, TheaterType_THEATER_DESERT, TheaterType_THEATER_NONE,
-    TheaterType_THEATER_TEMPERATE, TheaterType_THEATER_WINTER, SNAPSHOT_LEN,
+    as_reference, construct_fresh, create_and_place, create_calls, create_one_of, create_record,
+    destroy, draw_calls, draw_it, draw_record, from_name, ini_name, init, init_theater,
+    occupy_list, one_time, reset_create, reset_draw, set_last_theater, snapshot, SmudgeTypeClass,
+    SmudgeType_SMUDGE_BIB1, SmudgeType_SMUDGE_BIB2, SmudgeType_SMUDGE_BIB3,
+    SmudgeType_SMUDGE_COUNT, SmudgeType_SMUDGE_CRATER1, SmudgeType_SMUDGE_CRATER2,
+    SmudgeType_SMUDGE_CRATER6, SmudgeType_SMUDGE_FIRST, SmudgeType_SMUDGE_NONE,
+    SmudgeType_SMUDGE_SCORCH1, SmudgeType_SMUDGE_SCORCH6, TheaterType_THEATER_COUNT,
+    TheaterType_THEATER_DESERT, TheaterType_THEATER_NONE, TheaterType_THEATER_TEMPERATE,
+    TheaterType_THEATER_WINTER, SNAPSHOT_LEN,
 };
 
 // `Init` writes the table's `ImageData`, so every case holds this for its
@@ -47,8 +46,8 @@ fn field(smudge: *const SmudgeTypeClass, index: usize) -> i64 {
 }
 
 const NAMES: [&str; 15] = [
-    "CR1", "CR2", "CR3", "CR4", "CR5", "CR6",
-    "SC1", "SC2", "SC3", "SC4", "SC5", "SC6", "BIB1", "BIB2", "BIB3",
+    "CR1", "CR2", "CR3", "CR4", "CR5", "CR6", "SC1", "SC2", "SC3", "SC4", "SC5", "SC6", "BIB1",
+    "BIB2", "BIB3",
 ];
 
 // `[Name, IsCrushable, IsStealthy, IsSelectable, IsLegalTarget,
@@ -63,9 +62,8 @@ const BIB3: [i64; 19] = [228, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 14, 0, 2, 2, 0
 
 // `SDATA.CPP:302-311`: the `TEM` suffix token of `<IniName>TEM`.
 const TOKENS: [i64; 15] = [
-    3291161191, 2052077117, 1552126961, 3556310847, 3013460179,
-    3573799833, 2872597453, 3144105655, 55749763, 3009581037,
-    1258523881, 698081059, 1842655841, 664037795, 1625646807,
+    3291161191, 2052077117, 1552126961, 3556310847, 3013460179, 3573799833, 2872597453, 3144105655,
+    55749763, 3009581037, 1258523881, 698081059, 1842655841, 664037795, 1625646807,
 ];
 
 #[test]
@@ -90,7 +88,15 @@ fn the_enumerators_are_the_shipped_ones() {
 fn the_constructor_is_the_shipped_initialiser() {
     assert_eq!(SNAPSHOT_LEN, 19);
     let fresh = unsafe {
-        construct_fresh(SmudgeType_SMUDGE_BIB1, c"ABCDEFGHI".as_ptr(), 7, 3, 2, true, false)
+        construct_fresh(
+            SmudgeType_SMUDGE_BIB1,
+            c"ABCDEFGHI".as_ptr(),
+            7,
+            3,
+            2,
+            true,
+            false,
+        )
     };
     let values = unsafe { snapshot(fresh) };
     assert_eq!(c_string(unsafe { ini_name(fresh) }), "ABCDEFGH");
@@ -202,9 +208,7 @@ fn create_and_place_uses_the_shipped_cell_coord() {
     let _guard = serial();
     init();
     reset_create();
-    let placed = unsafe {
-        create_and_place(entry(SmudgeType_SMUDGE_BIB2), 0x0081, -1)
-    };
+    let placed = unsafe { create_and_place(entry(SmudgeType_SMUDGE_BIB2), 0x0081, -1) };
     assert!(placed);
     assert_eq!(create_calls(), 1);
     assert_eq!(create_record(0), (13, 0x0280_0180));

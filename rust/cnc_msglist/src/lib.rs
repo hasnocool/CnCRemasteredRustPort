@@ -162,8 +162,7 @@ impl MessageList {
     /// `MessageListClass(void)` (`MSGLIST.CPP:71-89`): every field is zeroed
     /// and every message buffer is marked available.
     pub fn new() -> Self {
-        let mut raw: Box<generated::MessageListClass> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::MessageListClass> = Box::new(unsafe { std::mem::zeroed() });
         unsafe {
             generated::MessageListClass::construct(&mut *raw);
         }
@@ -228,9 +227,7 @@ impl MessageList {
     ) -> bool {
         let name = name.map(|n| CString::new(n).unwrap());
         let txt = CString::new(txt).unwrap();
-        let name_ptr = name
-            .as_ref()
-            .map_or(std::ptr::null(), |n| n.as_ptr());
+        let name_ptr = name.as_ref().map_or(std::ptr::null(), |n| n.as_ptr());
         unsafe {
             !generated::MessageListClass::Add_Message(
                 &mut *self.raw,
@@ -264,18 +261,10 @@ impl MessageList {
     /// `Concat_Message(char const * name, int id, char const * txt,
     /// int timeout)` (`MSGLIST.CPP:532-598`). Returns whether the message was
     /// found and concatenated.
-    pub fn concat_message(
-        &mut self,
-        name: Option<&str>,
-        id: i32,
-        txt: &str,
-        timeout: i32,
-    ) -> bool {
+    pub fn concat_message(&mut self, name: Option<&str>, id: i32, txt: &str, timeout: i32) -> bool {
         let name = name.map(|n| CString::new(n).unwrap());
         let txt = CString::new(txt).unwrap();
-        let name_ptr = name
-            .as_ref()
-            .map_or(std::ptr::null(), |n| n.as_ptr());
+        let name_ptr = name.as_ref().map_or(std::ptr::null(), |n| n.as_ptr());
         unsafe {
             generated::MessageListClass::Concat_Message(
                 &mut *self.raw,
@@ -419,9 +408,8 @@ impl MessageList {
                         .into_owned(),
                 );
             }
-            node = unsafe {
-                generated::GadgetClass::Get_Next(node as *const generated::GadgetClass)
-            };
+            node =
+                unsafe { generated::GadgetClass::Get_Next(node as *const generated::GadgetClass) };
         }
         texts
     }
@@ -556,10 +544,7 @@ pub unsafe extern "C" fn cnc_msglist_add_message(
 /// # Safety
 /// `list` must be live; `txt` must be a NUL-terminated C string.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_msglist_get_message(
-    list: *mut MessageList,
-    id: i32,
-) -> *mut c_char {
+pub unsafe extern "C" fn cnc_msglist_get_message(list: *mut MessageList, id: i32) -> *mut c_char {
     generated::MessageListClass::Get_Message(&mut *(*list).raw, id)
 }
 

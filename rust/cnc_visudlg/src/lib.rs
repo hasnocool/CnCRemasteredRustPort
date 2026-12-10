@@ -139,7 +139,10 @@ pub struct VisuDlgEvent {
     pub v: [i32; 14],
 }
 
-const EVENT_ZERO: VisuDlgEvent = VisuDlgEvent { kind: 0, v: [0; 14] };
+const EVENT_ZERO: VisuDlgEvent = VisuDlgEvent {
+    kind: 0,
+    v: [0; 14],
+};
 
 #[repr(C)]
 #[derive(Copy, Clone)]

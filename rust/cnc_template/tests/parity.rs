@@ -103,9 +103,21 @@ fn pool_allocate_sets_active_and_id_is_the_slot() {
         assert_eq!(cnc_template_pool_id(first), 0, "first slot is ID 0");
         assert_eq!(cnc_template_rtti(first), 22, "RTTI_TEMPLATE from the chain");
         assert_eq!(cnc_template_id(first), 0, "Templates.ID(this)");
-        assert_eq!(cnc_template_coord(first), 0xFFFF_FFFF, "AbstractClass Coord");
-        assert_eq!(cnc_template_is_active(first), 1, "operator new sets IsActive");
-        assert_eq!(cnc_template_is_in_limbo(first), 1, "a fresh object is in limbo");
+        assert_eq!(
+            cnc_template_coord(first),
+            0xFFFF_FFFF,
+            "AbstractClass Coord"
+        );
+        assert_eq!(
+            cnc_template_is_active(first),
+            1,
+            "operator new sets IsActive"
+        );
+        assert_eq!(
+            cnc_template_is_in_limbo(first),
+            1,
+            "a fresh object is in limbo"
+        );
         assert_eq!(cnc_template_is_down(first), 0);
         assert_eq!(cnc_template_class_type(first), 7);
         assert_eq!(cnc_template_class_width(first), 2);
@@ -113,7 +125,11 @@ fn pool_allocate_sets_active_and_id_is_the_slot() {
         assert_eq!(cnc_template_pool_active(), 1);
 
         cnc_template_delete(first);
-        assert_eq!(cnc_template_pool_active(), 0, "operator delete frees the slot");
+        assert_eq!(
+            cnc_template_pool_active(),
+            0,
+            "operator delete frees the slot"
+        );
     }
 }
 
@@ -151,12 +167,22 @@ fn clear_template_mark_down_writes_none() {
     let _guard = setup();
     let set = iconset(4, &[9]);
     unsafe {
-        cnc_template_type_set(TEMPLATE_CLEAR1 as i32, TEMPLATE_CLEAR1, 1, 1, icon_ptr(&set));
+        cnc_template_type_set(
+            TEMPLATE_CLEAR1 as i32,
+            TEMPLATE_CLEAR1,
+            1,
+            1,
+            icon_ptr(&set),
+        );
         cnc_template_map_cell_set(0, 0, 0, 0, 0, 0, 0);
 
         let object = cnc_template_new(TEMPLATE_CLEAR1, xy_cell(0, 0) as i32);
         assert!(!object.is_null());
-        assert_eq!(cnc_template_pool_active(), 0, "mark-down deleted the object");
+        assert_eq!(
+            cnc_template_pool_active(),
+            0,
+            "mark-down deleted the object"
+        );
 
         assert_eq!(cnc_template_cell_ttype(0), TEMPLATE_NONE);
         assert_eq!(cnc_template_cell_ticon(0), 0);
@@ -169,8 +195,16 @@ fn clear_template_mark_down_writes_none() {
         // which runs the same real-icon loop again with `noup` set.
         assert_eq!(cnc_template_cell_redraw_count(0), 2);
         assert_eq!(cnc_template_cell_recalc_count(0), 2);
-        assert_eq!(cnc_template_map_flag_to_redraw(), 1, "Unlimbo Mark_For_Redraw");
-        assert_eq!(cnc_template_map_submit_count(), 0, "the delete clears IsActive first");
+        assert_eq!(
+            cnc_template_map_flag_to_redraw(),
+            1,
+            "Unlimbo Mark_For_Redraw"
+        );
+        assert_eq!(
+            cnc_template_map_submit_count(),
+            0,
+            "the delete clears IsActive first"
+        );
     }
 }
 
@@ -229,7 +263,11 @@ fn mark_up_clears_only_matching_cells() {
             assert_eq!(cnc_template_cell_ttype(cell as i32), TEMPLATE_NONE);
             assert_eq!(cnc_template_cell_ticon(cell as i32), 0);
         }
-        assert_eq!(cnc_template_cell_ttype(5 + 128 + 1), 9, "different type survives");
+        assert_eq!(
+            cnc_template_cell_ttype(5 + 128 + 1),
+            9,
+            "different type survives"
+        );
         assert_eq!(cnc_template_cell_ticon(5 + 128 + 1), 3);
         assert_eq!(cnc_template_pool_active(), 1);
         cnc_template_delete(object);

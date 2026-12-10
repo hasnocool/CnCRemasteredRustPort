@@ -159,10 +159,7 @@ pub unsafe extern "C" fn cnc_scroll_td_destroy(scroll: *mut Scroll) {
 /// # Safety
 /// `scroll` must be a live pointer from `cnc_scroll_td_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_scroll_td_set_autoscroll(
-    scroll: *mut Scroll,
-    control: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_scroll_td_set_autoscroll(scroll: *mut Scroll, control: i32) -> i32 {
     if scroll.is_null() {
         return 0;
     }
@@ -172,12 +169,7 @@ pub unsafe extern "C" fn cnc_scroll_td_set_autoscroll(
 /// # Safety
 /// `scroll` must be a live pointer from `cnc_scroll_td_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_scroll_td_ai(
-    scroll: *mut Scroll,
-    input: u32,
-    x: i32,
-    y: i32,
-) -> u32 {
+pub unsafe extern "C" fn cnc_scroll_td_ai(scroll: *mut Scroll, input: u32, x: i32, y: i32) -> u32 {
     if scroll.is_null() {
         return input;
     }

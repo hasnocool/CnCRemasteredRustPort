@@ -161,7 +161,9 @@ pub fn set_window_list(row: usize, col: usize, value: i32) -> bool {
 /// One house's formation speed (`TeamFormData[house].TeamSpeed[index]`).
 pub fn team_speed(house: usize, index: usize) -> Option<i8> {
     let data = unsafe { TeamFormData_91_get() };
-    data.get(house).and_then(|h| h.TeamSpeed.get(index)).copied()
+    data.get(house)
+        .and_then(|h| h.TeamSpeed.get(index))
+        .copied()
 }
 
 /// Set one house's formation speed; `false` out of range.

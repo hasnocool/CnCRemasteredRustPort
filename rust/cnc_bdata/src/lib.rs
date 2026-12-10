@@ -15,7 +15,12 @@
 //! The translation is `src/generated.rs`; `generated/bdata.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -131,7 +136,11 @@ unsafe fn snapshot_of(building: *const BuildingTypeClass) -> [i64; SNAPSHOT_LEN]
     out[65] = b.Adjacent as i64;
     out[66] = b.ToBuild as i64;
     out[67] = b.ExitCoordinate as i64;
-    out[68] = if b.ExitList.is_null() { 0 } else { *b.ExitList as i64 };
+    out[68] = if b.ExitList.is_null() {
+        0
+    } else {
+        *b.ExitList as i64
+    };
     out[69] = b.Type as i64;
     out[70] = b.StartFace as i64;
     out[71] = b.Capacity as i64;
@@ -239,7 +248,10 @@ pub unsafe fn dimensions(type_: StructType) -> (i32, i32) {
 /// # Safety
 /// `type_` must be a valid `StructType` index.
 pub unsafe fn occupy_hash(type_: StructType, placement: bool) -> u32 {
-    list_hash(BuildingTypeClass::Occupy_List(as_reference(type_), placement)) as u32
+    list_hash(BuildingTypeClass::Occupy_List(
+        as_reference(type_),
+        placement,
+    )) as u32
 }
 
 /// The hash of `Overlap_List` (`BDATA.CPP:3503-3526`).
@@ -257,7 +269,8 @@ pub unsafe fn overlap_hash(type_: StructType) -> u32 {
 pub unsafe fn bib_and_offset(type_: StructType, cell: i16) -> (bool, SmudgeType, i16) {
     let mut bib: SmudgeType = SmudgeType_SMUDGE_NONE;
     let mut out_cell: i16 = cell;
-    let ok = BuildingTypeClass::Bib_And_Offset(as_reference(type_), &raw mut bib, &raw mut out_cell);
+    let ok =
+        BuildingTypeClass::Bib_And_Offset(as_reference(type_), &raw mut bib, &raw mut out_cell);
     (ok, bib, out_cell)
 }
 
@@ -290,11 +303,7 @@ pub unsafe fn cost_of(type_: StructType) -> i32 {
 /// # Safety
 /// `type_` must be a valid `StructType` index.
 pub unsafe fn flush_for_placement(type_: StructType, cell: i16) -> bool {
-    BuildingTypeClass::Flush_For_Placement(
-        as_reference(type_),
-        cell,
-        CNC_DefaultHouse_26_get_mut(),
-    )
+    BuildingTypeClass::Flush_For_Placement(as_reference(type_), cell, CNC_DefaultHouse_26_get_mut())
 }
 
 /// `BuildingTypeClass::Read_INI` over a copy of the heap entry

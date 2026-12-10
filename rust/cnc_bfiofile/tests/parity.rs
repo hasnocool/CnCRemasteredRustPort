@@ -28,8 +28,8 @@ fn scratch(dir: &std::path::Path, name: &str, bytes: &[u8]) -> std::path::PathBu
 
 /// A fresh temporary directory for one test.
 fn workspace(tag: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir()
-        .join(format!("cnc_bfiofile_test_{}_{}", tag, std::process::id()));
+    let dir =
+        std::env::temp_dir().join(format!("cnc_bfiofile_test_{}_{}", tag, std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("create the test directory");
     dir
@@ -74,7 +74,10 @@ fn caching_reads_through_the_buffer() {
     // Cache opens the raw file to fill the buffer and closes it again, and it
     // never sets the object's open flag -- so `Is_Open` is false. Pinned as
     // shipped, because it looks like a bug and is not.
-    assert!(!f.is_open(), "Cache fills the buffer without leaving the file open");
+    assert!(
+        !f.is_open(),
+        "Cache fills the buffer without leaving the file open"
+    );
 
     // Holding it open for reading: a read resets the buffer position, so the
     // whole cached file comes back.
@@ -87,9 +90,16 @@ fn caching_reads_through_the_buffer() {
 
     // Held open for reading, a write is refused: the shipped code falls through
     // to `Error(EACCES)` and writes nothing.
-    assert_eq!(f.write(b"ABCD"), 0, "an object held open for reading refuses a write");
-    assert_eq!(std::fs::read(&path).unwrap(), b"0123456789",
-               "so the disk copy is untouched");
+    assert_eq!(
+        f.write(b"ABCD"),
+        0,
+        "an object held open for reading refuses a write"
+    );
+    assert_eq!(
+        std::fs::read(&path).unwrap(),
+        b"0123456789",
+        "so the disk copy is untouched"
+    );
 
     // Closing with nothing changed commits nothing either.
     f.close();
@@ -100,8 +110,11 @@ fn caching_reads_through_the_buffer() {
     // write's own `Close` commits the changed region, so the file becomes the
     // four written bytes.
     assert_eq!(f.write(b"ABCD"), 4, "a closed object's write opens itself");
-    assert_eq!(std::fs::read(&path).unwrap(), b"ABCD",
-               "which truncates and commits on the way out");
+    assert_eq!(
+        std::fs::read(&path).unwrap(),
+        b"ABCD",
+        "which truncates and commits on the way out"
+    );
 
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -126,8 +139,11 @@ fn caching_then_opening_for_writing() {
     // Now opened for writing: the file is truncated (the shipped create mode
     // and POSIX `"wb"` both do) and the disk is marked open.
     assert!(f.open(WRITE));
-    assert_eq!(std::fs::read(&path).unwrap(), b"",
-               "opening for writing through a buffer truncates");
+    assert_eq!(
+        std::fs::read(&path).unwrap(),
+        b"",
+        "opening for writing through a buffer truncates"
+    );
     assert!(f.is_open());
 
     // The write lands in the buffer and grows the file's length.
@@ -135,8 +151,11 @@ fn caching_then_opening_for_writing() {
     assert_eq!(f.size(), 4, "and the length grew with it");
     // Nothing has reached disk yet: the buffer holds the change and `Commit`
     // has not run.
-    assert_eq!(std::fs::read(&path).unwrap(), b"",
-               "the change is still only in the buffer");
+    assert_eq!(
+        std::fs::read(&path).unwrap(),
+        b"",
+        "the change is still only in the buffer"
+    );
 
     // `Close` commits, and the changed region lands. `Commit` writes exactly
     // `BufferChangeEnd - BufferChangeBeg` bytes at
@@ -168,16 +187,22 @@ fn without_a_buffer_every_operation_is_the_raw_file() {
     assert_eq!(f.read(&mut out), 5);
     assert_eq!(&out[..5], b"23456");
     f.close();
-    assert_eq!(std::fs::read(&path).unwrap(), b"0123456789",
-               "a read leaves the file alone");
+    assert_eq!(
+        std::fs::read(&path).unwrap(),
+        b"0123456789",
+        "a read leaves the file alone"
+    );
 
     // A raw write lands at once -- the shipped DOS write is unbuffered, and the
     // stub flushes so the same is true here.
     let mut g = BufferedFile::with_name(name);
     assert!(g.open(WRITE));
     assert_eq!(g.write(b"XY"), 2);
-    assert_eq!(std::fs::read(&path).unwrap(), b"XY",
-               "with no buffer, the write goes straight to disk, over a file the open had truncated");
+    assert_eq!(
+        std::fs::read(&path).unwrap(),
+        b"XY",
+        "with no buffer, the write goes straight to disk, over a file the open had truncated"
+    );
     g.close();
 
     let _ = std::fs::remove_dir_all(&dir);
@@ -238,13 +263,18 @@ fn a_buffered_object_is_always_available() {
     let name = path.to_str().unwrap();
 
     let mut f = BufferedFile::with_name(name);
-    assert!(!f.is_available(), "without a buffer, a missing file is not available");
+    assert!(
+        !f.is_available(),
+        "without a buffer, a missing file is not available"
+    );
     // `Cache` on a missing file: `FileSize` is zero, so with no size given the
     // call asks for a zero-byte buffer and fails. With a size, it succeeds...
     assert!(!f.cache(0), "a cache of a missing file with no size fails");
     assert!(f.cache(2048), "a sized cache of a missing file succeeds");
-    assert!(f.is_available(),
-            "and now the object reports itself available -- the shipped behaviour");
+    assert!(
+        f.is_available(),
+        "and now the object reports itself available -- the shipped behaviour"
+    );
     assert_eq!(f.size(), 0, "and the file is empty");
 
     let _ = std::fs::remove_dir_all(&dir);
@@ -265,7 +295,11 @@ fn the_cache_frees_what_it_allocated() {
     // After `Free` the buffer is gone, so a read with no buffer reaches the
     // raw file again.
     let mut out = [0u8; 4];
-    assert_eq!(f.read(&mut out), 4, "a read with no buffer reaches the file");
+    assert_eq!(
+        f.read(&mut out),
+        4,
+        "a read with no buffer reaches the file"
+    );
     assert_eq!(&out[..4], b"abcd");
     // And dropping the object frees the cache it still owns.
     drop(f);
@@ -289,8 +323,11 @@ fn set_name_commits_what_it_had() {
     assert_eq!(f.write(b"bb"), 2, "the write lands in the buffer");
     // The write opened the object for writing, which truncated the file, and
     // committed the changed two bytes -- so the old file holds "bb".
-    assert_eq!(std::fs::read(&path).unwrap(), b"bb",
-               "and the old file has the buffered write, over a truncated file");
+    assert_eq!(
+        std::fs::read(&path).unwrap(),
+        b"bb",
+        "and the old file has the buffered write, over a truncated file"
+    );
 
     let got = f.set_name(other_name);
     assert_eq!(got, other_name, "Set_Name returns the new name");

@@ -21,8 +21,8 @@
 
 use cnc_gadget::{
     clear_last_list, focused, input_flags, push_key, reset_input, reset_record, set_focused,
-    set_mouse, set_mouse_queue, set_stuck, stuck, Gadget, KEYBOARD, KN_LMOUSE, KN_RMOUSE,
-    KN_RLSE_BIT, LEFT_PRESS, LEFT_RELEASE, RIGHT_PRESS, RIGHT_RELEASE, STICKY_FLAGS,
+    set_mouse, set_mouse_queue, set_stuck, stuck, Gadget, KEYBOARD, KN_LMOUSE, KN_RLSE_BIT,
+    KN_RMOUSE, LEFT_PRESS, LEFT_RELEASE, RIGHT_PRESS, RIGHT_RELEASE, STICKY_FLAGS,
 };
 
 fn serial() -> std::sync::MutexGuard<'static, ()> {

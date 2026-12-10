@@ -52,12 +52,7 @@ pub use generated::*;
 /// The shipped return is `true` when the card, IRQ and DMA are all zero — its
 /// caller treats that as "nothing configured".
 pub fn read_private_config_struct(profile: &mut [u8], config: &mut NewConfigType) -> bool {
-    unsafe {
-        generated::Read_Private_Config_Struct(
-            profile.as_mut_ptr() as *mut c_char,
-            config,
-        )
-    }
+    unsafe { generated::Read_Private_Config_Struct(profile.as_mut_ptr() as *mut c_char, config) }
 }
 
 /// Read `[section] entry` as a hexadecimal integer.
@@ -72,12 +67,7 @@ pub fn get_private_profile_hex(section: &CStr, entry: &CStr, profile: &mut [u8])
 }
 
 /// Read `[section] entry` as a decimal integer, `def` when the entry is absent.
-pub fn get_private_profile_int(
-    section: &CStr,
-    entry: &CStr,
-    def: i32,
-    profile: &mut [u8],
-) -> i32 {
+pub fn get_private_profile_int(section: &CStr, entry: &CStr, def: i32, profile: &mut [u8]) -> i32 {
     unsafe {
         generated::WWGetPrivateProfileInt(
             section.as_ptr(),
@@ -140,7 +130,10 @@ pub fn write_private_profile_int(
     profile: &mut [u8],
 ) -> bool {
     // A 32-bit decimal, its '=', and CRLF; the section may also be appended.
-    require_room(profile, section.to_bytes().len() + entry.to_bytes().len() + 16);
+    require_room(
+        profile,
+        section.to_bytes().len() + entry.to_bytes().len() + 16,
+    );
     unsafe {
         generated::WWWritePrivateProfileInt(
             section.as_ptr(),
@@ -201,11 +194,7 @@ pub fn write_private_profile_string(
 
 /// Delete `[section] entry`, as `WWWritePrivateProfileString(section, entry,
 /// NULL, ...)` does.
-pub fn delete_private_profile_entry(
-    section: &CStr,
-    entry: &CStr,
-    profile: &mut [u8],
-) -> bool {
+pub fn delete_private_profile_entry(section: &CStr, entry: &CStr, profile: &mut [u8]) -> bool {
     unsafe {
         generated::WWWritePrivateProfileString(
             section.as_ptr(),
@@ -288,9 +277,8 @@ pub unsafe extern "C" fn cnc_profile_td_get_string(
     retlen: i32,
     profile: *mut c_char,
 ) -> i64 {
-    let answer = generated::WWGetPrivateProfileString(
-        section, entry, def, retbuffer, retlen, profile,
-    );
+    let answer =
+        generated::WWGetPrivateProfileString(section, entry, def, retbuffer, retlen, profile);
     if answer.is_null() {
         -1
     } else if !retbuffer.is_null() && answer == retbuffer {

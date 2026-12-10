@@ -11,11 +11,22 @@ fn main() {
         }
     }
     if let Some(h) = b.dib_header() {
-        eprintln!("size={} width={} height={} planes={} bpp={} comp={} simg={} clr={}",
-            h.size, h.width, h.height, h.planes, h.bit_count, h.compression, h.size_image, h.clr_used);
+        eprintln!(
+            "size={} width={} height={} planes={} bpp={} comp={} simg={} clr={}",
+            h.size,
+            h.width,
+            h.height,
+            h.planes,
+            h.bit_count,
+            h.compression,
+            h.size_image,
+            h.clr_used
+        );
     }
     if let Some(p) = b.palette() {
-        eprintln!("pal version={} entries={} [0]={:?} [1]={:?}",
-            p.version, p.entries, p.colors[0], p.colors[1]);
+        eprintln!(
+            "pal version={} entries={} [0]={:?} [1]={:?}",
+            p.version, p.entries, p.colors[0], p.colors[1]
+        );
     }
 }

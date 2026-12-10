@@ -160,9 +160,17 @@ pub fn get_frame() -> i64 {
     unsafe { FRAME }
 }
 
-pub fn set_unit_type(index: usize, type_: UnitType, turret_equipped: u32, lock_turret: u32,
-                    radar_equipped: u32, rot: u8, turret_offset: i8, primary: WeaponType,
-                    secondary: WeaponType) {
+pub fn set_unit_type(
+    index: usize,
+    type_: UnitType,
+    turret_equipped: u32,
+    lock_turret: u32,
+    radar_equipped: u32,
+    rot: u8,
+    turret_offset: i8,
+    primary: WeaponType,
+    secondary: WeaponType,
+) {
     unsafe {
         let u = &mut (*(&raw mut UNIT_TYPE_TABLE))[index];
         u.Type = type_;
@@ -307,18 +315,24 @@ pub struct Turret {
 
 impl Turret {
     pub fn new(classid: UnitType, house: HousesType) -> Self {
-        let mut turret = Turret { inner: unsafe { std::mem::zeroed() } };
+        let mut turret = Turret {
+            inner: unsafe { std::mem::zeroed() },
+        };
         unsafe { TurretClass::construct_1(&raw mut turret.inner, classid, house) }
         turret
     }
 
     pub fn new_default() -> Self {
-        let mut turret = Turret { inner: unsafe { std::mem::zeroed() } };
+        let mut turret = Turret {
+            inner: unsafe { std::mem::zeroed() },
+        };
         unsafe { TurretClass::construct(&raw mut turret.inner) }
         turret
     }
 
-    pub fn set_coord(&mut self, coord: u32) { self.inner.Coord = coord; }
+    pub fn set_coord(&mut self, coord: u32) {
+        self.inner.Coord = coord;
+    }
     pub fn set_primary_facing(&mut self, current: DirType, desired: DirType) {
         self.inner.PrimaryFacing.CurrentFacing = current;
         self.inner.PrimaryFacing.DesiredFacing = desired;
@@ -327,27 +341,53 @@ impl Turret {
         self.inner.SecondaryFacing.CurrentFacing = current;
         self.inner.SecondaryFacing.DesiredFacing = desired;
     }
-    pub fn set_tarcom(&mut self, target: u16) { self.inner.TarCom = target; }
-    pub fn set_navcom(&mut self, target: u16) { self.inner.NavCom = target; }
-    pub fn set_is_rotating(&mut self, value: u32) { self.inner.IsRotating = value; }
-    pub fn set_is_firing(&mut self, value: u32) { self.inner.IsFiring = value; }
-    pub fn set_is_second_shot(&mut self, value: u32) { self.inner.IsSecondShot = value; }
-    pub fn set_is_turret_locked_down(&mut self, value: u32) { self.inner.IsTurretLockedDown = value; }
+    pub fn set_tarcom(&mut self, target: u16) {
+        self.inner.TarCom = target;
+    }
+    pub fn set_navcom(&mut self, target: u16) {
+        self.inner.NavCom = target;
+    }
+    pub fn set_is_rotating(&mut self, value: u32) {
+        self.inner.IsRotating = value;
+    }
+    pub fn set_is_firing(&mut self, value: u32) {
+        self.inner.IsFiring = value;
+    }
+    pub fn set_is_second_shot(&mut self, value: u32) {
+        self.inner.IsSecondShot = value;
+    }
+    pub fn set_is_turret_locked_down(&mut self, value: u32) {
+        self.inner.IsTurretLockedDown = value;
+    }
     pub fn set_reload(&mut self, started: i64, delay: i64) {
         self.inner.Reload.Started = started;
         self.inner.Reload.DelayTime = delay;
     }
 
-    pub fn primary_current(&self) -> DirType { self.inner.PrimaryFacing.CurrentFacing }
-    pub fn primary_desired(&self) -> DirType { self.inner.PrimaryFacing.DesiredFacing }
-    pub fn secondary_current(&self) -> DirType { self.inner.SecondaryFacing.CurrentFacing }
-    pub fn secondary_desired(&self) -> DirType { self.inner.SecondaryFacing.DesiredFacing }
-    pub fn is_rotating(&self) -> u32 { self.inner.IsRotating }
+    pub fn primary_current(&self) -> DirType {
+        self.inner.PrimaryFacing.CurrentFacing
+    }
+    pub fn primary_desired(&self) -> DirType {
+        self.inner.PrimaryFacing.DesiredFacing
+    }
+    pub fn secondary_current(&self) -> DirType {
+        self.inner.SecondaryFacing.CurrentFacing
+    }
+    pub fn secondary_desired(&self) -> DirType {
+        self.inner.SecondaryFacing.DesiredFacing
+    }
+    pub fn is_rotating(&self) -> u32 {
+        self.inner.IsRotating
+    }
     pub fn reload_time(&self) -> i64 {
         unsafe { TCountDownTimerClass::Time(&raw const self.inner.Reload) }
     }
-    pub fn reload_started(&self) -> i64 { self.inner.Reload.Started }
-    pub fn reload_delay(&self) -> i64 { self.inner.Reload.DelayTime }
+    pub fn reload_started(&self) -> i64 {
+        self.inner.Reload.Started
+    }
+    pub fn reload_delay(&self) -> i64 {
+        self.inner.Reload.DelayTime
+    }
 
     pub fn ok_to_move(&mut self, dir: DirType) -> bool {
         unsafe { TurretClass::Ok_To_Move(&mut self.inner, dir) }
@@ -383,7 +423,10 @@ pub type TurretHandle = Turret;
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_turret_td_create(classid: i8, house: i8) -> *mut TurretHandle {
-    Box::into_raw(Box::new(Turret::new(classid as UnitType, house as HousesType)))
+    Box::into_raw(Box::new(Turret::new(
+        classid as UnitType,
+        house as HousesType,
+    )))
 }
 
 #[no_mangle]
@@ -409,17 +452,30 @@ pub unsafe extern "C" fn cnc_turret_td_ai(turret: *mut TurretHandle) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_fire_at(turret: *mut TurretHandle, target: u16, which: i32) -> *mut BulletClass {
+pub unsafe extern "C" fn cnc_turret_td_fire_at(
+    turret: *mut TurretHandle,
+    target: u16,
+    which: i32,
+) -> *mut BulletClass {
     (*turret).fire_at(target, which)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_can_fire(turret: *const TurretHandle, target: u16, which: i32) -> u8 {
+pub unsafe extern "C" fn cnc_turret_td_can_fire(
+    turret: *const TurretHandle,
+    target: u16,
+    which: i32,
+) -> u8 {
     (*turret).can_fire(target, which)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_fire_data(turret: *const TurretHandle, which: i32, out_center: *mut u32, out_distance: *mut i32) {
+pub unsafe extern "C" fn cnc_turret_td_fire_data(
+    turret: *const TurretHandle,
+    which: i32,
+    out_center: *mut u32,
+    out_distance: *mut i32,
+) {
     let data = (*turret).fire_data(which);
     *out_center = data.Center;
     *out_distance = data.Distance;
@@ -431,7 +487,11 @@ pub unsafe extern "C" fn cnc_turret_td_fire_coord(turret: *const TurretHandle, w
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_unlimbo(turret: *mut TurretHandle, coord: u32, dir: u8) -> u32 {
+pub unsafe extern "C" fn cnc_turret_td_unlimbo(
+    turret: *mut TurretHandle,
+    coord: u32,
+    dir: u8,
+) -> u32 {
     (*turret).unlimbo(coord, dir) as u32
 }
 
@@ -446,12 +506,20 @@ pub unsafe extern "C" fn cnc_turret_td_set_coord(turret: *mut TurretHandle, coor
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_set_primary_facing(turret: *mut TurretHandle, current: u8, desired: u8) {
+pub unsafe extern "C" fn cnc_turret_td_set_primary_facing(
+    turret: *mut TurretHandle,
+    current: u8,
+    desired: u8,
+) {
     (*turret).set_primary_facing(current, desired)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_set_secondary_facing(turret: *mut TurretHandle, current: u8, desired: u8) {
+pub unsafe extern "C" fn cnc_turret_td_set_secondary_facing(
+    turret: *mut TurretHandle,
+    current: u8,
+    desired: u8,
+) {
     (*turret).set_secondary_facing(current, desired)
 }
 
@@ -481,12 +549,19 @@ pub unsafe extern "C" fn cnc_turret_td_set_is_second_shot(turret: *mut TurretHan
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_set_is_turret_locked_down(turret: *mut TurretHandle, value: u32) {
+pub unsafe extern "C" fn cnc_turret_td_set_is_turret_locked_down(
+    turret: *mut TurretHandle,
+    value: u32,
+) {
     (*turret).set_is_turret_locked_down(value)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_set_reload(turret: *mut TurretHandle, started: i64, delay: i64) {
+pub unsafe extern "C" fn cnc_turret_td_set_reload(
+    turret: *mut TurretHandle,
+    started: i64,
+    delay: i64,
+) {
     (*turret).set_reload(started, delay)
 }
 
@@ -546,8 +621,28 @@ pub extern "C" fn cnc_turret_td_get_frame() -> i64 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_turret_td_set_unit_type(index: i32, type_: i8, turret_equipped: i32, lock_turret: i32, radar_equipped: i32, rot: i32, turret_offset: i32, primary: i8, secondary: i8) {
-    set_unit_type(index as usize, type_ as UnitType, turret_equipped as u32, lock_turret as u32, radar_equipped as u32, rot as u8, turret_offset as i8, primary as WeaponType, secondary as WeaponType)
+pub extern "C" fn cnc_turret_td_set_unit_type(
+    index: i32,
+    type_: i8,
+    turret_equipped: i32,
+    lock_turret: i32,
+    radar_equipped: i32,
+    rot: i32,
+    turret_offset: i32,
+    primary: i8,
+    secondary: i8,
+) {
+    set_unit_type(
+        index as usize,
+        type_ as UnitType,
+        turret_equipped as u32,
+        lock_turret as u32,
+        radar_equipped as u32,
+        rot as u8,
+        turret_offset as i8,
+        primary as WeaponType,
+        secondary as WeaponType,
+    )
 }
 
 #[no_mangle]

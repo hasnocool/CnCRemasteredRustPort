@@ -73,7 +73,9 @@ fn cstr(ptr: *const c_char) -> String {
     if ptr.is_null() {
         String::new()
     } else {
-        unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned()
+        unsafe { CStr::from_ptr(ptr) }
+            .to_string_lossy()
+            .into_owned()
     }
 }
 
@@ -143,7 +145,10 @@ fn password_dialog_geometry_and_escape() {
     assert_eq!(text(format), "Select a difficulty level.");
 
     let dialog = find_window(3).expect("dialog window");
-    assert_eq!((dialog.B, dialog.C, dialog.D, dialog.E), (202, 110, 236, 180));
+    assert_eq!(
+        (dialog.B, dialog.C, dialog.D, dialog.E),
+        (202, 110, 236, 180)
+    );
 
     let visits = events()
         .iter()
@@ -187,17 +192,29 @@ fn difficulty_returns_two_in_both_modes() {
             (2, 110, 222, 420, 16)
         );
         let dialog = find_window(3).expect("dialog window");
-        assert_eq!((dialog.B, dialog.C, dialog.D, dialog.E), (70, 120, 500, 160));
+        assert_eq!(
+            (dialog.B, dialog.C, dialog.D, dialog.E),
+            (70, 120, 500, 160)
+        );
 
         let prints: Vec<&CNC_Special_Event> = events()
             .iter()
             .filter(|event| event.Kind == EV_PRINT)
             .collect();
         assert_eq!(prints.len(), 4);
-        assert_eq!((prints[1].A, prints[1].B, prints[1].D, prints[1].E), (530, 204, 550, 470));
+        assert_eq!(
+            (prints[1].A, prints[1].B, prints[1].D, prints[1].E),
+            (530, 204, 550, 470)
+        );
         assert_eq!(text(prints[1]), "Hard");
-        assert_eq!((prints[2].A, prints[2].B, prints[2].D, prints[2].E), (110, 204, 38, 469));
-        assert_eq!((prints[3].A, prints[3].B, prints[3].D, prints[3].E), (320, 204, 294, 471));
+        assert_eq!(
+            (prints[2].A, prints[2].B, prints[2].D, prints[2].E),
+            (110, 204, 38, 469)
+        );
+        assert_eq!(
+            (prints[3].A, prints[3].B, prints[3].D, prints[3].E),
+            (320, 204, 294, 471)
+        );
     }
 }
 
@@ -214,7 +231,10 @@ fn draw_text_obscures_and_adds_cursor_when_focused() {
         .filter(|event| event.Kind == EV_PRINT)
         .collect();
     assert_eq!(prints.len(), 2);
-    assert_eq!((prints[0].A, prints[0].B, prints[0].D, prints[0].E), (41, 113, 0x2016, 242));
+    assert_eq!(
+        (prints[0].A, prints[0].B, prints[0].D, prints[0].E),
+        (41, 113, 0x2016, 242)
+    );
     assert_eq!(text(prints[0]), "******");
     assert_eq!((prints[1].A, prints[1].B, prints[1].E), (77, 113, -1));
     assert_eq!(text(prints[1]), "_");

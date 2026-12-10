@@ -10,9 +10,9 @@ use cnc_internet::{
     ccfile_set, check_from_wchat, dde_info_set, do_the_internet_menu_thang, expansion_cs_set,
     find_window_set, force_cd_set, get_cd_index_set, is_user_wchat_registered, just_path,
     planet_handle_get, planet_ip_get, planet_ip_set, planet_is_host_get, planet_is_host_set,
-    planet_password_get, planet_port_get, planet_port_set, raw_set, read_game_options,
-    record_get, record_reset, running_as_dll_set, scenario_count_set, scenario_set,
-    snapshot_values, spawn_registration_app, spawn_wchat,
+    planet_password_get, planet_port_get, planet_port_set, raw_set, read_game_options, record_get,
+    record_reset, running_as_dll_set, scenario_count_set, scenario_set, snapshot_values,
+    spawn_registration_app, spawn_wchat,
 };
 use std::ffi::{c_char, CStr};
 
@@ -79,10 +79,7 @@ fn sequential_scenario() {
     scenario_set(2, b"Third Mission\0".as_ptr() as *const c_char);
     scenario_count_set(3);
     find_window_set(0xBEEF as *mut std::ffi::c_void);
-    assert_eq!(
-        read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char),
-        1
-    );
+    assert_eq!(read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char), 1);
     let snap = snapshot_values();
     assert_eq!(snap[0], 1); // ScenarioIndex
     assert_eq!(snap[2], 5000); // Credits
@@ -102,10 +99,7 @@ fn sequential_scenario() {
     record_reset();
     reset_globals();
     ccfile_set(0, ini.as_ptr(), ini.len() as i32);
-    assert_eq!(
-        read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char),
-        0
-    );
+    assert_eq!(read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char), 0);
 
     // Host + missing scenario + CS CD not in drive: force, then the
     // recorder Emergency_Exit (RunningAsDLL false), then rescan.
@@ -120,10 +114,7 @@ fn sequential_scenario() {
     get_cd_index_set(5);
     force_cd_set(0);
     running_as_dll_set(false);
-    assert_eq!(
-        read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char),
-        1
-    );
+    assert_eq!(read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char), 1);
     let rec = unsafe { &*record_get() };
     assert_eq!(rec.ForceCDCalls, 1);
     assert_eq!(rec.ForceCDLastArg, 2);

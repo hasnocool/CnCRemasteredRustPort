@@ -16,8 +16,7 @@ use cnc_xstraw::{Buffer, BufferPipe, BufferStraw, FileObject, FilePipe, FileStra
 
 /// A fresh temporary directory for one test.
 fn workspace(tag: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir()
-        .join(format!("cnc_xstraw_test_{}_{}", tag, std::process::id()));
+    let dir = std::env::temp_dir().join(format!("cnc_xstraw_test_{}_{}", tag, std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("create the test directory");
     dir
@@ -60,13 +59,19 @@ fn a_buffer_stread_reads_out_of_the_buffer() {
 #[test]
 fn a_straw_over_an_empty_buffer_is_valid_but_is_not_read() {
     let straw = BufferStraw::over(&[]);
-    assert!(straw.is_valid(),
-            "`Buffer::Is_Valid` is `BufferPtr != 0`, so a zero-length buffer is valid");
+    assert!(
+        straw.is_valid(),
+        "`Buffer::Is_Valid` is `BufferPtr != 0`, so a zero-length buffer is valid"
+    );
     // A one-byte buffer is the shortest that can be read: the shipped clamp then
     // has a size to clamp to.
     let mut one = BufferStraw::over(&[0x42]);
     assert!(one.is_valid());
-    assert_eq!(one.get(&mut [0u8; 4]), 1, "and a one-byte buffer reads one byte");
+    assert_eq!(
+        one.get(&mut [0u8; 4]),
+        1,
+        "and a one-byte buffer reads one byte"
+    );
 }
 
 /// A `BufferPipe` writes into its buffer and stops at the end of it.
@@ -111,8 +116,10 @@ fn a_file_straw_opens_reads_and_closes() {
         // It leaves the file open: `FileStraw::Get` opens and *never* closes --
         // the shipped `HasOpened` flag records that this object is the one that
         // opened it, and only the destructor acts on it.
-        assert!(file.is_open(),
-                "`FileStraw::Get` opens the file and leaves it open");
+        assert!(
+            file.is_open(),
+            "`FileStraw::Get` opens the file and leaves it open"
+        );
         // A second `Get` finds the position at the end and reads nothing.
         assert_eq!(straw.get(&mut out), 0);
     }
@@ -132,8 +139,10 @@ fn a_file_pipe_opens_and_leaves_the_file_open() {
         let mut file = FileObject::with_name(name);
         let mut pipe = FilePipe::new(&mut file);
         assert_eq!(pipe.put(b"hello"), 5, "the put opens the file and writes");
-        assert!(file.is_open(),
-                "and leaves it open: only End or the destructor closes what Put opened");
+        assert!(
+            file.is_open(),
+            "and leaves it open: only End or the destructor closes what Put opened"
+        );
         assert_eq!(pipe.put(b" world"), 6);
         assert_eq!(pipe.end(), 0, "`End` closes what this object opened");
         assert!(!file.is_open());
@@ -157,7 +166,10 @@ fn a_dropped_file_pipe_still_closes_what_it_opened() {
         let mut pipe = FilePipe::new(&mut file);
         pipe.put(b"abc");
         drop(pipe);
-        assert!(!file.is_open(), "the destructor closed the handle Put opened");
+        assert!(
+            !file.is_open(),
+            "the destructor closed the handle Put opened"
+        );
     }
     assert_eq!(std::fs::read(&path).unwrap(), b"abc");
     let _ = std::fs::remove_dir_all(&dir);
@@ -179,8 +191,10 @@ fn a_file_pipe_leaves_a_caller_opened_file_alone() {
         assert_eq!(pipe.put(b"xy"), 2);
         assert!(file.is_open(), "the caller's file stays open");
         pipe.end();
-        assert!(file.is_open(),
-                "and `End` only closes what `Put` opened, so a caller's handle survives");
+        assert!(
+            file.is_open(),
+            "and `End` only closes what `Put` opened, so a caller's handle survives"
+        );
     }
     // "wb" truncates, so the two bytes are the whole file.
     assert_eq!(std::fs::read(&path).unwrap(), b"xy");

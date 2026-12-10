@@ -8,14 +8,13 @@
 
 use cnc_ccdde::{
     anon_9_DDE_CONNECTION_FAILED, anon_9_DDE_PACKET_GAME_RESULTS, anon_9_DDE_PACKET_HEART_BEAT,
-    anon_9_DDE_PACKET_START_MPLAYER_GAME, anon_9_DDE_TICKLE, callback, connect_result_set,
-    create, dde_callback, dde_class_get, delete_mplayer_game_info, destroy, disconnect_result_set,
-    enable, disable, game_timer_get, game_timer_in_use_set,
-    get_mplayer_game_info, get_mplayer_game_info_length, global_server,
-    global_server_init, id_inst_set, process_pokes_get, ra95_already_running_get,
-    ra95_already_running_set, record_get, record_reset, send_data_to_dde_server,
-    time_since_heartbeat, timer_ticks_set, transact_result_set, CF_TEXT, DDE_ADVISE_CONNECT,
-    DDE_ADVISE_DISCONNECT, XTYP_POKE,
+    anon_9_DDE_PACKET_START_MPLAYER_GAME, anon_9_DDE_TICKLE, callback, connect_result_set, create,
+    dde_callback, dde_class_get, delete_mplayer_game_info, destroy, disable, disconnect_result_set,
+    enable, game_timer_get, game_timer_in_use_set, get_mplayer_game_info,
+    get_mplayer_game_info_length, global_server, global_server_init, id_inst_set,
+    process_pokes_get, ra95_already_running_get, ra95_already_running_set, record_get,
+    record_reset, send_data_to_dde_server, time_since_heartbeat, timer_ticks_set,
+    transact_result_set, CF_TEXT, DDE_ADVISE_CONNECT, DDE_ADVISE_DISCONNECT, XTYP_POKE,
 };
 use std::ffi::c_void;
 
@@ -25,7 +24,11 @@ fn sentinel(v: usize) -> *mut c_void {
 
 fn debug_msg(i: usize) -> String {
     let rec = unsafe { &*record_get() };
-    let bytes: Vec<u8> = rec.DebugMsgs[i].iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect();
+    let bytes: Vec<u8> = rec.DebugMsgs[i]
+        .iter()
+        .take_while(|&&c| c != 0)
+        .map(|&c| c as u8)
+        .collect();
     String::from_utf8(bytes).unwrap()
 }
 
@@ -65,8 +68,18 @@ fn sequential_scenario() {
         assert_eq!((*server).IsEnabled, 1);
         let rec = &*record_get();
         assert_eq!(rec.InstCtorCalls, 1);
-        let n1: Vec<u8> = rec.InstCtorName1.iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect();
-        let n2: Vec<u8> = rec.InstCtorName2.iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect();
+        let n1: Vec<u8> = rec
+            .InstCtorName1
+            .iter()
+            .take_while(|&&c| c != 0)
+            .map(|&c| c as u8)
+            .collect();
+        let n2: Vec<u8> = rec
+            .InstCtorName2
+            .iter()
+            .take_while(|&&c| c != 0)
+            .map(|&c| c as u8)
+            .collect();
         assert_eq!(n1, b"REDALERT");
         assert_eq!(n2, b"WCHAT");
         assert_eq!(rec.EnableCbCalls, 1);
@@ -105,11 +118,20 @@ fn sequential_scenario() {
     // --- advisories ---
     record_reset();
     assert_eq!(callback(server, std::ptr::null_mut(), -1), 1);
-    assert_eq!(debug_msg(0), "RA95 - DDE advisory: client connect detected.");
+    assert_eq!(
+        debug_msg(0),
+        "RA95 - DDE advisory: client connect detected."
+    );
     assert_eq!(callback(server, std::ptr::null_mut(), -2), 1);
-    assert_eq!(debug_msg(1), "RA95 - DDE advisory: client disconnect detected.");
+    assert_eq!(
+        debug_msg(1),
+        "RA95 - DDE advisory: client disconnect detected."
+    );
     assert_eq!(callback(server, std::ptr::null_mut(), -3), 0);
-    assert_eq!(debug_msg(2), "RA95 - DDE advisory: Unknown DDE advise type.");
+    assert_eq!(
+        debug_msg(2),
+        "RA95 - DDE advisory: Unknown DDE advise type."
+    );
 
     // --- short packet ---
     record_reset();
@@ -135,7 +157,10 @@ fn sequential_scenario() {
     // --- tickle leaves the info alone ---
     let mut tickle = packet(&[], anon_9_DDE_TICKLE);
     record_reset();
-    assert_eq!(callback(server, tickle.as_mut_ptr(), tickle.len() as i64), 1);
+    assert_eq!(
+        callback(server, tickle.as_mut_ptr(), tickle.len() as i64),
+        1
+    );
     assert_eq!(debug_msg(0), "RA95 - Received 'tickle' packet.");
     assert_eq!(get_mplayer_game_info(server), info);
 
@@ -163,7 +188,10 @@ fn sequential_scenario() {
     // --- unrecognised packet type still returns TRUE ---
     record_reset();
     let mut unknown = packet(&[1, 2, 3], 99);
-    assert_eq!(callback(server, unknown.as_mut_ptr(), unknown.len() as i64), 1);
+    assert_eq!(
+        callback(server, unknown.as_mut_ptr(), unknown.len() as i64),
+        1
+    );
     assert_eq!(debug_msg(0), "RA95 - Received unrecognised packet.");
 
     // --- delete clears the pointer, not the length ---
@@ -228,7 +256,10 @@ fn sequential_scenario() {
     assert_eq!(unsafe { (*g).IsEnabled }, 1);
     record_reset();
     assert_eq!(dde_callback(std::ptr::null_mut(), -1), 1);
-    assert_eq!(debug_msg(0), "RA95 - DDE advisory: client connect detected.");
+    assert_eq!(
+        debug_msg(0),
+        "RA95 - DDE advisory: client connect detected."
+    );
 
     // --- GameTimer fields untouched by GameTimerInUse setter shape ---
     let gt = game_timer_get();

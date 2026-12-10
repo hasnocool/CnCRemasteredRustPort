@@ -7,8 +7,8 @@ use cnc_terrain::{
     set_growth_rate, set_image_null, set_ini_entry, set_is_selected_return, set_object_mark_return,
     set_object_unlimbo_return, set_occupy, set_overlap, set_radar_icon, set_take_damage_damage_out,
     set_take_damage_return, set_theater, set_type, DirType_DIR_N, FacingType_FACING_NONE,
-    MarkType_MARK_CHANGE, MarkType_MARK_DOWN, MarkType_MARK_UP, MoveType_MOVE_NO,
-    MoveType_MOVE_OK, ResultType_RESULT_DESTROYED, ResultType_RESULT_NONE, Terrain, TerrainType_TERRAIN_MINE,
+    MarkType_MARK_CHANGE, MarkType_MARK_DOWN, MarkType_MARK_UP, MoveType_MOVE_NO, MoveType_MOVE_OK,
+    ResultType_RESULT_DESTROYED, ResultType_RESULT_NONE, Terrain, TerrainType_TERRAIN_MINE,
     TerrainType_TERRAIN_NONE, TerrainType_TERRAIN_TREE1, WarheadType_WARHEAD_FIRE,
     WarheadType_WARHEAD_HE, WarheadType_WARHEAD_SA, XY_Coord_5,
 };
@@ -106,7 +106,13 @@ fn take_damage_small_arms_and_immune_blocked() {
     setup_tree_type();
     let mut t = Terrain::new(TerrainType_TERRAIN_TREE1, -1);
     let mut dmg = 5;
-    let res = t.take_damage(&mut dmg, 0, WarheadType_WARHEAD_SA, std::ptr::null_mut(), false);
+    let res = t.take_damage(
+        &mut dmg,
+        0,
+        WarheadType_WARHEAD_SA,
+        std::ptr::null_mut(),
+        false,
+    );
     assert_eq!(res, ResultType_RESULT_NONE);
     assert_eq!(rec().TakeDamage_Calls, 0);
     // Immune type blocks too.
@@ -122,7 +128,13 @@ fn take_damage_small_arms_and_immune_blocked() {
     );
     let mut t2 = Terrain::new(TerrainType_TERRAIN_TREE1, -1);
     let mut dmg2 = 5;
-    let res2 = t2.take_damage(&mut dmg2, 0, WarheadType_WARHEAD_HE, std::ptr::null_mut(), false);
+    let res2 = t2.take_damage(
+        &mut dmg2,
+        0,
+        WarheadType_WARHEAD_HE,
+        std::ptr::null_mut(),
+        false,
+    );
     assert_eq!(res2, ResultType_RESULT_NONE);
     assert_eq!(rec().TakeDamage_Calls, 0);
     drop(t);
@@ -138,7 +150,13 @@ fn take_damage_destroyed_starts_crumble() {
     set_take_damage_damage_out(0);
     let mut t = Terrain::new(TerrainType_TERRAIN_TREE1, -1);
     let mut dmg = 9;
-    let res = t.take_damage(&mut dmg, 3, WarheadType_WARHEAD_HE, std::ptr::null_mut(), true);
+    let res = t.take_damage(
+        &mut dmg,
+        3,
+        WarheadType_WARHEAD_HE,
+        std::ptr::null_mut(),
+        true,
+    );
     assert_eq!(res, ResultType_RESULT_DESTROYED);
     assert_eq!(dmg, 0);
     let r = rec();
@@ -160,7 +178,13 @@ fn take_damage_fire_catches_fire() {
     let mut t = Terrain::new(TerrainType_TERRAIN_TREE1, -1);
     t.set_coord(xy(256, 512));
     let mut dmg = 9;
-    let res = t.take_damage(&mut dmg, 0, WarheadType_WARHEAD_FIRE, std::ptr::null_mut(), false);
+    let res = t.take_damage(
+        &mut dmg,
+        0,
+        WarheadType_WARHEAD_FIRE,
+        std::ptr::null_mut(),
+        false,
+    );
     assert_eq!(res, ResultType_RESULT_NONE);
     assert_eq!(dmg, 4);
     assert_eq!(t.get_is_on_fire(), 1);
@@ -180,7 +204,7 @@ fn mark_branches() {
     set_occupy(0, 9);
     let mut t = Terrain::new(TerrainType_TERRAIN_TREE1, -1);
     t.set_coord(xy(256, 512)); // cell x=1,y=2 -> cell 257
-    // Object mark fails -> false, no map calls.
+                               // Object mark fails -> false, no map calls.
     set_object_mark_return(0);
     assert!(!t.mark(MarkType_MARK_UP));
     assert_eq!(rec().MapPickUp_Calls, 0);
@@ -241,10 +265,19 @@ fn can_enter_cell_bounds_and_clear() {
     set_occupy(0, 0);
     set_occupy(1, 32767);
     let t = Terrain::new(TerrainType_TERRAIN_TREE1, -1);
-    assert_eq!(t.can_enter_cell(20000, FacingType_FACING_NONE), MoveType_MOVE_NO);
-    assert_eq!(t.can_enter_cell(100, FacingType_FACING_NONE), MoveType_MOVE_OK);
+    assert_eq!(
+        t.can_enter_cell(20000, FacingType_FACING_NONE),
+        MoveType_MOVE_NO
+    );
+    assert_eq!(
+        t.can_enter_cell(100, FacingType_FACING_NONE),
+        MoveType_MOVE_OK
+    );
     set_cell_clear_return(0);
-    assert_eq!(t.can_enter_cell(100, FacingType_FACING_NONE), MoveType_MOVE_NO);
+    assert_eq!(
+        t.can_enter_cell(100, FacingType_FACING_NONE),
+        MoveType_MOVE_NO
+    );
     assert_eq!(rec().CellClear_LastSpeed, -2);
 }
 
@@ -266,8 +299,14 @@ fn can_enter_cell_water_uses_float_clear() {
     set_occupy(1, 32767);
     set_cell_clear_float_return(0);
     let t = Terrain::new(TerrainType_TERRAIN_TREE1, -1);
-    assert_eq!(t.can_enter_cell(100, FacingType_FACING_NONE), MoveType_MOVE_NO);
-    assert_eq!(rec().CellClear_LastSpeed, cnc_terrain::SpeedType_SPEED_FLOAT as i32);
+    assert_eq!(
+        t.can_enter_cell(100, FacingType_FACING_NONE),
+        MoveType_MOVE_NO
+    );
+    assert_eq!(
+        rec().CellClear_LastSpeed,
+        cnc_terrain::SpeedType_SPEED_FLOAT as i32
+    );
 }
 
 #[test]
@@ -292,7 +331,10 @@ fn catch_fire_and_fire_out() {
     let r = rec();
     assert_eq!(r.DetachAll_Calls, 1);
     assert_eq!(r.AnimCtor_Calls, 3);
-    assert_eq!(r.AnimCtor_LastType, cnc_terrain::AnimType_ANIM_SMOKE_M as i32);
+    assert_eq!(
+        r.AnimCtor_LastType,
+        cnc_terrain::AnimType_ANIM_SMOKE_M as i32
+    );
 }
 
 #[test]
@@ -409,7 +451,10 @@ fn read_and_write_ini() {
     let r = rec();
     assert_eq!(r.IniPut_Calls, 1);
     assert_eq!(r.IniPut_LastTerrain, TerrainType_TERRAIN_TREE1 as i32);
-    assert_eq!(&r.IniPut_LastEntry[..3], &[b'2' as i8, b'5' as i8, b'7' as i8]);
+    assert_eq!(
+        &r.IniPut_LastEntry[..3],
+        &[b'2' as i8, b'5' as i8, b'7' as i8]
+    );
     let _ = &mut t;
 }
 

@@ -44,9 +44,9 @@ mod generated {
 }
 
 pub use generated::{
-    BuildingClass, BuildingHeapClass, CCINIClass, CellClass, MapClass, NoInitClass,
-    ObjectClass, ObjectTypeClass, OverlayClass, OverlayHeapClass, OverlayTypeClass,
-    OverlayTypeHeapClass, LCWPipe, LCWStraw, BufferPipe, BufferStraw, SessionClass,
+    BufferPipe, BufferStraw, BuildingClass, BuildingHeapClass, CCINIClass, CellClass, LCWPipe,
+    LCWStraw, MapClass, NoInitClass, ObjectClass, ObjectTypeClass, OverlayClass, OverlayHeapClass,
+    OverlayTypeClass, OverlayTypeHeapClass, SessionClass,
 };
 
 /// The shipped `DEFINES.H` values the unit's own bodies name.
@@ -448,10 +448,7 @@ pub unsafe extern "C" fn cnc_overlay_pool_active() -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_overlay_pool_id(object: *const OverlayClass) -> i32 {
-    OverlayHeapClass::ID(
-        generated::overlays_mut(),
-        object as *const std::ffi::c_void,
-    )
+    OverlayHeapClass::ID(generated::overlays_mut(), object as *const std::ffi::c_void)
 }
 
 /// The building pool the wall-ownership scan walks.
@@ -467,11 +464,7 @@ pub unsafe extern "C" fn cnc_overlay_buildings_reset() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_overlay_building_set(
-    index: i32,
-    center: u32,
-    house: i32,
-) {
+pub unsafe extern "C" fn cnc_overlay_building_set(index: i32, center: u32, house: i32) {
     if index < 0 || index >= 256 {
         return;
     }
@@ -500,26 +493,22 @@ pub unsafe extern "C" fn cnc_overlay_ini_reset() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_overlay_ini_add_entry(
-    name: *const std::ffi::c_char,
-    type_: i32,
-) {
+pub unsafe extern "C" fn cnc_overlay_ini_add_entry(name: *const std::ffi::c_char, type_: i32) {
     CCINIClass::Add_Entry(ini_mut(), name, type_ as i8);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_overlay_ini_set_pack(
-    block: *const std::ffi::c_void,
-    len: i32,
-) {
-    CCINIClass::Put_UUBlock(ini_mut(), b"OverlayPack".as_ptr() as *const std::ffi::c_char, block, len);
+pub unsafe extern "C" fn cnc_overlay_ini_set_pack(block: *const std::ffi::c_void, len: i32) {
+    CCINIClass::Put_UUBlock(
+        ini_mut(),
+        b"OverlayPack".as_ptr() as *const std::ffi::c_char,
+        block,
+        len,
+    );
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_overlay_ini_pack(
-    buffer: *mut std::ffi::c_void,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_overlay_ini_pack(buffer: *mut std::ffi::c_void, len: i32) -> i32 {
     CCINIClass::Get_UUBlock(
         ini_mut(),
         b"OverlayPack".as_ptr() as *const std::ffi::c_char,

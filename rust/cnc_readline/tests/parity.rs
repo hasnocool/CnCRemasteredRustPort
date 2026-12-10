@@ -170,7 +170,7 @@ fn consecutive_calls_read_consecutive_lines() {
     assert_eq!(&buf[..4], b"two\0");
     assert_eq!(read_line(&mut source, &mut buf), (5, false));
     assert_eq!(&buf[..6], b"three\0");
-} 
+}
 
 #[test]
 fn eof_discards_a_partial_line() {

@@ -17,14 +17,18 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 #[macro_export]
 macro_rules! switch {
-    ($e:expr) => {{ loop { $e; break; } }};
+    ($e:expr) => {{
+        loop {
+            $e;
+            break;
+        }
+    }};
 }
-
 
 mod generated {
     use crate::fx::*;
@@ -44,7 +48,8 @@ impl fixed {
         if denominator == 0 {
             *Self::Data_Raw_mut(this) = 0;
         } else {
-            *Self::Data_Raw_mut(this) = (((numerator as i64) * 65536) / (denominator as i64)) as u32;
+            *Self::Data_Raw_mut(this) =
+                (((numerator as i64) * 65536) / (denominator as i64)) as u32;
         }
     }
     pub unsafe fn Data_Raw(this: *const Self) -> u32 {
@@ -349,11 +354,7 @@ impl FootClass {
         true
     }
     pub unsafe fn Assign_Destination(_this: *mut Self, _destination: u16) {}
-    pub unsafe fn Can_Enter_Cell(
-        _this: *const Self,
-        _cell: i16,
-        _facing: FacingType,
-    ) -> MoveType {
+    pub unsafe fn Can_Enter_Cell(_this: *const Self, _cell: i16, _facing: FacingType) -> MoveType {
         MoveType_MOVE_NO
     }
     pub unsafe fn Stun(_this: *mut Self) {}
@@ -381,11 +382,7 @@ impl FootClass {
     pub unsafe fn Start_Driver(_this: *mut Self, _coord: *mut u32) -> bool {
         false
     }
-    pub unsafe fn Active_Click_With_18(
-        _this: *mut Self,
-        _action: ActionType,
-        _cell: i16,
-    ) -> bool {
+    pub unsafe fn Active_Click_With_18(_this: *mut Self, _action: ActionType, _cell: i16) -> bool {
         false
     }
     pub unsafe fn Active_Click_With_19(
@@ -422,7 +419,13 @@ impl FootClass {
     pub unsafe fn Mission_Attack(_this: *mut Self) -> i32 {
         0
     }
-    pub unsafe fn Override_Mission(_this: *mut Self, _mission: MissionType, _tarcom: u16, _navcom: u16) {}
+    pub unsafe fn Override_Mission(
+        _this: *mut Self,
+        _mission: MissionType,
+        _tarcom: u16,
+        _navcom: u16,
+    ) {
+    }
     pub unsafe fn Per_Cell_Process(_this: *mut Self, _why: PCPType) {}
     pub unsafe fn Set_Speed(_this: *mut Self, _speed: i32) {}
     pub unsafe fn Stop_Driver(_this: *mut Self) -> bool {
@@ -534,7 +537,11 @@ impl HouseClass {
     pub unsafe fn Flag_Attach_2(_this: *mut Self, _cell: i16, _set_home: bool) -> bool {
         false
     }
-    pub unsafe fn Flag_Attach_3(_this: *mut Self, _object: *mut UnitClass, _set_home: bool) -> bool {
+    pub unsafe fn Flag_Attach_3(
+        _this: *mut Self,
+        _object: *mut UnitClass,
+        _set_home: bool,
+    ) -> bool {
         false
     }
     pub unsafe fn Flag_Remove(_this: *mut Self, _target: u16, _set_home: bool) -> bool {
@@ -810,7 +817,11 @@ impl SuperClass {
     }
 }
 impl TriggerClass {
-    pub unsafe fn Spring_3(_this: *mut Self, _event: TEventType, _object: *mut ObjectClass) -> bool {
+    pub unsafe fn Spring_3(
+        _this: *mut Self,
+        _event: TEventType,
+        _object: *mut ObjectClass,
+    ) -> bool {
         false
     }
 }
@@ -886,11 +897,7 @@ pub unsafe fn Wide_Area_Damage_195(
     _warhead: WarheadType,
 ) {
 }
-pub unsafe fn Combat_Anim_206(
-    _damage: i32,
-    _warhead: WarheadType,
-    _land: LandType,
-) -> AnimType {
+pub unsafe fn Combat_Anim_206(_damage: i32, _warhead: WarheadType, _land: LandType) -> AnimType {
     AnimType_ANIM_NONE
 }
 pub unsafe fn Get_Image_Data_191() -> *mut std::ffi::c_void {
@@ -965,7 +972,6 @@ pub unsafe fn strtok_214(string: *mut c_char, delimiters: *const c_char) -> *mut
     start
 }
 
-
 pub unsafe fn Facing_Dir_244(facing: i32) -> DirType {
     facing as DirType
 }
@@ -984,11 +990,7 @@ pub unsafe fn As_Target_248(cell: i16) -> u16 {
 pub unsafe fn As_Techno_117(_target: u16) -> *mut TechnoClass {
     std::ptr::null_mut()
 }
-pub unsafe fn Combat_Anim_250(
-    _damage: i32,
-    _warhead: WarheadType,
-    _land: LandType,
-) -> AnimType {
+pub unsafe fn Combat_Anim_250(_damage: i32, _warhead: WarheadType, _land: LandType) -> AnimType {
     AnimType_ANIM_NONE
 }
 pub unsafe fn Coord_Cell_115(cell: i16) -> u32 {
@@ -1000,7 +1002,11 @@ pub unsafe fn Coord_Spillage_List_203(_coord: u32, _radius: i32) -> *const i16 {
     static EMPTY_LIST: [i16; 1] = [-1];
     EMPTY_LIST.as_ptr()
 }
-pub unsafe fn Coord_Spillage_List_205(_coord: u32, _rect: *const Rect, _nocenter: bool) -> *const i16 {
+pub unsafe fn Coord_Spillage_List_205(
+    _coord: u32,
+    _rect: *const Rect,
+    _nocenter: bool,
+) -> *const i16 {
     static EMPTY_LIST: [i16; 1] = [-1];
     EMPTY_LIST.as_ptr()
 }
@@ -1013,7 +1019,13 @@ pub unsafe fn Dir_Facing_252(dir: DirType) -> FacingType {
 pub unsafe fn Distance_251(_from: u32, _to: u32) -> i32 {
     0
 }
-pub unsafe fn Explosion_Damage_249(_coord: u32, _strength: i32, _source: *mut TechnoClass, _warhead: WarheadType) {}
+pub unsafe fn Explosion_Damage_249(
+    _coord: u32,
+    _strength: i32,
+    _source: *mut TechnoClass,
+    _warhead: WarheadType,
+) {
+}
 pub unsafe fn Find_Or_Make_255(_type: *mut TriggerTypeClass) -> *mut TriggerClass {
     std::ptr::null_mut()
 }
@@ -1069,17 +1081,18 @@ pub unsafe fn strtok_253(string: *mut c_char, delimiters: *const c_char) -> *mut
 
 pub mod fx {
     pub use super::{
-        As_Cell_239, As_Coord_257, As_Object_240, As_Target_186, As_Target_198, As_Target_248,
-        As_Techno_107, As_Techno_117, CC_Draw_Shape_194, Combat_Anim_206, Combat_Anim_250,
-        Coord_Cell_105, Coord_Cell_115, Coord_Spillage_List_190, Coord_Spillage_List_203,
-        Coord_Spillage_List_205, Desired_Facing8_113, Dir_Facing_189, Dir_Facing_252,
-        Distance_251, Explosion_Damage_249, Facing_Dir_244, Facing_Dir_188, Find_Or_Make_216, Find_Or_Make_255,
-        Get_Build_Frame_Height_193, Get_Image_Data_191, Is_Legacy_Render_Enabled_218,
-        Is_Target_Cell_241, Is_Target_Unit_245, Logic_Switch_Player_Context_200,
-        Logic_Switch_Player_Context_203, On_Special_Weapon_Targetting_202, Percent_Chance_187,
-        Percent_Chance_242, Shake_The_Screen_196, Sidebar_Glyphx_Add_247, Sound_Effect_199,
-        Speak_204, Speak_246, Target_Legal_185, Target_Legal_202, Text_String_205, Text_String_243,
-        Unselect_All_201, Wide_Area_Damage_195, rand_212, strtok_214, strtok_253,
+        rand_212, strtok_214, strtok_253, As_Cell_239, As_Coord_257, As_Object_240, As_Target_186,
+        As_Target_198, As_Target_248, As_Techno_107, As_Techno_117, CC_Draw_Shape_194,
+        Combat_Anim_206, Combat_Anim_250, Coord_Cell_105, Coord_Cell_115, Coord_Spillage_List_190,
+        Coord_Spillage_List_203, Coord_Spillage_List_205, Desired_Facing8_113, Dir_Facing_189,
+        Dir_Facing_252, Distance_251, Explosion_Damage_249, Facing_Dir_188, Facing_Dir_244,
+        Find_Or_Make_216, Find_Or_Make_255, Get_Build_Frame_Height_193, Get_Image_Data_191,
+        Is_Legacy_Render_Enabled_218, Is_Target_Cell_241, Is_Target_Unit_245,
+        Logic_Switch_Player_Context_200, Logic_Switch_Player_Context_203,
+        On_Special_Weapon_Targetting_202, Percent_Chance_187, Percent_Chance_242,
+        Shake_The_Screen_196, Sidebar_Glyphx_Add_247, Sound_Effect_199, Speak_204, Speak_246,
+        Target_Legal_185, Target_Legal_202, Text_String_205, Text_String_243, Unselect_All_201,
+        Wide_Area_Damage_195,
     };
 }
 
@@ -1098,7 +1111,9 @@ pub struct Infantry {
 
 impl Infantry {
     pub unsafe fn new(type_: InfantryType, house: HousesType) -> Infantry {
-        let mut infantry: Infantry = Infantry { raw: std::mem::zeroed() };
+        let mut infantry: Infantry = Infantry {
+            raw: std::mem::zeroed(),
+        };
         static mut STUB_HOUSES: std::cell::LazyCell<[HouseClass; 20]> =
             std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
         if house >= 0 && house < 20 {
@@ -1114,7 +1129,10 @@ impl Infantry {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_new(type_: i32, house: i32) -> *mut Infantry {
-    Box::into_raw(Box::new(Infantry::new(type_ as InfantryType, house as HousesType)))
+    Box::into_raw(Box::new(Infantry::new(
+        type_ as InfantryType,
+        house as HousesType,
+    )))
 }
 
 #[no_mangle]
@@ -1183,7 +1201,11 @@ pub unsafe extern "C" fn cnc_infantry_limbo(infantry: *mut Infantry) -> bool {
     (*infantry).raw.Limbo()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_infantry_can_fire(infantry: *const Infantry, target: u16, which: i32) -> i32 {
+pub unsafe extern "C" fn cnc_infantry_can_fire(
+    infantry: *const Infantry,
+    target: u16,
+    which: i32,
+) -> i32 {
     (*infantry).raw.Can_Fire(target, which) as i32
 }
 #[no_mangle]
@@ -1191,11 +1213,17 @@ pub unsafe extern "C" fn cnc_infantry_fire_coord(infantry: *const Infantry, whic
     (*infantry).raw.Fire_Coord(which)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_infantry_do_action(infantry: *mut Infantry, todo: i32, force: bool) -> bool {
+pub unsafe extern "C" fn cnc_infantry_do_action(
+    infantry: *mut Infantry,
+    todo: i32,
+    force: bool,
+) -> bool {
     (*infantry).raw.Do_Action(todo as DoType, force)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_infantry_is_ready_to_random_animate(infantry: *const Infantry) -> bool {
+pub unsafe extern "C" fn cnc_infantry_is_ready_to_random_animate(
+    infantry: *const Infantry,
+) -> bool {
     (*infantry).raw.Is_Ready_To_Random_Animate()
 }
 #[no_mangle]
@@ -1267,7 +1295,8 @@ pub unsafe extern "C" fn cnc_infantry_set_infantrytype_is_two_shooter(index: i32
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_set_do_controls_count(index: i32, todo: i32, count: i32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_186);
-    (*TFixedIHeapClass_InfantryTypeClass_::Ptr_10(types, index)).DoControls[todo as usize].Count = count as u8;
+    (*TFixedIHeapClass_InfantryTypeClass_::Ptr_10(types, index)).DoControls[todo as usize].Count =
+        count as u8;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_set_map_bounds(x: i32, y: i32, w: i32, h: i32) {

@@ -49,24 +49,20 @@ mod generated {
 pub use generated::{
     fixed, Build_Target_3, CDTimerClass_FrameTimerClass_, ChronalVortexClass,
     DynamicVectorClass_NodeNameType_ptr_, DynamicVectorClass_ObjectClass_ptr_,
-    DynamicVectorClass_TriggerClass_ptr_, FactoryClass, FrameTimerClass,
-    GameEnum, GameEnum_GAME_GLYPHX_MULTIPLAYER, GameEnum_GAME_NORMAL,
-    HouseClass, HousesType, HousesType_HOUSE_BAD, HousesType_HOUSE_COUNT,
-    HousesType_HOUSE_FIRST, HousesType_HOUSE_GOOD, HousesType_HOUSE_JP,
-    HousesType_HOUSE_MULTI1, HousesType_HOUSE_MULTI2,
-    HousesType_HOUSE_MULTI6,
-    HousesType_HOUSE_NEUTRAL, Is_Target_Trigger_5, LogicClass, MapClass,
-    NodeNameType, ObjectClass, ObjectTypeClass, RTTIType_RTTI_TRIGGER,
-    RTTIType_RTTI_UNIT, RulesClass, ScenarioClass,
+    DynamicVectorClass_TriggerClass_ptr_, FactoryClass, FrameTimerClass, GameEnum,
+    GameEnum_GAME_GLYPHX_MULTIPLAYER, GameEnum_GAME_NORMAL, HouseClass, HousesType,
+    HousesType_HOUSE_BAD, HousesType_HOUSE_COUNT, HousesType_HOUSE_FIRST, HousesType_HOUSE_GOOD,
+    HousesType_HOUSE_JP, HousesType_HOUSE_MULTI1, HousesType_HOUSE_MULTI2, HousesType_HOUSE_MULTI6,
+    HousesType_HOUSE_NEUTRAL, Is_Target_Trigger_5, LogicClass, MapClass, NodeNameType, ObjectClass,
+    ObjectTypeClass, RTTIType_RTTI_TRIGGER, RTTIType_RTTI_UNIT, RulesClass, ScenarioClass,
     SessionClass, SpecialClass, TEventType, TEventType_TEVENT_ALL_BRIDGES_DESTROYED,
     TEventType_TEVENT_GLOBAL_CLEAR, TEventType_TEVENT_GLOBAL_SET,
     TEventType_TEVENT_MISSION_TIMER_EXPIRED, TEventType_TEVENT_TIME,
-    TFixedIHeapClass_FactoryClass_, TFixedIHeapClass_TeamClass_, Target_Kind_4,
-    TeamClass, TriggerClass, VocType, VocType_VOC_KABOOM15, VoxType,
-    VoxType_VOX_NONE, VoxType_VOX_TIME_1, VoxType_VOX_TIME_10,
-    VoxType_VOX_TIME_2, VoxType_VOX_TIME_20, VoxType_VOX_TIME_3,
-    VoxType_VOX_TIME_30, VoxType_VOX_TIME_4, VoxType_VOX_TIME_40,
-    VoxType_VOX_TIME_5, WarheadType, WarheadType_WARHEAD_AP,
+    TFixedIHeapClass_FactoryClass_, TFixedIHeapClass_TeamClass_, Target_Kind_4, TeamClass,
+    TriggerClass, VocType, VocType_VOC_KABOOM15, VoxType, VoxType_VOX_NONE, VoxType_VOX_TIME_1,
+    VoxType_VOX_TIME_10, VoxType_VOX_TIME_2, VoxType_VOX_TIME_20, VoxType_VOX_TIME_3,
+    VoxType_VOX_TIME_30, VoxType_VOX_TIME_4, VoxType_VOX_TIME_40, VoxType_VOX_TIME_5, WarheadType,
+    WarheadType_WARHEAD_AP,
 };
 
 /// `DEFINES.H:2146-2147`.
@@ -563,7 +559,11 @@ pub fn fx_encroach(house: *mut HouseClass) {
     unsafe {
         RECORD.map_encroach += 1;
     }
-    let id = if house.is_null() { -1 } else { unsafe { (*house).FixtureId } };
+    let id = if house.is_null() {
+        -1
+    } else {
+        unsafe { (*house).FixtureId }
+    };
     record_event(EV_ENCROACH, id);
 }
 

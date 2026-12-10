@@ -152,12 +152,18 @@ fn expansion_present_is_the_expand_dat_probe() {
     let _serial = serial();
     reset();
     add_file("EXPAND.DAT");
-    assert!(expansion_present(), "the shipped `CCFileClass(\"EXPAND.DAT\")`");
+    assert!(
+        expansion_present(),
+        "the shipped `CCFileClass(\"EXPAND.DAT\")`"
+    );
     assert_eq!(text(find_kind(CNC_EV_FILE_QUERY).unwrap()), "EXPAND.DAT");
 
     reset();
     add_file("EXPAND.DA");
-    assert!(!expansion_present(), "a different name is not the expansion");
+    assert!(
+        !expansion_present(),
+        "a different name is not the expansion"
+    );
 }
 
 #[test]
@@ -173,14 +179,28 @@ fn the_geometry_is_the_shipped_320_layout() {
     let ok = find_gadget(200).expect("the ok button");
     let cancel = find_gadget(201).expect("the cancel button");
     let list = find_gadget(202).expect("the list");
-    assert_eq!((ok.C, ok.D), (42 + 25, 19 + 162 - 15), "ok at optionX+25, buttonY");
-    assert_eq!((cancel.C, cancel.D), (42 + 236 - 50, 166), "cancel at optionX+width-50");
-    assert_eq!((list.C, list.D, list.E, list.F), (52, 39, 216, 122),
-               "the list at optionX+10, optionY+20 sized width-20, height-40");
+    assert_eq!(
+        (ok.C, ok.D),
+        (42 + 25, 19 + 162 - 15),
+        "ok at optionX+25, buttonY"
+    );
+    assert_eq!(
+        (cancel.C, cancel.D),
+        (42 + 236 - 50, 166),
+        "cancel at optionX+width-50"
+    );
+    assert_eq!(
+        (list.C, list.D, list.E, list.F),
+        (52, 39, 216, 122),
+        "the list at optionX+10, optionY+20 sized width-20, height-40"
+    );
     assert_eq!(list.G, 11, "the font-derived LineHeight input");
     assert_eq!(list.H, (122 - 1) / 11, "LineCount = (h-1)/LineHeight");
-    assert_eq!((ok.E, ok.F), (20, 12),
-               "TXT_OK measures 2*6+8 wide and FontHeight+FontYSpacing+2 high");
+    assert_eq!(
+        (ok.E, ok.F),
+        (20, 12),
+        "TXT_OK measures 2*6+8 wide and FontHeight+FontYSpacing+2 high"
+    );
 }
 
 #[test]
@@ -194,22 +214,34 @@ fn the_first_entry_is_painted_with_the_gradient_rules() {
 
     let item = find_kind(CNC_EV_ITEM).expect("the first list item");
     assert_eq!(item.TextLength, 4 + 13 + 1, "int + \"GDI: Scenario\" + NUL");
-    assert_eq!(text_bytes(item), b"\x14\0\0\0GDI: Scenario\0",
-               "the scenario number 20 then the label");
+    assert_eq!(
+        text_bytes(item),
+        b"\x14\0\0\0GDI: Scenario\0",
+        "the scenario number 20 then the label"
+    );
 
     let fill = find_kind(CNC_EV_FILL).expect("the selected-entry shadow");
-    assert_eq!((fill.A, fill.B, fill.C, fill.D), (53, 40, 266, 50),
-               "(X+1,Y+1) .. (X+Width-2, Y+LineHeight-1)");
+    assert_eq!(
+        (fill.A, fill.B, fill.C, fill.D),
+        (53, 40, 266, 50),
+        "(X+1,Y+1) .. (X+Width-2, Y+LineHeight-1)"
+    );
     assert_eq!(fill.E, 140, "CC_GREEN_SHADOW");
 
     let print = find_kind(CNC_EV_PRINT).expect("the entry text");
     assert_eq!((print.A, print.B), (53, 40));
     assert_eq!((print.C, print.D), (3, 0), "CC_GREEN / TBLACK");
-    assert_eq!(print.E as u32, 0x0006 | 0x0010 | 0x2000,
-               "TPF_6PT_GRAD|TPF_NOSHADOW|TPF_BRIGHT_COLOR");
+    assert_eq!(
+        print.E as u32,
+        0x0006 | 0x0010 | 0x2000,
+        "TPF_6PT_GRAD|TPF_NOSHADOW|TPF_BRIGHT_COLOR"
+    );
     assert_eq!(print.F, 214, "the clipping width is Width-2");
-    assert_eq!(text(print), "GDI: Scenario",
-               "the text is read past the four-byte scenario id");
+    assert_eq!(
+        text(print),
+        "GDI: Scenario",
+        "the text is read past the four-byte scenario id"
+    );
 }
 
 #[test]
@@ -220,8 +252,11 @@ fn accept_writes_the_game_globals() {
     add_key(0);
     add_key(200 | 0x8000);
     assert!(expansion_dialog());
-    assert_eq!(outcome(), (20, 0, 0, 0),
-               "Scenario 20, ScenPlayer GDI, ScenDir EAST, Whom HOUSE_GOOD");
+    assert_eq!(
+        outcome(),
+        (20, 0, 0, 0),
+        "Scenario 20, ScenPlayer GDI, ScenDir EAST, Whom HOUSE_GOOD"
+    );
 }
 
 #[test]
@@ -232,8 +267,11 @@ fn cancel_still_writes_gdi_east_and_good() {
     set_file_text("[Basic]\r\nName=Scenario\r\n");
     add_key(201 | 0x8000);
     assert!(!expansion_dialog());
-    assert_eq!(outcome(), (20, 0, 0, 0),
-               "the cancel branch forces GDI/EAST/HOUSE_GOOD and reads scenario 20");
+    assert_eq!(
+        outcome(),
+        (20, 0, 0, 0),
+        "the cancel branch forces GDI/EAST/HOUSE_GOOD and reads scenario 20"
+    );
     let item = find_kind(CNC_EV_ITEM).expect("the first NOD item");
     assert!(text_bytes(item).ends_with(b"NOD: Scenario\0"));
 }
@@ -264,8 +302,11 @@ fn the_nod_scan_follows_the_gdi_scan() {
         .iter()
         .find(|event| event.Kind == CNC_EV_FILE_QUERY && event.A == 1)
         .expect("a found scenario");
-    assert_eq!(text(first_found), "SCB20EA.INI",
-               "the GDI names are probed and rejected first");
+    assert_eq!(
+        text(first_found),
+        "SCB20EA.INI",
+        "the GDI names are probed and rejected first"
+    );
 }
 
 #[test]
@@ -329,11 +370,16 @@ fn the_ini_default_and_the_house_prefix_are_inputs() {
     add_key(200 | 0x8000);
     assert!(expansion_dialog());
     let query = find_kind(CNC_EV_FILE_QUERY).unwrap();
-    assert_eq!(text(query), "SCQ20EA.INI",
-               "the prefix input reaches Set_Scenario_Name");
+    assert_eq!(
+        text(query),
+        "SCQ20EA.INI",
+        "the prefix input reaches Set_Scenario_Name"
+    );
     let item = find_kind(CNC_EV_ITEM).unwrap();
-    assert!(text_bytes(item).ends_with(b"GDI: x\0"),
-               "the missing [Basic] Name entry leaves the default");
+    assert!(
+        text_bytes(item).ends_with(b"GDI: x\0"),
+        "the missing [Basic] Name entry leaves the default"
+    );
 }
 
 #[test]

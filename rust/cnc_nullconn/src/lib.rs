@@ -51,8 +51,7 @@ impl NullConnection {
     /// `NullModemConnClass(int numsend, int numreceive, int maxlen, unsigned
     /// short magicnum)` (`NULLCONN.CPP:55-75`).
     pub fn new(numsend: i32, numreceive: i32, maxlen: i32, magicnum: u16) -> Self {
-        let mut raw: Box<generated::NullModemConnClass> =
-            Box::new(unsafe { std::mem::zeroed() });
+        let mut raw: Box<generated::NullModemConnClass> = Box::new(unsafe { std::mem::zeroed() });
         let this: *mut generated::NullModemConnClass = &mut *raw;
         unsafe {
             generated::NullModemConnClass::construct(
@@ -96,7 +95,9 @@ impl NullConnection {
 
     /// `Actual_Max_Packet()` (`NULLCONN.H:98-99`).
     pub fn actual_max_packet(&self) -> u32 {
-        unsafe { generated::NullModemConnClass::Actual_Max_Packet(&*self.raw as *const _ as *mut _) }
+        unsafe {
+            generated::NullModemConnClass::Actual_Max_Packet(&*self.raw as *const _ as *mut _)
+        }
     }
 
     pub fn packet_buf_is_allocated(&self) -> bool {
@@ -110,12 +111,7 @@ impl NullConnection {
     /// `Init(HANDLE)` (`NULLCONN.CPP:117-133`): base `Init`, then store the
     /// port handle.
     pub fn init(&mut self, port_handle: *mut std::ffi::c_void) {
-        unsafe {
-            generated::NullModemConnClass::Init(
-                &mut *self.raw as *mut _,
-                port_handle,
-            )
-        }
+        unsafe { generated::NullModemConnClass::Init(&mut *self.raw as *mut _, port_handle) }
     }
 
     /// The stored `PortHandle`.
@@ -221,16 +217,12 @@ pub unsafe extern "C" fn cnc_nullconn_actual_max_packet(conn: *mut NullConnectio
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_nullconn_packet_buf_is_allocated(
-    conn: *mut NullConnection,
-) -> bool {
+pub unsafe extern "C" fn cnc_nullconn_packet_buf_is_allocated(conn: *mut NullConnection) -> bool {
     (*conn).packet_buf_is_allocated()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_nullconn_send_buf_is_allocated(
-    conn: *mut NullConnection,
-) -> bool {
+pub unsafe extern "C" fn cnc_nullconn_send_buf_is_allocated(conn: *mut NullConnection) -> bool {
     (*conn).send_buf_is_allocated()
 }
 
@@ -260,10 +252,7 @@ pub unsafe extern "C" fn cnc_nullconn_send(
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_nullconn_compute_crc(buf: *mut u8, buflen: i32) -> i32 {
-    generated::NullModemConnClass::Compute_CRC(
-        buf as *mut std::ffi::c_char,
-        buflen,
-    )
+    generated::NullModemConnClass::Compute_CRC(buf as *mut std::ffi::c_char, buflen)
 }
 
 #[no_mangle]

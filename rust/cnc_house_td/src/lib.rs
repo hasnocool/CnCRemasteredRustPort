@@ -7,14 +7,14 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 use cnc_support::libcshim::{cnc_atoi, cnc_strchr, cnc_strlen, cnc_strncpy};
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 mod generated {
+    use crate::fx::*;
     use crate::libcshim::*;
     use crate::postfix::*;
-    use crate::fx::*;
     include!("generated.rs");
 }
 
@@ -304,12 +304,7 @@ impl SuperClass {
         (*this).IsSuspended = on as u32;
         on
     }
-    pub unsafe fn Enable(
-        this: *mut Self,
-        _onetime: bool,
-        _player: bool,
-        _quiet: bool,
-    ) -> bool {
+    pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
         (*this).IsPresent = 1;
         true
     }
@@ -706,7 +701,11 @@ pub unsafe fn Recalculate_Placement_Distances_107() {}
 static mut STRTOK_STATE: *mut c_char = std::ptr::null_mut();
 
 pub unsafe fn strtok_113(string: *mut c_char, delimiters: *const c_char) -> *mut c_char {
-    let mut current = if string.is_null() { STRTOK_STATE } else { string };
+    let mut current = if string.is_null() {
+        STRTOK_STATE
+    } else {
+        string
+    };
     if current.is_null() {
         return std::ptr::null_mut();
     }
@@ -779,7 +778,11 @@ pub unsafe fn WWGetPrivateProfileString_111(
     _profile: *mut c_char,
 ) -> *mut c_char {
     if size > 0 && !buffer.is_null() {
-        cnc_strncpy(buffer, if def.is_null() { c"".as_ptr() } else { def }, size as usize);
+        cnc_strncpy(
+            buffer,
+            if def.is_null() { c"".as_ptr() } else { def },
+            size as usize,
+        );
         *buffer.offset(size as isize - 1) = 0;
     }
     buffer
@@ -806,19 +809,18 @@ pub unsafe fn WWWritePrivateProfileString_116(
 /// Free functions the generated bodies call, re-exported into the module.
 pub mod fx {
     pub use super::{
-        As_Cell_105, As_Target_125, As_Techno_118, As_Unit_104, Bound_127,
-        Cardinal_To_Fixed_94, Coord_Scatter_150, Create_Air_Reinforcement_128,
-        Create_Special_Reinforcement_100, Direction_149, Distance_143,
-        Explosion_Damage_137, Facing_Dir_133, Fetch_Techno_Type_122, IRandom_98,
+        cnc_strcat, stricmp_136, strtok_113, As_Cell_105, As_Target_125, As_Techno_118,
+        As_Unit_104, Bound_127, Cardinal_To_Fixed_94, Coord_Scatter_150,
+        Create_Air_Reinforcement_128, Create_Special_Reinforcement_100, Direction_149,
+        Distance_143, Explosion_Damage_137, Facing_Dir_133, Fetch_Techno_Type_122, IRandom_98,
         Logic_Switch_Player_Context_96, MPlayerID_To_ColorIndex_135, Name_From_Source_115,
         On_Achievement_Event_129, On_Defeated_Message_134, On_Message_103, On_Ping_130,
-        Recalculate_Placement_Distances_107, Scan_Place_Object_99, Sidebar_Glyphx_Add_106,
-        Sidebar_Glyphx_Abandon_Production_124, Sidebar_Glyphx_Factory_Link_123,
-        Sound_Effect_126, Sound_Effect_131, Source_From_Name_112, Speak_101, Speak_108,
-        Speak_109, Target_Legal_97, Text_String_102, Unselect_All_132, Validate_Error_95,
-        WWGetPrivateProfileInt_110, WWGetPrivateProfileString_111,
-        WWWritePrivateProfileInt_114, WWWritePrivateProfileString_116, cnc_strcat,
-        stricmp_136, strtok_113,
+        Recalculate_Placement_Distances_107, Scan_Place_Object_99,
+        Sidebar_Glyphx_Abandon_Production_124, Sidebar_Glyphx_Add_106,
+        Sidebar_Glyphx_Factory_Link_123, Sound_Effect_126, Sound_Effect_131, Source_From_Name_112,
+        Speak_101, Speak_108, Speak_109, Target_Legal_97, Text_String_102, Unselect_All_132,
+        Validate_Error_95, WWGetPrivateProfileInt_110, WWGetPrivateProfileString_111,
+        WWWritePrivateProfileInt_114, WWWritePrivateProfileString_116,
     };
 }
 
@@ -956,7 +958,11 @@ pub unsafe extern "C" fn cnc_house_td_get_visible_current(house: *const House) -
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_remap_table_nonnull(house: *const House) -> i32 {
-    if (*house).raw.RemapTable.is_null() { 0 } else { 1 }
+    if (*house).raw.RemapTable.is_null() {
+        0
+    } else {
+        1
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_cur_buildings(house: *const House) -> u32 {
@@ -983,7 +989,11 @@ pub unsafe extern "C" fn cnc_house_td_harvested(house: *mut House, tiberium: u32
     HouseClass::Harvested(&mut (*house).raw, tiberium);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_adjust_capacity(house: *mut House, adjust: i32, inanger: bool) -> i32 {
+pub unsafe extern "C" fn cnc_house_td_adjust_capacity(
+    house: *mut House,
+    adjust: i32,
+    inanger: bool,
+) -> i32 {
     HouseClass::Adjust_Capacity(&mut (*house).raw, adjust, inanger)
 }
 #[no_mangle]
@@ -1023,11 +1033,25 @@ pub unsafe extern "C" fn cnc_house_td_flag_to_die(house: *mut House) -> bool {
     HouseClass::Flag_To_Die(&mut (*house).raw)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_init_data(house: *mut House, color: i32, which: i32, credits: i32) {
-    HouseClass::Init_Data(&mut (*house).raw, color as PlayerColorType, which as HousesType, credits);
+pub unsafe extern "C" fn cnc_house_td_init_data(
+    house: *mut House,
+    color: i32,
+    which: i32,
+    credits: i32,
+) {
+    HouseClass::Init_Data(
+        &mut (*house).raw,
+        color as PlayerColorType,
+        which as HousesType,
+        credits,
+    );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_factory_counter_set(house: *mut House, rtti: i32, value: i32) {
+pub unsafe extern "C" fn cnc_house_td_factory_counter_set(
+    house: *mut House,
+    rtti: i32,
+    value: i32,
+) {
     let ptr = HouseClass::Factory_Counter(&mut (*house).raw, rtti as RTTIType);
     *ptr = value;
 }
@@ -1040,15 +1064,30 @@ pub unsafe extern "C" fn cnc_house_td_get_quantity_struct(house: *mut House, bui
     HouseClass::Get_Quantity_119(&mut (*house).raw, building as StructType)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_get_quantity_aircraft(house: *mut House, aircraft: i32) -> i32 {
+pub unsafe extern "C" fn cnc_house_td_get_quantity_aircraft(
+    house: *mut House,
+    aircraft: i32,
+) -> i32 {
     HouseClass::Get_Quantity_118(&mut (*house).raw, aircraft as AircraftType)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_can_build_struct(house: *const House, structure: i32, which: i32) -> bool {
-    HouseClass::Can_Build_32(&raw const (*house).raw, structure as StructType, which as HousesType)
+pub unsafe extern "C" fn cnc_house_td_can_build_struct(
+    house: *const House,
+    structure: i32,
+    which: i32,
+) -> bool {
+    HouseClass::Can_Build_32(
+        &raw const (*house).raw,
+        structure as StructType,
+        which as HousesType,
+    )
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_begin_production(house: *mut House, rtti: i32, id: i32) -> i32 {
+pub unsafe extern "C" fn cnc_house_td_begin_production(
+    house: *mut House,
+    rtti: i32,
+    id: i32,
+) -> i32 {
     HouseClass::Begin_Production_7(&mut (*house).raw, rtti as RTTIType, id) as i32
 }
 #[no_mangle]
@@ -1060,11 +1099,17 @@ pub unsafe extern "C" fn cnc_house_td_abandon_production(house: *mut House, rtti
     HouseClass::Abandon_Production(&mut (*house).raw, rtti as RTTIType) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_tracking_add(house: *mut House, techno: *const std::ffi::c_void) {
+pub unsafe extern "C" fn cnc_house_td_tracking_add(
+    house: *mut House,
+    techno: *const std::ffi::c_void,
+) {
     HouseClass::Tracking_Add(&mut (*house).raw, techno as *const TechnoClass);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_tracking_remove(house: *mut House, techno: *const std::ffi::c_void) {
+pub unsafe extern "C" fn cnc_house_td_tracking_remove(
+    house: *mut House,
+    techno: *const std::ffi::c_void,
+) {
     HouseClass::Tracking_Remove(&mut (*house).raw, techno as *const TechnoClass);
 }
 #[no_mangle]
@@ -1083,7 +1128,15 @@ pub unsafe extern "C" fn cnc_house_td_destroy_building(ptr: *mut std::ffi::c_voi
     drop(Box::from_raw(ptr as *mut BuildingClass));
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_house_td_set_building_type(struct_type: i32, level: i32, cost: i32, pre: i64, buildable: i32, scenario: i32, ownable: i32) {
+pub unsafe extern "C" fn cnc_house_td_set_building_type(
+    struct_type: i32,
+    level: i32,
+    cost: i32,
+    pre: i64,
+    buildable: i32,
+    scenario: i32,
+    ownable: i32,
+) {
     let table = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_71);
     let e = &mut table[struct_type as usize];
     e.Type = struct_type as StructType;
@@ -1104,7 +1157,16 @@ pub unsafe extern "C" fn cnc_house_td_set_game_to_play(value: i32) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_rule_diff(
-    index: i32, fp: f32, gs: f32, as_: f32, armor: f32, rof: f32, cost: f32, bs: f32, repair: f32, build: f32,
+    index: i32,
+    fp: f32,
+    gs: f32,
+    as_: f32,
+    armor: f32,
+    rof: f32,
+    cost: f32,
+    bs: f32,
+    repair: f32,
+    build: f32,
 ) {
     let rule = std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23);
     let d = &mut rule.Diff[index as usize];
@@ -1120,7 +1182,14 @@ pub unsafe extern "C" fn cnc_house_td_set_rule_diff(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_housetype_bias(
-    house: i32, fp: f32, gs: f32, as_: f32, armor: f32, rof: f32, cost: f32, bs: f32,
+    house: i32,
+    fp: f32,
+    gs: f32,
+    as_: f32,
+    armor: f32,
+    rof: f32,
+    cost: f32,
+    bs: f32,
 ) {
     let table = std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_70);
     let e = &mut table[house as usize];
@@ -1147,13 +1216,21 @@ pub unsafe extern "C" fn cnc_house_td_houses_count() -> i32 {
 pub unsafe extern "C" fn cnc_house_td_house_slot_max_unit(index: i32) -> u32 {
     let houses = std::cell::LazyCell::force_mut(&mut *&raw mut Houses_19);
     let slot = *DynamicVectorClass_HouseClass_ptr_::Ptr_6(houses, index);
-    if slot.is_null() { 0 } else { (*slot).MaxUnit }
+    if slot.is_null() {
+        0
+    } else {
+        (*slot).MaxUnit
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_house_slot_max_building(index: i32) -> u32 {
     let houses = std::cell::LazyCell::force_mut(&mut *&raw mut Houses_19);
     let slot = *DynamicVectorClass_HouseClass_ptr_::Ptr_6(houses, index);
-    if slot.is_null() { 0 } else { (*slot).MaxBuilding }
+    if slot.is_null() {
+        0
+    } else {
+        (*slot).MaxBuilding
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_read_ini(buffer: *mut c_char) {

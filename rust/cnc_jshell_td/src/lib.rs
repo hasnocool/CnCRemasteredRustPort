@@ -137,11 +137,7 @@ pub fn translucent_table_size(count: i32) -> i32 {
 ///
 /// The first 256 bytes are filled with `0xFF` and the `SourceColor` of each
 /// control is stamped with its index; then one fade table per control follows.
-pub fn build_translucent_table(
-    palette: &[u8],
-    controls: &[TLucentType],
-    out: &mut [u8],
-) -> i32 {
+pub fn build_translucent_table(palette: &[u8], controls: &[TLucentType], out: &mut [u8]) -> i32 {
     unsafe {
         generated::Build_Translucent_Table_16(
             palette.as_ptr() as *const c_void,
@@ -208,12 +204,7 @@ pub fn load_uncompress(
             Some(slice) => slice.as_mut_ptr() as *mut c_void,
             None => std::ptr::null_mut(),
         };
-        generated::Load_Uncompress_12(
-            &mut file,
-            &mut uncomp_buff,
-            &mut dest_buff,
-            reserved_ptr,
-        )
+        generated::Load_Uncompress_12(&mut file, &mut uncomp_buff, &mut dest_buff, reserved_ptr)
     }
 }
 
@@ -229,18 +220,19 @@ pub fn load_uncompress_same_buffer(
         let mut file = file_over(file_data);
         let ptr = buffer.as_mut_ptr() as *mut c_void;
         let len = buffer.len() as i32;
-        let mut uncomp_buff = BufferClass { Buffer: ptr, Size: len };
-        let mut dest_buff = BufferClass { Buffer: ptr, Size: len };
+        let mut uncomp_buff = BufferClass {
+            Buffer: ptr,
+            Size: len,
+        };
+        let mut dest_buff = BufferClass {
+            Buffer: ptr,
+            Size: len,
+        };
         let reserved_ptr = match reserved {
             Some(slice) => slice.as_mut_ptr() as *mut c_void,
             None => std::ptr::null_mut(),
         };
-        generated::Load_Uncompress_12(
-            &mut file,
-            &mut uncomp_buff,
-            &mut dest_buff,
-            reserved_ptr,
-        )
+        generated::Load_Uncompress_12(&mut file, &mut uncomp_buff, &mut dest_buff, reserved_ptr)
     }
 }
 
@@ -271,10 +263,7 @@ pub fn load_alloc_data(file_data: &[u8]) -> Vec<u8> {
 /// `Build_Translucent_Table` with the shipped allocation path (`buffer` is
 /// null): the translation allocates a leaked `Vec` block; copy it out and give
 /// the block back.
-pub fn build_translucent_table_alloc(
-    palette: &[u8],
-    controls: &[TLucentType],
-) -> Vec<u8> {
+pub fn build_translucent_table_alloc(palette: &[u8], controls: &[TLucentType]) -> Vec<u8> {
     unsafe {
         let size = generated::Translucent_Table_Size_15(controls.len() as i32) as usize;
         let ptr = generated::Build_Translucent_Table_16(
@@ -291,10 +280,7 @@ pub fn build_translucent_table_alloc(
 }
 
 /// `Conquer_Build_Translucent_Table` with the shipped allocation path.
-pub fn conquer_build_translucent_table_alloc(
-    palette: &[u8],
-    controls: &[TLucentType],
-) -> Vec<u8> {
+pub fn conquer_build_translucent_table_alloc(palette: &[u8], controls: &[TLucentType]) -> Vec<u8> {
     unsafe {
         let size = generated::Translucent_Table_Size_15(controls.len() as i32) as usize;
         let ptr = generated::Conquer_Build_Translucent_Table_18(
@@ -325,13 +311,7 @@ pub unsafe extern "C" fn cnc_jshell_td_small_icon(
 
 /// `Set_Window`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_jshell_td_set_window(
-    window: i32,
-    x: i32,
-    y: i32,
-    w: i32,
-    h: i32,
-) {
+pub unsafe extern "C" fn cnc_jshell_td_set_window(window: i32, x: i32, y: i32, w: i32, h: i32) {
     generated::Set_Window_6(window, x, y, w, h);
 }
 
@@ -470,7 +450,11 @@ pub unsafe extern "C" fn cnc_jshell_td_load_alloc_data(
 #[no_mangle]
 pub unsafe extern "C" fn cnc_jshell_td_free(ptr: *mut u8, len: i32) {
     if !ptr.is_null() && len > 0 {
-        drop(Vec::from_raw_parts(ptr as *mut c_char, len as usize, len as usize));
+        drop(Vec::from_raw_parts(
+            ptr as *mut c_char,
+            len as usize,
+            len as usize,
+        ));
     }
 }
 
@@ -485,4 +469,3 @@ pub unsafe extern "C" fn cnc_jshell_td_running_as_dll() -> i32 {
 pub unsafe extern "C" fn cnc_jshell_td_set_running_as_dll(value: i32) {
     generated::RunningAsDLL_3 = value != 0;
 }
-

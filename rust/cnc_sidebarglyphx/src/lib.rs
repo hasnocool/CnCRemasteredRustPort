@@ -176,7 +176,15 @@ pub fn set_context_sidebar(sb: *mut SidebarGlyphxClass) {
 }
 
 /// Write the `Fetch_Factory` recorder factory's fields.
-pub fn set_stub_factory(changed: bool, blocked: bool, completed: bool, building: bool, object_rtti: i32, special: bool, stage: i32) {
+pub fn set_stub_factory(
+    changed: bool,
+    blocked: bool,
+    completed: bool,
+    building: bool,
+    object_rtti: i32,
+    special: bool,
+    stage: i32,
+) {
     unsafe {
         let f = StubFactory_11_get_mut();
         f.Changed = changed;
@@ -190,7 +198,15 @@ pub fn set_stub_factory(changed: bool, blocked: bool, completed: bool, building:
 }
 
 /// Write one `Factories.Raw_Ptr(id)` pool slot's fields.
-pub fn set_factory_pool(id: usize, changed: bool, blocked: bool, completed: bool, building: bool, object_rtti: i32, stage: i32) {
+pub fn set_factory_pool(
+    id: usize,
+    changed: bool,
+    blocked: bool,
+    completed: bool,
+    building: bool,
+    object_rtti: i32,
+    stage: i32,
+) {
     unsafe {
         let f = &mut FactoryPool_16_get_mut()[id];
         f.Changed = changed;
@@ -210,7 +226,9 @@ pub fn new_house() -> Box<HouseClass> {
 /// Point `house.Class` at a fresh `HouseTypeStub{ House = value }`.
 pub fn set_house_class_house(house: *mut HouseClass, value: i32) {
     unsafe {
-        let t = Box::new(HouseTypeStub { House: value as HousesType });
+        let t = Box::new(HouseTypeStub {
+            House: value as HousesType,
+        });
         (*house).Class = Box::leak(t);
     }
 }
@@ -249,7 +267,10 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_free(sb: *mut SidebarGlyphxClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_init_clear(sb: *mut SidebarGlyphxClass, house: *mut HouseClass) {
+pub unsafe extern "C" fn cnc_sidebarglyphx_init_clear(
+    sb: *mut SidebarGlyphxClass,
+    house: *mut HouseClass,
+) {
     SidebarGlyphxClass::Init_Clear(sb, house)
 }
 
@@ -259,12 +280,22 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_init_io(sb: *mut SidebarGlyphxClass) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_add(sb: *mut SidebarGlyphxClass, type_: u32, id: i32, via: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_add(
+    sb: *mut SidebarGlyphxClass,
+    type_: u32,
+    id: i32,
+    via: i32,
+) -> i32 {
     SidebarGlyphxClass::Add(sb, type_, id, via != 0) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_ai(sb: *mut SidebarGlyphxClass, input: *mut i32, x: i32, y: i32) {
+pub unsafe extern "C" fn cnc_sidebarglyphx_ai(
+    sb: *mut SidebarGlyphxClass,
+    input: *mut i32,
+    x: i32,
+    y: i32,
+) {
     SidebarGlyphxClass::AI(sb, input as *mut KeyNumType, x, y)
 }
 
@@ -274,12 +305,21 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_recalc(sb: *mut SidebarGlyphxClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_factory_link(sb: *mut SidebarGlyphxClass, factory: i32, type_: u32, id: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_factory_link(
+    sb: *mut SidebarGlyphxClass,
+    factory: i32,
+    type_: u32,
+    id: i32,
+) -> i32 {
     SidebarGlyphxClass::Factory_Link(sb, factory, type_, id) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_abandon_production(sb: *mut SidebarGlyphxClass, type_: u32, factory: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_abandon_production(
+    sb: *mut SidebarGlyphxClass,
+    type_: u32,
+    factory: i32,
+) -> i32 {
     SidebarGlyphxClass::Abandon_Production(sb, type_, factory) as i32
 }
 
@@ -294,12 +334,18 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_decode_pointers(sb: *mut SidebarGlyph
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_save(sb: *mut SidebarGlyphxClass, pipe: *mut Pipe) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_save(
+    sb: *mut SidebarGlyphxClass,
+    pipe: *mut Pipe,
+) -> i32 {
     SidebarGlyphxClass::Save(sb, pipe) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_load(sb: *mut SidebarGlyphxClass, straw: *mut Straw) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_load(
+    sb: *mut SidebarGlyphxClass,
+    straw: *mut Straw,
+) -> i32 {
     SidebarGlyphxClass::Load(sb, straw) as i32
 }
 
@@ -309,7 +355,11 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_player_tag(sb: *const SidebarGlyphxCl
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_snapshot(sb: *const SidebarGlyphxClass, out: *mut i64, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_snapshot(
+    sb: *const SidebarGlyphxClass,
+    out: *mut i64,
+    len: i32,
+) -> i32 {
     let snap = snapshot(&*sb);
     let n = std::cmp::min(snap.len() as i32, len);
     for i in 0..n as usize {
@@ -331,17 +381,31 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_house_free(house: *mut HouseClass) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_house_set_class_house(house: *mut HouseClass, value: i32) {
+pub unsafe extern "C" fn cnc_sidebarglyphx_house_set_class_house(
+    house: *mut HouseClass,
+    value: i32,
+) {
     set_house_class_house(house, value)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_house_set_super(house: *mut HouseClass, idx: i32, present: i32, ready: i32, stage: i32) {
+pub unsafe extern "C" fn cnc_sidebarglyphx_house_set_super(
+    house: *mut HouseClass,
+    idx: i32,
+    present: i32,
+    ready: i32,
+    stage: i32,
+) {
     set_house_super(house, idx as usize, present != 0, ready != 0, stage)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_house_set_fields(house: *mut HouseClass, act_like: i32, bscan: i32, cost_bias: i32) {
+pub unsafe extern "C" fn cnc_sidebarglyphx_house_set_fields(
+    house: *mut HouseClass,
+    act_like: i32,
+    bscan: i32,
+    cost_bias: i32,
+) {
     set_house_fields(house, act_like, bscan != 0, cost_bias)
 }
 
@@ -399,7 +463,13 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_stub_reset() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_stub_set_tech(present: i32, can: i32, remap: i32, cost: i32, cameo: usize) {
+pub unsafe extern "C" fn cnc_sidebarglyphx_stub_set_tech(
+    present: i32,
+    can: i32,
+    remap: i32,
+    cost: i32,
+    cameo: usize,
+) {
     set_tech(present != 0, can != 0, remap, cost, cameo)
 }
 
@@ -424,13 +494,45 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_stub_set_context(sb: *mut SidebarGlyp
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_stub_factory_set(changed: i32, blocked: i32, completed: i32, building: i32, object_rtti: i32, special: i32, stage: i32) {
-    set_stub_factory(changed != 0, blocked != 0, completed != 0, building != 0, object_rtti, special != 0, stage)
+pub unsafe extern "C" fn cnc_sidebarglyphx_stub_factory_set(
+    changed: i32,
+    blocked: i32,
+    completed: i32,
+    building: i32,
+    object_rtti: i32,
+    special: i32,
+    stage: i32,
+) {
+    set_stub_factory(
+        changed != 0,
+        blocked != 0,
+        completed != 0,
+        building != 0,
+        object_rtti,
+        special != 0,
+        stage,
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_stub_factory_pool_set(id: i32, changed: i32, blocked: i32, completed: i32, building: i32, object_rtti: i32, stage: i32) {
-    set_factory_pool(id as usize, changed != 0, blocked != 0, completed != 0, building != 0, object_rtti, stage)
+pub unsafe extern "C" fn cnc_sidebarglyphx_stub_factory_pool_set(
+    id: i32,
+    changed: i32,
+    blocked: i32,
+    completed: i32,
+    building: i32,
+    object_rtti: i32,
+    stage: i32,
+) {
+    set_factory_pool(
+        id as usize,
+        changed != 0,
+        blocked != 0,
+        completed != 0,
+        building != 0,
+        object_rtti,
+        stage,
+    )
 }
 
 #[no_mangle]
@@ -454,17 +556,31 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_init_io(house: *mut HouseClass
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_add(house: *mut HouseClass, type_: u32, id: i32, via: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_add(
+    house: *mut HouseClass,
+    type_: u32,
+    id: i32,
+    via: i32,
+) -> i32 {
     Sidebar_Glyphx_Add_55(type_, id, house, via != 0) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_abandon(house: *mut HouseClass, type_: u32, factory: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_abandon(
+    house: *mut HouseClass,
+    type_: u32,
+    factory: i32,
+) -> i32 {
     Sidebar_Glyphx_Abandon_Production_54(type_, factory, house) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_factory_link(house: *mut HouseClass, factory: i32, type_: u32, id: i32) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_factory_link(
+    house: *mut HouseClass,
+    factory: i32,
+    type_: u32,
+    id: i32,
+) -> i32 {
     Sidebar_Glyphx_Factory_Link_58(factory, type_, id, house) as i32
 }
 
@@ -479,12 +595,18 @@ pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_recalc(house: *mut HouseClass)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_save(pipe: *mut Pipe, sb: *mut SidebarGlyphxClass) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_save(
+    pipe: *mut Pipe,
+    sb: *mut SidebarGlyphxClass,
+) -> i32 {
     Sidebar_Glyphx_Save_59(pipe, sb) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_load(straw: *mut Straw, sb: *mut SidebarGlyphxClass) -> i32 {
+pub unsafe extern "C" fn cnc_sidebarglyphx_glyphx_load(
+    straw: *mut Straw,
+    sb: *mut SidebarGlyphxClass,
+) -> i32 {
     Sidebar_Glyphx_Load_60(straw, sb) as i32
 }
 

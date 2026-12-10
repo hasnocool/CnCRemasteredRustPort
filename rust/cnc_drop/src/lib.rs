@@ -261,8 +261,7 @@ impl DropList {
                 (&mut self.raw.DropButton) as *mut generated::ShapeButtonClass
                     as *mut generated::ControlClass
             } else {
-                (&mut self.raw.List) as *mut generated::ListClass
-                    as *mut generated::ControlClass
+                (&mut self.raw.List) as *mut generated::ListClass as *mut generated::ControlClass
             };
             generated::DropListClass::Peer_To_Peer(&mut self.raw, flags, &mut k, whom);
         }
@@ -628,7 +627,9 @@ pub unsafe extern "C" fn cnc_drop_create(
     up: *const c_void,
     down: *const c_void,
 ) -> *mut DropList {
-    Box::into_raw(DropList::new(id, text, max_len, flags, x, y, w, h, up, down))
+    Box::into_raw(DropList::new(
+        id, text, max_len, flags, x, y, w, h, up, down,
+    ))
 }
 
 /// # Safety

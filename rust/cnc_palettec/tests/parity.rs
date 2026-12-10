@@ -62,12 +62,28 @@ fn rgb_adjust_is_the_shipped_fixed_divide() {
     let _guard = serial();
     reset();
     // Stored space: 0 toward 63 at ratio 128 (half).
-    let mut c = RGBClass { Red: 0, Green: 0, Blue: 0 };
-    let dest = RGBClass { Red: 63, Green: 63, Blue: 63 };
+    let mut c = RGBClass {
+        Red: 0,
+        Green: 0,
+        Blue: 0,
+    };
+    let dest = RGBClass {
+        Red: 63,
+        Green: 63,
+        Blue: 63,
+    };
     rgb_adjust(&mut c, 128, &dest);
-    assert_eq!((31, 31, 31), (c.Red, c.Green, c.Blue), "63*128/256 truncates to 31");
+    assert_eq!(
+        (31, 31, 31),
+        (c.Red, c.Green, c.Blue),
+        "63*128/256 truncates to 31"
+    );
     // The mask: a ratio above 255 wraps (`RGB.CPP:73`).
-    let mut c = RGBClass { Red: 0, Green: 0, Blue: 0 };
+    let mut c = RGBClass {
+        Red: 0,
+        Green: 0,
+        Blue: 0,
+    };
     rgb_adjust(&mut c, 256, &dest);
     assert_eq!((0, 0, 0), (c.Red, c.Green, c.Blue), "256 & 0xFF is 0");
 }
@@ -77,10 +93,22 @@ fn rgb_adjust_is_the_shipped_fixed_divide() {
 fn rgb_difference_is_the_squared_metric() {
     let _guard = serial();
     reset();
-    let a = RGBClass { Red: 10, Green: 0, Blue: 0 };
-    let b = RGBClass { Red: 0, Green: 7, Blue: 3 };
+    let a = RGBClass {
+        Red: 10,
+        Green: 0,
+        Blue: 0,
+    };
+    let b = RGBClass {
+        Red: 0,
+        Green: 7,
+        Blue: 3,
+    };
     assert_eq!(100 + 49 + 9, rgb_difference(&a, &b), "r*r + g*g + b*b");
-    assert_eq!(0, rgb_difference(&a, &a), "a colour differs from itself by 0");
+    assert_eq!(
+        0,
+        rgb_difference(&a, &a),
+        "a colour differs from itself by 0"
+    );
 }
 
 /// `PALETTEC.CPP:128-133`: the constructor fills all `COLOR_COUNT` entries.
@@ -91,11 +119,13 @@ fn palette_new_fills_the_whole_palette() {
     let fill = rgb_new(255, 0, 0);
     let palette = palette_new(&fill);
     assert_eq!(COLOR_COUNT, palette.Palette.len());
-    assert!(palette
-        .Palette
-        .iter()
-        .all(|e| e.Red == 63 && e.Green == 0 && e.Blue == 0),
-        "every entry is the fill colour");
+    assert!(
+        palette
+            .Palette
+            .iter()
+            .all(|e| e.Red == 63 && e.Green == 0 && e.Blue == 0),
+        "every entry is the fill colour"
+    );
 }
 
 /// `PALETTEC.CPP:151-155` and `:174-180`: `==` is the self-check then
@@ -124,7 +154,10 @@ fn palette_index_wraps_modulo_color_count() {
     unsafe {
         (*palette_index_mut(&mut palette, 0)).Red = 42;
         assert_eq!(42, (*palette_index(&palette, 256)).Red);
-        assert_eq!((*palette_index(&palette, 513)).Red, (*palette_index(&palette, 1)).Red);
+        assert_eq!(
+            (*palette_index(&palette, 513)).Red,
+            (*palette_index(&palette, 1)).Red
+        );
     }
 }
 
@@ -135,14 +168,21 @@ fn palette_adjust_fades_toward_black() {
     reset();
     let mut palette = palette_new(&rgb_new(255, 255, 255));
     palette_adjust(&mut palette, 255); // 100% faded
-    // Stored space: 63 + ((0 - 63) * 255) / 256 = 63 - 62 = 1 -- the shipped
-    // truncating divide leaves one step of gun value.
-    assert!(palette.Palette.iter().all(|e| e.Red == 1 && e.Green == 1 && e.Blue == 1),
-            "ratio 255 truncates to one step from black");
+                                       // Stored space: 63 + ((0 - 63) * 255) / 256 = 63 - 62 = 1 -- the shipped
+                                       // truncating divide leaves one step of gun value.
+    assert!(
+        palette
+            .Palette
+            .iter()
+            .all(|e| e.Red == 1 && e.Green == 1 && e.Blue == 1),
+        "ratio 255 truncates to one step from black"
+    );
     let mut palette = palette_new(&rgb_new(255, 255, 255));
     palette_adjust(&mut palette, 0); // no fading at all
-    assert!(palette.Palette.iter().all(|e| e.Red == 63),
-            "ratio 0 leaves the palette alone");
+    assert!(
+        palette.Palette.iter().all(|e| e.Red == 63),
+        "ratio 0 leaves the palette alone"
+    );
 }
 
 /// `PALETTEC.CPP:227-242`: `Adjust(ratio, palette)` fades toward the
@@ -155,8 +195,13 @@ fn palette_adjust_to_fades_toward_destination() {
     let dest = palette_new(&rgb_new(255, 255, 255));
     palette_adjust_to(&mut palette, 128, &dest);
     // In stored space: 0 + (63 - 0) * 128 / 256 = 31.
-    assert!(palette.Palette.iter().all(|e| e.Red == 31 && e.Green == 31 && e.Blue == 31),
-            "halfway in the stored space");
+    assert!(
+        palette
+            .Palette
+            .iter()
+            .all(|e| e.Red == 31 && e.Green == 31 && e.Blue == 31),
+        "halfway in the stored space"
+    );
 }
 
 /// `PALETTEC.CPP:265-272` and `:299-306`: the LUT decides who fades.
@@ -174,8 +219,11 @@ fn partial_adjust_skips_the_entries_the_lut_does_not_name() {
     for (i, entry) in palette.Palette.iter().enumerate() {
         if i == 0 || i == 255 {
             // The shipped truncating divide leaves one step of gun value.
-            assert_eq!((1, 1, 1), (entry.Red, entry.Green, entry.Blue),
-                       "entry {i} faded to one step from black");
+            assert_eq!(
+                (1, 1, 1),
+                (entry.Red, entry.Green, entry.Blue),
+                "entry {i} faded to one step from black"
+            );
         } else {
             assert_eq!(63, entry.Red, "entry {i} kept");
         }
@@ -199,10 +247,16 @@ fn closest_color_is_the_first_strict_improvement() {
         (*palette_index_mut(&mut palette, 100)).Blue = 12;
     }
     let target = rgb_new(48, 48, 48); // stored (12, 12, 12)
-    assert_eq!(7, palette_closest_color(&palette, &target),
-               "the first of two equal distances wins");
-    assert_eq!(0, palette_closest_color(&palette, &rgb_new(0, 0, 0)),
-               "an exact match at entry 0");
+    assert_eq!(
+        7,
+        palette_closest_color(&palette, &target),
+        "the first of two equal distances wins"
+    );
+    assert_eq!(
+        0,
+        palette_closest_color(&palette, &rgb_new(0, 0, 0)),
+        "an exact match at entry 0"
+    );
 }
 
 /// `PALETTEC.CPP:98-99`: the shipped guard -- with `WindowsTimer` null, the
@@ -262,14 +316,20 @@ fn the_hsv_conversion_is_the_shipped_geometry() {
     reset();
     let white = rgb_new(255, 255, 255);
     let hsv = rgb_to_hsv(&white);
-    assert_eq!((0, 0, 252), hsv_components(&hsv),
-               "value 252, saturation 0, hue 0");
+    assert_eq!(
+        (0, 0, 252),
+        hsv_components(&hsv),
+        "value 252, saturation 0, hue 0"
+    );
     let red = rgb_new(255, 0, 0); // stored (63, 0, 0); components (252, 0, 0)
     let hsv = rgb_to_hsv(&red);
     // `RGB.CPP:194-197`: value == red and white == green, so
     // tmp = 5*256 + b1 (b1 = 255), hue = 1535/6 = 255.
-    assert_eq!((255, 255, 252), hsv_components(&hsv),
-               "red: hue 255, saturation 255, value 252");
+    assert_eq!(
+        (255, 255, 252),
+        hsv_components(&hsv),
+        "red: hue 255, saturation 255, value 252"
+    );
 }
 
 /// `PALETTEC.CPP:383-450`: the fade. With the timer installed and the
@@ -288,19 +348,27 @@ fn the_fade_ends_on_the_destination_palette() {
     unsafe {
         palette_set(&dest, 4, Some(tick_callback));
     }
-    assert_eq!(4, SET_CALLS.load(std::sync::atomic::Ordering::SeqCst),
-               "one callback per intermediate, four of them");
+    assert_eq!(
+        4,
+        SET_CALLS.load(std::sync::atomic::Ordering::SeqCst),
+        "one callback per intermediate, four of them"
+    );
     let bytes = current_palette_bytes();
-    assert!(bytes.chunks(3).all(|c| c == [63, 63, 63]),
-            "the final Set_Palette lands the destination exactly");
+    assert!(
+        bytes.chunks(3).all(|c| c == [63, 63, 63]),
+        "the final Set_Palette lands the destination exactly"
+    );
     // `Set(0, cb)`: `timer` reads 0, the loop is skipped, and only the final
     // `Set_Palette` runs (`:388`'s `while (timer)`).
     SET_CALLS.store(0, std::sync::atomic::Ordering::SeqCst);
     unsafe {
         palette_set(&dest, 0, Some(tick_callback));
     }
-    assert_eq!(0, SET_CALLS.load(std::sync::atomic::Ordering::SeqCst),
-               "no intermediate for time 0");
+    assert_eq!(
+        0,
+        SET_CALLS.load(std::sync::atomic::Ordering::SeqCst),
+        "no intermediate for time 0"
+    );
 }
 
 /// `PALETTEC.CPP:383-450`, traced step by step: the intermediates are
@@ -325,15 +393,23 @@ fn the_fade_intermediates_are_the_shipped_ramp() {
         palette_set(&dest, 2, Some(tick_callback));
     }
     let bytes = current_palette_bytes();
-    assert_eq!([40, 20, 10], bytes[0..3], "the final copy is the destination");
+    assert_eq!(
+        [40, 20, 10],
+        bytes[0..3],
+        "the final copy is the destination"
+    );
     // The intermediate at adjust 128 would have been (20, 10, 5);
     // re-deriving it through the shipped arithmetic pins the ramp:
     let mut mid = original;
     palette_adjust_to(&mut mid, 128, &dest);
-    assert_eq!([20, 10, 5], {
-        let e = &mid.Palette[0];
-        [e.Red, e.Green, e.Blue]
-    }, "the shipped ((time - timer) * 256) / time ramp");
+    assert_eq!(
+        [20, 10, 5],
+        {
+            let e = &mid.Palette[0];
+            [e.Red, e.Green, e.Blue]
+        },
+        "the shipped ((time - timer) * 256) / time ramp"
+    );
 }
 
 /// The record: the harness compares the palette bytes, `BlackColor` and the
@@ -343,8 +419,10 @@ fn the_record_snapshots_the_unit() {
     let _guard = serial();
     reset();
     let rec = record();
-    assert_eq!([0u8; CURRENT_PALETTE_BYTES], rec.current_palette,
-               "the palette starts zeroed");
+    assert_eq!(
+        [0u8; CURRENT_PALETTE_BYTES], rec.current_palette,
+        "the palette starts zeroed"
+    );
     assert_eq!(false, rec.timer_installed, "WindowsTimer starts null");
     assert_eq!(0, rec.sys_ticks);
 
@@ -354,5 +432,9 @@ fn the_record_snapshots_the_unit() {
     }
     set_palette(&palette);
     let rec = record();
-    assert_eq!(9, rec.current_palette[1 * 3 + 1], "the record sees the copy");
+    assert_eq!(
+        9,
+        rec.current_palette[1 * 3 + 1],
+        "the record sees the copy"
+    );
 }

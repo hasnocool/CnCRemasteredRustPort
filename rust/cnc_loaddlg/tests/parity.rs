@@ -20,18 +20,18 @@
 // `TXT_MUSTENTER_DESCRIPTION` 182.
 
 use cnc_loaddlg::{
-    cnc_loaddlg_process, cnc_loaddlg_push_input, cnc_loaddlg_push_message,
-    cnc_loaddlg_record, cnc_loaddlg_record_reset, cnc_loaddlg_savegame_name, savegame_name,
     anon_28_BUTTON_CANCEL, anon_28_BUTTON_DELETE, anon_28_BUTTON_EDIT, anon_28_BUTTON_LIST,
-    anon_28_BUTTON_LOAD, anon_28_BUTTON_SAVE, CNC_LoadDlg_Record,
+    anon_28_BUTTON_LOAD, anon_28_BUTTON_SAVE, cnc_loaddlg_process, cnc_loaddlg_push_input,
+    cnc_loaddlg_push_message, cnc_loaddlg_record, cnc_loaddlg_record_reset,
+    cnc_loaddlg_savegame_name, savegame_name, CNC_LoadDlg_Record,
     LoadOptionsClass_OperationModeEnum_LOAD, LoadOptionsClass_OperationModeEnum_SAVE,
-    LoadOptionsClass_OperationModeEnum_WWDELETE, CC_GREEN, DESCRIP_MAX, GAME_NORMAL,
-    GAME_SKIRMISH, KEYBOARD, KN_BUTTON, KN_ESC, KN_NONE, KN_RETURN, LEFTRELEASE, LEFTPRESS,
-    RESFACTOR, SAVE_GAME_DISK_SPACE, TICKS_PER_SECOND, TPF_6PT_GRAD, TPF_BUTTON, TPF_CENTER,
-    TPF_NOSHADOW, TPF_TEXT, TPF_USE_GRAD_PAL, TXT_CANCEL, TXT_DELETE_BUTTON,
-    TXT_DELETE_FILE_QUERY, TXT_DELETE_MISSION, TXT_ERROR_LOADING_GAME, TXT_ERROR_SAVING_GAME,
-    TXT_GAME_WAS_SAVED, TXT_LOAD_BUTTON, TXT_LOAD_MISSION, TXT_LOADING, TXT_MISSION_DESCRIPTION,
-    TXT_MUSTENTER_DESCRIPTION, TXT_NO, TXT_NO_SAVES, TXT_NONE, TXT_OBSOLETE_SAVEGAME,
+    LoadOptionsClass_OperationModeEnum_WWDELETE, CC_GREEN, DESCRIP_MAX, GAME_NORMAL, GAME_SKIRMISH,
+    KEYBOARD, KN_BUTTON, KN_ESC, KN_NONE, KN_RETURN, LEFTPRESS, LEFTRELEASE, RESFACTOR,
+    SAVE_GAME_DISK_SPACE, TICKS_PER_SECOND, TPF_6PT_GRAD, TPF_BUTTON, TPF_CENTER, TPF_NOSHADOW,
+    TPF_TEXT, TPF_USE_GRAD_PAL, TXT_CANCEL, TXT_DELETE_BUTTON, TXT_DELETE_FILE_QUERY,
+    TXT_DELETE_MISSION, TXT_ERROR_LOADING_GAME, TXT_ERROR_SAVING_GAME, TXT_GAME_WAS_SAVED,
+    TXT_LOADING, TXT_LOAD_BUTTON, TXT_LOAD_MISSION, TXT_MISSION_DESCRIPTION,
+    TXT_MUSTENTER_DESCRIPTION, TXT_NO, TXT_NONE, TXT_NO_SAVES, TXT_OBSOLETE_SAVEGAME,
     TXT_SAVE_BUTTON, TXT_SAVE_MISSION, TXT_SPACE_CANT_SAVE, TXT_YES,
 };
 use std::ffi::c_char;
@@ -114,7 +114,10 @@ fn the_shipped_constants_are_the_headers() {
     );
     assert_eq!(TPF_BUTTON, TPF_CENTER | TPF_6PT_GRAD | TPF_NOSHADOW);
     assert_eq!(TPF_TEXT, TPF_6PT_GRAD | TPF_NOSHADOW);
-    assert_eq!((KN_NONE, KN_RETURN, KN_ESC, KN_BUTTON), (0, 0x100D, 0x101B, 0x8000));
+    assert_eq!(
+        (KN_NONE, KN_RETURN, KN_ESC, KN_BUTTON),
+        (0, 0x100D, 0x101B, 0x8000)
+    );
     assert_eq!((LEFTPRESS, LEFTRELEASE, KEYBOARD), (1, 4, 256));
     assert_eq!((GAME_NORMAL, GAME_SKIRMISH), (0, 5));
     assert_eq!(CC_GREEN, 3);
@@ -146,12 +149,22 @@ fn the_save_dialog_uses_the_shipped_geometry() {
 
     assert_eq!(record.DialogBoxCalls, 1);
     assert_eq!(
-        (record.DialogX, record.DialogY, record.DialogW, record.DialogH),
+        (
+            record.DialogX,
+            record.DialogY,
+            record.DialogW,
+            record.DialogH
+        ),
         (70, 44, 500, 312)
     );
     assert_eq!(record.CaptionCalls, 1);
     assert_eq!(
-        (record.CaptionID, record.CaptionX, record.CaptionY, record.CaptionW),
+        (
+            record.CaptionID,
+            record.CaptionX,
+            record.CaptionY,
+            record.CaptionW
+        ),
         (TXT_SAVE_MISSION, 70, 44, 500)
     );
     assert_eq!(record.FancyCalls, 1);
@@ -318,15 +331,8 @@ fn the_save_button_needs_a_description_too() {
 
 #[test]
 fn list_and_unknown_keys_continue() {
-    for key in [
-        anon_28_BUTTON_LIST as i32 | KN_BUTTON,
-        0x1234,
-    ] {
-        let (result, record) = run(
-            LoadOptionsClass_OperationModeEnum_SAVE,
-            &[key, KN_ESC],
-            &[],
-        );
+    for key in [anon_28_BUTTON_LIST as i32 | KN_BUTTON, 0x1234] {
+        let (result, record) = run(LoadOptionsClass_OperationModeEnum_SAVE, &[key, KN_ESC], &[]);
         assert_eq!(result, 0);
         assert_eq!(record.InputCalls, 2);
         assert_eq!(record.InputKeys[0], key);

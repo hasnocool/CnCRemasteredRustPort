@@ -55,7 +55,6 @@ pub fn destroy() {
     unsafe { Global_COM_Initializer_4_get_mut().destroy() }
 }
 
-
 // ---------------------------------------------------------------------------
 // C ABI for the differential harness.
 //

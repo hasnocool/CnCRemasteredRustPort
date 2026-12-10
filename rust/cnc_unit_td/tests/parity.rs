@@ -25,8 +25,26 @@ fn suite_body() {
     unsafe {
         // Recoil_Adjust / Turret_Adjust pinned table entries.
         let dirs = [0, 32, 64, 96, 128, 160, 192, 224];
-        let recoil = [(10, 21), (9, 21), (9, 20), (9, 19), (10, 19), (11, 19), (11, 20), (11, 21)];
-        let turret = [(-4, 9), (-8, 7), (-10, 4), (-8, 2), (-5, 2), (-2, 2), (1, 4), (-3, 7)];
+        let recoil = [
+            (10, 21),
+            (9, 21),
+            (9, 20),
+            (9, 19),
+            (10, 19),
+            (11, 19),
+            (11, 20),
+            (11, 21),
+        ];
+        let turret = [
+            (-4, 9),
+            (-8, 7),
+            (-10, 4),
+            (-8, 2),
+            (-5, 2),
+            (-2, 2),
+            (1, 4),
+            (-3, 7),
+        ];
         for i in 0..8 {
             let (mut x, mut y) = (10, 20);
             cnc_unit_td_recoil_adjust(dirs[i], &mut x, &mut y);
@@ -60,11 +78,17 @@ fn suite_body() {
         assert_eq!(cnc_unit_td_as_target(unit), target_before);
 
         cnc_unit_td_set_coord(unit, 0x1234_5678);
-        assert_eq!(cnc_unit_td_sort_y(unit), 0x1234_5678u32.wrapping_add(0x0080_0000));
+        assert_eq!(
+            cnc_unit_td_sort_y(unit),
+            0x1234_5678u32.wrapping_add(0x0080_0000)
+        );
         assert_eq!(cnc_unit_td_target_coord(unit), 0x1234_5678);
         cnc_unit_td_set_unittype_type(tidx, 13); // UNIT_HOVER
         cnc_unit_td_set_is_tethered(unit, 1);
-        assert_eq!(cnc_unit_td_sort_y(unit), 0x1234_5678u32.wrapping_add(0xFF80_0000));
+        assert_eq!(
+            cnc_unit_td_sort_y(unit),
+            0x1234_5678u32.wrapping_add(0xFF80_0000)
+        );
         cnc_unit_td_set_is_tethered(unit, 0);
         cnc_unit_td_set_unittype_type(tidx, 2);
 

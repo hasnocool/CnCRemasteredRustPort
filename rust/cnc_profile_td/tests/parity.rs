@@ -173,7 +173,9 @@ fn an_existing_entry_is_replaced_in_place() {
     assert_eq!(c_prefix(&p), b"[Sound]\r\nCard=7\r\n\0");
 
     let mut p = room(SMALL);
-    assert!(write_private_profile_string(c"Sound", c"Card", c"SB16", &mut p));
+    assert!(write_private_profile_string(
+        c"Sound", c"Card", c"SB16", &mut p
+    ));
     assert_eq!(c_prefix(&p), b"[Sound]\r\nCard=SB16\r\n\0");
 }
 
@@ -182,7 +184,9 @@ fn an_existing_entry_is_replaced_in_place() {
 #[test]
 fn a_new_section_is_appended_with_a_blank_line_and_the_entry_follows() {
     let mut p = room(SMALL);
-    assert!(write_private_profile_string(c"Fresh", c"Value", c"x", &mut p));
+    assert!(write_private_profile_string(
+        c"Fresh", c"Value", c"x", &mut p
+    ));
     assert_eq!(
         c_prefix(&p),
         b"[Sound]\r\nCard=0x220\r\n\r\n[Fresh]\r\nValue=x\r\n\0"

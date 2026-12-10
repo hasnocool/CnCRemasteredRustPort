@@ -66,8 +66,7 @@ mod cpuid_impl {
     /// CPUID.ASM's 19-byte `VendorID`, initialised to `"Not available"` plus
     /// six NUL bytes. The exported symbol is exactly `VendorID`.
     #[no_mangle]
-    pub static mut VendorID: [u8; 19] =
-        *b"Not available\0\0\0\0\0\0";
+    pub static mut VendorID: [u8; 19] = *b"Not available\0\0\0\0\0\0";
 
     #[no_mangle]
     pub unsafe extern "C" fn Detect_MMX_Availability() -> i32 {

@@ -31,15 +31,15 @@ pub use generated::*;
 
 use std::ffi::{c_char, c_void};
 
-pub use generated::GameEnum_GAME_NORMAL as GAME_NORMAL;
-pub use generated::GameEnum_GAME_MODEM as GAME_MODEM;
-pub use generated::GameEnum_GAME_NULL_MODEM as GAME_NULL_MODEM;
-pub use generated::GameEnum_GAME_IPX as GAME_IPX;
+pub use generated::GameEnum_GAME_GLYPHX_MULTIPLAYER as GAME_GLYPHX_MULTIPLAYER;
 pub use generated::GameEnum_GAME_INTERNET as GAME_INTERNET;
+pub use generated::GameEnum_GAME_IPX as GAME_IPX;
+pub use generated::GameEnum_GAME_MODEM as GAME_MODEM;
+pub use generated::GameEnum_GAME_MPATH as GAME_MPATH;
+pub use generated::GameEnum_GAME_NORMAL as GAME_NORMAL;
+pub use generated::GameEnum_GAME_NULL_MODEM as GAME_NULL_MODEM;
 pub use generated::GameEnum_GAME_SKIRMISH as GAME_SKIRMISH;
 pub use generated::GameEnum_GAME_TEN as GAME_TEN;
-pub use generated::GameEnum_GAME_MPATH as GAME_MPATH;
-pub use generated::GameEnum_GAME_GLYPHX_MULTIPLAYER as GAME_GLYPHX_MULTIPLAYER;
 
 /// `KN_*` codes (`KEY.H`): `VK_*` values and `WWKEY_BTN_BIT`.
 pub const KN_ESC: i32 = 0x1B;
@@ -154,21 +154,53 @@ pub fn snapshot_values() -> Vec<i64> {
     unsafe {
         let r = &*StubRecord_1_get();
         let ints = [
-            r.SetLogicPageCalls, r.HideMouseCalls, r.ShowMouseCalls,
-            r.CallBackCalls, r.MainLoopCalls, r.LoadTitleCalls,
-            r.DialogBoxCalls, r.DrawCaptionCalls, r.FancyTextIntCalls,
-            r.FancyTextStrCalls, r.TextStringCalls, r.SerialDialogCalls,
-            r.TurnOnCalls, r.TurnOffCalls, r.AddTailCalls,
-            r.FlagListRedrawCalls, r.FlagRedrawCalls, r.DrawMeCalls,
-            r.InputCalls, r.KeyboardClearCalls, r.PaletteSetCalls,
-            r.ButtonCtorCalls, r.LastDialogX, r.LastDialogY, r.LastDialogW,
-            r.LastDialogH, r.LastCaptionText, r.LastCaptionX,
-            r.LastCaptionY, r.LastCaptionW, r.LastFancyTextId,
-            r.LastFancyX, r.LastFancyY, r.LastFancyFlags, r.LastTurnOnId,
-            r.LastTurnOffId, r.LastDrawMeId, r.LastDrawMeForced,
-            r.LastButtonId, r.LastButtonText, r.LastButtonX, r.LastButtonY,
-            r.LastButtonW, r.LastButtonH, r.LastAddTailThisId,
-            r.LastAddTailObjectId, r.LastTextStringId,
+            r.SetLogicPageCalls,
+            r.HideMouseCalls,
+            r.ShowMouseCalls,
+            r.CallBackCalls,
+            r.MainLoopCalls,
+            r.LoadTitleCalls,
+            r.DialogBoxCalls,
+            r.DrawCaptionCalls,
+            r.FancyTextIntCalls,
+            r.FancyTextStrCalls,
+            r.TextStringCalls,
+            r.SerialDialogCalls,
+            r.TurnOnCalls,
+            r.TurnOffCalls,
+            r.AddTailCalls,
+            r.FlagListRedrawCalls,
+            r.FlagRedrawCalls,
+            r.DrawMeCalls,
+            r.InputCalls,
+            r.KeyboardClearCalls,
+            r.PaletteSetCalls,
+            r.ButtonCtorCalls,
+            r.LastDialogX,
+            r.LastDialogY,
+            r.LastDialogW,
+            r.LastDialogH,
+            r.LastCaptionText,
+            r.LastCaptionX,
+            r.LastCaptionY,
+            r.LastCaptionW,
+            r.LastFancyTextId,
+            r.LastFancyX,
+            r.LastFancyY,
+            r.LastFancyFlags,
+            r.LastTurnOnId,
+            r.LastTurnOffId,
+            r.LastDrawMeId,
+            r.LastDrawMeForced,
+            r.LastButtonId,
+            r.LastButtonText,
+            r.LastButtonX,
+            r.LastButtonY,
+            r.LastButtonW,
+            r.LastButtonH,
+            r.LastAddTailThisId,
+            r.LastAddTailObjectId,
+            r.LastTextStringId,
         ];
         for x in ints {
             v.push(x as i64);
@@ -191,7 +223,11 @@ pub fn snapshot_values() -> Vec<i64> {
         v.push((*VisiblePage_2_get()).BlitCalls as i64);
         v.push((*SeenBuff_3_get()).BlitCalls as i64);
         let keyboard = *Keyboard_6_get();
-        v.push(if keyboard.is_null() { -1 } else { (*keyboard).ClearCalls as i64 });
+        v.push(if keyboard.is_null() {
+            -1
+        } else {
+            (*keyboard).ClearCalls as i64
+        });
     }
     v
 }

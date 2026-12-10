@@ -25,17 +25,36 @@ fn the_type_layouts_are_the_shipped_ones() {
 fn the_twenty_house_objects_carry_the_shipped_fields() {
     // HDATA.CPP:48-240, in HOUSE_SPAIN..MULTI8 order.
     ensure_init();
-    let names = ["Spain", "Greece", "USSR", "England", "Ukraine", "Germany",
-                 "France", "Turkey", "GoodGuy", "BadGuy", "Neutral", "Special",
-                 "Multi1", "Multi2", "Multi3", "Multi4", "Multi5", "Multi6",
-                 "Multi7", "Multi8"];
-    let full = [371, 374, 372, 369, 373, 370, 375, 376, 458, 459, 21, 22,
-                21, 21, 21, 21, 21, 21, 21, 21];
-    let suffixes = [&b"SPN"[..], &b"GRE"[..], &b"RED"[..], &b"ENG"[..],
-                    &b"UKA"[..], &b"GER"[..], &b"FRA"[..], &b"TRK"[..],
-                    &b"GDI"[..], &b"NOD"[..], &b"CIV"[..], &b"JP"[..],
-                    &b"MP1"[..], &b"MP2"[..], &b"MP3"[..], &b"MP4"[..],
-                    &b"MP5"[..], &b"MP6"[..], &b"MP7"[..], &b"MP8"[..]];
+    let names = [
+        "Spain", "Greece", "USSR", "England", "Ukraine", "Germany", "France", "Turkey", "GoodGuy",
+        "BadGuy", "Neutral", "Special", "Multi1", "Multi2", "Multi3", "Multi4", "Multi5", "Multi6",
+        "Multi7", "Multi8",
+    ];
+    let full = [
+        371, 374, 372, 369, 373, 370, 375, 376, 458, 459, 21, 22, 21, 21, 21, 21, 21, 21, 21, 21,
+    ];
+    let suffixes = [
+        &b"SPN"[..],
+        &b"GRE"[..],
+        &b"RED"[..],
+        &b"ENG"[..],
+        &b"UKA"[..],
+        &b"GER"[..],
+        &b"FRA"[..],
+        &b"TRK"[..],
+        &b"GDI"[..],
+        &b"NOD"[..],
+        &b"CIV"[..],
+        &b"JP"[..],
+        &b"MP1"[..],
+        &b"MP2"[..],
+        &b"MP3"[..],
+        &b"MP4"[..],
+        &b"MP5"[..],
+        &b"MP6"[..],
+        &b"MP7"[..],
+        &b"MP8"[..],
+    ];
     let colors = [0, 1, 2, 3, 4, 6, 5, 7, 1, 2, 0, 0, 0, 1, 2, 3, 4, 6, 5, 7];
     let prefixes = b"SGUEKGFTGBCJMMMMMMMM";
     for (i, name) in names.iter().enumerate() {
@@ -89,7 +108,10 @@ fn read_ini_replaces_all_seven_biases_when_present() {
     ini_put(&mut ini, c(b"GoodGuy\0"), c(b"BuildTime\0"), 0x00004000);
     let (present, values) = read_ini(8, &mut ini);
     assert!(present);
-    assert_eq!(values, [0x18000, 0x20000, 0x8000, 0x10000, 0xC000, 0x14000, 0x4000]);
+    assert_eq!(
+        values,
+        [0x18000, 0x20000, 0x8000, 0x10000, 0xC000, 0x14000, 0x4000]
+    );
 
     // An absent section keeps every default and answers false.
     let mut none = new_ini();

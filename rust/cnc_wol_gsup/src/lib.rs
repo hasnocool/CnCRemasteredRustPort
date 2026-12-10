@@ -90,8 +90,6 @@ pub unsafe extern "C" fn cnc_wol_gsup_special_aftermath(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wol_gsup_scenario_index(
-    filename: *const std::ffi::c_char,
-) -> i32 {
+pub unsafe extern "C" fn cnc_wol_gsup_scenario_index(filename: *const std::ffi::c_char) -> i32 {
     generated::ScenarioIndex_From_Filename_1(filename)
 }

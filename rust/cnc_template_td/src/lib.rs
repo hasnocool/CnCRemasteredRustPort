@@ -10,7 +10,12 @@
 //! `MARK_UP`/`MARK_DOWN` 0/1, `TEMPLATE_CLEAR1` 0, `TEMPLATE_NONE` 255,
 //! `KIND_TEMPLATE` 7, and the map is 128 by 128 cells.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -217,7 +222,9 @@ pub unsafe extern "C" fn cnc_template_type_land(slot: i32) -> i32 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_template_type_name(slot: i32) -> *const c_char {
-    generated::template_types_mut()[slot as usize].IniName.as_ptr()
+    generated::template_types_mut()[slot as usize]
+        .IniName
+        .as_ptr()
 }
 
 #[no_mangle]
@@ -289,10 +296,7 @@ pub unsafe extern "C" fn cnc_template_shape_buffer_size() -> i64 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_template_cell_snapshot(
-    index: i32,
-    out: *mut CellSnapshot,
-) -> i32 {
+pub unsafe extern "C" fn cnc_template_cell_snapshot(index: i32, out: *mut CellSnapshot) -> i32 {
     let cell = &map_mut().Array[index as usize];
     *out = CellSnapshot {
         TType: cell.TType,
@@ -345,11 +349,31 @@ pub fn world_reset(game_active: bool, scenario_init: i32) {
     unsafe { cnc_template_world_reset(game_active as i32, scenario_init) }
 }
 
-pub fn cell_set(index: i32, ttype: u8, ticon: u8, overlay: i8, overlay_data: u8,
-                smudge: i8, smudge_data: u8, land: u8, redraw: i32, recalc: i32) {
+pub fn cell_set(
+    index: i32,
+    ttype: u8,
+    ticon: u8,
+    overlay: i8,
+    overlay_data: u8,
+    smudge: i8,
+    smudge_data: u8,
+    land: u8,
+    redraw: i32,
+    recalc: i32,
+) {
     unsafe {
-        cnc_template_cell_set(index, ttype, ticon, overlay, overlay_data,
-                              smudge, smudge_data, land, redraw, recalc)
+        cnc_template_cell_set(
+            index,
+            ttype,
+            ticon,
+            overlay,
+            overlay_data,
+            smudge,
+            smudge_data,
+            land,
+            redraw,
+            recalc,
+        )
     }
 }
 
@@ -359,8 +383,7 @@ pub fn cell_snapshot(index: i32) -> CellSnapshot {
     snapshot
 }
 
-pub fn type_set(slot: i32, width: i32, height: i32, land: u8,
-                name: &std::ffi::CStr) {
+pub fn type_set(slot: i32, width: i32, height: i32, land: u8, name: &std::ffi::CStr) {
     unsafe { cnc_template_type_set(slot, width, height, land, name.as_ptr()) }
 }
 

@@ -175,7 +175,14 @@ impl ProgressBar {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe {
             generated::ProgressBarClass::construct(
-                &mut raw, x, y, width, height, forecolor, backcolor, bordercolor,
+                &mut raw,
+                x,
+                y,
+                width,
+                height,
+                forecolor,
+                backcolor,
+                bordercolor,
             )
         };
         Self { raw }
@@ -262,7 +269,13 @@ pub extern "C" fn cnc_bar_create(
     bordercolor: i32,
 ) -> *mut ProgressBar {
     Box::into_raw(Box::new(ProgressBar::new(
-        x, y, width, height, forecolor, backcolor, bordercolor,
+        x,
+        y,
+        width,
+        height,
+        forecolor,
+        backcolor,
+        bordercolor,
     )))
 }
 

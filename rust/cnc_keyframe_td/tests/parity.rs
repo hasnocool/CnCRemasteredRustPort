@@ -11,18 +11,32 @@
 //! `Get_Build_Frame_*` readers answer the header field or `0` for a null
 //! pointer (`KEYFRAME.CPP:559-608`).
 use cnc_keyframe_td::{
-    BigShapeBufferLength_3_get, KeyFrameHeaderType, TheaterShapeBufferLength_4_get,
-    UseBigShapeBuffer_5_get, build_frame, build_frame_count, build_frame_height,
-    build_frame_palette, build_frame_width, build_frame_x, build_frame_y,
-    check_use_compressed_shapes, disable_uncompressed_shapes,
-    enable_uncompressed_shapes, last_frame_length,
+    build_frame, build_frame_count, build_frame_height, build_frame_palette, build_frame_width,
+    build_frame_x, build_frame_y, check_use_compressed_shapes, disable_uncompressed_shapes,
+    enable_uncompressed_shapes, last_frame_length, BigShapeBufferLength_3_get, KeyFrameHeaderType,
+    TheaterShapeBufferLength_4_get, UseBigShapeBuffer_5_get,
 };
 
 /// Construct a header with the shipped field order; `x`, `y`, `width`,
 /// `height` are the values the readers must hand back.
-fn header(frames: u16, x: u16, y: u16, width: u16, height: u16,
-          largest: u16, flags: i16) -> KeyFrameHeaderType {
-    KeyFrameHeaderType { frames, x, y, width, height, largest_frame_size: largest, flags }
+fn header(
+    frames: u16,
+    x: u16,
+    y: u16,
+    width: u16,
+    height: u16,
+    largest: u16,
+    flags: i16,
+) -> KeyFrameHeaderType {
+    KeyFrameHeaderType {
+        frames,
+        x,
+        y,
+        width,
+        height,
+        largest_frame_size: largest,
+        flags,
+    }
 }
 
 /// The Tiberian Dawn constants are the whole point of this twin: Red Alert's
@@ -40,7 +54,7 @@ fn the_buffer_constants_are_the_tiberian_dawn_values() {
 #[test]
 fn the_frame_count_reader_returns_the_header_field() {
     let h = header(5, 1, 2, 320, 200, 64000, 0);
-    assert_eq!(build_frame_count(&h as *const _ as *const _, ), 5);
+    assert_eq!(build_frame_count(&h as *const _ as *const _,), 5);
     assert_eq!(build_frame_count(std::ptr::null()), 0);
 }
 
@@ -66,9 +80,14 @@ fn the_geometry_readers_return_the_header_fields() {
 fn the_palette_reader_only_fires_on_the_flag_bit() {
     let h = header(1, 0, 0, 1, 1, 1, 0);
     let mut palette = [0u8; 768];
-    assert!(!build_frame_palette(std::ptr::null(), palette.as_mut_ptr() as *mut _));
-    assert!(!build_frame_palette(&h as *const _ as *const _,
-                                 palette.as_mut_ptr() as *mut _));
+    assert!(!build_frame_palette(
+        std::ptr::null(),
+        palette.as_mut_ptr() as *mut _
+    ));
+    assert!(!build_frame_palette(
+        &h as *const _ as *const _,
+        palette.as_mut_ptr() as *mut _
+    ));
 }
 
 /// `Build_Frame` refuses a null data or destination pointer before touching
@@ -77,8 +96,14 @@ fn the_palette_reader_only_fires_on_the_flag_bit() {
 fn build_frame_rejects_null_pointers() {
     let h = header(1, 0, 0, 1, 1, 1, 0);
     let mut out = [0u8; 16];
-    assert_eq!(build_frame(std::ptr::null(), 0, out.as_mut_ptr() as *mut _), 0);
-    assert_eq!(build_frame(&h as *const _ as *const _, 0, std::ptr::null_mut()), 0);
+    assert_eq!(
+        build_frame(std::ptr::null(), 0, out.as_mut_ptr() as *mut _),
+        0
+    );
+    assert_eq!(
+        build_frame(&h as *const _ as *const _, 0, std::ptr::null_mut()),
+        0
+    );
     assert_eq!(last_frame_length(), 0);
 }
 
@@ -88,8 +113,10 @@ fn build_frame_rejects_null_pointers() {
 fn build_frame_rejects_an_out_of_range_frame() {
     let h = header(1, 0, 0, 1, 1, 1, 0);
     let mut out = [0u8; 16];
-    assert_eq!(build_frame(&h as *const _ as *const _, 1,
-                           out.as_mut_ptr() as *mut _), 0);
+    assert_eq!(
+        build_frame(&h as *const _ as *const _, 1, out.as_mut_ptr() as *mut _),
+        0
+    );
 }
 
 /// `Disable_Uncompressed_Shapes` turns the cache off and

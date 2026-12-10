@@ -23,7 +23,14 @@ unsafe fn set_ground(index: usize, color: i32, build: bool) {
     ground.Entries[index].Build = build;
 }
 
-unsafe fn set_overlay(index: usize, is_wall: u32, is_crate: u32, land: LandType, levels: i32, points: i32) {
+unsafe fn set_overlay(
+    index: usize,
+    is_wall: u32,
+    is_crate: u32,
+    land: LandType,
+    levels: i32,
+    points: i32,
+) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut OverlayTypes_113);
     types[index].IsWall = is_wall;
     types[index].IsCrate = is_crate;
@@ -99,8 +106,14 @@ fn map_number_coord_clear_icon() {
         let c65 = map_cell(65);
         assert_eq!(CellClass::Clear_Icon(c65), 5);
         // Adjacent_Cell: E is +1, NONE is self, COUNT is null.
-        assert_eq!(CellClass::Adjacent_Cell_12(c100, FacingType_FACING_E), map_cell(101));
-        assert_eq!(CellClass::Adjacent_Cell_12(c100, FacingType_FACING_NONE), c100);
+        assert_eq!(
+            CellClass::Adjacent_Cell_12(c100, FacingType_FACING_E),
+            map_cell(101)
+        );
+        assert_eq!(
+            CellClass::Adjacent_Cell_12(c100, FacingType_FACING_NONE),
+            c100
+        );
         assert!(CellClass::Adjacent_Cell_12(c100, FacingType_FACING_COUNT).is_null());
         assert_eq!(CellClass::As_Target(c100), ((1u16) << 12) | 100);
     }
@@ -118,7 +131,10 @@ fn spot_math() {
         let cell = map_cell(200);
         reset_cell(cell);
         assert!(CellClass::Is_Spot_Free(cell, 0));
-        assert_eq!(CellClass::Closest_Free_Spot(cell, center, false), 0x00800080);
+        assert_eq!(
+            CellClass::Closest_Free_Spot(cell, center, false),
+            0x00800080
+        );
         // Vehicle bit blocks every spot unless `any` is set.
         (*cell).Flag.Composite = 0x20;
         assert!(!CellClass::Is_Spot_Free(cell, 5));
@@ -355,7 +371,8 @@ fn flags_and_masks() {
             let types = std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107);
             types[2].House = 2;
         }
-        (*player).Class = &((*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107))[2]) as *const HouseTypeClass;
+        (*player).Class = &((*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107))[2])
+            as *const HouseTypeClass;
         (*player).IsHuman = 1;
         *std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_62) = GameEnum_GAME_NORMAL;
         CellClass::Set_Mapped_57(cell, player, true);
@@ -460,8 +477,8 @@ fn goodie_checks() {
             let types = std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107);
             types[0].House = HousesType_HOUSE_GOOD;
         }
-        (*(*foot).House).Class =
-            &((*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107))[0]) as *const HouseTypeClass;
+        (*(*foot).House).Class = &((*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107))
+            [0]) as *const HouseTypeClass;
         // No crate: the foot walks on.
         assert!(CellClass::Goodie_Check(cell, foot, false));
         // Steel crate, steel check, bad house: destroyed, nuke piece.

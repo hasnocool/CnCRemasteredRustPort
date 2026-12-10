@@ -15,9 +15,9 @@
 
 use cnc_dialog::{
     cnc_clip_text_print, cnc_dialog_box, cnc_dialog_record, cnc_dialog_reset,
-    cnc_dialog_set_font_metrics, cnc_dialog_set_logic_page, cnc_dialog_set_window, cnc_draw_box, cnc_draw_caption_int,
-    cnc_fancy_text_str_int, cnc_font_palette, cnc_format_window_string, cnc_plain_text_int,
-    cnc_simple_text_print, cnc_window_box, DialogRecord, TextCall,
+    cnc_dialog_set_font_metrics, cnc_dialog_set_logic_page, cnc_dialog_set_window, cnc_draw_box,
+    cnc_draw_caption_int, cnc_fancy_text_str_int, cnc_font_palette, cnc_format_window_string,
+    cnc_plain_text_int, cnc_simple_text_print, cnc_window_box, DialogRecord, TextCall,
 };
 use std::ffi::{c_char, CStr, CString};
 
@@ -67,7 +67,10 @@ fn draw_box_down_is_the_shipped_background_lines_and_corners() {
 
     assert_eq!(record.DrawLineCalls, 4);
     let bottom = record.DrawLine[0];
-    assert_eq!((bottom.x1, bottom.y1, bottom.x2, bottom.y2), (10, 69, 109, 69));
+    assert_eq!(
+        (bottom.x1, bottom.y1, bottom.x2, bottom.y2),
+        (10, 69, 109, 69)
+    );
     let right = record.DrawLine[1];
     assert_eq!((right.x1, right.y1, right.x2, right.y2), (109, 20, 109, 69));
     let top = record.DrawLine[2];
@@ -113,7 +116,9 @@ fn dialog_box_sets_the_partial_window_and_draws_the_seven_shapes() {
     assert_eq!(record.LogicPageCalls, 2);
     assert_eq!(record.RetrieveCalls, 7);
     assert_eq!(
-        CStr::from_bytes_until_nul(&record.RetrieveName).unwrap().to_bytes(),
+        CStr::from_bytes_until_nul(&record.RetrieveName)
+            .unwrap()
+            .to_bytes(),
         b"DD-CRNR.SHP"
     );
     assert_eq!(record.ShapeCalls, 4 + 2 * 17 + 2 + 2 + 2 + 2 + 4);
@@ -150,17 +155,7 @@ fn fancy_text_print_formats_through_vsprintf() {
     let _serial = serial();
     reset();
     let value = 42i64;
-    unsafe {
-        cnc_fancy_text_str_int(
-            c"n=%d".as_ptr(),
-            0,
-            0,
-            std::ptr::null_mut(),
-            0,
-            0,
-            value,
-        )
-    };
+    unsafe { cnc_fancy_text_str_int(c"n=%d".as_ptr(), 0, 0, std::ptr::null_mut(), 0, 0, value) };
     let record = record();
     assert_eq!(record.PrintCalls, 1);
     assert_eq!(text(&record, 0), "n=42");
@@ -183,7 +178,16 @@ fn clip_text_print_splits_at_tabs() {
     let tabs = [0i32, 50];
     let source = CString::new("AA\tBB").unwrap();
     unsafe {
-        cnc_clip_text_print(source.as_ptr(), 0, 0, std::ptr::null_mut(), 0, 0, 200, tabs.as_ptr())
+        cnc_clip_text_print(
+            source.as_ptr(),
+            0,
+            0,
+            std::ptr::null_mut(),
+            0,
+            0,
+            200,
+            tabs.as_ptr(),
+        )
     };
     let record = record();
     assert_eq!(record.PrintCalls, 2);
@@ -195,13 +199,15 @@ fn clip_text_print_splits_at_tabs() {
 #[test]
 fn format_window_string_writes_the_breaks() {
     let _serial = serial();
+    reset();
     let mut buffer = [0i8; 64];
     for (i, b) in b"a b".iter().enumerate() {
         buffer[i] = *b as i8;
     }
     let mut width = 0i32;
     let mut height = 0i32;
-    let lines = unsafe { cnc_format_window_string(buffer.as_mut_ptr(), 12, &mut width, &mut height) };
+    let lines =
+        unsafe { cnc_format_window_string(buffer.as_mut_ptr(), 12, &mut width, &mut height) };
     assert_eq!(lines, 2);
     assert_eq!(height, 20); // 2 * (FontHeight 10 + FontYSpacing 0)
     assert_eq!(width, 6);
@@ -210,7 +216,8 @@ fn format_window_string_writes_the_breaks() {
     let mut empty = [0i8; 1];
     let mut width = 0i32;
     let mut height = 0i32;
-    let lines = unsafe { cnc_format_window_string(empty.as_mut_ptr(), 20, &mut width, &mut height) };
+    let lines =
+        unsafe { cnc_format_window_string(empty.as_mut_ptr(), 20, &mut width, &mut height) };
     assert_eq!((lines, width, height), (0, 0, 0));
 }
 

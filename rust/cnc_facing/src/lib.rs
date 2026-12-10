@@ -1,5 +1,5 @@
-use std::ffi::c_void;
 pub use cnc_support::postfix;
+use std::ffi::c_void;
 
 mod generated {
     use crate::postfix::*;
@@ -89,16 +89,12 @@ impl Facing {
 
     /// `Set_Desired`: report whether the desired facing moved.
     pub fn set_desired(&mut self, facing: u8) -> bool {
-        unsafe {
-            generated::FacingClass::Set_Desired(&mut self.raw, facing) != 0
-        }
+        unsafe { generated::FacingClass::Set_Desired(&mut self.raw, facing) != 0 }
     }
 
     /// `Set_Current`: report whether the current facing moved.
     pub fn set_current(&mut self, facing: u8) -> bool {
-        unsafe {
-            generated::FacingClass::Set_Current(&mut self.raw, facing) != 0
-        }
+        unsafe { generated::FacingClass::Set_Current(&mut self.raw, facing) != 0 }
     }
 
     /// `Set`: current and desired together.

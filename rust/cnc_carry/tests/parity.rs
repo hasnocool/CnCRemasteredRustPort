@@ -75,8 +75,7 @@ fn the_constructor_records_each_kind() {
     let expected_cell = 3 | (5 << 7);
     for (rtti, tag) in KINDS {
         for type_value in [-128i8, -1, 0, 7, 127] {
-            let carry = Carryover::from_techno(
-                rtti, type_value, HousesType_HOUSE_USSR, 300, coord);
+            let carry = Carryover::from_techno(rtti, type_value, HousesType_HOUSE_USSR, 300, coord);
             assert_eq!(carry.rtti(), rtti, "What_Am_I is the recorded tag");
             assert_eq!(carry.rtti(), tag, "the shipped tag value");
             assert_eq!(carry.type_byte(), type_value, "Class->Type is copied");
@@ -96,13 +95,21 @@ fn the_constructor_records_each_kind() {
 fn an_unknown_kind_records_only_the_tag() {
     let _serial = serial();
     let carry = Carryover::from_techno(
-        RTTIType_RTTI_BULLET, 9, HousesType_HOUSE_GREECE, 42, 0x0001_0080);
+        RTTIType_RTTI_BULLET,
+        9,
+        HousesType_HOUSE_GREECE,
+        42,
+        0x0001_0080,
+    );
     assert_eq!(carry.rtti(), RTTIType_RTTI_BULLET);
     assert_eq!(carry.type_byte(), 0, "no union member was written");
     assert_eq!(carry.house(), HousesType_HOUSE_GREECE);
     assert_eq!(carry.strength(), 42);
-    assert_eq!(carry.cell(), 0,
-               "0x0080 is lepton 128 of cell 0, so the recorded cell is 0");
+    assert_eq!(
+        carry.cell(),
+        0,
+        "0x0080 is lepton 128 of cell 0, so the recorded cell is 0"
+    );
 }
 
 /// `Coord_Cell` reads the high byte of each lepton and keeps seven bits;
@@ -112,13 +119,14 @@ fn an_unknown_kind_records_only_the_tag() {
 fn cell_and_coord_are_the_shipped_packing() {
     unsafe {
         assert_eq!(Coord_Cell(0x0500_0300), 3 | (5 << 7));
-        assert_eq!(Coord_Cell(0xFFFF_FFFF), 127 | (127 << 7),
-                   "both 7-bit fields saturate");
-        assert_eq!(Cell_Coord(643), 0x0580_0380,
-                   "X = 3<<8|128, Y = 5<<8|128");
+        assert_eq!(
+            Coord_Cell(0xFFFF_FFFF),
+            127 | (127 << 7),
+            "both 7-bit fields saturate"
+        );
+        assert_eq!(Cell_Coord(643), 0x0580_0380, "X = 3<<8|128, Y = 5<<8|128");
         for cell in 0..=(127 | (127 << 7)) {
-            assert_eq!(Coord_Cell(Cell_Coord(cell)), cell,
-                       "the cell round trip");
+            assert_eq!(Coord_Cell(Cell_Coord(cell)), cell, "the cell round trip");
         }
     }
 }
@@ -130,8 +138,7 @@ fn create_builds_and_places_each_kind() {
     let _serial = serial();
     for (rtti, tag) in KINDS {
         let type_value = 7i8;
-        let carry = Carryover::from_record(
-            rtti, type_value, 643, 300, HousesType_HOUSE_USSR);
+        let carry = Carryover::from_record(rtti, type_value, 643, 300, HousesType_HOUSE_USSR);
         reset();
         set_scenario(1);
         assert_eq!(carry.create(), false, "Create always answers false");
@@ -152,35 +159,42 @@ fn create_builds_and_places_each_kind() {
 #[test]
 fn create_clears_the_scenario_flag_only_for_infantry() {
     let _serial = serial();
-    let infantry = Carryover::from_record(
-        RTTIType_RTTI_INFANTRY, 3, 1, 100, HousesType_HOUSE_SPAIN);
+    let infantry =
+        Carryover::from_record(RTTIType_RTTI_INFANTRY, 3, 1, 100, HousesType_HOUSE_SPAIN);
     reset();
     set_scenario(1);
     assert_eq!(infantry.create(), false);
     let made = created();
     assert!(made.exists);
-    assert_eq!(made.unlimbo_scenario, 0,
-               "ScenarioInit is cleared for the infantry's Unlimbo");
+    assert_eq!(
+        made.unlimbo_scenario, 0,
+        "ScenarioInit is cleared for the infantry's Unlimbo"
+    );
     assert_eq!(scenario(), 1, "and restored afterwards");
 
     // The shipped save is `bool oldscen = ScenarioInit`; the restore writes
     // the bool, so a loader value of 7 comes back as 1, not 7.
-    let infantry = Carryover::from_record(
-        RTTIType_RTTI_INFANTRY, 3, 1, 100, HousesType_HOUSE_SPAIN);
+    let infantry =
+        Carryover::from_record(RTTIType_RTTI_INFANTRY, 3, 1, 100, HousesType_HOUSE_SPAIN);
     reset();
     set_scenario(7);
     assert_eq!(infantry.create(), false);
     assert_eq!(scenario(), 1, "the bool save truncates a nonzero value");
 
-    for rtti in [RTTIType_RTTI_UNIT, RTTIType_RTTI_BUILDING,
-                 RTTIType_RTTI_VESSEL] {
-        let carry = Carryover::from_record(rtti, 1, 1, 100,
-                                           HousesType_HOUSE_SPAIN);
+    for rtti in [
+        RTTIType_RTTI_UNIT,
+        RTTIType_RTTI_BUILDING,
+        RTTIType_RTTI_VESSEL,
+    ] {
+        let carry = Carryover::from_record(rtti, 1, 1, 100, HousesType_HOUSE_SPAIN);
         reset();
         set_scenario(1);
         assert_eq!(carry.create(), false);
-        assert_eq!(created().unlimbo_scenario, 1,
-                   "only infantry touches the loader's flag");
+        assert_eq!(
+            created().unlimbo_scenario,
+            1,
+            "only infantry touches the loader's flag"
+        );
         assert_eq!(scenario(), 1);
     }
 }
@@ -190,8 +204,12 @@ fn create_clears_the_scenario_flag_only_for_infantry() {
 #[test]
 fn create_with_an_unknown_kind_places_nothing() {
     let _serial = serial();
-    for rtti in [RTTIType_RTTI_NONE, RTTIType_RTTI_BULLET,
-                 RTTIType_RTTI_HOUSE, RTTIType_RTTI_COUNT] {
+    for rtti in [
+        RTTIType_RTTI_NONE,
+        RTTIType_RTTI_BULLET,
+        RTTIType_RTTI_HOUSE,
+        RTTIType_RTTI_COUNT,
+    ] {
         let carry = Carryover::from_record(rtti, 0, 0, 0, HousesType_HOUSE_NONE);
         reset();
         set_scenario(7);
@@ -210,7 +228,11 @@ fn the_flattened_layout_is_the_shipped_widths() {
     assert_eq!(size_of::<RTTIType>(), 1);
     assert_eq!(size_of::<HousesType>(), 1);
     assert_eq!(size_of::<anon_3>(), 1, "four one-byte type numbers");
-    assert_eq!(offset_of!(CarryoverClass, Next), 0, "the base prefix is first");
+    assert_eq!(
+        offset_of!(CarryoverClass, Next),
+        0,
+        "the base prefix is first"
+    );
     assert_eq!(offset_of!(CarryoverClass, Prev), 8);
     assert_eq!(offset_of!(CarryoverClass, RTTI), 16);
     assert_eq!(offset_of!(CarryoverClass, Type), 17);
@@ -219,6 +241,9 @@ fn the_flattened_layout_is_the_shipped_widths() {
     assert_eq!(offset_of!(CarryoverClass, House), 24);
     assert_eq!(size_of::<CarryoverClass>(), 32);
     assert_eq!(size_of::<TechnoClass>(), 20, "the flattened object prefix");
-    assert_eq!(size_of::<UnitClass>(), 32,
-               "TechnoClass plus the type-table pointer");
+    assert_eq!(
+        size_of::<UnitClass>(),
+        32,
+        "TechnoClass plus the type-table pointer"
+    );
 }

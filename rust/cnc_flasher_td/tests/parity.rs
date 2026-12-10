@@ -20,7 +20,10 @@ use cnc_flasher_td::{run_to_the_end, Flasher, FLASH_COUNT_MASK, HOUSE_COUNT};
 #[test]
 fn house_count_is_ten_not_red_alerts_twenty() {
     assert_eq!(HOUSE_COUNT, 10);
-    assert_ne!(HOUSE_COUNT, 20, "carrying Red Alert's 20 here is the hazard");
+    assert_ne!(
+        HOUSE_COUNT, 20,
+        "carrying Red Alert's 20 here is the hazard"
+    );
 }
 
 /// A fresh flasher: no count, not blushing, no player above zero.
@@ -88,7 +91,11 @@ fn per_player_counts_walk_down_whatever_the_total() {
     assert_eq!(f.flashing_flags(), 1 << 3);
 
     assert!(!f.process(), "the total is zero, so the tick reports false");
-    assert_eq!(f.count_for(3), 1, "and the player's count walked down anyway");
+    assert_eq!(
+        f.count_for(3),
+        1,
+        "and the player's count walked down anyway"
+    );
     assert_eq!(f.flashing_flags(), 1 << 3);
 
     assert!(!f.process());
@@ -104,16 +111,22 @@ fn the_flags_word_is_one_bit_per_house() {
     for p in 0..HOUSE_COUNT {
         let mut f = Flasher::new();
         f.set_count_for(p, 1);
-        assert_eq!(f.flashing_flags(), 1u32 << p,
-                   "house must produce exactly its own bit");
+        assert_eq!(
+            f.flashing_flags(),
+            1u32 << p,
+            "house must produce exactly its own bit"
+        );
     }
 
     let mut all = Flasher::new();
     for p in 0..HOUSE_COUNT {
         all.set_count_for(p, 1);
     }
-    assert_eq!(all.flashing_flags(), (1u32 << HOUSE_COUNT) - 1,
-               "all ten players produce all ten bits");
+    assert_eq!(
+        all.flashing_flags(),
+        (1u32 << HOUSE_COUNT) - 1,
+        "all ten players produce all ten bits"
+    );
     assert_eq!(all.flashing_flags(), 0x3FF, "which is 0x3ff, not 20 bits");
 
     assert!(!all.process());
@@ -127,7 +140,11 @@ fn the_flags_word_is_one_bit_per_house() {
 fn flash_count_wraps_at_the_shipped_seven_bit_width() {
     let mut f = Flasher::new();
     f.set_flash_count(127);
-    assert_eq!(f.flash_count(), 127, "127 is the largest count the field holds");
+    assert_eq!(
+        f.flash_count(),
+        127,
+        "127 is the largest count the field holds"
+    );
     assert!(f.process());
     assert_eq!(f.flash_count(), 126);
 
@@ -148,7 +165,10 @@ fn the_total_and_the_players_run_independently() {
     f.set_flash_count(2);
     f.set_count_for(9, 5);
 
-    assert!(f.process(), "the total is above zero, so the tick reports true");
+    assert!(
+        f.process(),
+        "the total is above zero, so the tick reports true"
+    );
     assert_eq!(f.flash_count(), 1);
     assert_eq!(f.count_for(9), 4, "and the player's count walked too");
     assert_eq!(f.flashing_flags(), 1 << 9);
@@ -167,13 +187,19 @@ fn the_total_and_the_players_run_independently() {
 fn an_out_of_range_player_is_not_written() {
     let mut f = Flasher::new();
     f.set_count_for(HOUSE_COUNT + 5, 3);
-    assert_eq!(f.count_for(HOUSE_COUNT + 5), 0,
-               "an index past HOUSE_COUNT is refused, not written");
+    assert_eq!(
+        f.count_for(HOUSE_COUNT + 5),
+        0,
+        "an index past HOUSE_COUNT is refused, not written"
+    );
     assert_eq!(f.flashing_flags(), 0);
     f.set_count_for(HOUSE_COUNT - 1, 1);
     assert_eq!(f.count_for(HOUSE_COUNT - 1), 1);
-    assert_eq!(f.flashing_flags(), 1 << (HOUSE_COUNT - 1),
-               "and the last legal house is bit 9");
+    assert_eq!(
+        f.flashing_flags(),
+        1 << (HOUSE_COUNT - 1),
+        "and the last legal house is bit 9"
+    );
 }
 
 /// The whole module, run end to end through the wrapper: a flasher set up the
@@ -192,5 +218,8 @@ fn a_full_run_ends_where_the_shipped_one_does() {
     assert_eq!(f.count_for(4), 0);
     assert_eq!(f.count_for(9), 0);
     assert_eq!(f.flashing_flags(), 0);
-    assert!(!final_flag, "a complete run always ends on the decrement to zero");
+    assert!(
+        !final_flag,
+        "a complete run always ends on the decrement to zero"
+    );
 }

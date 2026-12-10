@@ -135,9 +135,7 @@ impl Edit {
     ) -> Self {
         let mut raw: generated::EditClass = unsafe { std::mem::zeroed() };
         unsafe {
-            generated::EditClass::construct(
-                &mut raw, id, text, max_len, flags, x, y, w, h, style,
-            )
+            generated::EditClass::construct(&mut raw, id, text, max_len, flags, x, y, w, h, style)
         };
         Self { raw }
     }
@@ -190,19 +188,33 @@ impl Edit {
         unsafe { generated::EditClass::Get_Text(&mut self.raw) }
     }
 
-    pub fn x(&self) -> i32 { unsafe { generated::cnc_edit_get_x(&self.raw) } }
-    pub fn y(&self) -> i32 { unsafe { generated::cnc_edit_get_y(&self.raw) } }
-    pub fn width(&self) -> i32 { unsafe { generated::cnc_edit_get_width(&self.raw) } }
-    pub fn height(&self) -> i32 { unsafe { generated::cnc_edit_get_height(&self.raw) } }
-    pub fn flags(&self) -> u32 { unsafe { generated::cnc_edit_get_flags(&self.raw) } }
-    pub fn id(&self) -> u32 { unsafe { generated::cnc_edit_get_id(&self.raw) } }
+    pub fn x(&self) -> i32 {
+        unsafe { generated::cnc_edit_get_x(&self.raw) }
+    }
+    pub fn y(&self) -> i32 {
+        unsafe { generated::cnc_edit_get_y(&self.raw) }
+    }
+    pub fn width(&self) -> i32 {
+        unsafe { generated::cnc_edit_get_width(&self.raw) }
+    }
+    pub fn height(&self) -> i32 {
+        unsafe { generated::cnc_edit_get_height(&self.raw) }
+    }
+    pub fn flags(&self) -> u32 {
+        unsafe { generated::cnc_edit_get_flags(&self.raw) }
+    }
+    pub fn id(&self) -> u32 {
+        unsafe { generated::cnc_edit_get_id(&self.raw) }
+    }
     pub fn is_to_repaint(&self) -> bool {
         unsafe { generated::cnc_edit_get_to_repaint(&self.raw) != 0 }
     }
     pub fn max_length(&self) -> i32 {
         unsafe { generated::cnc_edit_get_max_length(&self.raw) }
     }
-    pub fn length(&self) -> i32 { unsafe { generated::cnc_edit_get_length(&self.raw) } }
+    pub fn length(&self) -> i32 {
+        unsafe { generated::cnc_edit_get_length(&self.raw) }
+    }
     pub fn edit_flags(&self) -> u32 {
         unsafe { generated::cnc_edit_get_edit_flags(&self.raw) }
     }
@@ -247,7 +259,9 @@ pub extern "C" fn cnc_edit_create(
     h: i32,
     style: u32,
 ) -> *mut Edit {
-    Box::into_raw(Box::new(Edit::new(id, text, max_len, flags, x, y, w, h, style)))
+    Box::into_raw(Box::new(Edit::new(
+        id, text, max_len, flags, x, y, w, h, style,
+    )))
 }
 
 /// # Safety
@@ -335,11 +349,7 @@ pub unsafe extern "C" fn cnc_edit_set_edit_flags(edit: *mut Edit, flags: u32) {
 /// # Safety
 /// `edit` must be a live pointer from `cnc_edit_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_edit_set_text(
-    edit: *mut Edit,
-    text: *mut c_char,
-    max_len: i32,
-) {
+pub unsafe extern "C" fn cnc_edit_set_text(edit: *mut Edit, text: *mut c_char, max_len: i32) {
     if !edit.is_null() {
         generated::EditClass::Set_Text(&mut (*edit).raw, text, max_len);
     }

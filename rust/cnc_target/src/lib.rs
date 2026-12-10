@@ -51,14 +51,12 @@ mod generated {
 
 pub use generated::*;
 pub use generated::{
-    AbstractClass, AbstractTypeClass, AircraftClass, AircraftTypeClass,
-    AnimClass, AnimTypeClass, BuildingClass, BuildingTypeClass, BulletClass,
-    BulletTypeClass, CellClass, InfantryClass, InfantryTypeClass,
-    ObjectClass, OverlayClass, OverlayTypeClass, SmudgeClass,
-    SmudgeTypeClass, TeamClass, TeamTypeClass, TechnoClass, TechnoTypeClass,
-    TerrainClass, TerrainTypeClass, TriggerClass, TriggerTypeClass,
-    UnitClass, UnitTypeClass, VesselClass, VesselTypeClass, xTargetClass,
-    TargetClass,
+    xTargetClass, AbstractClass, AbstractTypeClass, AircraftClass, AircraftTypeClass, AnimClass,
+    AnimTypeClass, BuildingClass, BuildingTypeClass, BulletClass, BulletTypeClass, CellClass,
+    InfantryClass, InfantryTypeClass, ObjectClass, OverlayClass, OverlayTypeClass, SmudgeClass,
+    SmudgeTypeClass, TargetClass, TeamClass, TeamTypeClass, TechnoClass, TechnoTypeClass,
+    TerrainClass, TerrainTypeClass, TriggerClass, TriggerTypeClass, UnitClass, UnitTypeClass,
+    VesselClass, VesselTypeClass,
 };
 
 /// The shipped `TARGET` word (`DEFINES.H:587`).
@@ -274,18 +272,30 @@ macro_rules! pool_accessor {
 
 pool_accessor!(aircraft_pool, Aircraft_16, TFixedIHeapClass_AircraftClass_);
 pool_accessor!(anims_pool, Anims_17, TFixedIHeapClass_AnimClass_);
-pool_accessor!(buildings_pool, Buildings_18, TFixedIHeapClass_BuildingClass_);
+pool_accessor!(
+    buildings_pool,
+    Buildings_18,
+    TFixedIHeapClass_BuildingClass_
+);
 pool_accessor!(bullets_pool, Bullets_19, TFixedIHeapClass_BulletClass_);
 pool_accessor!(infantry_pool, Infantry_20, TFixedIHeapClass_InfantryClass_);
 pool_accessor!(overlays_pool, Overlays_21, TFixedIHeapClass_OverlayClass_);
 pool_accessor!(smudges_pool, Smudges_22, TFixedIHeapClass_SmudgeClass_);
 pool_accessor!(teams_pool, Teams_23, TFixedIHeapClass_TeamClass_);
-pool_accessor!(teamtypes_pool, TeamTypes_24, TFixedIHeapClass_TeamTypeClass_);
+pool_accessor!(
+    teamtypes_pool,
+    TeamTypes_24,
+    TFixedIHeapClass_TeamTypeClass_
+);
 pool_accessor!(terrains_pool, Terrains_25, TFixedIHeapClass_TerrainClass_);
 pool_accessor!(triggers_pool, Triggers_26, TFixedIHeapClass_TriggerClass_);
 pool_accessor!(units_pool, Units_27, TFixedIHeapClass_UnitClass_);
 pool_accessor!(vessels_pool, Vessels_28, TFixedIHeapClass_VesselClass_);
-pool_accessor!(triggertypes_pool, TriggerTypes_29, TFixedIHeapClass_TriggerTypeClass_);
+pool_accessor!(
+    triggertypes_pool,
+    TriggerTypes_29,
+    TFixedIHeapClass_TriggerTypeClass_
+);
 
 unsafe fn map_ptr() -> *mut MapEditClass {
     let value = std::cell::LazyCell::force_mut(&mut *&raw mut generated::Map_15);
@@ -453,10 +463,18 @@ unsafe fn object_code(pointer: *mut AbstractClass) -> i32 {
         return -1;
     }
     const KINDS: [i32; 12] = [
-        RTTI_AIRCRAFT as i32, RTTI_ANIM as i32, RTTI_BUILDING as i32,
-        RTTI_BULLET as i32, RTTI_INFANTRY as i32, RTTI_OVERLAY as i32,
-        RTTI_SMUDGE as i32, RTTI_TEAM as i32, RTTI_TERRAIN as i32,
-        RTTI_TRIGGER as i32, RTTI_UNIT as i32, RTTI_VESSEL as i32,
+        RTTI_AIRCRAFT as i32,
+        RTTI_ANIM as i32,
+        RTTI_BUILDING as i32,
+        RTTI_BULLET as i32,
+        RTTI_INFANTRY as i32,
+        RTTI_OVERLAY as i32,
+        RTTI_SMUDGE as i32,
+        RTTI_TEAM as i32,
+        RTTI_TERRAIN as i32,
+        RTTI_TRIGGER as i32,
+        RTTI_UNIT as i32,
+        RTTI_VESSEL as i32,
     ];
     for kind in KINDS {
         let mut index = 0;
@@ -524,10 +542,14 @@ unsafe fn type_code(pointer: *const AbstractTypeClass) -> i32 {
         scan!(smudge_types, SmudgeTypeClass);
         scan!(terrain_types, TerrainTypeClass);
         scan!(anim_types, AnimTypeClass);
-        if &(*teamtypes_pool()).Slots[i] as *const TeamTypeClass as *const AbstractTypeClass == pointer {
+        if &(*teamtypes_pool()).Slots[i] as *const TeamTypeClass as *const AbstractTypeClass
+            == pointer
+        {
             return (*teamtypes_pool()).Slots[i].ID;
         }
-        if &(*triggertypes_pool()).Slots[i] as *const TriggerTypeClass as *const AbstractTypeClass == pointer {
+        if &(*triggertypes_pool()).Slots[i] as *const TriggerTypeClass as *const AbstractTypeClass
+            == pointer
+        {
             return (*triggertypes_pool()).Slots[i].ID;
         }
         index += 1;

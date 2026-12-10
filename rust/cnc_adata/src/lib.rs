@@ -14,7 +14,12 @@
 //! The translation is `src/generated.rs`; `generated/adata.raw.rs` is the raw
 //! cpp2rust output it was produced from.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals,
+    dead_code
+)]
 
 pub use cnc_support::postfix;
 
@@ -164,9 +169,7 @@ pub unsafe fn image_data(anim: *const AnimTypeClass) -> usize {
 /// # Safety
 /// `type_` must be a valid `AnimType` index and `Init_Heap` must have run.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_adata_as_reference(
-    type_: AnimType,
-) -> *mut AnimTypeClass {
+pub unsafe extern "C" fn cnc_adata_as_reference(type_: AnimType) -> *mut AnimTypeClass {
     as_reference(type_)
 }
 

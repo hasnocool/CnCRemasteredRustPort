@@ -68,7 +68,9 @@ pub struct Fuse {
 impl Fuse {
     /// `FuseClass(void)`: every field zero.
     pub fn new() -> Self {
-        Self { raw: generated::FuseClass::default() }
+        Self {
+            raw: generated::FuseClass::default(),
+        }
     }
 
     /// `Timer`: frames until the fuse fires, or zero.
@@ -97,12 +99,8 @@ impl Fuse {
     /// delay when it is shorter, and both are clamped to a byte. So a fuse armed
     /// with a short time and a long arming delay ends up arming for the arming
     /// delay, and its timer is the arming delay too.
-    pub fn arm_fuse(&mut self, location: Coordinate, target: Coordinate,
-                    timeto: i32, arming: i32) {
-        unsafe {
-            generated::FuseClass::Arm_Fuse(&mut self.raw, location, target, timeto,
-                                           arming)
-        }
+    pub fn arm_fuse(&mut self, location: Coordinate, target: Coordinate, timeto: i32, arming: i32) {
+        unsafe { generated::FuseClass::Arm_Fuse(&mut self.raw, location, target, timeto, arming) }
     }
 
     /// `Fuse_Checkup`: one frame. Reports whether the fuse has fired.
@@ -120,7 +118,9 @@ impl Fuse {
     pub fn write(&mut self, file: &mut FileObject) {
         unsafe {
             generated::FuseClass::Fuse_Write(
-                &mut self.raw, &mut file.raw as *mut generated::FileClass)
+                &mut self.raw,
+                &mut file.raw as *mut generated::FileClass,
+            )
         };
     }
 
@@ -128,7 +128,9 @@ impl Fuse {
     pub fn read(&mut self, file: &mut FileObject) {
         unsafe {
             generated::FuseClass::Fuse_Read(
-                &mut self.raw, &mut file.raw as *mut generated::FileClass)
+                &mut self.raw,
+                &mut file.raw as *mut generated::FileClass,
+            )
         };
     }
 
@@ -173,9 +175,7 @@ impl FileObject {
 
     /// `Is_Available`.
     pub fn is_available(&self) -> bool {
-        unsafe {
-            generated::FileClass::Is_Available(&self.raw as *const _ as *mut _, 0) != 0
-        }
+        unsafe { generated::FileClass::Is_Available(&self.raw as *const _ as *mut _, 0) != 0 }
     }
 
     /// `Open(int)`.
@@ -186,16 +186,22 @@ impl FileObject {
     /// `Read`.
     pub fn read(&mut self, dest: &mut [u8]) -> i32 {
         unsafe {
-            generated::FileClass::Read(&mut self.raw, dest.as_mut_ptr() as *mut c_void,
-                                       dest.len() as i32)
+            generated::FileClass::Read(
+                &mut self.raw,
+                dest.as_mut_ptr() as *mut c_void,
+                dest.len() as i32,
+            )
         }
     }
 
     /// `Write`.
     pub fn write(&mut self, src: &[u8]) -> i32 {
         unsafe {
-            generated::FileClass::Write(&mut self.raw, src.as_ptr() as *const c_void,
-                                        src.len() as i32)
+            generated::FileClass::Write(
+                &mut self.raw,
+                src.as_ptr() as *const c_void,
+                src.len() as i32,
+            )
         }
     }
 
@@ -249,9 +255,7 @@ pub const WRITE: i32 = 2;
 /// # Safety
 /// `filename` must be a NUL-terminated string, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_file_object(
-    filename: *const c_char,
-) -> *mut FileObject {
+pub unsafe extern "C" fn cnc_fuse_td_file_object(filename: *const c_char) -> *mut FileObject {
     let name = if filename.is_null() {
         ""
     } else {
@@ -259,8 +263,7 @@ pub unsafe extern "C" fn cnc_fuse_td_file_object(
         while *filename.add(len) != 0 {
             len += 1;
         }
-        std::str::from_utf8_unchecked(std::slice::from_raw_parts(
-            filename.cast::<u8>(), len))
+        std::str::from_utf8_unchecked(std::slice::from_raw_parts(filename.cast::<u8>(), len))
     };
     Box::into_raw(Box::new(FileObject::with_name(name)))
 }
@@ -288,9 +291,7 @@ pub unsafe extern "C" fn cnc_fuse_td_file_is_open(handle: *const FileObject) -> 
 /// # Safety
 /// `handle` must be live, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_file_is_available(
-    handle: *const FileObject,
-) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_file_is_available(handle: *const FileObject) -> i32 {
     handle.as_ref().map_or(0, |f| i32::from(f.is_available()))
 }
 
@@ -299,8 +300,7 @@ pub unsafe extern "C" fn cnc_fuse_td_file_is_available(
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_file_open(handle: *mut FileObject,
-                                               rights: i32) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_file_open(handle: *mut FileObject, rights: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => i32::from(f.open(rights)),
         None => 0,
@@ -312,12 +312,14 @@ pub unsafe extern "C" fn cnc_fuse_td_file_open(handle: *mut FileObject,
 /// # Safety
 /// `handle` must be live and `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_file_read(handle: *mut FileObject,
-                                               out: *mut c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_file_read(
+    handle: *mut FileObject,
+    out: *mut c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
-            let bytes =
-                std::slice::from_raw_parts_mut(out as *mut u8, len.max(0) as usize);
+            let bytes = std::slice::from_raw_parts_mut(out as *mut u8, len.max(0) as usize);
             f.read(bytes)
         }
         None => 0,
@@ -329,9 +331,11 @@ pub unsafe extern "C" fn cnc_fuse_td_file_read(handle: *mut FileObject,
 /// # Safety
 /// `handle` must be live and `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_file_write(handle: *mut FileObject,
-                                                src: *const c_void,
-                                                len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_file_write(
+    handle: *mut FileObject,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let bytes = std::slice::from_raw_parts(src as *const u8, len.max(0) as usize);
@@ -346,8 +350,7 @@ pub unsafe extern "C" fn cnc_fuse_td_file_write(handle: *mut FileObject,
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_file_seek(handle: *mut FileObject, pos: i32,
-                                               dir: i32) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_file_seek(handle: *mut FileObject, pos: i32, dir: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => f.seek(pos, dir),
         None => 0,
@@ -439,8 +442,13 @@ pub unsafe extern "C" fn cnc_fuse_td_target(handle: *const Fuse) -> u32 {
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_arm(handle: *mut Fuse, location: u32,
-                                         target: u32, timeto: i32, arming: i32) {
+pub unsafe extern "C" fn cnc_fuse_td_arm(
+    handle: *mut Fuse,
+    location: u32,
+    target: u32,
+    timeto: i32,
+    arming: i32,
+) {
     if let Some(f) = handle.as_mut() {
         f.arm_fuse(location, target, timeto, arming);
     }
@@ -451,8 +459,7 @@ pub unsafe extern "C" fn cnc_fuse_td_arm(handle: *mut Fuse, location: u32,
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_checkup(handle: *mut Fuse,
-                                             newlocation: u32) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_checkup(handle: *mut Fuse, newlocation: u32) -> i32 {
     match handle.as_mut() {
         Some(f) => i32::from(f.checkup(newlocation)),
         None => 0,
@@ -464,8 +471,7 @@ pub unsafe extern "C" fn cnc_fuse_td_checkup(handle: *mut Fuse,
 /// # Safety
 /// `handle` must be live and `file` a live file object.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_write(handle: *mut Fuse,
-                                           file: *mut FileObject) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_write(handle: *mut Fuse, file: *mut FileObject) -> i32 {
     match (handle.as_mut(), file.as_mut()) {
         (Some(f), Some(g)) => {
             f.write(g);
@@ -480,8 +486,7 @@ pub unsafe extern "C" fn cnc_fuse_td_write(handle: *mut Fuse,
 /// # Safety
 /// `handle` must be live and `file` a live file object.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_fuse_td_read(handle: *mut Fuse,
-                                          file: *mut FileObject) -> i32 {
+pub unsafe extern "C" fn cnc_fuse_td_read(handle: *mut Fuse, file: *mut FileObject) -> i32 {
     match (handle.as_mut(), file.as_mut()) {
         (Some(f), Some(g)) => {
             f.read(g);

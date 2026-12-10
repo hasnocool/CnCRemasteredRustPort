@@ -50,8 +50,8 @@ use std::ffi::{c_char, c_void};
 pub use cnc_support::postfix;
 
 mod generated {
-    use cnc_support::libcshim::*;
     use super::{cnc_dos_getftime, cnc_dos_setftime};
+    use cnc_support::libcshim::*;
     include!("generated.rs");
 }
 
@@ -87,8 +87,7 @@ fn c_str_to_string(ptr: *const c_char) -> String {
         while *ptr.add(len) != 0 {
             len += 1;
         }
-        String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len))
-            .into_owned()
+        String::from_utf8_lossy(std::slice::from_raw_parts(ptr.cast::<u8>(), len)).into_owned()
     }
 }
 
@@ -121,8 +120,7 @@ impl RawFile {
         let ptr = match filename {
             None => unsafe { generated::RawFileClass::Set_Name(&mut self.raw, std::ptr::null()) },
             Some(name) => {
-                let owned =
-                    std::ffi::CString::new(name).expect("a filename with no NUL");
+                let owned = std::ffi::CString::new(name).expect("a filename with no NUL");
                 unsafe { generated::RawFileClass::Set_Name(&mut self.raw, owned.as_ptr()) }
             }
         };
@@ -142,9 +140,7 @@ impl RawFile {
     /// `Open(char const *filename, int rights)`: `Set_Name`, then `Open`.
     pub fn open_named(&mut self, filename: &str, rights: i32) -> bool {
         let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
-        unsafe {
-            generated::RawFileClass::Open_12(&mut self.raw, owned.as_ptr(), rights) != 0
-        }
+        unsafe { generated::RawFileClass::Open_12(&mut self.raw, owned.as_ptr(), rights) != 0 }
     }
 
     /// `Is_Available`: whether the named file can be opened. With `forced`
@@ -154,9 +150,7 @@ impl RawFile {
         // like the C++ method's `this`: a `*mut` derived from a shared
         // reference would let the compiler keep the handle value it first
         // read across the open that follows.
-        unsafe {
-            generated::RawFileClass::Is_Available(&mut self.raw, i32::from(forced)) != 0
-        }
+        unsafe { generated::RawFileClass::Is_Available(&mut self.raw, i32::from(forced)) != 0 }
     }
 
     /// `Is_Open`.
@@ -240,9 +234,7 @@ impl RawFile {
     /// `Error`: a no-op in this build (the shipped body is empty); it exists
     /// so callers written against the interface have somewhere to stand.
     pub fn error(&mut self, code: i32) {
-        unsafe {
-            generated::RawFileClass::Error(&mut self.raw, code, 0, std::ptr::null())
-        }
+        unsafe { generated::RawFileClass::Error(&mut self.raw, code, 0, std::ptr::null()) }
     }
 
     /// The access rights the file was last opened with.
@@ -275,8 +267,7 @@ impl Drop for RawFile {
         unsafe {
             generated::RawFileClass::Close(&mut self.raw);
             if self.raw.Allocated && !self.raw.Filename.is_null() {
-                cnc_support::libcshim::cnc_free(
-                    self.raw.Filename as *mut c_void);
+                cnc_support::libcshim::cnc_free(self.raw.Filename as *mut c_void);
                 self.raw.Filename = std::ptr::null();
                 self.raw.Allocated = false;
             }
@@ -338,8 +329,11 @@ fn fd_of(handle: *mut c_void) -> i32 {
 /// `handle` must be a live `FILE *` from the DOS shim (or null); `date` and
 /// `time` must be writable, or null to fail.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dos_getftime(handle: *mut c_void, date: *mut u16,
-                                          time: *mut u16) -> i32 {
+pub unsafe extern "C" fn cnc_dos_getftime(
+    handle: *mut c_void,
+    date: *mut u16,
+    time: *mut u16,
+) -> i32 {
     if date.is_null() || time.is_null() {
         return 1;
     }
@@ -347,8 +341,8 @@ pub unsafe extern "C" fn cnc_dos_getftime(handle: *mut c_void, date: *mut u16,
     if fd < 0 {
         return 1;
     }
-    let file: std::mem::ManuallyDrop<std::fs::File> = std::mem::ManuallyDrop::new(
-        std::os::unix::io::FromRawFd::from_raw_fd(fd));
+    let file: std::mem::ManuallyDrop<std::fs::File> =
+        std::mem::ManuallyDrop::new(std::os::unix::io::FromRawFd::from_raw_fd(fd));
     let Ok(mtime) = file.metadata().and_then(|m| m.modified()) else {
         return 1;
     };
@@ -357,8 +351,16 @@ pub unsafe extern "C" fn cnc_dos_getftime(handle: *mut c_void, date: *mut u16,
     };
     let secs = dur.as_secs() as i64;
     let mut tm = Tm {
-        tm_sec: 0, tm_min: 0, tm_hour: 0, tm_mday: 0, tm_mon: 0, tm_year: 0,
-        tm_wday: 0, tm_yday: 0, tm_isdst: 0, tm_gmtoff: 0,
+        tm_sec: 0,
+        tm_min: 0,
+        tm_hour: 0,
+        tm_mday: 0,
+        tm_mon: 0,
+        tm_year: 0,
+        tm_wday: 0,
+        tm_yday: 0,
+        tm_isdst: 0,
+        tm_gmtoff: 0,
         tm_zone: std::ptr::null(),
     };
     if localtime_r(&secs, &mut tm).is_null() {
@@ -368,12 +370,8 @@ pub unsafe extern "C" fn cnc_dos_getftime(handle: *mut c_void, date: *mut u16,
     if !(0..=127).contains(&year) || !(1..=12).contains(&(tm.tm_mon + 1)) {
         return 1;
     }
-    *date = (tm.tm_mday as u16)
-        | (((tm.tm_mon + 1) as u16) << 5)
-        | ((year as u16) << 9);
-    *time = ((tm.tm_sec / 2) as u16)
-        | ((tm.tm_min as u16) << 5)
-        | ((tm.tm_hour as u16) << 11);
+    *date = (tm.tm_mday as u16) | (((tm.tm_mon + 1) as u16) << 5) | ((year as u16) << 9);
+    *time = ((tm.tm_sec / 2) as u16) | ((tm.tm_min as u16) << 5) | ((tm.tm_hour as u16) << 11);
     0
 }
 
@@ -383,8 +381,7 @@ pub unsafe extern "C" fn cnc_dos_getftime(handle: *mut c_void, date: *mut u16,
 /// # Safety
 /// `handle` must be a live `FILE *` from the DOS shim (or null).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dos_setftime(handle: *mut c_void, date: u16,
-                                          time: u16) -> i32 {
+pub unsafe extern "C" fn cnc_dos_setftime(handle: *mut c_void, date: u16, time: u16) -> i32 {
     let fd = fd_of(handle);
     if fd < 0 {
         return 1;
@@ -413,8 +410,14 @@ pub unsafe extern "C" fn cnc_dos_setftime(handle: *mut c_void, date: u16,
         return 1;
     }
     let times = [
-        Timespec { tv_sec: 0, tv_nsec: UTIME_OMIT },
-        Timespec { tv_sec: secs, tv_nsec: 0 },
+        Timespec {
+            tv_sec: 0,
+            tv_nsec: UTIME_OMIT,
+        },
+        Timespec {
+            tv_sec: secs,
+            tv_nsec: 0,
+        },
     ];
     if futimens(fd, times.as_ptr()) != 0 {
         return 1;
@@ -457,8 +460,7 @@ pub unsafe extern "C" fn cnc_rawfile_create() -> *mut RawFile {
 /// # Safety
 /// `filename` must be a NUL-terminated string, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_create_named(filename: *const c_char)
-    -> *mut RawFile {
+pub unsafe extern "C" fn cnc_rawfile_create_named(filename: *const c_char) -> *mut RawFile {
     Box::into_raw(Box::new(RawFile::with_name(&read_c_name(filename))))
 }
 
@@ -476,9 +478,11 @@ pub unsafe extern "C" fn cnc_rawfile_destroy(handle: *mut RawFile) {
 /// # Safety
 /// `handle` must be live; `out` writable for `capacity` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_file_name(handle: *const RawFile,
-                                               out: *mut c_char,
-                                               capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_file_name(
+    handle: *const RawFile,
+    out: *mut c_char,
+    capacity: i32,
+) -> i32 {
     let Some(f) = handle.as_ref() else { return 0 };
     copy_name_out(&f.file_name(), out, capacity)
 }
@@ -489,10 +493,12 @@ pub unsafe extern "C" fn cnc_rawfile_file_name(handle: *const RawFile,
 /// `handle` must be live; `filename` a NUL-terminated string or null;
 /// `out` writable for `capacity` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_set_name(handle: *mut RawFile,
-                                              filename: *const c_char,
-                                              out: *mut c_char,
-                                              capacity: i32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_set_name(
+    handle: *mut RawFile,
+    filename: *const c_char,
+    out: *mut c_char,
+    capacity: i32,
+) -> i32 {
     let Some(f) = handle.as_mut() else { return 0 };
     let got = if filename.is_null() {
         f.set_name(None)
@@ -507,8 +513,7 @@ pub unsafe extern "C" fn cnc_rawfile_set_name(handle: *mut RawFile,
 /// # Safety
 /// `handle` must be live, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_is_available(handle: *mut RawFile,
-                                                  forced: i32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_is_available(handle: *mut RawFile, forced: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => i32::from(f.is_available(forced != 0)),
         None => 0,
@@ -541,9 +546,11 @@ pub unsafe extern "C" fn cnc_rawfile_open(handle: *mut RawFile, rights: i32) -> 
 /// # Safety
 /// `handle` must be live; `filename` a NUL-terminated string, or null.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_open_named(handle: *mut RawFile,
-                                                filename: *const c_char,
-                                                rights: i32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_open_named(
+    handle: *mut RawFile,
+    filename: *const c_char,
+    rights: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             if filename.is_null() {
@@ -586,8 +593,7 @@ pub unsafe extern "C" fn cnc_rawfile_delete(handle: *mut RawFile) -> i32 {
 /// # Safety
 /// `handle` must be live and `out` writable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_read(handle: *mut RawFile, out: *mut c_void,
-                                          len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_read(handle: *mut RawFile, out: *mut c_void, len: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let slice = if out.is_null() || len <= 0 {
@@ -612,8 +618,11 @@ pub unsafe extern "C" fn cnc_rawfile_read(handle: *mut RawFile, out: *mut c_void
 /// # Safety
 /// `handle` must be live and `src` readable for `len` bytes.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_write(handle: *mut RawFile,
-                                           src: *const c_void, len: i32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_write(
+    handle: *mut RawFile,
+    src: *const c_void,
+    len: i32,
+) -> i32 {
     match handle.as_mut() {
         Some(f) => {
             let slice = if src.is_null() || len <= 0 {
@@ -632,8 +641,7 @@ pub unsafe extern "C" fn cnc_rawfile_write(handle: *mut RawFile,
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_seek(handle: *mut RawFile, pos: i32,
-                                          dir: i32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_seek(handle: *mut RawFile, pos: i32, dir: i32) -> i32 {
     match handle.as_mut() {
         Some(f) => f.seek(pos, dir),
         None => 0,
@@ -668,8 +676,7 @@ pub unsafe extern "C" fn cnc_rawfile_close(handle: *mut RawFile) {
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_bias(handle: *mut RawFile, start: i32,
-                                          length: i32) {
+pub unsafe extern "C" fn cnc_rawfile_bias(handle: *mut RawFile, start: i32, length: i32) {
     if let Some(f) = handle.as_mut() {
         f.bias(start, length);
     }
@@ -692,8 +699,7 @@ pub unsafe extern "C" fn cnc_rawfile_get_date_time(handle: *mut RawFile) -> u32 
 /// # Safety
 /// `handle` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_rawfile_set_date_time(handle: *mut RawFile,
-                                                   datetime: u32) -> i32 {
+pub unsafe extern "C" fn cnc_rawfile_set_date_time(handle: *mut RawFile, datetime: u32) -> i32 {
     match handle.as_mut() {
         Some(f) => i32::from(f.set_date_time(datetime)),
         None => 0,

@@ -109,9 +109,7 @@ pub struct CommBuffer {
 impl CommBuffer {
     /// `CommBufferClass(numsend, numreceive, maxlen, extralen)`.
     pub fn new(numsend: i32, numreceive: i32, maxlen: i32, extralen: i32) -> Self {
-        let raw = Box::into_raw(Box::new(unsafe {
-            std::mem::zeroed::<CommBufferClass>()
-        }));
+        let raw = Box::into_raw(Box::new(unsafe { std::mem::zeroed::<CommBufferClass>() }));
         unsafe { CommBufferClass::construct(raw, numsend, numreceive, maxlen, extralen) };
         Self { raw }
     }
@@ -144,7 +142,12 @@ impl CommBuffer {
         }
     }
 
-    pub fn unqueue_send(&mut self, index: i32, buf: &mut [u8], extra: Option<&mut [u8]>) -> (i32, i32, i32) {
+    pub fn unqueue_send(
+        &mut self,
+        index: i32,
+        buf: &mut [u8],
+        extra: Option<&mut [u8]>,
+    ) -> (i32, i32, i32) {
         let mut buflen: i32 = 0;
         let mut extralen: i32 = 0;
         let (extra_buf, extra_len_ptr) = match extra {
@@ -180,7 +183,12 @@ impl CommBuffer {
         }
     }
 
-    pub fn unqueue_receive(&mut self, index: i32, buf: &mut [u8], extra: Option<&mut [u8]>) -> (i32, i32, i32) {
+    pub fn unqueue_receive(
+        &mut self,
+        index: i32,
+        buf: &mut [u8],
+        extra: Option<&mut [u8]>,
+    ) -> (i32, i32, i32) {
         let mut buflen: i32 = 0;
         let mut extralen: i32 = 0;
         let (extra_buf, extra_len_ptr) = match extra {
@@ -232,7 +240,14 @@ impl CommBuffer {
         unsafe { CommBufferClass::Reset_Response_Time(self.raw) };
     }
 
-    pub fn configure_debug(&mut self, offset: i32, size: i32, names: *mut *mut c_char, start: i32, count: i32) {
+    pub fn configure_debug(
+        &mut self,
+        offset: i32,
+        size: i32,
+        names: *mut *mut c_char,
+        start: i32,
+        count: i32,
+    ) {
         unsafe { CommBufferClass::Configure_Debug(self.raw, offset, size, names, start, count) };
     }
 
@@ -256,9 +271,15 @@ impl Drop for CommBuffer {
 // ---------------------------------------------------------------- C ABI
 
 #[no_mangle]
-pub extern "C" fn cnc_combuf_new(numsend: i32, numreceive: i32, maxlen: i32, extralen: i32) -> *mut c_void {
+pub extern "C" fn cnc_combuf_new(
+    numsend: i32,
+    numreceive: i32,
+    maxlen: i32,
+    extralen: i32,
+) -> *mut c_void {
     // Ownership passes to the caller; cnc_combuf_destroy releases it.
-    let wrapped = std::mem::ManuallyDrop::new(CommBuffer::new(numsend, numreceive, maxlen, extralen));
+    let wrapped =
+        std::mem::ManuallyDrop::new(CommBuffer::new(numsend, numreceive, maxlen, extralen));
     wrapped.raw as *mut c_void
 }
 
@@ -289,7 +310,13 @@ pub extern "C" fn cnc_combuf_init_send_queue(ptr: *mut c_void) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_queue_send(ptr: *mut c_void, buf: *mut c_void, buflen: i32, extrabuf: *mut c_void, extralen: i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_queue_send(
+    ptr: *mut c_void,
+    buf: *mut c_void,
+    buflen: i32,
+    extrabuf: *mut c_void,
+    extralen: i32,
+) -> i32 {
     if ptr.is_null() {
         return 0;
     }
@@ -297,15 +324,35 @@ pub unsafe extern "C" fn cnc_combuf_queue_send(ptr: *mut c_void, buf: *mut c_voi
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_unqueue_send(ptr: *mut c_void, buf: *mut c_void, buflen: *mut i32, index: i32, extrabuf: *mut c_void, extralen: *mut i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_unqueue_send(
+    ptr: *mut c_void,
+    buf: *mut c_void,
+    buflen: *mut i32,
+    index: i32,
+    extrabuf: *mut c_void,
+    extralen: *mut i32,
+) -> i32 {
     if ptr.is_null() {
         return 0;
     }
-    CommBufferClass::UnQueue_Send(ptr as *mut CommBufferClass, buf, buflen, index, extrabuf, extralen)
+    CommBufferClass::UnQueue_Send(
+        ptr as *mut CommBufferClass,
+        buf,
+        buflen,
+        index,
+        extrabuf,
+        extralen,
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_queue_receive(ptr: *mut c_void, buf: *mut c_void, buflen: i32, extrabuf: *mut c_void, extralen: i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_queue_receive(
+    ptr: *mut c_void,
+    buf: *mut c_void,
+    buflen: i32,
+    extrabuf: *mut c_void,
+    extralen: i32,
+) -> i32 {
     if ptr.is_null() {
         return 0;
     }
@@ -313,11 +360,25 @@ pub unsafe extern "C" fn cnc_combuf_queue_receive(ptr: *mut c_void, buf: *mut c_
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_unqueue_receive(ptr: *mut c_void, buf: *mut c_void, buflen: *mut i32, index: i32, extrabuf: *mut c_void, extralen: *mut i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_unqueue_receive(
+    ptr: *mut c_void,
+    buf: *mut c_void,
+    buflen: *mut i32,
+    index: i32,
+    extrabuf: *mut c_void,
+    extralen: *mut i32,
+) -> i32 {
     if ptr.is_null() {
         return 0;
     }
-    CommBufferClass::UnQueue_Receive(ptr as *mut CommBufferClass, buf, buflen, index, extrabuf, extralen)
+    CommBufferClass::UnQueue_Receive(
+        ptr as *mut CommBufferClass,
+        buf,
+        buflen,
+        index,
+        extrabuf,
+        extralen,
+    )
 }
 
 #[no_mangle]
@@ -367,9 +428,23 @@ pub extern "C" fn cnc_combuf_reset_response_time(ptr: *mut c_void) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_configure_debug(ptr: *mut c_void, offset: i32, size: i32, names: *mut *mut c_char, start: i32, count: i32) {
+pub unsafe extern "C" fn cnc_combuf_configure_debug(
+    ptr: *mut c_void,
+    offset: i32,
+    size: i32,
+    names: *mut *mut c_char,
+    start: i32,
+    count: i32,
+) {
     if !ptr.is_null() {
-        CommBufferClass::Configure_Debug(ptr as *mut CommBufferClass, offset, size, names, start, count);
+        CommBufferClass::Configure_Debug(
+            ptr as *mut CommBufferClass,
+            offset,
+            size,
+            names,
+            start,
+            count,
+        );
     }
 }
 
@@ -460,7 +535,12 @@ pub unsafe extern "C" fn cnc_combuf_snapshot(ptr: *mut c_void, out: *mut i64, le
 /// Copy a send entry's buffer bytes; returns BufLen (or -1 for a bad
 /// slot / inactive entry mirror: entry index into SendQueue directly).
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_send_buffer(ptr: *mut c_void, slot: i32, out: *mut c_char, cap: i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_send_buffer(
+    ptr: *mut c_void,
+    slot: i32,
+    out: *mut c_char,
+    cap: i32,
+) -> i32 {
     if ptr.is_null() {
         return -1;
     }
@@ -477,7 +557,12 @@ pub unsafe extern "C" fn cnc_combuf_send_buffer(ptr: *mut c_void, slot: i32, out
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_send_extra(ptr: *mut c_void, slot: i32, out: *mut c_char, cap: i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_send_extra(
+    ptr: *mut c_void,
+    slot: i32,
+    out: *mut c_char,
+    cap: i32,
+) -> i32 {
     if ptr.is_null() {
         return -1;
     }
@@ -494,7 +579,12 @@ pub unsafe extern "C" fn cnc_combuf_send_extra(ptr: *mut c_void, slot: i32, out:
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_receive_buffer(ptr: *mut c_void, slot: i32, out: *mut c_char, cap: i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_receive_buffer(
+    ptr: *mut c_void,
+    slot: i32,
+    out: *mut c_char,
+    cap: i32,
+) -> i32 {
     if ptr.is_null() {
         return -1;
     }
@@ -511,7 +601,12 @@ pub unsafe extern "C" fn cnc_combuf_receive_buffer(ptr: *mut c_void, slot: i32, 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_combuf_receive_extra(ptr: *mut c_void, slot: i32, out: *mut c_char, cap: i32) -> i32 {
+pub unsafe extern "C" fn cnc_combuf_receive_extra(
+    ptr: *mut c_void,
+    slot: i32,
+    out: *mut c_char,
+    cap: i32,
+) -> i32 {
     if ptr.is_null() {
         return -1;
     }
