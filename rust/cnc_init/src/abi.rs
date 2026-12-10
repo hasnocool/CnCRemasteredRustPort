@@ -126,7 +126,12 @@ pub unsafe extern "C" fn cnc_init_file_snapshot(
     if file.is_null() || out.is_null() || len <= 0 {
         return 0;
     }
-    let n = unsafe { (*file).DataLen.min(len as i64).min((*file).Data.len() as i64) };
+    let n = unsafe {
+        (*file)
+            .DataLen
+            .min(len as i64)
+            .min((*file).Data.len() as i64)
+    };
     if n <= 0 {
         return 0;
     }

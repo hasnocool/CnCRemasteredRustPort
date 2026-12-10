@@ -4,20 +4,17 @@ use std::ffi::{c_char, c_void};
 // The object-model state the translation reaches but could not define.
 // ---------------------------------------------------------------------------
 
-pub static mut Frame_0: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| 0);
+pub static mut Frame_0: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| 0);
 pub static mut _1_2_38: std::cell::LazyCell<fixed> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
-pub static mut BodyShape_48: std::cell::LazyCell<[i32; 32]> =
-    std::cell::LazyCell::new(|| [0; 32]);
+pub static mut BodyShape_48: std::cell::LazyCell<[i32; 32]> = std::cell::LazyCell::new(|| [0; 32]);
 pub static mut SelectShapes_50: std::cell::LazyCell<*const c_void> =
     std::cell::LazyCell::new(|| std::ptr::null());
 pub static mut Map_56: std::cell::LazyCell<MapClass> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut PlayerPtr_58: std::cell::LazyCell<*mut HouseClass> =
     std::cell::LazyCell::new(|| std::ptr::null_mut());
-pub static mut ScenarioInit_60: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| 0);
+pub static mut ScenarioInit_60: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut Rule_61: std::cell::LazyCell<RulesClass> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut Session_62: std::cell::LazyCell<SessionClass> =
@@ -46,10 +43,8 @@ pub static mut AircraftTypes_112: std::cell::LazyCell<[AircraftTypeClass; 7]> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut OverlayTypes_114: std::cell::LazyCell<[OverlayTypeClass; 25]> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
-pub static mut Debug_Map_133: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| false);
-pub static mut IsTheaterShape_134: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| 0);
+pub static mut Debug_Map_133: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| false);
+pub static mut IsTheaterShape_134: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut Vessels_135: std::cell::LazyCell<DynamicVectorClass_VesselClass_ptr_> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut OutList_136: std::cell::LazyCell<DynamicVectorClass_EventClass_> =
@@ -1331,7 +1326,10 @@ pub unsafe fn operator_post_dec_12(mut value: *mut UrgencyType, mut _a1: i32) ->
     (*value) = ((((*value) as i32) - (1)) as UrgencyType);
     return &mut (*value);
 }
-pub unsafe fn operator_post_inc_13(mut value: *mut StrategyType, mut _a1: i32) -> *mut StrategyType {
+pub unsafe fn operator_post_inc_13(
+    mut value: *mut StrategyType,
+    mut _a1: i32,
+) -> *mut StrategyType {
     (*value) = ((((*value) as i32) + (1)) as StrategyType);
     return &mut (*value);
 }
@@ -1427,23 +1425,27 @@ pub const MZoneType_MZONE_FIRST: MZoneType = 0;
 struct PRECISION_15_SyncCell<T>(T);
 impl<T> std::ops::Deref for PRECISION_15_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for PRECISION_15_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_15_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_15() -> PRECISION_15_SyncCell<u32> {
-    PRECISION_15_SyncCell(unsafe {  (((1) << (16)) as u32) 
-    })
+    PRECISION_15_SyncCell(unsafe { (((1) << (16)) as u32) })
 }
 
 /// The static, initialised exactly once.
-pub static PRECISION_15: std::sync::OnceLock<PRECISION_15_SyncCell<u32>> = std::sync::OnceLock::new();
+pub static PRECISION_15: std::sync::OnceLock<PRECISION_15_SyncCell<u32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn PRECISION_15_get() -> &'static u32 {
-    &PRECISION_15.get_or_init(|| unsafe { __static_init_PRECISION_15() }).0
+    &PRECISION_15
+        .get_or_init(|| unsafe { __static_init_PRECISION_15() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -1550,10 +1552,10 @@ pub unsafe fn operator_lt_20(mut lvalue: u32, rvalue: *const fixed) -> bool {
     return {
         let mut __tmp_8: fixed = std::mem::zeroed();
         (unsafe {
-            ((*{
-                    fixed::construct_2(&raw mut __tmp_8, lvalue);
-                    &mut __tmp_8
-                })) < ((*(rvalue)))
+            (*{
+                fixed::construct_2(&raw mut __tmp_8, lvalue);
+                &mut __tmp_8
+            }) < (*(rvalue))
         })
     };
 }
@@ -1561,10 +1563,10 @@ pub unsafe fn operator_gt_21(mut lvalue: u32, rvalue: *const fixed) -> bool {
     return {
         let mut __tmp_9: fixed = std::mem::zeroed();
         (unsafe {
-            ((*{
-                    fixed::construct_2(&raw mut __tmp_9, lvalue);
-                    &mut __tmp_9
-                })) > ((*(rvalue)))
+            (*{
+                fixed::construct_2(&raw mut __tmp_9, lvalue);
+                &mut __tmp_9
+            }) > (*(rvalue))
         })
     };
 }
@@ -1572,10 +1574,10 @@ pub unsafe fn operator_le_22(mut lvalue: u32, rvalue: *const fixed) -> bool {
     return {
         let mut __tmp_10: fixed = std::mem::zeroed();
         (unsafe {
-            ((*{
-                    fixed::construct_2(&raw mut __tmp_10, lvalue);
-                    &mut __tmp_10
-                })) <= ((*(rvalue)))
+            (*{
+                fixed::construct_2(&raw mut __tmp_10, lvalue);
+                &mut __tmp_10
+            }) <= (*(rvalue))
         })
     };
 }
@@ -1583,10 +1585,10 @@ pub unsafe fn operator_ge_23(mut lvalue: u32, rvalue: *const fixed) -> bool {
     return {
         let mut __tmp_11: fixed = std::mem::zeroed();
         (unsafe {
-            ((*{
-                    fixed::construct_2(&raw mut __tmp_11, lvalue);
-                    &mut __tmp_11
-                })) >= ((*(rvalue)))
+            (*{
+                fixed::construct_2(&raw mut __tmp_11, lvalue);
+                &mut __tmp_11
+            }) >= (*(rvalue))
         })
     };
 }
@@ -1594,10 +1596,10 @@ pub unsafe fn operator_eq_24(mut lvalue: u32, rvalue: *const fixed) -> bool {
     return {
         let mut __tmp_12: fixed = std::mem::zeroed();
         (unsafe {
-            ((*{
-                    fixed::construct_2(&raw mut __tmp_12, lvalue);
-                    &mut __tmp_12
-                })) == ((*(rvalue)))
+            (*{
+                fixed::construct_2(&raw mut __tmp_12, lvalue);
+                &mut __tmp_12
+            }) == (*(rvalue))
         })
     };
 }
@@ -1605,10 +1607,10 @@ pub unsafe fn operator_ne_25(mut lvalue: u32, rvalue: *const fixed) -> bool {
     return {
         let mut __tmp_13: fixed = std::mem::zeroed();
         (unsafe {
-            ((*{
-                    fixed::construct_2(&raw mut __tmp_13, lvalue);
-                    &mut __tmp_13
-                })) != ((*(rvalue)))
+            (*{
+                fixed::construct_2(&raw mut __tmp_13, lvalue);
+                &mut __tmp_13
+            }) != (*(rvalue))
         })
     };
 }
@@ -1643,56 +1645,60 @@ pub unsafe fn operator_sub_assign_29(lvalue: *mut i32, rvalue: *const fixed) -> 
 pub unsafe fn Round_Up_30(__return: *mut fixed, mut value: *const fixed) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Round_Up(&raw mut temp) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
 pub unsafe fn Round_Down_31(__return: *mut fixed, mut value: *const fixed) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Round_Down(&raw mut temp) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
 pub unsafe fn Round_32(__return: *mut fixed, mut value: *const fixed) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Round(&raw mut temp) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
 pub unsafe fn Saturate_33(__return: *mut fixed, mut value: *const fixed, mut capvalue: u32) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Saturate_43(&raw mut temp, capvalue) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
 pub unsafe fn Saturate_34(__return: *mut fixed, mut value: *const fixed, capvalue: *const fixed) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Saturate_44(&raw mut temp, capvalue) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
 pub unsafe fn Sub_Saturate_35(__return: *mut fixed, mut value: *const fixed, mut capvalue: u32) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Sub_Saturate_45(&raw mut temp, capvalue) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
-pub unsafe fn Sub_Saturate_36(__return: *mut fixed, mut value: *const fixed, capvalue: *const fixed) {
+pub unsafe fn Sub_Saturate_36(
+    __return: *mut fixed,
+    mut value: *const fixed,
+    capvalue: *const fixed,
+) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Sub_Saturate_46(&raw mut temp, capvalue) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
 pub unsafe fn Inverse_37(__return: *mut fixed, mut value: *const fixed) {
     let mut temp: fixed = unsafe { std::ptr::read(value) };
     (unsafe { fixed::Inverse(&raw mut temp) });
-    std::ptr::write(__return, temp);;
+    std::ptr::write(__return, temp);
     return;
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_44 {
-    pub Whole: u16,
     pub Fraction: u16,
+    pub Whole: u16,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -1714,10 +1720,8 @@ impl fixed {
     pub unsafe fn construct_5(this: *mut Self, mut numerator: i32, mut denominator: i32) {
         (&raw mut (*this).Data).write(<anon_43>::default());
         (*this).Data.Raw = if (denominator != 0) {
-            ((((numerator as u64).wrapping_mul(
-                ((*PRECISION_15_get_mut()) as u64),
-            ))
-            .wrapping_div(((denominator as u32) as u64))) as u32)
+            ((((numerator as u64).wrapping_mul(((*PRECISION_15_get_mut()) as u64)))
+                .wrapping_div(((denominator as u32) as u64))) as u32)
         } else {
             0_u32
         };
@@ -1734,8 +1738,7 @@ impl fixed {
     }
     pub unsafe fn construct_3(this: *mut Self, mut value: f32) {
         (&raw mut (*this).Data).write(<anon_43>::default());
-        value += ((1_f32)
-            / (((*PRECISION_15_get_mut()) << (1)) as f32));
+        value += ((1_f32) / (((*PRECISION_15_get_mut()) << (1)) as f32));
         (*this).Data.Composite.Fraction = ((((value) - (((value as u16) as i32) as f32))
             * ((*PRECISION_15_get_mut()) as f32))
             as u16);
@@ -1746,16 +1749,13 @@ impl fixed {
         (*this).Data.Raw = 0_u32;
     }
     pub unsafe fn to_u32(this: *const Self) -> u32 {
-        return (((((*this).Data.Raw as u64).wrapping_add(
-            (((*PRECISION_15_get_mut()) >> (1)) as u64),
-        ))
-        .wrapping_div(((*PRECISION_15_get_mut()) as u64)))
-            as u32);
+        return (((((*this).Data.Raw as u64)
+            .wrapping_add((((*PRECISION_15_get_mut()) >> (1)) as u64)))
+        .wrapping_div(((*PRECISION_15_get_mut()) as u64))) as u32);
     }
     pub unsafe fn operator_mul_assign_9(this: *mut Self, rvalue: *const fixed) -> *mut fixed {
         (*this).Data.Raw = (((((*this).Data.Raw as u64).wrapping_mul(((*rvalue).Data.Raw as u64)))
-            .wrapping_div(((*PRECISION_15_get_mut()) as u64)))
-            as u32);
+            .wrapping_div(((*PRECISION_15_get_mut()) as u64))) as u32);
         return &mut (*this);
     }
     pub unsafe fn operator_mul_assign_10(this: *mut Self, mut rvalue: i32) -> *mut fixed {
@@ -1763,16 +1763,11 @@ impl fixed {
         return &mut (*this);
     }
     pub unsafe fn operator_div_assign_11(this: *mut Self, rvalue: *const fixed) -> *mut fixed {
-        if (((*rvalue).Data.Raw) != (0_u32))
-            && (((*rvalue).Data.Raw)
-                != (*PRECISION_15_get_mut()))
+        if (((*rvalue).Data.Raw) != (0_u32)) && (((*rvalue).Data.Raw) != (*PRECISION_15_get_mut()))
         {
-            (*this).Data.Raw = ((((((*this).Data.Raw as u64).wrapping_mul(
-                ((*PRECISION_15_get_mut()) as u64),
-            ))
-            .wrapping_add(
-                (((*PRECISION_15_get_mut()) >> (1)) as u64),
-            ))
+            (*this).Data.Raw = ((((((*this).Data.Raw as u64)
+                .wrapping_mul(((*PRECISION_15_get_mut()) as u64)))
+            .wrapping_add((((*PRECISION_15_get_mut()) >> (1)) as u64)))
             .wrapping_div(((*rvalue).Data.Raw as u64))) as u32);
         }
         return &mut (*this);
@@ -1794,15 +1789,18 @@ impl fixed {
     pub unsafe fn operator_mul_15(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
         {
             let mut __tmp_14: fixed = std::mem::zeroed();
-            std::ptr::write(__return, *(unsafe {
+            std::ptr::write(
+                __return,
+                *(unsafe {
                     fixed::operator_mul_assign_9(
                         &mut (*{
-                            std::ptr::copy(this, &raw mut __tmp_14, 1);;
+                            std::ptr::copy(this, &raw mut __tmp_14, 1);
                             &mut __tmp_14
                         }),
                         rvalue,
                     )
-                }));
+                }),
+            );
         };
         return;
     }
@@ -1814,7 +1812,7 @@ impl fixed {
                     &raw const (*(unsafe {
                         fixed::operator_mul_assign_10(
                             &mut (*{
-                                std::ptr::copy(this, &raw mut __tmp_15, 1);;
+                                std::ptr::copy(this, &raw mut __tmp_15, 1);
                                 &mut __tmp_15
                             }),
                             rvalue,
@@ -1827,15 +1825,18 @@ impl fixed {
     pub unsafe fn operator_div_17(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
         {
             let mut __tmp_16: fixed = std::mem::zeroed();
-            std::ptr::write(__return, *(unsafe {
+            std::ptr::write(
+                __return,
+                *(unsafe {
                     fixed::operator_div_assign_11(
                         &mut (*{
-                            std::ptr::copy(this, &raw mut __tmp_16, 1);;
+                            std::ptr::copy(this, &raw mut __tmp_16, 1);
                             &mut __tmp_16
                         }),
                         rvalue,
                     )
-                }));
+                }),
+            );
         };
         return;
     }
@@ -1847,7 +1848,7 @@ impl fixed {
                     &raw const (*(unsafe {
                         fixed::operator_div_assign_12(
                             &mut (*{
-                                std::ptr::copy(this, &raw mut __tmp_17, 1);;
+                                std::ptr::copy(this, &raw mut __tmp_17, 1);
                                 &mut __tmp_17
                             }),
                             rvalue,
@@ -1860,15 +1861,18 @@ impl fixed {
     pub unsafe fn operator_add_19(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
         {
             let mut __tmp_18: fixed = std::mem::zeroed();
-            std::ptr::write(__return, *(unsafe {
+            std::ptr::write(
+                __return,
+                *(unsafe {
                     fixed::operator_add_assign(
                         &mut (*{
-                            std::ptr::copy(this, &raw mut __tmp_18, 1);;
+                            std::ptr::copy(this, &raw mut __tmp_18, 1);
                             &mut __tmp_18
                         }),
                         rvalue,
                     )
-                }));
+                }),
+            );
         };
         return;
     }
@@ -1882,7 +1886,7 @@ impl fixed {
                         fixed::construct_1(&raw mut _rvalue, rvalue);
                         fixed::operator_add_assign(
                             &mut (*{
-                                std::ptr::copy(this, &raw mut __tmp_19, 1);;
+                                std::ptr::copy(this, &raw mut __tmp_19, 1);
                                 &mut __tmp_19
                             }),
                             &mut _rvalue,
@@ -1895,15 +1899,18 @@ impl fixed {
     pub unsafe fn operator_sub_21(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
         {
             let mut __tmp_20: fixed = std::mem::zeroed();
-            std::ptr::write(__return, *(unsafe {
+            std::ptr::write(
+                __return,
+                *(unsafe {
                     fixed::operator_sub_assign(
                         &mut (*{
-                            std::ptr::copy(this, &raw mut __tmp_20, 1);;
+                            std::ptr::copy(this, &raw mut __tmp_20, 1);
                             &mut __tmp_20
                         }),
                         rvalue,
                     )
-                }));
+                }),
+            );
         };
         return;
     }
@@ -1917,7 +1924,7 @@ impl fixed {
                         fixed::construct_1(&raw mut _rvalue, rvalue);
                         fixed::operator_sub_assign(
                             &mut (*{
-                                std::ptr::copy(this, &raw mut __tmp_21, 1);;
+                                std::ptr::copy(this, &raw mut __tmp_21, 1);
                                 &mut __tmp_21
                             }),
                             &mut _rvalue,
@@ -1938,30 +1945,36 @@ impl fixed {
     pub unsafe fn operator_shr(this: *const Self, __return: *mut fixed, mut rvalue: u32) {
         {
             let mut __tmp_22: fixed = std::mem::zeroed();
-            std::ptr::write(__return, *(unsafe {
+            std::ptr::write(
+                __return,
+                *(unsafe {
                     fixed::operator_shr_assign(
                         &mut (*{
-                            std::ptr::copy(this, &raw mut __tmp_22, 1);;
+                            std::ptr::copy(this, &raw mut __tmp_22, 1);
                             &mut __tmp_22
                         }),
                         rvalue,
                     )
-                }));
+                }),
+            );
         };
         return;
     }
     pub unsafe fn operator_shl(this: *const Self, __return: *mut fixed, mut rvalue: u32) {
         {
             let mut __tmp_23: fixed = std::mem::zeroed();
-            std::ptr::write(__return, *(unsafe {
+            std::ptr::write(
+                __return,
+                *(unsafe {
                     fixed::operator_shl_assign(
                         &mut (*{
-                            std::ptr::copy(this, &raw mut __tmp_23, 1);;
+                            std::ptr::copy(this, &raw mut __tmp_23, 1);
                             &mut __tmp_23
                         }),
                         rvalue,
                     )
-                }));
+                }),
+            );
         };
         return;
     }
@@ -1969,79 +1982,55 @@ impl fixed {
         return (((*this).Data.Raw) == (0_u32));
     }
     pub unsafe fn operator_lt_34(this: *const Self, mut rvalue: i32) -> bool {
-        return (((*this).Data.Raw)
-            < ((rvalue as u32)
-                .wrapping_mul((*PRECISION_15_get_mut()))));
+        return (((*this).Data.Raw) < ((rvalue as u32).wrapping_mul((*PRECISION_15_get_mut()))));
     }
     pub unsafe fn operator_gt_35(this: *const Self, mut rvalue: i32) -> bool {
-        return (((*this).Data.Raw)
-            > ((rvalue as u32)
-                .wrapping_mul((*PRECISION_15_get_mut()))));
+        return (((*this).Data.Raw) > ((rvalue as u32).wrapping_mul((*PRECISION_15_get_mut()))));
     }
     pub unsafe fn operator_le_36(this: *const Self, mut rvalue: i32) -> bool {
-        return (((*this).Data.Raw)
-            <= ((rvalue as u32)
-                .wrapping_mul((*PRECISION_15_get_mut()))));
+        return (((*this).Data.Raw) <= ((rvalue as u32).wrapping_mul((*PRECISION_15_get_mut()))));
     }
     pub unsafe fn operator_ge_37(this: *const Self, mut rvalue: i32) -> bool {
-        return (((*this).Data.Raw)
-            >= ((rvalue as u32)
-                .wrapping_mul((*PRECISION_15_get_mut()))));
+        return (((*this).Data.Raw) >= ((rvalue as u32).wrapping_mul((*PRECISION_15_get_mut()))));
     }
     pub unsafe fn operator_eq_38(this: *const Self, mut rvalue: i32) -> bool {
-        return (((*this).Data.Raw)
-            == ((rvalue as u32)
-                .wrapping_mul((*PRECISION_15_get_mut()))));
+        return (((*this).Data.Raw) == ((rvalue as u32).wrapping_mul((*PRECISION_15_get_mut()))));
     }
     pub unsafe fn operator_ne_39(this: *const Self, mut rvalue: i32) -> bool {
-        return (((*this).Data.Raw)
-            != ((rvalue as u32)
-                .wrapping_mul((*PRECISION_15_get_mut()))));
+        return (((*this).Data.Raw) != ((rvalue as u32).wrapping_mul((*PRECISION_15_get_mut()))));
     }
     pub unsafe fn Round_Up(this: *mut Self) {
-        (*this).Data.Raw = ((*this).Data.Raw).wrapping_add(
-            (((*PRECISION_15_get_mut())
-                .wrapping_sub((1_u32 as u32))) as u32),
-        );
+        (*this).Data.Raw = ((*this).Data.Raw)
+            .wrapping_add((((*PRECISION_15_get_mut()).wrapping_sub((1_u32 as u32))) as u32));
         (*this).Data.Composite.Fraction = 0_u16;
     }
     pub unsafe fn Round_Down(this: *mut Self) {
         (*this).Data.Composite.Fraction = 0_u16;
     }
     pub unsafe fn Round(this: *mut Self) {
-        if (((*this).Data.Composite.Fraction as u32)
-            >= ((*PRECISION_15_get_mut()) >> (1)))
-        {
+        if (((*this).Data.Composite.Fraction as u32) >= ((*PRECISION_15_get_mut()) >> (1))) {
             (unsafe { fixed::Round_Up(this) });
         }
         (unsafe { fixed::Round_Down(this) });
     }
     pub unsafe fn Saturate_43(this: *mut Self, mut capvalue: u32) {
-        if (((*this).Data.Raw)
-            > ((capvalue)
-                .wrapping_mul((*PRECISION_15_get_mut()))))
-        {
-            (*this).Data.Raw = (capvalue)
-                .wrapping_mul((*PRECISION_15_get_mut()));
+        if (((*this).Data.Raw) > ((capvalue).wrapping_mul((*PRECISION_15_get_mut())))) {
+            (*this).Data.Raw = (capvalue).wrapping_mul((*PRECISION_15_get_mut()));
         }
     }
     pub unsafe fn Saturate_44(this: *mut Self, capvalue: *const fixed) {
-        if (unsafe { ((*this)) > ((*(capvalue))) }) {
+        if (unsafe { (*this) > (*(capvalue)) }) {
             (*this) = (*capvalue);
         }
     }
     pub unsafe fn Sub_Saturate_45(this: *mut Self, mut capvalue: u32) {
-        if (((*this).Data.Raw)
-            >= ((capvalue)
-                .wrapping_mul((*PRECISION_15_get_mut()))))
-        {
-            (*this).Data.Raw = ((capvalue)
-                .wrapping_mul((*PRECISION_15_get_mut())))
-            .wrapping_sub((1_u32 as u32));
+        if (((*this).Data.Raw) >= ((capvalue).wrapping_mul((*PRECISION_15_get_mut())))) {
+            (*this).Data.Raw =
+                ((capvalue).wrapping_mul((*PRECISION_15_get_mut()))).wrapping_sub((1_u32 as u32));
         }
     }
     pub unsafe fn Sub_Saturate_46(this: *mut Self, capvalue: *const fixed) {
-        if (unsafe { ((*this)) >= ((*(capvalue))) }) {
+        if (unsafe { (*this) >= (*(capvalue)) }) {
             (*this).Data.Raw = ((*capvalue).Data.Raw).wrapping_sub((1_u32 as u32));
         }
     }
@@ -2070,7 +2059,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2084,7 +2073,7 @@ impl Default for NoInitClass {
         unsafe {
             {
                 let mut __v: NoInitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2131,7 +2120,7 @@ impl Default for CCPtr_TriggerTypeClass_ {
         unsafe {
             {
                 let mut __v: CCPtr_TriggerTypeClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2183,7 +2172,7 @@ impl Default for CCPtr_FactoryClass_ {
         unsafe {
             {
                 let mut __v: CCPtr_FactoryClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2359,7 +2348,7 @@ impl Default for RegionClass {
         unsafe {
             {
                 let mut __v: RegionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2426,7 +2415,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2499,7 +2488,7 @@ impl Default for FacingClass {
         unsafe {
             {
                 let mut __v: FacingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2546,7 +2535,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2591,7 +2580,7 @@ impl Default for WeaponTypeClass {
         unsafe {
             {
                 let mut __v: WeaponTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2630,7 +2619,7 @@ impl Default for HouseStaticClass {
         unsafe {
             {
                 let mut __v: HouseStaticClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2802,7 +2791,7 @@ impl Default for AbstractClass {
         unsafe {
             {
                 let mut __v: AbstractClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2837,7 +2826,7 @@ pub struct ObjectClass {
     pub SaveLoadPadding_ObjectClass: [u8; 16],
 }
 impl ObjectClass {
-pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).IsDown).write(0_u32);
         (&raw mut (*this).IsToDamage).write(0_u32);
         (&raw mut (*this).IsToDisplay).write(0_u32);
@@ -2850,17 +2839,17 @@ pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Strength).write(0_i16);
         (&raw mut (*this).SaveLoadPadding_ObjectClass).write([0_u8; 16]);
     }
-pub unsafe fn IsInLimboFlag(this: *const Self) -> bool {
+    pub unsafe fn IsInLimboFlag(this: *const Self) -> bool {
         return (((*this).IsInLimbo) != 0);
     }
-unsafe fn Scatter(&mut self, mut threat: u32, forced: bool, nokidding: bool) {}
+    unsafe fn Scatter(&mut self, mut threat: u32, forced: bool, nokidding: bool) {}
 }
 impl Default for ObjectClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2984,7 +2973,12 @@ impl RadioClass {
     ) -> RadioMessageType {
         return (unsafe {
             let _param: *mut i64 = &mut (*this).LParam;
-            RadioClass::Transmit_Message_6((this as *mut RadioClass), message, _param, std::ptr::null_mut())
+            RadioClass::Transmit_Message_6(
+                (this as *mut RadioClass),
+                message,
+                _param,
+                std::ptr::null_mut(),
+            )
         });
     }
 }
@@ -2993,7 +2987,7 @@ impl Default for RadioClass {
         unsafe {
             {
                 let mut __v: RadioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3249,7 +3243,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3568,7 +3562,7 @@ impl Default for DriveClass {
         unsafe {
             {
                 let mut __v: DriveClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4038,19 +4032,19 @@ pub struct UnitClass {
     pub SaveLoadPadding_UnitClass: [u8; 28],
 }
 impl UnitClass {
-pub unsafe fn operator_eq(this: *const Self, mut type_: UnitType) -> bool {
+    pub unsafe fn operator_eq(this: *const Self, mut type_: UnitType) -> bool {
         return ((!((*this).Class).is_null())
             && (((*(*this).Class).Type as i32) == (type_ as i32)));
     }
-pub unsafe fn Nearby_Location(
+    pub unsafe fn Nearby_Location(
         this: *mut Self,
         mut techno: *mut TechnoClass,
         mut index: i32,
     ) -> i16 {
         return ((0) as i16);
     }
-pub unsafe fn Force_Track(this: *mut Self, mut track: i32, mut coord: u32) {}
-pub unsafe fn Set_Speed(this: *mut Self, mut speed: i32) {}
+    pub unsafe fn Force_Track(this: *mut Self, mut track: i32, mut coord: u32) {}
+    pub unsafe fn Set_Speed(this: *mut Self, mut speed: i32) {}
 }
 #[repr(C)]
 #[derive(Clone)]
@@ -4203,12 +4197,14 @@ pub struct InfantryClass {
     pub SaveLoadPadding_InfantryClass: [u8; 32],
 }
 impl InfantryClass {
-pub unsafe fn operator_eq(this: *const Self, mut type_: InfantryType) -> bool {
+    pub unsafe fn operator_eq(this: *const Self, mut type_: InfantryType) -> bool {
         return ((!((*this).Class).is_null())
             && (((*(*this).Class).Type as i32) == (type_ as i32)));
     }
-pub unsafe fn operator_ne(this: *const Self, mut type_: InfantryType) -> bool {
-        return (!(unsafe { InfantryClass::operator_eq(&raw const (*(this as *const InfantryClass)), type_) }));
+    pub unsafe fn operator_ne(this: *const Self, mut type_: InfantryType) -> bool {
+        return (!(unsafe {
+            InfantryClass::operator_eq(&raw const (*(this as *const InfantryClass)), type_)
+        }));
     }
 }
 #[repr(C)]
@@ -4367,17 +4363,17 @@ pub struct AircraftClass {
     pub SaveLoadPadding_AircraftClass: [u8; 28],
 }
 impl AircraftClass {
-pub unsafe fn operator_eq(this: *const Self, mut type_: AircraftType) -> bool {
+    pub unsafe fn operator_eq(this: *const Self, mut type_: AircraftType) -> bool {
         return ((!((*this).Class).is_null())
             && (((*(*this).Class).Type as i32) == (type_ as i32)));
     }
-pub unsafe fn Pose_Dir(this: *const Self) -> DirType {
+    pub unsafe fn Pose_Dir(this: *const Self) -> DirType {
         return (DirType_DIR_N);
     }
-pub unsafe fn In_Which_Layer(this: *const Self) -> LayerType {
+    pub unsafe fn In_Which_Layer(this: *const Self) -> LayerType {
         return (LayerType_LAYER_GROUND);
     }
-pub unsafe fn Nearby_Location(this: *mut Self, mut techno: *mut TechnoClass) -> u32 {
+    pub unsafe fn Nearby_Location(this: *mut Self, mut techno: *mut TechnoClass) -> u32 {
         return ((*this).Coord);
     }
 }
@@ -4454,7 +4450,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4502,7 +4498,7 @@ impl BulletClass {
     pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Class).write(std::ptr::null());
         (&raw mut (*this).Payback).write(std::ptr::null_mut());
-        
+
         (&raw mut (*this).IsInaccurate).write(0_u32);
         (&raw mut (*this).IsToAnimate).write(0_u32);
         (&raw mut (*this).Altitude).write(0_i32);
@@ -4518,7 +4514,7 @@ impl Default for BulletClass {
         unsafe {
             {
                 let mut __v: BulletClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4559,7 +4555,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4609,7 +4605,7 @@ impl Default for TriggerTypeClass {
         unsafe {
             {
                 let mut __v: TriggerTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4635,7 +4631,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4686,7 +4682,7 @@ impl Default for OverlayClass {
         unsafe {
             {
                 let mut __v: OverlayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4737,7 +4733,7 @@ impl Default for SmudgeClass {
         unsafe {
             {
                 let mut __v: SmudgeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4891,7 +4887,7 @@ impl Default for VesselClass {
         unsafe {
             {
                 let mut __v: VesselClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4919,7 +4915,7 @@ impl Default for TargetClass {
         unsafe {
             {
                 let mut __v: TargetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4956,7 +4952,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4990,7 +4986,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5204,29 +5200,33 @@ pub struct BuildingTypeClass {
     pub WarFactoryOverlay: *const c_void,
 }
 impl BuildingTypeClass {
-pub unsafe fn Is_Factory(this: *const Self) -> bool {
+    pub unsafe fn Is_Factory(this: *const Self) -> bool {
         return (((*this).IsFactory) != 0);
     }
-pub unsafe fn Get_Buildup_Data(this: *const Self) -> *const c_void {
+    pub unsafe fn Get_Buildup_Data(this: *const Self) -> *const c_void {
         return ((*this).BuildupData);
     }
-pub unsafe fn Bib_And_Offset(this: *const Self, bib: *mut SmudgeType, mut cell: *mut i16) -> bool {
+    pub unsafe fn Bib_And_Offset(
+        this: *const Self,
+        bib: *mut SmudgeType,
+        mut cell: *mut i16,
+    ) -> bool {
         return (false);
     }
-pub unsafe fn Width(this: *const Self) -> i32 {
+    pub unsafe fn Width(this: *const Self) -> i32 {
         return (0);
     }
-pub unsafe fn Height(this: *const Self) -> i32 {
+    pub unsafe fn Height(this: *const Self) -> i32 {
         return (0);
     }
-pub unsafe fn Flush_For_Placement(
+    pub unsafe fn Flush_For_Placement(
         this: *const Self,
         mut cell: i16,
         mut house: *mut HouseClass,
     ) -> bool {
         return (false);
     }
-pub unsafe fn As_Reference(mut type_: StructType) -> *const BuildingTypeClass {
+    pub unsafe fn As_Reference(mut type_: StructType) -> *const BuildingTypeClass {
         return &(*(*(unsafe {
             DynamicVectorClass_BuildingTypeClass_ptr_::Ptr_6(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_109)),
@@ -5528,10 +5528,10 @@ pub struct OverlayTypeClass {
     pub DamagePoints: i32,
 }
 impl OverlayTypeClass {
-pub unsafe fn Create_One_Of(this: *const Self, mut house: *mut HouseClass) -> *mut ObjectClass {
+    pub unsafe fn Create_One_Of(this: *const Self, mut house: *mut HouseClass) -> *mut ObjectClass {
         return std::ptr::null_mut();
     }
-pub unsafe fn As_Reference(mut type_: OverlayType) -> *const OverlayTypeClass {
+    pub unsafe fn As_Reference(mut type_: OverlayType) -> *const OverlayTypeClass {
         return &((*std::cell::LazyCell::force_mut(&mut *&raw mut OverlayTypes_114))
             [(type_ as i32) as usize]);
     }
@@ -5601,7 +5601,7 @@ impl Default for UnitTrackerClass {
         unsafe {
             {
                 let mut __v: UnitTrackerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5644,8 +5644,7 @@ impl DynamicVectorClass_BuildingClass_ptr_ {
         if (((*this).ActiveCount) >= (1024)) {
             return std::ptr::null_mut();
         }
-        let mut mem: *mut c_void =
-            cnc_malloc(::std::mem::size_of::<BuildingClass>());
+        let mut mem: *mut c_void = cnc_malloc(::std::mem::size_of::<BuildingClass>());
         (*this).Items[((*this).ActiveCount) as usize] = (mem as *mut BuildingClass);
         (*this).ActiveCount.postfix_inc();
         return (mem as *mut *mut BuildingClass);
@@ -5720,9 +5719,8 @@ impl Default for DynamicVectorClass_BaseNodeClass_ {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: DynamicVectorClass_BaseNodeClass_ =
-                    std::mem::zeroed();
-                
+                let mut __v: DynamicVectorClass_BaseNodeClass_ = std::mem::zeroed();
+
                 __v
             }
         }
@@ -5834,7 +5832,7 @@ impl Default for SidebarClass {
         unsafe {
             {
                 let mut __v: SidebarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5923,7 +5921,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5940,7 +5938,7 @@ impl Default for RadarClass {
         unsafe {
             {
                 let mut __v: RadarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5956,7 +5954,7 @@ impl Default for PowerClass {
         unsafe {
             {
                 let mut __v: PowerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6059,7 +6057,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6086,7 +6084,7 @@ impl Default for DifficultyClass {
         unsafe {
             {
                 let mut __v: DifficultyClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6145,7 +6143,7 @@ impl Default for RulesClass {
         unsafe {
             {
                 let mut __v: RulesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6183,7 +6181,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6201,7 +6199,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6232,7 +6230,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6263,7 +6261,7 @@ impl Default for BaseNodeClass {
         unsafe {
             {
                 let mut __v: BaseNodeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6288,7 +6286,7 @@ impl Default for BaseClass {
         unsafe {
             {
                 let mut __v: BaseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6536,13 +6534,10 @@ pub struct BuildingClass {
     pub SaveLoadPadding_BuildingClass: [u8; 32],
 }
 impl BuildingClass {
-pub unsafe fn operator_new_2(
-        mut _a0: usize,
-        mut ptr: *mut c_void,
-    ) -> *mut c_void {
+    pub unsafe fn operator_new_2(mut _a0: usize, mut ptr: *mut c_void) -> *mut c_void {
         return (ptr);
     }
-pub unsafe fn construct_2(this: *mut Self, mut type_: StructType, mut house: HousesType) {
+    pub unsafe fn construct_2(this: *mut Self, mut type_: StructType, mut house: HousesType) {
         CCPtr_BuildingTypeClass_::construct_2(
             &raw mut (*this).Class,
             (*(unsafe {
@@ -6608,9 +6603,9 @@ pub unsafe fn construct_2(this: *mut Self, mut type_: StructType, mut house: Hou
             (*this).IsAllowedToSell = (false as u32);
         }
     }
-pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         CCPtr_BuildingTypeClass_::construct_1(&raw mut (*this).Class, x);
-        
+
         (&raw mut (*this).ActLike).write((0 as c_char));
         (&raw mut (*this).IsToRebuild).write(0_u32);
         (&raw mut (*this).IsToRepair).write(0_u32);
@@ -6637,11 +6632,11 @@ pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).PlacementDelay, x);
         (&raw mut (*this).SaveLoadPadding_BuildingClass).write([0_u8; 32]);
     }
-pub unsafe fn to_StructType(this: *const Self) -> StructType {
+    pub unsafe fn to_StructType(this: *const Self) -> StructType {
         return (*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const (*this).Class) }))
             .Type;
     }
-pub unsafe fn Fetch_Anim_Control(this: *mut Self) -> *const BuildingTypeClass_AnimControlType {
+    pub unsafe fn Fetch_Anim_Control(this: *mut Self) -> *const BuildingTypeClass_AnimControlType {
         return (&mut (*(unsafe {
             CCPtr_BuildingTypeClass_::operator_arrow(&raw const (*this).Class)
         }))
@@ -6649,10 +6644,10 @@ pub unsafe fn Fetch_Anim_Control(this: *mut Self) -> *const BuildingTypeClass_An
             as *mut BuildingTypeClass_AnimControlType)
             .cast_const();
     }
-pub unsafe fn INI_Name() -> *mut c_char {
+    pub unsafe fn INI_Name() -> *mut c_char {
         return (c"STRUCTURES".as_ptr()).cast_mut();
     }
-unsafe fn Receive_Message(
+    unsafe fn Receive_Message(
         &mut self,
         from: *mut RadioClass,
         message: RadioMessageType,
@@ -6671,14 +6666,18 @@ unsafe fn Receive_Message(
             match { (message as i32) } {
                 __v if __v == (RadioMessageType_RADIO_CAN_LOAD as i32) => {
                     (unsafe {
-                        RadioClass::Receive_Message(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Receive_Message(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             from,
                             message,
                             param,
                         )
                     });
                     if !(unsafe {
-                        HouseClass::Is_Ally_14(&raw const (*(self.House).cast_const()), (from as *const ObjectClass))
+                        HouseClass::Is_Ally_14(
+                            &raw const (*(self.House).cast_const()),
+                            (from as *const ObjectClass),
+                        )
                     }) {
                         return (RadioMessageType_RADIO_STATIC);
                     }
@@ -6694,7 +6693,9 @@ unsafe fn Receive_Message(
                             .Type as i32)
                                 != (StructType_STRUCT_REFINERY as i32)))
                             && (unsafe {
-                                RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass))
+                                RadioClass::In_Radio_Contact(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
+                                )
                             }))
                     {
                         return (RadioMessageType_RADIO_NEGATIVE);
@@ -6707,8 +6708,11 @@ unsafe fn Receive_Message(
                             .Type as i32)
                         } {
                             __v if __v == (StructType_STRUCT_AIRSTRIP as i32) => {
-                                if (((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
-                                    as i32)
+                                if (((unsafe {
+                                    AbstractClass::What_Am_I(
+                                        &raw const (*(from as *const AbstractClass)),
+                                    )
+                                }) as i32)
                                     == (RTTIType_RTTI_AIRCRAFT as i32))
                                     && ((*(*(from as *const AircraftClass)).Class).IsFixedWing != 0)
                                 {
@@ -6717,8 +6721,11 @@ unsafe fn Receive_Message(
                                 break 'switch;
                             }
                             __v if __v == (StructType_STRUCT_HELIPAD as i32) => {
-                                if (((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
-                                    as i32)
+                                if (((unsafe {
+                                    AbstractClass::What_Am_I(
+                                        &raw const (*(from as *const AbstractClass)),
+                                    )
+                                }) as i32)
                                     == (RTTIType_RTTI_AIRCRAFT as i32))
                                     && (!((*(*(from as *const AircraftClass)).Class).IsFixedWing
                                         != 0))
@@ -6728,15 +6735,22 @@ unsafe fn Receive_Message(
                                 break 'switch;
                             }
                             __v if __v == (StructType_STRUCT_REPAIR as i32) => {
-                                if (((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
-                                    as i32)
+                                if (((unsafe {
+                                    AbstractClass::What_Am_I(
+                                        &raw const (*(from as *const AbstractClass)),
+                                    )
+                                }) as i32)
                                     == (RTTIType_RTTI_UNIT as i32))
-                                    || (((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
-                                        as i32)
+                                    || (((unsafe {
+                                        AbstractClass::What_Am_I(
+                                            &raw const (*(from as *const AbstractClass)),
+                                        )
+                                    }) as i32)
                                         == (RTTIType_RTTI_AIRCRAFT as i32))
                                 {
                                     if (((unsafe {
-                                        RadioClass::Transmit_Message_8(((self as *mut BuildingClass) as *mut RadioClass),
+                                        RadioClass::Transmit_Message_8(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
                                             RadioMessageType_RADIO_ON_DEPOT,
                                             (from as *mut RadioClass),
                                         )
@@ -6749,8 +6763,11 @@ unsafe fn Receive_Message(
                                 return (RadioMessageType_RADIO_NEGATIVE);
                             }
                             __v if __v == (StructType_STRUCT_REFINERY as i32) => {
-                                if ((((unsafe { AbstractClass::What_Am_I(&raw const (*(from as *const AbstractClass))) })
-                                    as i32)
+                                if ((((unsafe {
+                                    AbstractClass::What_Am_I(
+                                        &raw const (*(from as *const AbstractClass)),
+                                    )
+                                }) as i32)
                                     == (RTTIType_RTTI_UNIT as i32))
                                     && (unsafe {
                                         UnitClass::operator_eq(
@@ -6762,12 +6779,15 @@ unsafe fn Receive_Message(
                                         &mut *&raw mut ScenarioInit_60,
                                     )) != 0)
                                         || (!(unsafe {
-                                            TechnoClass::Is_Something_Attached(((self as *mut BuildingClass) as *mut TechnoClass),
+                                            TechnoClass::Is_Something_Attached(
+                                                ((self as *mut BuildingClass) as *mut TechnoClass),
                                             )
                                         })))
                                 {
                                     return (if ((unsafe {
-                                        RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                                        RadioClass::Contact_With_Whom(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
+                                        )
                                     }) != (from as *mut TechnoClass))
                                     {
                                         RadioMessageType_RADIO_ROGER
@@ -6798,7 +6818,8 @@ unsafe fn Receive_Message(
                             __v if __v == (StructType_STRUCT_REPAIR as i32) => {
                                 self.IsReadyToCommence = (true as u32);
                                 (unsafe {
-                                    MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                    MissionClass::Assign_Mission(
+                                        ((self as *mut BuildingClass) as *mut MissionClass),
                                         MissionType_MISSION_REPAIR,
                                     )
                                 });
@@ -6814,7 +6835,8 @@ unsafe fn Receive_Message(
                                 || __v == (StructType_STRUCT_HELIPAD as i32) =>
                             {
                                 (unsafe {
-                                    MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                    MissionClass::Assign_Mission(
+                                        ((self as *mut BuildingClass) as *mut MissionClass),
                                         MissionType_MISSION_REPAIR,
                                     )
                                 });
@@ -6845,7 +6867,8 @@ unsafe fn Receive_Message(
                 }
                 __v if __v == (RadioMessageType_RADIO_DOCKING as i32) => {
                     (unsafe {
-                        RadioClass::Receive_Message(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Receive_Message(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             from,
                             message,
                             param,
@@ -6870,30 +6893,36 @@ unsafe fn Receive_Message(
                         == (StructType_STRUCT_REPAIR as i32))
                     {
                         if ((unsafe {
-                            RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                            RadioClass::Contact_With_Whom(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
                         }) != (from as *mut TechnoClass))
                         {
                             if (((unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_ON_DEPOT,
                                 )
                             }) as i32)
                                 == (RadioMessageType_RADIO_ROGER as i32))
                             {
                                 if (((unsafe {
-                                    RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                    RadioClass::Transmit_Message_7(
+                                        ((self as *mut BuildingClass) as *mut RadioClass),
                                         RadioMessageType_RADIO_NEED_REPAIR,
                                     )
                                 }) as i32)
                                     == (RadioMessageType_RADIO_NEGATIVE as i32))
                                 {
                                     (unsafe {
-                                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                        RadioClass::Transmit_Message_7(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
                                             RadioMessageType_RADIO_RUN_AWAY,
                                         )
                                     });
                                     (unsafe {
-                                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                        RadioClass::Transmit_Message_7(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
                                             RadioMessageType_RADIO_OVER_OUT,
                                         )
                                     });
@@ -6902,16 +6931,22 @@ unsafe fn Receive_Message(
                             }
                         }
                     }
-                    if !(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) }) {
+                    if !(unsafe {
+                        RadioClass::In_Radio_Contact(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
+                        )
+                    }) {
                         (unsafe {
-                            RadioClass::Transmit_Message_8(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_8(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_HELLO,
                                 (from as *mut RadioClass),
                             )
                         });
                     }
                     if (((unsafe {
-                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Transmit_Message_7(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             RadioMessageType_RADIO_NEED_TO_MOVE,
                         )
                     }) as i32)
@@ -6926,19 +6961,24 @@ unsafe fn Receive_Message(
                             } {
                                 __v if __v == (StructType_STRUCT_AIRSTRIP as i32) => {
                                     (*param) = ((unsafe {
-                                        ObjectClass::As_Target(((self as *mut BuildingClass) as *mut ObjectClass))
+                                        ObjectClass::As_Target(
+                                            ((self as *mut BuildingClass) as *mut ObjectClass),
+                                        )
                                     }) as i64);
                                     break 'switch;
                                 }
                                 __v if __v == (StructType_STRUCT_HELIPAD as i32) => {
                                     (*param) = ((unsafe {
-                                        ObjectClass::As_Target(((self as *mut BuildingClass) as *mut ObjectClass))
+                                        ObjectClass::As_Target(
+                                            ((self as *mut BuildingClass) as *mut ObjectClass),
+                                        )
                                     }) as i64);
                                     break 'switch;
                                 }
                                 __v if __v == (StructType_STRUCT_REPAIR as i32) => {
                                     (unsafe {
-                                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                        RadioClass::Transmit_Message_7(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
                                             RadioMessageType_RADIO_TETHER,
                                         )
                                     });
@@ -6972,7 +7012,8 @@ unsafe fn Receive_Message(
                             }
                         };
                         if (((unsafe {
-                            RadioClass::Transmit_Message_6(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_6(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_MOVE_HERE,
                                 param,
                                 std::ptr::null_mut(),
@@ -6981,7 +7022,8 @@ unsafe fn Receive_Message(
                             == (RadioMessageType_RADIO_YEA_NOW_WHAT as i32))
                         {
                             (unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_TETHER,
                                 )
                             });
@@ -6992,16 +7034,15 @@ unsafe fn Receive_Message(
                             }) as i32)
                                 == (StructType_STRUCT_REFINERY as i32))
                                 && (((unsafe {
-                                    RadioClass::Transmit_Message_8(((self as *mut BuildingClass) as *mut RadioClass),
+                                    RadioClass::Transmit_Message_8(
+                                        ((self as *mut BuildingClass) as *mut RadioClass),
                                         RadioMessageType_RADIO_BACKUP_NOW,
                                         from,
                                     )
                                 }) as i32)
                                     != (RadioMessageType_RADIO_ROGER as i32))
                             {
-                                (unsafe {
-                                    (*from).Scatter((0_u32), true, true)
-                                });
+                                (unsafe { (*from).Scatter((0_u32), true, true) });
                             }
                         }
                     }
@@ -7009,9 +7050,13 @@ unsafe fn Receive_Message(
                 }
                 __v if __v == (RadioMessageType_RADIO_ARE_REFINERY as i32) => {
                     if ((((unsafe {
-                        TechnoClass::Is_Something_Attached(((self as *mut BuildingClass) as *mut TechnoClass))
+                        TechnoClass::Is_Something_Attached(
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
+                        )
                     }) || (unsafe {
-                        RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass))
+                        RadioClass::In_Radio_Contact(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
+                        )
                     })) || (self.IsInLimbo != 0))
                         || (((*(unsafe {
                             CCPtr_HouseTypeClass_::operator_arrow(&raw const (*self.House).Class)
@@ -7029,12 +7074,14 @@ unsafe fn Receive_Message(
                 }
                 __v if __v == (RadioMessageType_RADIO_BUILDING as i32) => {
                     (unsafe {
-                        MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                        MissionClass::Assign_Mission(
+                            ((self as *mut BuildingClass) as *mut MissionClass),
                             MissionType_MISSION_REPAIR,
                         )
                     });
                     (unsafe {
-                        RadioClass::Receive_Message(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Receive_Message(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             from,
                             message,
                             param,
@@ -7045,13 +7092,15 @@ unsafe fn Receive_Message(
                 __v if __v == (RadioMessageType_RADIO_COMPLETE as i32) => {
                     if ((self.Mission as i32) != (MissionType_MISSION_DECONSTRUCTION as i32)) {
                         (unsafe {
-                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                            MissionClass::Assign_Mission(
+                                ((self as *mut BuildingClass) as *mut MissionClass),
                                 MissionType_MISSION_GUARD,
                             )
                         });
                     }
                     (unsafe {
-                        RadioClass::Receive_Message(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Receive_Message(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             from,
                             message,
                             param,
@@ -7072,13 +7121,15 @@ unsafe fn Receive_Message(
                         == (StructType_STRUCT_REPAIR as i32))
                     {
                         (unsafe {
-                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                            MissionClass::Assign_Mission(
+                                ((self as *mut BuildingClass) as *mut MissionClass),
                                 MissionType_MISSION_GUARD,
                             )
                         });
                     }
                     (unsafe {
-                        RadioClass::Receive_Message(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Receive_Message(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             from,
                             message,
                             param,
@@ -7093,14 +7144,18 @@ unsafe fn Receive_Message(
                         == (StructType_STRUCT_REPAIR as i32))
                     {
                         if ((unsafe {
-                            TechnoClass::Distance_65(((self as *mut BuildingClass) as *mut TechnoClass), (from as *const TechnoClass))
+                            TechnoClass::Distance_65(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                                (from as *const TechnoClass),
+                            )
                         }) < (384))
                         {
                             return (RadioMessageType_RADIO_ROGER);
                         }
                     }
                     (unsafe {
-                        RadioClass::Receive_Message(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Receive_Message(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             from,
                             message,
                             param,
@@ -7129,10 +7184,15 @@ unsafe fn Receive_Message(
             }
         };
         return (unsafe {
-            RadioClass::Receive_Message(((self as *mut BuildingClass) as *mut RadioClass), from, message, param)
+            RadioClass::Receive_Message(
+                ((self as *mut BuildingClass) as *mut RadioClass),
+                from,
+                message,
+                param,
+            )
         });
     }
-unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
+    unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -7256,23 +7316,25 @@ unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
                     &raw mut (*mono),
                     c"%s %d%%".as_ptr(),
                     Box::new([
-                        CrtArg::Str(((*(unsafe {
-                            TechnoClass::Class_Of(
-                                &raw const (*(unsafe {
-                                    FactoryClass::Get_Object(
-                                        &raw const (*(unsafe {
-                                            CCPtr_FactoryClass_::operator_arrow(
-                                                &raw const self.Factory,
-                                            )
-                                        })
-                                        .cast_const()),
-                                    )
-                                })
-                                .cast_const()),
-                            )
-                        }))
-                        .IniName
-                        .as_ptr()) as *const c_char),
+                        CrtArg::Str(
+                            ((*(unsafe {
+                                TechnoClass::Class_Of(
+                                    &raw const (*(unsafe {
+                                        FactoryClass::Get_Object(
+                                            &raw const (*(unsafe {
+                                                CCPtr_FactoryClass_::operator_arrow(
+                                                    &raw const self.Factory,
+                                                )
+                                            })
+                                            .cast_const()),
+                                        )
+                                    })
+                                    .cast_const()),
+                                )
+                            }))
+                            .IniName
+                            .as_ptr()) as *const c_char,
+                        ),
                         (((100)
                             * (unsafe {
                                 FactoryClass::Completion(
@@ -7287,9 +7349,14 @@ unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
                 )
             });
         }
-        (unsafe { TechnoClass::Debug_Dump(((self as *const BuildingClass) as *const TechnoClass).cast_const(), mono) });
+        (unsafe {
+            TechnoClass::Debug_Dump(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+                mono,
+            )
+        });
     }
-unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
+    unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -7322,23 +7389,34 @@ unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
             }) as i32)
                 == (StructType_STRUCT_WEAP as i32))
                 && (self.IsTethered != 0))
-                && (unsafe { RadioClass::In_Radio_Contact(((self as *const BuildingClass) as *const RadioClass)) }))
+                && (unsafe {
+                    RadioClass::In_Radio_Contact(
+                        ((self as *const BuildingClass) as *const RadioClass),
+                    )
+                }))
                 && (!((*(unsafe {
-                    RadioClass::Contact_With_Whom(((self as *const BuildingClass) as *const RadioClass))
+                    RadioClass::Contact_With_Whom(
+                        ((self as *const BuildingClass) as *const RadioClass),
+                    )
                 }))
                 .IsInLimbo
                     != 0)))
                 && (((unsafe {
                     AbstractClass::What_Am_I(
                         &raw const (*(unsafe {
-                            RadioClass::Contact_With_Whom(((self as *const BuildingClass) as *const RadioClass))
+                            RadioClass::Contact_With_Whom(
+                                ((self as *const BuildingClass) as *const RadioClass),
+                            )
                         } as *const AbstractClass)),
                     )
                 }) as i32)
                     != (RTTIType_RTTI_BUILDING as i32))
             {
-                let contact: *mut TechnoClass =
-                    (unsafe { RadioClass::Contact_With_Whom(((self as *const BuildingClass) as *const RadioClass)) });
+                let contact: *mut TechnoClass = (unsafe {
+                    RadioClass::Contact_With_Whom(
+                        ((self as *const BuildingClass) as *const RadioClass),
+                    )
+                });
                 assert!(((*contact).IsActive != 0));
                 let xxx: i32 = ((x)
                     + ((unsafe {
@@ -7358,7 +7436,9 @@ unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
                             (unsafe {
                                 Coord_X_115(
                                     (unsafe {
-                                        TechnoClass::Render_Coord(((self as *const BuildingClass) as *const TechnoClass))
+                                        TechnoClass::Render_Coord(
+                                            ((self as *const BuildingClass) as *const TechnoClass),
+                                        )
                                     }),
                                 )
                             }),
@@ -7382,7 +7462,9 @@ unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
                             (unsafe {
                                 Coord_Y_116(
                                     (unsafe {
-                                        TechnoClass::Render_Coord(((self as *const BuildingClass) as *const TechnoClass))
+                                        TechnoClass::Render_Coord(
+                                            ((self as *const BuildingClass) as *const TechnoClass),
+                                        )
                                     }),
                                 )
                             }),
@@ -7402,16 +7484,17 @@ unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
                 }) as i32)
                     == (StructType_STRUCT_FAKEWEAP as i32)))
             {
-                let mut shapenum: i32 =
-                    (unsafe { TechnoClass::Door_Stage(((self as *const BuildingClass) as *const TechnoClass)) });
+                let mut shapenum: i32 = (unsafe {
+                    TechnoClass::Door_Stage(((self as *const BuildingClass) as *const TechnoClass))
+                });
                 if {
                     let mut __tmp_29: fixed = std::mem::zeroed();
                     (unsafe {
-                        ((*{
-                                (unsafe { self.Health_Ratio(&raw mut __tmp_29) });
-                                &mut __tmp_29
-                            })) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                .ConditionYellow)
+                        (*{
+                            (unsafe { self.Health_Ratio(&raw mut __tmp_29) });
+                            &mut __tmp_29
+                        }) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                            .ConditionYellow)
                     })
                 } {
                     shapenum += 4;
@@ -7446,7 +7529,12 @@ unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
             }
         }
         (unsafe {
-            TechnoClass::Draw_It(((self as *const BuildingClass) as *const TechnoClass).cast_const(), x, y, window)
+            TechnoClass::Draw_It(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+                x,
+                y,
+                window,
+            )
         });
         if ((((unsafe { self.Spied_By() })
             & (((1)
@@ -7460,7 +7548,11 @@ unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
                 }))
                 .House) as i32)) as u32))
             != 0)
-            && (unsafe { TechnoClass::Is_Selected_By_Player(((self as *const BuildingClass) as *const TechnoClass)) }))
+            && (unsafe {
+                TechnoClass::Is_Selected_By_Player(
+                    ((self as *const BuildingClass) as *const TechnoClass),
+                )
+            }))
             || (((window as i32) == (WindowNumberType_WINDOW_VIRTUAL as i32))
                 && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_62)).Type as i32)
                     != (GameEnum_GAME_NORMAL as i32)))
@@ -7519,7 +7611,7 @@ unsafe fn Draw_It(&self, x: i32, y: i32, window: WindowNumberType) {
             }
         }
     }
-pub unsafe fn Shape_Number(this: *const Self) -> i32 {
+    pub unsafe fn Shape_Number(this: *const Self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -7547,19 +7639,24 @@ pub unsafe fn Shape_Number(this: *const Self) -> i32 {
             }
         } else {
             if (!((*this).IsOwnedByPlayer != 0))
-                && (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+                && (((unsafe {
+                    BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass)))
+                }) as i32)
                     == (StructType_STRUCT_CAMOPILLBOX as i32))
             {
                 shapenum += 1;
             }
-            if (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+            if (((unsafe {
+                BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass)))
+            }) as i32)
                 == (StructType_STRUCT_TESLA as i32))
             {
                 if ((*this).IsCharged != 0) {
                     shapenum = 3;
                 } else {
                     if ((*this).IsCharging != 0) {
-                        shapenum = (unsafe { TechnoClass::Fetch_Stage((this as *mut TechnoClass)) });
+                        shapenum =
+                            (unsafe { TechnoClass::Fetch_Stage((this as *mut TechnoClass)) });
                     } else {
                         shapenum = 0;
                     }
@@ -7575,17 +7672,19 @@ pub unsafe fn Shape_Number(this: *const Self) -> i32 {
                     )
                 })
                     as usize];
-                if (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+                if (((unsafe {
+                    BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass)))
+                }) as i32)
                     == (StructType_STRUCT_SAM as i32))
                 {
                     if {
                         let mut __tmp_35: fixed = std::mem::zeroed();
                         (unsafe {
-                            ((*{
-                                    (unsafe { (*this).Health_Ratio(&raw mut __tmp_35) });
-                                    &mut __tmp_35
-                                })) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                    .ConditionYellow)
+                            (*{
+                                (unsafe { (*this).Health_Ratio(&raw mut __tmp_35) });
+                                &mut __tmp_35
+                            }) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                                .ConditionYellow)
                         })
                     } {
                         shapenum += 35;
@@ -7597,37 +7696,43 @@ pub unsafe fn Shape_Number(this: *const Self) -> i32 {
                     if {
                         let mut __tmp_36: fixed = std::mem::zeroed();
                         (unsafe {
-                            ((*{
-                                    (unsafe { (*this).Health_Ratio(&raw mut __tmp_36) });
-                                    &mut __tmp_36
-                                })) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                    .ConditionYellow)
+                            (*{
+                                (unsafe { (*this).Health_Ratio(&raw mut __tmp_36) });
+                                &mut __tmp_36
+                            }) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                                .ConditionYellow)
                         })
                     } {
                         shapenum += 64;
                     }
                 }
             } else {
-                if (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+                if (((unsafe {
+                    BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass)))
+                }) as i32)
                     == (StructType_STRUCT_WEAP as i32))
-                    || (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+                    || (((unsafe {
+                        BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass)))
+                    }) as i32)
                         == (StructType_STRUCT_FAKEWEAP as i32))
                 {
                     shapenum = 0;
                     if {
                         let mut __tmp_37: fixed = std::mem::zeroed();
                         (unsafe {
-                            ((*{
-                                    (unsafe { (*this).Health_Ratio(&raw mut __tmp_37) });
-                                    &mut __tmp_37
-                                })) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                    .ConditionYellow)
+                            (*{
+                                (unsafe { (*this).Health_Ratio(&raw mut __tmp_37) });
+                                &mut __tmp_37
+                            }) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                                .ConditionYellow)
                         })
                     } {
                         shapenum = 1;
                     }
                 } else {
-                    if (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+                    if (((unsafe {
+                        BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass)))
+                    }) as i32)
                         == (StructType_STRUCT_STORAGE as i32))
                     {
                         let mut level: i32 = 0;
@@ -7640,11 +7745,11 @@ pub unsafe fn Shape_Number(this: *const Self) -> i32 {
                         if {
                             let mut __tmp_38: fixed = std::mem::zeroed();
                             (unsafe {
-                                ((*{
-                                        (unsafe { (*this).Health_Ratio(&raw mut __tmp_38) });
-                                        &mut __tmp_38
-                                    })) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                        .ConditionYellow)
+                                (*{
+                                    (unsafe { (*this).Health_Ratio(&raw mut __tmp_38) });
+                                    &mut __tmp_38
+                                }) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                                    .ConditionYellow)
                             })
                         } {
                             shapenum += 5;
@@ -7653,15 +7758,18 @@ pub unsafe fn Shape_Number(this: *const Self) -> i32 {
                         if {
                             let mut __tmp_39: fixed = std::mem::zeroed();
                             (unsafe {
-                                ((*{
-                                        (unsafe { (*this).Health_Ratio(&raw mut __tmp_39) });
-                                        &mut __tmp_39
-                                    })) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                        .ConditionYellow)
+                                (*{
+                                    (unsafe { (*this).Health_Ratio(&raw mut __tmp_39) });
+                                    &mut __tmp_39
+                                }) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                                    .ConditionYellow)
                             })
                         } {
-                            if (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) })
-                                as i32)
+                            if (((unsafe {
+                                BuildingClass::to_StructType(
+                                    &raw const (*(this as *const BuildingClass)),
+                                )
+                            }) as i32)
                                 == (StructType_STRUCT_CHRONOSPHERE as i32))
                             {
                                 shapenum += 29;
@@ -7750,7 +7858,7 @@ pub unsafe fn Shape_Number(this: *const Self) -> i32 {
         }
         return (shapenum);
     }
-unsafe fn Mark(&mut self, mark: MarkType) -> bool {
+    unsafe fn Mark(&mut self, mark: MarkType) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -7760,10 +7868,12 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
             }) == (self.ID))
         );
         assert!((self.IsActive != 0));
-        if (unsafe { TechnoClass::Mark(((self as *mut BuildingClass) as *mut TechnoClass), mark) }) {
+        if (unsafe { TechnoClass::Mark(((self as *mut BuildingClass) as *mut TechnoClass), mark) })
+        {
             let mut offset: *const i16 = (unsafe { self.Overlap_List(false) });
-            let occupy: *const i16 =
-                (unsafe { TechnoClass::Occupy_List(((self as *mut BuildingClass) as *mut TechnoClass), true) });
+            let occupy: *const i16 = (unsafe {
+                TechnoClass::Occupy_List(((self as *mut BuildingClass) as *mut TechnoClass), true)
+            });
             let mut cell: i16 = (unsafe { Coord_Cell_53(self.Coord) });
             let mut bib: SmudgeType = (0 as c_char);
             'switch: {
@@ -7773,7 +7883,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                             MapClass::Pick_Up(
                                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_56)),
                                 cell,
-                                (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
                             )
                         });
                         if (unsafe {
@@ -7793,7 +7903,12 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                 __p
                             };
                             if !((smudge).is_null()) {
-                                (unsafe { SmudgeClass::Disown(&raw mut (*(smudge as *mut SmudgeClass)), cell) });
+                                (unsafe {
+                                    SmudgeClass::Disown(
+                                        &raw mut (*(smudge as *mut SmudgeClass)),
+                                        cell,
+                                    )
+                                });
                                 {
                                     let mut __p = smudge;
                                     if !__p.is_null() {
@@ -7940,14 +8055,14 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                 }
                             };
                             (unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_OVER_OUT,
                                 )
                             });
                             {
                                 let mut __p = (self as *mut BuildingClass);
                                 if !__p.is_null() {
-                                    
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -8003,7 +8118,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                                             &mut *&raw mut Map_56,
                                         )),
                                         cell,
-                                        (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                        ((self as *mut BuildingClass) as *mut TechnoClass),
                                     )
                                 });
                             } else {
@@ -8045,7 +8160,7 @@ unsafe fn Mark(&mut self, mark: MarkType) -> bool {
         }
         return (false);
     }
-unsafe fn AI(&mut self) {
+    unsafe fn AI(&mut self) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -8086,7 +8201,8 @@ unsafe fn AI(&mut self) {
                     || ((self.BState as i32) == (BStateType_BSTATE_IDLE as i32))
                 {
                     (unsafe {
-                        TechnoClass::Set_Rate(((self as *mut BuildingClass) as *mut TechnoClass),
+                        TechnoClass::Set_Rate(
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
                             (unsafe {
                                 GameOptionsClass::Normalize_Delay(
                                     &raw mut (*std::cell::LazyCell::force_mut(
@@ -8098,9 +8214,19 @@ unsafe fn AI(&mut self) {
                         )
                     });
                 } else {
-                    (unsafe { TechnoClass::Set_Rate(((self as *mut BuildingClass) as *mut TechnoClass), (*ctrl).Rate) });
+                    (unsafe {
+                        TechnoClass::Set_Rate(
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
+                            (*ctrl).Rate,
+                        )
+                    });
                 }
-                (unsafe { TechnoClass::Set_Stage(((self as *mut BuildingClass) as *mut TechnoClass), (*ctrl).Start) });
+                (unsafe {
+                    TechnoClass::Set_Stage(
+                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                        (*ctrl).Start,
+                    )
+                });
             }
             self.QueueBState = BStateType_BSTATE_NONE;
         }
@@ -8126,7 +8252,6 @@ unsafe fn AI(&mut self) {
                 {
                     let mut __p = (self as *mut BuildingClass);
                     if !__p.is_null() {
-                        
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
@@ -8140,8 +8265,9 @@ unsafe fn AI(&mut self) {
             && ((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const self.CountDown) })
                 == (0_u64))
         {
-            let object_type: *const TechnoTypeClass =
-                (unsafe { TechnoClass::Techno_Type_Class(((self as *mut BuildingClass) as *mut TechnoClass)) });
+            let object_type: *const TechnoTypeClass = (unsafe {
+                TechnoClass::Techno_Type_Class(((self as *mut BuildingClass) as *mut TechnoClass))
+            });
             if !(object_type).is_null() {
                 let saboteur: *mut TechnoClass =
                     (unsafe { TechnoClass::As_Techno_4(self.WhomToRepay) });
@@ -8259,7 +8385,10 @@ unsafe fn AI(&mut self) {
                             })))
                             && ((*(*obj).Class).IsJammer != 0))
                             && ((unsafe {
-                                TechnoClass::Distance_65(((self as *mut BuildingClass) as *mut TechnoClass), (obj as *const TechnoClass))
+                                TechnoClass::Distance_65(
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                                    (obj as *const TechnoClass),
+                                )
                             }) <= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
                                 .RadarJamRadius as i32))
                         {
@@ -8283,7 +8412,7 @@ unsafe fn AI(&mut self) {
             });
         }
     }
-unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
+    unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -8346,7 +8475,10 @@ unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
                             self.House,
                         )
                     });
-                    if (!(o).is_null()) && (unsafe { ObjectClass::Unlimbo_6(&raw mut (*(o as *mut ObjectClass)), coord) })
+                    if (!(o).is_null())
+                        && (unsafe {
+                            ObjectClass::Unlimbo_6(&raw mut (*(o as *mut ObjectClass)), coord)
+                        })
                     {
                         (*(unsafe {
                             MapClass::operator_index_3(
@@ -8359,7 +8491,8 @@ unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
                         }))
                         .House;
                         (unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_OVER_OUT,
                             )
                         });
@@ -8379,7 +8512,6 @@ unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
                         {
                             let mut __p = (self as *mut BuildingClass);
                             if !__p.is_null() {
-                                
                                 ::std::mem::drop(Box::from_raw(__p))
                             }
                         };
@@ -8389,7 +8521,13 @@ unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
             }
             return (false);
         }
-        if (unsafe { ObjectClass::Unlimbo_7(((self as *mut BuildingClass) as *mut ObjectClass), coord, dir) }) {
+        if (unsafe {
+            ObjectClass::Unlimbo_7(
+                ((self as *mut BuildingClass) as *mut ObjectClass),
+                coord,
+                dir,
+            )
+        }) {
             (*self.House).BScan |= (((1_i64)
                 << ((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
                     .Type as i32)) as u64);
@@ -8405,7 +8543,10 @@ unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
             self.LastStrength = 0;
             if ((!(unsafe {
                 let _player: *mut HouseClass = self.House;
-                TechnoClass::Is_Discovered_By_Player_27(((self as *mut BuildingClass) as *mut TechnoClass), _player)
+                TechnoClass::Is_Discovered_By_Player_27(
+                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                    _player,
+                )
             })) && (unsafe {
                 CellClass::Is_Visible_6(
                     &raw const (*(unsafe {
@@ -8432,7 +8573,9 @@ unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
                     self.Revealed(_house)
                 });
             }
-            if (unsafe { TechnoClass::Is_Owned_By_Player(((self as *mut BuildingClass) as *mut TechnoClass)) }) {
+            if (unsafe {
+                TechnoClass::Is_Owned_By_Player(((self as *mut BuildingClass) as *mut TechnoClass))
+            }) {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_56)).IsToRedraw = 1;
                 (unsafe {
                     MapClass::Flag_To_Redraw(
@@ -8464,7 +8607,7 @@ unsafe fn Unlimbo(&mut self, mut coord: u32, dir: DirType) -> bool {
         }
         return (false);
     }
-unsafe fn Take_Damage(
+    unsafe fn Take_Damage(
         &mut self,
         damage: *mut i32,
         mut distance: i32,
@@ -8487,9 +8630,12 @@ unsafe fn Take_Damage(
             if !(source).is_null() {
                 (*self.House).LATime =
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0)) as i32);
-                (*self.House).LAType = (unsafe { AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass))) });
+                (*self.House).LAType = (unsafe {
+                    AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass)))
+                });
                 (*self.House).LAZone = (unsafe {
-                    let _techno: *mut TechnoClass = ((self as *mut BuildingClass) as *mut TechnoClass);
+                    let _techno: *mut TechnoClass =
+                        ((self as *mut BuildingClass) as *mut TechnoClass);
                     HouseClass::Which_Zone(&raw mut (*self.House), _techno)
                 });
                 (*self.House).LAEnemy = (unsafe { (*(source).cast_const()).Owner() });
@@ -8503,12 +8649,15 @@ unsafe fn Take_Damage(
                 }
                 (unsafe { Base_Is_Attacked_162(source) });
             }
-            let mut offset: *const i16 =
-                (unsafe { TechnoClass::Occupy_List(((self as *mut BuildingClass) as *mut TechnoClass), true) });
-            let mut tech: *mut TechnoClass =
-                (unsafe { RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass)) });
+            let mut offset: *const i16 = (unsafe {
+                TechnoClass::Occupy_List(((self as *mut BuildingClass) as *mut TechnoClass), true)
+            });
+            let mut tech: *mut TechnoClass = (unsafe {
+                RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+            });
             res = (unsafe {
-                TechnoClass::Take_Damage(((self as *mut BuildingClass) as *mut TechnoClass),
+                TechnoClass::Take_Damage(
+                    ((self as *mut BuildingClass) as *mut TechnoClass),
                     damage,
                     distance,
                     warhead,
@@ -8535,7 +8684,7 @@ unsafe fn Take_Damage(
                         && ((unsafe {
                             BaseClass::Get_Node(
                                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Base_104)),
-                                (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
                             )
                         })
                         .is_null())
@@ -8558,23 +8707,29 @@ unsafe fn Take_Damage(
                         });
                     }
                     'loop_: while !(unsafe {
-                        TechnoClass::Attached_Object(((self as *mut BuildingClass) as *mut TechnoClass))
+                        TechnoClass::Attached_Object(
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
+                        )
                     })
                     .is_null()
                     {
-                        let obj: *mut FootClass =
-                            (unsafe { TechnoClass::Detach_Object(((self as *mut BuildingClass) as *mut TechnoClass)) });
+                        let obj: *mut FootClass = (unsafe {
+                            TechnoClass::Detach_Object(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                            )
+                        });
                         (unsafe { self.Detach_All(true) });
                         {
                             let mut __p = obj;
                             if !__p.is_null() {
-                                
                                 ::std::mem::drop(Box::from_raw(__p))
                             }
                         };
                     }
                     if ((((!(tech).is_null()) && ((*tech).IsActive != 0))
-                        && (((unsafe { AbstractClass::What_Am_I(&raw const (*(tech as *const AbstractClass))) }) as i32)
+                        && (((unsafe {
+                            AbstractClass::What_Am_I(&raw const (*(tech as *const AbstractClass)))
+                        }) as i32)
                             == (RTTIType_RTTI_AIRCRAFT as i32)))
                         && ((*(*(tech as *mut AircraftClass)).Class).IsFixedWing != 0))
                         && (((unsafe {
@@ -8602,8 +8757,7 @@ unsafe fn Take_Damage(
                             + ((*offset.postfix_inc()) as i32))
                             as i16);
                         {
-                            let mut __p: *mut SmudgeClass =
-                                Box::leak(Box::new(std::mem::zeroed()));
+                            let mut __p: *mut SmudgeClass = Box::leak(Box::new(std::mem::zeroed()));
                             SmudgeClass::construct_2(
                                 __p,
                                 (unsafe {
@@ -8675,9 +8829,10 @@ unsafe fn Take_Damage(
                     }
                     shakes = ((unsafe {
                         TechnoTypeClass::Cost_Of(
-                            &raw const (*(((unsafe {
+                            &raw const (*((unsafe {
                                 CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
-                            })) as *const TechnoTypeClass)),
+                            })
+                                as *const TechnoTypeClass)),
                         )
                     }) / (400));
                     if (shakes != 0) {
@@ -8697,30 +8852,38 @@ unsafe fn Take_Damage(
                     (unsafe { Sound_Effect_163((VocType_VOC_CRUMBLE as i32), self.Coord) });
                     if ((self.Mission as i32) == (MissionType_MISSION_DECONSTRUCTION as i32)) {
                         self.CountDown = {
-                            let mut __v: CDTimerClass_FrameTimerClass_ =
-                                std::mem::zeroed();
+                            let mut __v: CDTimerClass_FrameTimerClass_ = std::mem::zeroed();
                             CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, 0_u64);
                             __v
                         };
-                        (unsafe { TechnoClass::Set_Rate(((self as *mut BuildingClass) as *mut TechnoClass), 0) });
+                        (unsafe {
+                            TechnoClass::Set_Rate(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                                0,
+                            )
+                        });
                     } else {
                         self.CountDown = {
-                            let mut __v: CDTimerClass_FrameTimerClass_ =
-                                std::mem::zeroed();
+                            let mut __v: CDTimerClass_FrameTimerClass_ = std::mem::zeroed();
                             CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, 8_u64);
                             __v
                         };
                     }
-                    if (unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) })
-                        && (((unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
-                                RadioMessageType_RADIO_NEED_TO_MOVE,
-                            )
-                        }) as i32)
-                            == (RadioMessageType_RADIO_ROGER as i32))
+                    if (unsafe {
+                        RadioClass::In_Radio_Contact(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
+                        )
+                    }) && (((unsafe {
+                        RadioClass::Transmit_Message_7(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioMessageType_RADIO_NEED_TO_MOVE,
+                        )
+                    }) as i32)
+                        == (RadioMessageType_RADIO_ROGER as i32))
                     {
                         (unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_RUN_AWAY,
                             )
                         });
@@ -8788,7 +8951,10 @@ unsafe fn Take_Damage(
                                                 Distance_166(
                                                     (unsafe { self.Center_Coord() }),
                                                     (unsafe {
-                                                        ObjectClass::Center_Coord(&raw const (*(obj as *const ObjectClass)))
+                                                        ObjectClass::Center_Coord(
+                                                            &raw const (*(obj
+                                                                as *const ObjectClass)),
+                                                        )
                                                     }),
                                                 )
                                             }) < (512))
@@ -8816,8 +8982,7 @@ unsafe fn Take_Damage(
                         let cellcenter: i16 = (unsafe { Coord_Cell_53(center) });
                         let mut bullet: *mut BulletClass = std::ptr::null_mut();
                         bullet = {
-                            let mut __p: *mut BulletClass =
-                                Box::leak(Box::new(std::mem::zeroed()));
+                            let mut __p: *mut BulletClass = Box::leak(Box::new(std::mem::zeroed()));
                             BulletClass::construct_2(
                                 __p,
                                 ((-1_i32) as BulletType),
@@ -8837,12 +9002,15 @@ unsafe fn Take_Damage(
                         };
                         if !(bullet).is_null() {
                             (unsafe {
-                                ObjectClass::Unlimbo_7(&raw mut (*(bullet as *mut ObjectClass)), center, DirType_DIR_N)
+                                ObjectClass::Unlimbo_7(
+                                    &raw mut (*(bullet as *mut ObjectClass)),
+                                    center,
+                                    DirType_DIR_N,
+                                )
                             });
                         }
                         bullet = {
-                            let mut __p: *mut BulletClass =
-                                Box::leak(Box::new(std::mem::zeroed()));
+                            let mut __p: *mut BulletClass = Box::leak(Box::new(std::mem::zeroed()));
                             BulletClass::construct_2(
                                 __p,
                                 ((-1_i32) as BulletType),
@@ -8862,12 +9030,15 @@ unsafe fn Take_Damage(
                         };
                         if !(bullet).is_null() {
                             (unsafe {
-                                ObjectClass::Unlimbo_7(&raw mut (*(bullet as *mut ObjectClass)), center, DirType_DIR_E)
+                                ObjectClass::Unlimbo_7(
+                                    &raw mut (*(bullet as *mut ObjectClass)),
+                                    center,
+                                    DirType_DIR_E,
+                                )
                             });
                         }
                         bullet = {
-                            let mut __p: *mut BulletClass =
-                                Box::leak(Box::new(std::mem::zeroed()));
+                            let mut __p: *mut BulletClass = Box::leak(Box::new(std::mem::zeroed()));
                             BulletClass::construct_2(
                                 __p,
                                 ((-1_i32) as BulletType),
@@ -8887,12 +9058,15 @@ unsafe fn Take_Damage(
                         };
                         if !(bullet).is_null() {
                             (unsafe {
-                                ObjectClass::Unlimbo_7(&raw mut (*(bullet as *mut ObjectClass)), center, DirType_DIR_S)
+                                ObjectClass::Unlimbo_7(
+                                    &raw mut (*(bullet as *mut ObjectClass)),
+                                    center,
+                                    DirType_DIR_S,
+                                )
                             });
                         }
                         bullet = {
-                            let mut __p: *mut BulletClass =
-                                Box::leak(Box::new(std::mem::zeroed()));
+                            let mut __p: *mut BulletClass = Box::leak(Box::new(std::mem::zeroed()));
                             BulletClass::construct_2(
                                 __p,
                                 ((-1_i32) as BulletType),
@@ -8912,14 +9086,17 @@ unsafe fn Take_Damage(
                         };
                         if !(bullet).is_null() {
                             (unsafe {
-                                ObjectClass::Unlimbo_7(&raw mut (*(bullet as *mut ObjectClass)), center, DirType_DIR_W)
+                                ObjectClass::Unlimbo_7(
+                                    &raw mut (*(bullet as *mut ObjectClass)),
+                                    center,
+                                    DirType_DIR_W,
+                                )
                             });
                         }
                     }
                     if !(self.House).is_null() {
                         (unsafe { HouseClass::Check_Pertinent_Structures(&raw mut (*self.House)) });
                     }
-
                 }
                 __v if __v == (ResultType_RESULT_HALF as i32) => {
                     if (((unsafe {
@@ -8939,7 +9116,10 @@ unsafe fn Take_Damage(
                         };
                         if !(anim).is_null() {
                             (unsafe {
-                                AnimClass::Attach_To(&raw mut (*(anim as *mut AnimClass)), (((self as *mut BuildingClass)) as *mut TechnoClass))
+                                AnimClass::Attach_To(
+                                    &raw mut (*(anim as *mut AnimClass)),
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                                )
                             });
                         }
                     }
@@ -8990,8 +9170,7 @@ unsafe fn Take_Damage(
                                                     )
                                                 }),
                                                 0_u8,
-                                                ((unsafe { Random_Pick_125(1, 3) })
-                                                    as c_char),
+                                                ((unsafe { Random_Pick_125(1, 3) }) as c_char),
                                             );
                                             __p
                                         };
@@ -9012,8 +9191,7 @@ unsafe fn Take_Damage(
                                                     )
                                                 }),
                                                 0_u8,
-                                                ((unsafe { Random_Pick_125(1, 3) })
-                                                    as c_char),
+                                                ((unsafe { Random_Pick_125(1, 3) }) as c_char),
                                             );
                                             __p
                                         };
@@ -9048,8 +9226,11 @@ unsafe fn Take_Damage(
                         } else {
                             if (unsafe { Percent_Chance_144(50) }) {
                                 if (((source).is_null())
-                                    || (((unsafe { AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass))) })
-                                        as i32)
+                                    || (((unsafe {
+                                        AbstractClass::What_Am_I(
+                                            &raw const (*(source as *const AbstractClass)),
+                                        )
+                                    }) as i32)
                                         != (RTTIType_RTTI_INFANTRY as i32)))
                                     || (unsafe {
                                         InfantryClass::operator_ne(
@@ -9081,18 +9262,16 @@ unsafe fn Take_Damage(
                         }
                         if !(anim).is_null() {
                             (unsafe {
-                                AnimClass::Attach_To(&raw mut (*(anim as *mut AnimClass)), (((self as *mut BuildingClass)) as *mut TechnoClass))
+                                AnimClass::Attach_To(
+                                    &raw mut (*(anim as *mut AnimClass)),
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                                )
                             });
                         }
                     }
-
                 }
-                __v if __v == (ResultType_RESULT_NONE as i32) => {
-
-                }
-                __v if __v == (ResultType_RESULT_LIGHT as i32) => {
-
-                }
+                __v if __v == (ResultType_RESULT_NONE as i32) => {}
+                __v if __v == (ResultType_RESULT_LIGHT as i32) => {}
                 _ => {}
             });
             if (!(source).is_null()) && ((res as i32) != (ResultType_RESULT_NONE as i32)) {
@@ -9103,7 +9282,8 @@ unsafe fn Take_Damage(
                     != 0)
                 {
                     (unsafe {
-                        let _techno: *mut TechnoClass = ((self as *mut BuildingClass) as *mut TechnoClass);
+                        let _techno: *mut TechnoClass =
+                            ((self as *mut BuildingClass) as *mut TechnoClass);
                         HouseClass::Attacked(&raw mut (*self.House), _techno)
                     });
                 }
@@ -9130,10 +9310,16 @@ unsafe fn Take_Damage(
                     && ((!(unsafe { Target_Legal_141(self.TarCom) }))
                         || (!(unsafe {
                             let _target: u16 = self.TarCom;
-                            TechnoClass::In_Range_58(((self as *mut BuildingClass) as *mut TechnoClass), _target, 0)
+                            TechnoClass::In_Range_58(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                                _target,
+                                0,
+                            )
                         })))
                 {
-                    if (((unsafe { AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass))) }) as i32)
+                    if (((unsafe {
+                        AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass)))
+                    }) as i32)
                         != (RTTIType_RTTI_AIRCRAFT as i32))
                         && ((!((*self.House).IsHuman != 0))
                             || ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
@@ -9142,7 +9328,11 @@ unsafe fn Take_Damage(
                     {
                         (unsafe {
                             self.Assign_Target(
-                                (unsafe { ObjectClass::As_Target(&raw const (*(source as *const ObjectClass))) }),
+                                (unsafe {
+                                    ObjectClass::As_Target(
+                                        &raw const (*(source as *const ObjectClass)),
+                                    )
+                                }),
                             )
                         });
                     } else {
@@ -9162,7 +9352,7 @@ unsafe fn Take_Damage(
         }
         return (res);
     }
-pub unsafe fn operator_new_1(mut _a0: usize) -> *mut c_void {
+    pub unsafe fn operator_new_1(mut _a0: usize) -> *mut c_void {
         let mut ptr: *mut c_void = ((unsafe {
             DynamicVectorClass_BuildingClass_ptr_::Allocate(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Buildings_66)),
@@ -9173,7 +9363,7 @@ pub unsafe fn operator_new_1(mut _a0: usize) -> *mut c_void {
         }
         return (ptr);
     }
-pub unsafe fn operator_delete(mut ptr: *mut c_void) {
+    pub unsafe fn operator_delete(mut ptr: *mut c_void) {
         if !(ptr).is_null() {
             (*(ptr as *mut BuildingClass)).IsActive = (false as u32);
         }
@@ -9184,7 +9374,7 @@ pub unsafe fn operator_delete(mut ptr: *mut c_void) {
             )
         });
     }
-unsafe fn Drop_Debris(this: *mut Self, mut source: u16) {
+    unsafe fn Drop_Debris(this: *mut Self, mut source: u16) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -9282,7 +9472,12 @@ unsafe fn Drop_Debris(this: *mut Self, mut source: u16) {
                                         MissionType_MISSION_ATTACK,
                                     )
                                 });
-                                (unsafe { TechnoClass::Assign_Target(&raw mut (*(i as *mut TechnoClass)), source) });
+                                (unsafe {
+                                    TechnoClass::Assign_Target(
+                                        &raw mut (*(i as *mut TechnoClass)),
+                                        source,
+                                    )
+                                });
                             } else {
                                 if ((*(*this).House).IsHuman != 0) {
                                     (unsafe {
@@ -9304,7 +9499,6 @@ unsafe fn Drop_Debris(this: *mut Self, mut source: u16) {
                             {
                                 let mut __p = i;
                                 if !__p.is_null() {
-                                    
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -9386,7 +9580,7 @@ unsafe fn Drop_Debris(this: *mut Self, mut source: u16) {
             }
         }
     }
-unsafe fn Active_Click_With_48(&mut self, mut action: ActionType, object: *mut ObjectClass) {
+    unsafe fn Active_Click_With_48(&mut self, mut action: ActionType, object: *mut ObjectClass) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -9418,7 +9612,10 @@ unsafe fn Active_Click_With_48(&mut self, mut action: ActionType, object: *mut O
                 let mut _object: EventClass = std::mem::zeroed();
                 EventClass::construct_1(&raw mut _object, (EventClass_EventType_PRIMARY as i32), {
                     let mut __v: TargetClass = std::mem::zeroed();
-                    TargetClass::construct_2(&raw mut __v, (((self as *mut BuildingClass)) as *mut TechnoClass));
+                    TargetClass::construct_2(
+                        &raw mut __v,
+                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                    );
                     __v
                 });
                 DynamicVectorClass_EventClass_::Add(
@@ -9428,7 +9625,7 @@ unsafe fn Active_Click_With_48(&mut self, mut action: ActionType, object: *mut O
             });
         }
     }
-unsafe fn Active_Click_With_49(&mut self, mut action: ActionType, mut cell: i16) {
+    unsafe fn Active_Click_With_49(&mut self, mut action: ActionType, mut cell: i16) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -9459,7 +9656,10 @@ unsafe fn Active_Click_With_49(&mut self, mut action: ActionType, mut cell: i16)
                     (EventClass_EventType_ARCHIVE as i32),
                     {
                         let mut __v: TargetClass = std::mem::zeroed();
-                        TargetClass::construct_2(&raw mut __v, (((self as *mut BuildingClass)) as *mut TechnoClass));
+                        TargetClass::construct_2(
+                            &raw mut __v,
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
+                        );
                         __v
                     },
                     {
@@ -9477,7 +9677,10 @@ unsafe fn Active_Click_With_49(&mut self, mut action: ActionType, mut cell: i16)
                 let mut _object: EventClass = std::mem::zeroed();
                 EventClass::construct_1(&raw mut _object, (EventClass_EventType_SELL as i32), {
                     let mut __v: TargetClass = std::mem::zeroed();
-                    TargetClass::construct_2(&raw mut __v, (((self as *mut BuildingClass)) as *mut TechnoClass));
+                    TargetClass::construct_2(
+                        &raw mut __v,
+                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                    );
                     __v
                 });
                 DynamicVectorClass_EventClass_::Add(
@@ -9525,7 +9728,7 @@ unsafe fn Active_Click_With_49(&mut self, mut action: ActionType, mut cell: i16)
             });
         }
     }
-unsafe fn Assign_Target(&mut self, mut target: u16) {
+    unsafe fn Assign_Target(&mut self, mut target: u16) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -9542,20 +9745,28 @@ unsafe fn Assign_Target(&mut self, mut target: u16) {
                 BuildingClass::to_StructType(&raw const (*(self as *mut BuildingClass)))
             }) as i32)
                 != (StructType_STRUCT_AAGUN as i32)))
-            && (!(unsafe { TechnoClass::In_Range_58(((self as *mut BuildingClass) as *mut TechnoClass), target, 0) }))
+            && (!(unsafe {
+                TechnoClass::In_Range_58(
+                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                    target,
+                    0,
+                )
+            }))
         {
             target = (0_u16);
         }
-        (unsafe { TechnoClass::Assign_Target(((self as *mut BuildingClass) as *mut TechnoClass), target) });
+        (unsafe {
+            TechnoClass::Assign_Target(((self as *mut BuildingClass) as *mut TechnoClass), target)
+        });
     }
-pub unsafe fn Init() {
+    pub unsafe fn Init() {
         (unsafe {
             DynamicVectorClass_BuildingClass_ptr_::Free_All(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Buildings_66)),
             )
         });
     }
-unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
+    unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -9574,9 +9785,16 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
         (*base).IsLocked = (true as u32);
         let mut cell: i16 = 0_i16;
         'switch: {
-            match { ((unsafe { AbstractClass::What_Am_I(&raw const (*(base as *const AbstractClass))) }) as i32) } {
+            match {
+                ((unsafe { AbstractClass::What_Am_I(&raw const (*(base as *const AbstractClass))) })
+                    as i32)
+            } {
                 __v if __v == (RTTIType_RTTI_AIRCRAFT as i32) => {
-                    if !(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) }) {
+                    if !(unsafe {
+                        RadioClass::In_Radio_Contact(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
+                        )
+                    }) {
                         let mut air: *mut AircraftClass = (base as *mut AircraftClass);
                         (*air).Height = 0;
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_60))
@@ -9592,13 +9810,15 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                             )
                         }) {
                             (unsafe {
-                                RadioClass::Transmit_Message_8(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_8(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_HELLO,
                                     (air as *mut RadioClass),
                                 )
                             });
                             (unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_TETHER,
                                 )
                             });
@@ -9678,12 +9898,15 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                         ((unsafe {
                                             AircraftClass::Nearby_Location(
                                                 &raw mut (*(air as *mut AircraftClass)),
-                                                (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                                ((self as *mut BuildingClass) as *mut TechnoClass),
                                             )
                                         }) as i16),
                                     )
                                 });
-                                TechnoClass::Assign_Destination(&raw mut (*(air as *mut TechnoClass)), _target)
+                                TechnoClass::Assign_Destination(
+                                    &raw mut (*(air as *mut TechnoClass)),
+                                    _target,
+                                )
                             });
                             (unsafe {
                                 MissionClass::Assign_Mission(
@@ -9718,11 +9941,16 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                     && (unsafe {
                                         let _coord: u32 = (unsafe { Cell_Coord_120(cell) });
                                         let _dir: DirType = (unsafe {
-                                            TechnoClass::Direction_60(((self as *mut BuildingClass) as *mut TechnoClass),
+                                            TechnoClass::Direction_60(
+                                                ((self as *mut BuildingClass) as *mut TechnoClass),
                                                 (unsafe { Cell_Coord_120(cell) }),
                                             )
                                         });
-                                        ObjectClass::Unlimbo_7(&raw mut (*(base as *mut ObjectClass)), _coord, _dir)
+                                        ObjectClass::Unlimbo_7(
+                                            &raw mut (*(base as *mut ObjectClass)),
+                                            _coord,
+                                            _dir,
+                                        )
                                     })
                                 {
                                     (unsafe {
@@ -9759,8 +9987,11 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                             .Type as i32)
                         } {
                             __v if __v == (StructType_STRUCT_REFINERY as i32) => {
-                                if (((unsafe { AbstractClass::What_Am_I(&raw const (*(base as *const AbstractClass))) })
-                                    as i32)
+                                if (((unsafe {
+                                    AbstractClass::What_Am_I(
+                                        &raw const (*(base as *const AbstractClass)),
+                                    )
+                                }) as i32)
                                     == (RTTIType_RTTI_UNIT as i32))
                                 {
                                     cell = (unsafe {
@@ -9837,7 +10068,8 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                                     == ((unsafe { self.Owner() }) as i32))
                                                     && (((unsafe {
                                                         BuildingClass::to_StructType(
-                                                            &raw const (*(bldg as *const BuildingClass)),
+                                                            &raw const (*(bldg
+                                                                as *const BuildingClass)),
                                                         )
                                                     })
                                                         as i32)
@@ -9905,25 +10137,34 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                     )
                                 }) {
                                     (unsafe {
-                                        TechnoClass::Mark(&raw mut (*(base as *mut TechnoClass)), MarkType_MARK_UP)
+                                        TechnoClass::Mark(
+                                            &raw mut (*(base as *mut TechnoClass)),
+                                            MarkType_MARK_UP,
+                                        )
                                     });
                                     (*base).Coord = (unsafe { self.Exit_Coord() });
                                     (unsafe {
-                                        TechnoClass::Mark(&raw mut (*(base as *mut TechnoClass)), MarkType_MARK_DOWN)
+                                        TechnoClass::Mark(
+                                            &raw mut (*(base as *mut TechnoClass)),
+                                            MarkType_MARK_DOWN,
+                                        )
                                     });
                                     (unsafe {
-                                        RadioClass::Transmit_Message_8(((self as *mut BuildingClass) as *mut RadioClass),
+                                        RadioClass::Transmit_Message_8(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
                                             RadioMessageType_RADIO_HELLO,
                                             (base as *mut RadioClass),
                                         )
                                     });
                                     (unsafe {
-                                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                        RadioClass::Transmit_Message_7(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
                                             RadioMessageType_RADIO_TETHER,
                                         )
                                     });
                                     (unsafe {
-                                        MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                        MissionClass::Assign_Mission(
+                                            ((self as *mut BuildingClass) as *mut MissionClass),
                                             MissionType_MISSION_UNLOAD,
                                         )
                                     });
@@ -9944,7 +10185,8 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                 cell = (unsafe { self.Find_Exit_Cell((base).cast_const()) });
                                 if ((cell as i32) != (0)) {
                                     let dir: DirType = (unsafe {
-                                        TechnoClass::Direction_62(((self as *mut BuildingClass) as *mut TechnoClass),
+                                        TechnoClass::Direction_62(
+                                            ((self as *mut BuildingClass) as *mut TechnoClass),
                                             cell,
                                         )
                                     });
@@ -9954,7 +10196,11 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                     ))
                                     .postfix_inc();
                                     if (unsafe {
-                                        ObjectClass::Unlimbo_7(&raw mut (*(base as *mut ObjectClass)), start, dir)
+                                        ObjectClass::Unlimbo_7(
+                                            &raw mut (*(base as *mut ObjectClass)),
+                                            start,
+                                            dir,
+                                        )
                                     }) {
                                         (unsafe {
                                             MissionClass::Assign_Mission(
@@ -9993,7 +10239,8 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                             });
                                         }
                                         if (((unsafe {
-                                            RadioClass::Transmit_Message_8(((self as *mut BuildingClass) as *mut RadioClass),
+                                            RadioClass::Transmit_Message_8(
+                                                ((self as *mut BuildingClass) as *mut RadioClass),
                                                 RadioMessageType_RADIO_HELLO,
                                                 (base as *mut RadioClass),
                                             )
@@ -10001,7 +10248,9 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                             == (RadioMessageType_RADIO_ROGER as i32))
                                         {
                                             (unsafe {
-                                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                                RadioClass::Transmit_Message_7(
+                                                    ((self as *mut BuildingClass)
+                                                        as *mut RadioClass),
                                                     RadioMessageType_RADIO_UNLOAD,
                                                 )
                                             });
@@ -10023,7 +10272,8 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                 cell = (unsafe { self.Find_Exit_Cell((base).cast_const()) });
                                 if ((cell as i32) != (0)) {
                                     let dir: DirType = (unsafe {
-                                        TechnoClass::Direction_62(((self as *mut BuildingClass) as *mut TechnoClass),
+                                        TechnoClass::Direction_62(
+                                            ((self as *mut BuildingClass) as *mut TechnoClass),
                                             cell,
                                         )
                                     });
@@ -10033,7 +10283,11 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                                     ))
                                     .postfix_inc();
                                     if (unsafe {
-                                        ObjectClass::Unlimbo_7(&raw mut (*(base as *mut ObjectClass)), start, dir)
+                                        ObjectClass::Unlimbo_7(
+                                            &raw mut (*(base as *mut ObjectClass)),
+                                            start,
+                                            dir,
+                                        )
                                     }) {
                                         (unsafe {
                                             MissionClass::Assign_Mission(
@@ -10122,7 +10376,12 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
                             }) {
                                 return (1);
                             }
-                            if (unsafe { ObjectClass::Unlimbo_6(&raw mut (*(base as *mut ObjectClass)), coord) }) {
+                            if (unsafe {
+                                ObjectClass::Unlimbo_6(
+                                    &raw mut (*(base as *mut ObjectClass)),
+                                    coord,
+                                )
+                            }) {
                                 if (!(node).is_null())
                                     && (((*(unsafe {
                                         CCPtr_BuildingTypeClass_::operator_arrow(
@@ -10147,7 +10406,7 @@ unsafe fn Exit_Object(&mut self, base: *mut TechnoClass) -> i32 {
         };
         return (0);
     }
-unsafe fn Update_Buildables(&mut self) {
+    unsafe fn Update_Buildables(&mut self) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10178,7 +10437,11 @@ unsafe fn Update_Buildables(&mut self) {
         let mut f: i32 = 0;
         let mut a: i32 = 0;
         if (!(self.IsInLimbo != 0))
-            && (unsafe { TechnoClass::Is_Discovered_By_Player_26(((self as *mut BuildingClass) as *mut TechnoClass)) })
+            && (unsafe {
+                TechnoClass::Is_Discovered_By_Player_26(
+                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                )
+            })
         {
             'switch: {
                 match {
@@ -10195,9 +10458,10 @@ unsafe fn Update_Buildables(&mut self) {
                                             &mut *&raw mut PlayerPtr_58,
                                         ))
                                         .cast_const()),
-                                        (((unsafe {
+                                        ((unsafe {
                                             VesselTypeClass::As_Reference(((v) as VesselType))
-                                        })) as *const TechnoTypeClass),
+                                        })
+                                            as *const TechnoTypeClass),
                                         self.ActLike,
                                     )
                                 }) {
@@ -10243,9 +10507,10 @@ unsafe fn Update_Buildables(&mut self) {
                                             &mut *&raw mut PlayerPtr_58,
                                         ))
                                         .cast_const()),
-                                        (((unsafe {
+                                        ((unsafe {
                                             BuildingTypeClass::As_Reference(((i) as StructType))
-                                        })) as *const TechnoTypeClass),
+                                        })
+                                            as *const TechnoTypeClass),
                                         self.ActLike,
                                     )
                                 }) {
@@ -10291,7 +10556,8 @@ unsafe fn Update_Buildables(&mut self) {
                                             &mut *&raw mut PlayerPtr_58,
                                         ))
                                         .cast_const()),
-                                        (((unsafe { UnitTypeClass::As_Reference(((u) as UnitType)) })) as *const TechnoTypeClass),
+                                        ((unsafe { UnitTypeClass::As_Reference(((u) as UnitType)) })
+                                            as *const TechnoTypeClass),
                                         self.ActLike,
                                     )
                                 }) {
@@ -10337,9 +10603,10 @@ unsafe fn Update_Buildables(&mut self) {
                                             &mut *&raw mut PlayerPtr_58,
                                         ))
                                         .cast_const()),
-                                        (((unsafe {
+                                        ((unsafe {
                                             InfantryTypeClass::As_Reference(((f) as InfantryType))
-                                        })) as *const TechnoTypeClass),
+                                        })
+                                            as *const TechnoTypeClass),
                                         self.ActLike,
                                     )
                                 }) {
@@ -10437,9 +10704,10 @@ unsafe fn Update_Buildables(&mut self) {
                                             &mut *&raw mut PlayerPtr_58,
                                         ))
                                         .cast_const()),
-                                        (((unsafe {
+                                        ((unsafe {
                                             AircraftTypeClass::As_Reference(((a) as AircraftType))
-                                        })) as *const TechnoTypeClass),
+                                        })
+                                            as *const TechnoTypeClass),
                                         self.ActLike,
                                     )
                                 }) {
@@ -10482,7 +10750,7 @@ unsafe fn Update_Buildables(&mut self) {
             };
         }
     }
-unsafe fn Fire_Out(&mut self) {
+    unsafe fn Fire_Out(&mut self) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10493,7 +10761,7 @@ unsafe fn Fire_Out(&mut self) {
         );
         assert!((self.IsActive != 0));
     }
-unsafe fn Limbo(&mut self) -> bool {
+    unsafe fn Limbo(&mut self) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10543,7 +10811,7 @@ unsafe fn Limbo(&mut self) -> bool {
         }
         return (unsafe { TechnoClass::Limbo(((self as *mut BuildingClass) as *mut TechnoClass)) });
     }
-unsafe fn Turret_Facing(&self) -> DirType {
+    unsafe fn Turret_Facing(&self) -> DirType {
         if (!((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
             .IsTurretEquipped
             != 0))
@@ -10557,7 +10825,7 @@ unsafe fn Turret_Facing(&self) -> DirType {
         }
         return (unsafe { FacingClass::Current(&raw const self.PrimaryFacing) });
     }
-unsafe fn Greatest_Threat(&self, mut threat: ThreatType) -> u16 {
+    unsafe fn Greatest_Threat(&self, mut threat: ThreatType) -> u16 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10619,10 +10887,13 @@ unsafe fn Greatest_Threat(&self, mut threat: ThreatType) -> u16 {
             operator_bitor_127(_a, ThreatType_THREAT_RANGE)
         });
         return (unsafe {
-            TechnoClass::Greatest_Threat(((self as *const BuildingClass) as *const TechnoClass).cast_const(), threat)
+            TechnoClass::Greatest_Threat(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+                threat,
+            )
         });
     }
-unsafe fn Grand_Opening(&mut self, captured: bool) {
+    unsafe fn Grand_Opening(&mut self, captured: bool) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10659,9 +10930,10 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                     || ((self.PurchasePrice)
                         > (unsafe {
                             TechnoTypeClass::Raw_Cost(
-                                &raw const (*(((unsafe {
+                                &raw const (*((unsafe {
                                     CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
-                                })) as *const TechnoTypeClass)),
+                                })
+                                    as *const TechnoTypeClass)),
                             )
                         })))
             {
@@ -10699,7 +10971,7 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                                     cell = (unsafe {
                                         UnitClass::Nearby_Location(
                                             &raw mut (*(unit as *mut UnitClass)),
-                                            (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                            ((self as *mut BuildingClass) as *mut TechnoClass),
                                             i,
                                         )
                                     });
@@ -10721,14 +10993,15 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                                 HouseClass::Refund_Money(
                                     &raw mut (*self.House),
                                     ((unsafe {
-                                        TechnoTypeClass::Cost_Of(((*unit).Class as *const TechnoTypeClass))
+                                        TechnoTypeClass::Cost_Of(
+                                            ((*unit).Class as *const TechnoTypeClass),
+                                        )
                                     }) as u32),
                                 )
                             });
                             {
                                 let mut __p = unit;
                                 if !__p.is_null() {
-                                    
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -10742,7 +11015,8 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                                 TechnoTypeClass::Cost_Of(
                                     &raw const (*(unsafe {
                                         UnitTypeClass::As_Reference(UnitType_UNIT_HARVESTER)
-                                    } as *const TechnoTypeClass)),
+                                    }
+                                        as *const TechnoTypeClass)),
                                 )
                             }) as u32),
                         )
@@ -10763,8 +11037,7 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                     || (((*self.House).ActLike as i32) == (HousesType_HOUSE_UKRAINE as i32))
                 {
                     air = {
-                        let mut __p: *mut AircraftClass =
-                            Box::leak(Box::new(std::mem::zeroed()));
+                        let mut __p: *mut AircraftClass = Box::leak(Box::new(std::mem::zeroed()));
                         AircraftClass::construct_1(
                             __p,
                             AircraftType_AIRCRAFT_HIND,
@@ -10779,8 +11052,7 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                     };
                 } else {
                     air = {
-                        let mut __p: *mut AircraftClass =
-                            Box::leak(Box::new(std::mem::zeroed()));
+                        let mut __p: *mut AircraftClass = Box::leak(Box::new(std::mem::zeroed()));
                         AircraftClass::construct_1(
                             __p,
                             AircraftType_AIRCRAFT_LONGBOW,
@@ -10806,7 +11078,10 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                         )
                     }) {
                         (unsafe {
-                            MissionClass::Assign_Mission(&raw mut (*(air as *mut MissionClass)), MissionType_MISSION_GUARD)
+                            MissionClass::Assign_Mission(
+                                &raw mut (*(air as *mut MissionClass)),
+                                MissionType_MISSION_GUARD,
+                            )
                         });
                         (unsafe {
                             RadioClass::Transmit_Message_8(
@@ -10816,7 +11091,8 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
                             )
                         });
                         (unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_TETHER,
                             )
                         });
@@ -10826,7 +11102,7 @@ unsafe fn Grand_Opening(&mut self, captured: bool) {
             }
         }
     }
-unsafe fn Repair(&mut self, control: i32) {
+    unsafe fn Repair(&mut self, control: i32) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10872,7 +11148,8 @@ unsafe fn Repair(&mut self, control: i32) {
                 soundid = ((0) as VocType);
                 if ((*self.House).IsPlayerControl != 0) {
                     (unsafe {
-                        TechnoClass::Clicked_As_Target(((self as *mut BuildingClass) as *mut TechnoClass),
+                        TechnoClass::Clicked_As_Target(
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
                             (*(unsafe {
                                 CCPtr_HouseTypeClass_::operator_arrow(
                                     &raw const (*(*std::cell::LazyCell::force_mut(
@@ -10894,7 +11171,7 @@ unsafe fn Repair(&mut self, control: i32) {
             (unsafe { Sound_Effect_163((soundid as i32), self.Coord) });
         }
     }
-unsafe fn Sell_Back(&mut self, control: i32) {
+    unsafe fn Sell_Back(&mut self, control: i32) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10946,14 +11223,16 @@ unsafe fn Sell_Back(&mut self, control: i32) {
             };
             if decon {
                 (unsafe {
-                    MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                    MissionClass::Assign_Mission(
+                        ((self as *mut BuildingClass) as *mut MissionClass),
                         MissionType_MISSION_DECONSTRUCTION,
                     )
                 });
                 (unsafe { self.Commence() });
                 if ((*self.House).IsPlayerControl != 0) {
                     (unsafe {
-                        TechnoClass::Clicked_As_Target(((self as *mut BuildingClass) as *mut TechnoClass),
+                        TechnoClass::Clicked_As_Target(
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
                             (*(unsafe {
                                 CCPtr_HouseTypeClass_::operator_arrow(
                                     &raw const (*(*std::cell::LazyCell::force_mut(
@@ -10972,7 +11251,7 @@ unsafe fn Sell_Back(&mut self, control: i32) {
             }
         }
     }
-unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
+    unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -10983,7 +11262,10 @@ unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
         );
         assert!((self.IsActive != 0));
         let mut action: ActionType = (unsafe {
-            TechnoClass::What_Action_79(((self as *const BuildingClass) as *const TechnoClass).cast_const(), object)
+            TechnoClass::What_Action_79(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+                object,
+            )
         });
         if ((action as i32) == (ActionType_ACTION_SELF as i32)) {
             let mut index: i32 = 0_i32;
@@ -11046,7 +11328,9 @@ unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
                                             && (((unsafe { (*bldg).Owner() }) as i32)
                                                 == ((unsafe { self.Owner() }) as i32)))
                                             && (((unsafe {
-                                                BuildingClass::to_StructType(&raw const (*(bldg as *const BuildingClass)))
+                                                BuildingClass::to_StructType(
+                                                    &raw const (*(bldg as *const BuildingClass)),
+                                                )
                                             })
                                                 as i32)
                                                 == (StructType_STRUCT_KENNEL as i32))
@@ -11090,7 +11374,9 @@ unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
                                                 as i32)
                                                 == (RTTIType_RTTI_INFANTRYTYPE as i32)))
                                             && (((unsafe {
-                                                BuildingClass::to_StructType(&raw const (*(bldg as *const BuildingClass)))
+                                                BuildingClass::to_StructType(
+                                                    &raw const (*(bldg as *const BuildingClass)),
+                                                )
                                             })
                                                 as i32)
                                                 != (StructType_STRUCT_KENNEL as i32))
@@ -11139,7 +11425,9 @@ unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
                                             && (((unsafe { (*bldg).Owner() }) as i32)
                                                 == ((unsafe { self.Owner() }) as i32)))
                                             && (((unsafe {
-                                                BuildingClass::to_StructType(&raw const (*(bldg as *const BuildingClass)))
+                                                BuildingClass::to_StructType(
+                                                    &raw const (*(bldg as *const BuildingClass)),
+                                                )
                                             })
                                                 as i32)
                                                 == (StructType_STRUCT_AIRSTRIP as i32))
@@ -11183,7 +11471,9 @@ unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
                                                 as i32)
                                                 == (RTTIType_RTTI_AIRCRAFTTYPE as i32)))
                                             && (((unsafe {
-                                                BuildingClass::to_StructType(&raw const (*(bldg as *const BuildingClass)))
+                                                BuildingClass::to_StructType(
+                                                    &raw const (*(bldg as *const BuildingClass)),
+                                                )
                                             })
                                                 as i32)
                                                 != (StructType_STRUCT_AIRSTRIP as i32))
@@ -11228,7 +11518,11 @@ unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
                 }) as i32)
                     == (StructType_STRUCT_AAGUN as i32)))
                 || (!(unsafe {
-                    TechnoClass::In_Range_59(((self as *const BuildingClass) as *const TechnoClass), object, 0)
+                    TechnoClass::In_Range_59(
+                        ((self as *const BuildingClass) as *const TechnoClass),
+                        object,
+                        0,
+                    )
                 })))
         {
             action = ActionType_ACTION_NONE;
@@ -11238,7 +11532,7 @@ unsafe fn What_Action_19(&self, object: *const ObjectClass) -> ActionType {
         }
         return (action);
     }
-unsafe fn What_Action_20(&self, mut cell: i16) -> ActionType {
+    unsafe fn What_Action_20(&self, mut cell: i16) -> ActionType {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11249,7 +11543,10 @@ unsafe fn What_Action_20(&self, mut cell: i16) -> ActionType {
         );
         assert!((self.IsActive != 0));
         let mut action: ActionType = (unsafe {
-            TechnoClass::What_Action_80(((self as *const BuildingClass) as *const TechnoClass).cast_const(), cell)
+            TechnoClass::What_Action_80(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+                cell,
+            )
         });
         if ((action as i32) == (ActionType_ACTION_MOVE as i32))
             && ((((unsafe {
@@ -11278,7 +11575,7 @@ unsafe fn What_Action_20(&self, mut cell: i16) -> ActionType {
         }
         return (action);
     }
-pub unsafe fn Begin_Mode(this: *mut Self, mut bstate: BStateType) {
+    pub unsafe fn Begin_Mode(this: *mut Self, mut bstate: BStateType) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11314,7 +11611,7 @@ pub unsafe fn Begin_Mode(this: *mut Self, mut bstate: BStateType) {
             (unsafe { TechnoClass::Set_Stage((this as *mut TechnoClass), (*ctrl).Start) });
         }
     }
-unsafe fn Center_Coord(&self) -> u32 {
+    pub unsafe fn Center_Coord(&self) -> u32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11326,13 +11623,14 @@ unsafe fn Center_Coord(&self) -> u32 {
         assert!((self.IsActive != 0));
         return (unsafe {
             let _a: u32 = self.Coord;
-            let _b: u32 = (*CenterOffset_139_get_mut())
-                [((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
-                    .Size) as usize];
+            let _b: u32 = (*CenterOffset_139_get_mut())[((*(unsafe {
+                CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
+            }))
+            .Size) as usize];
             Coord_Add_149(_a, _b)
         });
     }
-unsafe fn Docking_Coord(&self) -> u32 {
+    unsafe fn Docking_Coord(&self) -> u32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11360,10 +11658,12 @@ unsafe fn Docking_Coord(&self) -> u32 {
             });
         }
         return (unsafe {
-            TechnoClass::Docking_Coord(((self as *const BuildingClass) as *const TechnoClass).cast_const())
+            TechnoClass::Docking_Coord(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+            )
         });
     }
-unsafe fn Can_Fire(&self, mut target: u16, which: i32) -> FireErrorType {
+    unsafe fn Can_Fire(&self, mut target: u16, which: i32) -> FireErrorType {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11374,7 +11674,11 @@ unsafe fn Can_Fire(&self, mut target: u16, which: i32) -> FireErrorType {
         );
         assert!((self.IsActive != 0));
         let canfire: FireErrorType = (unsafe {
-            TechnoClass::Can_Fire(((self as *const BuildingClass) as *const TechnoClass).cast_const(), target, which)
+            TechnoClass::Can_Fire(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+                target,
+                which,
+            )
         });
         if ((canfire as i32) == (FireErrorType_FIRE_OK as i32)) {
             if ((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
@@ -11384,7 +11688,10 @@ unsafe fn Can_Fire(&self, mut target: u16, which: i32) -> FireErrorType {
                 let mut diff: i32 = (unsafe {
                     let _facing: DirType = (unsafe {
                         let _target: u16 = self.TarCom;
-                        TechnoClass::Direction_61(((self as *const BuildingClass) as *const TechnoClass), _target)
+                        TechnoClass::Direction_61(
+                            ((self as *const BuildingClass) as *const TechnoClass),
+                            _target,
+                        )
                     });
                     FacingClass::Difference_12(&raw const self.PrimaryFacing, _facing)
                 });
@@ -11430,7 +11737,7 @@ unsafe fn Can_Fire(&self, mut target: u16, which: i32) -> FireErrorType {
         }
         return (canfire);
     }
-unsafe fn Toggle_Primary(&mut self) -> bool {
+    unsafe fn Toggle_Primary(&mut self) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11484,7 +11791,9 @@ unsafe fn Toggle_Primary(&mut self) -> bool {
                                 == (RTTIType_RTTI_INFANTRYTYPE as i32))
                             {
                                 if (((unsafe {
-                                    BuildingClass::to_StructType(&raw const (*(building as *const BuildingClass)))
+                                    BuildingClass::to_StructType(
+                                        &raw const (*(building as *const BuildingClass)),
+                                    )
                                 }) as i32)
                                     == (StructType_STRUCT_KENNEL as i32))
                                     && (((unsafe {
@@ -11497,7 +11806,9 @@ unsafe fn Toggle_Primary(&mut self) -> bool {
                                     (*building).IsLeader = (false as u32);
                                 } else {
                                     if (((unsafe {
-                                        BuildingClass::to_StructType(&raw const (*(building as *const BuildingClass)))
+                                        BuildingClass::to_StructType(
+                                            &raw const (*(building as *const BuildingClass)),
+                                        )
                                     }) as i32)
                                         != (StructType_STRUCT_KENNEL as i32))
                                         && (((unsafe {
@@ -11517,7 +11828,9 @@ unsafe fn Toggle_Primary(&mut self) -> bool {
                                 == (RTTIType_RTTI_AIRCRAFTTYPE as i32))
                             {
                                 if (((unsafe {
-                                    BuildingClass::to_StructType(&raw const (*(building as *const BuildingClass)))
+                                    BuildingClass::to_StructType(
+                                        &raw const (*(building as *const BuildingClass)),
+                                    )
                                 }) as i32)
                                     == (StructType_STRUCT_AIRSTRIP as i32))
                                     && (((unsafe {
@@ -11530,7 +11843,9 @@ unsafe fn Toggle_Primary(&mut self) -> bool {
                                     (*building).IsLeader = (false as u32);
                                 } else {
                                     if (((unsafe {
-                                        BuildingClass::to_StructType(&raw const (*(building as *const BuildingClass)))
+                                        BuildingClass::to_StructType(
+                                            &raw const (*(building as *const BuildingClass)),
+                                        )
                                     }) as i32)
                                         != (StructType_STRUCT_AIRSTRIP as i32))
                                         && (((unsafe {
@@ -11559,7 +11874,7 @@ unsafe fn Toggle_Primary(&mut self) -> bool {
         (unsafe { self.Mark(MarkType_MARK_CHANGE) });
         return ((self.IsLeader) != 0);
     }
-unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
+    unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11571,8 +11886,11 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
         assert!((self.IsActive != 0));
         if (unsafe { self.Can_Capture() }) && ((newowner) != (self.House)) {
             if ((*newowner).IsHuman != 0) {
-                let object_type: *const TechnoTypeClass =
-                    (unsafe { TechnoClass::Techno_Type_Class(((self as *mut BuildingClass) as *mut TechnoClass)) });
+                let object_type: *const TechnoTypeClass = (unsafe {
+                    TechnoClass::Techno_Type_Class(
+                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                    )
+                });
                 if !(object_type).is_null() {
                     if (((*newowner).ActLike as i32) != ((*self.House).ActLike as i32)) {
                         (unsafe {
@@ -11670,26 +11988,38 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
                     .wrapping_neg() as i32);
                 HouseClass::Adjust_Capacity(&raw mut (*self.House), _adjust, true)
             });
-            let mut tech: *mut TechnoClass =
-                (unsafe { TechnoClass::Attached_Object(((self as *mut BuildingClass) as *mut TechnoClass)) } as *mut TechnoClass);
+            let mut tech: *mut TechnoClass = (unsafe {
+                TechnoClass::Attached_Object(((self as *mut BuildingClass) as *mut TechnoClass))
+            } as *mut TechnoClass);
             if !(tech).is_null() {
-                (unsafe { TechnoClass::Captured(&raw mut (*(tech as *mut TechnoClass)), newowner) });
+                (unsafe {
+                    TechnoClass::Captured(&raw mut (*(tech as *mut TechnoClass)), newowner)
+                });
             }
-            tech = (unsafe { RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass)) });
+            tech = (unsafe {
+                RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+            });
             if !(tech).is_null() {
                 if (((unsafe {
-                    RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                    RadioClass::Transmit_Message_7(
+                        ((self as *mut BuildingClass) as *mut RadioClass),
                         RadioMessageType_RADIO_NEED_TO_MOVE,
                     )
                 }) as i32)
                     == (RadioMessageType_RADIO_ROGER as i32))
                     && (((unsafe {
                         Distance_166(
-                            (unsafe { ObjectClass::Center_Coord(&raw const (*(tech as *const ObjectClass))) }),
+                            (unsafe {
+                                ObjectClass::Center_Coord(
+                                    &raw const (*(tech as *const ObjectClass)),
+                                )
+                            }),
                             (unsafe { self.Docking_Coord() }),
                         )
                     }) < (64))
-                        || (((((unsafe { AbstractClass::What_Am_I(&raw const (*(tech as *const AbstractClass))) }) as i32)
+                        || (((((unsafe {
+                            AbstractClass::What_Am_I(&raw const (*(tech as *const AbstractClass)))
+                        }) as i32)
                             == (RTTIType_RTTI_AIRCRAFT as i32))
                             && ((*(*(tech as *mut AircraftClass)).Class).IsFixedWing != 0))
                             && (((unsafe {
@@ -11699,15 +12029,19 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
                             }) as i32)
                                 == (LayerType_LAYER_GROUND as i32))))
                 {
-                    (unsafe { TechnoClass::Captured(&raw mut (*(tech as *mut TechnoClass)), newowner) });
+                    (unsafe {
+                        TechnoClass::Captured(&raw mut (*(tech as *mut TechnoClass)), newowner)
+                    });
                 } else {
                     (unsafe {
-                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Transmit_Message_7(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             RadioMessageType_RADIO_RUN_AWAY,
                         )
                     });
                     (unsafe {
-                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Transmit_Message_7(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             RadioMessageType_RADIO_OVER_OUT,
                         )
                     });
@@ -11737,14 +12071,20 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
             (*self.House).IsRecalcNeeded = (true as u32);
             (*newowner).IsRecalcNeeded = (true as u32);
             let oldowner: *mut HouseClass = self.House;
-            let tocap: u16 = (unsafe { ObjectClass::As_Target(((self as *mut BuildingClass) as *mut ObjectClass)) });
+            let tocap: u16 = (unsafe {
+                ObjectClass::As_Target(((self as *mut BuildingClass) as *mut ObjectClass))
+            });
             self.IsCaptured = (true as u32);
-            (unsafe { TechnoClass::Captured(((self as *mut BuildingClass) as *mut TechnoClass), newowner) });
+            (unsafe {
+                TechnoClass::Captured(((self as *mut BuildingClass) as *mut TechnoClass), newowner)
+            });
             (*oldowner).ToCapture = tocap;
             (unsafe { HouseClass::Recalc_Center(&raw mut (*oldowner)) });
             (unsafe { HouseClass::Recalc_Center(&raw mut (*self.House)) });
             if (((*self.House).ToCapture as i32)
-                == ((unsafe { ObjectClass::As_Target(((self as *mut BuildingClass) as *mut ObjectClass)) }) as i32))
+                == ((unsafe {
+                    ObjectClass::As_Target(((self as *mut BuildingClass) as *mut ObjectClass))
+                }) as i32))
             {
                 (*self.House).ToCapture = (0_u16);
             }
@@ -11766,7 +12106,9 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
                     __p
                 };
                 if !(smudge).is_null() {
-                    (unsafe { SmudgeClass::Disown(&raw mut (*(smudge as *mut SmudgeClass)), cell) });
+                    (unsafe {
+                        SmudgeClass::Disown(&raw mut (*(smudge as *mut SmudgeClass)), cell)
+                    });
                     {
                         let mut __p = smudge;
                         if !__p.is_null() {
@@ -11789,8 +12131,9 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
                 };
             }
             (unsafe {
-                let _amount: i32 =
-                    (unsafe { TechnoClass::Refund_Amount(((self as *mut BuildingClass) as *mut TechnoClass)) });
+                let _amount: i32 = (unsafe {
+                    TechnoClass::Refund_Amount(((self as *mut BuildingClass) as *mut TechnoClass))
+                });
                 HouseClass::Stole(&raw mut (*self.House), _amount)
             });
             (unsafe {
@@ -11805,11 +12148,15 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
                 == (GameEnum_GAME_GLYPHX_MULTIPLAYER as i32))
                 && ((*self.House).IsHuman != 0)
             {
-                (unsafe { TechnoClass::Look(((self as *mut BuildingClass) as *mut TechnoClass), false) });
+                (unsafe {
+                    TechnoClass::Look(((self as *mut BuildingClass) as *mut TechnoClass), false)
+                });
             } else {
                 if ((self.House) == (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_58)))
                 {
-                    (unsafe { TechnoClass::Look(((self as *mut BuildingClass) as *mut TechnoClass), false) });
+                    (unsafe {
+                        TechnoClass::Look(((self as *mut BuildingClass) as *mut TechnoClass), false)
+                    });
                 }
             }
             if (((self.SpiedBy)
@@ -11826,11 +12173,13 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
                     }))
                     .House) as i32)) as u32);
             }
-            let mut offset: *const i16 =
-                (unsafe { TechnoClass::Occupy_List(((self as *mut BuildingClass) as *mut TechnoClass), true) });
+            let mut offset: *const i16 = (unsafe {
+                TechnoClass::Occupy_List(((self as *mut BuildingClass) as *mut TechnoClass), true)
+            });
             'loop_: while (((*offset) as i32) != (32767)) {
                 let mut cell: i16 = ((((unsafe { Coord_Cell_53(self.Coord) }) as i32)
-                    + ((*offset.postfix_inc()) as i32)) as i16);
+                    + ((*offset.postfix_inc()) as i32))
+                    as i16);
                 (unsafe {
                     MapClass::Radar_Pixel(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_56)),
@@ -11845,7 +12194,7 @@ unsafe fn Captured(&mut self, newowner: *mut HouseClass) -> bool {
         }
         return (false);
     }
-unsafe fn Sort_Y(&self) -> u32 {
+    unsafe fn Sort_Y(&self) -> u32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11920,7 +12269,7 @@ unsafe fn Sort_Y(&self) -> u32 {
             Coord_Add_149(_a, _b)
         });
     }
-unsafe fn Can_Enter_Cell(&self, mut cell: i16, _a1: FacingType) -> MoveType {
+    unsafe fn Can_Enter_Cell(&self, mut cell: i16, _a1: FacingType) -> MoveType {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -11970,9 +12319,9 @@ unsafe fn Can_Enter_Cell(&self, mut cell: i16, _a1: FacingType) -> MoveType {
         }
         return (if (unsafe {
             TechnoTypeClass::Legal_Placement(
-                &raw const (*(((unsafe {
+                &raw const (*((unsafe {
                     CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
-                })) as *const TechnoTypeClass)),
+                }) as *const TechnoTypeClass)),
                 cell,
             )
         }) {
@@ -11981,7 +12330,7 @@ unsafe fn Can_Enter_Cell(&self, mut cell: i16, _a1: FacingType) -> MoveType {
             MoveType_MOVE_NO
         });
     }
-unsafe fn Can_Demolish(&self) -> bool {
+    pub unsafe fn Can_Demolish(&self) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -12014,7 +12363,11 @@ unsafe fn Can_Demolish(&self) -> bool {
                 BuildingClass::to_StructType(&raw const (*(self as *const BuildingClass)))
             }) as i32)
                 == (StructType_STRUCT_REFINERY as i32))
-                && (unsafe { TechnoClass::Is_Something_Attached(((self as *const BuildingClass) as *const TechnoClass)) })
+                && (unsafe {
+                    TechnoClass::Is_Something_Attached(
+                        ((self as *const BuildingClass) as *const TechnoClass),
+                    )
+                })
             {
                 return (false);
             }
@@ -12022,7 +12375,7 @@ unsafe fn Can_Demolish(&self) -> bool {
         }
         return (false);
     }
-unsafe fn Can_Demolish_Unit(&self) -> bool {
+    unsafe fn Can_Demolish_Unit(&self) -> bool {
         return ((((((unsafe {
             BuildingClass::to_StructType(&raw const (*(self as *const BuildingClass)))
         }) as i32)
@@ -12031,14 +12384,22 @@ unsafe fn Can_Demolish_Unit(&self) -> bool {
                 BuildingClass::to_StructType(&raw const (*(self as *const BuildingClass)))
             }) as i32)
                 == (StructType_STRUCT_AIRSTRIP as i32)))
-            && (unsafe { RadioClass::In_Radio_Contact(((self as *const BuildingClass) as *const RadioClass)) }))
+            && (unsafe {
+                RadioClass::In_Radio_Contact(((self as *const BuildingClass) as *const RadioClass))
+            }))
             && ((unsafe {
-                let mut _object: *const AbstractClass =
-                    (unsafe { RadioClass::Contact_With_Whom(((self as *const BuildingClass) as *const RadioClass)) } as *const AbstractClass);
-                TechnoClass::Distance_65(((self as *const BuildingClass) as *const TechnoClass), (_object as *const TechnoClass))
+                let mut _object: *const AbstractClass = (unsafe {
+                    RadioClass::Contact_With_Whom(
+                        ((self as *const BuildingClass) as *const RadioClass),
+                    )
+                } as *const AbstractClass);
+                TechnoClass::Distance_65(
+                    ((self as *const BuildingClass) as *const TechnoClass),
+                    (_object as *const TechnoClass),
+                )
             }) < (128)));
     }
-unsafe fn Can_Capture(&self) -> bool {
+    pub unsafe fn Can_Capture(&self) -> bool {
         let mut can_capture: bool =
             ((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
                 .IsCaptureable
@@ -12057,7 +12418,7 @@ unsafe fn Can_Capture(&self) -> bool {
         }
         return (can_capture);
     }
-unsafe fn Mission_Guard(&mut self) -> i32 {
+    unsafe fn Mission_Guard(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -12067,7 +12428,9 @@ unsafe fn Mission_Guard(&mut self) -> i32 {
             }) == (self.ID))
         );
         assert!((self.IsActive != 0));
-        if (unsafe { TechnoClass::Is_Weapon_Equipped(((self as *mut BuildingClass) as *mut TechnoClass)) }) {
+        if (unsafe {
+            TechnoClass::Is_Weapon_Equipped(((self as *mut BuildingClass) as *mut TechnoClass))
+        }) {
             self.IsReadyToCommence = (true as u32);
             if !(unsafe { Target_Legal_141(self.TarCom) }) {
                 let mut threat: ThreatType = ThreatType_THREAT_NORMAL;
@@ -12078,7 +12441,8 @@ unsafe fn Mission_Guard(&mut self) -> i32 {
             }
             if (unsafe { Target_Legal_141(self.TarCom) }) {
                 (unsafe {
-                    MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                    MissionClass::Assign_Mission(
+                        ((self as *mut BuildingClass) as *mut MissionClass),
                         MissionType_MISSION_ATTACK,
                     )
                 });
@@ -12088,17 +12452,14 @@ unsafe fn Mission_Guard(&mut self) -> i32 {
         } else {
             'switch: {
                 match { (self.Status as i32) } {
-                    __v if __v
-                        == (*INITIAL_ENTRY_1_190_get_mut()) =>
-                    {
+                    __v if __v == (*INITIAL_ENTRY_1_190_get_mut()) => {
                         (unsafe {
                             BuildingClass::Begin_Mode(
                                 (self as *mut BuildingClass),
                                 BStateType_BSTATE_IDLE,
                             )
                         });
-                        self.Status = ((*IDLE_1_191_get_mut())
-                            as c_char);
+                        self.Status = ((*IDLE_1_191_get_mut()) as c_char);
                         break 'switch;
                     }
                     __v if __v == (*IDLE_1_191_get_mut()) => {
@@ -12107,36 +12468,50 @@ unsafe fn Mission_Guard(&mut self) -> i32 {
                         }) as i32)
                             == (StructType_STRUCT_REPAIR as i32))
                             && (unsafe {
-                                RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass))
+                                RadioClass::In_Radio_Contact(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
+                                )
                             }))
                             && (unsafe {
                                 TechnoClass::Is_Techno(
                                     &raw const (*(unsafe {
-                                        RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                                        RadioClass::Contact_With_Whom(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
+                                        )
                                     })
                                     .cast_const()),
                                 )
                             }))
                             && (((*((unsafe {
-                                RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                                RadioClass::Contact_With_Whom(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
+                                )
                             }) as *mut TechnoClass))
                                 .Mission as i32)
                                 == (MissionType_MISSION_ENTER as i32)))
                             && ((unsafe {
                                 let mut _object: *const AbstractClass = (unsafe {
-                                    RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
-                                } as *const AbstractClass);
-                                TechnoClass::Distance_65(((self as *mut BuildingClass) as *mut TechnoClass), (_object as *const TechnoClass))
+                                    RadioClass::Contact_With_Whom(
+                                        ((self as *mut BuildingClass) as *mut RadioClass),
+                                    )
+                                }
+                                    as *const AbstractClass);
+                                TechnoClass::Distance_65(
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                                    (_object as *const TechnoClass),
+                                )
                             }) < (64)))
                             && (((unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_NEED_TO_MOVE,
                                 )
                             }) as i32)
                                 == (RadioMessageType_RADIO_ROGER as i32))
                         {
                             (unsafe {
-                                MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                MissionClass::Assign_Mission(
+                                    ((self as *mut BuildingClass) as *mut MissionClass),
                                     MissionType_MISSION_REPAIR,
                                 )
                             });
@@ -12179,7 +12554,7 @@ unsafe fn Mission_Guard(&mut self) -> i32 {
             )
         }) + (unsafe { Random_Pick_125(0, 2) }));
     }
-unsafe fn Mission_Construction(&mut self) -> i32 {
+    unsafe fn Mission_Construction(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -12199,7 +12574,8 @@ unsafe fn Mission_Construction(&mut self) -> i32 {
                         )
                     });
                     (unsafe {
-                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Transmit_Message_7(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             RadioMessageType_RADIO_BUILDING,
                         )
                     });
@@ -12208,19 +12584,20 @@ unsafe fn Mission_Construction(&mut self) -> i32 {
                             Sound_Effect_163((VocType_VOC_CONSTRUCTION as i32), self.Coord)
                         });
                     }
-                    self.Status = ((*DURING_2_193_get_mut())
-                        as c_char);
+                    self.Status = ((*DURING_2_193_get_mut()) as c_char);
                     break 'switch;
                 }
                 __v if __v == (*DURING_2_193_get_mut()) => {
                     if (self.IsReadyToCommence != 0) {
                         (unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_COMPLETE,
                             )
                         });
                         (unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_OVER_OUT,
                             )
                         });
@@ -12232,7 +12609,8 @@ unsafe fn Mission_Construction(&mut self) -> i32 {
                         });
                         (unsafe { self.Grand_Opening(false) });
                         (unsafe {
-                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                            MissionClass::Assign_Mission(
+                                ((self as *mut BuildingClass) as *mut MissionClass),
                                 MissionType_MISSION_GUARD,
                             )
                         });
@@ -12257,7 +12635,7 @@ unsafe fn Mission_Construction(&mut self) -> i32 {
         };
         return (1);
     }
-unsafe fn Mission_Deconstruction(&mut self) -> i32 {
+    unsafe fn Mission_Deconstruction(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -12273,26 +12651,33 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                 __v if __v == (*INITIAL_3_194_get_mut()) => {
                     if (unsafe { self.Can_Demolish_Unit() })
                         && (((unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_NEED_TO_MOVE,
                             )
                         }) as i32)
                             == (RadioMessageType_RADIO_ROGER as i32))
                     {
                         let mut tech: *mut TechnoClass = (unsafe {
-                            RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                            RadioClass::Contact_With_Whom(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
                         });
                         (unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_OVER_OUT,
                             )
                         });
                         if (self.IsOwnedByPlayer != 0) {
                             (unsafe { Speak_161(((0) as VoxType)) });
                         }
-                        (unsafe { TechnoClass::Sell_Back(&raw mut (*(tech as *mut TechnoClass)), 1) });
                         (unsafe {
-                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                            TechnoClass::Sell_Back(&raw mut (*(tech as *mut TechnoClass)), 1)
+                        });
+                        (unsafe {
+                            MissionClass::Assign_Mission(
+                                ((self as *mut BuildingClass) as *mut MissionClass),
                                 MissionType_MISSION_GUARD,
                             )
                         });
@@ -12335,7 +12720,10 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                                                 Distance_166(
                                                     (unsafe { self.Center_Coord() }),
                                                     (unsafe {
-                                                        ObjectClass::Center_Coord(&raw const (*(obj as *const ObjectClass)))
+                                                        ObjectClass::Center_Coord(
+                                                            &raw const (*(obj
+                                                                as *const ObjectClass)),
+                                                        )
                                                     }),
                                                 )
                                             }) < (512))
@@ -12352,12 +12740,12 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                     }
                     self.IsReadyToCommence = (false as u32);
                     (unsafe {
-                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Transmit_Message_7(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             RadioMessageType_RADIO_RUN_AWAY,
                         )
                     });
-                    self.Status = ((*HOLDING_3_195_get_mut())
-                        as c_char);
+                    self.Status = ((*HOLDING_3_195_get_mut()) as c_char);
                     break 'switch;
                 }
                 __v if __v == (*HOLDING_3_195_get_mut()) => {
@@ -12440,7 +12828,8 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                                                 Coord_Cell_53(
                                                     (unsafe {
                                                         ObjectClass::Center_Coord(
-                                                            &raw const (*(infantry as *const ObjectClass)),
+                                                            &raw const (*(infantry
+                                                                as *const ObjectClass)),
                                                         )
                                                     }),
                                                 )
@@ -12476,7 +12865,6 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                                         {
                                             let mut __p = infantry;
                                             if !__p.is_null() {
-                                                
                                                 ::std::mem::drop(Box::from_raw(__p))
                                             }
                                         };
@@ -12491,30 +12879,32 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                         }
                         (unsafe { Sound_Effect_163((VocType_VOC_CASHTURN as i32), self.Coord) });
                         'loop_: while !(unsafe {
-                            TechnoClass::Attached_Object(((self as *mut BuildingClass) as *mut TechnoClass))
+                            TechnoClass::Attached_Object(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                            )
                         })
                         .is_null()
                         {
                             let obj: *mut FootClass = (unsafe {
-                                TechnoClass::Detach_Object(((self as *mut BuildingClass) as *mut TechnoClass))
+                                TechnoClass::Detach_Object(
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                                )
                             });
                             (unsafe { self.Detach_All(true) });
                             {
                                 let mut __p = obj;
                                 if !__p.is_null() {
-                                    
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
                         }
                         (unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_OVER_OUT,
                             )
                         });
-                        self.Status =
-                            ((*DURING_3_196_get_mut())
-                                as c_char);
+                        self.Status = ((*DURING_3_196_get_mut()) as c_char);
                         (unsafe {
                             BuildingClass::Begin_Mode(
                                 (self as *mut BuildingClass),
@@ -12526,7 +12916,8 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                         break 'switch;
                     }
                     (unsafe {
-                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                        RadioClass::Transmit_Message_7(
+                            ((self as *mut BuildingClass) as *mut RadioClass),
                             RadioMessageType_RADIO_RUN_AWAY,
                         )
                     });
@@ -12572,7 +12963,9 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                                     __v
                                 };
                                 let money: i32 = (unsafe {
-                                    TechnoClass::Refund_Amount(((self as *mut BuildingClass) as *mut TechnoClass))
+                                    TechnoClass::Refund_Amount(
+                                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                                    )
                                 });
                                 let arch: u16 = self.ArchiveTarget;
                                 let place: u32 = (unsafe {
@@ -12583,16 +12976,21 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                                 {
                                     let mut __p = (self as *mut BuildingClass);
                                     if !__p.is_null() {
-                                        
                                         ::std::mem::drop(Box::from_raw(__p))
                                     }
                                 };
                                 if (unsafe {
-                                    ObjectClass::Unlimbo_7(&raw mut (*(unit as *mut ObjectClass)), place, DirType_DIR_SW)
+                                    ObjectClass::Unlimbo_7(
+                                        &raw mut (*(unit as *mut ObjectClass)),
+                                        place,
+                                        DirType_DIR_SW,
+                                    )
                                 }) {
                                     (*unit).Strength = ((unsafe {
                                         let _lvalue: i32 = ((*(unsafe {
-                                            TechnoClass::Class_Of(&raw const (*(unit as *const TechnoClass)))
+                                            TechnoClass::Class_Of(
+                                                &raw const (*(unit as *const TechnoClass)),
+                                            )
                                         }))
                                         .MaxStrength
                                             as i32);
@@ -12601,7 +12999,10 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                                         as i16);
                                     if (unsafe { Target_Legal_141(arch) }) {
                                         (unsafe {
-                                            TechnoClass::Assign_Destination(&raw mut (*(unit as *mut TechnoClass)), arch)
+                                            TechnoClass::Assign_Destination(
+                                                &raw mut (*(unit as *mut TechnoClass)),
+                                                arch,
+                                            )
                                         });
                                         (unsafe {
                                             MissionClass::Assign_Mission(
@@ -12622,7 +13023,9 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                             } else {
                                 (unsafe {
                                     let _money: u32 = ((unsafe {
-                                        TechnoClass::Refund_Amount(((self as *mut BuildingClass) as *mut TechnoClass))
+                                        TechnoClass::Refund_Amount(
+                                            ((self as *mut BuildingClass) as *mut TechnoClass),
+                                        )
                                     })
                                         as u32);
                                     HouseClass::Refund_Money(&raw mut (*self.House), _money)
@@ -12630,7 +13033,6 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                                 {
                                     let mut __p = (self as *mut BuildingClass);
                                     if !__p.is_null() {
-                                        
                                         ::std::mem::drop(Box::from_raw(__p))
                                     }
                                 };
@@ -12651,13 +13053,17 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                             (unsafe { Record_The_Kill_198(std::ptr::null_mut()) });
                             (unsafe {
                                 let _money: u32 = ((unsafe {
-                                    TechnoClass::Refund_Amount(((self as *mut BuildingClass) as *mut TechnoClass))
+                                    TechnoClass::Refund_Amount(
+                                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                                    )
                                 }) as u32);
                                 HouseClass::Refund_Money(&raw mut (*self.House), _money)
                             });
                             (unsafe {
                                 let _amount: i32 = -(unsafe {
-                                    TechnoClass::Refund_Amount(((self as *mut BuildingClass) as *mut TechnoClass))
+                                    TechnoClass::Refund_Amount(
+                                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                                    )
                                 });
                                 HouseClass::Stole(&raw mut (*self.House), _amount)
                             });
@@ -12670,7 +13076,6 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
                             {
                                 let mut __p = (self as *mut BuildingClass);
                                 if !__p.is_null() {
-                                    
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -12696,7 +13101,7 @@ unsafe fn Mission_Deconstruction(&mut self) -> i32 {
         };
         return (1);
     }
-unsafe fn Mission_Attack(&mut self) -> i32 {
+    unsafe fn Mission_Attack(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -12732,7 +13137,8 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
                             (unsafe { self.Assign_Target((0_u16)) });
                             self.Status = (SAMState_SAM_READY as c_char);
                             (unsafe {
-                                MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                MissionClass::Assign_Mission(
+                                    ((self as *mut BuildingClass) as *mut MissionClass),
                                     MissionType_MISSION_GUARD,
                                 )
                             });
@@ -12745,7 +13151,10 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
                             {
                                 let mut facing: DirType = (unsafe {
                                     let _target: u16 = self.TarCom;
-                                    TechnoClass::Direction_61(((self as *mut BuildingClass) as *mut TechnoClass), _target)
+                                    TechnoClass::Direction_61(
+                                        ((self as *mut BuildingClass) as *mut TechnoClass),
+                                        _target,
+                                    )
                                 });
                                 if ((unsafe {
                                     FacingClass::Difference_12(
@@ -12792,14 +13201,16 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
                                     if ((error as i32) == (FireErrorType_FIRE_OK as i32)) {
                                         (unsafe {
                                             let _target: u16 = self.TarCom;
-                                            TechnoClass::Fire_At(((self as *mut BuildingClass) as *mut TechnoClass),
+                                            TechnoClass::Fire_At(
+                                                ((self as *mut BuildingClass) as *mut TechnoClass),
                                                 _target,
                                                 0,
                                             )
                                         });
                                         (unsafe {
                                             let _target: u16 = self.TarCom;
-                                            TechnoClass::Fire_At(((self as *mut BuildingClass) as *mut TechnoClass),
+                                            TechnoClass::Fire_At(
+                                                ((self as *mut BuildingClass) as *mut TechnoClass),
                                                 _target,
                                                 1,
                                             )
@@ -12826,7 +13237,8 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
         if !(unsafe { Target_Legal_141(self.TarCom) }) {
             (unsafe { self.Assign_Target((0_u16)) });
             (unsafe {
-                MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                MissionClass::Assign_Mission(
+                    ((self as *mut BuildingClass) as *mut MissionClass),
                     MissionType_MISSION_GUARD,
                 )
             });
@@ -12835,7 +13247,10 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
         }
         let primary: i32 = (unsafe {
             let _target: u16 = self.TarCom;
-            TechnoClass::What_Weapon_Should_I_Use(((self as *mut BuildingClass) as *mut TechnoClass), _target)
+            TechnoClass::What_Weapon_Should_I_Use(
+                ((self as *mut BuildingClass) as *mut TechnoClass),
+                _target,
+            )
         });
         self.IsReadyToCommence = (true as u32);
         'switch: {
@@ -12852,7 +13267,8 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
                 {
                     (unsafe { self.Assign_Target((0_u16)) });
                     (unsafe {
-                        MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                        MissionClass::Assign_Mission(
+                            ((self as *mut BuildingClass) as *mut MissionClass),
                             MissionType_MISSION_GUARD,
                         )
                     });
@@ -12863,7 +13279,10 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
                     (unsafe {
                         let _facing: DirType = (unsafe {
                             let _target: u16 = self.TarCom;
-                            TechnoClass::Direction_61(((self as *mut BuildingClass) as *mut TechnoClass), _target)
+                            TechnoClass::Direction_61(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                                _target,
+                            )
                         });
                         FacingClass::Set_Desired(&raw mut self.PrimaryFacing, _facing)
                     });
@@ -12873,7 +13292,10 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
                     (unsafe {
                         let _facing: DirType = (unsafe {
                             let _target: u16 = self.TarCom;
-                            TechnoClass::Direction_61(((self as *mut BuildingClass) as *mut TechnoClass), _target)
+                            TechnoClass::Direction_61(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                                _target,
+                            )
                         });
                         FacingClass::Set_Desired(&raw mut self.PrimaryFacing, _facing)
                     });
@@ -12883,13 +13305,19 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
                     return (1);
                 }
                 __v if __v == (FireErrorType_FIRE_CLOAKED as i32) => {
-                    (unsafe { TechnoClass::Do_Uncloak(((self as *mut BuildingClass) as *mut TechnoClass)) });
+                    (unsafe {
+                        TechnoClass::Do_Uncloak(((self as *mut BuildingClass) as *mut TechnoClass))
+                    });
                     break 'switch;
                 }
                 __v if __v == (FireErrorType_FIRE_OK as i32) => {
                     (unsafe {
                         let _target: u16 = self.TarCom;
-                        TechnoClass::Fire_At(((self as *mut BuildingClass) as *mut TechnoClass), _target, primary)
+                        TechnoClass::Fire_At(
+                            ((self as *mut BuildingClass) as *mut TechnoClass),
+                            _target,
+                            primary,
+                        )
                     });
                     return (1);
                 }
@@ -12901,13 +13329,16 @@ unsafe fn Mission_Attack(&mut self) -> i32 {
         (unsafe {
             let _facing: DirType = (unsafe {
                 let _target: u16 = self.TarCom;
-                TechnoClass::Direction_61(((self as *mut BuildingClass) as *mut TechnoClass), _target)
+                TechnoClass::Direction_61(
+                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                    _target,
+                )
             });
             FacingClass::Set_Desired(&raw mut self.PrimaryFacing, _facing)
         });
         return (1);
     }
-unsafe fn Mission_Harvest(&mut self) -> i32 {
+    unsafe fn Mission_Harvest(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -12920,19 +13351,13 @@ unsafe fn Mission_Harvest(&mut self) -> i32 {
         'switch: {
             match { (self.Status as i32) } {
                 __v if __v == (*INITIAL_4_186_get_mut()) => {
-                    self.Status =
-                        ((*WAIT_FOR_DOCK_4_187_get_mut())
-                            as c_char);
+                    self.Status = ((*WAIT_FOR_DOCK_4_187_get_mut()) as c_char);
                     break 'switch;
                 }
-                __v if __v
-                    == (*WAIT_FOR_DOCK_4_187_get_mut()) =>
-                {
+                __v if __v == (*WAIT_FOR_DOCK_4_187_get_mut()) => {
                     if (self.IsReadyToCommence != 0) {
                         self.IsReadyToCommence = (false as u32);
-                        self.Status =
-                            ((*MIDDLE_4_188_get_mut())
-                                as c_char);
+                        self.Status = ((*MIDDLE_4_188_get_mut()) as c_char);
                     }
                     break 'switch;
                 }
@@ -12962,16 +13387,24 @@ unsafe fn Mission_Harvest(&mut self) -> i32 {
                                 true,
                             )
                         });
-                        let techno: *mut FootClass =
-                            (unsafe { TechnoClass::Attached_Object(((self as *mut BuildingClass) as *mut TechnoClass)) });
+                        let techno: *mut FootClass = (unsafe {
+                            TechnoClass::Attached_Object(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                            )
+                        });
                         if !(techno).is_null() {
-                            let bail: i32 =
-                                (unsafe { FootClass::Offload_Tiberium_Bail(&raw mut (*(techno as *mut FootClass))) });
+                            let bail: i32 = (unsafe {
+                                FootClass::Offload_Tiberium_Bail(
+                                    &raw mut (*(techno as *mut FootClass)),
+                                )
+                            });
                             if (bail != 0) {
                                 (unsafe {
                                     HouseClass::Harvested(&raw mut (*self.House), (bail as u32))
                                 });
-                                if ((unsafe { FootClass::Tiberium_Load(&raw mut (*(techno as *mut FootClass))) }) > (0))
+                                if ((unsafe {
+                                    FootClass::Tiberium_Load(&raw mut (*(techno as *mut FootClass)))
+                                }) > (0))
                                 {
                                     return (1);
                                 }
@@ -12981,12 +13414,11 @@ unsafe fn Mission_Harvest(&mut self) -> i32 {
                     }
                     break 'switch;
                 }
-                __v if __v
-                    == (*WAIT_FOR_UNDOCK_4_189_get_mut()) =>
-                {
+                __v if __v == (*WAIT_FOR_UNDOCK_4_189_get_mut()) => {
                     if (self.IsReadyToCommence != 0) {
                         (unsafe {
-                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                            MissionClass::Assign_Mission(
+                                ((self as *mut BuildingClass) as *mut MissionClass),
                                 MissionType_MISSION_GUARD,
                             )
                         });
@@ -13000,7 +13432,7 @@ unsafe fn Mission_Harvest(&mut self) -> i32 {
         };
         return (1);
     }
-unsafe fn Mission_Repair(&mut self) -> i32 {
+    unsafe fn Mission_Repair(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13016,27 +13448,25 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
         {
             'switch: {
                 match { (self.Status as i32) } {
-                    __v if __v
-                        == (*INITIAL_5_177_get_mut()) =>
-                    {
+                    __v if __v == (*INITIAL_5_177_get_mut()) => {
                         (unsafe {
                             BuildingClass::Begin_Mode(
                                 (self as *mut BuildingClass),
                                 BStateType_BSTATE_ACTIVE,
                             )
                         });
-                        self.Status =
-                            ((*DURING_5_178_get_mut())
-                                as c_char);
+                        self.Status = ((*DURING_5_178_get_mut()) as c_char);
                         break 'switch;
                     }
-                    __v if __v
-                        == (*DURING_5_178_get_mut()) =>
-                    {
-                        if !(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) })
-                        {
+                    __v if __v == (*DURING_5_178_get_mut()) => {
+                        if !(unsafe {
+                            RadioClass::In_Radio_Contact(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
+                        }) {
                             (unsafe {
-                                MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                MissionClass::Assign_Mission(
+                                    ((self as *mut BuildingClass) as *mut MissionClass),
                                     MissionType_MISSION_GUARD,
                                 )
                             });
@@ -13056,11 +13486,12 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
         {
             'switch: {
                 match { (self.Status as i32) } {
-                    __v if __v
-                        == (*INITIAL_6_179_get_mut()) =>
-                    {
-                        if !(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) })
-                        {
+                    __v if __v == (*INITIAL_6_179_get_mut()) => {
+                        if !(unsafe {
+                            RadioClass::In_Radio_Contact(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
+                        }) {
                             (unsafe {
                                 BuildingClass::Begin_Mode(
                                     (self as *mut BuildingClass),
@@ -13068,7 +13499,8 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                                 )
                             });
                             (unsafe {
-                                MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                MissionClass::Assign_Mission(
+                                    ((self as *mut BuildingClass) as *mut MissionClass),
                                     MissionType_MISSION_GUARD,
                                 )
                             });
@@ -13077,9 +13509,13 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                         self.IsReadyToCommence = (false as u32);
                         let mut distance: i32 = 16;
                         let mut tech: *mut TechnoClass = (unsafe {
-                            RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                            RadioClass::Contact_With_Whom(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
                         });
-                        if (((unsafe { AbstractClass::What_Am_I(&raw const (*(tech as *const AbstractClass))) }) as i32)
+                        if (((unsafe {
+                            AbstractClass::What_Am_I(&raw const (*(tech as *const AbstractClass)))
+                        }) as i32)
                             == (RTTIType_RTTI_AIRCRAFT as i32))
                         {
                             if ((*(*(tech as *mut AircraftClass)).Class).IsFixedWing != 0)
@@ -13094,59 +13530,73 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                             }
                         }
                         if (((unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_NEED_TO_MOVE,
                             )
                         }) as i32)
                             == (RadioMessageType_RADIO_ROGER as i32))
                             && ((unsafe {
                                 let mut _object: *const AbstractClass = (unsafe {
-                                    RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
-                                } as *const AbstractClass);
-                                TechnoClass::Distance_65(((self as *mut BuildingClass) as *mut TechnoClass), (_object as *const TechnoClass))
+                                    RadioClass::Contact_With_Whom(
+                                        ((self as *mut BuildingClass) as *mut RadioClass),
+                                    )
+                                }
+                                    as *const AbstractClass);
+                                TechnoClass::Distance_65(
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
+                                    (_object as *const TechnoClass),
+                                )
                             }) < (distance))
                         {
-                            self.Status =
-                                ((*IDLE_6_180_get_mut())
-                                    as c_char);
+                            self.Status = ((*IDLE_6_180_get_mut()) as c_char);
                             return ((15) / (4));
                         }
                         break 'switch;
                     }
                     __v if __v == (*IDLE_6_180_get_mut()) => {
-                        if !(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) })
-                        {
+                        if !(unsafe {
+                            RadioClass::In_Radio_Contact(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
+                        }) {
                             (unsafe {
-                                MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                MissionClass::Assign_Mission(
+                                    ((self as *mut BuildingClass) as *mut MissionClass),
                                     MissionType_MISSION_GUARD,
                                 )
                             });
                             return (1);
                         }
                         if (((unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_NEED_TO_MOVE,
                             )
                         }) as i32)
                             == (RadioMessageType_RADIO_ROGER as i32))
                         {
                             let radio: *mut TechnoClass = (unsafe {
-                                RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                                RadioClass::Contact_With_Whom(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
+                                )
                             });
                             if (({
                                 let mut __tmp_31: fixed = std::mem::zeroed();
                                 (unsafe {
-                                    ((*{
-                                            (unsafe {
-                                                (*(radio).cast_const())
-                                                    .Health_Ratio(&raw mut __tmp_31)
-                                            });
-                                            &mut __tmp_31
-                                        })) < ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                            .ConditionGreen)
+                                    (*{
+                                        (unsafe {
+                                            (*(radio).cast_const()).Health_Ratio(&raw mut __tmp_31)
+                                        });
+                                        &mut __tmp_31
+                                    }) < ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                                        .ConditionGreen)
                                 })
-                            }) || ((((unsafe { AbstractClass::What_Am_I(&raw const (*(radio as *const AbstractClass))) })
-                                as i32)
+                            }) || ((((unsafe {
+                                AbstractClass::What_Am_I(
+                                    &raw const (*(radio as *const AbstractClass)),
+                                )
+                            }) as i32)
                                 == (RTTIType_RTTI_UNIT as i32))
                                 && (unsafe {
                                     UnitClass::operator_eq(
@@ -13155,7 +13605,8 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                                     )
                                 })))
                                 && (((unsafe {
-                                    RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                    RadioClass::Transmit_Message_7(
+                                        ((self as *mut BuildingClass) as *mut RadioClass),
                                         RadioMessageType_RADIO_REPAIR,
                                     )
                                 }) as i32)
@@ -13163,17 +13614,20 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                             {
                                 if ((*radio).IsUseless != 0) {
                                     if !((*(*radio).House).IsHuman != 0) {
-                                        (unsafe { TechnoClass::Sell_Back(&raw mut (*(radio as *mut TechnoClass)), 1) });
+                                        (unsafe {
+                                            TechnoClass::Sell_Back(
+                                                &raw mut (*(radio as *mut TechnoClass)),
+                                                1,
+                                            )
+                                        });
                                     }
-                                    self.Status = ((*INITIAL_6_179_get_mut())
-                                        as c_char);
+                                    self.Status = ((*INITIAL_6_179_get_mut()) as c_char);
                                     self.IsReadyToCommence = (true as u32);
                                 } else {
                                     if (self.IsOwnedByPlayer != 0) {
                                         (unsafe { Speak_169(VoxType_VOX_REPAIRING, self.House) });
                                     }
-                                    self.Status = ((*DURING_6_181_get_mut())
-                                        as c_char);
+                                    self.Status = ((*DURING_6_181_get_mut()) as c_char);
                                     (unsafe {
                                         BuildingClass::Begin_Mode(
                                             (self as *mut BuildingClass),
@@ -13187,25 +13641,25 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                         }
                         break 'switch;
                     }
-                    __v if __v
-                        == (*DURING_6_181_get_mut()) =>
-                    {
-                        if !(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) })
-                        {
+                    __v if __v == (*DURING_6_181_get_mut()) => {
+                        if !(unsafe {
+                            RadioClass::In_Radio_Contact(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
+                        }) {
                             (unsafe {
                                 BuildingClass::Begin_Mode(
                                     (self as *mut BuildingClass),
                                     BStateType_BSTATE_IDLE,
                                 )
                             });
-                            self.Status =
-                                ((*IDLE_6_180_get_mut())
-                                    as c_char);
+                            self.Status = ((*IDLE_6_180_get_mut()) as c_char);
                             return (1);
                         }
                         if (self.IsReadyToCommence != 0)
                             && (((unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_NEED_TO_MOVE,
                                 )
                             }) as i32)
@@ -13215,7 +13669,8 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                             'switch: {
                                 match {
                                     ((unsafe {
-                                        RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                        RadioClass::Transmit_Message_7(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
                                             RadioMessageType_RADIO_REPAIR,
                                         )
                                     }) as i32)
@@ -13233,8 +13688,7 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                                                 BStateType_BSTATE_IDLE,
                                             )
                                         });
-                                        self.Status = ((*IDLE_6_180_get_mut())
-                                            as c_char);
+                                        self.Status = ((*IDLE_6_180_get_mut()) as c_char);
                                         break 'switch;
                                     }
                                     __v if __v == (((250) as RadioMessageType) as i32) => {
@@ -13247,8 +13701,7 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                                                 BStateType_BSTATE_IDLE,
                                             )
                                         });
-                                        self.Status = ((*IDLE_6_180_get_mut())
-                                            as c_char);
+                                        self.Status = ((*IDLE_6_180_get_mut()) as c_char);
                                         break 'switch;
                                     }
                                     _ => {
@@ -13258,8 +13711,7 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                                                 BStateType_BSTATE_IDLE,
                                             )
                                         });
-                                        self.Status = ((*IDLE_6_180_get_mut())
-                                            as c_char);
+                                        self.Status = ((*IDLE_6_180_get_mut()) as c_char);
                                         break 'switch;
                                     }
                                 }
@@ -13289,17 +13741,17 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
         {
             'switch: {
                 match { (self.Status as i32) } {
-                    __v if __v
-                        == (*INITIAL_7_182_get_mut()) =>
-                    {
+                    __v if __v == (*INITIAL_7_182_get_mut()) => {
                         if (((unsafe {
-                            RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                            RadioClass::Transmit_Message_7(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
                                 RadioMessageType_RADIO_NEED_TO_MOVE,
                             )
                         }) as i32)
                             == (RadioMessageType_RADIO_ROGER as i32))
                             && (((unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_PREPARED,
                                 )
                             }) as i32)
@@ -13313,46 +13765,51 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                             });
                             (unsafe {
                                 MissionClass::Assign_Mission(
-                                    &raw mut (*(((unsafe {
-                                        RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
-                                    })) as *mut MissionClass)),
+                                    &raw mut (*((unsafe {
+                                        RadioClass::Contact_With_Whom(
+                                            ((self as *mut BuildingClass) as *mut RadioClass),
+                                        )
+                                    })
+                                        as *mut MissionClass)),
                                     MissionType_MISSION_SLEEP,
                                 )
                             });
-                            self.Status =
-                                ((*DURING_7_183_get_mut())
-                                    as c_char);
+                            self.Status = ((*DURING_7_183_get_mut()) as c_char);
                             return (1);
                         }
                         (unsafe {
-                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                            MissionClass::Assign_Mission(
+                                ((self as *mut BuildingClass) as *mut MissionClass),
                                 MissionType_MISSION_GUARD,
                             )
                         });
                         break 'switch;
                     }
-                    __v if __v
-                        == (*DURING_7_183_get_mut()) =>
-                    {
+                    __v if __v == (*DURING_7_183_get_mut()) => {
                         if (self.IsReadyToCommence != 0) {
                             if (!(unsafe {
-                                RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass))
+                                RadioClass::In_Radio_Contact(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
+                                )
                             })) || (((unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_NEED_TO_MOVE,
                                 )
                             }) as i32)
                                 == (RadioMessageType_RADIO_NEGATIVE as i32))
                             {
                                 (unsafe {
-                                    MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                    MissionClass::Assign_Mission(
+                                        ((self as *mut BuildingClass) as *mut MissionClass),
                                         MissionType_MISSION_GUARD,
                                     )
                                 });
                                 return (1);
                             }
                             if (((unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_PREPARED,
                                 )
                             }) as i32)
@@ -13360,38 +13817,45 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                             {
                                 (unsafe {
                                     MissionClass::Assign_Mission(
-                                        &raw mut (*(((unsafe {
-                                            RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass),
+                                        &raw mut (*((unsafe {
+                                            RadioClass::Contact_With_Whom(
+                                                ((self as *mut BuildingClass) as *mut RadioClass),
                                             )
-                                        })) as *mut MissionClass)),
+                                        })
+                                            as *mut MissionClass)),
                                         MissionType_MISSION_GUARD,
                                     )
                                 });
                                 (unsafe {
-                                    MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                    MissionClass::Assign_Mission(
+                                        ((self as *mut BuildingClass) as *mut MissionClass),
                                         MissionType_MISSION_GUARD,
                                     )
                                 });
                                 return (1);
                             }
                             if (((unsafe {
-                                RadioClass::Transmit_Message_7(((self as *mut BuildingClass) as *mut RadioClass),
+                                RadioClass::Transmit_Message_7(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
                                     RadioMessageType_RADIO_RELOAD,
                                 )
                             }) as i32)
                                 != (RadioMessageType_RADIO_ROGER as i32))
                             {
                                 (unsafe {
-                                    MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                    MissionClass::Assign_Mission(
+                                        ((self as *mut BuildingClass) as *mut MissionClass),
                                         MissionType_MISSION_GUARD,
                                     )
                                 });
                                 (unsafe {
                                     MissionClass::Assign_Mission(
-                                        &raw mut (*(((unsafe {
-                                            RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass),
+                                        &raw mut (*((unsafe {
+                                            RadioClass::Contact_With_Whom(
+                                                ((self as *mut BuildingClass) as *mut RadioClass),
                                             )
-                                        })) as *mut MissionClass)),
+                                        })
+                                            as *mut MissionClass)),
                                         MissionType_MISSION_GUARD,
                                     )
                                 });
@@ -13415,13 +13879,11 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
                                     __v
                                 };
                                 if (unsafe {
-                                    ((pfrac)) < ((*std::cell::LazyCell::force_mut(&mut *&raw mut _1_2_38)))
+                                    (pfrac)
+                                        < (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_2_38))
                                 }) {
-                                    
-                                        pfrac = (*std::cell::LazyCell::force_mut(
-                                            &mut *&raw mut _1_2_38
-                                        ))
-                                    ;
+                                    pfrac =
+                                        (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_2_38));
                                 }
                                 let time: i32 = {
                                     let mut __tmp_33: fixed = std::mem::zeroed();
@@ -13468,7 +13930,7 @@ unsafe fn Mission_Repair(&mut self) -> i32 {
         }
         return (15);
     }
-unsafe fn Mission_Missile(&mut self) -> i32 {
+    unsafe fn Mission_Missile(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13484,9 +13946,7 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
         {
             'switch: {
                 match { (self.Status as i32) } {
-                    __v if __v
-                        == (*DOOR_OPENING_8_199_get_mut()) =>
-                    {
+                    __v if __v == (*DOOR_OPENING_8_199_get_mut()) => {
                         self.IsReadyToCommence = (false as u32);
                         let door: u32 = (unsafe {
                             Coord_Move_121(
@@ -13500,15 +13960,13 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                             AnimClass::construct_4(__p, ((0) as AnimType), door);
                             __p
                         };
-                        self.Status =
-                            ((*LAUNCH_UP_8_200_get_mut())
-                                as c_char);
-                        self.AnimToTrack = (unsafe { ObjectClass::As_Target(&raw const (*(sput as *const ObjectClass))) });
+                        self.Status = ((*LAUNCH_UP_8_200_get_mut()) as c_char);
+                        self.AnimToTrack = (unsafe {
+                            ObjectClass::As_Target(&raw const (*(sput as *const ObjectClass)))
+                        });
                         return (1);
                     }
-                    __v if __v
-                        == (*LAUNCH_UP_8_200_get_mut()) =>
-                    {
+                    __v if __v == (*LAUNCH_UP_8_200_get_mut()) => {
                         {
                             let sput: *mut AnimClass =
                                 (unsafe { As_Animation_203(self.AnimToTrack) });
@@ -13531,7 +13989,7 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                                             __p,
                                             ((0) as BulletType),
                                             targ,
-                                            (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                            ((self as *mut BuildingClass) as *mut TechnoClass),
                                             200,
                                             WarheadType_WARHEAD_FIRE,
                                             (MPHType_MPH_ROCKET as i32),
@@ -13564,7 +14022,8 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                                     }
                                     if !(bullet).is_null() {
                                         (unsafe {
-                                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                                            MissionClass::Assign_Mission(
+                                                ((self as *mut BuildingClass) as *mut MissionClass),
                                                 MissionType_MISSION_GUARD,
                                             )
                                         });
@@ -13584,9 +14043,7 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
         {
             'switch: {
                 match { (self.Status as i32) } {
-                    __v if __v
-                        == (*INITIAL_9_204_get_mut()) =>
-                    {
+                    __v if __v == (*INITIAL_9_204_get_mut()) => {
                         self.IsReadyToCommence = (false as u32);
                         (unsafe {
                             BuildingClass::Begin_Mode(
@@ -13594,14 +14051,10 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                                 BStateType_BSTATE_ACTIVE,
                             )
                         });
-                        self.Status =
-                            ((*DOOR_OPENING_9_205_get_mut())
-                                as c_char);
+                        self.Status = ((*DOOR_OPENING_9_205_get_mut()) as c_char);
                         return (1);
                     }
-                    __v if __v
-                        == (*DOOR_OPENING_9_205_get_mut()) =>
-                    {
+                    __v if __v == (*DOOR_OPENING_9_205_get_mut()) => {
                         if (self.IsReadyToCommence != 0) {
                             (unsafe {
                                 BuildingClass::Begin_Mode(
@@ -13609,16 +14062,12 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                                     BStateType_BSTATE_AUX1,
                                 )
                             });
-                            self.Status =
-                                ((*LAUNCH_UP_9_206_get_mut())
-                                    as c_char);
+                            self.Status = ((*LAUNCH_UP_9_206_get_mut()) as c_char);
                             return (14);
                         }
                         return (1);
                     }
-                    __v if __v
-                        == (*LAUNCH_UP_9_206_get_mut()) =>
-                    {
+                    __v if __v == (*LAUNCH_UP_9_206_get_mut()) => {
                         {
                             let center: i16 =
                                 (unsafe { Coord_Cell_53((unsafe { self.Center_Coord() })) });
@@ -13632,7 +14081,7 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                                     __p,
                                     BulletType_BULLET_NUKE_UP,
                                     targ,
-                                    (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
                                     200,
                                     WarheadType_WARHEAD_HE,
                                     (MPHType_MPH_VERY_FAST as i32),
@@ -13676,7 +14125,7 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                                         __p,
                                         BulletType_BULLET_NUKE_DOWN,
                                         (unsafe { As_Target_152((*self.House).NukeDest) }),
-                                        (((self as *mut BuildingClass)) as *mut TechnoClass),
+                                        ((self as *mut BuildingClass) as *mut TechnoClass),
                                         200,
                                         ((0) as WarheadType),
                                         (MPHType_MPH_VERY_FAST as i32),
@@ -13720,23 +14169,17 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                         }
                         return (1);
                     }
-                    __v if __v
-                        == (*LAUNCH_DOWN_9_207_get_mut()) =>
-                    {
+                    __v if __v == (*LAUNCH_DOWN_9_207_get_mut()) => {
                         (unsafe {
                             BuildingClass::Begin_Mode(
                                 (self as *mut BuildingClass),
                                 BStateType_BSTATE_AUX2,
                             )
                         });
-                        self.Status =
-                            ((*DONE_LAUNCH_9_208_get_mut())
-                                as c_char);
+                        self.Status = ((*DONE_LAUNCH_9_208_get_mut()) as c_char);
                         return (6);
                     }
-                    __v if __v
-                        == (*DONE_LAUNCH_9_208_get_mut()) =>
-                    {
+                    __v if __v == (*DONE_LAUNCH_9_208_get_mut()) => {
                         (unsafe {
                             BuildingClass::Begin_Mode(
                                 (self as *mut BuildingClass),
@@ -13744,7 +14187,8 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
                             )
                         });
                         (unsafe {
-                            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass),
+                            MissionClass::Assign_Mission(
+                                ((self as *mut BuildingClass) as *mut MissionClass),
                                 MissionType_MISSION_GUARD,
                             )
                         });
@@ -13761,7 +14205,7 @@ unsafe fn Mission_Missile(&mut self) -> i32 {
             )
         });
     }
-unsafe fn Revealed(&mut self, house: *mut HouseClass) -> bool {
+    unsafe fn Revealed(&mut self, house: *mut HouseClass) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13771,7 +14215,9 @@ unsafe fn Revealed(&mut self, house: *mut HouseClass) -> bool {
             }) == (self.ID))
         );
         assert!((self.IsActive != 0));
-        if (unsafe { TechnoClass::Revealed(((self as *mut BuildingClass) as *mut TechnoClass), house) }) {
+        if (unsafe {
+            TechnoClass::Revealed(((self as *mut BuildingClass) as *mut TechnoClass), house)
+        }) {
             if !((*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_60)) != 0) {
                 (*self.House).JustBuiltStructure =
                     (*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
@@ -13779,14 +14225,16 @@ unsafe fn Revealed(&mut self, house: *mut HouseClass) -> bool {
                 (*self.House).IsBuiltSomething = (true as u32);
             }
             (*self.House).IsRecalcNeeded = (true as u32);
-            if ((!(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) }))
-                && ((*self.House).IsHuman != 0))
+            if ((!(unsafe {
+                RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass))
+            })) && ((*self.House).IsHuman != 0))
                 && ((self.Mission as i32) != (MissionType_MISSION_CONSTRUCTION as i32))
             {
                 (unsafe { self.Grand_Opening(false) });
             } else {
-                if (((!(unsafe { RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass)) }))
-                    && (!((*self.House).IsHuman != 0)))
+                if (((!(unsafe {
+                    RadioClass::In_Radio_Contact(((self as *mut BuildingClass) as *mut RadioClass))
+                })) && (!((*self.House).IsHuman != 0)))
                     && ((house) == (self.House)))
                     && ((self.Mission as i32) != (MissionType_MISSION_CONSTRUCTION as i32))
                 {
@@ -13797,7 +14245,7 @@ unsafe fn Revealed(&mut self, house: *mut HouseClass) -> bool {
         }
         return (false);
     }
-unsafe fn Enter_Idle_Mode(&mut self, initial: bool) {
+    unsafe fn Enter_Idle_Mode(&mut self, initial: bool) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13825,9 +14273,14 @@ unsafe fn Enter_Idle_Mode(&mut self, initial: bool) {
             });
             mission = MissionType_MISSION_CONSTRUCTION;
         }
-        (unsafe { MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass), mission) });
+        (unsafe {
+            MissionClass::Assign_Mission(
+                ((self as *mut BuildingClass) as *mut MissionClass),
+                mission,
+            )
+        });
     }
-unsafe fn Pip_Count(&self) -> i32 {
+    pub unsafe fn Pip_Count(&self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13839,15 +14292,15 @@ unsafe fn Pip_Count(&self) -> i32 {
         assert!((self.IsActive != 0));
         return ((unsafe {
             TechnoTypeClass::Max_Pips(
-                &raw const (*(((unsafe {
+                &raw const (*((unsafe {
                     CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
-                })) as *const TechnoTypeClass)),
+                }) as *const TechnoTypeClass)),
             )
         }) * (unsafe {
             HouseClass::Tiberium_Fraction(&raw const (*(self.House).cast_const()))
         }));
     }
-unsafe fn Death_Announcement(&self, source: *const TechnoClass) {
+    unsafe fn Death_Announcement(&self, source: *const TechnoClass) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13861,7 +14314,7 @@ unsafe fn Death_Announcement(&self, source: *const TechnoClass) {
             (unsafe { Speak_161(((0) as VoxType)) });
         }
     }
-unsafe fn Fire_Direction(&self) -> DirType {
+    pub unsafe fn Fire_Direction(&self) -> DirType {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13879,10 +14332,13 @@ unsafe fn Fire_Direction(&self) -> DirType {
         }
         return (unsafe {
             let _target: u16 = self.TarCom;
-            TechnoClass::Direction_61(((self as *const BuildingClass) as *const TechnoClass), _target)
+            TechnoClass::Direction_61(
+                ((self as *const BuildingClass) as *const TechnoClass),
+                _target,
+            )
         });
     }
-unsafe fn Remap_Table(&mut self) -> *const c_void {
+    unsafe fn Remap_Table(&mut self) -> *const c_void {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13900,7 +14356,7 @@ unsafe fn Remap_Table(&mut self) -> *const c_void {
             HouseClass::Remap_Table(&raw const (*(self.House).cast_const()), _blush, _remap)
         });
     }
-unsafe fn Mission_Unload(&mut self) -> i32 {
+    unsafe fn Mission_Unload(&mut self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -13930,11 +14386,11 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
             let mut unit: *mut UnitClass = std::ptr::null_mut();
             'switch: {
                 match { (self.Status as i32) } {
-                    __v if __v
-                        == (*INITIAL_10_170_get_mut()) =>
-                    {
+                    __v if __v == (*INITIAL_10_170_get_mut()) => {
                         unit = ((unsafe {
-                            RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                            RadioClass::Contact_With_Whom(
+                                ((self as *mut BuildingClass) as *mut RadioClass),
+                            )
                         }) as *mut UnitClass);
                         if !(unit).is_null() {
                             (unsafe {
@@ -13946,19 +14402,16 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                             (unsafe { (*unit).Commence() });
                         }
                         (unsafe {
-                            TechnoClass::Open_Door(((self as *mut BuildingClass) as *mut TechnoClass),
+                            TechnoClass::Open_Door(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
                                 (*DOOR_RATE_11_176_get_mut()),
                                 (*DOOR_STAGES_11_175_get_mut()),
                             )
                         });
-                        self.Status =
-                            ((*CLEAR_BIB_10_171_get_mut())
-                                as c_char);
+                        self.Status = ((*CLEAR_BIB_10_171_get_mut()) as c_char);
                         break 'switch;
                     }
-                    __v if __v
-                        == (*CLEAR_BIB_10_171_get_mut()) =>
-                    {
+                    __v if __v == (*CLEAR_BIB_10_171_get_mut()) => {
                         if !(unsafe {
                             CellClass::Cell_Techno(&raw const (*(cellptr).cast_const()))
                         })
@@ -13999,16 +14452,20 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                 }
                             }
                         } else {
-                            self.Status =
-                                ((*OPEN_10_172_get_mut())
-                                    as c_char);
+                            self.Status = ((*OPEN_10_172_get_mut()) as c_char);
                         }
                         break 'switch;
                     }
                     __v if __v == (*OPEN_10_172_get_mut()) => {
-                        if (unsafe { TechnoClass::Is_Door_Open(((self as *mut BuildingClass) as *mut TechnoClass)) }) {
+                        if (unsafe {
+                            TechnoClass::Is_Door_Open(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                            )
+                        }) {
                             unit = ((unsafe {
-                                RadioClass::Contact_With_Whom(((self as *mut BuildingClass) as *mut RadioClass))
+                                RadioClass::Contact_With_Whom(
+                                    ((self as *mut BuildingClass) as *mut RadioClass),
+                                )
                             }) as *mut UnitClass);
                             if !(unit).is_null() {
                                 (unsafe {
@@ -14045,45 +14502,43 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
                                         coord,
                                     )
                                 });
-                                (unsafe { UnitClass::Set_Speed(&raw mut (*(unit as *mut UnitClass)), 128) });
-                                self.Status =
-                                    ((*LEAVE_10_173_get_mut())
-                                        as c_char);
+                                (unsafe {
+                                    UnitClass::Set_Speed(&raw mut (*(unit as *mut UnitClass)), 128)
+                                });
+                                self.Status = ((*LEAVE_10_173_get_mut()) as c_char);
                             } else {
                                 (unsafe {
-                                    TechnoClass::Close_Door(((self as *mut BuildingClass) as *mut TechnoClass),
+                                    TechnoClass::Close_Door(
+                                        ((self as *mut BuildingClass) as *mut TechnoClass),
                                         (*DOOR_RATE_11_176_get_mut()),
                                         (*DOOR_STAGES_11_175_get_mut()),
                                     )
                                 });
-                                self.Status =
-                                    ((*CLOSE_10_174_get_mut())
-                                        as c_char);
+                                self.Status = ((*CLOSE_10_174_get_mut()) as c_char);
                             }
                         }
                         break 'switch;
                     }
-                    __v if __v
-                        == (*LEAVE_10_173_get_mut()) =>
-                    {
+                    __v if __v == (*LEAVE_10_173_get_mut()) => {
                         if !(self.IsTethered != 0) {
                             (unsafe {
-                                TechnoClass::Close_Door(((self as *mut BuildingClass) as *mut TechnoClass),
+                                TechnoClass::Close_Door(
+                                    ((self as *mut BuildingClass) as *mut TechnoClass),
                                     (*DOOR_RATE_11_176_get_mut()),
                                     (*DOOR_STAGES_11_175_get_mut()),
                                 )
                             });
-                            self.Status =
-                                ((*CLOSE_10_174_get_mut())
-                                    as c_char);
+                            self.Status = ((*CLOSE_10_174_get_mut()) as c_char);
                         } else {
                         }
                         break 'switch;
                     }
-                    __v if __v
-                        == (*CLOSE_10_174_get_mut()) =>
-                    {
-                        if (unsafe { TechnoClass::Is_Door_Closed(((self as *mut BuildingClass) as *mut TechnoClass)) }) {
+                    __v if __v == (*CLOSE_10_174_get_mut()) => {
+                        if (unsafe {
+                            TechnoClass::Is_Door_Closed(
+                                ((self as *mut BuildingClass) as *mut TechnoClass),
+                            )
+                        }) {
                             (unsafe { self.Enter_Idle_Mode(false) });
                         }
                         break 'switch;
@@ -14101,11 +14556,14 @@ unsafe fn Mission_Unload(&mut self) -> i32 {
             }) + (unsafe { Random_Pick_125(0, 2) }));
         }
         (unsafe {
-            MissionClass::Assign_Mission(((self as *mut BuildingClass) as *mut MissionClass), MissionType_MISSION_GUARD)
+            MissionClass::Assign_Mission(
+                ((self as *mut BuildingClass) as *mut MissionClass),
+                MissionType_MISSION_GUARD,
+            )
         });
         return (1);
     }
-pub unsafe fn Power_Output(this: *const Self) -> i32 {
+    pub unsafe fn Power_Output(this: *const Self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -14138,7 +14596,7 @@ pub unsafe fn Power_Output(this: *const Self) -> i32 {
         }
         return (0);
     }
-unsafe fn Detach(&mut self, mut target: u16, all: bool) {
+    unsafe fn Detach(&mut self, mut target: u16, all: bool) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -14148,7 +14606,13 @@ unsafe fn Detach(&mut self, mut target: u16, all: bool) {
             }) == (self.ID))
         );
         assert!((self.IsActive != 0));
-        (unsafe { TechnoClass::Detach(((self as *mut BuildingClass) as *mut TechnoClass), target, all) });
+        (unsafe {
+            TechnoClass::Detach(
+                ((self as *mut BuildingClass) as *mut TechnoClass),
+                target,
+                all,
+            )
+        });
         if ((target as i32) == (self.WhomToRepay as i32)) {
             self.WhomToRepay = (0_u16);
         }
@@ -14156,7 +14620,7 @@ unsafe fn Detach(&mut self, mut target: u16, all: bool) {
             self.AnimToTrack = (0_u16);
         }
     }
-unsafe fn Crew_Type(&self) -> InfantryType {
+    unsafe fn Crew_Type(&self) -> InfantryType {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -14184,7 +14648,6 @@ unsafe fn Crew_Type(&self) -> InfantryType {
                 {
                     return (InfantryType_INFANTRY_RENOVATOR);
                 }
-
             }
             __v if __v == (StructType_STRUCT_KENNEL as i32) => {
                 if (unsafe { Percent_Chance_144(50) }) {
@@ -14198,13 +14661,15 @@ unsafe fn Crew_Type(&self) -> InfantryType {
             {
                 return (InfantryType_INFANTRY_E1);
             }
-            _ => {
-
-            }
+            _ => {}
         });
-        return (unsafe { TechnoClass::Crew_Type(((self as *const BuildingClass) as *const TechnoClass).cast_const()) });
+        return (unsafe {
+            TechnoClass::Crew_Type(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+            )
+        });
     }
-unsafe fn Detach_All(&mut self, all: bool) {
+    unsafe fn Detach_All(&mut self, all: bool) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -14276,9 +14741,11 @@ unsafe fn Detach_All(&mut self, all: bool) {
                 self.IsInLimbo = (false as u32);
             }
         }
-        (unsafe { TechnoClass::Detach_All(((self as *mut BuildingClass) as *mut TechnoClass), all) });
+        (unsafe {
+            TechnoClass::Detach_All(((self as *mut BuildingClass) as *mut TechnoClass), all)
+        });
     }
-pub unsafe fn Flush_For_Placement(
+    pub unsafe fn Flush_For_Placement(
         this: *mut Self,
         mut techno: *mut TechnoClass,
         mut cell: i16,
@@ -14305,7 +14772,7 @@ pub unsafe fn Flush_For_Placement(
         }
         return (false);
     }
-unsafe fn Find_Exit_Cell(&self, techno: *const TechnoClass) -> i16 {
+    unsafe fn Find_Exit_Cell(&self, techno: *const TechnoClass) -> i16 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -14328,7 +14795,11 @@ unsafe fn Find_Exit_Cell(&self, techno: *const TechnoClass) -> i16 {
                         cell,
                     )
                 }) && (((unsafe {
-                    TechnoClass::Can_Enter_Cell(&raw const (*(techno as *const TechnoClass)), cell, FacingType_FACING_NONE)
+                    TechnoClass::Can_Enter_Cell(
+                        &raw const (*(techno as *const TechnoClass)),
+                        cell,
+                        FacingType_FACING_NONE,
+                    )
                 }) as i32)
                     == (MoveType_MOVE_OK as i32))
                 {
@@ -14460,7 +14931,7 @@ unsafe fn Find_Exit_Cell(&self, techno: *const TechnoClass) -> i16 {
         }
         return ((0) as i16);
     }
-unsafe fn Can_Player_Move(&self) -> bool {
+    unsafe fn Can_Player_Move(&self) -> bool {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -14477,7 +14948,7 @@ unsafe fn Can_Player_Move(&self) -> bool {
             && ((self.Mission as i32) == (MissionType_MISSION_GUARD as i32)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_95)).IsMCVDeploy != 0));
     }
-unsafe fn Exit_Coord(&self) -> u32 {
+    unsafe fn Exit_Coord(&self) -> u32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_BuildingClass_ptr_::ID(
@@ -14499,9 +14970,13 @@ unsafe fn Exit_Coord(&self) -> u32 {
                 Coord_Add_149(_a, _b)
             });
         }
-        return (unsafe { TechnoClass::Exit_Coord(((self as *const BuildingClass) as *const TechnoClass).cast_const()) });
+        return (unsafe {
+            TechnoClass::Exit_Coord(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+            )
+        });
     }
-pub unsafe fn Check_Point(this: *const Self, mut cp: CheckPointType) -> i16 {
+    pub unsafe fn Check_Point(this: *const Self, mut cp: CheckPointType) -> i16 {
         let mut xoffset: i16 = 6_i16;
         let mut yoffset: i16 = 5_i16;
         let mut cell: i16 = (unsafe { Coord_Cell_53((unsafe { (*this).Center_Coord() })) });
@@ -14538,7 +15013,7 @@ pub unsafe fn Check_Point(this: *const Self, mut cp: CheckPointType) -> i16 {
             XY_Cell_119(_x, _y)
         });
     }
-pub unsafe fn Update_Radar_Spied(this: *mut Self) {
+    pub unsafe fn Update_Radar_Spied(this: *mut Self) {
         (*(*this).House).RadarSpied = 0;
         {
             let mut index: i32 = 0;
@@ -14559,7 +15034,11 @@ pub unsafe fn Update_Radar_Spied(this: *mut Self) {
                     if ((!(obj).is_null()) && (!((*obj).IsInLimbo != 0)))
                         && (((*obj).House) == ((*this).House))
                     {
-                        if (((unsafe { BuildingClass::to_StructType(&raw const (*(obj as *const BuildingClass))) }) as i32)
+                        if (((unsafe {
+                            BuildingClass::to_StructType(
+                                &raw const (*(obj as *const BuildingClass)),
+                            )
+                        }) as i32)
                             == (StructType_STRUCT_RADAR as i32))
                         {
                             {
@@ -14575,12 +15054,13 @@ pub unsafe fn Update_Radar_Spied(this: *mut Self) {
         }
         (unsafe {
             RadarClass::Flag_To_Redraw(
-                &raw mut (*(std::cell::LazyCell::force_mut(&mut *&raw mut Map_56) as *mut MapClass as *mut RadarClass)),
+                &raw mut (*(std::cell::LazyCell::force_mut(&mut *&raw mut Map_56) as *mut MapClass
+                    as *mut RadarClass)),
                 true,
             )
         });
     }
-pub unsafe fn Read_INI(ini: *mut CCINIClass) {
+    pub unsafe fn Read_INI(ini: *mut CCINIClass) {
         let mut b: *mut BuildingClass = std::ptr::null_mut();
         let mut bhouse: HousesType = (0 as c_char);
         let mut classid: StructType = (0 as c_char);
@@ -14680,8 +15160,7 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
                                     if !(tt).is_null() {
                                         (*tt).AttachCount.postfix_inc();
                                         (*b).Trigger = {
-                                            let mut __v: CCPtr_TriggerClass_ =
-                                                std::mem::zeroed();
+                                            let mut __v: CCPtr_TriggerClass_ = std::mem::zeroed();
                                             CCPtr_TriggerClass_::construct_1(&raw mut __v, tt);
                                             __v
                                         };
@@ -14690,8 +15169,11 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
                                 (*b).IsAllowedToSell = (sellable as u32);
                                 (*b).IsToRebuild = (rebuild as u32);
                                 (*b).IsToRepair = (((rebuild)
-                                    || (((unsafe { BuildingClass::to_StructType(&raw const (*(b as *const BuildingClass))) })
-                                        as i32)
+                                    || (((unsafe {
+                                        BuildingClass::to_StructType(
+                                            &raw const (*(b as *const BuildingClass)),
+                                        )
+                                    }) as i32)
                                         == (StructType_STRUCT_CONST as i32)))
                                     as u32);
                                 if (unsafe {
@@ -14738,7 +15220,6 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
                                     {
                                         let mut __p = b;
                                         if !__p.is_null() {
-                                            
                                             ::std::mem::drop(Box::from_raw(__p))
                                         }
                                     };
@@ -14751,7 +15232,7 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
             }
         }
     }
-pub unsafe fn Write_INI(ini: *mut CCINIClass) {
+    pub unsafe fn Write_INI(ini: *mut CCINIClass) {
         (unsafe {
             CCINIClass::Clear(
                 &raw mut (*ini),
@@ -14791,19 +15272,25 @@ pub unsafe fn Write_INI(ini: *mut CCINIClass) {
                                     buf.as_mut_ptr(),
                                     c"%s,%s,%d,%u,%d,%s,%d,%d".as_ptr(),
                                     Box::new([
-                                        CrtArg::Str(((*(unsafe {
-                                            CCPtr_HouseTypeClass_::operator_arrow(
-                                                &raw const (*(*building).House).Class,
-                                            )
-                                        }))
-                                        .IniName) as *const c_char),
-                                        CrtArg::Str(((*(unsafe {
-                                            CCPtr_BuildingTypeClass_::operator_arrow(
-                                                &raw const (*building).Class,
-                                            )
-                                        }))
-                                        .IniName
-                                        .as_mut_ptr()) as *const c_char),
+                                        CrtArg::Str(
+                                            ((*(unsafe {
+                                                CCPtr_HouseTypeClass_::operator_arrow(
+                                                    &raw const (*(*building).House).Class,
+                                                )
+                                            }))
+                                            .IniName)
+                                                as *const c_char,
+                                        ),
+                                        CrtArg::Str(
+                                            ((*(unsafe {
+                                                CCPtr_BuildingTypeClass_::operator_arrow(
+                                                    &raw const (*building).Class,
+                                                )
+                                            }))
+                                            .IniName
+                                            .as_mut_ptr())
+                                                as *const c_char,
+                                        ),
                                         (unsafe {
                                             fixed::operator_mul_16(
                                                 &(*{
@@ -14824,25 +15311,28 @@ pub unsafe fn Write_INI(ini: *mut CCINIClass) {
                                             )
                                         }) as i32)
                                             .into(),
-                                        CrtArg::Str((if (unsafe {
-                                            CCPtr_TriggerClass_::Is_Valid(
-                                                &raw const (*building).Trigger,
-                                            )
-                                        }) {
-                                            (*(unsafe {
-                                                CCPtr_TriggerTypeClass_::operator_arrow(
-                                                    &raw const (*(unsafe {
-                                                        CCPtr_TriggerClass_::operator_arrow(
-                                                            &raw const (*building).Trigger,
-                                                        )
-                                                    }))
-                                                    .Class,
+                                        CrtArg::Str(
+                                            (if (unsafe {
+                                                CCPtr_TriggerClass_::Is_Valid(
+                                                    &raw const (*building).Trigger,
                                                 )
-                                            }))
-                                            .IniName
-                                        } else {
-                                            c"None".as_ptr()
-                                        }) as *const c_char),
+                                            }) {
+                                                (*(unsafe {
+                                                    CCPtr_TriggerTypeClass_::operator_arrow(
+                                                        &raw const (*(unsafe {
+                                                            CCPtr_TriggerClass_::operator_arrow(
+                                                                &raw const (*building).Trigger,
+                                                            )
+                                                        }))
+                                                        .Class,
+                                                    )
+                                                }))
+                                                .IniName
+                                            } else {
+                                                c"None".as_ptr()
+                                            })
+                                                as *const c_char,
+                                        ),
                                         ((*building).IsAllowedToSell as i32).into(),
                                         ((*building).IsToRebuild as i32).into(),
                                     ]),
@@ -14863,7 +15353,7 @@ pub unsafe fn Write_INI(ini: *mut CCINIClass) {
             }
         }
     }
-unsafe fn Target_Coord(&self) -> u32 {
+    pub unsafe fn Target_Coord(&self) -> u32 {
         let mut coord: u32 = (unsafe { self.Center_Coord() });
         if (((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
             .FoundationFace as i32)
@@ -14879,7 +15369,7 @@ unsafe fn Target_Coord(&self) -> u32 {
         }
         return (coord);
     }
-pub unsafe fn Factory_AI(this: *mut Self) {
+    pub unsafe fn Factory_AI(this: *mut Self) {
         if ((unsafe { CCPtr_FactoryClass_::Is_Valid(&raw const (*this).Factory) })
             && (unsafe {
                 FactoryClass::Has_Completed(
@@ -14927,8 +15417,7 @@ pub unsafe fn Factory_AI(this: *mut Self) {
                     }
                     __v if __v == 1 => {
                         (*this).PlacementDelay = {
-                            let mut __v: CDTimerClass_FrameTimerClass_ =
-                                std::mem::zeroed();
+                            let mut __v: CDTimerClass_FrameTimerClass_ = std::mem::zeroed();
                             CDTimerClass_FrameTimerClass_::construct_1(
                                 &raw mut __v,
                                 (((15) * (3)) as u64),
@@ -14940,8 +15429,11 @@ pub unsafe fn Factory_AI(this: *mut Self) {
                     __v if __v == 2 => {
                         'switch: {
                             match {
-                                ((unsafe { AbstractClass::What_Am_I(&raw const (*(product as *const AbstractClass))) })
-                                    as i32)
+                                ((unsafe {
+                                    AbstractClass::What_Am_I(
+                                        &raw const (*(product as *const AbstractClass)),
+                                    )
+                                }) as i32)
                             } {
                                 __v if __v == (RTTIType_RTTI_VESSEL as i32) => {
                                     (*(*this).House).JustBuiltVessel =
@@ -15063,10 +15555,12 @@ pub unsafe fn Factory_AI(this: *mut Self) {
                                 CCPtr_BuildingTypeClass_::operator_arrow(&raw const (*this).Class)
                             }))
                             .ToBuild;
-                            let _kennel: bool =
-                                (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) })
-                                    as i32)
-                                    == (StructType_STRUCT_KENNEL as i32));
+                            let _kennel: bool = (((unsafe {
+                                BuildingClass::to_StructType(
+                                    &raw const (*(this as *const BuildingClass)),
+                                )
+                            }) as i32)
+                                == (StructType_STRUCT_KENNEL as i32));
                             HouseClass::Suggest_New_Object(
                                 &raw const (*((*this).House).cast_const()),
                                 _type_,
@@ -15075,12 +15569,11 @@ pub unsafe fn Factory_AI(this: *mut Self) {
                         });
                         if !((techno).is_null()) {
                             (*this).Factory = {
-                                let mut __v: CCPtr_FactoryClass_ =
-                                    std::mem::zeroed();
+                                let mut __v: CCPtr_FactoryClass_ = std::mem::zeroed();
                                 CCPtr_FactoryClass_::construct_1(&raw mut __v, {
                                     let mut __p: *mut FactoryClass =
                                         Box::leak(Box::new(std::mem::zeroed()));
-                                    
+
                                     __p
                                 });
                                 __v
@@ -15112,8 +15605,7 @@ pub unsafe fn Factory_AI(this: *mut Self) {
                                         }
                                     };
                                     (*this).Factory = {
-                                        let mut __v: CCPtr_FactoryClass_ =
-                                            std::mem::zeroed();
+                                        let mut __v: CCPtr_FactoryClass_ = std::mem::zeroed();
                                         CCPtr_FactoryClass_::construct_1(
                                             &raw mut __v,
                                             std::ptr::null_mut(),
@@ -15154,7 +15646,7 @@ pub unsafe fn Factory_AI(this: *mut Self) {
             }
         }
     }
-pub unsafe fn Rotation_AI(this: *mut Self) {
+    pub unsafe fn Rotation_AI(this: *mut Self) {
         if ((((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const (*this).Class) }))
             .IsTurretEquipped
             != 0)
@@ -15183,7 +15675,7 @@ pub unsafe fn Rotation_AI(this: *mut Self) {
             }
         }
     }
-pub unsafe fn Charging_AI(this: *mut Self) {
+    pub unsafe fn Charging_AI(this: *mut Self) {
         if ((!(((*(unsafe {
             CCPtr_BuildingTypeClass_::operator_arrow(&raw const (*this).Class)
         }))
@@ -15205,7 +15697,9 @@ pub unsafe fn Charging_AI(this: *mut Self) {
                 if !((*this).IsCharged != 0) {
                     if ((*this).IsCharging != 0) {
                         (unsafe { (*this).Mark(MarkType_MARK_CHANGE) });
-                        if ((unsafe { TechnoClass::Fetch_Stage((this as *mut TechnoClass)) }) >= (9)) {
+                        if ((unsafe { TechnoClass::Fetch_Stage((this as *mut TechnoClass)) })
+                            >= (9))
+                        {
                             (*this).IsCharged = (true as u32);
                             (*this).IsCharging = (false as u32);
                             (unsafe { TechnoClass::Set_Rate((this as *mut TechnoClass), 0) });
@@ -15229,7 +15723,7 @@ pub unsafe fn Charging_AI(this: *mut Self) {
             }
         }
     }
-pub unsafe fn Repair_AI(this: *mut Self) {
+    pub unsafe fn Repair_AI(this: *mut Self) {
         if ((((*(*this).House).IQ)
             >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61)).IQRepairSell))
             && (((*this).Mission as i32) != (MissionType_MISSION_CONSTRUCTION as i32)))
@@ -15253,8 +15747,7 @@ pub unsafe fn Repair_AI(this: *mut Self) {
                             (unsafe { (*this).Repair(1) });
                             if !((*(*this).House).IsHuman != 0) {
                                 (*(*this).House).RepairTimer = {
-                                    let mut __v: CDTimerClass_FrameTimerClass_ =
-                                        std::mem::zeroed();
+                                    let mut __v: CDTimerClass_FrameTimerClass_ = std::mem::zeroed();
                                     CDTimerClass_FrameTimerClass_::construct_1(
                                         &raw mut __v,
                                         ((unsafe {
@@ -15292,16 +15785,20 @@ pub unsafe fn Repair_AI(this: *mut Self) {
                         && (!(unsafe {
                             CCPtr_TriggerClass_::Is_Valid(&raw const (*this).Trigger)
                         })))
-                        && (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+                        && (((unsafe {
+                            BuildingClass::to_StructType(
+                                &raw const (*(this as *const BuildingClass)),
+                            )
+                        }) as i32)
                             != (StructType_STRUCT_CONST as i32)))
                         && ({
                             let mut __tmp_46: fixed = std::mem::zeroed();
                             (unsafe {
-                                ((*{
-                                        (unsafe { (*this).Health_Ratio(&raw mut __tmp_46) });
-                                        &mut __tmp_46
-                                    })) < ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
-                                        .ConditionRed)
+                                (*{
+                                    (unsafe { (*this).Health_Ratio(&raw mut __tmp_46) });
+                                    &mut __tmp_46
+                                }) < ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_61))
+                                    .ConditionRed)
                             })
                         })
                     {
@@ -15325,16 +15822,16 @@ pub unsafe fn Repair_AI(this: *mut Self) {
             (unsafe { (*this).Mark(MarkType_MARK_CHANGE) });
             let mut cost: i32 = (unsafe {
                 TechnoTypeClass::Repair_Cost(
-                    &raw const (*(((unsafe {
+                    &raw const (*((unsafe {
                         CCPtr_BuildingTypeClass_::operator_arrow(&raw const (*this).Class)
-                    })) as *const TechnoTypeClass)),
+                    }) as *const TechnoTypeClass)),
                 )
             });
             let mut step: i32 = (unsafe {
                 TechnoTypeClass::Repair_Step(
-                    &raw const (*(((unsafe {
+                    &raw const (*((unsafe {
                         CCPtr_BuildingTypeClass_::operator_arrow(&raw const (*this).Class)
-                    })) as *const TechnoTypeClass)),
+                    }) as *const TechnoTypeClass)),
                 )
             });
             if ((unsafe {
@@ -15360,10 +15857,12 @@ pub unsafe fn Repair_AI(this: *mut Self) {
             }
         }
     }
-pub unsafe fn Animation_AI(this: *mut Self) {
-        let mut stagechange: bool = (unsafe { TechnoClass::Graphic_Logic((this as *mut TechnoClass)) });
+    pub unsafe fn Animation_AI(this: *mut Self) {
+        let mut stagechange: bool =
+            (unsafe { TechnoClass::Graphic_Logic((this as *mut TechnoClass)) });
         let mut toloop: bool = false;
-        if (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+        if (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) })
+            as i32)
             == (StructType_STRUCT_SAM as i32))
             && (stagechange)
         {
@@ -15374,7 +15873,9 @@ pub unsafe fn Animation_AI(this: *mut Self) {
         }))
         .IsTurretEquipped
             != 0))
-            && (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) }) as i32)
+            && (((unsafe {
+                BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass)))
+            }) as i32)
                 != (StructType_STRUCT_TESLA as i32)))
             || (((*this).Mission as i32) == (MissionType_MISSION_CONSTRUCTION as i32)))
             || (((*this).Mission as i32) == (MissionType_MISSION_DECONSTRUCTION as i32))
@@ -15385,12 +15886,16 @@ pub unsafe fn Animation_AI(this: *mut Self) {
                 if ((unsafe { TechnoClass::Fetch_Stage((this as *mut TechnoClass)) })
                     == ((((*ctrl).Start) + ((*ctrl).Count)) - (1)))
                     || ((((!(unsafe { Target_Legal_141((*this).ArchiveTarget) }))
-                        && (((unsafe { BuildingClass::to_StructType(&raw const (*(this as *const BuildingClass))) })
-                            as i32)
+                        && (((unsafe {
+                            BuildingClass::to_StructType(
+                                &raw const (*(this as *const BuildingClass)),
+                            )
+                        }) as i32)
                             == (StructType_STRUCT_CONST as i32)))
                         && (((*this).Mission as i32)
                             == (MissionType_MISSION_DECONSTRUCTION as i32)))
-                        && ((unsafe { TechnoClass::Fetch_Stage((this as *mut TechnoClass)) }) == ((42) - (19))))
+                        && ((unsafe { TechnoClass::Fetch_Stage((this as *mut TechnoClass)) })
+                            == ((42) - (19))))
                 {
                     (*this).IsReadyToCommence = (true as u32);
                 }
@@ -15438,7 +15943,7 @@ pub unsafe fn Animation_AI(this: *mut Self) {
             (unsafe { (*this).Mark(MarkType_MARK_CHANGE) });
         }
     }
-unsafe fn How_Many_Survivors(&self) -> i32 {
+    unsafe fn How_Many_Survivors(&self) -> i32 {
         if (self.IsSurvivorless != 0)
             || (!((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
                 .IsCrew
@@ -15448,9 +15953,8 @@ unsafe fn How_Many_Survivors(&self) -> i32 {
         }
         let mut divisor: i32 = (unsafe {
             TechnoTypeClass::Raw_Cost(
-                &raw const (*(unsafe {
-                    InfantryTypeClass::As_Reference(InfantryType_INFANTRY_E1)
-                } as *const TechnoTypeClass)),
+                &raw const (*(unsafe { InfantryTypeClass::As_Reference(InfantryType_INFANTRY_E1) }
+                    as *const TechnoTypeClass)),
             )
         });
         if ((divisor) == (0)) {
@@ -15462,9 +15966,9 @@ unsafe fn How_Many_Survivors(&self) -> i32 {
         let mut count: i32 = ((unsafe {
             let _lvalue: i32 = (unsafe {
                 TechnoTypeClass::Raw_Cost(
-                    &raw const (*(((unsafe {
+                    &raw const (*((unsafe {
                         CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
-                    })) as *const TechnoTypeClass)),
+                    }) as *const TechnoTypeClass)),
                 )
             });
             operator_mul_16(
@@ -15474,7 +15978,7 @@ unsafe fn How_Many_Survivors(&self) -> i32 {
         }) / (divisor));
         return (unsafe { Bound_140(count, 1, 5) });
     }
-unsafe fn Get_Image_Data(&self) -> *const c_void {
+    unsafe fn Get_Image_Data(&self) -> *const c_void {
         if ((self.BState as i32) == (BStateType_BSTATE_CONSTRUCTION as i32)) {
             return (unsafe {
                 BuildingTypeClass::Get_Buildup_Data(
@@ -15486,10 +15990,12 @@ unsafe fn Get_Image_Data(&self) -> *const c_void {
             });
         }
         return (unsafe {
-            TechnoClass::Get_Image_Data(((self as *const BuildingClass) as *const TechnoClass).cast_const())
+            TechnoClass::Get_Image_Data(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+            )
         });
     }
-unsafe fn Value(&self) -> i32 {
+    unsafe fn Value(&self) -> i32 {
         if ((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) })).IsFake
             != 0)
         {
@@ -15554,9 +16060,11 @@ unsafe fn Value(&self) -> i32 {
                 }
             };
         }
-        return (unsafe { TechnoClass::Value(((self as *const BuildingClass) as *const TechnoClass).cast_const()) });
+        return (unsafe {
+            TechnoClass::Value(((self as *const BuildingClass) as *const TechnoClass).cast_const())
+        });
     }
-pub unsafe fn Remove_Gap_Effect(this: *mut Self) {
+    pub unsafe fn Remove_Gap_Effect(this: *mut Self) {
         (unsafe {
             let _cell: i16 =
                 (unsafe { Coord_Cell_53((unsafe { (*(this).cast_const()).Center_Coord() })) });
@@ -15654,7 +16162,11 @@ pub unsafe fn Remove_Gap_Effect(this: *mut Self) {
                     }));
                     if ((((!(obj).is_null()) && (!((*obj).IsInLimbo != 0)))
                         && (((*obj).House) == ((*this).House)))
-                        && (((unsafe { BuildingClass::to_StructType(&raw const (*(obj as *const BuildingClass))) }) as i32)
+                        && (((unsafe {
+                            BuildingClass::to_StructType(
+                                &raw const (*(obj as *const BuildingClass)),
+                            )
+                        }) as i32)
                             == (StructType_STRUCT_GAP as i32)))
                         && ((obj) != (this))
                     {
@@ -15666,7 +16178,7 @@ pub unsafe fn Remove_Gap_Effect(this: *mut Self) {
             }
         }
     }
-unsafe fn Overlap_List(&self, redraw: bool) -> *const i16 {
+    unsafe fn Overlap_List(&self, redraw: bool) -> *const i16 {
         if (((unsafe { self.Spied_By() })
             & (((1)
                 << ((*(unsafe {
@@ -15679,7 +16191,11 @@ unsafe fn Overlap_List(&self, redraw: bool) -> *const i16 {
                 }))
                 .House as i32)) as u32))
             != (0_u32))
-            && (unsafe { TechnoClass::Is_Selected_By_Player(((self as *const BuildingClass) as *const TechnoClass)) })
+            && (unsafe {
+                TechnoClass::Is_Selected_By_Player(
+                    ((self as *const BuildingClass) as *const TechnoClass),
+                )
+            })
         {
             if (((unsafe {
                 BuildingClass::to_StructType(&raw const (*(self as *const BuildingClass)))
@@ -15700,12 +16216,18 @@ unsafe fn Overlap_List(&self, redraw: bool) -> *const i16 {
             }
         }
         return (unsafe {
-            TechnoClass::Overlap_List(((self as *const BuildingClass) as *const TechnoClass).cast_const(), redraw)
+            TechnoClass::Overlap_List(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+                redraw,
+            )
         });
     }
-unsafe fn Spied_By(&self) -> u32 {
-        let mut spiedby: u32 =
-            (unsafe { TechnoClass::Spied_By(((self as *const BuildingClass) as *const TechnoClass).cast_const()) });
+    unsafe fn Spied_By(&self) -> u32 {
+        let mut spiedby: u32 = (unsafe {
+            TechnoClass::Spied_By(
+                ((self as *const BuildingClass) as *const TechnoClass).cast_const(),
+            )
+        });
         if ((*(unsafe { CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class) }))
             .Capacity
             != 0)
@@ -15748,8 +16270,9 @@ unsafe fn Spied_By(&self) -> u32 {
         }
         return spiedby;
     }
-unsafe fn Class_Of(&self) -> *const ObjectTypeClass {
-        return (&(*(unsafe { CCPtr_BuildingTypeClass_::operator_deref(&raw const self.Class) })) as *const BuildingTypeClass) as *const ObjectTypeClass;
+    unsafe fn Class_Of(&self) -> *const ObjectTypeClass {
+        return (&(*(unsafe { CCPtr_BuildingTypeClass_::operator_deref(&raw const self.Class) }))
+            as *const BuildingTypeClass) as *const ObjectTypeClass;
     }
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
@@ -15758,31 +16281,35 @@ unsafe fn Class_Of(&self) -> *const ObjectTypeClass {
 struct _list_146_SyncCell<T>(T);
 impl<T> std::ops::Deref for _list_146_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for _list_146_SyncCell<T> {}
 unsafe impl<T> Send for _list_146_SyncCell<T> {}
 
 unsafe fn __static_init__list_146() -> _list_146_SyncCell<[i16; 5]> {
-    _list_146_SyncCell(unsafe { 
-    [
-        (-1_i32 as i16),
-        2_i16,
-        (((((1) << (6)) * (1)) - (1)) as i16),
-        (((((1) << (6)) * (1)) + (2)) as i16),
-        32767_i16,
-    ]
-
+    _list_146_SyncCell(unsafe {
+        [
+            (-1_i32 as i16),
+            2_i16,
+            (((((1) << (6)) * (1)) - (1)) as i16),
+            (((((1) << (6)) * (1)) + (2)) as i16),
+            32767_i16,
+        ]
     })
 }
 
 /// The static, initialised exactly once.
-pub static _list_146: std::sync::OnceLock<_list_146_SyncCell<[i16; 5]>> = std::sync::OnceLock::new();
+pub static _list_146: std::sync::OnceLock<_list_146_SyncCell<[i16; 5]>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn _list_146_get() -> &'static [i16; 5] {
-    &_list_146.get_or_init(|| unsafe { __static_init__list_146() }).0
+    &_list_146
+        .get_or_init(|| unsafe { __static_init__list_146() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -15799,32 +16326,36 @@ pub unsafe fn _list_146_get_mut() -> &'static mut [i16; 5] {
 struct _list_147_SyncCell<T>(T);
 impl<T> std::ops::Deref for _list_147_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for _list_147_SyncCell<T> {}
 unsafe impl<T> Send for _list_147_SyncCell<T> {}
 
 unsafe fn __static_init__list_147() -> _list_147_SyncCell<[i16; 6]> {
-    _list_147_SyncCell(unsafe { 
-    [
-        0_i16,
-        2_i16,
-        (((((1) << (6)) * (2)) + (0)) as i16),
-        (((((1) << (6)) * (2)) + (1)) as i16),
-        (((((1) << (6)) * (2)) + (2)) as i16),
-        32767_i16,
-    ]
-
+    _list_147_SyncCell(unsafe {
+        [
+            0_i16,
+            2_i16,
+            (((((1) << (6)) * (2)) + (0)) as i16),
+            (((((1) << (6)) * (2)) + (1)) as i16),
+            (((((1) << (6)) * (2)) + (2)) as i16),
+            32767_i16,
+        ]
     })
 }
 
 /// The static, initialised exactly once.
-pub static _list_147: std::sync::OnceLock<_list_147_SyncCell<[i16; 6]>> = std::sync::OnceLock::new();
+pub static _list_147: std::sync::OnceLock<_list_147_SyncCell<[i16; 6]>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn _list_147_get() -> &'static [i16; 6] {
-    &_list_147.get_or_init(|| unsafe { __static_init__list_147() }).0
+    &_list_147
+        .get_or_init(|| unsafe { __static_init__list_147() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -15841,23 +16372,27 @@ pub unsafe fn _list_147_get_mut() -> &'static mut [i16; 6] {
 struct INITIAL_10_170_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_10_170_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_10_170_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_10_170_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_10_170() -> INITIAL_10_170_SyncCell<i32> {
-    INITIAL_10_170_SyncCell(unsafe {  0 
-    })
+    INITIAL_10_170_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_10_170: std::sync::OnceLock<INITIAL_10_170_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_10_170: std::sync::OnceLock<INITIAL_10_170_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_10_170_get() -> &'static i32 {
-    &INITIAL_10_170.get_or_init(|| unsafe { __static_init_INITIAL_10_170() }).0
+    &INITIAL_10_170
+        .get_or_init(|| unsafe { __static_init_INITIAL_10_170() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -15874,23 +16409,27 @@ pub unsafe fn INITIAL_10_170_get_mut() -> &'static mut i32 {
 struct CLEAR_BIB_10_171_SyncCell<T>(T);
 impl<T> std::ops::Deref for CLEAR_BIB_10_171_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for CLEAR_BIB_10_171_SyncCell<T> {}
 unsafe impl<T> Send for CLEAR_BIB_10_171_SyncCell<T> {}
 
 unsafe fn __static_init_CLEAR_BIB_10_171() -> CLEAR_BIB_10_171_SyncCell<i32> {
-    CLEAR_BIB_10_171_SyncCell(unsafe {  1 
-    })
+    CLEAR_BIB_10_171_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static CLEAR_BIB_10_171: std::sync::OnceLock<CLEAR_BIB_10_171_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static CLEAR_BIB_10_171: std::sync::OnceLock<CLEAR_BIB_10_171_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn CLEAR_BIB_10_171_get() -> &'static i32 {
-    &CLEAR_BIB_10_171.get_or_init(|| unsafe { __static_init_CLEAR_BIB_10_171() }).0
+    &CLEAR_BIB_10_171
+        .get_or_init(|| unsafe { __static_init_CLEAR_BIB_10_171() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -15907,14 +16446,15 @@ pub unsafe fn CLEAR_BIB_10_171_get_mut() -> &'static mut i32 {
 struct OPEN_10_172_SyncCell<T>(T);
 impl<T> std::ops::Deref for OPEN_10_172_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for OPEN_10_172_SyncCell<T> {}
 unsafe impl<T> Send for OPEN_10_172_SyncCell<T> {}
 
 unsafe fn __static_init_OPEN_10_172() -> OPEN_10_172_SyncCell<i32> {
-    OPEN_10_172_SyncCell(unsafe {  2 
-    })
+    OPEN_10_172_SyncCell(unsafe { 2 })
 }
 
 /// The static, initialised exactly once.
@@ -15923,7 +16463,9 @@ pub static OPEN_10_172: std::sync::OnceLock<OPEN_10_172_SyncCell<i32>> = std::sy
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn OPEN_10_172_get() -> &'static i32 {
-    &OPEN_10_172.get_or_init(|| unsafe { __static_init_OPEN_10_172() }).0
+    &OPEN_10_172
+        .get_or_init(|| unsafe { __static_init_OPEN_10_172() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -15940,23 +16482,27 @@ pub unsafe fn OPEN_10_172_get_mut() -> &'static mut i32 {
 struct LEAVE_10_173_SyncCell<T>(T);
 impl<T> std::ops::Deref for LEAVE_10_173_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for LEAVE_10_173_SyncCell<T> {}
 unsafe impl<T> Send for LEAVE_10_173_SyncCell<T> {}
 
 unsafe fn __static_init_LEAVE_10_173() -> LEAVE_10_173_SyncCell<i32> {
-    LEAVE_10_173_SyncCell(unsafe {  3 
-    })
+    LEAVE_10_173_SyncCell(unsafe { 3 })
 }
 
 /// The static, initialised exactly once.
-pub static LEAVE_10_173: std::sync::OnceLock<LEAVE_10_173_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static LEAVE_10_173: std::sync::OnceLock<LEAVE_10_173_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn LEAVE_10_173_get() -> &'static i32 {
-    &LEAVE_10_173.get_or_init(|| unsafe { __static_init_LEAVE_10_173() }).0
+    &LEAVE_10_173
+        .get_or_init(|| unsafe { __static_init_LEAVE_10_173() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -15973,23 +16519,27 @@ pub unsafe fn LEAVE_10_173_get_mut() -> &'static mut i32 {
 struct CLOSE_10_174_SyncCell<T>(T);
 impl<T> std::ops::Deref for CLOSE_10_174_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for CLOSE_10_174_SyncCell<T> {}
 unsafe impl<T> Send for CLOSE_10_174_SyncCell<T> {}
 
 unsafe fn __static_init_CLOSE_10_174() -> CLOSE_10_174_SyncCell<i32> {
-    CLOSE_10_174_SyncCell(unsafe {  4 
-    })
+    CLOSE_10_174_SyncCell(unsafe { 4 })
 }
 
 /// The static, initialised exactly once.
-pub static CLOSE_10_174: std::sync::OnceLock<CLOSE_10_174_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static CLOSE_10_174: std::sync::OnceLock<CLOSE_10_174_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn CLOSE_10_174_get() -> &'static i32 {
-    &CLOSE_10_174.get_or_init(|| unsafe { __static_init_CLOSE_10_174() }).0
+    &CLOSE_10_174
+        .get_or_init(|| unsafe { __static_init_CLOSE_10_174() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16006,23 +16556,27 @@ pub unsafe fn CLOSE_10_174_get_mut() -> &'static mut i32 {
 struct DOOR_STAGES_11_175_SyncCell<T>(T);
 impl<T> std::ops::Deref for DOOR_STAGES_11_175_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DOOR_STAGES_11_175_SyncCell<T> {}
 unsafe impl<T> Send for DOOR_STAGES_11_175_SyncCell<T> {}
 
 unsafe fn __static_init_DOOR_STAGES_11_175() -> DOOR_STAGES_11_175_SyncCell<i32> {
-    DOOR_STAGES_11_175_SyncCell(unsafe {  5 
-    })
+    DOOR_STAGES_11_175_SyncCell(unsafe { 5 })
 }
 
 /// The static, initialised exactly once.
-pub static DOOR_STAGES_11_175: std::sync::OnceLock<DOOR_STAGES_11_175_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DOOR_STAGES_11_175: std::sync::OnceLock<DOOR_STAGES_11_175_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DOOR_STAGES_11_175_get() -> &'static i32 {
-    &DOOR_STAGES_11_175.get_or_init(|| unsafe { __static_init_DOOR_STAGES_11_175() }).0
+    &DOOR_STAGES_11_175
+        .get_or_init(|| unsafe { __static_init_DOOR_STAGES_11_175() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16031,7 +16585,9 @@ pub unsafe fn DOOR_STAGES_11_175_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn DOOR_STAGES_11_175_get_mut() -> &'static mut i32 {
     let cell = DOOR_STAGES_11_175.get_or_init(|| unsafe { __static_init_DOOR_STAGES_11_175() });
-    &mut (*(cell as *const DOOR_STAGES_11_175_SyncCell<i32> as *mut DOOR_STAGES_11_175_SyncCell<i32>)).0
+    &mut (*(cell as *const DOOR_STAGES_11_175_SyncCell<i32>
+        as *mut DOOR_STAGES_11_175_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16039,23 +16595,27 @@ pub unsafe fn DOOR_STAGES_11_175_get_mut() -> &'static mut i32 {
 struct DOOR_RATE_11_176_SyncCell<T>(T);
 impl<T> std::ops::Deref for DOOR_RATE_11_176_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DOOR_RATE_11_176_SyncCell<T> {}
 unsafe impl<T> Send for DOOR_RATE_11_176_SyncCell<T> {}
 
 unsafe fn __static_init_DOOR_RATE_11_176() -> DOOR_RATE_11_176_SyncCell<i32> {
-    DOOR_RATE_11_176_SyncCell(unsafe {  8 
-    })
+    DOOR_RATE_11_176_SyncCell(unsafe { 8 })
 }
 
 /// The static, initialised exactly once.
-pub static DOOR_RATE_11_176: std::sync::OnceLock<DOOR_RATE_11_176_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DOOR_RATE_11_176: std::sync::OnceLock<DOOR_RATE_11_176_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DOOR_RATE_11_176_get() -> &'static i32 {
-    &DOOR_RATE_11_176.get_or_init(|| unsafe { __static_init_DOOR_RATE_11_176() }).0
+    &DOOR_RATE_11_176
+        .get_or_init(|| unsafe { __static_init_DOOR_RATE_11_176() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16072,23 +16632,27 @@ pub unsafe fn DOOR_RATE_11_176_get_mut() -> &'static mut i32 {
 struct INITIAL_5_177_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_5_177_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_5_177_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_5_177_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_5_177() -> INITIAL_5_177_SyncCell<i32> {
-    INITIAL_5_177_SyncCell(unsafe {  0 
-    })
+    INITIAL_5_177_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_5_177: std::sync::OnceLock<INITIAL_5_177_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_5_177: std::sync::OnceLock<INITIAL_5_177_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_5_177_get() -> &'static i32 {
-    &INITIAL_5_177.get_or_init(|| unsafe { __static_init_INITIAL_5_177() }).0
+    &INITIAL_5_177
+        .get_or_init(|| unsafe { __static_init_INITIAL_5_177() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16105,23 +16669,27 @@ pub unsafe fn INITIAL_5_177_get_mut() -> &'static mut i32 {
 struct DURING_5_178_SyncCell<T>(T);
 impl<T> std::ops::Deref for DURING_5_178_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DURING_5_178_SyncCell<T> {}
 unsafe impl<T> Send for DURING_5_178_SyncCell<T> {}
 
 unsafe fn __static_init_DURING_5_178() -> DURING_5_178_SyncCell<i32> {
-    DURING_5_178_SyncCell(unsafe {  1 
-    })
+    DURING_5_178_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static DURING_5_178: std::sync::OnceLock<DURING_5_178_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DURING_5_178: std::sync::OnceLock<DURING_5_178_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DURING_5_178_get() -> &'static i32 {
-    &DURING_5_178.get_or_init(|| unsafe { __static_init_DURING_5_178() }).0
+    &DURING_5_178
+        .get_or_init(|| unsafe { __static_init_DURING_5_178() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16138,23 +16706,27 @@ pub unsafe fn DURING_5_178_get_mut() -> &'static mut i32 {
 struct INITIAL_6_179_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_6_179_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_6_179_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_6_179_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_6_179() -> INITIAL_6_179_SyncCell<i32> {
-    INITIAL_6_179_SyncCell(unsafe {  0 
-    })
+    INITIAL_6_179_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_6_179: std::sync::OnceLock<INITIAL_6_179_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_6_179: std::sync::OnceLock<INITIAL_6_179_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_6_179_get() -> &'static i32 {
-    &INITIAL_6_179.get_or_init(|| unsafe { __static_init_INITIAL_6_179() }).0
+    &INITIAL_6_179
+        .get_or_init(|| unsafe { __static_init_INITIAL_6_179() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16171,14 +16743,15 @@ pub unsafe fn INITIAL_6_179_get_mut() -> &'static mut i32 {
 struct IDLE_6_180_SyncCell<T>(T);
 impl<T> std::ops::Deref for IDLE_6_180_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for IDLE_6_180_SyncCell<T> {}
 unsafe impl<T> Send for IDLE_6_180_SyncCell<T> {}
 
 unsafe fn __static_init_IDLE_6_180() -> IDLE_6_180_SyncCell<i32> {
-    IDLE_6_180_SyncCell(unsafe {  1 
-    })
+    IDLE_6_180_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
@@ -16187,7 +16760,9 @@ pub static IDLE_6_180: std::sync::OnceLock<IDLE_6_180_SyncCell<i32>> = std::sync
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn IDLE_6_180_get() -> &'static i32 {
-    &IDLE_6_180.get_or_init(|| unsafe { __static_init_IDLE_6_180() }).0
+    &IDLE_6_180
+        .get_or_init(|| unsafe { __static_init_IDLE_6_180() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16204,23 +16779,27 @@ pub unsafe fn IDLE_6_180_get_mut() -> &'static mut i32 {
 struct DURING_6_181_SyncCell<T>(T);
 impl<T> std::ops::Deref for DURING_6_181_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DURING_6_181_SyncCell<T> {}
 unsafe impl<T> Send for DURING_6_181_SyncCell<T> {}
 
 unsafe fn __static_init_DURING_6_181() -> DURING_6_181_SyncCell<i32> {
-    DURING_6_181_SyncCell(unsafe {  2 
-    })
+    DURING_6_181_SyncCell(unsafe { 2 })
 }
 
 /// The static, initialised exactly once.
-pub static DURING_6_181: std::sync::OnceLock<DURING_6_181_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DURING_6_181: std::sync::OnceLock<DURING_6_181_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DURING_6_181_get() -> &'static i32 {
-    &DURING_6_181.get_or_init(|| unsafe { __static_init_DURING_6_181() }).0
+    &DURING_6_181
+        .get_or_init(|| unsafe { __static_init_DURING_6_181() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16237,23 +16816,27 @@ pub unsafe fn DURING_6_181_get_mut() -> &'static mut i32 {
 struct INITIAL_7_182_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_7_182_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_7_182_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_7_182_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_7_182() -> INITIAL_7_182_SyncCell<i32> {
-    INITIAL_7_182_SyncCell(unsafe {  0 
-    })
+    INITIAL_7_182_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_7_182: std::sync::OnceLock<INITIAL_7_182_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_7_182: std::sync::OnceLock<INITIAL_7_182_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_7_182_get() -> &'static i32 {
-    &INITIAL_7_182.get_or_init(|| unsafe { __static_init_INITIAL_7_182() }).0
+    &INITIAL_7_182
+        .get_or_init(|| unsafe { __static_init_INITIAL_7_182() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16270,23 +16853,27 @@ pub unsafe fn INITIAL_7_182_get_mut() -> &'static mut i32 {
 struct DURING_7_183_SyncCell<T>(T);
 impl<T> std::ops::Deref for DURING_7_183_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DURING_7_183_SyncCell<T> {}
 unsafe impl<T> Send for DURING_7_183_SyncCell<T> {}
 
 unsafe fn __static_init_DURING_7_183() -> DURING_7_183_SyncCell<i32> {
-    DURING_7_183_SyncCell(unsafe {  1 
-    })
+    DURING_7_183_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static DURING_7_183: std::sync::OnceLock<DURING_7_183_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DURING_7_183: std::sync::OnceLock<DURING_7_183_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DURING_7_183_get() -> &'static i32 {
-    &DURING_7_183.get_or_init(|| unsafe { __static_init_DURING_7_183() }).0
+    &DURING_7_183
+        .get_or_init(|| unsafe { __static_init_DURING_7_183() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16303,23 +16890,27 @@ pub unsafe fn DURING_7_183_get_mut() -> &'static mut i32 {
 struct INITIAL_4_186_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_4_186_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_4_186_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_4_186_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_4_186() -> INITIAL_4_186_SyncCell<i32> {
-    INITIAL_4_186_SyncCell(unsafe {  0 
-    })
+    INITIAL_4_186_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_4_186: std::sync::OnceLock<INITIAL_4_186_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_4_186: std::sync::OnceLock<INITIAL_4_186_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_4_186_get() -> &'static i32 {
-    &INITIAL_4_186.get_or_init(|| unsafe { __static_init_INITIAL_4_186() }).0
+    &INITIAL_4_186
+        .get_or_init(|| unsafe { __static_init_INITIAL_4_186() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16336,23 +16927,27 @@ pub unsafe fn INITIAL_4_186_get_mut() -> &'static mut i32 {
 struct WAIT_FOR_DOCK_4_187_SyncCell<T>(T);
 impl<T> std::ops::Deref for WAIT_FOR_DOCK_4_187_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for WAIT_FOR_DOCK_4_187_SyncCell<T> {}
 unsafe impl<T> Send for WAIT_FOR_DOCK_4_187_SyncCell<T> {}
 
 unsafe fn __static_init_WAIT_FOR_DOCK_4_187() -> WAIT_FOR_DOCK_4_187_SyncCell<i32> {
-    WAIT_FOR_DOCK_4_187_SyncCell(unsafe {  1 
-    })
+    WAIT_FOR_DOCK_4_187_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static WAIT_FOR_DOCK_4_187: std::sync::OnceLock<WAIT_FOR_DOCK_4_187_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static WAIT_FOR_DOCK_4_187: std::sync::OnceLock<WAIT_FOR_DOCK_4_187_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn WAIT_FOR_DOCK_4_187_get() -> &'static i32 {
-    &WAIT_FOR_DOCK_4_187.get_or_init(|| unsafe { __static_init_WAIT_FOR_DOCK_4_187() }).0
+    &WAIT_FOR_DOCK_4_187
+        .get_or_init(|| unsafe { __static_init_WAIT_FOR_DOCK_4_187() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16361,7 +16956,9 @@ pub unsafe fn WAIT_FOR_DOCK_4_187_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn WAIT_FOR_DOCK_4_187_get_mut() -> &'static mut i32 {
     let cell = WAIT_FOR_DOCK_4_187.get_or_init(|| unsafe { __static_init_WAIT_FOR_DOCK_4_187() });
-    &mut (*(cell as *const WAIT_FOR_DOCK_4_187_SyncCell<i32> as *mut WAIT_FOR_DOCK_4_187_SyncCell<i32>)).0
+    &mut (*(cell as *const WAIT_FOR_DOCK_4_187_SyncCell<i32>
+        as *mut WAIT_FOR_DOCK_4_187_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16369,23 +16966,27 @@ pub unsafe fn WAIT_FOR_DOCK_4_187_get_mut() -> &'static mut i32 {
 struct MIDDLE_4_188_SyncCell<T>(T);
 impl<T> std::ops::Deref for MIDDLE_4_188_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for MIDDLE_4_188_SyncCell<T> {}
 unsafe impl<T> Send for MIDDLE_4_188_SyncCell<T> {}
 
 unsafe fn __static_init_MIDDLE_4_188() -> MIDDLE_4_188_SyncCell<i32> {
-    MIDDLE_4_188_SyncCell(unsafe {  2 
-    })
+    MIDDLE_4_188_SyncCell(unsafe { 2 })
 }
 
 /// The static, initialised exactly once.
-pub static MIDDLE_4_188: std::sync::OnceLock<MIDDLE_4_188_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MIDDLE_4_188: std::sync::OnceLock<MIDDLE_4_188_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn MIDDLE_4_188_get() -> &'static i32 {
-    &MIDDLE_4_188.get_or_init(|| unsafe { __static_init_MIDDLE_4_188() }).0
+    &MIDDLE_4_188
+        .get_or_init(|| unsafe { __static_init_MIDDLE_4_188() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16402,23 +17003,27 @@ pub unsafe fn MIDDLE_4_188_get_mut() -> &'static mut i32 {
 struct WAIT_FOR_UNDOCK_4_189_SyncCell<T>(T);
 impl<T> std::ops::Deref for WAIT_FOR_UNDOCK_4_189_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for WAIT_FOR_UNDOCK_4_189_SyncCell<T> {}
 unsafe impl<T> Send for WAIT_FOR_UNDOCK_4_189_SyncCell<T> {}
 
 unsafe fn __static_init_WAIT_FOR_UNDOCK_4_189() -> WAIT_FOR_UNDOCK_4_189_SyncCell<i32> {
-    WAIT_FOR_UNDOCK_4_189_SyncCell(unsafe {  3 
-    })
+    WAIT_FOR_UNDOCK_4_189_SyncCell(unsafe { 3 })
 }
 
 /// The static, initialised exactly once.
-pub static WAIT_FOR_UNDOCK_4_189: std::sync::OnceLock<WAIT_FOR_UNDOCK_4_189_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static WAIT_FOR_UNDOCK_4_189: std::sync::OnceLock<WAIT_FOR_UNDOCK_4_189_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn WAIT_FOR_UNDOCK_4_189_get() -> &'static i32 {
-    &WAIT_FOR_UNDOCK_4_189.get_or_init(|| unsafe { __static_init_WAIT_FOR_UNDOCK_4_189() }).0
+    &WAIT_FOR_UNDOCK_4_189
+        .get_or_init(|| unsafe { __static_init_WAIT_FOR_UNDOCK_4_189() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16426,8 +17031,11 @@ pub unsafe fn WAIT_FOR_UNDOCK_4_189_get() -> &'static i32 {
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
 pub unsafe fn WAIT_FOR_UNDOCK_4_189_get_mut() -> &'static mut i32 {
-    let cell = WAIT_FOR_UNDOCK_4_189.get_or_init(|| unsafe { __static_init_WAIT_FOR_UNDOCK_4_189() });
-    &mut (*(cell as *const WAIT_FOR_UNDOCK_4_189_SyncCell<i32> as *mut WAIT_FOR_UNDOCK_4_189_SyncCell<i32>)).0
+    let cell =
+        WAIT_FOR_UNDOCK_4_189.get_or_init(|| unsafe { __static_init_WAIT_FOR_UNDOCK_4_189() });
+    &mut (*(cell as *const WAIT_FOR_UNDOCK_4_189_SyncCell<i32>
+        as *mut WAIT_FOR_UNDOCK_4_189_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16435,23 +17043,27 @@ pub unsafe fn WAIT_FOR_UNDOCK_4_189_get_mut() -> &'static mut i32 {
 struct INITIAL_ENTRY_1_190_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_ENTRY_1_190_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_ENTRY_1_190_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_ENTRY_1_190_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_ENTRY_1_190() -> INITIAL_ENTRY_1_190_SyncCell<i32> {
-    INITIAL_ENTRY_1_190_SyncCell(unsafe {  0 
-    })
+    INITIAL_ENTRY_1_190_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_ENTRY_1_190: std::sync::OnceLock<INITIAL_ENTRY_1_190_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_ENTRY_1_190: std::sync::OnceLock<INITIAL_ENTRY_1_190_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_ENTRY_1_190_get() -> &'static i32 {
-    &INITIAL_ENTRY_1_190.get_or_init(|| unsafe { __static_init_INITIAL_ENTRY_1_190() }).0
+    &INITIAL_ENTRY_1_190
+        .get_or_init(|| unsafe { __static_init_INITIAL_ENTRY_1_190() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16460,7 +17072,9 @@ pub unsafe fn INITIAL_ENTRY_1_190_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_ENTRY_1_190_get_mut() -> &'static mut i32 {
     let cell = INITIAL_ENTRY_1_190.get_or_init(|| unsafe { __static_init_INITIAL_ENTRY_1_190() });
-    &mut (*(cell as *const INITIAL_ENTRY_1_190_SyncCell<i32> as *mut INITIAL_ENTRY_1_190_SyncCell<i32>)).0
+    &mut (*(cell as *const INITIAL_ENTRY_1_190_SyncCell<i32>
+        as *mut INITIAL_ENTRY_1_190_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16468,14 +17082,15 @@ pub unsafe fn INITIAL_ENTRY_1_190_get_mut() -> &'static mut i32 {
 struct IDLE_1_191_SyncCell<T>(T);
 impl<T> std::ops::Deref for IDLE_1_191_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for IDLE_1_191_SyncCell<T> {}
 unsafe impl<T> Send for IDLE_1_191_SyncCell<T> {}
 
 unsafe fn __static_init_IDLE_1_191() -> IDLE_1_191_SyncCell<i32> {
-    IDLE_1_191_SyncCell(unsafe {  1 
-    })
+    IDLE_1_191_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
@@ -16484,7 +17099,9 @@ pub static IDLE_1_191: std::sync::OnceLock<IDLE_1_191_SyncCell<i32>> = std::sync
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn IDLE_1_191_get() -> &'static i32 {
-    &IDLE_1_191.get_or_init(|| unsafe { __static_init_IDLE_1_191() }).0
+    &IDLE_1_191
+        .get_or_init(|| unsafe { __static_init_IDLE_1_191() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16501,23 +17118,27 @@ pub unsafe fn IDLE_1_191_get_mut() -> &'static mut i32 {
 struct INITIAL_2_192_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_2_192_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_2_192_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_2_192_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_2_192() -> INITIAL_2_192_SyncCell<i32> {
-    INITIAL_2_192_SyncCell(unsafe {  0 
-    })
+    INITIAL_2_192_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_2_192: std::sync::OnceLock<INITIAL_2_192_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_2_192: std::sync::OnceLock<INITIAL_2_192_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_2_192_get() -> &'static i32 {
-    &INITIAL_2_192.get_or_init(|| unsafe { __static_init_INITIAL_2_192() }).0
+    &INITIAL_2_192
+        .get_or_init(|| unsafe { __static_init_INITIAL_2_192() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16534,23 +17155,27 @@ pub unsafe fn INITIAL_2_192_get_mut() -> &'static mut i32 {
 struct DURING_2_193_SyncCell<T>(T);
 impl<T> std::ops::Deref for DURING_2_193_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DURING_2_193_SyncCell<T> {}
 unsafe impl<T> Send for DURING_2_193_SyncCell<T> {}
 
 unsafe fn __static_init_DURING_2_193() -> DURING_2_193_SyncCell<i32> {
-    DURING_2_193_SyncCell(unsafe {  1 
-    })
+    DURING_2_193_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static DURING_2_193: std::sync::OnceLock<DURING_2_193_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DURING_2_193: std::sync::OnceLock<DURING_2_193_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DURING_2_193_get() -> &'static i32 {
-    &DURING_2_193.get_or_init(|| unsafe { __static_init_DURING_2_193() }).0
+    &DURING_2_193
+        .get_or_init(|| unsafe { __static_init_DURING_2_193() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16567,23 +17192,27 @@ pub unsafe fn DURING_2_193_get_mut() -> &'static mut i32 {
 struct INITIAL_3_194_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_3_194_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_3_194_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_3_194_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_3_194() -> INITIAL_3_194_SyncCell<i32> {
-    INITIAL_3_194_SyncCell(unsafe {  0 
-    })
+    INITIAL_3_194_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_3_194: std::sync::OnceLock<INITIAL_3_194_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_3_194: std::sync::OnceLock<INITIAL_3_194_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_3_194_get() -> &'static i32 {
-    &INITIAL_3_194.get_or_init(|| unsafe { __static_init_INITIAL_3_194() }).0
+    &INITIAL_3_194
+        .get_or_init(|| unsafe { __static_init_INITIAL_3_194() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16600,23 +17229,27 @@ pub unsafe fn INITIAL_3_194_get_mut() -> &'static mut i32 {
 struct HOLDING_3_195_SyncCell<T>(T);
 impl<T> std::ops::Deref for HOLDING_3_195_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for HOLDING_3_195_SyncCell<T> {}
 unsafe impl<T> Send for HOLDING_3_195_SyncCell<T> {}
 
 unsafe fn __static_init_HOLDING_3_195() -> HOLDING_3_195_SyncCell<i32> {
-    HOLDING_3_195_SyncCell(unsafe {  1 
-    })
+    HOLDING_3_195_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static HOLDING_3_195: std::sync::OnceLock<HOLDING_3_195_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static HOLDING_3_195: std::sync::OnceLock<HOLDING_3_195_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn HOLDING_3_195_get() -> &'static i32 {
-    &HOLDING_3_195.get_or_init(|| unsafe { __static_init_HOLDING_3_195() }).0
+    &HOLDING_3_195
+        .get_or_init(|| unsafe { __static_init_HOLDING_3_195() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16633,23 +17266,27 @@ pub unsafe fn HOLDING_3_195_get_mut() -> &'static mut i32 {
 struct DURING_3_196_SyncCell<T>(T);
 impl<T> std::ops::Deref for DURING_3_196_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DURING_3_196_SyncCell<T> {}
 unsafe impl<T> Send for DURING_3_196_SyncCell<T> {}
 
 unsafe fn __static_init_DURING_3_196() -> DURING_3_196_SyncCell<i32> {
-    DURING_3_196_SyncCell(unsafe {  2 
-    })
+    DURING_3_196_SyncCell(unsafe { 2 })
 }
 
 /// The static, initialised exactly once.
-pub static DURING_3_196: std::sync::OnceLock<DURING_3_196_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DURING_3_196: std::sync::OnceLock<DURING_3_196_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DURING_3_196_get() -> &'static i32 {
-    &DURING_3_196.get_or_init(|| unsafe { __static_init_DURING_3_196() }).0
+    &DURING_3_196
+        .get_or_init(|| unsafe { __static_init_DURING_3_196() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16666,23 +17303,27 @@ pub unsafe fn DURING_3_196_get_mut() -> &'static mut i32 {
 struct DOOR_OPENING_8_199_SyncCell<T>(T);
 impl<T> std::ops::Deref for DOOR_OPENING_8_199_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DOOR_OPENING_8_199_SyncCell<T> {}
 unsafe impl<T> Send for DOOR_OPENING_8_199_SyncCell<T> {}
 
 unsafe fn __static_init_DOOR_OPENING_8_199() -> DOOR_OPENING_8_199_SyncCell<i32> {
-    DOOR_OPENING_8_199_SyncCell(unsafe {  0 
-    })
+    DOOR_OPENING_8_199_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static DOOR_OPENING_8_199: std::sync::OnceLock<DOOR_OPENING_8_199_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DOOR_OPENING_8_199: std::sync::OnceLock<DOOR_OPENING_8_199_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DOOR_OPENING_8_199_get() -> &'static i32 {
-    &DOOR_OPENING_8_199.get_or_init(|| unsafe { __static_init_DOOR_OPENING_8_199() }).0
+    &DOOR_OPENING_8_199
+        .get_or_init(|| unsafe { __static_init_DOOR_OPENING_8_199() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16691,7 +17332,9 @@ pub unsafe fn DOOR_OPENING_8_199_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn DOOR_OPENING_8_199_get_mut() -> &'static mut i32 {
     let cell = DOOR_OPENING_8_199.get_or_init(|| unsafe { __static_init_DOOR_OPENING_8_199() });
-    &mut (*(cell as *const DOOR_OPENING_8_199_SyncCell<i32> as *mut DOOR_OPENING_8_199_SyncCell<i32>)).0
+    &mut (*(cell as *const DOOR_OPENING_8_199_SyncCell<i32>
+        as *mut DOOR_OPENING_8_199_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16699,23 +17342,27 @@ pub unsafe fn DOOR_OPENING_8_199_get_mut() -> &'static mut i32 {
 struct LAUNCH_UP_8_200_SyncCell<T>(T);
 impl<T> std::ops::Deref for LAUNCH_UP_8_200_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for LAUNCH_UP_8_200_SyncCell<T> {}
 unsafe impl<T> Send for LAUNCH_UP_8_200_SyncCell<T> {}
 
 unsafe fn __static_init_LAUNCH_UP_8_200() -> LAUNCH_UP_8_200_SyncCell<i32> {
-    LAUNCH_UP_8_200_SyncCell(unsafe {  1 
-    })
+    LAUNCH_UP_8_200_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static LAUNCH_UP_8_200: std::sync::OnceLock<LAUNCH_UP_8_200_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static LAUNCH_UP_8_200: std::sync::OnceLock<LAUNCH_UP_8_200_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn LAUNCH_UP_8_200_get() -> &'static i32 {
-    &LAUNCH_UP_8_200.get_or_init(|| unsafe { __static_init_LAUNCH_UP_8_200() }).0
+    &LAUNCH_UP_8_200
+        .get_or_init(|| unsafe { __static_init_LAUNCH_UP_8_200() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16732,23 +17379,27 @@ pub unsafe fn LAUNCH_UP_8_200_get_mut() -> &'static mut i32 {
 struct SATELLITE_DEPLOY_8_201_SyncCell<T>(T);
 impl<T> std::ops::Deref for SATELLITE_DEPLOY_8_201_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for SATELLITE_DEPLOY_8_201_SyncCell<T> {}
 unsafe impl<T> Send for SATELLITE_DEPLOY_8_201_SyncCell<T> {}
 
 unsafe fn __static_init_SATELLITE_DEPLOY_8_201() -> SATELLITE_DEPLOY_8_201_SyncCell<i32> {
-    SATELLITE_DEPLOY_8_201_SyncCell(unsafe {  2 
-    })
+    SATELLITE_DEPLOY_8_201_SyncCell(unsafe { 2 })
 }
 
 /// The static, initialised exactly once.
-pub static SATELLITE_DEPLOY_8_201: std::sync::OnceLock<SATELLITE_DEPLOY_8_201_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static SATELLITE_DEPLOY_8_201: std::sync::OnceLock<SATELLITE_DEPLOY_8_201_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn SATELLITE_DEPLOY_8_201_get() -> &'static i32 {
-    &SATELLITE_DEPLOY_8_201.get_or_init(|| unsafe { __static_init_SATELLITE_DEPLOY_8_201() }).0
+    &SATELLITE_DEPLOY_8_201
+        .get_or_init(|| unsafe { __static_init_SATELLITE_DEPLOY_8_201() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16756,8 +17407,11 @@ pub unsafe fn SATELLITE_DEPLOY_8_201_get() -> &'static i32 {
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
 pub unsafe fn SATELLITE_DEPLOY_8_201_get_mut() -> &'static mut i32 {
-    let cell = SATELLITE_DEPLOY_8_201.get_or_init(|| unsafe { __static_init_SATELLITE_DEPLOY_8_201() });
-    &mut (*(cell as *const SATELLITE_DEPLOY_8_201_SyncCell<i32> as *mut SATELLITE_DEPLOY_8_201_SyncCell<i32>)).0
+    let cell =
+        SATELLITE_DEPLOY_8_201.get_or_init(|| unsafe { __static_init_SATELLITE_DEPLOY_8_201() });
+    &mut (*(cell as *const SATELLITE_DEPLOY_8_201_SyncCell<i32>
+        as *mut SATELLITE_DEPLOY_8_201_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16765,23 +17419,27 @@ pub unsafe fn SATELLITE_DEPLOY_8_201_get_mut() -> &'static mut i32 {
 struct DONE_LAUNCH_8_202_SyncCell<T>(T);
 impl<T> std::ops::Deref for DONE_LAUNCH_8_202_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DONE_LAUNCH_8_202_SyncCell<T> {}
 unsafe impl<T> Send for DONE_LAUNCH_8_202_SyncCell<T> {}
 
 unsafe fn __static_init_DONE_LAUNCH_8_202() -> DONE_LAUNCH_8_202_SyncCell<i32> {
-    DONE_LAUNCH_8_202_SyncCell(unsafe {  3 
-    })
+    DONE_LAUNCH_8_202_SyncCell(unsafe { 3 })
 }
 
 /// The static, initialised exactly once.
-pub static DONE_LAUNCH_8_202: std::sync::OnceLock<DONE_LAUNCH_8_202_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DONE_LAUNCH_8_202: std::sync::OnceLock<DONE_LAUNCH_8_202_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DONE_LAUNCH_8_202_get() -> &'static i32 {
-    &DONE_LAUNCH_8_202.get_or_init(|| unsafe { __static_init_DONE_LAUNCH_8_202() }).0
+    &DONE_LAUNCH_8_202
+        .get_or_init(|| unsafe { __static_init_DONE_LAUNCH_8_202() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16790,7 +17448,8 @@ pub unsafe fn DONE_LAUNCH_8_202_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn DONE_LAUNCH_8_202_get_mut() -> &'static mut i32 {
     let cell = DONE_LAUNCH_8_202.get_or_init(|| unsafe { __static_init_DONE_LAUNCH_8_202() });
-    &mut (*(cell as *const DONE_LAUNCH_8_202_SyncCell<i32> as *mut DONE_LAUNCH_8_202_SyncCell<i32>)).0
+    &mut (*(cell as *const DONE_LAUNCH_8_202_SyncCell<i32> as *mut DONE_LAUNCH_8_202_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16798,23 +17457,27 @@ pub unsafe fn DONE_LAUNCH_8_202_get_mut() -> &'static mut i32 {
 struct INITIAL_9_204_SyncCell<T>(T);
 impl<T> std::ops::Deref for INITIAL_9_204_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for INITIAL_9_204_SyncCell<T> {}
 unsafe impl<T> Send for INITIAL_9_204_SyncCell<T> {}
 
 unsafe fn __static_init_INITIAL_9_204() -> INITIAL_9_204_SyncCell<i32> {
-    INITIAL_9_204_SyncCell(unsafe {  0 
-    })
+    INITIAL_9_204_SyncCell(unsafe { 0 })
 }
 
 /// The static, initialised exactly once.
-pub static INITIAL_9_204: std::sync::OnceLock<INITIAL_9_204_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INITIAL_9_204: std::sync::OnceLock<INITIAL_9_204_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn INITIAL_9_204_get() -> &'static i32 {
-    &INITIAL_9_204.get_or_init(|| unsafe { __static_init_INITIAL_9_204() }).0
+    &INITIAL_9_204
+        .get_or_init(|| unsafe { __static_init_INITIAL_9_204() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16831,23 +17494,27 @@ pub unsafe fn INITIAL_9_204_get_mut() -> &'static mut i32 {
 struct DOOR_OPENING_9_205_SyncCell<T>(T);
 impl<T> std::ops::Deref for DOOR_OPENING_9_205_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DOOR_OPENING_9_205_SyncCell<T> {}
 unsafe impl<T> Send for DOOR_OPENING_9_205_SyncCell<T> {}
 
 unsafe fn __static_init_DOOR_OPENING_9_205() -> DOOR_OPENING_9_205_SyncCell<i32> {
-    DOOR_OPENING_9_205_SyncCell(unsafe {  1 
-    })
+    DOOR_OPENING_9_205_SyncCell(unsafe { 1 })
 }
 
 /// The static, initialised exactly once.
-pub static DOOR_OPENING_9_205: std::sync::OnceLock<DOOR_OPENING_9_205_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DOOR_OPENING_9_205: std::sync::OnceLock<DOOR_OPENING_9_205_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DOOR_OPENING_9_205_get() -> &'static i32 {
-    &DOOR_OPENING_9_205.get_or_init(|| unsafe { __static_init_DOOR_OPENING_9_205() }).0
+    &DOOR_OPENING_9_205
+        .get_or_init(|| unsafe { __static_init_DOOR_OPENING_9_205() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16856,7 +17523,9 @@ pub unsafe fn DOOR_OPENING_9_205_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn DOOR_OPENING_9_205_get_mut() -> &'static mut i32 {
     let cell = DOOR_OPENING_9_205.get_or_init(|| unsafe { __static_init_DOOR_OPENING_9_205() });
-    &mut (*(cell as *const DOOR_OPENING_9_205_SyncCell<i32> as *mut DOOR_OPENING_9_205_SyncCell<i32>)).0
+    &mut (*(cell as *const DOOR_OPENING_9_205_SyncCell<i32>
+        as *mut DOOR_OPENING_9_205_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16864,23 +17533,27 @@ pub unsafe fn DOOR_OPENING_9_205_get_mut() -> &'static mut i32 {
 struct LAUNCH_UP_9_206_SyncCell<T>(T);
 impl<T> std::ops::Deref for LAUNCH_UP_9_206_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for LAUNCH_UP_9_206_SyncCell<T> {}
 unsafe impl<T> Send for LAUNCH_UP_9_206_SyncCell<T> {}
 
 unsafe fn __static_init_LAUNCH_UP_9_206() -> LAUNCH_UP_9_206_SyncCell<i32> {
-    LAUNCH_UP_9_206_SyncCell(unsafe {  2 
-    })
+    LAUNCH_UP_9_206_SyncCell(unsafe { 2 })
 }
 
 /// The static, initialised exactly once.
-pub static LAUNCH_UP_9_206: std::sync::OnceLock<LAUNCH_UP_9_206_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static LAUNCH_UP_9_206: std::sync::OnceLock<LAUNCH_UP_9_206_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn LAUNCH_UP_9_206_get() -> &'static i32 {
-    &LAUNCH_UP_9_206.get_or_init(|| unsafe { __static_init_LAUNCH_UP_9_206() }).0
+    &LAUNCH_UP_9_206
+        .get_or_init(|| unsafe { __static_init_LAUNCH_UP_9_206() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16897,23 +17570,27 @@ pub unsafe fn LAUNCH_UP_9_206_get_mut() -> &'static mut i32 {
 struct LAUNCH_DOWN_9_207_SyncCell<T>(T);
 impl<T> std::ops::Deref for LAUNCH_DOWN_9_207_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for LAUNCH_DOWN_9_207_SyncCell<T> {}
 unsafe impl<T> Send for LAUNCH_DOWN_9_207_SyncCell<T> {}
 
 unsafe fn __static_init_LAUNCH_DOWN_9_207() -> LAUNCH_DOWN_9_207_SyncCell<i32> {
-    LAUNCH_DOWN_9_207_SyncCell(unsafe {  3 
-    })
+    LAUNCH_DOWN_9_207_SyncCell(unsafe { 3 })
 }
 
 /// The static, initialised exactly once.
-pub static LAUNCH_DOWN_9_207: std::sync::OnceLock<LAUNCH_DOWN_9_207_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static LAUNCH_DOWN_9_207: std::sync::OnceLock<LAUNCH_DOWN_9_207_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn LAUNCH_DOWN_9_207_get() -> &'static i32 {
-    &LAUNCH_DOWN_9_207.get_or_init(|| unsafe { __static_init_LAUNCH_DOWN_9_207() }).0
+    &LAUNCH_DOWN_9_207
+        .get_or_init(|| unsafe { __static_init_LAUNCH_DOWN_9_207() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16922,7 +17599,8 @@ pub unsafe fn LAUNCH_DOWN_9_207_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn LAUNCH_DOWN_9_207_get_mut() -> &'static mut i32 {
     let cell = LAUNCH_DOWN_9_207.get_or_init(|| unsafe { __static_init_LAUNCH_DOWN_9_207() });
-    &mut (*(cell as *const LAUNCH_DOWN_9_207_SyncCell<i32> as *mut LAUNCH_DOWN_9_207_SyncCell<i32>)).0
+    &mut (*(cell as *const LAUNCH_DOWN_9_207_SyncCell<i32> as *mut LAUNCH_DOWN_9_207_SyncCell<i32>))
+        .0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -16930,23 +17608,27 @@ pub unsafe fn LAUNCH_DOWN_9_207_get_mut() -> &'static mut i32 {
 struct DONE_LAUNCH_9_208_SyncCell<T>(T);
 impl<T> std::ops::Deref for DONE_LAUNCH_9_208_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for DONE_LAUNCH_9_208_SyncCell<T> {}
 unsafe impl<T> Send for DONE_LAUNCH_9_208_SyncCell<T> {}
 
 unsafe fn __static_init_DONE_LAUNCH_9_208() -> DONE_LAUNCH_9_208_SyncCell<i32> {
-    DONE_LAUNCH_9_208_SyncCell(unsafe {  4 
-    })
+    DONE_LAUNCH_9_208_SyncCell(unsafe { 4 })
 }
 
 /// The static, initialised exactly once.
-pub static DONE_LAUNCH_9_208: std::sync::OnceLock<DONE_LAUNCH_9_208_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static DONE_LAUNCH_9_208: std::sync::OnceLock<DONE_LAUNCH_9_208_SyncCell<i32>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn DONE_LAUNCH_9_208_get() -> &'static i32 {
-    &DONE_LAUNCH_9_208.get_or_init(|| unsafe { __static_init_DONE_LAUNCH_9_208() }).0
+    &DONE_LAUNCH_9_208
+        .get_or_init(|| unsafe { __static_init_DONE_LAUNCH_9_208() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -16955,7 +17637,8 @@ pub unsafe fn DONE_LAUNCH_9_208_get() -> &'static i32 {
 #[allow(non_snake_case)]
 pub unsafe fn DONE_LAUNCH_9_208_get_mut() -> &'static mut i32 {
     let cell = DONE_LAUNCH_9_208.get_or_init(|| unsafe { __static_init_DONE_LAUNCH_9_208() });
-    &mut (*(cell as *const DONE_LAUNCH_9_208_SyncCell<i32> as *mut DONE_LAUNCH_9_208_SyncCell<i32>)).0
+    &mut (*(cell as *const DONE_LAUNCH_9_208_SyncCell<i32> as *mut DONE_LAUNCH_9_208_SyncCell<i32>))
+        .0
 }
 pub type SAMState = u32;
 pub const SAMState_SAM_READY: SAMState = 0;
@@ -16966,35 +17649,39 @@ pub const SAMState_SAM_FIRING: SAMState = 1;
 struct CenterOffset_139_SyncCell<T>(T);
 impl<T> std::ops::Deref for CenterOffset_139_SyncCell<T> {
     type Target = T;
-    fn deref(&self) -> &T { &self.0 }
+    fn deref(&self) -> &T {
+        &self.0
+    }
 }
 unsafe impl<T> Sync for CenterOffset_139_SyncCell<T> {}
 unsafe impl<T> Send for CenterOffset_139_SyncCell<T> {}
 
 unsafe fn __static_init_CenterOffset_139() -> CenterOffset_139_SyncCell<[u32; 9]> {
-    CenterOffset_139_SyncCell(unsafe { 
-    [
-        8388736_u32,
-        8388863_u32,
-        16711808_u32,
-        16711935_u32,
-        25166079_u32,
-        16712064_u32,
-        25166208_u32,
-        16712192_u32,
-        41943680_u32,
-    ]
-
+    CenterOffset_139_SyncCell(unsafe {
+        [
+            8388736_u32,
+            8388863_u32,
+            16711808_u32,
+            16711935_u32,
+            25166079_u32,
+            16712064_u32,
+            25166208_u32,
+            16712192_u32,
+            41943680_u32,
+        ]
     })
 }
 
 /// The static, initialised exactly once.
-pub static CenterOffset_139: std::sync::OnceLock<CenterOffset_139_SyncCell<[u32; 9]>> = std::sync::OnceLock::new();
+pub static CenterOffset_139: std::sync::OnceLock<CenterOffset_139_SyncCell<[u32; 9]>> =
+    std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
 pub unsafe fn CenterOffset_139_get() -> &'static [u32; 9] {
-    &CenterOffset_139.get_or_init(|| unsafe { __static_init_CenterOffset_139() }).0
+    &CenterOffset_139
+        .get_or_init(|| unsafe { __static_init_CenterOffset_139() })
+        .0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
@@ -17003,7 +17690,9 @@ pub unsafe fn CenterOffset_139_get() -> &'static [u32; 9] {
 #[allow(non_snake_case)]
 pub unsafe fn CenterOffset_139_get_mut() -> &'static mut [u32; 9] {
     let cell = CenterOffset_139.get_or_init(|| unsafe { __static_init_CenterOffset_139() });
-    &mut (*(cell as *const CenterOffset_139_SyncCell<[u32; 9]> as *mut CenterOffset_139_SyncCell<[u32; 9]>)).0
+    &mut (*(cell as *const CenterOffset_139_SyncCell<[u32; 9]>
+        as *mut CenterOffset_139_SyncCell<[u32; 9]>))
+        .0
 }
 
 pub unsafe fn __cpp2rust_init_globals() {

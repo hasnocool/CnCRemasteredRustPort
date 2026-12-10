@@ -18,8 +18,8 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use std::os::raw::c_char;
 pub use cnc_support::postfix;
+use std::os::raw::c_char;
 
 mod generated {
     use crate::fx::*;
@@ -39,7 +39,8 @@ impl fixed {
         if denominator == 0 {
             *Self::Data_Raw_mut(this) = 0;
         } else {
-            *Self::Data_Raw_mut(this) = (((numerator as i64) * 65536) / (denominator as i64)) as u32;
+            *Self::Data_Raw_mut(this) =
+                (((numerator as i64) * 65536) / (denominator as i64)) as u32;
         }
     }
     pub unsafe fn Data_Raw(this: *const Self) -> u32 {
@@ -282,7 +283,10 @@ impl TechnoClass {
         RadioMessageType_RADIO_ROGER
     }
     pub unsafe fn Fire_Data(_this: *const Self, _which: i32) -> FireDataType {
-        FireDataType { Center: 0, Distance: 0 }
+        FireDataType {
+            Center: 0,
+            Distance: 0,
+        }
     }
     pub unsafe fn Fire_Coord(_this: *const Self, _which: i32) -> u32 {
         0
@@ -299,7 +303,10 @@ impl TechnoClass {
     ) {
     }
     pub unsafe fn Techno_Type_Class(this: *const Self) -> *const TechnoTypeClass {
-        (*this).StoredType as *const TechnoTypeClass
+        // Shipped (TECHNO.H): (TechnoTypeClass *)&Class_Of(). Only vessel
+        // objects exist in this crate, so dispatch to VesselClass::Class_Of
+        // (StoredType is never preset by construct_3).
+        VesselClass::Class_Of(&*(this as *const VesselClass)) as *const TechnoTypeClass
     }
     pub unsafe fn Unselect(_this: *mut Self) {}
     pub unsafe fn Visual_Character(_this: *const Self, _raw: bool) -> VisualType {
@@ -335,11 +342,7 @@ impl FootClass {
         true
     }
     pub unsafe fn Assign_Destination(_this: *mut Self, _destination: u16) {}
-    pub unsafe fn Can_Enter_Cell(
-        _this: *const Self,
-        _cell: i16,
-        _facing: FacingType,
-    ) -> MoveType {
+    pub unsafe fn Can_Enter_Cell(_this: *const Self, _cell: i16, _facing: FacingType) -> MoveType {
         MoveType_MOVE_NO
     }
     pub unsafe fn Stun(_this: *mut Self) {}
@@ -374,11 +377,7 @@ impl FootClass {
     ) -> bool {
         false
     }
-    pub unsafe fn Active_Click_With_19(
-        _this: *mut Self,
-        _action: ActionType,
-        _cell: i16,
-    ) -> bool {
+    pub unsafe fn Active_Click_With_19(_this: *mut Self, _action: ActionType, _cell: i16) -> bool {
         false
     }
     pub unsafe fn Mission_Enter(_this: *mut Self) -> i32 {
@@ -514,7 +513,11 @@ impl HouseClass {
     pub unsafe fn Flag_Attach_2(_this: *mut Self, _cell: i16, _set_home: bool) -> bool {
         false
     }
-    pub unsafe fn Flag_Attach_3(_this: *mut Self, _object: *mut UnitClass, _set_home: bool) -> bool {
+    pub unsafe fn Flag_Attach_3(
+        _this: *mut Self,
+        _object: *mut UnitClass,
+        _set_home: bool,
+    ) -> bool {
         false
     }
     pub unsafe fn Flag_Remove(_this: *mut Self, _target: u16, _set_home: bool) -> bool {
@@ -899,11 +902,11 @@ pub unsafe fn strtok_206(string: *mut c_char, delimiters: *const c_char) -> *mut
 
 pub mod fx {
     pub use super::{
-        As_Building_199, As_Object_201, As_Target_189, As_Techno_107, As_Vessel_203,
-        Coord_Cell_105, Coord_Spillage_List_192, Dir_Facing_205, Distance_202,
-        Facing_Dir_190, Find_Or_Make_208, Get_Image_Data_191, Is_Target_Cell_198,
-        Is_Target_Object_200, Is_Target_Vessel_197, Mono_Set_Cursor_196,
-        Shake_The_Screen_195, Speak_194, Target_Legal_188, Text_String_204, strtok_206,
+        strtok_206, As_Building_199, As_Object_201, As_Target_189, As_Techno_107, As_Vessel_203,
+        Coord_Cell_105, Coord_Spillage_List_192, Dir_Facing_205, Distance_202, Facing_Dir_190,
+        Find_Or_Make_208, Get_Image_Data_191, Is_Target_Cell_198, Is_Target_Object_200,
+        Is_Target_Vessel_197, Mono_Set_Cursor_196, Shake_The_Screen_195, Speak_194,
+        Target_Legal_188, Text_String_204,
     };
 }
 
@@ -922,7 +925,9 @@ pub struct Vessel {
 
 impl Vessel {
     pub unsafe fn new(type_: VesselType, house: HousesType) -> Vessel {
-        let mut vessel: Vessel = Vessel { raw: std::mem::zeroed() };
+        let mut vessel: Vessel = Vessel {
+            raw: std::mem::zeroed(),
+        };
         static mut STUB_HOUSES: std::cell::LazyCell<[HouseClass; 20]> =
             std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
         if house >= 0 && house < 20 {
@@ -942,7 +947,10 @@ impl Vessel {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vessel_new(type_: i32, house: i32) -> *mut Vessel {
-    Box::into_raw(Box::new(Vessel::new(type_ as VesselType, house as HousesType)))
+    Box::into_raw(Box::new(Vessel::new(
+        type_ as VesselType,
+        house as HousesType,
+    )))
 }
 
 #[no_mangle]
@@ -1018,7 +1026,11 @@ pub unsafe extern "C" fn cnc_vessel_shape_number(vessel: *const Vessel) -> i32 {
     VesselClass::Shape_Number(&raw const (*vessel).raw)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vessel_can_enter_cell(vessel: *const Vessel, cell: i16, from: i32) -> i32 {
+pub unsafe extern "C" fn cnc_vessel_can_enter_cell(
+    vessel: *const Vessel,
+    cell: i16,
+    from: i32,
+) -> i32 {
     (*vessel).raw.Can_Enter_Cell(cell, from as FacingType) as i32
 }
 #[no_mangle]
@@ -1060,7 +1072,12 @@ pub unsafe extern "C" fn cnc_vessel_get_door_state(vessel: *const Vessel) -> i32
     (*vessel).raw.State as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vessel_fire_data(vessel: *const Vessel, which: i32, center: *mut u32, distance: *mut i32) {
+pub unsafe extern "C" fn cnc_vessel_fire_data(
+    vessel: *const Vessel,
+    which: i32,
+    center: *mut u32,
+    distance: *mut i32,
+) {
     let data = (*vessel).raw.Fire_Data(which);
     *center = data.Center;
     *distance = data.Distance;

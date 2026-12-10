@@ -635,14 +635,196 @@ pub unsafe fn strtok_213(string: *mut c_char, delimiters: *const c_char) -> *mut
 
 pub mod fx {
     pub use super::{
-        Adjacent_Cell_148, Adjacent_Cell_150, As_Aircraft_185, As_Animation_203, As_Coord_142,
-        As_Object_211, As_Target_152, Base_Is_Attacked_162, Bound_140, CC_Draw_Shape_156,
-        CC_Draw_Shape_157, Coord_Add_149, Coord_Scatter_164, Coord_Scatter_212, Coord_Snap_197,
-        Dir_To_32_210, Direction_143, Distance_166, Find_Or_Make_215, Get_Mouse_X_159,
-        Get_Mouse_Y_160, Is_MCV_Deploy_145, Is_Target_Aircraft_184, Lepton_To_Pixel_154,
-        On_Achievement_Event_167, Percent_Chance_144, Player_Assign_Mission_158,
-        Record_The_Kill_198, Shake_The_Screen_165, Sidebar_Glyphx_Add_151, Sound_Effect_163,
-        Sound_Effect_168, Speak_161, Speak_169, Target_Legal_141, Techno_Draw_Object_153,
-        Techno_Draw_Object_Virtual_155, Text_String_209, strtok_213,
+        strtok_213, Adjacent_Cell_148, Adjacent_Cell_150, As_Aircraft_185, As_Animation_203,
+        As_Coord_142, As_Object_211, As_Target_152, Base_Is_Attacked_162, Bound_140,
+        CC_Draw_Shape_156, CC_Draw_Shape_157, Coord_Add_149, Coord_Scatter_164, Coord_Scatter_212,
+        Coord_Snap_197, Dir_To_32_210, Direction_143, Distance_166, Find_Or_Make_215,
+        Get_Mouse_X_159, Get_Mouse_Y_160, Is_MCV_Deploy_145, Is_Target_Aircraft_184,
+        Lepton_To_Pixel_154, On_Achievement_Event_167, Percent_Chance_144,
+        Player_Assign_Mission_158, Record_The_Kill_198, Shake_The_Screen_165,
+        Sidebar_Glyphx_Add_151, Sound_Effect_163, Sound_Effect_168, Speak_161, Speak_169,
+        Target_Legal_141, Techno_Draw_Object_153, Techno_Draw_Object_Virtual_155, Text_String_209,
     };
+}
+
+// ---------------------------------------------------------------------------
+// Typed wrapper and C ABI the differential harness drives (mirrors the
+// cnc_building_td wrapper, adapted to the RA generated names: ctor is
+// construct_2, BuildingTypes is a DynamicVector of pointers, and the
+// BuildingClass methods carry ID/IsActive asserts instead of Validate).
+// ---------------------------------------------------------------------------
+
+/// A building with the shipped constructor applied (`BUILDING.CPP` ctor).
+pub struct Building {
+    pub raw: BuildingClass,
+}
+
+impl Building {
+    pub fn new(type_: StructType, house: HousesType) -> Self {
+        let mut raw: BuildingClass = unsafe { std::mem::zeroed() };
+        // TechnoClass(house) base: House points at a static house stub so
+        // (*House).ActLike reads deterministically on both sides.
+        unsafe {
+            let ptr = &mut raw as *mut BuildingClass;
+            let techno = ptr as *mut TechnoClass;
+            (*techno).House = house_ptr(house);
+            BuildingClass::construct_2(ptr, type_, house);
+        }
+        // The shipped vector `ID()` compares slot addresses, so an
+        // unregistered building answers -1 on both sides; preset the field
+        // the shipped constructor copies from `Buildings.ID(this)`, and
+        // mark active as shipped `operator new`/`Set_Active` does. The
+        // generated methods assert both.
+        raw.ID = -1;
+        raw.IsActive = 1;
+        Building { raw }
+    }
+    pub fn bare() -> Self {
+        Building {
+            raw: unsafe { std::mem::zeroed() },
+        }
+    }
+}
+
+fn house_ptr(house: HousesType) -> *mut HouseClass {
+    static mut HOUSES: [HouseClass; 20] = unsafe { std::mem::zeroed() };
+    unsafe {
+        let idx = if house < 0 || house >= 20 {
+            0
+        } else {
+            house as usize
+        };
+        let p = &mut *(&raw mut HOUSES[idx]);
+        p.ActLike = house;
+        p
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_building_new(type_: i32, house: i32) -> *mut Building {
+    Box::into_raw(Box::new(Building::new(
+        type_ as StructType,
+        house as HousesType,
+    )))
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_destroy(b: *mut Building) {
+    drop(Box::from_raw(b));
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_to_struct(b: *const Building) -> i32 {
+    BuildingClass::to_StructType(&raw const (*b).raw) as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_set_building_type(
+    struct_type: i32,
+    cost: i32,
+    power: i32,
+    drain: i32,
+    capacity: u32,
+    max_strength: i32,
+    primary: i32,
+    two_shooter: u32,
+    max_ammo: i32,
+    sight: i32,
+    is_factory: u32,
+    to_build: i32,
+) {
+    if struct_type < 0 || struct_type >= 1024 {
+        return;
+    }
+    let vec = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_109);
+    let slot_ptr = DynamicVectorClass_BuildingTypeClass_ptr_::Ptr_6(vec, struct_type);
+    if (*slot_ptr).is_null() {
+        *slot_ptr = Box::into_raw(Box::new(std::mem::zeroed::<BuildingTypeClass>()));
+    }
+    let slot = &mut **slot_ptr;
+    slot.Type = struct_type as StructType;
+    slot.Cost = cost;
+    slot.Power = power;
+    slot.Drain = drain;
+    slot.Capacity = capacity;
+    slot.MaxStrength = max_strength as u16;
+    slot.Primary = primary as WeaponType;
+    slot.IsTwoShooter = two_shooter;
+    slot.MaxAmmo = max_ammo;
+    slot.SightRange = sight;
+    slot.IsFactory = is_factory;
+    slot.ToBuild = to_build as RTTIType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_power_output(b: *const Building) -> i32 {
+    BuildingClass::Power_Output(&raw const (*b).raw)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_as_target(b: *const Building) -> i32 {
+    ObjectClass::As_Target(&raw const (*b).raw as *const ObjectClass) as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_center_coord(b: *const Building) -> u32 {
+    (*b).raw.Center_Coord()
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_target_coord(b: *const Building) -> u32 {
+    (*b).raw.Target_Coord()
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_refund_amount(b: *const Building) -> i32 {
+    TechnoClass::Refund_Amount(&raw const (*b).raw as *const TechnoClass)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_pip_count(b: *const Building) -> i32 {
+    (*b).raw.Pip_Count()
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_can_demolish(b: *const Building) -> bool {
+    (*b).raw.Can_Demolish()
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_can_capture(b: *const Building) -> bool {
+    (*b).raw.Can_Capture()
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_fire_direction(b: *const Building) -> i32 {
+    (*b).raw.Fire_Direction() as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_get_strength(b: *const Building) -> i32 {
+    (*b).raw.Strength as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_set_strength(b: *mut Building, v: i32) {
+    (*b).raw.Strength = v as i16;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_get_coord(b: *const Building) -> u32 {
+    (*b).raw.Coord
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_set_coord(b: *mut Building, v: u32) {
+    (*b).raw.Coord = v;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_get_bstate(b: *const Building) -> i32 {
+    (*b).raw.BState as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_set_bstate(b: *mut Building, v: i32) {
+    (*b).raw.BState = v as BStateType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_get_actlike(b: *const Building) -> i32 {
+    (*b).raw.ActLike as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_get_is_captured(b: *const Building) -> u32 {
+    (*b).raw.IsCaptured
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_set_scenario_init(v: i32) {
+    *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_60) = v;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_set_session_type(v: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_62)).Type = v as GameEnum;
 }

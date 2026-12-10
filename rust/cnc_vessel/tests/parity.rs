@@ -6,7 +6,9 @@ use cnc_vessel::*;
 fn set_type(index: i32, f: impl Fn(&mut VesselTypeClass)) {
     unsafe {
         let types = std::cell::LazyCell::force_mut(&mut *&raw mut VesselTypes_176);
-        f(&mut *TFixedIHeapClass_VesselTypeClass_::Ptr_10(types, index));
+        f(&mut *TFixedIHeapClass_VesselTypeClass_::Ptr_10(
+            types, index,
+        ));
     }
 }
 
@@ -43,7 +45,10 @@ fn ctor_defaults() {
     assert_eq!(v.raw.IsSecondShot, 1);
     assert_eq!(v.raw.IsToSelfRepair, 0);
     assert_eq!(v.raw.IsSelfRepairing, 0);
-    assert_eq!(unsafe { VesselClass::to_VesselType(&v.raw) }, VesselType_VESSEL_SS);
+    assert_eq!(
+        unsafe { VesselClass::to_VesselType(&v.raw) },
+        VesselType_VESSEL_SS
+    );
     assert_eq!(
         unsafe { AbstractClass::What_Am_I(&v.raw as *const VesselClass as *const AbstractClass) },
         RTTIType_RTTI_VESSEL
@@ -72,20 +77,24 @@ fn can_enter_and_pip() {
     let v = new_vessel();
     // ScenarioInit is 0, In_Radar recorder answers false and leaving the
     // map is disallowed: shipped early-out answers MOVE_NO.
-    eprintln!("can0"); assert_eq!(
+    eprintln!("can0");
+    assert_eq!(
         unsafe { v.raw.Can_Enter_Cell(0, FacingType_FACING_NONE) },
         MoveType_MOVE_NO
     );
     // Out-of-range cell also answers MOVE_NO before any map access.
-    eprintln!("can5000"); assert_eq!(
+    eprintln!("can5000");
+    assert_eq!(
         unsafe { v.raw.Can_Enter_Cell(5000, FacingType_FACING_NONE) },
         MoveType_MOVE_NO
     );
     // No passengers configured: Pip_Count falls through to 0.
-    eprintln!("pip0"); assert_eq!(unsafe { v.raw.Pip_Count() }, 0);
+    eprintln!("pip0");
+    assert_eq!(unsafe { v.raw.Pip_Count() }, 0);
     set_type(0, |t| t.MaxPassengers = 2);
     // Transporter branch reads Attached_Object (empty hold): still 0.
-    eprintln!("pip2"); assert_eq!(unsafe { v.raw.Pip_Count() }, 0);
+    eprintln!("pip2");
+    assert_eq!(unsafe { v.raw.Pip_Count() }, 0);
     set_type(0, |t| t.MaxPassengers = 0);
 }
 
@@ -107,13 +116,29 @@ fn mission_early_outs() {
 
 fn parity_all() {
     eprintln!("start");
-    eprintln!("pinned_shipped_values"); pinned_shipped_values();
-    eprintln!("ctor_defaults"); ctor_defaults();
-    eprintln!("recloak_pulse"); recloak_pulse();
-    eprintln!("door_and_shape"); door_and_shape();
-    eprintln!("can_enter_and_pip"); can_enter_and_pip();
-    eprintln!("mission_early_outs"); mission_early_outs();
+    eprintln!("pinned_shipped_values");
+    pinned_shipped_values();
+    eprintln!("ctor_defaults");
+    ctor_defaults();
+    eprintln!("recloak_pulse");
+    recloak_pulse();
+    eprintln!("door_and_shape");
+    door_and_shape();
+    eprintln!("can_enter_and_pip");
+    can_enter_and_pip();
+    eprintln!("mission_early_outs");
+    mission_early_outs();
 }
 
 #[test]
-fn parity() { parity_all(); }
+fn parity() {
+    // Can_Enter_Cell first touches Map_119: LazyCell init returns the
+    // 690 KiB MapClass by value, overflowing the default test-thread
+    // stack in debug builds; run the suite on a large stack.
+    std::thread::Builder::new()
+        .stack_size(64 * 1024 * 1024)
+        .spawn(parity_all)
+        .unwrap()
+        .join()
+        .unwrap();
+}

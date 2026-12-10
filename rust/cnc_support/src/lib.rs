@@ -19,7 +19,6 @@
 //! logic; ports must preserve that (no parallel harness threads touching the
 //! same globals), or replace the escape with interior mutability.
 
-
 pub mod libcshim;
 
 /// `goto!('label)` lowering for cpp2rust's `goto_block!` output.

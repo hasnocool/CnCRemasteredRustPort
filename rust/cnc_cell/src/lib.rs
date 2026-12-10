@@ -17,9 +17,9 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 
+pub use cnc_support::goto;
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
-pub use cnc_support::goto;
 use std::os::raw::c_char;
 
 #[macro_export]
@@ -762,7 +762,12 @@ impl MapClass {
     pub unsafe fn Is_Cell_Flagged(_this: *mut Self, _cell: i16) -> bool {
         false
     }
-    pub unsafe fn Coord_To_Pixel(_this: *const Self, _coord: u32, x: *mut i32, y: *mut i32) -> bool {
+    pub unsafe fn Coord_To_Pixel(
+        _this: *const Self,
+        _coord: u32,
+        x: *mut i32,
+        y: *mut i32,
+    ) -> bool {
         *x = 0;
         *y = 0;
         false
@@ -778,7 +783,8 @@ impl MapClass {
 }
 
 impl GraphicBufferClass {
-    pub unsafe fn Fill_Rect(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {}
+    pub unsafe fn Fill_Rect(_this: *mut Self, _x1: i32, _y1: i32, _x2: i32, _y2: i32, _color: i32) {
+    }
     pub unsafe fn Draw_Stamp(
         _this: *mut Self,
         _shapefile: *const std::ffi::c_void,
@@ -802,7 +808,8 @@ impl GraphicBufferClass {
 
 impl TemplateTypeClass {
     pub unsafe fn As_Reference(_type: TemplateType) -> *const TemplateTypeClass {
-        static mut DUMMY: std::mem::MaybeUninit<TemplateTypeClass> = std::mem::MaybeUninit::zeroed();
+        static mut DUMMY: std::mem::MaybeUninit<TemplateTypeClass> =
+            std::mem::MaybeUninit::zeroed();
         &raw const (*DUMMY.assume_init_ref()) as *const TemplateTypeClass
     }
     pub unsafe fn Land_Type(this: *const Self, _icon: i32) -> LandType {
@@ -1243,19 +1250,20 @@ pub unsafe fn Speak_249(_vox: VoxType) {}
 
 pub mod fx {
     pub use super::{
-        rand_212, strtok_214, strtok_253, As_Cell_239, As_Coord_257, As_Object_240, As_Target_186,
-        As_Target_198, As_Target_230, As_Target_248, As_Techno_107, As_Techno_117, As_Techno_128,
-        Adjacent_Cell_242, CC_Draw_Shape_194, CC_Draw_Shape_236, Combat_Anim_206, Combat_Anim_250,
-        Coord_Cell_77, Coord_Cell_105, Coord_Cell_115, Coord_Cell_126, Coord_Scatter_247,
-        Coord_Spillage_List_190, Coord_Spillage_List_203, Coord_Spillage_List_205,
-        Desired_Facing8_113, Desired_Facing8_124, Detach_This_From_All_239, Dir_Facing_189,
-        Dir_Facing_252, Distance_231, Distance_251, Explosion_Damage_248, Explosion_Damage_249,
-        Facing_Dir_188, Facing_Dir_244, Fancy_Text_Print_235, Find_Or_Make_216, Find_Or_Make_255,
-        Get_Build_Frame_Height_193, Get_Image_Data_191, Is_Legacy_Render_Enabled_218,
-        Is_Target_Cell_241, Is_Target_Unit_245, Logic_Switch_Player_Context_200,
-        Logic_Switch_Player_Context_203, On_Special_Weapon_Targetting_202, Percent_Chance_187,
-        Percent_Chance_242, Shake_The_Screen_196, Sidebar_Glyphx_Add_246, Sidebar_Glyphx_Add_247,
-        Sound_Effect_199, Speak_204, Speak_246, Speak_249, Target_Legal_185, Target_Legal_202,
-        Text_String_205, Text_String_243, Unselect_All_201, Wide_Area_Damage_195,
+        rand_212, strtok_214, strtok_253, Adjacent_Cell_242, As_Cell_239, As_Coord_257,
+        As_Object_240, As_Target_186, As_Target_198, As_Target_230, As_Target_248, As_Techno_107,
+        As_Techno_117, As_Techno_128, CC_Draw_Shape_194, CC_Draw_Shape_236, Combat_Anim_206,
+        Combat_Anim_250, Coord_Cell_105, Coord_Cell_115, Coord_Cell_126, Coord_Cell_77,
+        Coord_Scatter_247, Coord_Spillage_List_190, Coord_Spillage_List_203,
+        Coord_Spillage_List_205, Desired_Facing8_113, Desired_Facing8_124,
+        Detach_This_From_All_239, Dir_Facing_189, Dir_Facing_252, Distance_231, Distance_251,
+        Explosion_Damage_248, Explosion_Damage_249, Facing_Dir_188, Facing_Dir_244,
+        Fancy_Text_Print_235, Find_Or_Make_216, Find_Or_Make_255, Get_Build_Frame_Height_193,
+        Get_Image_Data_191, Is_Legacy_Render_Enabled_218, Is_Target_Cell_241, Is_Target_Unit_245,
+        Logic_Switch_Player_Context_200, Logic_Switch_Player_Context_203,
+        On_Special_Weapon_Targetting_202, Percent_Chance_187, Percent_Chance_242,
+        Shake_The_Screen_196, Sidebar_Glyphx_Add_246, Sidebar_Glyphx_Add_247, Sound_Effect_199,
+        Speak_204, Speak_246, Speak_249, Target_Legal_185, Target_Legal_202, Text_String_205,
+        Text_String_243, Unselect_All_201, Wide_Area_Damage_195,
     };
 }

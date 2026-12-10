@@ -81,6 +81,7 @@ fn the_default_constructor_is_toggleclass_zero_and_tpf_8point() {
 #[test]
 fn the_text_id_constructor_routes_through_text_string_and_flags_redraw() {
     let _serial = serial();
+    unsafe { reset_record() };
     let button = unsafe { TextButton::new_text_id(3, 77, 2, 0, 0, -1, -1, false) };
     assert_eq!(button.string_bytes(), b"T77", "the stub's per-id mapping");
     assert_eq!(button.width(), 26, "three bytes, six pixels each, + 8");
