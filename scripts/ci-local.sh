@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # ci-local.sh -- central local CI gate (see docs/hybrid-migration.md + TODO.md).
 #
-# Remote CI (.github/workflows/gate.yml) runs this same script, so local and
-# remote validation cannot diverge: change the checks here, not in the
-# workflow. See docs/development/LOCAL_CI.md and
+# Local-only gate: this script is the sole validation definition. Run it
+# locally before commit/push and push only on exit 0. Change the checks
+# here only. See docs/development/LOCAL_CI.md and
 # docs/development/CI_WORKFLOW.md.
 #
 # The script never modifies source files: formatting is check-only, and the
@@ -29,8 +29,8 @@ print_usage() {
     printf '%s\n' \
         "Usage: bash scripts/ci-local.sh [OPTIONS]" \
         "" \
-        "Central local CI gate. Remote CI runs this same" \
-        "script; see docs/development/LOCAL_CI.md and docs/development/CI_WORKFLOW.md." \
+        "Central local CI gate (sole validation gate, local-only)." \
+        "See docs/development/LOCAL_CI.md and docs/development/CI_WORKFLOW.md." \
         "The script works from any current directory and always uses the rust/" \
         "workspace manifest. It never modifies source files." \
         "" \
