@@ -1685,18 +1685,7 @@ pub struct BulletTypeClass {
     pub IsSentient: u32,
     pub ImageData: *const c_void,
     pub FixupCoord: u32,
-    pub IsHigh: u32,
-    pub IsArcing: u32,
-    pub IsHoming: u32,
-    pub IsDropping: u32,
-    pub IsInvisible: u32,
-    pub IsProximityArmed: u32,
-    pub IsFlameEquipped: u32,
-    pub IsFueled: u32,
-    pub IsFaceless: u32,
-    pub IsInaccurate: u32,
-    pub IsTranslucent: u32,
-    pub IsAntiAircraft: u32,
+    pub BulletTypeFlags: u32,
     pub Type: BulletType,
     pub MaxSpeed: MPHType,
     pub Warhead: WarheadType,
@@ -1708,18 +1697,7 @@ pub struct BulletTypeClass {
 impl BulletTypeClass {
 pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         ObjectTypeClass::construct_1(this as *mut ObjectTypeClass, x);
-        (&raw mut (*this).IsHigh).write(0_u32);
-        (&raw mut (*this).IsArcing).write(0_u32);
-        (&raw mut (*this).IsHoming).write(0_u32);
-        (&raw mut (*this).IsDropping).write(0_u32);
-        (&raw mut (*this).IsInvisible).write(0_u32);
-        (&raw mut (*this).IsProximityArmed).write(0_u32);
-        (&raw mut (*this).IsFlameEquipped).write(0_u32);
-        (&raw mut (*this).IsFueled).write(0_u32);
-        (&raw mut (*this).IsFaceless).write(0_u32);
-        (&raw mut (*this).IsInaccurate).write(0_u32);
-        (&raw mut (*this).IsTranslucent).write(0_u32);
-        (&raw mut (*this).IsAntiAircraft).write(0_u32);
+        (&raw mut (*this).BulletTypeFlags).write(0_u32);
         (&raw mut (*this).Type).write(BulletType_BULLET_NONE);
         (&raw mut (*this).MaxSpeed).write(MPHType_MPH_IMMOBILE);
         (&raw mut (*this).Warhead).write(WarheadType_WARHEAD_NONE);
@@ -3448,12 +3426,11 @@ pub struct BulletClass {
     pub Class: *const BulletTypeClass,
     pub Payback: *mut TechnoClass,
     pub PrimaryFacing: FacingClass,
-    pub IsInaccurate: u32,
-    pub IsToAnimate: u32,
+    pub BulletFlags: u32,
     pub Altitude: i32,
     pub Riser: i8,
     pub TarCom: i32,
-    pub IsLocked: u32,
+    pub BulletLockedFlags: u32,
     pub SaveLoadPadding: [u8; 32],
 }
 impl BulletClass {
@@ -3467,21 +3444,20 @@ pub unsafe fn construct_default(this: *mut Self) {
         FacingClass::construct_2(&raw mut (*this).PrimaryFacing, std::ptr::null());
         (&raw mut (*this).Class).write(std::ptr::null());
         (&raw mut (*this).Payback).write(std::ptr::null_mut());
-        (&raw mut (*this).IsInaccurate).write(0_u32);
-        (&raw mut (*this).IsToAnimate).write(0_u32);
+        (&raw mut (*this).BulletFlags).write(0_u32);
         (&raw mut (*this).Altitude).write(0_i32);
         (&raw mut (*this).Riser).write(0_i8);
         (&raw mut (*this).TarCom).write(0_i32);
-        (&raw mut (*this).IsLocked).write(0_u32);
+        (&raw mut (*this).BulletLockedFlags).write(0_u32);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
         (*this).Payback = std::ptr::null_mut();
-        (*this).IsToAnimate = (false as u32);
+        ((*this)).BulletFlags = (((*this)).BulletFlags & !2_u32) | (((((false as u32)) as u32) & 1) << 1);
         (*this).Altitude = 0;
         (*this).Riser = 0_i8;
         (*this).TarCom = (0 as i32);
         (*this).Strength = 0_i16;
-        (*this).IsLocked = (true as u32);
-        (*this).IsInaccurate = (false as u32);
+        ((*this)).BulletLockedFlags = (((*this)).BulletLockedFlags & !1_u32) | (((((true as u32)) as u32) & 1) << 0);
+        ((*this)).BulletFlags = (((*this)).BulletFlags & !1_u32) | (((((false as u32)) as u32) & 1) << 0);
     }
 pub unsafe fn construct_1(this: *mut Self, mut id: BulletType) {
         ObjectClass::construct_default(this as *mut ObjectClass);
@@ -3491,17 +3467,16 @@ pub unsafe fn construct_1(this: *mut Self, mut id: BulletType) {
         (&raw mut (*this).Class).write((unsafe { BulletTypeClass::As_Reference(id) }));
         (&raw mut (*this).Payback).write(std::ptr::null_mut());
         
-        (&raw mut (*this).IsInaccurate).write(0_u32);
-        (&raw mut (*this).IsToAnimate).write(0_u32);
+        (&raw mut (*this).BulletFlags).write(0_u32);
         (&raw mut (*this).Altitude).write(0_i32);
         (&raw mut (*this).Riser).write(0_i8);
         (&raw mut (*this).TarCom).write(0_i32);
-        (&raw mut (*this).IsLocked).write(0_u32);
+        (&raw mut (*this).BulletLockedFlags).write(0_u32);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
         (*this).Altitude = 0;
-        (*this).IsInaccurate = (false as u32);
-        (*this).IsLocked = (true as u32);
-        (*this).IsToAnimate = (false as u32);
+        ((*this)).BulletFlags = (((*this)).BulletFlags & !1_u32) | (((((false as u32)) as u32) & 1) << 0);
+        ((*this)).BulletLockedFlags = (((*this)).BulletLockedFlags & !1_u32) | (((((true as u32)) as u32) & 1) << 0);
+        ((*this)).BulletFlags = (((*this)).BulletFlags & !2_u32) | (((((false as u32)) as u32) & 1) << 1);
         (*this).Payback = std::ptr::null_mut();
         (*this).Riser = 0_i8;
         (*this).Strength = ((*(*this).Class).MaxStrength as i16);
@@ -3579,7 +3554,7 @@ pub unsafe fn Occupy_List(&self) -> *const i16 {
     }
 pub unsafe fn Mark(&mut self, mark: MarkType) -> bool {
         if (unsafe { ObjectClass::Mark((self as *mut BulletClass) as *mut ObjectClass, mark) }) {
-            if !((*self.Class).IsInvisible != 0) {
+            if !((((*self.Class).BulletTypeFlags >> 4) & 1) != 0) {
                 (unsafe {
                     let _cell: i16 = (unsafe { Coord_Cell_53(self.Coord) });
                     let _list: *const i16 = (unsafe { self.Occupy_List() });
@@ -3597,7 +3572,7 @@ pub unsafe fn AI(&mut self) {
         let mut coord: u32 = 0_u32;
         (unsafe { ObjectClass::AI((self as *mut BulletClass) as *mut ObjectClass) });
         let mut forced: bool = false;
-        if ((*self.Class).IsArcing != 0) {
+        if ((((*self.Class).BulletTypeFlags >> 1) & 1) != 0) {
             self.Altitude += (self.Riser as i32);
             if ((self.Altitude) <= (0)) {
                 forced = true;
@@ -3606,7 +3581,7 @@ pub unsafe fn AI(&mut self) {
                 self.Riser = ((self.Riser as i32) - 3) as i8;
             }
         }
-        if ((*self.Class).IsDropping != 0) {
+        if ((((*self.Class).BulletTypeFlags >> 3) & 1) != 0) {
             self.Altitude += (self.Riser as i32);
             if ((self.Altitude) <= (0)) {
                 forced = true;
@@ -3616,7 +3591,7 @@ pub unsafe fn AI(&mut self) {
             }
         }
         if ((((*Frame_74_get_mut()) & (1)) != 0)
-            && ((*self.Class).IsHoming != 0))
+            && ((((*self.Class).BulletTypeFlags >> 2) & 1) != 0))
             && (unsafe { Target_Legal_117(self.TarCom) })
         {
             (unsafe {
@@ -3629,8 +3604,8 @@ pub unsafe fn AI(&mut self) {
             });
         }
         coord = self.Coord;
-        if ((*self.Class).IsFlameEquipped != 0) {
-            if (self.IsToAnimate != 0) {
+        if ((((*self.Class).BulletTypeFlags >> 6) & 1) != 0) {
+            if (((self.BulletFlags >> 1) & 1) != 0) {
                 {
                     let mut __p: *mut AnimClass = (AnimClass::operator_new(std::mem::size_of::<AnimClass>()) as *mut AnimClass);
                     if !__p.is_null() { AnimClass::construct_2(
@@ -3643,7 +3618,7 @@ pub unsafe fn AI(&mut self) {
                     __p
                 };
             }
-            self.IsToAnimate = (!(self.IsToAnimate != 0) as u32);
+            (self).BulletFlags = ((self).BulletFlags & !2_u32) | (((((!(((self.BulletFlags >> 1) & 1) != 0) as u32)) as u32) & 1) << 1);
         }
         if ((unsafe { FacingClass::Is_Rotating(&raw const self.PrimaryFacing) }) != 0) {
             (unsafe {
@@ -3666,7 +3641,7 @@ pub unsafe fn AI(&mut self) {
                 }
                 _ => {
                     (unsafe { self.Mark(MarkType_MARK_CHANGE) });
-                    if !((*self.Class).IsHigh != 0) {
+                    if !((((*self.Class).BulletTypeFlags >> 0) & 1) != 0) {
                         let cellptr: *mut CellClass = (&mut (*(unsafe {
                             MapClass::operator_index_4(
                                 &raw mut (*Map_88_get_mut()),
@@ -3687,7 +3662,7 @@ pub unsafe fn AI(&mut self) {
                             };
                         }
                     }
-                    if (((*self.Class).IsAntiAircraft != 0)
+                    if (((((*self.Class).BulletTypeFlags >> 11) & 1) != 0)
                         && (!(unsafe { As_Aircraft_113(self.TarCom, true) }).is_null()))
                         && ((unsafe {
                             let _target: i32 = self.TarCom;
@@ -3708,7 +3683,7 @@ pub unsafe fn AI(&mut self) {
                         }
                     }
                     if (!(forced))
-                        && (((*self.Class).IsDropping != 0)
+                        && (((((*self.Class).BulletTypeFlags >> 3) & 1) != 0)
                             || (!(unsafe {
                                 FuseClass::Fuse_Checkup(&raw mut (*self).Fuse, coord)
                             })))
@@ -3726,8 +3701,8 @@ pub unsafe fn AI(&mut self) {
                         }
                     } else {
                         (unsafe { self.Mark(MarkType_MARK_CHANGE) });
-                        if (((!(forced)) && (!((*self.Class).IsArcing != 0)))
-                            && (!((*self.Class).IsHoming != 0)))
+                        if (((!(forced)) && (!((((*self.Class).BulletTypeFlags >> 1) & 1) != 0)))
+                            && (!((((*self.Class).BulletTypeFlags >> 2) & 1) != 0)))
                             && ((unsafe { FuseClass::Fuse_Target(&raw mut (*self).Fuse) })
                                 != 0)
                         {
@@ -3774,7 +3749,7 @@ pub unsafe fn AI(&mut self) {
                                 }
                             }
                         }
-                        if ((*self.Class).IsInvisible != 0) {
+                        if ((((*self.Class).BulletTypeFlags >> 4) & 1) != 0) {
                             self.Coord = (unsafe { Coord_Scatter_65(self.Coord, 32_u32, false) });
                         }
                         if (((*self.Class).Explosion as i32) != (AnimType_ANIM_NONE as i32)) {
@@ -3826,7 +3801,7 @@ pub unsafe fn Draw_It(&mut self, mut x: i32, mut y: i32, window: WindowNumberTyp
         let facing: i32 = (unsafe {
             Facing_To_32_43((unsafe { FacingClass::to_u8(&raw const self.PrimaryFacing) }))
         });
-        if ((*self.Class).IsInvisible != 0) {
+        if ((((*self.Class).BulletTypeFlags >> 4) & 1) != 0) {
             return;
         }
         let shapeptr: *const c_void =
@@ -3835,7 +3810,7 @@ pub unsafe fn Draw_It(&mut self, mut x: i32, mut y: i32, window: WindowNumberTyp
             return;
         }
         let mut shapenum: i32 = 0;
-        if !((*self.Class).IsFaceless != 0) {
+        if !((((*self.Class).BulletTypeFlags >> 8) & 1) != 0) {
             shapenum = ((*BodyShape_92_get_mut())
                 [(facing) as usize] as i32);
         }
@@ -3868,7 +3843,7 @@ pub unsafe fn Draw_It(&mut self, mut x: i32, mut y: i32, window: WindowNumberTyp
             y -= (unsafe { Lepton_To_Pixel_33(self.Altitude) });
         }
         let mut flags: i32 = 0;
-        if ((*self.Class).IsTranslucent != 0) {
+        if ((((*self.Class).BulletTypeFlags >> 10) & 1) != 0) {
             flags = 4096;
         }
         (unsafe {
@@ -3925,16 +3900,16 @@ pub unsafe fn Unlimbo(&mut self, mut coord: u32, mut dir: u8) -> bool {
             ObjectClass::Unlimbo((self as *mut BulletClass) as *mut ObjectClass, coord, (anon_20_DIR_N as u8))
         }) {
             let mut tcoord: u32 = (unsafe { As_Coord_81(self.TarCom) });
-            if (!((*self.Class).IsHoming != 0)) && (!((*self.Class).IsDropping != 0)) {
+            if (!((((*self.Class).BulletTypeFlags >> 2) & 1) != 0)) && (!((((*self.Class).BulletTypeFlags >> 3) & 1) != 0)) {
                 dir = (unsafe { AbstractClass::Direction_11((self as *mut BulletClass) as *mut AbstractClass, tcoord) });
             }
-            if ((self.IsInaccurate != 0) || ((*self.Class).IsInaccurate != 0))
+            if ((((self.BulletFlags >> 0) & 1) != 0) || ((((*self.Class).BulletTypeFlags >> 9) & 1) != 0))
                 || (((unsafe { Is_Target_Cell_8(self.TarCom) })
                     || (unsafe { Is_Target_Infantry_9(self.TarCom) }))
                     && ((((*self.Class).Warhead as i32) == (WarheadType_WARHEAD_AP as i32))
-                        || ((*self.Class).IsFueled != 0)))
+                        || ((((*self.Class).BulletTypeFlags >> 7) & 1) != 0)))
             {
-                if ((*self.Class).IsHoming != 0) || ((*self.Class).IsArcing != 0) {
+                if ((((*self.Class).BulletTypeFlags >> 2) & 1) != 0) || ((((*self.Class).BulletTypeFlags >> 1) & 1) != 0) {
                     let mut scatterdist: i32 = ((unsafe { Distance_54(coord, tcoord) }) / (3));
                     scatterdist = (if ((scatterdist) < (512)) {
                         (scatterdist)
@@ -4009,13 +3984,13 @@ pub unsafe fn Unlimbo(&mut self, mut coord: u32, mut dir: u8) -> bool {
                 }
             }
             if (((*self.Class).MaxSpeed as i32) == (MPHType_MPH_LIGHT_SPEED as i32))
-                && ((*self.Class).IsInvisible != 0)
+                && ((((*self.Class).BulletTypeFlags >> 4) & 1) != 0)
             {
                 self.Coord = tcoord;
             }
             let mut range: i32 = 255;
             if !((*self.Class).Range != 0) {
-                if !((*self.Class).IsDropping != 0) {
+                if !((((*self.Class).BulletTypeFlags >> 3) & 1) != 0) {
                     range = (((unsafe { Distance_54(tcoord, self.Coord) })
                         / ((*self.Class).MaxSpeed as i32))
                         + (4));
@@ -4027,14 +4002,14 @@ pub unsafe fn Unlimbo(&mut self, mut coord: u32, mut dir: u8) -> bool {
             if ((speed) == (MPHType_MPH_LIGHT_SPEED as i32)) {
                 speed = (MPHType_MPH_IMMOBILE as i32);
             }
-            if ((*self.Class).IsArcing != 0) {
+            if ((((*self.Class).BulletTypeFlags >> 1) & 1) != 0) {
                 speed = (((*self.Class).MaxSpeed as i32)
                     + ((unsafe {
                         AbstractClass::Distance_15((self as *mut BulletClass) as *mut AbstractClass, tcoord)
                     }) >> (5)));
                 speed = (if ((speed) > (25)) { (speed) } else { (25) });
             }
-            if !((*self.Class).IsDropping != 0) {
+            if !((((*self.Class).BulletTypeFlags >> 3) & 1) != 0) {
                 (unsafe {
                     FlyClass::Fly_Speed(&raw mut (*self).Fly, 255, ((speed) as MPHType))
                 });
@@ -4056,7 +4031,7 @@ pub unsafe fn Unlimbo(&mut self, mut coord: u32, mut dir: u8) -> bool {
             });
             self.Altitude = 0;
             self.Riser = 0_i8;
-            if ((*self.Class).IsArcing != 0) {
+            if ((((*self.Class).BulletTypeFlags >> 1) & 1) != 0) {
                 self.Altitude = 1;
                 self.Riser = (((((unsafe {
                     AbstractClass::Distance_15((self as *mut BulletClass) as *mut AbstractClass, tcoord)
@@ -4069,7 +4044,7 @@ pub unsafe fn Unlimbo(&mut self, mut coord: u32, mut dir: u8) -> bool {
                     (10_i8)
                 });
             }
-            if ((*self.Class).IsDropping != 0) {
+            if ((((*self.Class).BulletTypeFlags >> 3) & 1) != 0) {
                 self.Altitude = (unsafe { Pixel_To_Lepton_34(24) });
                 self.Riser = 0_i8;
             }

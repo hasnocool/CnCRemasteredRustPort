@@ -5,6 +5,7 @@
 #ifndef MMSYSTEM_W32_SHIM_H
 #define MMSYSTEM_W32_SHIM_H
 #include <windows.h>
+#include <stdint.h>
 #ifndef TIME_PERIODIC
 #define TIME_PERIODIC 1
 #define TIME_KILL_SYNCHRONOUS 0x0100
@@ -12,6 +13,6 @@
 typedef unsigned int MMRESULT;
 MMRESULT timeBeginPeriod(UINT uPeriod);
 MMRESULT timeEndPeriod(UINT uPeriod);
-MMRESULT timeSetEvent(UINT uDelay, UINT uResolution, void (__stdcall *lpFunction)(UINT, UINT, DWORD, DWORD, DWORD), DWORD dwUser, UINT fuEvent);
+MMRESULT timeSetEvent(UINT uDelay, UINT uResolution, void (__stdcall *lpFunction)(UINT, UINT, uint32_t, uint32_t, uint32_t), uint32_t dwUser, UINT fuEvent);
 MMRESULT timeKillEvent(UINT uTimerID);
 #endif

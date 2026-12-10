@@ -403,18 +403,18 @@ pub fn bullet_type_set_field(slot: *mut BulletTypeClass, field: i32, value: i64)
             1 => (*slot).ROT = value as u8,
             2 => (*slot).Arming = value as i32,
             3 => (*slot).Range = value as i32,
-            4 => (*slot).IsHigh = v,
-            5 => (*slot).IsArcing = v,
-            6 => (*slot).IsHoming = v,
-            7 => (*slot).IsDropping = v,
-            8 => (*slot).IsInvisible = v,
-            9 => (*slot).IsProximityArmed = v,
-            10 => (*slot).IsFlameEquipped = v,
-            11 => (*slot).IsFueled = v,
-            12 => (*slot).IsFaceless = v,
-            13 => (*slot).IsInaccurate = v,
-            14 => (*slot).IsTranslucent = v,
-            15 => (*slot).IsAntiAircraft = v,
+            4 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !1_u32) | ((v & 1) << 0),
+            5 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !2_u32) | ((v & 1) << 1),
+            6 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !4_u32) | ((v & 1) << 2),
+            7 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !8_u32) | ((v & 1) << 3),
+            8 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !16_u32) | ((v & 1) << 4),
+            9 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !32_u32) | ((v & 1) << 5),
+            10 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !64_u32) | ((v & 1) << 6),
+            11 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !128_u32) | ((v & 1) << 7),
+            12 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !256_u32) | ((v & 1) << 8),
+            13 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !512_u32) | ((v & 1) << 9),
+            14 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !1024_u32) | ((v & 1) << 10),
+            15 => (*slot).BulletTypeFlags = ((*slot).BulletTypeFlags & !2048_u32) | ((v & 1) << 11),
             16 => (*slot).MaxSpeed = value as MPHType,
             17 => (*slot).Warhead = value as WarheadType,
             18 => (*slot).Explosion = value as AnimType,
@@ -437,18 +437,18 @@ pub fn bullet_type_get_field(slot: *const BulletTypeClass, field: i32) -> i64 {
             1 => (*slot).ROT as i64,
             2 => (*slot).Arming as i64,
             3 => (*slot).Range as i64,
-            4 => (*slot).IsHigh as i64,
-            5 => (*slot).IsArcing as i64,
-            6 => (*slot).IsHoming as i64,
-            7 => (*slot).IsDropping as i64,
-            8 => (*slot).IsInvisible as i64,
-            9 => (*slot).IsProximityArmed as i64,
-            10 => (*slot).IsFlameEquipped as i64,
-            11 => (*slot).IsFueled as i64,
-            12 => (*slot).IsFaceless as i64,
-            13 => (*slot).IsInaccurate as i64,
-            14 => (*slot).IsTranslucent as i64,
-            15 => (*slot).IsAntiAircraft as i64,
+            4 => (((*slot).BulletTypeFlags >> 0) & 1) as i64,
+            5 => (((*slot).BulletTypeFlags >> 1) & 1) as i64,
+            6 => (((*slot).BulletTypeFlags >> 2) & 1) as i64,
+            7 => (((*slot).BulletTypeFlags >> 3) & 1) as i64,
+            8 => (((*slot).BulletTypeFlags >> 4) & 1) as i64,
+            9 => (((*slot).BulletTypeFlags >> 5) & 1) as i64,
+            10 => (((*slot).BulletTypeFlags >> 6) & 1) as i64,
+            11 => (((*slot).BulletTypeFlags >> 7) & 1) as i64,
+            12 => (((*slot).BulletTypeFlags >> 8) & 1) as i64,
+            13 => (((*slot).BulletTypeFlags >> 9) & 1) as i64,
+            14 => (((*slot).BulletTypeFlags >> 10) & 1) as i64,
+            15 => (((*slot).BulletTypeFlags >> 11) & 1) as i64,
             16 => (*slot).MaxSpeed as i64,
             17 => (*slot).Warhead as i64,
             18 => (*slot).Explosion as i64,
@@ -677,19 +677,23 @@ impl Bullet {
         unsafe { FacingClass::construct_1(&raw mut (*self.ptr).PrimaryFacing, dir) }
     }
     pub fn is_inaccurate(&self) -> bool {
-        unsafe { (*self.ptr).IsInaccurate != 0 }
+        unsafe { (((*self.ptr).BulletFlags >> 0) & 1) != 0 }
     }
     pub fn is_to_animate(&self) -> bool {
-        unsafe { (*self.ptr).IsToAnimate != 0 }
+        unsafe { (((*self.ptr).BulletFlags >> 1) & 1) != 0 }
     }
     pub fn is_locked(&self) -> bool {
-        unsafe { (*self.ptr).IsLocked != 0 }
+        unsafe { (((*self.ptr).BulletLockedFlags >> 0) & 1) != 0 }
     }
     pub fn set_is_inaccurate(&mut self, v: bool) {
-        unsafe { (*self.ptr).IsInaccurate = v as u32 }
+        unsafe {
+            (*self.ptr).BulletFlags = ((*self.ptr).BulletFlags & !1_u32) | (((v as u32) & 1) << 0)
+        }
     }
     pub fn set_is_to_animate(&mut self, v: bool) {
-        unsafe { (*self.ptr).IsToAnimate = v as u32 }
+        unsafe {
+            (*self.ptr).BulletFlags = ((*self.ptr).BulletFlags & !2_u32) | (((v as u32) & 1) << 1)
+        }
     }
     pub fn is_down(&self) -> bool {
         unsafe { (*self.ptr).IsDown != 0 }
@@ -925,23 +929,23 @@ pub unsafe extern "C" fn cnc_bullet_td_set_primary_facing(f: *mut BulletClass, d
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_td_is_inaccurate(f: *const BulletClass) -> i32 {
-    unsafe { (((*f).IsInaccurate) != 0) as i32 }
+    unsafe { ((((*f).BulletFlags >> 0) & 1) != 0) as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_td_set_is_inaccurate(f: *mut BulletClass, v: i32) {
-    unsafe { (*f).IsInaccurate = (v != 0) as u32 }
+    unsafe { (*f).BulletFlags = ((*f).BulletFlags & !1_u32) | (((v != 0) as u32) << 0) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_td_is_to_animate(f: *const BulletClass) -> i32 {
-    unsafe { (((*f).IsToAnimate) != 0) as i32 }
+    unsafe { ((((*f).BulletFlags >> 1) & 1) != 0) as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_td_set_is_to_animate(f: *mut BulletClass, v: i32) {
-    unsafe { (*f).IsToAnimate = (v != 0) as u32 }
+    unsafe { (*f).BulletFlags = ((*f).BulletFlags & !2_u32) | (((v != 0) as u32) << 1) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_td_is_locked(f: *const BulletClass) -> i32 {
-    unsafe { (((*f).IsLocked) != 0) as i32 }
+    unsafe { ((((*f).BulletLockedFlags >> 0) & 1) != 0) as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_td_is_down(f: *const BulletClass) -> i32 {

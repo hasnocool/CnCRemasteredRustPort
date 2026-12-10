@@ -46,7 +46,7 @@ MMRESULT timeEndPeriod(UINT uPeriod)
 	return(0);
 }
 
-MMRESULT timeSetEvent(UINT uDelay, UINT uResolution, void (__stdcall *lpFunction)(UINT, UINT, DWORD, DWORD, DWORD), DWORD dwUser, UINT fuEvent)
+MMRESULT timeSetEvent(UINT uDelay, UINT uResolution, void (__stdcall *lpFunction)(UINT, UINT, uint32_t, uint32_t, uint32_t), uint32_t dwUser, UINT fuEvent)
 {
 	(void)uDelay;
 	(void)uResolution;

@@ -2680,10 +2680,7 @@ pub struct AnimClass {
     pub SortTarget: u16,
     pub OwnerHouse: HousesType,
     pub Loops: c_char,
-    pub IsToDelete: u32,
-    pub IsBrandNew: u32,
-    pub IsAlternate: u32,
-    pub IsInvisible: u32,
+    pub AnimFlags: u32,
     pub VisibleFlags: u32,
     pub Stage: StageClass,
     pub Class: *const AnimTypeClass,
@@ -2708,10 +2705,7 @@ pub unsafe fn construct_1(
         (&raw mut (*this).SortTarget).write(0_u16);
         (&raw mut (*this).OwnerHouse).write((0 as c_char));
         (&raw mut (*this).Loops).write((0 as c_char));
-        (&raw mut (*this).IsToDelete).write(0_u32);
-        (&raw mut (*this).IsBrandNew).write(0_u32);
-        (&raw mut (*this).IsAlternate).write(0_u32);
-        (&raw mut (*this).IsInvisible).write(0_u32);
+        (&raw mut (*this).AnimFlags).write(0_u32);
         (&raw mut (*this).VisibleFlags).write(0_u32);
         (&raw mut (*this).Class)
             .write((unsafe { AnimTypeClass::As_Reference(animnum) }).cast_const());
@@ -2784,10 +2778,10 @@ pub unsafe fn construct_1(
         } else {
             (*this).Loops = (*(*this).Class).Loops;
         }
-        (*this).IsToDelete = (false as u32);
-        (*this).IsBrandNew = (true as u32);
-        (*this).IsAlternate = (alt as u32);
-        (*this).IsInvisible = (false as u32);
+        ((*this)).AnimFlags = (((*this)).AnimFlags & !1_u32) | (((((false as u32)) as u32) & 1) << 0);
+        ((*this)).AnimFlags = (((*this)).AnimFlags & !2_u32) | (((((true as u32)) as u32) & 1) << 1);
+        ((*this)).AnimFlags = (((*this)).AnimFlags & !4_u32) | (((((alt as u32)) as u32) & 1) << 2);
+        ((*this)).AnimFlags = (((*this)).AnimFlags & !8_u32) | (((((false as u32)) as u32) & 1) << 3);
         if !((*this).Delay != 0) {
             (unsafe { AnimClass::Start(this) });
         }
@@ -2815,10 +2809,10 @@ pub unsafe fn to_AnimType(this: *const Self) -> AnimType {
         return (*(*this).Class).Type;
     }
 pub unsafe fn Make_Invisible(this: *mut Self) {
-        (*this).IsInvisible = (true as u32);
+        ((*this)).AnimFlags = (((*this)).AnimFlags & !8_u32) | (((((true as u32)) as u32) & 1) << 3);
     }
 pub unsafe fn Make_Visible(this: *mut Self) {
-        (*this).IsInvisible = (false as u32);
+        ((*this)).AnimFlags = (((*this)).AnimFlags & !8_u32) | (((((false as u32)) as u32) & 1) << 3);
     }
 pub unsafe fn Kill_At(this: *mut Self, mut kill_time: u64) {
         (*this).KillTime = kill_time;
@@ -2892,7 +2886,7 @@ pub unsafe fn Render(&mut self, forced: bool) -> bool {
         return (unsafe { ObjectClass::Render((self as *mut AnimClass) as *mut ObjectClass, forced) });
     }
 pub unsafe fn Draw_It(&mut self, mut x: i32, mut y: i32, window: WindowNumberType) {
-        let render_legacy: bool = (!(self.IsInvisible != 0))
+        let render_legacy: bool = (!(((self.AnimFlags >> 3) & 1) != 0))
             && ((((*self.Class).VirtualAnim as i32) == (AnimType_ANIM_NONE as i32))
                 || ((window as i32) != (WindowNumberType_WINDOW_VIRTUAL as i32)));
         let render_virtual: bool = (!((self.VirtualAnim).is_null()))
@@ -2954,7 +2948,7 @@ pub unsafe fn Draw_It(&mut self, mut x: i32, mut y: i32, window: WindowNumberTyp
                     transtable =
                         (*Map_70_get_mut()).TranslucentTable;
                 }
-                if (self.IsAlternate != 0) {
+                if (((self.AnimFlags >> 2) & 1) != 0) {
                     flags = ((flags) | (256));
                     if ((self.OwnerHouse as i32) != (HousesType_HOUSE_NONE as i32)) {
                         remap = (unsafe {
@@ -3210,22 +3204,22 @@ pub unsafe fn AI(&mut self) {
                 )
             })
         {
-            self.IsToDelete = (true as u32);
+            (self).AnimFlags = ((self).AnimFlags & !1_u32) | (((((true as u32)) as u32) & 1) << 0);
         }
         if ((self.KillTime) > (0_u64)) {
             let mut ft: FILETIME = <FILETIME>::default();
             (unsafe { GetSystemTimeAsFileTime_119((&mut ft as *mut FILETIME)) });
             let now: u64 = (ft.dwLowDateTime).wrapping_add(((ft.dwHighDateTime) << (32_u64)));
             if ((now) >= (self.KillTime)) {
-                self.IsToDelete = (true as u32);
+                (self).AnimFlags = ((self).AnimFlags & !1_u32) | (((((true as u32)) as u32) & 1) << 0);
             }
         }
-        if (self.IsToDelete != 0) {
+        if (((self.AnimFlags >> 0) & 1) != 0) {
             (unsafe { AbstractClass::Delete_This(((self as *mut AnimClass) as *mut AbstractClass)) });
             return;
         }
-        if (self.IsBrandNew != 0) {
-            self.IsBrandNew = (false as u32);
+        if (((self.AnimFlags >> 1) & 1) != 0) {
+            (self).AnimFlags = ((self).AnimFlags & !2_u32) | (((((false as u32)) as u32) & 1) << 1);
             return;
         }
         if (((*self.Class).Stages) == (-1_i32)) {
@@ -3959,8 +3953,8 @@ pub unsafe fn Detach(&mut self, target: u16, all: bool) {
                     == (target as i32))
             {
                 self.VirtualAnim = std::ptr::null_mut();
-                if (self.IsInvisible != 0) {
-                    self.IsToDelete = (true as u32);
+                if (((self.AnimFlags >> 3) & 1) != 0) {
+                    (self).AnimFlags = ((self).AnimFlags & !1_u32) | (((((true as u32)) as u32) & 1) << 0);
                 }
             }
             if (!(self.Object).is_null())
@@ -3977,7 +3971,7 @@ pub unsafe fn Detach(&mut self, target: u16, all: bool) {
                     )
                 });
                 self.Object = std::ptr::null_mut();
-                self.IsToDelete = (true as u32);
+                (self).AnimFlags = ((self).AnimFlags & !1_u32) | (((((true as u32)) as u32) & 1) << 0);
             }
         }
     }
@@ -7249,10 +7243,7 @@ impl AnimClass {
         (&raw mut (*this).SortTarget).write(0_u16);
         (&raw mut (*this).OwnerHouse).write(HousesType_HOUSE_NONE);
         (&raw mut (*this).Loops).write(0);
-        (&raw mut (*this).IsToDelete).write(0_u32);
-        (&raw mut (*this).IsBrandNew).write(0_u32);
-        (&raw mut (*this).IsAlternate).write(0_u32);
-        (&raw mut (*this).IsInvisible).write(0_u32);
+        (&raw mut (*this).AnimFlags).write(0_u32);
         (&raw mut (*this).VisibleFlags).write(0_u32);
         (&raw mut (*this).Class).write(std::ptr::null());
         (&raw mut (*this).Delay).write(0_u8);

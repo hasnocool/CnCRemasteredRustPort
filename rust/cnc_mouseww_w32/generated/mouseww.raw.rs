@@ -198,8 +198,8 @@ pub unsafe fn timeEndPeriod_16(mut uPeriod: u32) -> u32 {
 pub unsafe fn timeSetEvent_17(
     mut uDelay: u32,
     mut uResolution: u32,
-    mut lpFunction: Option<unsafe fn(u32, u32, u64, u64, u64)>,
-    mut dwUser: u64,
+    mut lpFunction: Option<unsafe fn(u32, u32, u32, u32, u32)>,
+    mut dwUser: u32,
     mut fuEvent: u32,
 ) -> u32 {
     return ((42) as u32);
@@ -593,9 +593,9 @@ impl WWMouseClass {
 pub unsafe fn Process_Mouse_32(
     mut event_id: u32,
     mut res1: u32,
-    mut user: u64,
-    mut res2: u64,
-    mut res3: u64,
+    mut user: u32,
+    mut res2: u32,
+    mut res3: u32,
 ) {
     if (!(*std::cell::LazyCell::force_mut(&mut *&raw mut _Mouse_29)).is_null())
         && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut in_mouse_callback_33)) != 0))

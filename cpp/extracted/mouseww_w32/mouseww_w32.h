@@ -9,6 +9,7 @@
 #ifndef MOUSEWW_W32_H
 #define MOUSEWW_W32_H
 #include <windows.h>
+#include <stdint.h>
 #include <mmsystem.h>
 typedef void VOID;
 #ifndef TRUE
@@ -123,7 +124,7 @@ int Get_Mouse_State(void);
 void *Set_Mouse_Cursor(int hotx, int hoty, void *cursor);
 int Get_Mouse_X(void);
 int Get_Mouse_Y(void);
-void CALLBACK Process_Mouse(UINT event_id, UINT res1, DWORD user, DWORD res2, DWORD res3);
+void CALLBACK Process_Mouse(UINT event_id, UINT res1, uint32_t user, uint32_t res2, uint32_t res3);
 
 void CNC_MOUSEWW_W32_Reset(void);
 void CNC_MOUSEWW_W32_SetCursorPos(long x, long y);

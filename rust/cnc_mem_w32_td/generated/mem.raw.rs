@@ -21,24 +21,24 @@ pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
 )]
 #[memberwise(copy_assign)]
 pub struct TimerClass {
-    Started: i64,
-    Accumulated: i64,
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
 }
 impl TimerClass {
     pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Accumulated = 0_i64;
-        (*this).Started = 0_i64;
+        (*this).Accumulated = 0;
+        (*this).Started = 0;
         (*this).TickType = timer;
         if (on != 0) {
             (unsafe { TimerClass::Start(this) });
         }
     }
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { TimerClass::Set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { TimerClass::Set(this, 0, start) });
     }
 }
 impl DestructibleUnsafe for TimerClass {
@@ -53,48 +53,47 @@ impl DefaultConstructibleUnsafe for TimerClass {
 }
 pub unsafe fn Add_Long_To_Pointer_1(
     mut ptr: *const ::libc::c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut ::libc::c_void {
     return (((ptr as *const libc::c_char).offset((size) as isize)) as *mut ::libc::c_void);
 }
-pub static mut StubTick_2: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 16000_i64 });
+pub static mut StubTick_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 16000 });
 impl TimerClass {}
 impl TimerClass {
-    unsafe fn Get_Ticks(this: *mut Self) -> i64 {
-        let mut value: i64 = (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2)) += 16_i64;
+    unsafe fn Get_Ticks(this: *mut Self) -> i32 {
+        let mut value: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2)) += 16;
         return (value);
     }
 }
 impl TimerClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { TimerClass::Get_Ticks(this) });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { TimerClass::Get_Ticks(this) });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
         return ((*this).Accumulated);
     }
 }
 impl TimerClass {
-    pub unsafe fn Stop(this: *mut Self) -> i64 {
-        let mut time: i64 = (unsafe { TimerClass::Time(this) });
-        (*this).Started = 0_i64;
+    pub unsafe fn Stop(this: *mut Self) -> i32 {
+        let mut time: i32 = (unsafe { TimerClass::Time(this) });
+        (*this).Started = 0;
         return (time);
     }
 }
 impl TimerClass {
-    pub unsafe fn Start(this: *mut Self) -> i64 {
+    pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1_i64));
+            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1));
         }
         return (unsafe { TimerClass::Time(this) });
     }
 }
 impl TimerClass {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
-        (*this).Started = 0_i64;
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
+        (*this).Started = 0;
         (*this).Accumulated = value;
         if (start != 0) {
             return (unsafe { TimerClass::Start(this) });
@@ -118,32 +117,33 @@ pub static mut TickCount_0: std::cell::LazyCell<TimerClass> = std::cell::LazyCel
 pub unsafe fn Mem_Copy_3(
     mut source: *const ::libc::c_void,
     mut dest: *mut ::libc::c_void,
-    mut bytes_to_copy: u64,
+    mut bytes_to_copy: u32,
 ) {
     {
-        if (bytes_to_copy as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(source, dest, (bytes_to_copy as usize))
+        let mut __tmp_0 = { (bytes_to_copy as usize) };
+        if __tmp_0 != 0 {
+            ::std::ptr::copy_nonoverlapping(source, dest, __tmp_0)
         }
         dest
     };
 }
 pub unsafe fn CNC_MEM_W32_TD_Reset_4() {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2)) = 16000_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2)) = 16000;
     (unsafe {
         TimerClass::Set(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_0)),
-            0_i64,
+            0,
             1,
         )
     });
 }
-pub unsafe fn CNC_MEM_W32_TD_SetTick_5(mut value: i64) {
+pub unsafe fn CNC_MEM_W32_TD_SetTick_5(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2)) = value;
 }
-pub unsafe fn CNC_MEM_W32_TD_Tick_6() -> i64 {
+pub unsafe fn CNC_MEM_W32_TD_Tick_6() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTick_2));
 }
-pub unsafe fn MAX_7(mut a: i64, mut b: i64) -> i64 {
+pub unsafe fn MAX_7(mut a: i32, mut b: i32) -> i32 {
     return if ((b) > (a)) { b } else { a };
 }
 #[repr(C)]
@@ -160,9 +160,9 @@ pub unsafe fn MAX_7(mut a: i64, mut b: i64) -> i64 {
 pub struct MemChain {
     pub Next: *mut MemChain,
     pub Prev: *mut MemChain,
-    pub ID: u64,
+    pub ID: u32,
     pub Time: u16,
-    pub Size: u64,
+    pub Size: u32,
 }
 #[repr(C)]
 #[derive(
@@ -178,20 +178,20 @@ pub struct MemChain {
 pub struct MemPool {
     pub FreeChain: *mut MemChain,
     pub UsedChain: *mut MemChain,
-    pub FreeMem: u64,
-    pub TotalMem: u64,
-    pub pad2: i64,
+    pub FreeMem: u32,
+    pub TotalMem: u32,
+    pub pad2: i32,
 }
-pub unsafe fn Mem_Init_8(mut buffer: *mut ::libc::c_void, mut size: i64) -> i32 {
+pub unsafe fn Mem_Init_8(mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
     let mut mem: *mut MemChain = std::ptr::null_mut();
     let mut pool: *mut MemPool = std::ptr::null_mut();
-    size = ((size) & (4294967280_i64));
+    size = (((size as i64) & (4294967280_i64)) as i32);
     if (!(!(buffer).is_null())) || (!(size != 0)) {
         return (0);
     }
     pool = (buffer as *mut MemPool);
     (*pool).FreeMem = ((((size as usize).wrapping_sub((::std::mem::size_of::<MemPool>() as usize)))
-        >> (4)) as u64);
+        >> (4)) as u32);
     (*pool).UsedChain = std::ptr::null_mut();
     (*pool).TotalMem = (*pool).FreeMem;
     mem = {
@@ -201,14 +201,14 @@ pub unsafe fn Mem_Init_8(mut buffer: *mut ::libc::c_void, mut size: i64) -> i32 
     (*mem).Next = std::ptr::null_mut();
     (*mem).Prev = std::ptr::null_mut();
     (*mem).Size = (*pool).FreeMem;
-    (*mem).ID = (-1_i32 as u64);
+    (*mem).ID = (-1_i32 as u32);
     (*mem).Time = 0_u16;
     return (1);
 }
 pub unsafe fn Mem_Alloc_9(
     mut poolptr: *mut ::libc::c_void,
-    mut lsize: i64,
-    mut id: u64,
+    mut lsize: i32,
+    mut id: u32,
 ) -> *mut ::libc::c_void {
     let mut pool: *mut MemPool = std::ptr::null_mut();
     let mut node: *mut MemChain = std::ptr::null_mut();
@@ -219,16 +219,16 @@ pub unsafe fn Mem_Alloc_9(
         return std::ptr::null_mut();
     }
     pool = (poolptr as *mut MemPool);
-    lsize = ((lsize as usize).wrapping_add((::std::mem::size_of::<MemChain>() as usize))) as i64;
-    lsize = (((lsize) + (15_i64)) & (4294967280_i64));
+    lsize = ((lsize as usize).wrapping_add((::std::mem::size_of::<MemChain>() as usize))) as i32;
+    lsize = ((((lsize as i64) + (15_i64)) & (4294967280_i64)) as i32);
     size = (((lsize) >> (4)) as u32);
-    if (((*pool).TotalMem) < (size as u64)) {
+    if (((*pool).TotalMem) < (size)) {
         return std::ptr::null_mut();
     }
     node = (*pool).FreeChain;
     found = 0;
     'loop_: while (!(found != 0)) && (!(node).is_null()) {
-        if (((*node).Size) >= (size as u64)) {
+        if (((*node).Size) >= (size)) {
             found = 1;
             break;
         }
@@ -237,10 +237,10 @@ pub unsafe fn Mem_Alloc_9(
     if !(found != 0) {
         return std::ptr::null_mut();
     }
-    remainder = ((((*node).Size).wrapping_sub((size as u64))) as u32);
+    remainder = ((*node).Size).wrapping_sub(size);
     if ((remainder) <= (2_u32)) {
         remainder = 0_u32;
-        size = ((*node).Size as u32);
+        size = (*node).Size;
     }
     (unsafe { MemNode_Unlink_10(pool, 1, node) });
     if (remainder != 0) {
@@ -249,16 +249,16 @@ pub unsafe fn Mem_Alloc_9(
                 pool,
                 1,
                 ((unsafe {
-                    Add_Long_To_Pointer_1((node as *const ::libc::c_void), ((size as i64) << (4)))
+                    Add_Long_To_Pointer_1((node as *const ::libc::c_void), ((size as i32) << (4)))
                 }) as *mut MemChain),
                 remainder,
-                (-1_i32 as u64),
+                (-1_i32 as u32),
                 0,
             )
         });
     }
     (unsafe { MemNode_Insert_11(pool, 0, node, size, id, 0) });
-    (*pool).FreeMem = ((*pool).FreeMem).wrapping_sub((size as u64));
+    (*pool).FreeMem = ((*pool).FreeMem).wrapping_sub(size);
     return ((node.offset((1) as isize)) as *mut ::libc::c_void);
 }
 pub unsafe fn Mem_Free_12(
@@ -274,10 +274,10 @@ pub unsafe fn Mem_Free_12(
     pool = (poolptr as *mut MemPool);
     node = (buffer as *mut MemChain);
     node.postfix_dec();
-    size = ((*node).Size as u32);
+    size = (*node).Size;
     (unsafe { MemNode_Unlink_10(pool, 0, node) });
-    (unsafe { MemNode_Insert_11(pool, 1, node, size, (-1_i32 as u64), 1) });
-    (*pool).FreeMem = ((*pool).FreeMem).wrapping_add((size as u64));
+    (unsafe { MemNode_Insert_11(pool, 1, node, size, (-1_i32 as u32), 1) });
+    (*pool).FreeMem = ((*pool).FreeMem).wrapping_add(size);
     return (1);
 }
 pub unsafe fn Mem_Reference_13(mut node: *mut ::libc::c_void) {
@@ -308,7 +308,7 @@ pub unsafe fn Mem_In_Use_15(mut node: *mut ::libc::c_void) {
     nodeptr = (node as *mut MemChain).offset(-((1) as isize));
     (*nodeptr).Time = 0_u16;
 }
-pub unsafe fn Mem_Find_16(mut poolptr: *mut ::libc::c_void, mut id: u64) -> *mut ::libc::c_void {
+pub unsafe fn Mem_Find_16(mut poolptr: *mut ::libc::c_void, mut id: u32) -> *mut ::libc::c_void {
     let mut pool: *mut MemPool = std::ptr::null_mut();
     let mut node: *mut MemChain = std::ptr::null_mut();
     if !(!(poolptr).is_null()) {
@@ -327,10 +327,10 @@ pub unsafe fn Mem_Find_16(mut poolptr: *mut ::libc::c_void, mut id: u64) -> *mut
     }
     return std::ptr::null_mut();
 }
-pub unsafe fn Mem_Get_ID_17(mut node: *mut ::libc::c_void) -> u64 {
+pub unsafe fn Mem_Get_ID_17(mut node: *mut ::libc::c_void) -> u32 {
     let mut nodeptr: *mut MemChain = std::ptr::null_mut();
     if !(!(node).is_null()) {
-        return ((0_i64) as u64);
+        return ((0) as u32);
     }
     nodeptr = (node as *mut MemChain).offset(-((1) as isize));
     return ((*nodeptr).ID);
@@ -376,59 +376,59 @@ pub unsafe fn Mem_Free_Oldest_19(mut poolptr: *mut ::libc::c_void) -> *mut ::lib
     }
     return std::ptr::null_mut();
 }
-pub unsafe fn Mem_Pool_Size_20(mut poolptr: *mut ::libc::c_void) -> i64 {
+pub unsafe fn Mem_Pool_Size_20(mut poolptr: *mut ::libc::c_void) -> i32 {
     let mut pool: *mut MemPool = std::ptr::null_mut();
-    let mut memtotal: i64 = 0_i64;
+    let mut memtotal: i32 = 0_i32;
     if !(!(poolptr).is_null()) {
-        return (Default::default());
+        return ((Default::default()) as i32);
     }
     pool = (poolptr as *mut MemPool);
-    memtotal = (((*pool).TotalMem as i64) << (4));
+    memtotal = (((*pool).TotalMem as i32) << (4));
     memtotal =
-        ((memtotal as usize).wrapping_sub((::std::mem::size_of::<MemChain>() as usize))) as i64;
-    memtotal = (unsafe { MAX_7(memtotal, 0_i64) });
+        ((memtotal as usize).wrapping_sub((::std::mem::size_of::<MemChain>() as usize))) as i32;
+    memtotal = (unsafe { MAX_7(memtotal, (0 as i32)) });
     return (memtotal);
 }
-pub unsafe fn Mem_Avail_21(mut poolptr: *mut ::libc::c_void) -> i64 {
+pub unsafe fn Mem_Avail_21(mut poolptr: *mut ::libc::c_void) -> i32 {
     let mut pool: *mut MemPool = std::ptr::null_mut();
-    let mut memtotal: i64 = 0_i64;
+    let mut memtotal: i32 = 0_i32;
     if !(!(poolptr).is_null()) {
-        return (Default::default());
+        return ((Default::default()) as i32);
     }
     pool = (poolptr as *mut MemPool);
-    memtotal = (((*pool).FreeMem as i64) << (4));
+    memtotal = (((*pool).FreeMem as i32) << (4));
     memtotal =
-        ((memtotal as usize).wrapping_sub((::std::mem::size_of::<MemChain>() as usize))) as i64;
-    memtotal = (unsafe { MAX_7(memtotal, 0_i64) });
+        ((memtotal as usize).wrapping_sub((::std::mem::size_of::<MemChain>() as usize))) as i32;
+    memtotal = (unsafe { MAX_7(memtotal, (0 as i32)) });
     return (memtotal);
 }
-pub unsafe fn Mem_Largest_Avail_22(mut poolptr: *mut ::libc::c_void) -> i64 {
+pub unsafe fn Mem_Largest_Avail_22(mut poolptr: *mut ::libc::c_void) -> i32 {
     let mut node: *mut MemChain = std::ptr::null_mut();
     let mut size: u32 = 0_u32;
-    let mut truesize: i64 = 0_i64;
+    let mut truesize: i32 = 0_i32;
     if !(!(poolptr).is_null()) {
-        return (Default::default());
+        return ((Default::default()) as i32);
     }
     node = (*(poolptr as *mut MemPool)).FreeChain;
     size = 0_u32;
     'loop_: while !(node).is_null() {
-        if (((*node).Size) >= (size as u64)) {
-            size = ((*node).Size as u32);
+        if (((*node).Size) >= (size)) {
+            size = (*node).Size;
         }
         node = (*node).Next;
     }
-    truesize = ((size as i64) << (4));
+    truesize = ((size as i32) << (4));
     truesize =
-        ((truesize as usize).wrapping_sub((::std::mem::size_of::<MemChain>() as usize))) as i64;
-    truesize = (unsafe { MAX_7(truesize, 0_i64) });
+        ((truesize as usize).wrapping_sub((::std::mem::size_of::<MemChain>() as usize))) as i32;
+    truesize = (unsafe { MAX_7(truesize, 0) });
     return (truesize);
 }
 pub unsafe fn Mem_Cleanup_23(mut poolptr: *mut ::libc::c_void) {
     let mut pool: *mut MemPool = std::ptr::null_mut();
     let mut free: *mut MemChain = std::ptr::null_mut();
     let mut cur: *mut MemChain = std::ptr::null_mut();
-    let mut size: u64 = 0_u64;
-    let mut freesize: u64 = 0_u64;
+    let mut size: u32 = 0_u32;
+    let mut freesize: u32 = 0_u32;
     if !(!(poolptr).is_null()) {
         return;
     }
@@ -451,20 +451,20 @@ pub unsafe fn Mem_Cleanup_23(mut poolptr: *mut ::libc::c_void) {
         }
         if (((*cur).Time as i32) == (1)) {
             size = (((((cur as *mut libc::c_char) as usize - (free as *mut libc::c_char) as usize)
-                / ::std::mem::size_of::<libc::c_char>()) as i64) as u64);
+                / ::std::mem::size_of::<libc::c_char>()) as i64) as u32);
             size >>= 4;
             freesize = (freesize).wrapping_sub(size);
-            (unsafe { MemNode_Insert_11(pool, 1, free, (size as u32), (-1_i32 as u64), 0) });
+            (unsafe { MemNode_Insert_11(pool, 1, free, (size as u32), (-1_i32 as u32), 0) });
             free = ((unsafe {
                 let _ptr: *const ::libc::c_void = (cur as *const ::libc::c_void);
-                let _size: i64 = ((((*cur).Size) << (4)) as i64);
+                let _size: i32 = ((((*cur).Size) << (4)) as i32);
                 Add_Long_To_Pointer_1(_ptr, _size)
             }) as *mut MemChain);
             cur = (*cur).Next;
             'loop_: while ((free) == (cur)) {
                 free = ((unsafe {
                     let _ptr: *const ::libc::c_void = (cur as *const ::libc::c_void);
-                    let _size: i64 = ((((*cur).Size) << (4)) as i64);
+                    let _size: i32 = ((((*cur).Size) << (4)) as i32);
                     Add_Long_To_Pointer_1(_ptr, _size)
                 }) as *mut MemChain);
                 cur = (*cur).Next;
@@ -491,11 +491,11 @@ pub unsafe fn Mem_Cleanup_23(mut poolptr: *mut ::libc::c_void) {
                 (*pool).UsedChain = cur;
             }
             free =
-                ((unsafe { Add_Long_To_Pointer_1((cur as *const ::libc::c_void), (size as i64)) })
+                ((unsafe { Add_Long_To_Pointer_1((cur as *const ::libc::c_void), (size as i32)) })
                     as *mut MemChain);
         }
     }
-    (unsafe { MemNode_Insert_11(pool, 1, free, (freesize as u32), (-1_i32 as u64), 0) });
+    (unsafe { MemNode_Insert_11(pool, 1, free, freesize, (-1_i32 as u32), 0) });
 }
 pub unsafe fn MemNode_Unlink_10(
     mut pool: *mut MemPool,
@@ -528,7 +528,7 @@ pub unsafe fn MemNode_Insert_11(
     mut freechain: i32,
     mut node: *mut MemChain,
     mut size: u32,
-    mut id: u64,
+    mut id: u32,
     mut merge: i32,
 ) {
     let mut chain: *mut *mut MemChain = std::ptr::null_mut();
@@ -546,7 +546,7 @@ pub unsafe fn MemNode_Insert_11(
     if !(!(*chain).is_null()) {
         (*node).Next = std::ptr::null_mut();
         (*node).Prev = std::ptr::null_mut();
-        (*node).Size = (size as u64);
+        (*node).Size = size;
         (*node).Time = (((unsafe {
             TimerClass::Time(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_0)))
         }) >> (4)) as u16);
@@ -562,18 +562,18 @@ pub unsafe fn MemNode_Insert_11(
     }
     if (merge != 0) {
         if !(prev).is_null() {
-            if (((prev as *mut libc::c_char).offset((((*prev).Size as i64) << (4)) as isize))
+            if (((prev as *mut libc::c_char).offset((((*prev).Size as i32) << (4)) as isize))
                 == (node as *mut libc::c_char))
             {
-                (*prev).Size = ((*prev).Size).wrapping_add((size as u64));
-                size = ((*prev).Size as u32);
+                (*prev).Size = ((*prev).Size).wrapping_add(size);
+                size = (*prev).Size;
                 node = prev;
                 prev = (*prev).Prev;
                 doit = 0;
             }
         }
         if !(next).is_null() {
-            if (((node as *mut libc::c_char).offset(((size as i64) << (4)) as isize))
+            if (((node as *mut libc::c_char).offset(((size as i32) << (4)) as isize))
                 == (next as *mut libc::c_char))
             {
                 if !(doit != 0) {
@@ -581,7 +581,7 @@ pub unsafe fn MemNode_Insert_11(
                     (*node).Next = (*next).Next;
                     next = (*next).Next;
                 } else {
-                    size = ((size as u64).wrapping_add((*next).Size)) as u32;
+                    size = (size).wrapping_add((*next).Size);
                     next = (*next).Next;
                 }
             }
@@ -598,7 +598,7 @@ pub unsafe fn MemNode_Insert_11(
     if (doit != 0) {
         (*node).Prev = prev;
         (*node).Next = next;
-        (*node).Size = (size as u64);
+        (*node).Size = size;
         (*node).Time = (((unsafe {
             TimerClass::Time(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_0)))
         }) >> (4)) as u16);

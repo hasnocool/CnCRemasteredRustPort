@@ -92,9 +92,8 @@ impl Vortex {
             std::mem::zeroed::<ChronalVortexClass>()
         }));
         unsafe {
-            // Shipped ctor body (cpp2rust drops it): Active=0,
+            // Shipped ctor body (cpp2rust drops it): flags=0,
             // Theater=THEATER_NONE, Speed=Range=10, Damage=200,
-            // RenderBuffer=NULL.
             (*raw).Theater = TheaterType_THEATER_NONE;
             (*raw).Speed = 10;
             (*raw).Range = 10;
@@ -234,10 +233,10 @@ pub fn snapshot_values(v: *const ChronalVortexClass) -> [i64; SNAPSHOT_LEN] {
             out[2] = this.AnimateFrame as i64;
             out[3] = this.Animate as i64;
             out[4] = this.State as i64;
-            out[5] = this.Active as i64;
-            out[6] = this.StartShutdown as i64;
-            out[7] = this.StartHiding as i64;
-            out[8] = this.Hidden as i64;
+            out[5] = ((this.VortexFlags >> 0) & 1) as i64;
+            out[6] = ((this.VortexFlags >> 1) & 1) as i64;
+            out[7] = ((this.VortexFlags >> 2) & 1) as i64;
+            out[8] = ((this.VortexFlags >> 3) & 1) as i64;
             out[9] = this.Theater as i64;
             out[10] = this.LastAttackFrame as i64;
             out[11] = this.ZapFrame as i64;
@@ -462,10 +461,10 @@ pub unsafe extern "C" fn cnc_vortex_set_field(ptr: *mut c_void, field: i32, valu
         2 => (*v).AnimateFrame = value as i32,
         3 => (*v).Animate = value as i32,
         4 => (*v).State = value as ChronalVortexClass_AnimStateType,
-        5 => (*v).Active = value as i32,
-        6 => (*v).StartShutdown = value as i32,
-        7 => (*v).StartHiding = value as i32,
-        8 => (*v).Hidden = value as i32,
+        5 => (*v).VortexFlags = ((*v).VortexFlags & !1_i32) | (((value as i32) & 1) << 0),
+        6 => (*v).VortexFlags = ((*v).VortexFlags & !2_i32) | (((value as i32) & 1) << 1),
+        7 => (*v).VortexFlags = ((*v).VortexFlags & !4_i32) | (((value as i32) & 1) << 2),
+        8 => (*v).VortexFlags = ((*v).VortexFlags & !8_i32) | (((value as i32) & 1) << 3),
         9 => (*v).Theater = value as TheaterType,
         10 => (*v).LastAttackFrame = value as i32,
         11 => (*v).ZapFrame = value as i32,

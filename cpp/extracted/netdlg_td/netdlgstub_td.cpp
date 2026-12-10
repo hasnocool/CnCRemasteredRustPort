@@ -1045,7 +1045,12 @@ long Calculate_CRC(void * buffer, long length)
 	return (long)crc;
 }
 
-/* `QUEUE.CPP` Add_CRC verbatim. */
+/* `QUEUE.CPP` Add_CRC verbatim, with the Win32 width pinned: the
+** shipped `unsigned long` is 32-bit on Win32, so the shift/add
+** wrap at 32 bits. On this Linux build `unsigned long` is 64-bit;
+** truncate the result to uint32_t so both builds agree bit for
+** bit (the low 32 bits of `val` are the Win32
+** `(unsigned long)(signed char)` byte conversion). */
 void Add_CRC(unsigned long * crc, unsigned long val)
 {
 	int hibit;
@@ -1054,9 +1059,7 @@ void Add_CRC(unsigned long * crc, unsigned long val)
 	} else {
 		hibit = 0;
 	}
-	(*crc) <<= 1;
-	(*crc) += val;
-	(*crc) += (unsigned long)hibit;
+	(*crc) = (unsigned long)(uint32_t)(((*crc) * 2) + val + (unsigned long)hibit);
 }
 
 /* `COORDA.ASM` Cardinal_To_Fixed / Fixed_To_Cardinal. */

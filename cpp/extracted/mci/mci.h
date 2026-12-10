@@ -31,6 +31,7 @@
 ****************************************************************************/
 
 #include "mcistub.h"
+#include <stdint.h>
 
 #ifdef MCIMPEG
 
@@ -52,7 +53,7 @@ typedef struct _MCIDevice
 	{
 	char name[64];
 	char description[64];
-	unsigned long type;
+	uint32_t type;
 	bool canEject;
 	bool canPlay;
 	bool canRecord;
@@ -87,14 +88,14 @@ class MCI
 		bool GetDeviceDescription(const char* name, MCIDevice* caps);
 
 		// Get type name (IE: Digital Video) from type ID (IE: MCI_DEVTYPE_DIGITAL_VIDEO)
-		const char* GetDeviceTypeName(unsigned long type);
+		const char* GetDeviceTypeName(uint32_t type);
 
 		// Get device product name
 		bool GetProductName(MCIDEVICEID id, char* buffer);
 
 		// Get device capability
-		bool GetCapability(MCIDEVICEID id, unsigned long capItem,
-				unsigned long* result);
+		bool GetCapability(MCIDEVICEID id, uint32_t capItem,
+				uint32_t* result);
 	};
 
 #endif // MCIMPEG

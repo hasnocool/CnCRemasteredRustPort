@@ -146,6 +146,74 @@ def replace_once(text, old, new, what):
         raise SystemExit("patch_bullet_td_output: block not unique: %s" % what)
     return text.replace(old, new, 1)
 
+def pack_bullet_flags(text):
+    # BULLET.H:111,116 (BulletClass, one word before Altitude) and
+    # BULLET.H:142 (IsLocked, own word after TarCom); TYPE.H:1202-1275
+    # (BulletTypeClass, twelve bits in one word before Type). The
+    # OverlayTypeClass IsHigh field is a different member and stays.
+    type_fields = (("IsHigh", 0), ("IsArcing", 1), ("IsHoming", 2), ("IsDropping", 3),
+                   ("IsInvisible", 4), ("IsProximityArmed", 5), ("IsFlameEquipped", 6),
+                   ("IsFueled", 7), ("IsFaceless", 8), ("IsInaccurate", 9),
+                   ("IsTranslucent", 10), ("IsAntiAircraft", 11))
+    bullet_map = {"IsInaccurate": ("BulletFlags", 0), "IsToAnimate": ("BulletFlags", 1),
+                  "IsLocked": ("BulletLockedFlags", 0)}
+    type_block = "".join("    pub %s: u32,\n" % n for n, _ in type_fields)
+    text = replace_once(text, type_block, "    pub BulletTypeFlags: u32,\n",
+                        "BulletTypeClass bitfield word")
+    text = replace_once(text, "    pub IsInaccurate: u32,\n    pub IsToAnimate: u32,\n",
+                        "    pub BulletFlags: u32,\n", "BulletClass bitfield word")
+    text = replace_once(text, "    pub IsLocked: u32,\n",
+                        "    pub BulletLockedFlags: u32,\n", "BulletClass locked word")
+    type_writes = "".join("        (&raw mut (*this).%s).write(0_u32);\n" % n for n, _ in type_fields)
+    if text.count(type_writes) != 1:
+        raise SystemExit("patch_bullet_td_output: BulletTypeClass zero-writes %d != 1" % text.count(type_writes))
+    text = text.replace(type_writes, "        (&raw mut (*this).BulletTypeFlags).write(0_u32);\n")
+    bullet_writes = ("        (&raw mut (*this).IsInaccurate).write(0_u32);\n"
+                     "        (&raw mut (*this).IsToAnimate).write(0_u32);\n")
+    if text.count(bullet_writes) != 2:
+        raise SystemExit("patch_bullet_td_output: BulletClass zero-writes %d != 2" % text.count(bullet_writes))
+    text = text.replace(bullet_writes, "        (&raw mut (*this).BulletFlags).write(0_u32);\n")
+    locked_write = "        (&raw mut (*this).IsLocked).write(0_u32);\n"
+    if text.count(locked_write) != 2:
+        raise SystemExit("patch_bullet_td_output: IsLocked zero-writes %d != 2" % text.count(locked_write))
+    text = text.replace(locked_write, "        (&raw mut (*this).BulletLockedFlags).write(0_u32);\n")
+
+    def rhs_reads(rhs, recv, packed):
+        for name, (pk, bit) in bullet_map.items():
+            if pk == packed:
+                rhs = re.sub(r"(?<![\w])%s\.%s\b" % (re.escape(recv), name),
+                             lambda m, b=bit, r=recv, p=pk: "((%s.%s >> %d) & 1)" % (r, p, b), rhs)
+        return rhs
+
+    def assign(m):
+        recv, field, rhs = m.group(1), m.group(2), m.group(3).strip()
+        packed, bit = bullet_map[field]
+        rhs = rhs_reads(rhs, recv, packed)
+        return ("(%s).%s = ((%s).%s & !%d_u32) | "
+                "((((%s) as u32) & 1) << %d);" % (recv, packed, recv, packed, 1 << bit, rhs, bit))
+
+    total = 0
+    for recv_pat in (r"\(\*this\)", r"\bself"):
+        text, n = re.subn(r"(%s)\.(%s)\s*=\s*([^;]+);" % (recv_pat, "|".join(bullet_map)), assign, text)
+        total += n
+    if total != 7:
+        raise SystemExit("patch_bullet_td_output: BulletClass bitfield assignments %d != 7" % total)
+    for name, bit in type_fields:
+        text = re.sub(r"\(\*self\.Class\)\.%s\b" % name,
+                      lambda m, b=bit: "(((*self.Class).BulletTypeFlags >> %d) & 1)" % b, text)
+    for name, (packed, bit) in bullet_map.items():
+        if packed == "BulletFlags":
+            text = re.sub(r"\bself\.%s\b" % name,
+                          lambda m, b=bit, p=packed: "((self.%s >> %d) & 1)" % (p, b), text)
+    for name in ("IsArcing", "IsHoming", "IsDropping", "IsInvisible", "IsProximityArmed",
+                 "IsFlameEquipped", "IsFueled", "IsFaceless", "IsInaccurate",
+                 "IsTranslucent", "IsAntiAircraft", "IsToAnimate", "IsLocked"):
+        if re.search(r"\.%s\b" % name, text):
+            raise SystemExit("patch_bullet_td_output: a widened bullet bitfield survived: %s" % name)
+    if text.count(".IsHigh") != 1 or text.count("    pub IsHigh: u32,\n") != 1:
+        raise SystemExit("patch_bullet_td_output: OverlayTypeClass IsHigh shape moved")
+    return text
+
 
 def main() -> int:
     if len(sys.argv) != 3:
@@ -501,6 +569,7 @@ unsafe fn Occupy_List(&self) -> *const i16 {"""
     text = replace_once(text, "    SpeedAccum: u32,", "    pub SpeedAccum: u32,", "SpeedAccum pub")
     text = replace_once(text, "    SpeedAdd: MPHType,", "    pub SpeedAdd: MPHType,", "SpeedAdd pub")
 
+    text = pack_bullet_flags(text)
     if "Box::from_raw" in text:
         raise SystemExit("patch_bullet_td_output: a Box::from_raw survived the patch")
     if "pub unsafe fn destroy" not in text:

@@ -17,11 +17,11 @@ fn off(base: *const u8, p: *const c_void) -> usize {
     (p as usize) - (base as usize)
 }
 
-const POOL_SIZE: i64 = 65536;
+const POOL_SIZE: i32 = 65536;
 
-fn expected_avail() -> i64 {
-    let free_para = ((POOL_SIZE as usize - std::mem::size_of::<MemPool>()) >> 4) as i64;
-    (free_para << 4) - std::mem::size_of::<MemChain>() as i64
+fn expected_avail() -> i32 {
+    let free_para = ((POOL_SIZE as usize - std::mem::size_of::<MemPool>()) >> 4) as i32;
+    (free_para << 4) - std::mem::size_of::<MemChain>() as i32
 }
 
 #[test]
@@ -61,7 +61,7 @@ fn alloc_find_free_cycle_reuses_block() {
         std::ptr::write_bytes(p as *mut u8, 0x5A, 100);
     }
     assert_eq!(unsafe { *(p as *const u8) }, 0x5A);
-    // 100 bytes + 40 header rounded to paragraphs = 144 bytes consumed.
+    // 100 bytes + 32 header rounded to paragraphs = 144 bytes consumed.
     assert_eq!(before - mem_avail(poolptr), 144);
     assert_eq!(mem_free(poolptr, p), 1);
     assert_eq!(mem_avail(poolptr), before);
@@ -136,7 +136,7 @@ fn cleanup_coalesces_and_moves_blocks_down() {
     mem_cleanup(poolptr);
     let c2 = mem_find(poolptr, 3);
     assert_ne!(c2, c);
-    assert_eq!(off(base, c2), 224);
+    assert_eq!(off(base, c2), 208);
     assert_eq!(unsafe { *(c2 as *const u8) }, 0xC3);
     assert_eq!(mem_find(poolptr, 1), a);
     assert_eq!(unsafe { *(a as *const u8) }, 0xA1);

@@ -522,37 +522,37 @@ pub unsafe extern "C" fn cnc_anim_td_set_rate(f: *mut AnimClass, v: i32) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_is_to_delete(f: *const AnimClass) -> i32 {
-    unsafe { (*f).IsToDelete as i32 }
+    unsafe { (((*f).AnimFlags >> 0) & 1) as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_set_is_to_delete(f: *mut AnimClass, v: i32) {
-    unsafe { (*f).IsToDelete = v as u32 }
+    unsafe { (*f).AnimFlags = ((*f).AnimFlags & !1_u32) | (((v as u32) & 1) << 0) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_is_brand_new(f: *const AnimClass) -> i32 {
-    unsafe { (*f).IsBrandNew as i32 }
+    unsafe { (((*f).AnimFlags >> 1) & 1) as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_set_is_brand_new(f: *mut AnimClass, v: i32) {
-    unsafe { (*f).IsBrandNew = v as u32 }
+    unsafe { (*f).AnimFlags = ((*f).AnimFlags & !2_u32) | (((v as u32) & 1) << 1) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_is_alternate(f: *const AnimClass) -> i32 {
-    unsafe { (*f).IsAlternate as i32 }
+    unsafe { (((*f).AnimFlags >> 2) & 1) as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_set_is_alternate(f: *mut AnimClass, v: i32) {
-    unsafe { (*f).IsAlternate = v as u32 }
+    unsafe { (*f).AnimFlags = ((*f).AnimFlags & !4_u32) | (((v as u32) & 1) << 2) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_is_invisible(f: *const AnimClass) -> i32 {
-    unsafe { (*f).IsInvisible as i32 }
+    unsafe { (((*f).AnimFlags >> 3) & 1) as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_set_is_invisible(f: *mut AnimClass, v: i32) {
     unsafe {
         (*f).IsInLimbo = (*f).IsInLimbo;
-        (*f).IsInvisible = v as u32
+        (*f).AnimFlags = ((*f).AnimFlags & !8_u32) | (((v as u32) & 1) << 3)
     }
 }
 #[no_mangle]

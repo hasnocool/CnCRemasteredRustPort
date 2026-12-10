@@ -22,7 +22,7 @@ int cnc_mouseww_w32_td_get_mouse_state(void);
 void *cnc_mouseww_w32_td_set_mouse_cursor(int, int, void *);
 int cnc_mouseww_w32_td_get_mouse_x(void);
 int cnc_mouseww_w32_td_get_mouse_y(void);
-void cnc_mouseww_w32_td_process_callback(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
+void cnc_mouseww_w32_td_process_callback(unsigned int, unsigned int, uint32_t, uint32_t, uint32_t);
 void cnc_mouseww_w32_td_block_mouse(void *);
 void cnc_mouseww_w32_td_unblock_mouse(void *);
 void cnc_mouseww_w32_td_reset(void);
@@ -34,7 +34,7 @@ int cnc_mouseww_w32_td_begin_calls(void);
 int cnc_mouseww_w32_td_end_calls(void);
 int cnc_mouseww_w32_td_kill_calls(void);
 }
-void Process_Mouse(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
+void Process_Mouse(unsigned int, unsigned int, uint32_t, uint32_t, uint32_t);
 static int checks = 0, failures = 0;
 #define CHECK(cond, msg) do { checks++; if (!(cond)) { failures++; std::printf("FAIL %s:%d %s\n", __FILE__, __LINE__, msg); } } while (0)
 int main() {

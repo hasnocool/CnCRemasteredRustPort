@@ -19,9 +19,9 @@ const MCI_SYSINFO: u32 = 0x0904;
 const MCI_INFO: u32 = 0x0905;
 const MCI_GETDEVCAPS: u32 = 0x0906;
 const MCI_CLOSE: u32 = 0x0804;
-const CAP_DEVICE_TYPE: u64 = 1;
-const CAP_CAN_PLAY: u64 = 3;
-const CAP_USES_FILES: u64 = 9;
+const CAP_DEVICE_TYPE: u32 = 1;
+const CAP_CAN_PLAY: u32 = 3;
+const CAP_USES_FILES: u32 = 9;
 
 fn reset() {
     record_reset();
@@ -91,14 +91,14 @@ fn open_close_capability() {
         open_set(4, 55);
         assert_eq!(m.open_device(c"mpegvideo".as_ptr()), 0);
 
-        caps_set(0, CAP_CAN_PLAY as u32, 1);
-        let mut result: u64 = 999;
+        caps_set(0, CAP_CAN_PLAY, 1);
+        let mut result: u32 = 999;
         assert!(m.get_capability(55, CAP_CAN_PLAY, &mut result));
         assert_eq!(result, 1);
         assert_eq!((*record_get()).LastCommand, MCI_GETDEVCAPS);
         assert_eq!((*record_get()).CapsCalls, 1);
 
-        caps_set(6, CAP_CAN_PLAY as u32, 1);
+        caps_set(6, CAP_CAN_PLAY, 1);
         assert!(!m.get_capability(55, CAP_CAN_PLAY, &mut result));
         assert_eq!(result, 1); // untouched on failure
 
@@ -134,7 +134,7 @@ fn device_type_names() {
         "Wave Audio",
     ];
     for (i, w) in want.iter().enumerate() {
-        assert_eq!(cstr(m.get_device_type_name((i + 1) as u64)), *w);
+        assert_eq!(cstr(m.get_device_type_name((i + 1) as u32)), *w);
     }
     assert!(m.get_device_type_name(0).is_null());
     assert!(m.get_device_type_name(999).is_null());
@@ -150,15 +150,15 @@ fn device_description_full_and_failures() {
 
         open_set(0, 55);
         info_set(0, c"Prod X".as_ptr());
-        caps_set(0, CAP_DEVICE_TYPE as u32, 4); // stub DIGITAL_VIDEO id
+        caps_set(0, CAP_DEVICE_TYPE, 4); // stub DIGITAL_VIDEO id
         caps_set(0, 2, 0); // CAN_EJECT
-        caps_set(0, CAP_CAN_PLAY as u32, 1);
+        caps_set(0, CAP_CAN_PLAY, 1);
         caps_set(0, 4, 0); // CAN_RECORD
         caps_set(0, 5, 1); // CAN_SAVE
         caps_set(0, 6, 1); // COMPOUND_DEVICE -> usesDevElem
         caps_set(0, 7, 1); // HAS_AUDIO
         caps_set(0, 8, 0); // HAS_VIDEO
-        caps_set(0, CAP_USES_FILES as u32, 1);
+        caps_set(0, CAP_USES_FILES, 1);
         close_set(0);
 
         assert!(m.get_device_description(c"mpegvideo".as_ptr(), &mut caps));
@@ -189,7 +189,7 @@ fn device_description_full_and_failures() {
         // but the product description was fetched.
         let mut caps3: MCIDevice = std::mem::zeroed();
         open_set(0, 55);
-        caps_set(6, CAP_CAN_PLAY as u32, 1);
+        caps_set(6, CAP_CAN_PLAY, 1);
         assert!(m.get_device_description(c"mpegvideo".as_ptr(), &mut caps3));
         assert_eq!(buf_str(&caps3.description), "Prod X");
         assert_eq!(caps3.type_, 0);
@@ -218,7 +218,7 @@ fn enumerate_devices_paths() {
     device_name_set(2, c"dev-two".as_ptr());
     open_set(0, 55);
     info_set(0, c"Prod".as_ptr());
-    caps_set(0, CAP_CAN_PLAY as u32, 1);
+    caps_set(0, CAP_CAN_PLAY, 1);
     close_set(0);
 
     ENUM_NAMES.lock().unwrap().clear();

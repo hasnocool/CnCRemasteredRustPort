@@ -5,7 +5,11 @@ Stable names for suffixed unit/stub functions and the MAX template
 instantiation. Drops the residual register_static_destructor registration
 for TickCount (its shipped destructor is empty) and fixes
 __cpp2rust_init_globals moving the TickCount class object out of its
-static cell.
+static cell. Width pin lives in prepare_mem_w32_td.py (`long`/`unsigned long`
+-> `int32_t`/`uint32_t`; sentinel -1 is 0xFFFFFFFF). Generated unsigned pool
+arithmetic already uses wrapping_sub/wrapping_add for FreeMem/Size updates;
+signed TimerClass tick arithmetic stays plain (stub tick starts at 16000 and
+advances 16/call, so i32 overflow needs ~10^8 calls -- unreachable here).
 """
 import re, sys
 from pathlib import Path
@@ -28,6 +32,10 @@ def main():
     assert n == 1, f"register_static_destructor count {n}"
     assert text.count("    *TickCount_0_get();\n") == 1, "TickCount init_globals move missing"
     text = text.replace("    *TickCount_0_get();\n", "    let _ = TickCount_0_get();\n")
+    # Pinned long returns make cpp2rust emit `((Default::default()) as i32)`,
+    # which no longer infers; the shipped body returns 0 there.
+    text, n = re.subn(r"\(\(Default::default\(\)\) as i32\)", "(0_i32)", text)
+    assert n == 3, f"Default::default() as i32 count {n}"
     dst.write_text(text)
     return 0
 if __name__ == "__main__":

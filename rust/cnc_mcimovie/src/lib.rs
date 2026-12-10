@@ -107,11 +107,11 @@ impl Movie {
         unsafe { MCIMovie::Close(self.raw) }
     }
 
-    pub fn get_width(&self) -> i64 {
+    pub fn get_width(&self) -> i32 {
         unsafe { MCIMovie::GetWidth(self.raw) }
     }
 
-    pub fn get_height(&self) -> i64 {
+    pub fn get_height(&self) -> i32 {
         unsafe { MCIMovie::GetHeight(self.raw) }
     }
 }
@@ -217,8 +217,8 @@ pub fn snapshot_values(m: *const MCIMovie) -> [i64; SNAPSHOT_LEN] {
             out[2] = this.mName.is_null() as i64;
             out[3] = hash_cstr(this.mName);
             out[4] = this.mDeviceID as i64;
-            out[5] = this.mWidth;
-            out[6] = this.mHeight;
+            out[5] = this.mWidth as i64;
+            out[6] = this.mHeight as i64;
             out[7] = this.mOpenParm.wDeviceID as i64;
             out[8] = hash_cstr(this.mOpenParm.lpstrDeviceType);
             out[9] = hash_cstr(this.mOpenParm.lpstrElementName);
@@ -286,13 +286,13 @@ pub unsafe extern "C" fn cnc_mcimovie_close(ptr: *mut c_void) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mcimovie_get_width(ptr: *mut c_void) -> i64 {
+pub unsafe extern "C" fn cnc_mcimovie_get_width(ptr: *mut c_void) -> i32 {
     let m = &*(ptr as *mut Movie);
     m.get_width()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mcimovie_get_height(ptr: *mut c_void) -> i64 {
+pub unsafe extern "C" fn cnc_mcimovie_get_height(ptr: *mut c_void) -> i32 {
     let m = &*(ptr as *mut Movie);
     m.get_height()
 }
@@ -396,8 +396,8 @@ pub unsafe extern "C" fn cnc_mcimovie_set_field(ptr: *mut c_void, field: i32, va
     let m = &mut *(*(ptr as *mut Movie)).raw;
     match field {
         0 => m.mDeviceID = value as u32,
-        1 => m.mWidth = value,
-        2 => m.mHeight = value,
+        1 => m.mWidth = value as i32,
+        2 => m.mHeight = value as i32,
         3 => m.mMainWindow = value as *mut c_void,
         4 => m.mMCIWindow = value as *mut c_void,
         _ => {}

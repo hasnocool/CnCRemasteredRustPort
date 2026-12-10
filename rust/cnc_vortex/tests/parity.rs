@@ -29,6 +29,15 @@ const STATE_SHRINK: ChronalVortexClass_AnimStateType = 2;
 fn reset() {
     record_reset();
 }
+fn bit(r: &ChronalVortexClass, b: u32) -> i32 {
+    (r.VortexFlags >> b) & 1
+}
+fn set_bit(r: &mut ChronalVortexClass, b: u32) {
+    r.VortexFlags |= 1 << b;
+}
+fn clear_bit(r: &mut ChronalVortexClass, b: u32) {
+    r.VortexFlags &= !(1 << b);
+}
 
 fn ctor_defaults() {
     reset();
@@ -36,7 +45,7 @@ fn ctor_defaults() {
     let r = unsafe { &*v.raw() };
     // Shipped ctor: Active=0, Theater=THEATER_NONE, Speed=Range=10,
     // Damage=200, RenderBuffer=NULL.
-    assert_eq!(r.Active, 0);
+    assert_eq!(bit(r, 0), 0);
     assert_eq!(r.Theater, TheaterType_THEATER_NONE);
     assert_eq!(r.Speed, 10);
     assert_eq!(r.Range, 10);
@@ -44,6 +53,15 @@ fn ctor_defaults() {
     assert!(r.RenderBuffer.is_null());
     assert_eq!(r.Position, 0);
     assert_eq!(r.State, STATE_GROW);
+}
+
+#[test]
+fn bitfield_word_layout() {
+    // VORTEX.H: four signed `int :1` share one word before Theater.
+    assert_eq!(
+        std::mem::offset_of!(ChronalVortexClass, Theater),
+        std::mem::offset_of!(ChronalVortexClass, VortexFlags) + 4
+    );
 }
 
 fn appear_disappear_hide_show_stop() {
@@ -63,14 +81,14 @@ fn appear_disappear_hide_show_stop() {
         assert_eq!(r.AnimateDir, 1);
         assert_eq!(r.AnimateFrame, 0);
         assert_eq!(r.State, STATE_GROW);
-        assert_eq!(r.Active, 1);
+        assert_eq!(bit(r, 0), 1);
         assert_eq!(r.Animate, 0);
-        assert_eq!(r.StartShutdown, 0);
+        assert_eq!(bit(r, 1), 0);
         assert_eq!(r.LastAttackFrame, 100);
         assert_eq!(r.TargetObject, 0); // TARGET_NONE
         assert_eq!(r.ZapFrame, 0);
-        assert_eq!(r.Hidden, 0);
-        assert_eq!(r.StartHiding, 0);
+        assert_eq!(bit(r, 3), 0);
+        assert_eq!(bit(r, 2), 0);
         assert_eq!(r.XDir, 0);
         assert_eq!(r.YDir, 0);
         // Desired dirs: Random_Pick(-Speed, Speed) clamped to scripted 7.
@@ -85,13 +103,13 @@ fn appear_disappear_hide_show_stop() {
 
         // Hide (not shutting down) sets StartHiding only.
         v.hide();
-        assert_eq!(r.StartHiding, 1);
-        assert_eq!(r.Hidden, 0);
-        assert_eq!(r.Active, 1);
+        assert_eq!(bit(r, 2), 1);
+        assert_eq!(bit(r, 3), 0);
+        assert_eq!(bit(r, 0), 1);
 
         // Show while not hidden and not shrinking just clears StartHiding.
         v.show();
-        assert_eq!(r.StartHiding, 0);
+        assert_eq!(bit(r, 2), 0);
         assert_eq!(r.State, STATE_GROW);
 
         // Show while shrinking reverses to GROW with mirrored frame:
@@ -104,13 +122,13 @@ fn appear_disappear_hide_show_stop() {
 
         // Disappear while visible arms shutdown, stays active.
         v.disappear();
-        assert_eq!(r.StartShutdown, 1);
-        assert_eq!(r.Active, 1);
+        assert_eq!(bit(r, 1), 1);
+        assert_eq!(bit(r, 0), 1);
 
         // Hide/Show are no-ops while shutting down.
-        r.StartHiding = 0;
+        clear_bit(r, 2);
         v.hide();
-        assert_eq!(r.StartHiding, 0);
+        assert_eq!(bit(r, 2), 0);
         r.State = STATE_SHRINK;
         r.AnimateFrame = 3;
         v.show();
@@ -119,33 +137,33 @@ fn appear_disappear_hide_show_stop() {
 
         // Stop deactivates outright.
         v.stop();
-        assert_eq!(r.Active, 0);
+        assert_eq!(bit(r, 0), 0);
         // Stop on inactive vortex is a no-op.
         v.stop();
-        assert_eq!(r.Active, 0);
+        assert_eq!(bit(r, 0), 0);
 
         // Disappear while hidden deactivates immediately.
         let mut v2 = Vortex::new();
         let r2 = &mut *v2.raw();
-        r2.Active = 1;
-        r2.Hidden = 1;
+        set_bit(r2, 0);
+        set_bit(r2, 3);
         v2.disappear();
-        assert_eq!(r2.Active, 0);
-        assert_eq!(r2.StartShutdown, 0);
+        assert_eq!(bit(r2, 0), 0);
+        assert_eq!(bit(r2, 1), 0);
 
         // Show from hidden resets the grow state.
         let mut v3 = Vortex::new();
         let r3 = &mut *v3.raw();
-        r3.Active = 1;
-        r3.Hidden = 1;
-        r3.StartHiding = 1;
+        set_bit(r3, 0);
+        set_bit(r3, 3);
+        set_bit(r3, 2);
         r3.AnimateFrame = 9;
         r3.State = STATE_ROTATE;
         r3.XDir = 4;
         r3.YDir = -4;
         v3.show();
-        assert_eq!(r3.Hidden, 0);
-        assert_eq!(r3.StartHiding, 0);
+        assert_eq!(bit(r3, 3), 0);
+        assert_eq!(bit(r3, 2), 0);
         assert_eq!(r3.AnimateFrame, 0);
         assert_eq!(r3.State, STATE_GROW);
         assert_eq!(r3.XDir, 0);

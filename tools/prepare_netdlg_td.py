@@ -89,6 +89,7 @@ STUB_REQUIRED = (
     "extern MessageListClass Messages;",
     "class HouseClass {",
     "typedef struct GlobalPacketType {",
+    "uint32_t NameCRC;",
     "typedef struct NodeNameType {",
     "void Stub_PushKey(int key);",
     "void Stub_PushGlobalPacket(GlobalPacketType const & packet, IPXAddressClass const & address);",

@@ -2094,8 +2094,16 @@ pub const TActionType_TACTION_LAUNCH_NUKES: TActionType = 36;
 pub const TActionType_TACTION_COUNT: TActionType = 37;
 pub const TActionType_TACTION_FIRST: TActionType = 0;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
-pub struct anon_47 {
+#[derive(
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
+pub union anon_47 {
     pub Theme: i32,
     pub Sound: i32,
     pub Speech: i32,
@@ -2104,36 +2112,11 @@ pub struct anon_47 {
     pub Quarry: i32,
     pub Movie: i32,
     pub Bool: bool,
-    pub Value: i64,
-}
-impl DefaultConstructibleUnsafe for anon_47 {
-    unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Theme).write((-1_i32));
-        (&raw mut (*this).Sound).write(0);
-        (&raw mut (*this).Speech).write(0);
-        (&raw mut (*this).House).write(HousesType_HOUSE_NONE);
-        (&raw mut (*this).Special).write(0);
-        (&raw mut (*this).Quarry).write(0);
-        (&raw mut (*this).Movie).write(0);
-        (&raw mut (*this).Bool).write(false);
-        (&raw mut (*this).Value).write((-1_i32 as i64));
-    }
+    pub Value: i32,
 }
 impl Default for anon_47 {
     fn default() -> Self {
-        unsafe {
-            anon_47 {
-                Theme: (-1_i32),
-                Sound: 0,
-                Speech: 0,
-                House: HousesType_HOUSE_NONE,
-                Special: 0,
-                Quarry: 0,
-                Movie: 0,
-                Bool: false,
-                Value: (-1_i32 as i64),
-            }
-        }
+        unsafe { std::mem::zeroed() }
     }
 }
 #[repr(C)]
@@ -2159,7 +2142,7 @@ impl TActionClass {
         (&raw mut (*this).Action).write(0_u8);
         CCPtr_TeamTypeClass_::construct_1(&raw mut (*this).Team, x);
         CCPtr_TriggerTypeClass_::construct_1(&raw mut (*this).Trigger, x);
-        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Data);
+        (&raw mut (*this).Data).write(<anon_47>::default());
     }
 }
 impl DefaultConstructibleUnsafe for TActionClass {
@@ -2167,9 +2150,9 @@ impl DefaultConstructibleUnsafe for TActionClass {
         (&raw mut (*this).Action).write(TActionType_TACTION_NONE);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Team);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Trigger);
-        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Data);
+        (&raw mut (*this).Data).write(<anon_47>::default());
         (*this).Data.Theme = (-1_i32);
-        (*this).Data.Value = (-1_i32 as i64);
+        (*this).Data.Value = -1_i32;
     }
 }
 impl Default for TActionClass {
@@ -2644,12 +2627,12 @@ impl TActionClass {
                             )) as i64) as i32),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         atoi_55(
                             (unsafe { strtok_56(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
                 _ => {
@@ -2681,12 +2664,12 @@ impl TActionClass {
                             }),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         atoi_55(
                             (unsafe { strtok_56(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
             }
@@ -2725,7 +2708,7 @@ impl TActionClass {
             match { ((*this).Action as i32) } {
                 __v if __v == (TActionType_TACTION_TEXT_TRIGGER as i32) => {
                     (unsafe {
-                        let _id: i32 = ((*this).Data.Value as i32);
+                        let _id: i32 = (*this).Data.Value;
                         let _text: *mut libc::c_char =
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut TutorialText_18))
                                 [((*this).Data.Value) as usize];
@@ -2808,7 +2791,7 @@ impl TActionClass {
                     (unsafe {
                         ScenarioClass::Set_Global_To(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_9)),
-                            ((*this).Data.Value as i32),
+                            (*this).Data.Value,
                             true,
                         )
                     });
@@ -2818,7 +2801,7 @@ impl TActionClass {
                     (unsafe {
                         ScenarioClass::Set_Global_To(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_9)),
-                            ((*this).Data.Value as i32),
+                            (*this).Data.Value,
                             false,
                         )
                     });
@@ -2961,14 +2944,12 @@ impl TActionClass {
                 }
                 __v if __v == (TActionType_TACTION_ADD_TIMER as i32) => {
                     (unsafe {
-                        let _value: i32 = ((((unsafe {
+                        let _value: i32 = ((unsafe {
                             CDTimerClass_FrameTimerClass_::to_i32(
                                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_9))
                                     .MissionTimer,
                             )
-                        }) as i64)
-                            + (((*this).Data.Value) * (((900) / (10)) as i64)))
-                            as i32);
+                        }) + (((*this).Data.Value) * ((900) / (10))));
                         CDTimerClass_FrameTimerClass_::operator_assign_4(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_9))
                                 .MissionTimer,
@@ -2983,13 +2964,12 @@ impl TActionClass {
                     break 'switch;
                 }
                 __v if __v == (TActionType_TACTION_SUB_TIMER as i32) => {
-                    if (((unsafe {
+                    if ((unsafe {
                         CDTimerClass_FrameTimerClass_::to_i32(
                             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_9))
                                 .MissionTimer,
                         )
-                    }) as i64)
-                        <= (((*this).Data.Value) * (((900) / (10)) as i64)))
+                    }) <= (((*this).Data.Value) * ((900) / (10))))
                     {
                         (unsafe {
                             CDTimerClass_FrameTimerClass_::operator_assign_4(
@@ -3000,16 +2980,14 @@ impl TActionClass {
                         });
                     } else {
                         (unsafe {
-                            let _value: i32 = ((((unsafe {
+                            let _value: i32 = ((unsafe {
                                 CDTimerClass_FrameTimerClass_::to_i32(
                                     &raw const (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut Scen_9,
                                     ))
                                     .MissionTimer,
                                 )
-                            }) as i64)
-                                - (((*this).Data.Value) * (((900) / (10)) as i64)))
-                                as i32);
+                            }) - (((*this).Data.Value) * ((900) / (10))));
                             CDTimerClass_FrameTimerClass_::operator_assign_4(
                                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_9))
                                     .MissionTimer,
@@ -3029,7 +3007,7 @@ impl TActionClass {
                         CDTimerClass_FrameTimerClass_::operator_assign_4(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_9))
                                 .MissionTimer,
-                            ((((*this).Data.Value) * (((900) / (10)) as i64)) as i32),
+                            (((*this).Data.Value) * ((900) / (10))),
                         )
                     });
                     (unsafe {

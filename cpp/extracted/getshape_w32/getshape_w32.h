@@ -4,6 +4,7 @@
 #ifndef GETSHAPE_W32_H
 #define GETSHAPE_W32_H
 #include <windows.h>
+#include <stdint.h>
 #ifndef cdecl
 #define cdecl __cdecl
 #endif
@@ -27,7 +28,7 @@ typedef struct {
 
 typedef struct {
 	unsigned short NumShapes;
-	long Offsets[];
+	int32_t Offsets[];
 } ShapeBlock_Type;
 
 int __cdecl Get_Shape_Size(VOID const *shape);

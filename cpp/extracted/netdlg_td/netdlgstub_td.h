@@ -19,12 +19,13 @@
 //     List/ColorList/Gauge) de-virtualised, with LinkClass folded into
 //     GadgetClass (Next/Prev/Add_Tail) and a scripted Input queue
 //     (`Stub_PushKey`) in place of the mouse/keyboard loop;
-//   * GlobalPacketType/NodeNameType with the shipped layouts the live
-//     lines reach (the union members are plain nested structs -- no
-//     live line relies on union aliasing between members; the
-//     GameInfo.Version / Game.Version fields NETDLG.CPP writes are
-//     supplied here, as the shipped SESSION.H in this tree does not
-//     declare them) and IPXAddressClass over net/node byte arrays;
+//   * GlobalPacketType as the shipped union overlay (the named
+//     structs alias one storage, as DEFINES.H/SESSION.H declare;
+//     the GameInfo.Version field NETDLG.CPP writes is supplied
+//     here, as the shipped SESSION.H in this tree does not
+//     declare it) and NodeNameType with the shipped layouts the
+//     live lines reach, and IPXAddressClass over net/node byte
+//     arrays;
 //   * IPXManagerClass (Ipx) and TcpipManagerClass (Winsock) as
 //     recorders over scripted global-packet queues
 //     (`Stub_PushGlobalPacket`), a scripted Init result and a
@@ -326,12 +327,17 @@ class SpecialClass {
 		unsigned int IsTSpread;
 };
 
-/* `SESSION.H` GlobalPacketType, reached members. The shipped union
-** members are plain nested structs (no live line aliases across
-** members); GameInfo carries the Version field NETDLG.CPP writes. */
+/* `SESSION.H` GlobalPacketType, reached members, as the shipped
+** union (DEFINES.H:2715ff / SESSION.H:276ff): the named structs
+** overlay one storage. GameInfo carries the Version field
+** NETDLG.CPP writes (DEFINES.H GameInfo; SESSION.H's lacks it).
+** NameCRC is `unsigned long` in the shipped headers -- 32-bit on
+** Win32 -- pinned to uint32_t here so the Linux build truncates
+** exactly where Win32 wraps. */
 typedef struct GlobalPacketType {
 	NetCommandType Command;
 	char Name[MPLAYER_NAME_MAX];
+	union {
 	struct {
 		unsigned int IsOpen;
 		unsigned long Version;
@@ -339,7 +345,7 @@ typedef struct GlobalPacketType {
 	struct {
 		HousesType House;
 		unsigned int Color;
-		unsigned long NameCRC;
+		uint32_t NameCRC;
 		unsigned long MinVersion;
 		unsigned long MaxVersion;
 	} PlayerInfo;
@@ -360,7 +366,7 @@ typedef struct GlobalPacketType {
 	struct {
 		char Buf[COMPAT_MESSAGE_LENGTH];
 		unsigned char Color;
-		unsigned long NameCRC;
+		uint32_t NameCRC;
 		unsigned long ID;
 	} Message;
 	struct {
@@ -373,6 +379,8 @@ typedef struct GlobalPacketType {
 		unsigned long ID;
 		unsigned char Color;
 	} Chat;
+	};
+	GlobalPacketType(void) {}
 } GlobalPacketType;
 
 /* `SESSION.H` NodeNameType, reached members (union flattened the

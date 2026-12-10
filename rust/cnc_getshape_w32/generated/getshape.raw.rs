@@ -38,7 +38,7 @@ pub struct Shape_Type {
 )]
 pub struct ShapeBlock_Type {
     pub NumShapes: u16,
-    pub Offsets: [i64; 0],
+    pub Offsets: [i32; 0],
 }
 impl Default for ShapeBlock_Type {
     fn default() -> Self {
@@ -76,7 +76,7 @@ pub unsafe fn Extract_Shape_4(
     mut shape: i32,
 ) -> *mut ::libc::c_void {
     let mut block: *mut ShapeBlock_Type = (buffer as *mut ShapeBlock_Type);
-    let mut offset: i64 = 0_i64;
+    let mut offset: i32 = 0_i32;
     let mut bytebuf: *mut libc::c_char = (buffer as *mut libc::c_char);
     if ((!(!(buffer).is_null())) || ((shape) < (0))) || ((shape) >= ((*block).NumShapes as i32)) {
         return std::ptr::null_mut();

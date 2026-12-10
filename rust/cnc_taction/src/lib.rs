@@ -19,9 +19,12 @@
 //! lists, the global object lists, Map/Scen/Rule/Session recorder
 //! surfaces and the media/UI free-function recorders. The stub TU
 //! is translated with the unit; this crate mirrors the record
-//! accessors. `TActionClass::Data` is narrowed from the shipped
-//! union to a plain struct in the extraction (the unit only ever
-//! touches the member matching its action type).
+//! accessors. `TActionClass::Data` is the shipped union overlay
+//! (REDALERT/TACTION.H:106-116): Theme/Sound/Speech/House/Special/
+//! Quarry/Movie/Bool/Value alias one storage sized by the largest
+//! member, so `Read_INI`'s `Data.Value` write is exactly what
+//! `operator()` reads back through the matching member. `Value`
+//! is the Win32 `long`, pinned to i32.
 //! `tools/patch_taction_output.py` restores `strtok`'s saved-cursor
 //! semantics and rewrites the one mis-translated CCPtr comparison.
 
@@ -187,7 +190,7 @@ pub fn snapshot_values(action_ptr: *const TActionClass) -> [i64; SNAPSHOT_LEN] {
             out[8] = a.Data.Quarry as i64;
             out[9] = a.Data.Movie as i64;
             out[10] = a.Data.Bool as i64;
-            out[11] = a.Data.Value;
+            out[11] = a.Data.Value as i64;
         }
         out[12] = *generated::ScenarioInit_16_get() as i64;
         out[13] = *generated::NewINIFormat_17_get() as i64;
@@ -383,7 +386,7 @@ pub unsafe extern "C" fn cnc_taction_set_data(ptr: *mut c_void, field: i32, valu
         6 => (*a).Data.Quarry = value as i32,
         7 => (*a).Data.Movie = value as i32,
         8 => (*a).Data.Bool = value != 0,
-        9 => (*a).Data.Value = value,
+        9 => (*a).Data.Value = value as i32,
         10 => generated::CCPtr_TeamTypeClass_::Set_Raw(&raw mut (*a).Team, value as i32),
         11 => generated::CCPtr_TriggerTypeClass_::Set_Raw(&raw mut (*a).Trigger, value as i32),
         _ => {}
