@@ -47,7 +47,7 @@ For each pair:
 | **A: RA/TD** | 178 | 0 | 5 | 145 | 25 | 3 |
 | **B_RA: _w32 (RA)** | 1 | 0 | 0 | 0 | 1 | 0 |
 | **B_TD: _w32 (TD)** | 1 | 0 | 0 | 0 | 0 | 1 |
-| **Total (A+B)** | 180 | 0 | 5 | 145 | 25 | 4 |
+| **Total (A+B)** | 180 | 0 | 5 | 145 | 26 | 4 |
 
 **RA/TD split for Category A:** All 178 pairs are RA/TD cross-game pairs by definition.
 
