@@ -5267,13 +5267,15 @@ impl<T> std::ops::Deref for CNC_TileIcons_71_SyncCell<T> {
 unsafe impl<T> Sync for CNC_TileIcons_71_SyncCell<T> {}
 unsafe impl<T> Send for CNC_TileIcons_71_SyncCell<T> {}
 
-unsafe fn __static_init_CNC_TileIcons_71() -> CNC_TileIcons_71_SyncCell<[[u8; 147456]; 4]> {
-    CNC_TileIcons_71_SyncCell(unsafe {  [[0_u8; 147456]; 4] 
-    })
+unsafe fn __static_init_CNC_TileIcons_71() -> CNC_TileIcons_71_SyncCell<Box<[[u8; 147456]; 4]>> {
+    // Boxed by patch_radar_output.py: the tile icons are 589824 bytes; returning them by value through OnceLock overflowed debug test-thread stacks, so zero-initialise in place on the heap.
+    let mut boxed: Box<std::mem::MaybeUninit<[[u8; 147456]; 4]>> = Box::new_uninit();
+    unsafe { std::ptr::write_bytes(boxed.as_mut_ptr().cast::<[[u8; 147456]; 4]>(), 0, 1); }
+    CNC_TileIcons_71_SyncCell(unsafe { Box::from_raw(Box::into_raw(boxed) as *mut [[u8; 147456]; 4]) })
 }
 
 /// The static, initialised exactly once.
-pub static CNC_TileIcons_71: std::sync::OnceLock<CNC_TileIcons_71_SyncCell<[[u8; 147456]; 4]>> = std::sync::OnceLock::new();
+pub static CNC_TileIcons_71: std::sync::OnceLock<CNC_TileIcons_71_SyncCell<Box<[[u8; 147456]; 4]>>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
@@ -5287,7 +5289,7 @@ pub unsafe fn CNC_TileIcons_71_get() -> &'static [[u8; 147456]; 4] {
 #[allow(non_snake_case)]
 pub unsafe fn CNC_TileIcons_71_get_mut() -> &'static mut [[u8; 147456]; 4] {
     let cell = CNC_TileIcons_71.get_or_init(|| unsafe { __static_init_CNC_TileIcons_71() });
-    &mut (*(cell as *const CNC_TileIcons_71_SyncCell<[[u8; 147456]; 4]> as *mut CNC_TileIcons_71_SyncCell<[[u8; 147456]; 4]>)).0
+    &mut (*(cell as *const CNC_TileIcons_71_SyncCell<Box<[[u8; 147456]; 4]>> as *mut CNC_TileIcons_71_SyncCell<Box<[[u8; 147456]; 4]>>)).0
 }
 pub unsafe fn CNC_IconPtr_72(mut id: i32) -> *mut u8 {
     if ((id) < (0)) || ((id) >= (8)) {

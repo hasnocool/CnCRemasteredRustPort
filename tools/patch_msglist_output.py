@@ -42,6 +42,13 @@ What the translation still needs:
    stable aliases are appended.
 6. **Published state.** The ABI needs the list's geometry and the label's
    fields, so the struct fields are made public.
+7. **The overlapping shift is a ``memmove``.** ``Trim_Message`` ends with
+   ``memmove(src, src + i, len - i + 1)`` (``MSGLIST.CPP:1359``), which
+   overlaps by construction; cpp2rust lowers it to
+   ``copy_nonoverlapping``, whose debug UB precondition check aborts.
+   It is rebound to ``ptr::copy``. The preceding ``memcpy(dest, src, i)``
+   keeps the non-overlapping form: every caller passes a distinct or
+   null ``dest``.
 
 Usage: patch_msglist_output.py IN.rs OUT.rs
 """
@@ -394,6 +401,13 @@ def main() -> int:
         raise SystemExit(
             "patch_msglist_output: the `strcat` calls changed (%d, expected 4)"
             % n)
+    # The overlapping shift in Trim_Message is a memmove
+    # (MSGLIST.CPP:1359); ptr::copy is the overlapping copy.
+    text = replace_in_fn(
+        text, "Trim_Message",
+        "::std::ptr::copy_nonoverlapping(__tmp_6, __tmp_5, __tmp_7)",
+        "::std::ptr::copy(__tmp_6, __tmp_5, __tmp_7)",
+        "the Trim_Message memmove")
 
     # 5. Stable names.
     text = append_stable_names(text)

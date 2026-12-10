@@ -509,6 +509,50 @@ def publish_members(text: str) -> str:
         text = replace_once(text, old, "pub " + old, what)
     return text
 
+def box_zero_static(text: str, name: str, ty: str, must_contain: str, why: str) -> str:
+    # Re-home one huge all-zero static behind a Box so its initializer
+    # is written in place on the heap. Returning the value by value
+    # through OnceLock::get_or_init made every layer of that call in
+    # unoptimised builds reserve a full-size stack slot (the tile
+    # icons are 589824 bytes), which overflowed the default 2 MiB
+    # test-thread stack. The shape is asserted so a translator change
+    # that stops the initializer being all-zero fails here loudly.
+    # (Angle brackets via chr(60)/chr(62): keeps markup-like literals
+    # out of this patch script's own text.)
+    lt, gt = chr(60), chr(62)
+    pat = re.compile(
+        "unsafe fn __static_init_" + name + r"\(\) -> " + name
+        + "_SyncCell" + lt + re.escape(ty) + gt + r" \{([\s\S]*?)\n\}")
+    m = pat.search(text)
+    if not m:
+        raise SystemExit("patch_radar_output: __static_init_%s shape missing" % name)
+    if must_contain not in m.group(1):
+        raise SystemExit(
+            "patch_radar_output: __static_init_%s is not the asserted "
+            "all-zero initializer (%r not in body)" % (name, must_contain))
+    new_init = (
+        f"unsafe fn __static_init_{name}() -> {name}_SyncCell{lt}Box{lt}{ty}{gt}{gt} {{\n"
+        f"    // {why}\n"
+        f"    let mut boxed: Box{lt}std::mem::MaybeUninit{lt}{ty}{gt}{gt} = Box::new_uninit();\n"
+        f"    unsafe {{ std::ptr::write_bytes(boxed.as_mut_ptr().cast::{lt}{ty}{gt}(), 0, 1); }}\n"
+        f"    {name}_SyncCell(unsafe {{ Box::from_raw(Box::into_raw(boxed) as *mut {ty}) }})\n"
+        f"}}")
+    text = text[:m.start()] + new_init + text[m.end():]
+    old_decl = f"pub static {name}: std::sync::OnceLock{lt}{name}_SyncCell{lt}{ty}{gt}{gt}"
+    if text.count(old_decl) != 1:
+        raise SystemExit("patch_radar_output: %s static decl shape missing" % name)
+    text = text.replace(
+        old_decl,
+        f"pub static {name}: std::sync::OnceLock{lt}{name}_SyncCell{lt}Box{lt}{ty}{gt}{gt}{gt}", 1)
+    old_ty = f"{name}_SyncCell{lt}{ty}{gt}"
+    if text.count(old_ty) != 2:
+        raise SystemExit(
+            "patch_radar_output: %s get_mut cast mentions %d, expected 2"
+            % (name, text.count(old_ty)))
+    text = text.replace(old_ty, f"{name}_SyncCell{lt}Box{lt}{ty}{gt}{gt}")
+    print("patch_radar_output: boxed huge static %s" % name)
+    return text
+
 
 def main() -> int:
     if len(sys.argv) != 3:
@@ -531,6 +575,9 @@ def main() -> int:
     text = cast_viewport_calls(text)
     text = fix_crtargs(text)
     text = publish_members(text)
+    text = box_zero_static(
+        text, "CNC_TileIcons_71", "[[u8; 147456]; 4]", "[0_u8; 147456]",
+        "Boxed by patch_radar_output.py: the tile icons are 589824 bytes; returning them by value through OnceLock overflowed debug test-thread stacks, so zero-initialise in place on the heap.")
     text = text.rstrip("\n") + "\n" + APPENDIX
     out.write_text(text)
     print("patch_radar_output: assertions passed, wrote %s" % out)

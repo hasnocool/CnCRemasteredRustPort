@@ -118,6 +118,23 @@ typedef unsigned short TextPrintType;
 #define TBLACK 0
 #define THEME_PICK_ANOTHER (-2)
 
+/*
+** The shipped release build defines `WIN32` (see the header comment
+** above: `TRUE_FALSE_DEFINED;ENGLISH;WIN32;NDEBUG;_WINDOWS;_USRDLL;
+** REDALERT_EXPORTS`), and `tools/prepare_goptions.py` /
+** `tools/regen_goptions.sh` both compile with it. The harness line in
+** `cpp/harness/run.sh` passes only `-DTRUE_FALSE_DEFINED`, so define
+** the shipped value here to keep the extraction self-contained:
+** `RESFACTOR` is 2, the `AllSurfaces.SurfacesRestored` redraw branch
+** (`GOPTIONS.CPP` `#ifdef WIN32`) is live, and the version-string
+** branch (`#ifndef WIN32`, whose `Version_Name()` and
+** `Fancy_Text_Print("%s...")` calls are outside this closure) is dead,
+** exactly as in the shipped `WIN32` build.
+*/
+#ifndef WIN32
+#define WIN32 1
+#endif
+
 #ifdef WIN32
 #define RESFACTOR 2
 #else

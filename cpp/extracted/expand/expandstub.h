@@ -51,6 +51,14 @@
 #ifndef EXPANDSTUB_H
 #define EXPANDSTUB_H
 
+/* The shipped build define (`RedAlert.vcxproj:71` carries `WIN32`), pinned
+** here so the C++ half takes the live `WIN32` body in `expand.cpp` (560x300
+** at (40, 50)) regardless of the harness compile line, matching the Rust
+** side. Without it the pre-WIN32 DOS branch (236x162) is compiled instead. */
+#ifndef WIN32
+#define WIN32 1
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>

@@ -593,7 +593,7 @@ pub unsafe fn WWWritePrivateProfileString_71(
             let mut __tmp_1 = { (vend as *const c_void) };
             let mut __tmp_2 = { (cnc_strlen((vend).cast_const())).wrapping_add(1_usize) };
             if __tmp_2 != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, __tmp_2)
+                ::std::ptr::copy(__tmp_1, __tmp_0, __tmp_2)
             }
             __tmp_0
         };

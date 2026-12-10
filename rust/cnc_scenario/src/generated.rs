@@ -3629,19 +3629,15 @@ impl<T> std::ops::Deref for Map_117_SyncCell<T> {
 unsafe impl<T> Sync for Map_117_SyncCell<T> {}
 unsafe impl<T> Send for Map_117_SyncCell<T> {}
 
-unsafe fn __static_init_Map_117() -> Map_117_SyncCell<MapClass> {
-    Map_117_SyncCell(unsafe { 
-    {
-        let mut __v: MapClass = std::mem::zeroed();
-        
-        __v
-    }
-
-    })
+unsafe fn __static_init_Map_117() -> Map_117_SyncCell<Box<MapClass>> {
+    // Boxed by patch_scenario_output.py: MapClass is 524312 bytes; returning it by value through OnceLock overflowed debug test-thread stacks, so zero-initialise in place on the heap.
+    let mut boxed: Box<std::mem::MaybeUninit<MapClass>> = Box::new_uninit();
+    unsafe { std::ptr::write_bytes(boxed.as_mut_ptr().cast::<MapClass>(), 0, 1); }
+    Map_117_SyncCell(unsafe { Box::from_raw(Box::into_raw(boxed) as *mut MapClass) })
 }
 
 /// The static, initialised exactly once.
-pub static Map_117: std::sync::OnceLock<Map_117_SyncCell<MapClass>> = std::sync::OnceLock::new();
+pub static Map_117: std::sync::OnceLock<Map_117_SyncCell<Box<MapClass>>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
@@ -3655,7 +3651,7 @@ pub unsafe fn Map_117_get() -> &'static MapClass {
 #[allow(non_snake_case)]
 pub unsafe fn Map_117_get_mut() -> &'static mut MapClass {
     let cell = Map_117.get_or_init(|| unsafe { __static_init_Map_117() });
-    &mut (*(cell as *const Map_117_SyncCell<MapClass> as *mut Map_117_SyncCell<MapClass>)).0
+    &mut (*(cell as *const Map_117_SyncCell<Box<MapClass>> as *mut Map_117_SyncCell<Box<MapClass>>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.

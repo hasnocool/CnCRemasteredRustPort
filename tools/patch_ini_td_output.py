@@ -23,6 +23,13 @@ What the translation still needs:
    field identical to `inistub.cpp`, plus `CNC_Ini_InitStatics`, which
    restores the house-type table and map dimensions the C++ static
    initializer sets (the wrapper's reset calls it).
+4. **The overlapping tail shift is a ``memmove``.**
+   ``WWWritePrivateProfileString`` shifts the tail with
+   ``memmove(vend + newlen, vend, strlen(vend) + 1)`` (``inistub.h:603``),
+   which overlaps whenever ``newlen`` is shorter than the tail; cpp2rust
+   lowers it to ``copy_nonoverlapping``, whose debug UB precondition
+   check aborts. It is rebound to ``ptr::copy``. The following
+   ``memcpy(vstart, value, newlen)`` keeps the non-overlapping form.
 
 Usage: patch_ini_td_output.py IN.rs OUT.rs
 """
@@ -270,6 +277,12 @@ def main(argv):
         if text.count(old) != count:
             raise SystemExit("patch_ini_td_output: CrtArg site %d != %d: %r" % (text.count(old), count, old[:40]))
         text = text.replace(old, new)
+    # The tail shift in WWWritePrivateProfileString is a memmove
+    # (inistub.h:603); ptr::copy is the overlapping copy.
+    memmove_old = "::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, __tmp_2)"
+    if text.count(memmove_old) != 1:
+        raise SystemExit("patch_ini_td_output: WWWrite memmove site %d != 1" % text.count(memmove_old))
+    text = text.replace(memmove_old, "::std::ptr::copy(__tmp_1, __tmp_0, __tmp_2)")
 
     text += GLOBALS
     Path(argv[2]).write_text(text)

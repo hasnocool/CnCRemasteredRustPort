@@ -29,6 +29,51 @@ def sub(text, pat, repl, why):
     print(f"patch_scenario: {why}: {n}")
     return new
 
+def box_zero_static(text, name, ty, must_contain, why):
+    # Re-home one huge all-zero static behind a Box so its initializer
+    # is written in place on the heap. Returning the value by value
+    # through OnceLock::get_or_init made every layer of that call in
+    # unoptimised builds reserve a full-size stack slot (MapClass is
+    # 524312 bytes: 65536 cells), which overflowed the default 2 MiB
+    # test-thread stack. The shape is asserted so a translator change
+    # that stops the initializer being all-zero fails here loudly.
+    # (Angle brackets via chr(60)/chr(62): keeps markup-like literals
+    # out of this patch script's own text.)
+    lt, gt = chr(60), chr(62)
+    pat = re.compile(
+        "unsafe fn __static_init_" + name + r"\(\) -> " + name
+        + "_SyncCell" + lt + re.escape(ty) + gt + r" \{([\s\S]*?)\n\}")
+    m = pat.search(text)
+    if not m:
+        raise SystemExit(f"patch_scenario: __static_init_{name} shape missing")
+    if must_contain not in m.group(1):
+        raise SystemExit(
+            f"patch_scenario: __static_init_{name} is not the asserted "
+            f"all-zero initializer ({must_contain!r} not in body)")
+    new_init = (
+        f"unsafe fn __static_init_{name}() -> {name}_SyncCell{lt}Box{lt}{ty}{gt}{gt} {{\n"
+        f"    // {why}\n"
+        f"    let mut boxed: Box{lt}std::mem::MaybeUninit{lt}{ty}{gt}{gt} = Box::new_uninit();\n"
+        f"    unsafe {{ std::ptr::write_bytes(boxed.as_mut_ptr().cast::{lt}{ty}{gt}(), 0, 1); }}\n"
+        f"    {name}_SyncCell(unsafe {{ Box::from_raw(Box::into_raw(boxed) as *mut {ty}) }})\n"
+        f"}}")
+    text = text[:m.start()] + new_init + text[m.end():]
+    old_decl = f"pub static {name}: std::sync::OnceLock{lt}{name}_SyncCell{lt}{ty}{gt}{gt}"
+    if text.count(old_decl) != 1:
+        raise SystemExit(f"patch_scenario: {name} static decl shape missing")
+    text = text.replace(
+        old_decl,
+        f"pub static {name}: std::sync::OnceLock{lt}{name}_SyncCell{lt}Box{lt}{ty}{gt}{gt}{gt}", 1)
+    old_ty = f"{name}_SyncCell{lt}{ty}{gt}"
+    if text.count(old_ty) != 2:
+        raise SystemExit(
+            f"patch_scenario: {name} get_mut cast mentions "
+            f"{text.count(old_ty)}, expected 2")
+    text = text.replace(old_ty, f"{name}_SyncCell{lt}Box{lt}{ty}{gt}{gt}")
+    print(f"patch_scenario: boxed huge static {name}")
+    return text
+
+
 
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
@@ -180,6 +225,10 @@ pub unsafe fn construct(this: *mut Self) {
 
     # 6. Publish fixed::Data for the lib.rs snapshot (shipped union member).
     text = sub(text, r"pub struct fixed \{\n    Data: anon_28,\n\}", "pub struct fixed {\n    pub Data: anon_28,\n}", "fixed Data pub")
+    # 7. Box the 512 KiB Map static (see box_zero_static).
+    text = box_zero_static(
+        text, "Map_117", "MapClass", "std::mem::zeroed",
+        "Boxed by patch_scenario_output.py: MapClass is 524312 bytes; returning it by value through OnceLock overflowed debug test-thread stacks, so zero-initialise in place on the heap.")
 
     Path(sys.argv[2]).write_text(text)
     return 0

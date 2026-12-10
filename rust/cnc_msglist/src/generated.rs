@@ -1128,7 +1128,7 @@ unsafe fn Trim_Message(
             let mut __tmp_6 = { (src.offset((i) as isize) as *const c_void) };
             let mut __tmp_7 = { ((((len) - (i)) + (1)) as usize) };
             if __tmp_7 != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_6, __tmp_5, __tmp_7)
+                ::std::ptr::copy(__tmp_6, __tmp_5, __tmp_7)
             }
             __tmp_5
         };
