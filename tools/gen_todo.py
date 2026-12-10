@@ -66,8 +66,8 @@ BLOCKQUOTE = """\
 # The status sentence the generator renders into TODO.md. "of the 428" is
 # spelled "of 428" nowhere — todo 5's grep must not find the bare phrase.
 STATUS_RE = (r"^\*\*Status: (\d+) migrated modules; (\d+) top-level translation "
-             r"units \((\d+) Red Alert \+ (\d+) Tiberian Dawn\)\.\*\* (\d+) remain\.")
-STATUS_ANY_RE = r"^\*\*Status:.*?\*\*\s*(\d+) remain\.\s*(.*)$"
+             r"units \((\d+) Red Alert \+ (\d+) Tiberian Dawn\)\.\*\* (-?\d+) remain\.")
+STATUS_ANY_RE = r"^\*\*Status:.*?\*\*\s*(-?\d+) remain\.\s*(.*)$"
 
 # The defined denominator sentence (todo 5). The status paragraph (:7-9) is
 # budgeted at three lines and the plan pins TODO.md's line numbers above the
@@ -632,8 +632,8 @@ def main() -> int:
     todo_lines[i] = todo_lines[i].replace("%d units reach `function.h`" % int(m.group(1)),
                                           "%d units reach `function.h`" % fn_h)
 
-    i = find_line(r"bulk of the \d+ that remain", "the remain fragment")
-    m = re.search(r"bulk of the (\d+) that remain", todo_lines[i])
+    i = find_line(r"bulk of the -?\d+ that remain", "the remain fragment")
+    m = re.search(r"bulk of the (-?\d+) that remain", todo_lines[i])
     if not stale_file and int(m.group(1)) != remain:
         drift("TODO.md:%d (remain)" % (i + 1), remain, int(m.group(1)))
     todo_lines[i] = todo_lines[i].replace("bulk of the %d that remain" % int(m.group(1)),
