@@ -1,7 +1,7 @@
 # CnC Remastered → Rust
 
 Working notes for migrating the C&C Remastered Collection C++ source
-to Rust (348-crate workspace; see "What works today").
+to Rust (490-crate workspace; see "What works today").
 
 ## Read this first
 
@@ -27,7 +27,7 @@ to Rust (348-crate workspace; see "What works today").
 
 ## What works today
 
-Four hundred and thirty-four crates — `cnc_support` plus 433 migrated modules — are translated into
+Four hundred and ninety crates — `cnc_support` plus 389 migrated modules of the 428 denominator (and 61 further migrated crates outside it) — are translated into
 dependency-free Rust and checked against
 the original C++ with differential harnesses — including on **real asset bytes
 from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files)
@@ -133,15 +133,17 @@ updated to match.
 ### What is left, and why
 
 `tools/categorize_modules.py` and `tools/trial_batch.py` survey the tree. The
-denominator, defined once and reused everywhere: **433 migrated modules of 428
+denominator, defined once and reused everywhere: **389 migrated modules of 428
 top-level translation units (271 Red Alert + 157 Tiberian Dawn); a further 66
-shipped units sit in `WIN32LIB/` (58) or carry mixed-case names (8) and are
-recorded, not attempted** (67 before todo 7 deleted the stray probe
-`REDALERT/ft.cpp`, one of the 9 mixed-case files). Of those, **44 are ready and
+shipped units sit in `WIN32LIB/` (58) or carry mixed-case names (8): 52 of the
+WIN32LIB units now have `*_w32` crates, and of the mixed-case units `MiscAsm`
+and `DLLInterfaceEditor` (both games) are migrated, `DLLInterface` (both games)
+remains a wall, and `Shape` (both games) is carried by `cnc_shape`** (67 before
+`REDALERT/ft.cpp`, one of the 9 mixed-case files). Of those, **44 units (42 stems) are ready and
 44 are compiled out entirely** (the 45 was
 a stale hand-tally — superseded by `tools/gen_todo.py`'s `assert ready-units
-(per-row ok-needs-header-closure): 44`; the classifier's `hybrid-ready` bucket
-is a different, larger count — 57, REDALERT 53 + TIBERIANDAWN 4) — and
+(per-row ok-needs-header-closure): 42`; the classifier's `hybrid-ready` bucket
+is a different, larger count — 57, REDALERT 52 + TIBERIANDAWN 5) — and
 the second number is this turn's correction: the classifier only knew about
 `#if (0)`, so twenty-two more units whose bodies sit inside a build symbol this
 build never defines (`WOLAPI_INTEGRATION`, which is defined nowhere in the tree,
@@ -151,10 +153,10 @@ being counted as candidates. `iconlist.cpp`, `rawolapi.cpp` and `wolapiob.cpp` �
 game's own flags, and the classifier now asks the preprocessor rather than
 guessing which symbols are dead (see `docs/hybrid-migration.md` for the
 measurement and the two host artefacts it had to get past). The rest are not
-ready: 159 Red Alert and 118 Tiberian Dawn files include `function.h`, the header
+ready: 177 Red Alert and 145 Tiberian Dawn files include `function.h`, the header
 that pulls in the whole object model (the 168 was a stale tally — superseded by
-`tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277
-(REDALERT 159 + TIBERIANDAWN 118)`), and the remainder are blocked by bitfields, `goto`,
+`tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 322
+(REDALERT 177 + TIBERIANDAWN 145)`), and the remainder are blocked by bitfields, `goto`,
 inheritance or virtuals — except the ones the new recipe reaches: `flasher`, `facing` and `fuse` are the
 first three `function.h` units migrated, because after the preprocessor each needed
 a handful of symbols from the umbrella rather than the object model — and `fuse`
@@ -226,8 +228,8 @@ tools/reproduce_all.sh             # every regen_*.sh must reproduce its checked
 
 `tools/reproduce_all.sh` is the contract that keeps the two halves honest: a
 re-translation that silently changed shape, or a patch whose post-steps no
-longer match, fails there rather than in a reviewer's diff. All 327 tracked regen scripts reproduce today (347 checked-in
-translations covered).
+longer match, fails there rather than in a reviewer's diff. All 449 regen scripts write the 450 checked-in
+translations (coverage asserted by `tools/gen_todo.py`; byte-for-byte reproduction is `tools/reproduce_all.sh`'s job).
 
 ## Layout
 
@@ -295,5 +297,5 @@ translations covered).
 | `cpp/extracted/` | pre-transformed module extractions, one directory per module |
 | `cpp/harness/` | differential tests against the original C++, on real assets |
 | `rust/` | Rust workspace (`cnc_support`, `cnc_base64`, `cnc_crc`, `cnc_lcw`, `cnc_random`, `cnc_fixed`, `cnc_sha`, `cnc_rect`, `cnc_blowfish`, `cnc_lcwuncmp`, `cnc_rgb`, `cnc_hsv`, `cnc_mp`, `cnc_dtable`, `cnc_itable`, `cnc_straw`, `cnc_pipe`, `cnc_crcstraw`, `cnc_crcpipe`, `cnc_b64straw`, `cnc_b64pipe`, `cnc_blwstraw`, `cnc_blowpipe`, `cnc_lcwstraw`, `cnc_lcwpipe`, `cnc_palette`, `cnc_lzo1xc`, `cnc_lzo1xd`, `cnc_lzostraw`, `cnc_lzopipe`, `cnc_lzwstraw`, `cnc_lzwpipe`, `cnc_rndstraw`, `cnc_shastraw`, `cnc_shapipe`, `cnc_pkstraw`, `cnc_pkpipe`, `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`,
-`cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, …) — truncated list; full 348 in `rust/Cargo.toml` |
+`cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, …) — truncated list; full 490 in `rust/Cargo.toml` |
 | `docs/` | findings, plan, and minimal repros |

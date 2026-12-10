@@ -9,7 +9,7 @@ Rust. This document records the pipeline and the completed slices.
 
 | Piece | State |
 |---|---|
-| `rust/` workspace (348 crates: `cnc_support` plus 347 migrated modules, ending in `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`, `cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, `cnc_const`, `cnc_getcpu`, `cnc_wolstrng`, `cnc_key`, `cnc_lzwotraw`, `cnc_readline`, `cnc_connect`, `cnc_udpaddr`, `cnc_checkbox_td`, `cnc_txtlabel_td`, `cnc_ending`, `cnc_shapebtn_td`, `cnc_toggle`, `cnc_toggle_td`, `cnc_shapebtn`, `cnc_cheklist_td`, `cnc_descdlg`, `cnc_txtlabel`, `cnc_rules_td`, `cnc_control_td`, `cnc_carry`, `cnc_control`, `cnc_credits_td`, `cnc_control_td`, `cnc_carry`, `cnc_control`, `cnc_credits_td`, `cnc_confdlg`, `cnc_bar`, `cnc_checkbox`, `cnc_descdlg_td`) | working |
+| `rust/` workspace (490 crates: `cnc_support` plus 389 migrated modules of the 428 denominator and 61 further migrated crates outside it, including `cnc_drive`, `cnc_foot`, `cnc_drive_td`, `cnc_foot_td`, `cnc_house`, `cnc_turret_td` and the `cnc_*_w32` family) | working |
 | cpp2rust → standalone Rust (no `libcc2rs`) | working |
 | C ABI boundary + C++ differential harness | working |
 | Differential testing against real installed game assets | working |
@@ -1368,34 +1368,38 @@ translation rather than the test).
 More importantly, finishing this module is when the survey stops being a
 to-do list. The categoriser's "hybrid-ready" bucket counts files that **parse**
 after the header shims; triaging the 57 that were left (the classifier's
-`hybrid-ready` bucket, which `tools/gen_todo.py` asserts at 57 — REDALERT 53 +
-TIBERIANDAWN 4) by what they actually
+`hybrid-ready` bucket, which `tools/gen_todo.py` asserts at 57 — REDALERT 52 +
+TIBERIANDAWN 5) by what they actually
 *depend on* is what says what is genuinely left:
 
 | Blocked by | Modules (of the remaining 57) |
 |---|---|
 | `function.h` / the OO model | `aircraft`, `building`, `cell`, `display`, `factory`, `bdata`, `cdata`, and roughly 150 more |
 | concrete inheritance | `expand` (`ListClass`), `cheklist` (`ListClass`), `cdfile` / `ccfile` / `edit` (`FileClass`) — `iconlist` is *not* here: it is compiled out |
-| Windows GDI / COM / Winsock | `cominit` (COM), `ccdde`/`dde` (Tiberian Dawn, `<windows.h>`), `dllinterfaceeditor`, `connect`, `wspipx`/`wsproto`/`wspudp` — `bmp8`, `dibfile`, `dibutil` and the WOL layer are *not* here: they are compiled out or migrated |
+| Windows GDI / COM / Winsock | `ccdde`/`dde` (Tiberian Dawn, `windows.h`), `connect`, `wspipx`/`wsproto`/`wspudp` — `bmp8`, `dibfile`, `dibutil` and the WOL layer are *not* here: they are compiled out or migrated; `cominit` and `dllinterfaceeditor` are migrated |
 | DOS DPMI / Win16 | `combuf`, `mplib`, `mpmgrd`, `conquer` (the DOS bits), `dynavec` |
-| assembly interfaces | `getcpu` (`Detect_MMX_Availability`, `CPUType`, `VendorID` live in `.ASM`), `lcwuncmp`'s sibling routines |
+| assembly interfaces | `lcwuncmp`'s sibling routines (`getcpu` migrated as `cnc_getcpu`, its CPUID leaves ported) |
 | vendor headers | `bench`/`mpu` (MPU-401 hardware MIDI) |
-| shipped-source bugs | `lzwotraw` (declares `stageing_buffer`, uses `staging_buffer` -- it does not compile), `wolstrng` |
+| shipped-source bugs | `wolstrng` (`lzwotraw` migrated as `cnc_lzwotraw`; its shipped defects are corrected in the extraction) |
 | dead or trivial | `class` (comments only), `stub` (a `main()`), `_wsproto` (one global) |
 | **migrated** | `ini`, `buff`, `shape`, `mixfile`, `packet`, `ramfile`, `bfiofile`, `xstraw`/`xpipe`, `bmp8`, `flasher`, `facing`, `fuse`, `intro` (Red Alert **and** Tiberian Dawn), `ipx95`, `face`, `door`, `coord`, `fly`, and the 39 before them |
 
-So the honest count is the defined sentence, not a bare denominator: **433
+So the honest count is the defined sentence, not a bare denominator: **389
 migrated modules of 428 top-level translation units (271 Red Alert + 157
 Tiberian Dawn); a further 66 shipped units sit in `WIN32LIB/` (58) or carry
-mixed-case names (8) and are recorded, not attempted** (67 before todo 7
-deleted the stray probe `REDALERT/ft.cpp`, one of the 9 mixed-case files),
-**and of the rest, none of the remaining "hybrid-ready" ones is
-differential-testable without either the heap-allocation closure
-(`function.h`) or an operating system this project does not target.** (The 58
-this paragraph previously paired with the bare denominator is kept as the
-record of that turn; the current generator count is
-`migrated-modules (crates minus cnc_support)`: 347 (348 crates including
-`cnc_support`); `TODO.md` carries both figures the same way.)
+mixed-case names (8): 52 of the WIN32LIB units now have `*_w32` crates, and
+of the mixed-case units `MiscAsm` and `DLLInterfaceEditor` (both games) are
+migrated, `DLLInterface` (both games) remains a wall, and `Shape` (both
+games) is carried by `cnc_shape`** (67 before todo 7 deleted the stray probe
+`REDALERT/ft.cpp`, one of the 9 mixed-case files), **and of the rest, none of
+the remaining "hybrid-ready" ones is differential-testable without either the
+heap-allocation closure (`function.h`) or an operating system this project
+does not target.** (The 58 this paragraph previously paired with the bare
+denominator is kept as the record of that turn; the current generator count
+is `migrated-modules (denominator units with real migration evidence)`: 389
+(490 crates including `cnc_support`, 39 of them denominator scaffolds and 61
+migrated crates outside the denominator); `TODO.md` carries both figures the
+same way.)
 
 The full decomposition, read off the disk rather than asserted: **494 `.cpp`
 files on disk (any case, any depth) = 428 top-level `.CPP` translation units +
@@ -1411,7 +1415,7 @@ ready bucket entirely — `iconlist`, `rawolapi`, `wolapiob`, `woledit`, Red Ale
 `dde` and `ccdde` are compiled out behind a build symbol this build never defines
 (see the case study above). What was 48 ready units is 45 (both tallies are that
 turn's — superseded by `tools/gen_todo.py`'s `assert ready-units (per-row
-ok-needs-header-closure): 44`; the classifier's `hybrid-ready` bucket is 57), of
+ok-needs-header-closure): 42`; the classifier's `hybrid-ready` bucket is 57), of
 which 39 are already
 inside a crate. The 39+6 that remain are each blocked with the evidence recorded
 in the table, and four of them (`stub.cpp`, `_wsproto.cpp`, `int.cpp`, `packet.cpp`
@@ -1872,7 +1876,7 @@ preprocessor could answer:
 
 And the bucket itself shrank from 48 "needs header closure" units to **45**
 (both tallies are that turn's — superseded by `tools/gen_todo.py`'s `assert
-ready-units (per-row ok-needs-header-closure): 44`; the classifier's
+ready-units (per-row ok-needs-header-closure): 42`; the classifier's
 `hybrid-ready` bucket is 57): six
 left it, all compiled out, none of them migratable and none of them worth another
 attempt. The remaining 45 include 39 already inside a crate; the unmigrated ones
@@ -2530,7 +2534,7 @@ not target is done.
 What is next is therefore not a translation but a decision:
 ## Band 3 — the object-model wall (measured, not queued)
 
-These five units are **not in the migration queue**. Their measurements establish the boundary the hybrid route cannot cross. The plan intends two non-migration routes for these units:
+These five units were **not in the migration queue** when measured. Their measurements establish the boundary the hybrid route cannot cross; `turret` and the `FootClass`/`DriveClass` closure below have since been migrated. The plan intends two non-migration routes for these units:
 
 1. **Reimplement under the object model** — push the OO layer into the C++ core and draw a C ABI around the remainder (the "stub/de-virtualise" route, three times proven on `cnc_flasher`, `cnc_facing`, `cnc_fuse`). This is the route for units whose closure reaches `function.h` but whose own logic could be wrapped behind a C ABI.
 
@@ -2538,18 +2542,18 @@ These five units are **not in the migration queue**. Their measurements establis
 
 | Unit | Measured count | Why it is band 3 |
 |---|---|---|
-| `turret` (Tiberian Dawn) | 10 live statements; 3,541-line umbrella-stripped closure (3,549 under shipped defines); one base constructor (`DriveClass(classid, house)`); two undefined `virtual`s; `FOOT.H` 38 `virtual` declarations | The `calcx`/`calcy` wall is closed, but what remains is transcribing `DriveClass`'s 2,338-line `FootClass`-derived movement — the whole `function.h` closure, not a migratable module. Route: reimplement under object model. |
+| `turret` (Tiberian Dawn) | 10 live statements; 3,541-line umbrella-stripped closure (3,549 under shipped defines); one base constructor (`DriveClass(classid, house)`); two undefined `virtual`s; `FOOT.H` 38 `virtual` declarations | **CLOSED — migrated**: `cnc_turret_td` (Tiberian Dawn) and `cnc_turret` (Red Alert), each with a crate, a harness and a regen script; the `DriveClass` closure it delegated to is migrated as `cnc_drive`/`cnc_drive_td` and `FootClass` as `cnc_foot`/`cnc_foot_td`. Route taken: reimplement under object model. |
 | `stats` (Red Alert) | 30 own live lines (shipped defines); reaches `Winsock`/`CPUType`; `FTIMER.H` defect same as `door` (19→0) | On the wrong side of the `WIN32` question — live only under shipped defines; reaches Windows APIs the tree does not have. Route: reimplement under object model. |
 | `tracker` (Red Alert) | 55 live lines walking global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` (provisional) | Every line walks the object model — the 277-file `function.h` blocker itself. Route: reimplement under object model. |
 | `ABSTRACT.CPP` (Red Alert) | 27 live lines (30 own + 5 with umbrella); hand-manipulates vtable pointer in `Delete_This` | Direct vtable manipulation — impossible to translate faithfully. Route: declared impossible / VMT-dependent. |
-| `FootClass` / `TechnoClass` core | The base hierarchy behind `turret`, `stats`, `tracker`, and 200+ other units | Concrete bases with data and inline virtuals; the whole `function.h` umbrella. Route: declared impossible / VMT-dependent. |
+| `FootClass` / `TechnoClass` core | The base hierarchy behind `turret`, `stats`, `tracker`, and 200+ other units | Concrete bases with data and inline virtuals; the whole `function.h` umbrella. **Closed in part**: `FootClass` and `DriveClass` are migrated as `cnc_foot`/`cnc_drive` and their Tiberian Dawn twins. Route for the remainder: declared impossible / VMT-dependent. |
 
-So the boundary is explicit: three units (`turret`, `stats`, `tracker`) could in principle be reimplemented by pushing their OO layer into the C++ core and drawing a C ABI around the remainder — the route `cnc_flasher`, `cnc_facing`, `cnc_fuse` proved three times. Two units (`ABSTRACT.CPP` and the `FootClass`/`TechnoClass` core) manipulate virtual-method tables by hand and are declared impossible to translate faithfully; no amount of stubbing can recover the vtable layout the original code depends on.
+So the boundary is explicit for what remains: `turret`, `FootClass`, `DriveClass` and `house` have been migrated (see the disposition table), while `stats` and `tracker` could in principle be reimplemented by pushing their OO layer into the C++ core and drawing a C ABI around the remainder — the route `cnc_flasher`, `cnc_facing`, `cnc_fuse` proved three times. `ABSTRACT.CPP` manipulates virtual-method tables by hand and is declared impossible to translate faithfully; no amount of stubbing can recover the vtable layout the original code depends on.
 
-1. **The `function.h` layer.** 159 Red Alert and 118 Tiberian Dawn files include
+1. **The `function.h` layer.** 177 Red Alert and 145 Tiberian Dawn files include
    the umbrella that pulls in the whole object model (the 168 was a stale tally —
    superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes
-   function.h: 277 (REDALERT 159 + TIBERIANDAWN 118)`). Each of those needs its
+   function.h: 322 (REDALERT 177 + TIBERIANDAWN 145)`). Each of those needs its
    OO layer pushed into the C++ core and a C ABI drawn around the remainder --
    a port of the core, not a translation.
 2. **The 44 compiled-out units** (`#if (0)` from top to bottom, `PACKET.CPP`
@@ -2563,9 +2567,9 @@ So the boundary is explicit: three units (`turret`, `stats`, `tracker`) could in
 
 ### What is left of the "hybrid-ready" bucket, and why
 
-The survey still classifies 44 Red Alert / Tiberian Dawn units as needing only
+The survey still classifies 44 Red Alert / Tiberian Dawn units (42 unique stems) as needing only
 a header closure (the 48 was a stale tally — superseded by `tools/gen_todo.py`'s
-`assert ready-units (per-row ok-needs-header-closure): 44`). Accounted for, one
+`assert ready-units (per-row ok-needs-header-closure): 42`). Accounted for, one
 line each — a module is either already
 migrated, already translated inside a bigger closure, or blocked by something a
 translation cannot remove:
@@ -2584,7 +2588,7 @@ translation cannot remove:
 | `ipx95.cpp` | migrated as `cnc_ipx95`. Its closure is **two words** — `BOOL` (a typedef) and `__stdcall` (a macro) — and neither is behaviour, so it is the first unit whose closure carries none. Fifteen constant-returning functions, all of them complete: the file's own comment is "Stub in old IPX here ST - 12/20/2018", the path taken when IPX is unavailable. `ipx.h` does not declare `IPX_Broadcast_Packet`, so the harness declares it locally. |
 | `stats.cpp` | **measured, and the wall is narrower than it looked**: the `FTIMER.H` defect is the same one `door` solved (19 errors to 0 by qualifying the 16 sites), and `CDTimerClass`'s six bodies were never missing -- they live inline in `ftimer.h`, and the translator was only skipping the member-init lists that name a base. What remains is `TimerClass` itself and `stats`'s own `statsbar`/`StatsBar` closure, which reaches `RAWSTEP.CPP`'s `Stuff` shapes and `TIMER.CPP`'s `CDTimerClass` bodies through the object model -- not attempted yet. |
 | `intro.cpp` (Tiberian Dawn) | migrated as `cnc_intro_td`. Four symbols, two assignments, and **not** the Red Alert twin: `HOUSE_GOOD` is 0 here, not 8, because `HOUSE_NONE` is the only negative value and `HOUSE_GOOD` immediately follows it. In *this* enum 8 is `HOUSE_MULTI5`, so a constant carried over would assign a multi-player house. |
-| `rand.cpp` | **blocked, and measured**: 34 live lines of real logic — a 256-entry deterministic table walk, `Sim_Random` — whose closure is `Fixed_To_Cardinal`. That is declared with an `#pragma aux` **MASM** block in `JSHELL.H`, and the tree's only C++ body (`COORD.CPP:346`) is itself inline asm and sits behind `#ifdef OBSOLETE` with "replaced by assembly in COORDA.ASM". So `Sim_IRandom` reaches the assembler; `Sim_Random` needs nothing, and the unit is not complete without both. |
+| `rand.cpp` | migrated as `cnc_rand` (Red Alert) and `cnc_rand_td` (Tiberian Dawn), each with a crate, a harness and a regen script. `Fixed_To_Cardinal` is re-spelled as the pure 32-bit integer expression its six MASM instructions compute. |
 | `stats.cpp` / `ipx95.cpp` | 30 and 33 live lines referencing no class, reaching `<windows.h>`/Winsock — the Windows blocker. |
 | `intro.cpp` (Red Alert) | migrated as `cnc_intro`. Two symbols (`HousesType` from `DEFINES.H`, `Whom` from `EXTERNS.H`) and one assignment; `HOUSE_GOOD` is 8, measured by walking the enum, and the whole module rests on it. |
 | `ccmpath.cpp` | **not reachable, and measured**: 16 live lines and *no header of its own* — `Init_MPATH` is declared in `FUNCTION.H:783` and the other three functions are declared nowhere in the tree. A stub would have to supply declarations the shipped tree does not. |
@@ -2594,25 +2598,25 @@ translation cannot remove:
 | `fly.cpp` | **measured, and the wall is gone**: its closure was `Coord_Move` -> `Move_Point` -> `calcx`/`calcy`, recorded as "raw MSVC `__asm`, no route that does not reach the assembler". That was wrong about the cause -- the two functions are a **pure integer expression**, re-spelled and verified against the real instructions over 67,708,864 pairs. `COORD.CPP` itself is migrated as `cnc_coord`, so the wall is closed and what remains is `fly`'s own `FlyClass` plus `DriveClass`. |
 | `door.cpp` | migrated as `cnc_door`. Its wall was **solvable in two parts**: `FTIMER.H` carries a genuine C++ defect -- `TTimerClass<T>` and `CDTimerClass<T>` reach their dependent base's `Started`/`Timer` unqualified, which no conforming compiler accepts, 19 errors -- repaired by qualifying exactly the 16 sites the compiler names (measured, 19 to 0); and `JSHELL.H` reaches `<conio.h>`, the DOS console header, for `getch`/`kbhit` the module never uses, which `doorstub.h` supplies instead. And there *was* a `FTIMER.CPP`: the six bodies live inline in `ftimer.h`, so they were never missing -- only the translator was skipping every member-init list that names a base, which the post-pass restores. |
 | `tracker.cpp` | **blocked by the object model itself**: 55 live lines, and every one of them walks the global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` -- the whole object model, which is what the 277-file blocker is (the 286 was a stale tally — superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277`). |
-| `turret.cpp` | **measured, and the wall is gone but the closure is not**: its three constructors and its destructor are the whole unit, and the third delegates to `DriveClass(classid, house)` -- which is `DRIVE.CPP`, 2,338 lines of `FootClass`-derived movement. The `calcx`/`calcy` wall it was recorded against is closed, and what remains is transcribing that closure the way `bfiostub.h` spells `RawFileClass`. |
+| `turret.cpp` | migrated as `cnc_turret` (Red Alert) and `cnc_turret_td` (Tiberian Dawn), each with a crate, a harness and a regen script. The `DriveClass` closure its constructor delegates to is migrated as `cnc_drive`/`cnc_drive_td` (below). |
 | `facing.cpp` | migrated as `cnc_facing`. Its umbrella was supplying four of the five names it needed from headers that *are* in the tree, and one — `ABS` — from the missing vendor `<wwlib32.h>`, which is spelled as the macro its use site has to mean and disclosed as a deviation. See the case study. |
 | `int.cpp` | one translation unit of four statics (`bignum::Error` and the rest); they are inside the `pk`, `ini` and `mixfile` closures, which is why those slices carry them. |
 | `stub.cpp`, `_wsproto.cpp` | no code: a `main()` and one global. |
 | `ramfile.cpp` | migrated as `cnc_ramfile`. Its `FileClass` base is a *pure* ABC with **no data members** — and the feasibility note's prediction for that case was wrong: see the case study below. |
 | `bfiofile.cpp` | migrated as `cnc_bfiofile`. Its own logic is written against the *base's* primitives — seven qualified `RawFileClass::` calls reaching the disk — so the base had to be in the closure. See the `cnc_bfiofile` case study below. |
 | `iconlist.cpp` | **compiled out**: the whole body, line 16 to 907, is inside `#ifdef WOLAPI_INTEGRATION`, which is defined nowhere in the tree — not a header, not a makefile, not a project file. Preprocesses to zero lines. |
-| `lzwotraw.cpp` | **the shipped source does not compile**: line 162 declares `stageing_buffer` and line 163 reads `staging_buffer`. It is the `File` variant on top of that. |
+| `lzwotraw.cpp` | migrated as `cnc_lzwotraw`, with a crate, a harness and a regen script. Its shipped defects (the `stageing_buffer`/`staging_buffer` mismatch and the other misspellings) are corrected in the extraction and asserted absent by the pre-pass. |
 | `sprite.cpp` | `#include <wwlib32.h>` — a vendor library that is not in the tree (nor anywhere on disk). |
 | `carry.cpp` | 64 live lines, and `BuildingTypeClass`, `CarryoverClass`, `InfantryTypeClass`, `UnitTypeClass` and `VesselTypeClass` in tow — the object model, i.e. the 277-file blocker (the 286 was a stale tally — superseded by `tools/gen_todo.py`'s `assert verdict blocked: includes function.h: 277`). |
 | `key.cpp` / `keyboard.cpp` | `key.h` includes `<windows.h>` *and* `..\wwflat32\include\keyboard.h`; the keyboard buffer is filled from the Windows message loop. |
 | `w95trace.cpp` | migrated as `cnc_w95trace`, with a crate, a harness and a regen script. |
-| `cominit.cpp` | live, and reachable: nine lines survive the preprocessor, `ComInit::ComInit` calling `OleInitialize`. Blocked on COM, not on translation. |
+| `cominit.cpp` | migrated as `cnc_cominit`, with a crate, a harness and a regen script. Its nine live lines call `OleInitialize`/`OleUninitialize` through the win32shim stub spellings. |
 | `dde.cpp` / `ccdde.cpp` (Red Alert) | **live under shipped defines; unqueued this plan**: `#ifdef WIN32` from line 44/52 to the end, and the shipped `RedAlert.vcxproj:71` defines `WIN32` on the command line — so under the shipped flags `dde.cpp` measures 83 and `ccdde.cpp` 130 own live lines (both 0 under `-DTRUE_FALSE_DEFINED` alone; GAP-10 verdict below). The earlier "compiled out" reading was a premise about where `WIN32` comes from, corrected below. |
 | `internet.cpp` / `tcpip.cpp` (Red Alert) | **live under shipped defines; unqueued this plan**: `#ifdef WIN32` from line 50/56; 198 and 382 own live lines under the shipped flags (both 0 under `-DTRUE_FALSE_DEFINED` alone) — GAP-10 measurements. |
 | `rawolapi.cpp`, `wolapiob.cpp`, `woledit.cpp` | **compiled out**: the same `#ifdef WOLAPI_INTEGRATION`, from the first conditional to the last, with no `#else` to fall back on. Each preprocesses to zero lines — 1,911, 3,065 and 137 lines of source, none of it live. |
 | `mplib.cpp` | migrated as `cnc_mplib`, with a crate, a harness and a regen script. |
 | `mpmgrd.cpp` | DOS DPMI: `<i86.h>`, `magic.h`, `rtq.h`. |
-| `getcpu.cpp` | the routines it calls (`Detect_MMX_Availability`, `CPUType`, `VendorID`) live in `.ASM`. |
+| `getcpu.cpp` | migrated as `cnc_getcpu`, with a crate, a harness and a regen script. Its CPUID closure (`Detect_MMX_Availability`, `CPUType`, `VendorID`) is ported from the `CPUID.ASM` leaves. |
 | `bmp8.cpp` | migrated as `cnc_bmp8`, the way `mixfile` was: the module's own logic is the read and the palette transform, and `bmp8stub.h` spells the GDI surface over stdio and a recorder — `ReadFile` records each request and its bytes, `CreatePalette` records the 256 entries it is handed, `CreateDIBitmap` records the info header. What is *not* here: `drawBmp`, which is GDI end to end, and the shipped `~BMP8`, which spells `hBitmap` where the class declares `hBMP` — so the file as shipped does not compile at all, and the pre-pass corrects it (see the case study below). |
 | `dibfile.cpp` / `dibutil.cpp` | their bodies are inside `#if (0)` ("ST - 5/8/2019"), and what they *would* call is `dibapi.h`'s GDI layer. |
 | `mpu.cpp` | `Get_CPU_Clock` is inline assembly (`db 0fh,031h`) under a `__BORLANDC__` guard that is never defined. |
@@ -2673,6 +2677,11 @@ translation cannot remove:
 | `mapedtm.cpp` (Tiberian Dawn) | migrated as `cnc_mapedtm_td`, with a crate, a harness and a regen script. |
 | `mapeddlg.cpp` (Red Alert) | migrated as `cnc_mapeddlg`, with a crate, a harness and a regen script. |
 | `mapeddlg.cpp` (Tiberian Dawn) | migrated as `cnc_mapeddlg_td`, with a crate, a harness and a regen script. |
+| `drive.cpp` (Tiberian Dawn) | migrated as `cnc_drive_td`, with a crate, a harness and a regen script. |
+| `drive.cpp` (Red Alert) | migrated as `cnc_drive`, with a crate, a harness and a regen script. |
+| `foot.cpp` (Red Alert) | migrated as `cnc_foot`, with a crate, a harness and a regen script. |
+| `cdfile.cpp` (Red Alert) | migrated as `cnc_cdfile`, with a crate, a harness and a regen script. |
+| `rawfile.cpp` | migrated as `cnc_rawfile` (Red Alert) and `cnc_rawfile_td` (Tiberian Dawn), each with a crate, a harness and a regen script. |
 
 **GAP-10 verdict (measured 2026-12-07; re-run with `python3 tools/measure_units.py --defines shipped REDALERT/STATS.CPP`):** the shipped build supports reading (b) — `WIN32` rides the command line (`RedAlert.vcxproj:71`), so of the five contested units `ccdde.cpp`/`dde.cpp`/`internet.cpp`/`tcpip.cpp`/`stats.cpp`, all read 0 own live lines under `-DTRUE_FALSE_DEFINED` alone but under the shipped defines measure 130/83/198/382/30 own live lines, and branch (b) was taken: `dde`, `ccdde`, `internet` and `tcpip` are recorded above as `live under shipped defines; unqueued this plan` (no migration rows; the next plan owns them), while `stats.cpp`'s existing live rows stand. Supporting facts, all grepped/measured: live `#define WIN32` exists at exactly `REDALERT/WIN32LIB/RAWFILE.H:42`, `REDALERT/WIN32LIB/TIMER.H:39`, `REDALERT/WIN32LIB/wwstd.h:46`, `REDALERT/WIN32LIB/MODEMREG.H:18`, `TIBERIANDAWN/REAL.H:124`, `TIBERIANDAWN/WIN32LIB/RAWFILE.H:42`, `TIBERIANDAWN/WIN32LIB/TIMER.H:39`, `TIBERIANDAWN/WIN32LIB/MODEMREG.H:18` (plus `WIN32_LEAN_AND_MEAN` spellings and two commented-out lines the grep also surfaces); no game unit's include chain reaches `REAL.H` — no source file `#include`s it anywhere in the tree, it is referenced only by `TiberianDawn.vcxproj:273`'s `ClInclude` list — and the four WIN32LIB sites are `#ifndef WIN32` fallbacks that cannot fire once the command line defines the symbol, so no header hands any of the five units `WIN32` under bare protocol flags (their `#ifdef WIN32` guards sit before every include and each unit's full expansion is 0 lines under flag set (a)). Evidence: `.omo/evidence/task-1-migrate-remaining-units.md`.
 
