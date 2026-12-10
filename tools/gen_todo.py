@@ -83,12 +83,110 @@ DENOMINATOR = (
     "The denominator, defined once (todo 5), rendered here from the census: "
     "**%d migrated modules of %d top-level translation units (%d Red Alert + "
     "%d Tiberian Dawn); a further %d shipped units sit in `WIN32LIB/` (%d) or "
-    "carry mixed-case names (%d) and are recorded, not attempted** (67 before "
+    "carry mixed-case names (%d): %d of the WIN32LIB units now have `*_w32` "
+    "crates, and of the mixed-case units `MiscAsm` and `DLLInterfaceEditor` "
+    "(both games) are migrated, `DLLInterface` (both games) remains a wall, "
+    "and `Shape` (both games) is carried by `cnc_shape`** (67 before "
     "todo 7 deleted the stray probe `REDALERT/ft.cpp`, one of the 9 mixed-case "
     "files). The classifier's `glob(\"*.CPP\")` never sees those %d -- they "
     "are the difference between the %d `.cpp` files on disk (any case, any "
     "depth) and the %d top-level `.CPP` units -- and no bucket in this file "
-    "counts them.")
+    "counts them in the denominator.")
+
+
+# Multi-module harness/regen stems. Two harnesses carry more than one module,
+# because the modules are two halves of one thing -- `dtable` and `itable` are
+# the data tables, and `straw` and `pipe` are the two ends of a stream. The
+# `_diptabl_w32` entries are the same kind of aliasing: the crate stem carries
+# a leading underscore (`cnc__diptabl_w32`, from `_DIPTABL.CPP`) that the
+# harness and regen names (`diptabl_w32_diff.cpp`, `regen_diptabl_w32.sh`)
+# do not.
+MULTI = {
+    "dtable": "data_tables", "itable": "data_tables",
+    "straw": "straw_pipe", "pipe": "straw_pipe",
+    "lzo1x": "lzo", "lzo1xc": "lzo", "lzo1xd": "lzo",
+    "_diptabl_w32": "diptabl_w32", "_diptabl_w32_td": "diptabl_w32_td",
+}
+
+
+def denominator_units(out: str) -> list:
+    """(stem, game) for every per-unit classifier row: the 428 denominator."""
+    found = []
+    for line in out.split("\n"):
+        m = re.match(r"^(\S+\.CPP)\s+(REDALERT|TIBERIANDAWN)\s+\d+\s+", line)
+        if m:
+            found.append((m.group(1).lower()[:-4], m.group(2)))
+    return found
+
+
+def canonical_crate(stem: str, game: str, crate_set: set) -> str:
+    """The game-correct crate for a denominator unit, or its bare name.
+
+    Tiberian Dawn twins carry `_td` when that crate exists (the bare crate
+    is then the Red Alert twin); the one Red Alert twin with a `_ra` crate
+    (`cnc_ipx95_ra`, whose bare name carries the Tiberian Dawn source under
+    its older name) wins for Red Alert. Older duplicate crates for the same
+    unit (`cnc_ipx95`, `cnc_lzo1xc`) are therefore never double-counted, and
+    crates outside the denominator (`*_w32`, mixed-case) never inflate the
+    count -- which is what broke the old crates-minus-support definition
+    once those crates landed (489 > 428, remain negative).
+    """
+    if game == "TIBERIANDAWN" and "cnc_%s_td" % stem in crate_set:
+        return "cnc_%s_td" % stem
+    if game == "REDALERT" and "cnc_%s_ra" % stem in crate_set:
+        return "cnc_%s_ra" % stem
+    return "cnc_%s" % stem
+
+
+def is_compiled_out_scaffold(crate: str) -> bool:
+    """True iff the crate is a compiled-out scaffold: its lib.rs documents
+    compiled-out status and no generated.rs exists (nothing translated --
+    the defining trait of a compiled-out scaffold). Live crates merely
+    mentioning compiled-out branches fail this test, as do bare scaffolds
+    with no marker."""
+    lib_rs = ROOT / "rust" / crate / "src" / "lib.rs"
+    return (lib_rs.is_file()
+            and bool(re.search(r"compiled[ -]out", lib_rs.read_text(),
+                               re.IGNORECASE))
+            and not (ROOT / "rust" / crate / "src" / "generated.rs").is_file())
+
+
+def has_harness_and_regen(crate: str, harness_list: list, regen: list) -> bool:
+    """The evidence loop's stem rule, shared with the denominator count."""
+    module = crate[len("cnc_"):]
+    stem = MULTI.get(module, module)
+    return (any(stem in name for name in harness_list)
+            and any(stem in name or module in name for name in regen))
+
+
+def denominator_migrated(out: str, crate_list: list,
+                         harness_list: list, regen: list) -> int:
+    """Denominator units with real migration evidence, counted once each.
+
+    A unit counts iff its game-correct crate exists, is not a compiled-out
+    scaffold, carries a generated.rs or a lib.rs with code beyond doc
+    comments, and has both a differential harness and a regen script.
+    Crates outside the 428 denominator and duplicate-name crates for a
+    unit already counted never enter the numerator.
+    """
+    crate_set = set(crate_list)
+    count = 0
+    for stem, game in denominator_units(out):
+        crate = canonical_crate(stem, game, crate_set)
+        if crate not in crate_set or is_compiled_out_scaffold(crate):
+            continue
+        lib_rs = ROOT / "rust" / crate / "src" / "lib.rs"
+        if not lib_rs.is_file():
+            continue
+        code = [l for l in lib_rs.read_text().split("\n")
+                if l.strip() and not l.strip().startswith("//")]
+        if not ((ROOT / "rust" / crate / "src" / "generated.rs").is_file()
+                or code):
+            continue
+        if not has_harness_and_regen(crate, harness_list, regen):
+            continue
+        count += 1
+    return count
 
 
 def disposition_rows() -> list:
@@ -367,7 +465,11 @@ def main() -> int:
                             ", ".join(uncovered) or "none",
                             ", ".join(stale_paths) or "none"))
 
-    modules = sum(1 for c in crate_list if c != "cnc_support")
+    # Migrated modules are denominator units with real migration evidence
+    # (see denominator_migrated), not workspace crates minus cnc_support:
+    # crates outside the denominator (WIN32LIB `*_w32`, mixed-case) and
+    # duplicate-name crates pushed the old definition past 428.
+    modules = denominator_migrated(cls_out, crate_list, harness_list, regen)
     fn_h = sum(v for (g, b), v in counts.items() if b == "blocked: includes function.h")
     comp_out = sum(v for (g, b), v in counts.items() if b == "compiled out (#if (0))")
     tally_sum = sum(counts.values())
@@ -384,7 +486,7 @@ def main() -> int:
                          "denominator is %d" % (tally_sum, cen["top-level-units"]))
 
     ok("crates (including cnc_support)", len(crate_list))
-    ok("migrated-modules (crates minus cnc_support)", modules)
+    ok("migrated-modules (denominator units with real migration evidence)", modules)
     ok("regen-scripts", len(regen))
     ok("differential-harnesses", len(harness_list))
     ok("coverage (regen scripts write every checked-in translation)",
@@ -430,25 +532,14 @@ def main() -> int:
     # modules are two halves of one thing -- `dtable` and `itable` are the data
     # tables, and `straw` and `pipe` are the two ends of a stream. That is
     # recorded here rather than worked around, so the count check is exact.
-    MULTI = {
-        "dtable": "data_tables", "itable": "data_tables",
-        "straw": "straw_pipe", "pipe": "straw_pipe",
-        "lzo1x": "lzo", "lzo1xc": "lzo", "lzo1xd": "lzo",
-    }
     for crate in crate_list:
         if crate == "cnc_support":
             continue
         # Compiled-out units (whole unit under never-defined guards) are
         # tally-only in TODO.md by convention; a harness for dead code
-        # would fabricate evidence. Skip both asserts iff BOTH: (a) lib.rs
-        # documents compiled-out status, AND (b) no generated.rs exists
-        # (nothing translated -- defining trait of a compiled-out
-        # scaffold). Live crates merely mentioning compiled-out branches
-        # fail. Bare scaffolds (no marker) fail.
-        lib_rs = ROOT / "rust" / crate / "src" / "lib.rs"
-        if lib_rs.is_file() and re.search(
-                r"compiled[ -]out", lib_rs.read_text(), re.IGNORECASE) \
-                and not (ROOT / "rust" / crate / "src" / "generated.rs").is_file():
+        # would fabricate evidence. Skip both asserts for scaffolds only
+        # (see is_compiled_out_scaffold).
+        if is_compiled_out_scaffold(crate):
             continue
         module = crate[len("cnc_"):]
         stem = MULTI.get(module, module)
@@ -654,6 +745,7 @@ def main() -> int:
         cen["win32lib"] + cen["mixed-case"],  # shipped units (WIN32LIB + mixed-case)
         cen["win32lib"],                  # WIN32LIB
         cen["mixed-case"],                # mixed-case
+        sum(1 for c in crate_list if "_w32" in c),  # WIN32LIB units with crates
         cen["never-seen"],                # never-seen count
         cen["on-disk"],                   # on-disk files
         cen["top-level-units"],           # top-level .CPP units

@@ -1,0 +1,91 @@
+// Closure REDALERT/WIN32LIB/ICONSET.CPP needs, narrowed to the reached slice
+// with shipped spellings/layouts (TILE.H IControl_Type, IFF.H chunk
+// functions/MAKE_ID, FILE.H file functions, MEMFLAG.H MemoryFlagType,
+// WWSTD.H WW_ERROR). The IFF chunk functions mirror WIN32LIB/IFF.CPP's
+// algorithm exactly (including the first-iteration seek to offset 12) over
+// real stdio in iconsetstub.cpp (identical semantics in the generated stub
+// TU); Alloc/Free wrap malloc/free. CNC_ICONSET_W32_* controls drive both
+// sides identically.
+#ifndef ICONSET_W32_H
+#define ICONSET_W32_H
+#include <windows.h>
+#include <stdio.h>
+#include <stddef.h>
+typedef void VOID;
+#ifndef TRUE
+#define TRUE 1
+#endif
+#ifndef FALSE
+#define FALSE 0
+#endif
+#define WW_ERROR -1
+#ifndef READ
+#define READ 1
+#endif
+#ifndef WRITE
+#define WRITE 2
+#endif
+
+#define MAKE_ID(a,b,c,d) ((long)((long)d << 24) | ((long)c << 16) | ((long)b << 8) | (long)(a))
+#define IFFize_LONG(a) Reverse_Long(a)
+template<class T> T MIN(T a, T b) { return (b < a) ? b : a; }
+
+typedef enum {
+	MEM_NORMAL = 0x0000,
+	MEM_NEW = 0x0001,
+	MEM_CLEAR = 0x0002,
+	MEM_REAL = 0x0004,
+	MEM_TEMP = 0x0008,
+	MEM_LOCK = 0x0010
+} MemoryFlagType;
+
+typedef struct {
+	short Width;
+	short Height;
+	short Count;
+	short Allocated;
+	short MapWidth;
+	short MapHeight;
+	long Size;
+	long Icons;
+	long Palettes;
+	long Remaps;
+	long TransFlag;
+	long ColorMap;
+	long Map;
+} IControl_Type;
+
+long __cdecl Reverse_Long(long number);
+int __cdecl Open_File(char const *file_name, int mode);
+void __cdecl Close_File(int handle);
+long __cdecl Read_File(int handle, void *buf, unsigned long bytes);
+long __cdecl Write_File(int handle, void const *buf, unsigned long bytes);
+unsigned long __cdecl Seek_File(int handle, long offset, int starting);
+void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags);
+void Free(void const *pointer);
+inline void *Add_Long_To_Pointer(void const *ptr, long size)
+{
+	return((void *)((char const *)ptr + size));
+}
+
+int __cdecl Open_Iff_File(char const *filename);
+void __cdecl Close_Iff_File(int fh);
+unsigned long __cdecl Get_Iff_Chunk_Size(int fh, long id);
+unsigned long __cdecl Read_Iff_Chunk(int fh, long id, void *buffer, unsigned long maxsize);
+
+void *Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize);
+void Free_Icon_Set(void const *iconset);
+long Get_Icon_Set_Size(void const *iconset);
+int Get_Icon_Set_Width(void const *iconset);
+int Get_Icon_Set_Height(void const *iconset);
+void *Get_Icon_Set_Icondata(void const *iconset);
+void *Get_Icon_Set_Trans(void const *iconset);
+void *Get_Icon_Set_Remapdata(void const *iconset);
+void *Get_Icon_Set_Palettedata(void const *iconset);
+int Get_Icon_Set_Count(void const *iconset);
+void *Get_Icon_Set_Map(void const *iconset);
+
+void CNC_ICONSET_W32_Reset(void);
+int CNC_ICONSET_W32_OpenCalls(void);
+
+#endif

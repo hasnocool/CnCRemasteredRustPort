@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Validate windows_w32 extraction (REDALERT/WIN32LIB/WINDOWS.CPP). Idempotent.
+
+Routing: wwstd.h/ww_win.h/keyboard.h/font.h/dipthong.h become
+windows_w32.h, and the trailing DOS EOF byte (0x1A) is removed, as
+tools/prepare_source.py does (cpp2rust fails on the DOS EOF byte).
+"""
+import subprocess, sys
+from pathlib import Path
+REPO = Path(__file__).resolve().parent.parent
+DEFAULT = REPO / "cpp" / "extracted" / "windows_w32"
+CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
+MEMBERS = ["Standard_More_Prompt(char const *prompt", "Set_More_Prompt(char const *prompt", "void Set_More_On(void)", "void Set_More_Off(void)", "int Change_Window(int windnum)", "int Change_New_Window(int windnum)", "void New_Window(void)", "void Window_Int_Print(int num)", "void Window_Print(char const string[], ...)"]
+def main():
+    root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
+    cpp = (root / "windows.cpp").read_text()
+    assert '#include "windows_w32.h"' in cpp, "routing missing"
+    assert '"ww_win.h"' not in cpp and "<keyboard.h>" not in cpp and "<dipthong.h>" not in cpp, "original headers survive"
+    for m in MEMBERS: assert m in cpp, f"member missing: {m}"
+    orig = (REPO / "CnC_Remastered_Collection/REDALERT/WIN32LIB/WINDOWS.CPP").read_bytes()
+    expect = orig.replace(b'#include <wwstd.h>', b'#include "windows_w32.h"', 1).replace(b'#include "ww_win.h"', b'#include "windows_w32.h"', 1).replace(b'#include <keyboard.h>', b'#include "windows_w32.h"', 1).replace(b'#include\t<font.h>', b'#include "windows_w32.h"', 1).replace(b'#include <dipthong.h>', b'#include "windows_w32.h"', 1).replace(b"\x1a", b"")
+    assert (root / "windows.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    for tu in ["windows.cpp", "windowsstub.cpp"]:
+        cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_windows_w32_prepare.o"]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        assert r.returncode == 0, f"{tu} failed:\n{r.stderr[:2000]}"
+    print("prepare_windows_w32: ok")
+    return 0
+if __name__ == "__main__":
+    raise SystemExit(main())

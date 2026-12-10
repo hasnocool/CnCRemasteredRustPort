@@ -1925,6 +1925,10 @@ echo "==> compiling Drive (Tiberian Dawn) differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/drive_td -isystem cpp/win32shim cpp/harness/drive_td_diff.cpp cpp/extracted/drive_td/drive.cpp cpp/extracted/drive_td/drivestub.cpp rust/target/release/libcnc_drive_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_drive_td_diff
 defer_run "==> running Drive (Tiberian Dawn)" $BIN_DIR/cnc_drive_td_diff
 
+echo "==> compiling Drive (Red Alert) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/drive -isystem cpp/win32shim cpp/harness/drive_diff.cpp cpp/extracted/drive/drive.cpp cpp/extracted/drive/drivestub.cpp rust/target/release/libcnc_drive.a -lpthread -ldl -lm -o $BIN_DIR/cnc_drive_diff
+defer_run "==> running Drive (Red Alert)" $BIN_DIR/cnc_drive_diff
+
 echo "==> compiling MiscAsm differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/miscasm -isystem cpp/win32shim cpp/harness/miscasm_diff.cpp cpp/extracted/miscasm/miscasm.cpp cpp/extracted/miscasm/miscasmstub.cpp rust/target/release/libcnc_miscasm.a -lpthread -ldl -lm -o $BIN_DIR/cnc_miscasm_diff
 defer_run "==> running MiscAsm" $BIN_DIR/cnc_miscasm_diff

@@ -1,7 +1,7 @@
 [package]
 name = "cnc_nulldlg_td"
 version = "0.1.0"
-description = "cnc_nulldlg_td (bulk skeleton; worker replaces)"
+description = "Smart_Printf/Hex_Dump_Data/itoh translated from the C&C Remastered Tiberian Dawn source"
 edition = "2021"
 license = "GPL-3.0-or-later"
 

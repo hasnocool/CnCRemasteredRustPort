@@ -1,0 +1,91 @@
+// Closure REDALERT/WIN32LIB/WRITEPCX.CPP needs, narrowed to the reached slice
+// with shipped spellings/layouts (FILEPCX.H PCX_HEADER/RGB, GBUFFER.H
+// GraphicViewPortClass/GraphicBufferClass accessors, FILE.H file functions,
+// WWSTD.H WW_ERROR). File functions are real stdio over an fd table in
+// writepcxstub.cpp (identical semantics in the generated stub TU);
+// Mem_Copy is a recorder wrapping memcpy. CNC_WRITEPCX_W32_* controls
+// drive both sides identically.
+#ifndef WRITEPCX_W32_H
+#define WRITEPCX_W32_H
+#include <windows.h>
+#include <stddef.h>
+typedef void VOID;
+#ifndef TRUE
+#define TRUE 1
+#endif
+#ifndef FALSE
+#define FALSE 0
+#endif
+#define WW_ERROR -1
+#ifndef WRITE
+#define WRITE 2
+#endif
+
+typedef struct {
+	char red;
+	char green;
+	char blue;
+} RGB;
+
+typedef struct {
+	char id;
+	char version;
+	char encoding;
+	char pixelsize;
+	short x;
+	short y;
+	short width;
+	short height;
+	short xres;
+	short yres;
+	RGB ega_palette[16];
+	char nothing;
+	char color_planes;
+	short byte_per_line;
+	short palette_type;
+	char filler[58];
+} PCX_HEADER;
+
+class GraphicBufferClass {
+	public:
+		GraphicBufferClass(void *buffer, long size);
+		~GraphicBufferClass(void) {}
+		void *Get_Buffer(void) { return(Buffer); }
+		long Get_Size(void) { return(Size); }
+		void *Buffer;
+		long Size;
+		BOOL Allocated;
+	private:
+		GraphicBufferClass(GraphicBufferClass const &);
+		GraphicBufferClass &operator=(GraphicBufferClass const &);
+};
+
+class GraphicViewPortClass {
+	public:
+		GraphicViewPortClass(void *buffer, long size, int width, int height, int xpos, int ypos, int xadd);
+		int Get_Width(void) { return(Width); }
+		int Get_Height(void) { return(Height); }
+		int Get_XAdd(void) { return(XAdd); }
+		int Get_XPos(void) { return(XPos); }
+		int Get_YPos(void) { return(YPos); }
+		GraphicBufferClass *Get_Graphic_Buffer(void) { return(&GraphicBuffer); }
+		GraphicBufferClass GraphicBuffer;
+		int Width;
+		int Height;
+		int XPos;
+		int YPos;
+		int XAdd;
+};
+
+int __cdecl Open_File(char const *file_name, int mode);
+void __cdecl Close_File(int handle);
+long __cdecl Write_File(int handle, void const *buf, unsigned long bytes);
+void Mem_Copy(void const *source, void *dest, unsigned long length);
+
+int Write_PCX_File(char *name, GraphicViewPortClass &pic, unsigned char *palette);
+
+void CNC_WRITEPCX_W32_Reset(void);
+int CNC_WRITEPCX_W32_MemCopyCalls(void);
+int CNC_WRITEPCX_W32_OpenCalls(void);
+
+#endif

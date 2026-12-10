@@ -1,0 +1,76 @@
+#include "team_td.h"
+long Frame = 0;
+bool GameActive = true;
+int ScenarioInit = 0;
+CELL Waypoint[WAYPT_COUNT];
+CNCRec CNC_Rec[512];
+int CNC_RecN = 0;
+HouseClass CNC_Houses[HOUSE_COUNT];
+MapClass Map;
+TeamHeap Teams;
+TeamTypeHeap TeamTypes;
+CNCList<BuildingClass> Buildings;
+CNCList<InfantryClass> Infantry;
+CNCList<UnitClass> Units;
+static unsigned char TeamPool[CNC_TEAM_MAX][sizeof(TeamClass)];
+static ObjectClass * CNC_TargetReg[32][4096];
+void CNC_Register(ObjectClass * obj) {
+	if (obj == 0) return;
+	int kind = CNC_KindOf(obj->RTTI);
+	int id = obj->ID;
+	if (kind >= 0 && kind < 32 && id >= 0 && id < 4096) CNC_TargetReg[kind][id] = obj;
+}
+static ObjectClass * CNC_FindTarget(TARGET target) {
+	int kind = Target_Kind(target);
+	int id = Target_Value(target);
+	if (kind < 0 || kind >= 32 || id < 0 || id >= 4096) return 0;
+	return CNC_TargetReg[kind][id];
+}
+TechnoClass * As_Techno(TARGET target, bool check_active) {
+	ObjectClass * obj = CNC_FindTarget(target);
+	if (obj == 0) return 0;
+	if (check_active && !obj->IsActive) return 0;
+	return (TechnoClass *)obj;
+}
+bool Target_Legal(TARGET target) {
+	if (target == TARGET_NONE) return false;
+	if (Is_Target_Cell(target)) return true;
+	ObjectClass * obj = CNC_FindTarget(target);
+	if (obj != 0) return obj->IsActive != 0;
+	return true;
+}
+COORDINATE As_Coord(TARGET target) {
+	if (!Target_Legal(target)) return 0;
+	if (Is_Target_Cell(target)) return Cell_Coord((CELL)Target_Value(target));
+	ObjectClass * obj = CNC_FindTarget(target);
+	if (obj != 0) return obj->Target_Coord();
+	return 0;
+}
+CELL As_Cell(TARGET target) { return Coord_Cell(As_Coord(target)); }
+TARGET As_Target(CELL cell) { return Build_Target(KIND_CELL, (int)cell); }
+TARGET As_Target(COORDINATE coord) { return Build_Target(KIND_CELL, (int)Coord_Cell(coord)); }
+int Random_Pick(int low, int high) { (void)high; return low; }
+int AbstractClass::Distance(TARGET target) const { return ::Distance(0, As_Coord(target)); }
+void AbstractClass::Delete_This(void) { delete (TeamClass *)this; }
+int ObjectClass::Distance(TARGET target) const { return ::Distance(Coord, As_Coord(target)); }
+int ObjectClass::Distance(COORDINATE coord) const { return ::Distance(Coord, coord); }
+int ObjectClass::Distance(CELL cell) const { return ::Distance(Coord, Cell_Coord(cell)); }
+int ObjectClass::Distance(AbstractClass const * obj) const { return ::Distance(Coord, obj->Target_Coord()); }
+HouseClass * HouseClass::As_Pointer(HousesType h) { if ((int)h < 0 || (int)h >= HOUSE_COUNT) return 0; return &CNC_Houses[(int)h]; }
+void * TeamHeap::Allocate(void) { for (int i = 0; i < CNC_TEAM_MAX; i++) if (!Active[i]) { Active[i] = true; return TeamPool[i]; } return 0; }
+int TeamHeap::Free(TeamClass * p) { int id = ID(p); if (id >= 0) Active[id] = false; return 0; }
+void TeamHeap::Free_All(void) { for (int i = 0; i < CNC_TEAM_MAX; i++) Active[i] = false; }
+int TeamHeap::Count(void) const { int n = 0; for (int i = 0; i < CNC_TEAM_MAX; i++) if (Active[i]) n++; return n; }
+TeamClass * TeamHeap::Ptr(int index) const { int n = -1; for (int i = 0; i < CNC_TEAM_MAX; i++) if (Active[i]) { n++; if (n == index) return (TeamClass *)TeamPool[i]; } return 0; }
+int TeamHeap::ID(TeamClass const * p) const { for (int i = 0; i < CNC_TEAM_MAX; i++) if ((TeamClass *)TeamPool[i] == p) return i; return -1; }
+extern "C" void CNC_Team_RecReset(void) { CNC_RecN = 0; }
+extern "C" int CNC_Team_RecCount(void) { return CNC_RecN; }
+extern "C" int CNC_Team_RecKind(int i) { return CNC_Rec[i].Kind; }
+extern "C" void *CNC_Team_RecObj(int i) { return CNC_Rec[i].Obj; }
+extern "C" long CNC_Team_RecA(int i) { return CNC_Rec[i].A; }
+extern "C" long CNC_Team_RecB(int i) { return CNC_Rec[i].B; }
+extern "C" void CNC_Team_FrameSet(long v) { Frame = v; }
+extern "C" void CNC_Team_GameActiveSet(int v) { GameActive = v != 0; }
+extern "C" void CNC_Team_ScenarioInitSet(int v) { ScenarioInit = v; }
+extern "C" void CNC_Team_WaypointSet(int i, int v) { if (i >= 0 && i < WAYPT_COUNT) Waypoint[i] = (CELL)v; }
+extern "C" void CNC_Team_TargetRegClear(void) { for (int i = 0; i < 32; i++) for (int j = 0; j < 4096; j++) CNC_TargetReg[i][j] = 0; }

@@ -1,7 +1,7 @@
 [package]
 name = "cnc_netdlg_td"
 version = "0.1.0"
-description = "cnc_netdlg_td (bulk skeleton; worker replaces)"
+description = "TIBERIANDAWN/NETDLG.CPP: the live TD network join/new-game dialogs (2733 own live lines)"
 edition = "2021"
 license = "GPL-3.0-or-later"
 

@@ -1,0 +1,137 @@
+// Closure REDALERT/WIN32LIB/MOUSEWW.CPP needs, narrowed to the reached slice
+// with shipped spellings (MOUSE.H WWMouseClass layout, GBUFFER.H viewport
+// accessors). All WWMouseClass fields are public here so the harness can
+// read/write them directly on both sides. GetCursorPos, the critical
+// section functions and the mmsystem timer functions are recorders in
+// mousewwstub.cpp (identical semantics in the generated stub TU);
+// CNC_MOUSEWW_W32_* controls drive both sides identically. The heavy
+// rendering paths in the shipped unit are #if(0) and stay excluded.
+#ifndef MOUSEWW_W32_H
+#define MOUSEWW_W32_H
+#include <windows.h>
+#include <mmsystem.h>
+typedef void VOID;
+#ifndef TRUE
+#define TRUE 1
+#endif
+#ifndef FALSE
+#define FALSE 0
+#endif
+
+template<class T> T MAX(T a, T b) { return (b > a) ? b : a; }
+template<class T> T MIN(T a, T b) { return (b < a) ? b : a; }
+
+typedef struct {
+	long EnterCount;
+	long LeaveCount;
+	long InitCount;
+	long DeleteCount;
+} CRITICAL_SECTION;
+typedef CRITICAL_SECTION *LPCRITICAL_SECTION;
+void InitializeCriticalSection(LPCRITICAL_SECTION cs);
+void DeleteCriticalSection(LPCRITICAL_SECTION cs);
+void EnterCriticalSection(LPCRITICAL_SECTION cs);
+void LeaveCriticalSection(LPCRITICAL_SECTION cs);
+
+BOOL GetCursorPos(POINT *pt);
+
+class GraphicBufferClass {
+	public:
+		GraphicBufferClass(void) : StubId(0) {}
+		~GraphicBufferClass(void) {}
+		long StubId; // dummy field: Rust ZST instances would all share one address
+};
+
+class GraphicViewPortClass {
+	public:
+		GraphicViewPortClass(void);
+		GraphicViewPortClass(GraphicBufferClass *gbuf, int width, int height);
+		int Get_Width(void) { return(Width); }
+		int Get_Height(void) { return(Height); }
+		int Get_LockCount(void) { return(LockCount); }
+		GraphicBufferClass *Get_Graphic_Buffer(void) { return(GfxBuff); }
+		GraphicBufferClass *GfxBuff;
+		int Width;
+		int Height;
+		int LockCount;
+};
+
+class WWMouseClass {
+	public:
+		enum {
+			CONDHIDE = 1,
+			CONDHIDDEN = 2,
+		};
+		WWMouseClass(GraphicViewPortClass *scr, int mouse_max_width, int mouse_max_height);
+		~WWMouseClass();
+		void *Set_Cursor(int xhotspot, int yhotspot, void *cursor);
+		void Process_Mouse(void);
+		void Hide_Mouse(void);
+		void Show_Mouse(void);
+		void Conditional_Hide_Mouse(int x1, int y1, int x2, int y2);
+		void Conditional_Show_Mouse(void);
+		int Get_Mouse_State(void);
+		int Get_Mouse_X(void);
+		int Get_Mouse_Y(void);
+		void Get_Mouse_XY(int &x, int &y);
+		void Draw_Mouse(GraphicViewPortClass *scr);
+		void Erase_Mouse(GraphicViewPortClass *scr, int forced = FALSE);
+		void Block_Mouse(GraphicBufferClass *buffer);
+		void Unblock_Mouse(GraphicBufferClass *buffer);
+		void Set_Cursor_Clip(void);
+		void Clear_Cursor_Clip(void);
+		void Low_Hide_Mouse(void);
+		void Low_Show_Mouse(int x, int y);
+
+		char *MouseCursor;
+		int MouseXHot;
+		int MouseYHot;
+		int CursorWidth;
+		int CursorHeight;
+		char *MouseBuffer;
+		int MouseBuffX;
+		int MouseBuffY;
+		int MaxWidth;
+		int MaxHeight;
+		int MouseCXLeft;
+		int MouseCYUpper;
+		int MouseCXRight;
+		int MouseCYLower;
+		char MCFlags;
+		char MCCount;
+		GraphicViewPortClass *Screen;
+		char *PrevCursor;
+		int MouseUpdate;
+		int State;
+		char *EraseBuffer;
+		int EraseBuffX;
+		int EraseBuffY;
+		int EraseBuffHotX;
+		int EraseBuffHotY;
+		int EraseFlags;
+		CRITICAL_SECTION MouseCriticalSection;
+		unsigned TimerHandle;
+};
+
+void Block_Mouse(GraphicBufferClass *buffer);
+void Unblock_Mouse(GraphicBufferClass *buffer);
+void Hide_Mouse(void);
+void Show_Mouse(void);
+void Conditional_Hide_Mouse(int x1, int y1, int x2, int y2);
+void Conditional_Show_Mouse(void);
+int Get_Mouse_State(void);
+void *Set_Mouse_Cursor(int hotx, int hoty, void *cursor);
+int Get_Mouse_X(void);
+int Get_Mouse_Y(void);
+void CALLBACK Process_Mouse(UINT event_id, UINT res1, DWORD user, DWORD res2, DWORD res3);
+
+void CNC_MOUSEWW_W32_Reset(void);
+void CNC_MOUSEWW_W32_SetCursorPos(long x, long y);
+long CNC_MOUSEWW_W32_CursorPosCalls(void);
+void CNC_MOUSEWW_W32_SetForceMouseX(int value);
+void CNC_MOUSEWW_W32_SetForceMouseY(int value);
+int CNC_MOUSEWW_W32_BeginCalls(void);
+int CNC_MOUSEWW_W32_EndCalls(void);
+int CNC_MOUSEWW_W32_KillCalls(void);
+
+#endif
