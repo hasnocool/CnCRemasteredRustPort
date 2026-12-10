@@ -81,6 +81,15 @@ pub extern "C" fn cnc_writepcx_w32_write_pcx_file(
     pic: *mut GraphicViewPortClass,
     palette: *mut u8,
 ) -> i32 {
+    if name.is_null() {
+        return 0;
+    }
+    if pic.is_null() {
+        return 0;
+    }
+    if palette.is_null() {
+        return 0;
+    }
     write_pcx_file(name, pic, palette)
 }
 #[no_mangle]

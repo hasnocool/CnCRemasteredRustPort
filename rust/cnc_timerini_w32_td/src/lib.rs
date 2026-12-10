@@ -143,18 +143,30 @@ pub extern "C" fn cnc_timerini_w32_td_new(freq: u32, partial: i32) -> *mut WinTi
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerini_w32_td_destroy(this: *mut WinTimerClass) {
+    if this.is_null() {
+        return;
+    }
     destroy_wintimer(this);
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerini_w32_td_update(this: *mut WinTimerClass) {
+    if this.is_null() {
+        return;
+    }
     wintimer_update(this);
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerini_w32_td_sys_ticks(this: *mut WinTimerClass) -> u32 {
+    if this.is_null() {
+        return 0;
+    }
     wintimer_sys_ticks(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerini_w32_td_user_ticks(this: *mut WinTimerClass) -> u32 {
+    if this.is_null() {
+        return 0;
+    }
     wintimer_user_ticks(this)
 }
 #[no_mangle]
@@ -237,5 +249,8 @@ pub extern "C" fn cnc_timerini_w32_td_start_calls() -> i32 {
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerini_w32_td_debug_string(buf: *mut c_char, cap: i32) {
+    if buf.is_null() {
+        return;
+    }
     recorder_debug_string(buf, cap);
 }

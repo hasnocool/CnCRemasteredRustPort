@@ -108,22 +108,37 @@ pub extern "C" fn cnc_timer_w32_td_new(timer: u32, on: i32) -> *mut TimerClass {
 }
 #[no_mangle]
 pub extern "C" fn cnc_timer_w32_td_time(this: *mut TimerClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     timer_time(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timer_w32_td_set(this: *mut TimerClass, value: i64, start: i32) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     timer_set(this, value, start)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timer_w32_td_start(this: *mut TimerClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     timer_start(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timer_w32_td_stop(this: *mut TimerClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     timer_stop(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timer_w32_td_reset_obj(this: *mut TimerClass, start: i32) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     timer_reset(this, start)
 }
 #[no_mangle]

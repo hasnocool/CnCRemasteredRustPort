@@ -78,14 +78,23 @@ pub extern "C" fn cnc_getshape_w32_get_shape_size(shape: *const c_void) -> i32 {
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_get_shape_uncomp_size(shape: *const c_void) -> i32 {
+    if shape.is_null() {
+        return 0;
+    }
     get_shape_uncomp_size(shape)
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_get_shape_data(shape: *const c_void, data: u16) -> u16 {
+    if shape.is_null() {
+        return 0;
+    }
     get_shape_data(shape, data)
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_extract_shape_count(buffer: *const c_void) -> i32 {
+    if buffer.is_null() {
+        return 0;
+    }
     extract_shape_count(buffer)
 }
 #[no_mangle]
@@ -94,21 +103,36 @@ pub extern "C" fn cnc_getshape_w32_extract_shape(buffer: *const c_void, shape: i
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_get_shape_width(shape: *const c_void) -> i32 {
+    if shape.is_null() {
+        return 0;
+    }
     get_shape_width(shape)
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_get_shape_height(shape: *const c_void) -> i32 {
+    if shape.is_null() {
+        return 0;
+    }
     get_shape_height(shape)
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_set_shape_height(shape: *const c_void, newheight: u16) -> i32 {
+    if shape.is_null() {
+        return 0;
+    }
     set_shape_height(shape, newheight)
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_restore_shape_height(shape: *mut c_void) -> i32 {
+    if shape.is_null() {
+        return 0;
+    }
     restore_shape_height(shape)
 }
 #[no_mangle]
 pub extern "C" fn cnc_getshape_w32_get_shape_original_height(shape: *const c_void) -> i32 {
+    if shape.is_null() {
+        return 0;
+    }
     get_shape_original_height(shape)
 }

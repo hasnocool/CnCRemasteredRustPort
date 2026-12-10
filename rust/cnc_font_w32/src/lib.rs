@@ -116,6 +116,12 @@ pub extern "C" fn cnc_font_w32_get_next_text_print_xy(
     x: *mut i32,
     y: *mut i32,
 ) {
+    if x.is_null() {
+        return;
+    }
+    if y.is_null() {
+        return;
+    }
     get_next_text_print_xy(gp, offset, x, y);
 }
 #[no_mangle]
@@ -124,14 +130,23 @@ pub extern "C" fn cnc_font_w32_new_viewport() -> *mut GraphicViewPortClass {
 }
 #[no_mangle]
 pub extern "C" fn cnc_font_w32_viewport_set_width(vp: *mut GraphicViewPortClass, v: i32) {
+    if vp.is_null() {
+        return;
+    }
     viewport_set_width(vp, v);
 }
 #[no_mangle]
 pub extern "C" fn cnc_font_w32_viewport_set_xadd(vp: *mut GraphicViewPortClass, v: i32) {
+    if vp.is_null() {
+        return;
+    }
     viewport_set_xadd(vp, v);
 }
 #[no_mangle]
 pub extern "C" fn cnc_font_w32_viewport_set_offset(vp: *mut GraphicViewPortClass, v: i64) {
+    if vp.is_null() {
+        return;
+    }
     viewport_set_offset(vp, v);
 }
 #[no_mangle]

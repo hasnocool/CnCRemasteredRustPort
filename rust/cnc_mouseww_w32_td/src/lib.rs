@@ -184,6 +184,9 @@ pub extern "C" fn cnc_mouseww_w32_td_new(
 }
 #[no_mangle]
 pub extern "C" fn cnc_mouseww_w32_td_destroy(this: *mut WWMouseClass) {
+    if this.is_null() {
+        return;
+    }
     destroy_mouse(this);
 }
 #[no_mangle]

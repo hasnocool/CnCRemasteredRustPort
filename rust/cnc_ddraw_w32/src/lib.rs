@@ -490,10 +490,16 @@ pub extern "C" fn cnc_ddraw_w32_message_box_calls() -> i32 {
 }
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_message_box_text(buf: *mut c_char, cap: i32) {
+    if buf.is_null() {
+        return;
+    }
     recorder_message_box_text(buf, cap);
 }
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_message_box_caption(buf: *mut c_char, cap: i32) {
+    if buf.is_null() {
+        return;
+    }
     recorder_message_box_caption(buf, cap);
 }
 #[no_mangle]
@@ -530,6 +536,9 @@ pub extern "C" fn cnc_ddraw_w32_set_entries_calls() -> i32 {
 }
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_set_entries_last(out: *mut PALETTEENTRY) {
+    if out.is_null() {
+        return;
+    }
     recorder_set_entries_last(out);
 }
 #[no_mangle]
@@ -550,6 +559,9 @@ pub extern "C" fn cnc_ddraw_w32_set_focus_restore_fn(f: Option<unsafe extern "C"
 }
 #[no_mangle]
 pub extern "C" fn cnc_ddraw_w32_current_palette_set(bytes: *const u8) {
+    if bytes.is_null() {
+        return;
+    }
     unsafe {
         let mut a = [0u8; 768];
         std::ptr::copy_nonoverlapping(bytes, a.as_mut_ptr(), 768);

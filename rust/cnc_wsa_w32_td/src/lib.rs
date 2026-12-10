@@ -173,6 +173,9 @@ pub extern "C" fn cnc_wsa_w32_td_open_animation(
 }
 #[no_mangle]
 pub extern "C" fn cnc_wsa_w32_td_close_animation(handle: *mut c_void) {
+    if handle.is_null() {
+        return;
+    }
     close_animation(handle);
 }
 #[no_mangle]
@@ -186,6 +189,12 @@ pub extern "C" fn cnc_wsa_w32_td_animate_frame(
     magic_cols: *mut c_void,
     magic: *mut c_void,
 ) -> i32 {
+    if handle.is_null() {
+        return 0;
+    }
+    if view.is_null() {
+        return 0;
+    }
     animate_frame(
         handle,
         view,

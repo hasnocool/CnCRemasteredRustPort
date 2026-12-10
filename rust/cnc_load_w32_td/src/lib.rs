@@ -105,6 +105,12 @@ pub extern "C" fn cnc_load_w32_td_load_data(
     ptr: *mut c_void,
     size: u64,
 ) -> u64 {
+    if name.is_null() {
+        return 0;
+    }
+    if ptr.is_null() {
+        return 0;
+    }
     load_data(name, ptr, size)
 }
 #[no_mangle]
@@ -113,10 +119,19 @@ pub extern "C" fn cnc_load_w32_td_write_data(
     ptr: *mut c_void,
     size: u64,
 ) -> u64 {
+    if name.is_null() {
+        return 0;
+    }
+    if ptr.is_null() {
+        return 0;
+    }
     write_data(name, ptr, size)
 }
 #[no_mangle]
 pub extern "C" fn cnc_load_w32_td_load_alloc_data(name: *const c_char, flags: u32) -> *mut c_void {
+    if name.is_null() {
+        return std::ptr::null_mut();
+    }
     load_alloc_data(name, flags)
 }
 #[no_mangle]
@@ -126,6 +141,15 @@ pub extern "C" fn cnc_load_w32_td_load_uncompress(
     dest: *mut BufferClass,
     reserved: *mut c_void,
 ) -> u64 {
+    if file.is_null() {
+        return 0;
+    }
+    if uncomp.is_null() {
+        return 0;
+    }
+    if dest.is_null() {
+        return 0;
+    }
     load_uncompress(file, uncomp, dest, reserved)
 }
 #[no_mangle]
@@ -142,10 +166,16 @@ pub extern "C" fn cnc_load_w32_td_new_buffer_user(ptr: *mut c_void, size: i64) -
 }
 #[no_mangle]
 pub extern "C" fn cnc_load_w32_td_buffer_ptr(this: *mut BufferClass) -> *mut c_void {
+    if this.is_null() {
+        return std::ptr::null_mut();
+    }
     buffer_ptr(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_load_w32_td_buffer_size(this: *mut BufferClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     buffer_size(this)
 }
 #[no_mangle]

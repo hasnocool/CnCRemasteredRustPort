@@ -327,6 +327,9 @@ pub extern "C" fn cnc_gbuffer_w32_td_new_default() -> *mut GraphicBufferClass {
 }
 #[no_mangle]
 pub extern "C" fn cnc_gbuffer_w32_td_destroy(this: *mut GraphicBufferClass) {
+    if this.is_null() {
+        return;
+    }
     destroy_graphic_buffer(this);
 }
 #[no_mangle]
@@ -337,6 +340,9 @@ pub extern "C" fn cnc_gbuffer_w32_td_new_viewport(
     w: i32,
     h: i32,
 ) -> *mut GraphicViewPortClass {
+    if gbuf.is_null() {
+        return std::ptr::null_mut();
+    }
     new_viewport(gbuf, x, y, w, h)
 }
 #[no_mangle]
@@ -345,6 +351,9 @@ pub extern "C" fn cnc_gbuffer_w32_td_new_viewport_default() -> *mut GraphicViewP
 }
 #[no_mangle]
 pub extern "C" fn cnc_gbuffer_w32_td_destroy_viewport(this: *mut GraphicViewPortClass) {
+    if this.is_null() {
+        return;
+    }
     destroy_viewport(this);
 }
 #[no_mangle]
@@ -356,6 +365,12 @@ pub extern "C" fn cnc_gbuffer_w32_td_vp_attach(
     w: i32,
     h: i32,
 ) {
+    if vp.is_null() {
+        return;
+    }
+    if gbuf.is_null() {
+        return;
+    }
     viewport_attach(vp, gbuf, x, y, w, h);
 }
 #[no_mangle]
@@ -366,26 +381,44 @@ pub extern "C" fn cnc_gbuffer_w32_td_vp_change(
     w: i32,
     h: i32,
 ) -> i32 {
+    if vp.is_null() {
+        return 0;
+    }
     viewport_change(vp, x, y, w, h)
 }
 #[no_mangle]
 pub extern "C" fn cnc_gbuffer_w32_td_gb_lock(this: *mut GraphicBufferClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     gb_lock(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_gbuffer_w32_td_gb_unlock(this: *mut GraphicBufferClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     gb_unlock(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_gbuffer_w32_td_vp_lock(this: *mut GraphicViewPortClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     vp_lock(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_gbuffer_w32_td_vp_unlock(this: *mut GraphicViewPortClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     vp_unlock(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_gbuffer_w32_td_gb_uninit(this: *mut GraphicBufferClass) {
+    if this.is_null() {
+        return;
+    }
     gb_uninit(this);
 }
 #[no_mangle]
@@ -393,6 +426,12 @@ pub extern "C" fn cnc_gbuffer_w32_td_attach_dd_surface(
     this: *mut GraphicBufferClass,
     other: *mut GraphicBufferClass,
 ) {
+    if this.is_null() {
+        return;
+    }
+    if other.is_null() {
+        return;
+    }
     gb_attach_dd_surface(this, other);
 }
 #[no_mangle]
@@ -407,6 +446,12 @@ pub extern "C" fn cnc_gbuffer_w32_td_dd_blit(
     h: i32,
     mask: i32,
 ) -> i64 {
+    if src.is_null() {
+        return 0;
+    }
+    if dest.is_null() {
+        return 0;
+    }
     dd_linear_blit(src, dest, sx, sy, dx, dy, w, h, mask)
 }
 #[no_mangle]
