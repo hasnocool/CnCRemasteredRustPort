@@ -25,14 +25,26 @@ fn sequential_scenario() {
         // Name table + needs sweeps (shipped pins).
         assert_eq!(cstr(name_from_action(TACTION_NONE)), "-No Action-");
         assert_eq!(cstr(name_from_action(TACTION_WIN)), "Winner is...");
-        assert_eq!(action_from_name(c"Winner is...".as_ptr()) as i32, TACTION_WIN as i32);
-        assert_eq!(action_from_name(c"winner is...".as_ptr()) as i32, TACTION_WIN as i32);
-        assert_eq!(action_from_name(std::ptr::null()) as i32, TACTION_NONE as i32);
+        assert_eq!(
+            action_from_name(c"Winner is...".as_ptr()) as i32,
+            TACTION_WIN as i32
+        );
+        assert_eq!(
+            action_from_name(c"winner is...".as_ptr()) as i32,
+            TACTION_WIN as i32
+        );
+        assert_eq!(
+            action_from_name(std::ptr::null()) as i32,
+            TACTION_NONE as i32
+        );
         assert_eq!(action_needs(TACTION_WIN) as i32, NEED_HOUSE as i32);
         assert_eq!(action_needs(TACTION_CREATE_TEAM) as i32, NEED_TEAM as i32);
         assert_eq!(action_needs(TACTION_PLAY_MUSIC) as i32, NEED_THEME as i32);
         assert_eq!(action_needs(TACTION_NONE) as i32, NEED_NONE as i32);
-        assert_eq!(event_choice_action(TACTION_WIN as i32) as i32, TACTION_WIN as i32);
+        assert_eq!(
+            event_choice_action(TACTION_WIN as i32) as i32,
+            TACTION_WIN as i32
+        );
 
         // Timer set/add/sub arithmetic (900 ticks/minute).
         let mut ev = TAction::new(TACTION_SET_TIMER);
@@ -76,7 +88,7 @@ fn sequential_scenario() {
         assert_eq!(id, 0);
         let tid = cnc_taction_add_triggertype(c"TrigA".as_ptr());
         assert_eq!(tid, 0);
-        let mut ev8 = TAction::new(TACTION_CREATE_TEAM);
+        let ev8 = TAction::new(TACTION_CREATE_TEAM);
         cnc_taction_set_data(ev8.raw() as *mut _, 10, 0);
         cnc_taction_set_data(ev8.raw() as *mut _, 11, 0);
         cnc_taction_set_data(ev8.raw() as *mut _, 9, 42);

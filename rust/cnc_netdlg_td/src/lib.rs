@@ -321,10 +321,20 @@ pub unsafe extern "C" fn cnc_netdlg_td_request_to_join(
     house: i32,
     color: i32,
 ) -> i32 {
-    request_to_join(playername, join_index, playerlist, house as HousesType, color)
+    request_to_join(
+        playername,
+        join_index,
+        playerlist,
+        house as HousesType,
+        color,
+    )
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_send_join_queries(curgame: i32, gamenow: i32, playernow: i32) {
+pub unsafe extern "C" fn cnc_netdlg_td_send_join_queries(
+    curgame: i32,
+    gamenow: i32,
+    playernow: i32,
+) {
     send_join_queries(curgame, gamenow, playernow)
 }
 /// # Safety: pointers valid.
@@ -335,11 +345,18 @@ pub unsafe extern "C" fn cnc_netdlg_td_get_join_responses(
     playerlist: *mut ColorListClass,
     join_index: i32,
 ) -> i32 {
-    get_join_responses(joinstate as *mut JoinStateType, gamelist, playerlist, join_index) as i32
+    get_join_responses(
+        joinstate as *mut JoinStateType,
+        gamelist,
+        playerlist,
+        join_index,
+    ) as i32
 }
 /// # Safety: `playerlist` valid.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_get_newgame_responses(playerlist: *mut ColorListClass) -> i32 {
+pub unsafe extern "C" fn cnc_netdlg_td_get_newgame_responses(
+    playerlist: *mut ColorListClass,
+) -> i32 {
     get_newgame_responses(playerlist) as i32
 }
 #[no_mangle]
@@ -544,7 +561,11 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_get_u64(which: i32) -> u64 {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_name(s: *const c_char) {
     unsafe {
         let dst = (*MPlayerName_49_get_mut()).as_mut_ptr();
-        let n = if s.is_null() { 0 } else { std::ffi::CStr::from_ptr(s).to_bytes().len() };
+        let n = if s.is_null() {
+            0
+        } else {
+            std::ffi::CStr::from_ptr(s).to_bytes().len()
+        };
         for i in 0..12 {
             *dst.add(i) = if i < n { *s.add(i) } else { 0 };
         }
@@ -554,7 +575,11 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_name(s: *const c_char) {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_game_name(s: *const c_char) {
     unsafe {
         let dst = (*MPlayerGameName_50_get_mut()).as_mut_ptr();
-        let n = if s.is_null() { 0 } else { std::ffi::CStr::from_ptr(s).to_bytes().len() };
+        let n = if s.is_null() {
+            0
+        } else {
+            std::ffi::CStr::from_ptr(s).to_bytes().len()
+        };
         for i in 0..12 {
             *dst.add(i) = if i < n { *s.add(i) } else { 0 };
         }
@@ -565,46 +590,57 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_name(out: *mut c_char, l
     unsafe { copy_fixed(out, len, (*MPlayerName_49_get()).as_ptr(), 12) }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_game_name(out: *mut c_char, len: usize) -> i32 {
+pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_game_name(
+    out: *mut c_char,
+    len: usize,
+) -> i32 {
     unsafe { copy_fixed(out, len, (*MPlayerGameName_50_get()).as_ptr(), 12) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_id(i: i32, v: i32) {
-    unsafe { (*MPlayerID_52_get_mut())[(i as usize)] = v as u8 }
+    unsafe { (*MPlayerID_52_get_mut())[i as usize] = v as u8 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_id(i: i32) -> i32 {
-    unsafe { (*MPlayerID_52_get())[(i as usize)] as i32 }
+    unsafe { (*MPlayerID_52_get())[i as usize] as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_house_arr(i: i32, v: i32) {
-    unsafe { (*MPlayerHouses_53_get_mut())[(i as usize)] = v as HousesType }
+    unsafe { (*MPlayerHouses_53_get_mut())[i as usize] = v as HousesType }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_house_arr(i: i32) -> i32 {
-    unsafe { (*MPlayerHouses_53_get())[(i as usize)] as i32 }
+    unsafe { (*MPlayerHouses_53_get())[i as usize] as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_name_arr(i: i32, s: *const c_char) {
     unsafe {
-        let dst = (*MPlayerNames_51_get_mut())[(i as usize)].as_mut_ptr();
-        let n = if s.is_null() { 0 } else { std::ffi::CStr::from_ptr(s).to_bytes().len() };
+        let dst = (*MPlayerNames_51_get_mut())[i as usize].as_mut_ptr();
+        let n = if s.is_null() {
+            0
+        } else {
+            std::ffi::CStr::from_ptr(s).to_bytes().len()
+        };
         for k in 0..12 {
             *dst.add(k) = if k < n { *s.add(k) } else { 0 };
         }
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_name_arr(i: i32, out: *mut c_char, len: usize) -> i32 {
-    unsafe { copy_fixed(out, len, (*MPlayerNames_51_get())[(i as usize)].as_ptr(), 12) }
+pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_name_arr(
+    i: i32,
+    out: *mut c_char,
+    len: usize,
+) -> i32 {
+    unsafe { copy_fixed(out, len, (*MPlayerNames_51_get())[i as usize].as_ptr(), 12) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_their_process_time(i: i32, v: i32) {
-    unsafe { (*TheirProcessTime_72_get_mut())[(i as usize)] = v }
+    unsafe { (*TheirProcessTime_72_get_mut())[i as usize] = v }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_their_process_time(i: i32) -> i32 {
-    unsafe { (*TheirProcessTime_72_get())[(i as usize)] }
+    unsafe { (*TheirProcessTime_72_get())[i as usize] }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_house_is_human(h: i32) -> i32 {
@@ -646,7 +682,10 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_command() -> i32 {
     unsafe { (*Ipx_27_get()).LastSent.Command as i32 }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_name(out: *mut c_char, len: usize) -> i32 {
+pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_name(
+    out: *mut c_char,
+    len: usize,
+) -> i32 {
     unsafe { copy_fixed(out, len, (*Ipx_27_get()).LastSent.Name.as_ptr(), 12) }
 }
 #[no_mangle]
@@ -705,7 +744,10 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_create_id() -> i32 {
     unsafe { (*Ipx_27_get()).LastCreateID }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_create_name(out: *mut c_char, len: usize) -> i32 {
+pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_create_name(
+    out: *mut c_char,
+    len: usize,
+) -> i32 {
     unsafe { copy_cstr(out, len, (*Ipx_27_get()).LastCreateName.as_ptr()) }
 }
 #[no_mangle]
@@ -725,7 +767,10 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_add_calls() -> i32 {
     unsafe { (*Messages_33_get()).AddMessageCalls }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_last_message(out: *mut c_char, len: usize) -> i32 {
+pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_last_message(
+    out: *mut c_char,
+    len: usize,
+) -> i32 {
     unsafe { copy_cstr(out, len, (*Messages_33_get()).LastMessage.as_ptr()) }
 }
 #[no_mangle]
@@ -874,7 +919,11 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_game_lasttime(i: i32) -> u64 {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_netdlg_td_stub_player_name(i: i32, out: *mut c_char, len: usize) -> i32 {
+pub unsafe extern "C" fn cnc_netdlg_td_stub_player_name(
+    i: i32,
+    out: *mut c_char,
+    len: usize,
+) -> i32 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
             &raw mut (*Players_79_get_mut()),
@@ -1146,11 +1195,25 @@ pub fn stub_players_count() -> i32 {
     unsafe { cnc_netdlg_td_stub_players_count() }
 }
 /// # Safety: `name`/`net`/`node` valid (net 4 bytes, node 6 bytes).
-pub fn stub_add_game(name: *const c_char, isopen: i32, version: u64, lasttime: u64, net: *const u8, node: *const u8) {
+pub fn stub_add_game(
+    name: *const c_char,
+    isopen: i32,
+    version: u64,
+    lasttime: u64,
+    net: *const u8,
+    node: *const u8,
+) {
     unsafe { cnc_netdlg_td_stub_add_game(name, isopen, version, lasttime, net, node) }
 }
 /// # Safety: `name`/`net`/`node` valid.
-pub fn stub_add_player(name: *const c_char, house: i32, color: i32, id: i32, net: *const u8, node: *const u8) {
+pub fn stub_add_player(
+    name: *const c_char,
+    house: i32,
+    color: i32,
+    id: i32,
+    net: *const u8,
+    node: *const u8,
+) {
     unsafe { cnc_netdlg_td_stub_add_player(name, house, color, id, net, node) }
 }
 pub fn stub_game_isopen(i: i32) -> i32 {

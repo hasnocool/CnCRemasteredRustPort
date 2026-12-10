@@ -62,11 +62,11 @@ mod generated {
 }
 
 pub use generated::{
-    DynamicVectorClass_tWinsockBufferType_ptr_, IPXAddressClass, IPXInterfaceClass,
-    SOCKADDR_IPX, tWinsockBufferType, WinsockInterfaceClass, WspipxStubRecord,
+    tWinsockBufferType, DynamicVectorClass_tWinsockBufferType_ptr_, IPXAddressClass,
+    IPXInterfaceClass, WinsockInterfaceClass, WspipxStubRecord, SOCKADDR_IPX,
 };
 
-use std::ffi::{c_char, c_void};
+use std::ffi::c_void;
 
 fn init() {
     unsafe { generated::__cpp2rust_init_globals() };
@@ -100,7 +100,9 @@ impl IpxInterface {
     }
 
     pub fn message_handler(&mut self, message: u32, lparam: i64) -> i64 {
-        unsafe { IPXInterfaceClass::Message_Handler(self.raw, std::ptr::null_mut(), message, 0, lparam) }
+        unsafe {
+            IPXInterfaceClass::Message_Handler(self.raw, std::ptr::null_mut(), message, 0, lparam)
+        }
     }
 }
 
@@ -146,7 +148,13 @@ pub fn wsa_get_last_error_set(value: i32) {
     unsafe { generated::CNC_WSPIPX_WSAGetLastError_Set(value) }
 }
 
-pub fn recvfrom_set(result: i32, fill: *const u8, fill_len: i32, netnum: *const u8, nodenum: *const u8) {
+pub fn recvfrom_set(
+    result: i32,
+    fill: *const u8,
+    fill_len: i32,
+    netnum: *const u8,
+    nodenum: *const u8,
+) {
     unsafe { generated::CNC_WSPIPX_RecvFrom_Set(result, fill, fill_len, netnum, nodenum) }
 }
 
@@ -260,11 +268,21 @@ pub unsafe extern "C" fn cnc_wspipx_open_socket(ptr: *mut c_void, socketnum: u32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspipx_message_handler(ptr: *mut c_void, message: u32, lparam: i64) -> i64 {
+pub unsafe extern "C" fn cnc_wspipx_message_handler(
+    ptr: *mut c_void,
+    message: u32,
+    lparam: i64,
+) -> i64 {
     if ptr.is_null() {
         return 0;
     }
-    IPXInterfaceClass::Message_Handler(ptr as *mut IPXInterfaceClass, std::ptr::null_mut(), message, 0, lparam)
+    IPXInterfaceClass::Message_Handler(
+        ptr as *mut IPXInterfaceClass,
+        std::ptr::null_mut(),
+        message,
+        0,
+        lparam,
+    )
 }
 
 #[no_mangle]
@@ -288,7 +306,11 @@ pub unsafe extern "C" fn cnc_wspipx_bind_set(result: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspipx_getsockopt_set(result: i32, netnum: *const u8, nodenum: *const u8) {
+pub unsafe extern "C" fn cnc_wspipx_getsockopt_set(
+    result: i32,
+    netnum: *const u8,
+    nodenum: *const u8,
+) {
     getsockopt_set(result, netnum, nodenum)
 }
 
@@ -339,7 +361,10 @@ pub unsafe extern "C" fn cnc_wspipx_snapshot(ptr: *mut c_void, out: *mut i64, le
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspipx_in_packet(ptr: *mut c_void, index: i32) -> *mut tWinsockBufferType {
+pub unsafe extern "C" fn cnc_wspipx_in_packet(
+    ptr: *mut c_void,
+    index: i32,
+) -> *mut tWinsockBufferType {
     if ptr.is_null() {
         return std::ptr::null_mut();
     }
@@ -351,7 +376,10 @@ pub unsafe extern "C" fn cnc_wspipx_in_packet(ptr: *mut c_void, index: i32) -> *
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspipx_out_packet(ptr: *mut c_void, index: i32) -> *mut tWinsockBufferType {
+pub unsafe extern "C" fn cnc_wspipx_out_packet(
+    ptr: *mut c_void,
+    index: i32,
+) -> *mut tWinsockBufferType {
     if ptr.is_null() {
         return std::ptr::null_mut();
     }
@@ -384,7 +412,10 @@ pub unsafe extern "C" fn cnc_wspipx_packet_set_buffer(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_wspipx_packet_set_broadcast(packet: *mut tWinsockBufferType, value: i32) {
+pub unsafe extern "C" fn cnc_wspipx_packet_set_broadcast(
+    packet: *mut tWinsockBufferType,
+    value: i32,
+) {
     if !packet.is_null() {
         (*packet).IsBroadcast = value != 0;
     }

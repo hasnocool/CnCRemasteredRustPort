@@ -65,11 +65,11 @@ mod generated {
 }
 
 pub use generated::{
-    ActionChoiceClass, AircraftClass, AnimClass, BuildingClass, CDTimerClass_FrameTimerClass_,
-    CCPtr_TeamTypeClass_, CCPtr_TriggerTypeClass_, GraphicBufferClass, HouseClass, HousesType,
-    GameType, InfantryClass, MapClass, NeedType, ObjectClass, ScenarioClass, StructType,
-    TActionClass,
-    TactionStubRecord, TeamTypeClass, TechnoClass, TriggerClass, TriggerTypeClass, TActionType, UnitClass,
+    ActionChoiceClass, AircraftClass, AnimClass, BuildingClass, CCPtr_TeamTypeClass_,
+    CCPtr_TriggerTypeClass_, CDTimerClass_FrameTimerClass_, GameType, GraphicBufferClass,
+    HouseClass, HousesType, InfantryClass, MapClass, NeedType, ObjectClass, ScenarioClass,
+    StructType, TActionClass, TActionType, TactionStubRecord, TeamTypeClass, TechnoClass,
+    TriggerClass, TriggerTypeClass, UnitClass,
 };
 
 use std::ffi::{c_char, c_void};
@@ -101,7 +101,13 @@ impl TAction {
         self.raw
     }
 
-    pub fn call(&mut self, house: HousesType, object: *mut ObjectClass, id: i32, cell: i16) -> bool {
+    pub fn call(
+        &mut self,
+        house: HousesType,
+        object: *mut ObjectClass,
+        id: i32,
+        cell: i16,
+    ) -> bool {
         unsafe { TActionClass::operator_call(self.raw, house, object, id, cell) }
     }
 
@@ -166,10 +172,9 @@ pub fn snapshot_values(action_ptr: *const TActionClass) -> [i64; SNAPSHOT_LEN] {
         if !action_ptr.is_null() {
             let a = &*action_ptr;
             out[0] = a.Action as i64;
-            out[1] = generated::TeamTypeListClass::Logical_ID(
-                generated::TeamTypes_0_get(),
-                a.Team.Ptr_,
-            ) as i64;
+            out[1] =
+                generated::TeamTypeListClass::Logical_ID(generated::TeamTypes_0_get(), a.Team.Ptr_)
+                    as i64;
             out[2] = generated::TriggerTypeListClass::Logical_ID(
                 generated::TriggerTypes_1_get(),
                 a.Trigger.Ptr_,
@@ -525,7 +530,10 @@ pub unsafe extern "C" fn cnc_taction_new_building(type_: i32, strength: i32) -> 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_taction_new_unit(strength: i32, trigger: *mut c_void) -> *mut UnitClass {
+pub unsafe extern "C" fn cnc_taction_new_unit(
+    strength: i32,
+    trigger: *mut c_void,
+) -> *mut UnitClass {
     Box::leak(Box::new(UnitClass {
         Strength: strength,
         Trigger: trigger as *mut TriggerClass,
@@ -533,7 +541,10 @@ pub unsafe extern "C" fn cnc_taction_new_unit(strength: i32, trigger: *mut c_voi
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_taction_new_infantry(strength: i32, trigger: *mut c_void) -> *mut InfantryClass {
+pub unsafe extern "C" fn cnc_taction_new_infantry(
+    strength: i32,
+    trigger: *mut c_void,
+) -> *mut InfantryClass {
     Box::leak(Box::new(InfantryClass {
         Strength: strength,
         Trigger: trigger as *mut TriggerClass,
@@ -541,7 +552,10 @@ pub unsafe extern "C" fn cnc_taction_new_infantry(strength: i32, trigger: *mut c
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_taction_new_aircraft(strength: i32, trigger: *mut c_void) -> *mut AircraftClass {
+pub unsafe extern "C" fn cnc_taction_new_aircraft(
+    strength: i32,
+    trigger: *mut c_void,
+) -> *mut AircraftClass {
     Box::leak(Box::new(AircraftClass {
         Strength: strength,
         Trigger: trigger as *mut TriggerClass,
@@ -610,10 +624,7 @@ pub unsafe extern "C" fn cnc_taction_trigger_set_class_raw(trig: *mut c_void, id
     if trig.is_null() {
         return;
     }
-    generated::CCPtr_TriggerTypeClass_::Set_Raw(
-        &raw mut (*(trig as *mut TriggerClass)).Class,
-        id,
-    );
+    generated::CCPtr_TriggerTypeClass_::Set_Raw(&raw mut (*(trig as *mut TriggerClass)).Class, id);
 }
 
 #[no_mangle]
@@ -674,22 +685,22 @@ pub unsafe extern "C" fn cnc_taction_strtok_prime(buf: *mut c_char) {
     let _ = generated::strtok_56(buf, c",".as_ptr());
 }
 
-pub use generated::TActionType_TACTION_ADD_TIMER as TACTION_ADD_TIMER;
-pub use generated::TActionType_TACTION_CLEAR_GLOBAL as TACTION_CLEAR_GLOBAL;
-pub use generated::TActionType_TACTION_CREATE_TEAM as TACTION_CREATE_TEAM;
-pub use generated::TActionType_TACTION_DESTROY_TRIGGER as TACTION_DESTROY_TRIGGER;
-pub use generated::TActionType_TACTION_NONE as TACTION_NONE;
-pub use generated::TActionType_TACTION_SET_GLOBAL as TACTION_SET_GLOBAL;
-pub use generated::TActionType_TACTION_SET_TIMER as TACTION_SET_TIMER;
-pub use generated::TActionType_TACTION_SUB_TIMER as TACTION_SUB_TIMER;
-pub use generated::TActionType_TACTION_WIN as TACTION_WIN;
-pub use generated::TActionType_TACTION_PLAY_MUSIC as TACTION_PLAY_MUSIC;
 pub use generated::HousesType_HOUSE_BAD as HOUSE_BAD;
 pub use generated::HousesType_HOUSE_GOOD as HOUSE_GOOD;
 pub use generated::NeedType_NEED_HOUSE as NEED_HOUSE;
 pub use generated::NeedType_NEED_NONE as NEED_NONE;
 pub use generated::NeedType_NEED_TEAM as NEED_TEAM;
 pub use generated::NeedType_NEED_THEME as NEED_THEME;
+pub use generated::TActionType_TACTION_ADD_TIMER as TACTION_ADD_TIMER;
+pub use generated::TActionType_TACTION_CLEAR_GLOBAL as TACTION_CLEAR_GLOBAL;
+pub use generated::TActionType_TACTION_CREATE_TEAM as TACTION_CREATE_TEAM;
+pub use generated::TActionType_TACTION_DESTROY_TRIGGER as TACTION_DESTROY_TRIGGER;
+pub use generated::TActionType_TACTION_NONE as TACTION_NONE;
+pub use generated::TActionType_TACTION_PLAY_MUSIC as TACTION_PLAY_MUSIC;
+pub use generated::TActionType_TACTION_SET_GLOBAL as TACTION_SET_GLOBAL;
+pub use generated::TActionType_TACTION_SET_TIMER as TACTION_SET_TIMER;
+pub use generated::TActionType_TACTION_SUB_TIMER as TACTION_SUB_TIMER;
+pub use generated::TActionType_TACTION_WIN as TACTION_WIN;
 
 /// `Name_From_Action` (`TACTION.CPP`).
 pub fn name_from_action(action: TActionType) -> *const c_char {

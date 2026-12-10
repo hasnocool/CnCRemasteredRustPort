@@ -64,8 +64,8 @@ mod generated {
 }
 
 pub use generated::{
-    _MCIDevice, MCI, McistubRecord, tagMCI_GENERIC_PARMS, tagMCI_GETDEVCAPS_PARMS,
-    tagMCI_INFO_PARMS, tagMCI_OPEN_PARMS, tagMCI_SYSINFO_PARMS,
+    _MCIDevice, tagMCI_GENERIC_PARMS, tagMCI_GETDEVCAPS_PARMS, tagMCI_INFO_PARMS,
+    tagMCI_OPEN_PARMS, tagMCI_SYSINFO_PARMS, McistubRecord, MCI,
 };
 
 /// Shipped typedef name for the device-capabilities struct.
@@ -337,10 +337,7 @@ pub unsafe extern "C" fn cnc_mci_get_capability(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mci_get_device_type_name(
-    ptr: *mut c_void,
-    ty: u64,
-) -> *const c_char {
+pub unsafe extern "C" fn cnc_mci_get_device_type_name(ptr: *mut c_void, ty: u64) -> *const c_char {
     (*(ptr as *mut Mci)).get_device_type_name(ty)
 }
 
@@ -350,8 +347,7 @@ pub unsafe extern "C" fn cnc_mci_enumerate_devices(
     callback: *mut c_void,
     context: *mut c_void,
 ) -> i32 {
-    let cb: Option<unsafe fn(*mut MCIDevice, *mut c_void) -> bool> =
-        std::mem::transmute(callback);
+    let cb: Option<unsafe fn(*mut MCIDevice, *mut c_void) -> bool> = std::mem::transmute(callback);
     (*(ptr as *mut Mci)).enumerate_devices(cb, context) as i32
 }
 

@@ -14,8 +14,8 @@ use cnc_radar_td::{
     ai, anim_frame, base_x, base_y, cell_coord, cell_is_plot, cell_on_radar, cell_x, cell_y,
     click_cell_calc, click_in_radar, coord_cell, is_radar_active, is_radar_existing, is_zoomed,
     lepton_to_cell, logic_pixel, one_time, plot_radar_pixel, radar_activate, radar_pixel, reset,
-    set_cell_color, set_cell_visible, set_map_dims, set_player, set_seen_width,
-    set_sidebar_active, set_resolution_factor, set_tab_height, set_tac_leptons, set_tac_pixel,
+    set_cell_color, set_cell_visible, set_map_dims, set_player, set_resolution_factor,
+    set_seen_width, set_sidebar_active, set_tab_height, set_tac_leptons, set_tac_pixel,
     set_tactical_cell, xy_cell, zoom_factor, zoom_mode, BLACK, GAME_GLYPHX_MULTIPLAYER,
     GAME_NORMAL, HOUSE_GOOD, HOUSE_MULTI4, REFRESH_SIDEBAR, TBLACK,
 };
@@ -100,7 +100,10 @@ fn click_geometry() {
     let mut y = 14 + 1 + 3 + 5;
     assert_eq!(click_in_radar(&mut x, &mut y, true), 1);
     assert_eq!((x, y), (10, 5));
-    assert_eq!(click_cell_calc(560 + 4 + 5 + 10, 14 + 1 + 3 + 5), xy_cell(10, 5));
+    assert_eq!(
+        click_cell_calc(560 + 4 + 5 + 10, 14 + 1 + 3 + 5),
+        xy_cell(10, 5)
+    );
     let mut ox = 560 + 4 + 200;
     let mut oy = 14 + 1;
     assert_eq!(click_in_radar(&mut ox, &mut oy, true), 0);

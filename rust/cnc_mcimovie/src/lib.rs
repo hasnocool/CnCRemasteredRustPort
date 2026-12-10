@@ -62,9 +62,8 @@ mod generated {
 }
 
 pub use generated::{
-    MCIMovie, McimovieStubRecord, tagMCI_BREAK_PARMS, tagMCI_DGV_PUT_PARMS,
-    tagMCI_DGV_RECT_PARMS, tagMCI_DGV_WINDOW_PARMS, tagMCI_OPEN_PARMS,
-    tagMCI_PLAY_PARMS, tagRECT,
+    tagMCI_BREAK_PARMS, tagMCI_DGV_PUT_PARMS, tagMCI_DGV_RECT_PARMS, tagMCI_DGV_WINDOW_PARMS,
+    tagMCI_OPEN_PARMS, tagMCI_PLAY_PARMS, tagRECT, MCIMovie, McimovieStubRecord,
 };
 
 use std::ffi::{c_char, c_void, CStr};
@@ -83,9 +82,7 @@ pub struct Movie {
 impl Movie {
     pub fn new(main_window: *mut c_void) -> Self {
         init();
-        let raw = Box::into_raw(Box::new(unsafe {
-            std::mem::zeroed::<MCIMovie>()
-        }));
+        let raw = Box::into_raw(Box::new(unsafe { std::mem::zeroed::<MCIMovie>() }));
         unsafe { MCIMovie::construct(raw, main_window) };
         Self { raw }
     }
@@ -372,11 +369,7 @@ pub unsafe extern "C" fn cnc_mcimovie_screen_offset_set(dx: i32, dy: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mcimovie_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mcimovie_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

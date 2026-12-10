@@ -23,24 +23,60 @@ fn sequential_scenario() {
         record_reset();
 
         // Name table roundtrip + needs/attaches sweeps (shipped pins).
-        assert_eq!(cstr(cnc_tevent_name_from_event(TEVENT_NONE as i32)), "-No Event-");
-        assert_eq!(cstr(cnc_tevent_name_from_event(TEVENT_CREDITS as i32)), "Credits exceed (x100)...");
-        assert_eq!(cstr(cnc_tevent_name_from_event(TEVENT_TIME as i32)), "Elapsed Time (1/10th min)...");
-        assert_eq!(cnc_tevent_event_from_name(c"Any Event".as_ptr()), TEVENT_ANY as i32);
-        assert_eq!(cnc_tevent_event_from_name(c"any event".as_ptr()), TEVENT_ANY as i32);
-        assert_eq!(cnc_tevent_event_from_name(std::ptr::null()), TEVENT_NONE as i32);
-        assert_eq!(cnc_tevent_event_needs(TEVENT_CREDITS as i32), 10 /* NEED_NUMBER */);
-        assert_eq!(cnc_tevent_event_needs(TEVENT_LEAVES_MAP as i32), 12 /* NEED_TEAM */);
-        assert_eq!(cnc_tevent_event_needs(TEVENT_BUILD as i32), 8 /* NEED_STRUCTURE */);
-        assert_eq!(cnc_tevent_event_needs(TEVENT_NONE as i32), 0 /* NEED_NONE */);
-        assert_eq!(cnc_tevent_attaches_to(TEVENT_PLAYER_ENTERED as i32), 3 /* ATTACH_CELL|ATTACH_OBJECT */);
+        assert_eq!(
+            cstr(cnc_tevent_name_from_event(TEVENT_NONE as i32)),
+            "-No Event-"
+        );
+        assert_eq!(
+            cstr(cnc_tevent_name_from_event(TEVENT_CREDITS as i32)),
+            "Credits exceed (x100)..."
+        );
+        assert_eq!(
+            cstr(cnc_tevent_name_from_event(TEVENT_TIME as i32)),
+            "Elapsed Time (1/10th min)..."
+        );
+        assert_eq!(
+            cnc_tevent_event_from_name(c"Any Event".as_ptr()),
+            TEVENT_ANY as i32
+        );
+        assert_eq!(
+            cnc_tevent_event_from_name(c"any event".as_ptr()),
+            TEVENT_ANY as i32
+        );
+        assert_eq!(
+            cnc_tevent_event_from_name(std::ptr::null()),
+            TEVENT_NONE as i32
+        );
+        assert_eq!(
+            cnc_tevent_event_needs(TEVENT_CREDITS as i32),
+            10 /* NEED_NUMBER */
+        );
+        assert_eq!(
+            cnc_tevent_event_needs(TEVENT_LEAVES_MAP as i32),
+            12 /* NEED_TEAM */
+        );
+        assert_eq!(
+            cnc_tevent_event_needs(TEVENT_BUILD as i32),
+            8 /* NEED_STRUCTURE */
+        );
+        assert_eq!(
+            cnc_tevent_event_needs(TEVENT_NONE as i32),
+            0 /* NEED_NONE */
+        );
+        assert_eq!(
+            cnc_tevent_attaches_to(TEVENT_PLAYER_ENTERED as i32),
+            3 /* ATTACH_CELL|ATTACH_OBJECT */
+        );
         assert_eq!(cnc_tevent_attaches_to(TEVENT_CREDITS as i32), 8); // ATTACH_HOUSE
-        assert_eq!(cnc_tevent_event_choice_event(TEVENT_CREDITS as i32), TEVENT_CREDITS as i32);
+        assert_eq!(
+            cnc_tevent_event_choice_event(TEVENT_CREDITS as i32),
+            TEVENT_CREDITS as i32
+        );
 
         // Credits event against the scripted house money.
         let mut ev = TEvent::new(TEVENT_CREDITS);
         cnc_tevent_set_event_data(ev.raw() as *mut _, 6, 500);
-        let mut td = TdEvent::new();
+        let td = TdEvent::new();
         cnc_tevent_house_set(HOUSE_GOOD as i32, 0, 499);
         assert!(!ev.call(td.raw(), TEVENT_NONE, HOUSE_GOOD, std::ptr::null(), false));
         cnc_tevent_house_set(HOUSE_GOOD as i32, 0, 500);
@@ -49,7 +85,7 @@ fn sequential_scenario() {
         // Forced trips latch.
         let mut ev2 = TEvent::new(TEVENT_CREDITS);
         cnc_tevent_set_event_data(ev2.raw() as *mut _, 6, 99999);
-        let mut td2 = TdEvent::new();
+        let td2 = TdEvent::new();
         assert!(ev2.call(td2.raw(), TEVENT_NONE, HOUSE_GOOD, std::ptr::null(), true));
         assert!((*td2.raw()).IsTripped != 0);
         assert!(ev2.call(td2.raw(), TEVENT_NONE, HOUSE_GOOD, std::ptr::null(), false));
@@ -57,7 +93,7 @@ fn sequential_scenario() {
         // Time event: Reset arms Timer = Value * 90 ticks.
         let mut ev3 = TEvent::new(TEVENT_TIME);
         cnc_tevent_set_event_data(ev3.raw() as *mut _, 6, 2);
-        let mut td3 = TdEvent::new();
+        let td3 = TdEvent::new();
         ev3.reset(td3.raw());
         assert_eq!((*td3.raw()).Timer.Value_, 180);
         assert!(!ev3.call(td3.raw(), TEVENT_NONE, HOUSE_GOOD, std::ptr::null(), false));
@@ -67,7 +103,7 @@ fn sequential_scenario() {
         // Global flag gate.
         let mut ev4 = TEvent::new(TEVENT_GLOBAL_SET);
         cnc_tevent_set_event_data(ev4.raw() as *mut _, 6, 3);
-        let mut td4 = TdEvent::new();
+        let td4 = TdEvent::new();
         assert!(!ev4.call(td4.raw(), TEVENT_NONE, HOUSE_GOOD, std::ptr::null(), false));
         cnc_tevent_set_global_flag(3, 1);
         assert!(ev4.call(td4.raw(), TEVENT_NONE, HOUSE_GOOD, std::ptr::null(), false));
@@ -75,7 +111,7 @@ fn sequential_scenario() {
         // Build_INI_Entry format: "%d,%d,%d" event, team id, value.
         let id = cnc_tevent_add_teamtype(c"AlphaTeam".as_ptr());
         assert_eq!(id, 0);
-        let mut ev5 = TEvent::new(TEVENT_CREDITS);
+        let ev5 = TEvent::new(TEVENT_CREDITS);
         cnc_tevent_set_event_data(ev5.raw() as *mut _, 6, 42);
         cnc_tevent_set_event_data(ev5.raw() as *mut _, 7, 0);
         let mut buf = [0i8; 64];

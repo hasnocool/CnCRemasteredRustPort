@@ -113,9 +113,18 @@ fn message_handler_paths() {
         assert_eq!((*iface.raw()).InBuffers.Count_, 1);
         let pkt = (*iface.raw()).InBuffers.Items[0];
         assert_eq!((*pkt).BufferLen, 5);
-        assert_eq!(std::slice::from_raw_parts((*pkt).Buffer.as_ptr(), 5), b"HELLO");
-        assert_eq!(std::slice::from_raw_parts((*pkt).Address.as_ptr(), 4), &[10, 20, 30, 40]);
-        assert_eq!(std::slice::from_raw_parts((*pkt).Address.as_ptr().add(4), 6), &[1, 2, 3, 4, 5, 6]);
+        assert_eq!(
+            std::slice::from_raw_parts((*pkt).Buffer.as_ptr(), 5),
+            b"HELLO"
+        );
+        assert_eq!(
+            std::slice::from_raw_parts((*pkt).Address.as_ptr(), 4),
+            &[10, 20, 30, 40]
+        );
+        assert_eq!(
+            std::slice::from_raw_parts((*pkt).Address.as_ptr().add(4), 6),
+            &[1, 2, 3, 4, 5, 6]
+        );
 
         // FD_READ own-broadcast echo is suppressed (ctor defaults).
         reset();

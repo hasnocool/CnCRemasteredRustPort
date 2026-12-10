@@ -30,7 +30,9 @@ fn cstr(ptr: *const c_char) -> String {
     if ptr.is_null() {
         return String::new();
     }
-    unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(ptr) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn suite_body() {
@@ -105,7 +107,10 @@ fn suite_body() {
         assert_eq!(snap[10], 1);
         assert_eq!(snap[11], 1); // LoadTitleCalls
         assert_eq!(snap[12], 1); // DialogBoxCalls
-        assert_eq!((snap[13], snap[14], snap[15], snap[16]), (120, 140, 400, 200));
+        assert_eq!(
+            (snap[13], snap[14], snap[15], snap[16]),
+            (120, 140, 400, 200)
+        );
         assert_eq!(snap[18], hash_str("Movie Settings"));
         assert_eq!(snap[19], 1); // FancyCalls
         assert_eq!(snap[20], 102); // TXT_NONE

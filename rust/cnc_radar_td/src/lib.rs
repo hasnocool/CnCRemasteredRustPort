@@ -569,10 +569,6 @@ pub fn is_player_names() -> i32 {
     unsafe { generated::cnc_radar_is_player_names() }
 }
 
-
-
-
-
 /// `PixelPtr`.
 pub fn pixel_ptr() -> u32 {
     unsafe { generated::cnc_radar_pixel_ptr() }
@@ -587,10 +583,6 @@ pub fn special_frame() -> i32 {
 pub fn anim_frame() -> i32 {
     unsafe { generated::cnc_radar_anim_frame() }
 }
-
-
-
-
 
 /// The DisplayClass base `IsToRedraw` (the unit's `Flag_To_Redraw` flag).
 pub fn display_is_to_redraw() -> u32 {
@@ -632,8 +624,6 @@ pub fn zoom_mode(cell: i32) {
     unsafe { generated::RadarClass::Zoom_Mode(map_ptr(), cell) }
 }
 
-
-
 /// `Plot_Radar_Pixel` -- `RADAR.CPP:1022`.
 pub fn plot_radar_pixel(cell: i32) {
     unsafe { generated::RadarClass::Plot_Radar_Pixel(map_ptr(), cell) }
@@ -673,10 +663,6 @@ pub fn mark_radar(x1: i32, y1: i32, x2: i32, y2: i32, value: i32, barlen: i32) {
 pub fn cell_xy_to_radar_pixel(cellx: i32, celly: i32, x: &mut i32, y: &mut i32) {
     unsafe { generated::RadarClass::Cell_XY_To_Radar_Pixel(map_ptr(), cellx, celly, x, y) }
 }
-
-
-
-
 
 /// `Radar_Cursor` -- `RADAR.CPP:1469`.
 pub fn radar_cursor(forced: i32) {
@@ -736,16 +722,10 @@ pub fn player_names(on: bool) {
     unsafe { generated::RadarClass::Player_Names(map_ptr(), on) }
 }
 
-
-
-
-
 /// `Draw_Names` -- `RADAR.CPP:2462`.
 pub fn draw_names() {
     unsafe { generated::RadarClass::Draw_Names(map_ptr()) }
 }
-
-
 
 /// `Is_Radar_Active` -- `RADAR.CPP:2580`.
 pub fn is_radar_active() -> bool {
@@ -761,16 +741,6 @@ pub fn is_radar_activating() -> bool {
 pub fn is_radar_existing() -> bool {
     unsafe { generated::RadarClass::Is_Radar_Existing(map_ptr()) }
 }
-
-
-
-
-
-
-
-
-
-
 
 /// `Render_Terrain` -- `RADAR.CPP:646`.
 pub fn render_terrain(cell: i32, x: i32, y: i32, size: i32) {
@@ -840,8 +810,6 @@ pub unsafe extern "C" fn cnc_radar_td_zoom_mode(cell: i32) {
     zoom_mode(cell);
 }
 
-
-
 #[no_mangle]
 pub unsafe extern "C" fn cnc_radar_td_plot_radar_pixel(cell: i32) {
     plot_radar_pixel(cell);
@@ -899,16 +867,8 @@ pub unsafe extern "C" fn cnc_radar_td_cursor_cell(cell: i32, value: i32) {
     cursor_cell(cell, value);
 }
 
-
-
-
-
 #[no_mangle]
-pub unsafe extern "C" fn cnc_radar_td_map_cell(
-    cell: i32,
-    house: i32,
-    and_for_allies: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_radar_td_map_cell(cell: i32, house: i32, and_for_allies: i32) -> i32 {
     map_cell(cell, house, and_for_allies != 0) as i32
 }
 
@@ -982,16 +942,10 @@ pub unsafe extern "C" fn cnc_radar_td_player_names(on: i32) {
     player_names(on != 0);
 }
 
-
-
-
-
 #[no_mangle]
 pub unsafe extern "C" fn cnc_radar_td_draw_names() {
     draw_names();
 }
-
-
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_radar_td_is_radar_active() -> i32 {
@@ -1007,16 +961,6 @@ pub unsafe extern "C" fn cnc_radar_td_is_radar_activating() -> i32 {
 pub unsafe extern "C" fn cnc_radar_td_is_radar_existing() -> i32 {
     is_radar_existing() as i32
 }
-
-
-
-
-
-
-
-
-
-
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_radar_td_set_seen_width(width: i32) {
@@ -1367,10 +1311,6 @@ pub unsafe extern "C" fn cnc_radar_td_is_player_names() -> i32 {
     is_player_names()
 }
 
-
-
-
-
 #[no_mangle]
 pub unsafe extern "C" fn cnc_radar_td_pixel_ptr() -> u32 {
     pixel_ptr()
@@ -1385,10 +1325,6 @@ pub unsafe extern "C" fn cnc_radar_td_special_frame() -> i32 {
 pub unsafe extern "C" fn cnc_radar_td_anim_frame() -> i32 {
     anim_frame()
 }
-
-
-
-
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_radar_td_display_is_to_redraw() -> u32 {

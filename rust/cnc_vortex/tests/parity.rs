@@ -202,13 +202,13 @@ fn setup_remap_tables_temperate_and_desert() {
         assert_eq!(&r.VortexRemapTables[0][..], &fill[..256]);
         assert_eq!(&r.VortexRemapTables[15][..], &fill[3840..]);
         // LightningRemap: identity except 192..=199 -> 208..=215.
-        for i in 0..256usize {
+        for (i, &got) in r.LightningRemap.iter().enumerate() {
             let want = if (192..=199).contains(&i) {
                 (i + 16) as u8
             } else {
                 i as u8
             };
-            assert_eq!(r.LightningRemap[i], want, "lightning[{i}]");
+            assert_eq!(got, want, "lightning[{i}]");
         }
 
         // Same theater again: no reload (counts unchanged), but the
@@ -243,14 +243,11 @@ fn setup_remap_tables_temperate_and_desert() {
         assert_eq!(r2.Theater, THEATER_TEMPERATE);
         assert_eq!((*record_get()).FileReadCalls, 0);
         assert_eq!((*record_get()).FileWriteCalls, 1);
-        for shade in 0..16 {
-            for idx in 0..256usize {
-                let exempt = idx == 0
-                    || (96..=102).contains(&idx)
-                    || idx == 255
-                    || idx == 103;
+        for (shade, row) in r2.VortexRemapTables.iter().enumerate() {
+            for (idx, &got) in row.iter().enumerate() {
+                let exempt = idx == 0 || (96..=102).contains(&idx) || idx == 255 || idx == 103;
                 let want = if exempt { idx as u8 } else { 1 };
-                assert_eq!(r2.VortexRemapTables[shade][idx], want, "shade{shade}[{idx}]");
+                assert_eq!(got, want, "shade{shade}[{idx}]");
             }
         }
         assert_eq!(r2.LightningRemap[192], 208);

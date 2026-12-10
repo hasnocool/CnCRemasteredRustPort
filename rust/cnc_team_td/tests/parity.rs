@@ -367,7 +367,10 @@ fn detach_and_took_damage() {
         assert_eq!((*tm).MissionTarget, 0);
         // took damage from non-member source retargets
         TeamClass::Took_Damage(tm, f, ResultType_RESULT_LIGHT, src as *mut TechnoClass);
-        assert_eq!((*tm).Target, AbstractClass::As_Target(src as *const AbstractClass));
+        assert_eq!(
+            (*tm).Target,
+            AbstractClass::As_Target(src as *const AbstractClass)
+        );
         // member source does not retarget
         (*tm).Target = 0;
         TeamClass::Took_Damage(tm, f, ResultType_RESULT_LIGHT, f as *mut TechnoClass);

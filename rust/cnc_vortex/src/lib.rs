@@ -65,13 +65,14 @@ mod generated {
 }
 
 pub use generated::{
-    BuildingClass, BufferClass, CCFileClass, CellClass, ChronalVortexClass, ChronalVortexClass_AnimStateType, DynamicVectorClass_ObjectClass_ptr_,
-    GraphicBufferClass, GraphicViewPortClass, HouseClass, HousesType, MapClass, ObjectClass,
-    PaletteClass, Pipe, RGBClass, Straw, StructType, TechnoClass, TheaterType, TheaterType_THEATER_NONE,
+    BufferClass, BuildingClass, CCFileClass, CellClass, ChronalVortexClass,
+    ChronalVortexClass_AnimStateType, DynamicVectorClass_ObjectClass_ptr_, GraphicBufferClass,
+    GraphicViewPortClass, HouseClass, HousesType, MapClass, ObjectClass, PaletteClass, Pipe,
+    RGBClass, Straw, StructType, TechnoClass, TheaterType, TheaterType_THEATER_NONE,
     VortexStubRecord,
 };
 
-use std::ffi::{c_char, c_void};
+use std::ffi::c_void;
 
 fn init() {
     unsafe { generated::__cpp2rust_init_globals() };
@@ -87,7 +88,9 @@ pub struct Vortex {
 impl Vortex {
     pub fn new() -> Self {
         init();
-        let raw = Box::into_raw(Box::new(unsafe { std::mem::zeroed::<ChronalVortexClass>() }));
+        let raw = Box::into_raw(Box::new(unsafe {
+            std::mem::zeroed::<ChronalVortexClass>()
+        }));
         unsafe {
             // Shipped ctor body (cpp2rust drops it): Active=0,
             // Theater=THEATER_NONE, Speed=Range=10, Damage=200,
@@ -362,7 +365,10 @@ pub unsafe extern "C" fn cnc_vortex_set_redraw(ptr: *mut c_void) {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vortex_setup_remap_tables(ptr: *mut c_void, theater: i32) {
     if !ptr.is_null() {
-        ChronalVortexClass::Setup_Remap_Tables(ptr as *mut ChronalVortexClass, theater as TheaterType);
+        ChronalVortexClass::Setup_Remap_Tables(
+            ptr as *mut ChronalVortexClass,
+            theater as TheaterType,
+        );
     }
 }
 

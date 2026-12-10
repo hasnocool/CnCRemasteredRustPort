@@ -341,11 +341,7 @@ pub unsafe extern "C" fn cnc_mpgset_surfaces_set(value: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mpgset_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mpgset_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

@@ -65,11 +65,12 @@ mod generated {
 }
 
 pub use generated::{
-    CDTimerClass_FrameTimerClass_, CCPtr_TeamTypeClass_, EventChoiceClass, GraphicBufferClass,
+    CCPtr_TeamTypeClass_, CDTimerClass_FrameTimerClass_, EventChoiceClass, GraphicBufferClass,
     HouseClass, HousesType, HousesType_HOUSE_NONE, ObjectClass, ScenarioClass, StructType,
-    TDEventClass, TeamClass, TeamTypeClass, TEventClass, TEventType, TeventStubRecord,
+    TDEventClass, TEventClass, TEventType, TeamClass, TeamTypeClass, TeventStubRecord,
 };
 
+pub use generated::HousesType_HOUSE_GOOD as HOUSE_GOOD;
 pub use generated::TEventType_TEVENT_ANY as TEVENT_ANY;
 pub use generated::TEventType_TEVENT_BUILD as TEVENT_BUILD;
 pub use generated::TEventType_TEVENT_CREDITS as TEVENT_CREDITS;
@@ -77,9 +78,8 @@ pub use generated::TEventType_TEVENT_GLOBAL_CLEAR as TEVENT_GLOBAL_CLEAR;
 pub use generated::TEventType_TEVENT_GLOBAL_SET as TEVENT_GLOBAL_SET;
 pub use generated::TEventType_TEVENT_LEAVES_MAP as TEVENT_LEAVES_MAP;
 pub use generated::TEventType_TEVENT_NONE as TEVENT_NONE;
-pub use generated::TEventType_TEVENT_TIME as TEVENT_TIME;
 pub use generated::TEventType_TEVENT_PLAYER_ENTERED as TEVENT_PLAYER_ENTERED;
-pub use generated::HousesType_HOUSE_GOOD as HOUSE_GOOD;
+pub use generated::TEventType_TEVENT_TIME as TEVENT_TIME;
 
 use std::ffi::{c_char, c_void};
 
@@ -266,7 +266,14 @@ pub fn snapshot_values(event: *const TEventClass, td: *const TDEventClass) -> [i
         out[16] = r.FillRectCalls as i64;
         out[17] = r.LastFillColor as i64;
         out[18] = r.ClipTextCalls as i64;
-        out[19] = hash_bytes(r.LastClipText.iter().take_while(|&&c| c != 0).map(|&c| c as u8).collect::<Vec<u8>>().as_slice());
+        out[19] = hash_bytes(
+            r.LastClipText
+                .iter()
+                .take_while(|&&c| c != 0)
+                .map(|&c| c as u8)
+                .collect::<Vec<u8>>()
+                .as_slice(),
+        );
         out[20] = r.SchemeShadow as i64;
         out[21] = (*generated::LogicPage_4_get()).is_null() as i64;
         out[22] = generated::Teams_1_get().Count_ as i64;
@@ -595,16 +602,7 @@ pub unsafe extern "C" fn cnc_tevent_draw_it(
         Event: event as TEventType,
     };
     let raw = &raw const choice;
-    generated::EventChoiceClass::Draw_It(
-        raw,
-        index,
-        x,
-        y,
-        width,
-        height,
-        selected != 0,
-        flags,
-    );
+    generated::EventChoiceClass::Draw_It(raw, index, x, y, width, height, selected != 0, flags);
 }
 
 #[no_mangle]

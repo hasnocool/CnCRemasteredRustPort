@@ -150,19 +150,41 @@ impl TenConn {
         unsafe { (*self.raw).Service() }
     }
 
-    pub fn send_private_message(&mut self, buf: *mut c_void, buflen: i32, reliable: i32, conn_id: i32) -> i32 {
+    pub fn send_private_message(
+        &mut self,
+        buf: *mut c_void,
+        buflen: i32,
+        reliable: i32,
+        conn_id: i32,
+    ) -> i32 {
         unsafe { (*self.raw).Send_Private_Message(buf, buflen, reliable, conn_id) }
     }
 
-    pub fn get_private_message(&mut self, buf: *mut c_void, buflen: *mut i32, conn_id: *mut i32) -> i32 {
+    pub fn get_private_message(
+        &mut self,
+        buf: *mut c_void,
+        buflen: *mut i32,
+        conn_id: *mut i32,
+    ) -> i32 {
         unsafe { (*self.raw).Get_Private_Message(buf, buflen, conn_id) }
     }
 
-    pub fn send_global_message(&mut self, buf: *mut c_void, buflen: i32, reliable: i32, address: i32) -> i32 {
+    pub fn send_global_message(
+        &mut self,
+        buf: *mut c_void,
+        buflen: i32,
+        reliable: i32,
+        address: i32,
+    ) -> i32 {
         unsafe { TenConnManClass::Send_Global_Message(self.raw, buf, buflen, reliable, address) }
     }
 
-    pub fn get_global_message(&mut self, buf: *mut c_void, buflen: *mut i32, address: *mut i32) -> i32 {
+    pub fn get_global_message(
+        &mut self,
+        buf: *mut c_void,
+        buflen: *mut i32,
+        address: *mut i32,
+    ) -> i32 {
         unsafe { TenConnManClass::Get_Global_Message(self.raw, buf, buflen, address) }
     }
 
@@ -226,8 +248,18 @@ impl TenConn {
         unsafe { (*self.raw).Set_Timing(retrydelta, maxretries, timeout) }
     }
 
-    pub fn configure_debug(&mut self, index: i32, type_offset: i32, type_size: i32, names: *mut *mut c_char, namestart: i32, namecount: i32) {
-        unsafe { (*self.raw).Configure_Debug(index, type_offset, type_size, names, namestart, namecount) }
+    pub fn configure_debug(
+        &mut self,
+        index: i32,
+        type_offset: i32,
+        type_size: i32,
+        names: *mut *mut c_char,
+        namestart: i32,
+        namecount: i32,
+    ) {
+        unsafe {
+            (*self.raw).Configure_Debug(index, type_offset, type_size, names, namestart, namecount)
+        }
     }
 
     pub fn mono_debug_print(&mut self, index: i32, refresh: i32) {
@@ -257,7 +289,15 @@ pub fn do_incoming_packet(addr: i32, buf: *mut c_void, size: usize) {
     unsafe { generated::doIncomingPacket(addr, buf, size) }
 }
 
-pub fn do_player_entered(pid: i32, is_you: i32, a: *mut c_char, b: *mut c_char, c: *mut c_char, uid: i64, d: *mut c_char) {
+pub fn do_player_entered(
+    pid: i32,
+    is_you: i32,
+    a: *mut c_char,
+    b: *mut c_char,
+    c: *mut c_char,
+    uid: i64,
+    d: *mut c_char,
+) {
     init();
     unsafe { generated::doPlayerEntered(pid, is_you, a, b, c, uid, d) }
 }
@@ -602,7 +642,14 @@ pub unsafe extern "C" fn cnc_tenmgr_configure_debug(
     namestart: i32,
     namecount: i32,
 ) {
-    (*(ptr as *mut TenConn)).configure_debug(index, type_offset, type_size, names, namestart, namecount)
+    (*(ptr as *mut TenConn)).configure_debug(
+        index,
+        type_offset,
+        type_size,
+        names,
+        namestart,
+        namecount,
+    )
 }
 
 #[no_mangle]
@@ -713,11 +760,7 @@ pub unsafe extern "C" fn cnc_tenmgr_net_response_set(value: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tenmgr_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_tenmgr_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

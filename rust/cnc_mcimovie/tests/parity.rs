@@ -24,7 +24,9 @@ fn cstr(ptr: *const c_char) -> String {
     if ptr.is_null() {
         return String::new();
     }
-    unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(ptr) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn open_ok(m: &mut Movie) -> bool {
@@ -194,7 +196,7 @@ fn play_paths() {
 fn get_width_gated_on_device() {
     let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     reset();
-    let mut m = Movie::new(MAINWIN);
+    let m = Movie::new(MAINWIN);
     let r = unsafe { &mut *m.raw() };
     r.mWidth = 640;
     r.mHeight = 480;

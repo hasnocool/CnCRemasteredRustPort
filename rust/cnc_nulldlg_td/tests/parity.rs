@@ -62,7 +62,11 @@ fn parity_suite() {
         unsafe {
             smart_printf(
                 fmt.as_ptr(),
-                &[VaArg::Str(hi.as_ptr()), VaArg::Int(42), VaArg::Int('A' as i64)],
+                &[
+                    VaArg::Str(hi.as_ptr()),
+                    VaArg::Int(42),
+                    VaArg::Int('A' as i64),
+                ],
             )
         };
         assert_eq!(mono_log_bytes(), b"hi-42-A");
@@ -190,9 +194,7 @@ fn parity_suite() {
 
         // Mono log copy-out: length returned, NUL-terminated.
         let mut copy = [0u8; 16];
-        let n = unsafe {
-            cnc_nulldlg_td_mono_log_copy(copy.as_mut_ptr() as *mut c_char, 16)
-        };
+        let n = unsafe { cnc_nulldlg_td_mono_log_copy(copy.as_mut_ptr() as *mut c_char, 16) };
         assert_eq!(n, 10);
         assert_eq!(&copy[..11], b"cabi via 7\0");
     }

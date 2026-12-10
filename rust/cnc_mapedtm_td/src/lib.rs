@@ -62,18 +62,17 @@ pub use cnc_support::postfix;
     clippy::all
 )]
 mod generated {
+    use crate::cnc_strcat;
     use crate::libcshim::*;
     use crate::postfix::*;
-    use crate::cnc_strcat;
     include!("generated.rs");
 }
 
 pub use generated::{
     CCMessageBoxClass, EditClass, GadgetClass, GraphicBufferClass, GraphicViewPortClass,
     HousesType, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD, ListClass, MapEditClass,
-    MapedtmTdStubRecord, MouseClass, ObjectTypeClass,
-    RemapControlType, TeamMissionTag, TeamTypeClass, TeamTypesClass, TechnoTypeClass,
-    TextButtonClass,
+    MapedtmTdStubRecord, MouseClass, ObjectTypeClass, RemapControlType, TeamMissionTag,
+    TeamTypeClass, TeamTypesClass, TechnoTypeClass, TextButtonClass,
 };
 
 use std::ffi::{c_char, c_void, CStr};
@@ -325,9 +324,22 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
                 out[99] = t.IsPrebuilt as i64;
                 out[100] = t.IsReinforcable as i64;
                 out[101] = t.IsActive as i64;
-                out[102] = hash_bytes(&t.IniName[..t.IniName.iter().position(|&c| c == 0).unwrap_or(t.IniName.len())].iter().map(|&c| c as u8).collect::<Vec<_>>());
+                out[102] = hash_bytes(
+                    &t.IniName[..t
+                        .IniName
+                        .iter()
+                        .position(|&c| c == 0)
+                        .unwrap_or(t.IniName.len())]
+                        .iter()
+                        .map(|&c| c as u8)
+                        .collect::<Vec<_>>(),
+                );
                 for i in 0..3 {
-                    out[103 + i * 2] = if t.Class[i].is_null() { -1 } else { (*t.Class[i]).Idx as i64 };
+                    out[103 + i * 2] = if t.Class[i].is_null() {
+                        -1
+                    } else {
+                        (*t.Class[i]).Idx as i64
+                    };
                     out[104 + i * 2] = t.DesiredNum[i] as i64;
                 }
                 for i in 0..3 {
@@ -449,7 +461,10 @@ pub unsafe extern "C" fn cnc_mapedtm_td_handle_teams(ptr: *mut c_void, caption: 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapedtm_td_select_team(ptr: *mut c_void, caption: *const c_char) -> i32 {
+pub unsafe extern "C" fn cnc_mapedtm_td_select_team(
+    ptr: *mut c_void,
+    caption: *const c_char,
+) -> i32 {
     (*(ptr as *mut MapEditTmTd)).select_team(caption)
 }
 
@@ -577,11 +592,7 @@ pub unsafe extern "C" fn cnc_mapedtm_td_type_name_set(global_idx: i32, name: *co
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapedtm_td_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mapedtm_td_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

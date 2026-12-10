@@ -98,7 +98,7 @@ mod generated {
     include!("generated.rs");
 }
 
-pub use generated::{Hex_Dump_Data_6, Smart_Printf_3, SpecialClass, itoh_7};
+pub use generated::{itoh_7, Hex_Dump_Data_6, Smart_Printf_3, SpecialClass};
 
 // ---------------------------------------------------------------------------
 // The closure globals. The Rust root owns the storage, exported under

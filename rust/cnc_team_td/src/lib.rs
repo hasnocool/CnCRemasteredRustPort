@@ -89,34 +89,26 @@ pub fn technotype_new(rtti: RTTIType) -> *mut TechnoTypeClass {
 }
 pub fn infantrytype_new() -> *mut InfantryTypeClass {
     let p = Box::leak(Box::new(unsafe { std::mem::zeroed::<InfantryTypeClass>() }));
-    unsafe {
-        (*p).Primary = WeaponType_WEAPON_NONE;
-        (*p).IRTTI = RTTIType_RTTI_INFANTRYTYPE;
-    }
+    (*p).Primary = WeaponType_WEAPON_NONE;
+    (*p).IRTTI = RTTIType_RTTI_INFANTRYTYPE;
     p
 }
 pub fn unittype_new() -> *mut UnitTypeClass {
     let p = Box::leak(Box::new(unsafe { std::mem::zeroed::<UnitTypeClass>() }));
-    unsafe {
-        (*p).Primary = WeaponType_WEAPON_NONE;
-        (*p).IRTTI = RTTIType_RTTI_UNITTYPE;
-    }
+    (*p).Primary = WeaponType_WEAPON_NONE;
+    (*p).IRTTI = RTTIType_RTTI_UNITTYPE;
     p
 }
 pub fn aircrafttype_new() -> *mut AircraftTypeClass {
     let p = Box::leak(Box::new(unsafe { std::mem::zeroed::<AircraftTypeClass>() }));
-    unsafe {
-        (*p).Primary = WeaponType_WEAPON_NONE;
-        (*p).IRTTI = RTTIType_RTTI_AIRCRAFTTYPE;
-    }
+    (*p).Primary = WeaponType_WEAPON_NONE;
+    (*p).IRTTI = RTTIType_RTTI_AIRCRAFTTYPE;
     p
 }
 pub fn buildingtype_new() -> *mut BuildingTypeClass {
     let p = Box::leak(Box::new(unsafe { std::mem::zeroed::<BuildingTypeClass>() }));
-    unsafe {
-        (*p).Primary = WeaponType_WEAPON_NONE;
-        (*p).IRTTI = RTTIType_RTTI_BUILDINGTYPE;
-    }
+    (*p).Primary = WeaponType_WEAPON_NONE;
+    (*p).IRTTI = RTTIType_RTTI_BUILDINGTYPE;
     p
 }
 pub fn housetype_new(h: HousesType) -> *mut HouseTypeClass {
@@ -826,7 +818,10 @@ pub unsafe extern "C" fn cnc_team_td_foot_set_house(p: *mut FootClass, h: *mut H
     (*p).House = h;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_td_foot_set_typeptr(p: *mut FootClass, t: *const TechnoTypeClass) {
+pub unsafe extern "C" fn cnc_team_td_foot_set_typeptr(
+    p: *mut FootClass,
+    t: *const TechnoTypeClass,
+) {
     (*p).TypePtr = t;
 }
 #[no_mangle]

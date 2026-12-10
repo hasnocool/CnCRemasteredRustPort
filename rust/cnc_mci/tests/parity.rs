@@ -31,7 +31,9 @@ fn cstr(ptr: *const c_char) -> String {
     if ptr.is_null() {
         return String::new();
     }
-    unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned()
+    unsafe { CStr::from_ptr(ptr) }
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn buf_str(b: &[c_char]) -> String {
@@ -209,37 +211,35 @@ unsafe fn enum_cb(d: *mut MCIDevice, _ctx: *mut c_void) -> bool {
 #[test]
 fn enumerate_devices_paths() {
     let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-    unsafe {
-        reset();
-        let mut m = Mci::new();
-        sysinfo_set(0, 2);
-        device_name_set(1, c"dev-one".as_ptr());
-        device_name_set(2, c"dev-two".as_ptr());
-        open_set(0, 55);
-        info_set(0, c"Prod".as_ptr());
-        caps_set(0, CAP_CAN_PLAY as u32, 1);
-        close_set(0);
+    reset();
+    let mut m = Mci::new();
+    sysinfo_set(0, 2);
+    device_name_set(1, c"dev-one".as_ptr());
+    device_name_set(2, c"dev-two".as_ptr());
+    open_set(0, 55);
+    info_set(0, c"Prod".as_ptr());
+    caps_set(0, CAP_CAN_PLAY as u32, 1);
+    close_set(0);
 
-        ENUM_NAMES.lock().unwrap().clear();
-        *ENUM_STOP.lock().unwrap() = 0;
-        assert!(m.enumerate_devices(Some(enum_cb), std::ptr::null_mut()));
-        assert_eq!(
-            *ENUM_NAMES.lock().unwrap(),
-            vec!["dev-one".to_string(), "dev-two".to_string()]
-        );
+    ENUM_NAMES.lock().unwrap().clear();
+    *ENUM_STOP.lock().unwrap() = 0;
+    assert!(m.enumerate_devices(Some(enum_cb), std::ptr::null_mut()));
+    assert_eq!(
+        *ENUM_NAMES.lock().unwrap(),
+        vec!["dev-one".to_string(), "dev-two".to_string()]
+    );
 
-        // Callback returning false stops after the first device,
-        // but EnumerateDevices still returns true.
-        ENUM_NAMES.lock().unwrap().clear();
-        *ENUM_STOP.lock().unwrap() = 1;
-        assert!(m.enumerate_devices(Some(enum_cb), std::ptr::null_mut()));
-        assert_eq!(ENUM_NAMES.lock().unwrap().len(), 1);
+    // Callback returning false stops after the first device,
+    // but EnumerateDevices still returns true.
+    ENUM_NAMES.lock().unwrap().clear();
+    *ENUM_STOP.lock().unwrap() = 1;
+    assert!(m.enumerate_devices(Some(enum_cb), std::ptr::null_mut()));
+    assert_eq!(ENUM_NAMES.lock().unwrap().len(), 1);
 
-        // Zero devices: no callbacks, still true.
-        sysinfo_set(0, 0);
-        ENUM_NAMES.lock().unwrap().clear();
-        *ENUM_STOP.lock().unwrap() = 0;
-        assert!(m.enumerate_devices(Some(enum_cb), std::ptr::null_mut()));
-        assert!(ENUM_NAMES.lock().unwrap().is_empty());
-    }
+    // Zero devices: no callbacks, still true.
+    sysinfo_set(0, 0);
+    ENUM_NAMES.lock().unwrap().clear();
+    *ENUM_STOP.lock().unwrap() = 0;
+    assert!(m.enumerate_devices(Some(enum_cb), std::ptr::null_mut()));
+    assert!(ENUM_NAMES.lock().unwrap().is_empty());
 }
