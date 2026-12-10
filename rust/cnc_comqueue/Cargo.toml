@@ -1,0 +1,13 @@
+[package]
+name = "cnc_comqueue"
+version = "0.1.0"
+description = "Scaffold for the C&C Remastered comqueue module"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }

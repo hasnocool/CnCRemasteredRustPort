@@ -1,0 +1,1543 @@
+//! `DisplayClass` from `REDALERT/DISPLAY.CPP` / `DISPLAY.H`.
+//!
+//! The Red Alert tactical display: view dimensions, cursor shape/pos,
+//! proximity check, scrolling, cell shadow/mapping, coord/pixel
+//! conversion, tactical drawing, rubber-band selection, mouse routing
+//! and INI persistence. Measured with
+//! `tools/measure_units.py --defines shipped`: 2314 own live lines.
+//!
+//! The closure those lines reach (MapClass base, cell/object/house
+//! model, layers, gadget, palette/MFCD/INI recorders) is carried by
+//! `cpp/extracted/display/displaystub.h`, `displaymapstub.h` and
+//! `displaystub.cpp`, translated with the unit, so both halves of the
+//! differential harness run the same closure. The shipped one-bit
+//! fields are flattened to full-width `u32` (every use is boolean).
+//! cpp2rust drops the `DefaultConstructibleUnsafe` ctor bodies, so
+//! the shipped constructor states are restored here in the `new_*`
+//! makers (sidebar pattern): DisplayClass fields + Set_View_Dimensions
+//! (0, 8, 320/24, 200/24), ObjectClass occupy/overlap EOL lists,
+//! CellClass shipped defaults.
+
+#![allow(non_camel_case_types)]
+#![allow(non_snake_case)]
+#![allow(non_upper_case_globals)]
+#![allow(dead_code)]
+#![allow(clippy::all)]
+#![allow(static_mut_refs)]
+#![allow(deref_nullptr)]
+
+pub use cnc_support::libcshim;
+pub use cnc_support::postfix;
+
+extern "C" {
+    fn malloc(size: usize) -> *mut std::ffi::c_void;
+    fn free(ptr: *mut std::ffi::c_void);
+}
+
+pub unsafe fn malloc_unsafe(size: usize) -> *mut std::ffi::c_void {
+    unsafe { malloc(size) }
+}
+pub unsafe fn free_unsafe(ptr: *mut std::ffi::c_void) {
+    unsafe { free(ptr) }
+}
+
+mod generated {
+    use crate::libcshim::*;
+    use crate::postfix::*;
+    use crate::{free_unsafe, malloc_unsafe};
+    include!("generated.rs");
+}
+
+pub use generated::*;
+
+use std::ffi::{c_char, c_void};
+use std::sync::Once;
+
+static SETUP: Once = Once::new();
+
+/// One-time global state cpp2rust's zero-initialised statics miss:
+/// the C++ ctors of SeenBuff/HidPage (320x200), the LogicPage and
+/// Keyboard pointers, palette identity tables, the global `Map`
+/// (shipped DisplayClass ctor) and `TacButton` (TacticalClass ctor).
+pub fn setup_globals() {
+    SETUP.call_once(|| unsafe {
+        for p in [
+            SeenBuff_68_get_mut(),
+            HidPage_69_get_mut(),
+            SeenPage_70_get_mut(),
+            LogicPageStorage_193_get_mut(),
+        ] {
+            (*p).W = 320;
+            (*p).H = 200;
+        }
+        *LogicPage_71_get_mut() = LogicPageStorage_193_get_mut();
+        *Keyboard_96_get_mut() = KeyboardObj_218_get_mut();
+        for i in 0..256usize {
+            (*GamePalette_72_get_mut()).Data[i] = i as u8;
+            (*OriginalPalette_73_get_mut()).Data[i] = i as u8;
+        }
+        for r in ColorRemaps_74_get_mut().iter_mut() {
+            for i in 0..256usize {
+                r.RemapTable[i] = i as u8;
+            }
+        }
+        let tac = TacButton_119_get_mut();
+        (*tac).X = 0;
+        (*tac).Y = 0;
+        (*tac).Width = 0;
+        (*tac).Height = 0;
+        (*tac).Flags = 0x1F; /* LEFTPRESS|LEFTHELD|LEFTRELEASE|LEFTUP|RIGHTPRESS */
+        (*tac).IsSticky = true;
+        let map = Map_124_get_mut() as *mut DisplayClass;
+        display_ctor_fields(map);
+    });
+}
+
+/// Shipped `DisplayClass::DisplayClass()` state (DISPLAY.CPP:162-192)
+/// on an already-zeroed object, including its Set_View_Dimensions call.
+pub unsafe fn display_ctor_fields(d: *mut DisplayClass) {
+    (*d).PendingHouse = HousesType_HOUSE_NONE;
+    *ShadowShapes_120_get_mut() = std::ptr::null();
+    *TransIconset_115_get_mut() = std::ptr::null();
+    (*d).IsToRedraw = 1;
+    (*d).IsTargettingMode = SpecialWeaponType_SPC_NONE;
+    DisplayClass::Set_View_Dimensions(d, 0, 8, 320 / 24, 200 / 24);
+}
+
+/// Shipped `ObjectClass::ObjectClass()` defaults on a zeroed object.
+pub unsafe fn object_ctor_fields(o: *mut ObjectClass) {
+    (*o).Layer = LayerType_LAYER_GROUND;
+    (*o).OwnerValue = HousesType_HOUSE_NONE;
+    (*o).SelectResult = true;
+    for i in 0..32 {
+        (*o).OccupyListArr[i] = 32767;
+        (*o).OverlapListArr[i] = 32767;
+    }
+}
+
+/// Shipped `CellClass::CellClass()` defaults on a zeroed cell.
+pub unsafe fn cell_ctor_fields(c: *mut CellClass) {
+    (*c).TType = TemplateType_TEMPLATE_CLEAR1;
+    (*c).Overlay = OverlayType_OVERLAY_NONE;
+    (*c).Smudge = SmudgeType_SMUDGE_NONE;
+    (*c).Owner = HousesType_HOUSE_NONE;
+    (*c).InfType = HousesType_HOUSE_NONE;
+    (*c).ClearToMoveResult = true;
+    (*c).SpotFree = [true; 5];
+}
+
+pub fn new_display() -> Box<DisplayClass> {
+    setup_globals();
+    let mut boxed: Box<DisplayClass> = Box::new(zeroed::<DisplayClass>());
+    let ptr = &mut *boxed as *mut DisplayClass;
+    unsafe { display_ctor_fields(ptr) };
+    boxed
+}
+
+pub fn new_cell() -> Box<CellClass> {
+    let mut boxed: Box<CellClass> = unsafe { std::mem::zeroed() };
+    unsafe { cell_ctor_fields(&mut *boxed) };
+    boxed
+}
+
+/// Object kinds for `new_object`: 0 Object, 1 Techno, 2 Foot, 3 Unit,
+/// 4 Infantry, 5 Building, 6 Aircraft, 7 Vessel, 8 Terrain, 9 Anim.
+pub fn new_object(kind: i32) -> *mut ObjectClass {
+    let ptr: *mut ObjectClass = match kind {
+        1 => Box::leak(Box::new(zeroed::<TechnoClass>())) as *mut TechnoClass as *mut ObjectClass,
+        2 => Box::leak(Box::new(zeroed::<FootClass>())) as *mut FootClass as *mut ObjectClass,
+        3 => Box::leak(Box::new(zeroed::<UnitClass>())) as *mut UnitClass as *mut ObjectClass,
+        4 => Box::leak(Box::new(zeroed::<InfantryClass>())) as *mut InfantryClass as *mut ObjectClass,
+        5 => Box::leak(Box::new(zeroed::<BuildingClass>())) as *mut BuildingClass as *mut ObjectClass,
+        6 => Box::leak(Box::new(zeroed::<AircraftClass>())) as *mut AircraftClass as *mut ObjectClass,
+        7 => Box::leak(Box::new(zeroed::<VesselClass>())) as *mut VesselClass as *mut ObjectClass,
+        8 => Box::leak(Box::new(zeroed::<TerrainClass>())) as *mut TerrainClass as *mut ObjectClass,
+        9 => Box::leak(Box::new(zeroed::<AnimClass>())) as *mut AnimClass as *mut ObjectClass,
+        _ => Box::leak(Box::new(zeroed::<ObjectClass>())),
+    };
+    unsafe {
+        object_ctor_fields(ptr);
+        match kind {
+            1 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_NONE; }
+            2 => { (*ptr).TechnoFlag = true; (*ptr).FootFlag = true; }
+            3 => { (*ptr).TechnoFlag = true; (*ptr).FootFlag = true; (*ptr).RttiKind = RTTIType_RTTI_UNIT; }
+            4 => { (*ptr).TechnoFlag = true; (*ptr).FootFlag = true; (*ptr).RttiKind = RTTIType_RTTI_INFANTRY; }
+            5 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_BUILDING; }
+            6 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_AIRCRAFT; }
+            7 => { (*ptr).TechnoFlag = true; (*ptr).RttiKind = RTTIType_RTTI_VESSEL; }
+            8 => { (*ptr).RttiKind = RTTIType_RTTI_TERRAIN; }
+            9 => { (*ptr).RttiKind = RTTIType_RTTI_ANIM; }
+            _ => {}
+        }
+    }
+    ptr
+}
+
+fn zeroed<T>() -> T {
+    unsafe { std::mem::zeroed() }
+}
+
+// Type-object registry (snapshot tags; reset per harness case).
+static mut TYPE_REGISTRY: Vec<*const c_void> = Vec::new();
+
+pub fn type_registry_reset() {
+    unsafe { TYPE_REGISTRY.clear() };
+}
+pub fn type_register(ptr: *const c_void) -> i32 {
+    unsafe {
+        TYPE_REGISTRY.push(ptr);
+        (TYPE_REGISTRY.len() - 1) as i32
+    }
+}
+pub fn type_tag(ptr: *const c_void) -> i64 {
+    if ptr.is_null() {
+        return -1;
+    }
+    unsafe {
+        for (i, p) in TYPE_REGISTRY.iter().enumerate() {
+            if *p == ptr {
+                return i as i64;
+            }
+        }
+    }
+    -2
+}
+
+pub fn object_tag(ptr: *const ObjectClass) -> i64 {
+    if ptr.is_null() {
+        -1
+    } else {
+        unsafe { (*ptr).Id as i64 }
+    }
+}
+
+pub fn new_techno_type() -> *mut TechnoTypeClass {
+    let p = Box::leak(Box::new(zeroed::<TechnoTypeClass>()));
+    p.Speed = SpeedType_SPEED_FOOT;
+    type_register(p as *const TechnoTypeClass as *const c_void);
+    p
+}
+pub fn new_building_type() -> *mut BuildingTypeClass {
+    let p = Box::leak(Box::new(zeroed::<BuildingTypeClass>()));
+    p.Speed = SpeedType_SPEED_FOOT;
+    p.TypeRtti = RTTIType_RTTI_BUILDINGTYPE;
+    type_register(p as *const BuildingTypeClass as *const c_void);
+    p
+}
+pub fn new_unit_type() -> *mut UnitTypeClass {
+    let p = Box::leak(Box::new(zeroed::<UnitTypeClass>()));
+    p.Speed = SpeedType_SPEED_FOOT;
+    p.TypeRtti = RTTIType_RTTI_UNITTYPE;
+    type_register(p as *const UnitTypeClass as *const c_void);
+    p
+}
+pub fn new_infantry_type() -> *mut InfantryTypeClass {
+    let p = Box::leak(Box::new(zeroed::<InfantryTypeClass>()));
+    p.Speed = SpeedType_SPEED_FOOT;
+    p.TypeRtti = RTTIType_RTTI_INFANTRYTYPE;
+    type_register(p as *const InfantryTypeClass as *const c_void);
+    p
+}
+pub fn new_aircraft_type() -> *mut AircraftTypeClass {
+    let p = Box::leak(Box::new(zeroed::<AircraftTypeClass>()));
+    p.Speed = SpeedType_SPEED_FOOT;
+    p.TypeRtti = RTTIType_RTTI_AIRCRAFTTYPE;
+    type_register(p as *const AircraftTypeClass as *const c_void);
+    p
+}
+pub fn new_vessel_type() -> *mut VesselTypeClass {
+    let p = Box::leak(Box::new(zeroed::<VesselTypeClass>()));
+    p.Speed = SpeedType_SPEED_FOOT;
+    p.TypeRtti = RTTIType_RTTI_VESSELTYPE;
+    type_register(p as *const VesselTypeClass as *const c_void);
+    p
+}
+pub fn new_object_type() -> *mut ObjectTypeClass {
+    let p = Box::leak(Box::new(zeroed::<ObjectTypeClass>()));
+    type_register(p as *const ObjectTypeClass as *const c_void);
+    p
+}
+pub fn new_trigger_type() -> *mut TriggerTypeClass {
+    let p = Box::leak(Box::new(zeroed::<TriggerTypeClass>()));
+    type_register(p as *const TriggerTypeClass as *const c_void);
+    p
+}
+
+pub fn new_ini() -> Box<CCINIClass> {
+    Box::new(zeroed())
+}
+
+// ---------------------------------------------------------------------------
+// Snapshots (harness mirrors this encoding exactly in C++).
+// ---------------------------------------------------------------------------
+
+fn cell_is_default(c: &CellClass) -> bool {
+    c.MappedMask == 0
+        && c.VisibleMask == 0
+        && !c.IsCursorHere
+        && !c.IsToShroud
+        && !c.IsWaypoint
+        && c.RedrawCount == 0
+        && c.DrawCount == 0
+        && c.Owner == HousesType_HOUSE_NONE
+        && c.Overlay == OverlayType_OVERLAY_NONE
+        && c.Smudge == SmudgeType_SMUDGE_NONE
+        && c.Land == LandType_LAND_CLEAR
+        && c.ClearToMoveResult
+        && !c.JammingFlag
+        && c.Trigger.Ptr.is_null()
+        && c.TechnoPtr.is_null()
+        && c.BuildingPtr.is_null()
+        && c.ObjectPtr.is_null()
+        && c.Zones == [0; 4]
+}
+
+pub fn snapshot(d: *const DisplayClass) -> Vec<i64> {
+    let mut out: Vec<i64> = Vec::new();
+    unsafe {
+        let d = &*d;
+        // MapClass prefix.
+        out.push(d.MapCellX as i64);
+        out.push(d.MapCellY as i64);
+        out.push(d.MapCellWidth as i64);
+        out.push(d.MapCellHeight as i64);
+        out.push(d.TotalValue);
+        out.push(d.IsSmall as i64);
+        let array_data = d.Array.Data;
+        let array_count = d.Array.Count_;
+        out.push((!array_data.is_null()) as i64);
+        out.push(array_count as i64);
+        out.push(d.XSize as i64);
+        out.push(d.YSize as i64);
+        out.push(d.Size as i64);
+        out.push(d.GIsToRedraw as i64);
+        out.push(d.GIsToUpdate as i64);
+        out.push(d.OneTimeCount as i64);
+        out.push(d.InitClearCount as i64);
+        out.push(d.InitIOCount as i64);
+        out.push(d.InitTheaterCount as i64);
+        out.push(d.LastTheaterArg as i64);
+        out.push(d.AICount as i64);
+        out.push(d.DrawItCount as i64);
+        out.push(d.FlagRedrawCount as i64);
+        out.push(d.FlagRedrawLast as i64);
+        out.push(d.AddButtonCount as i64);
+        out.push(d.SetDefaultMouseCount as i64);
+        out.push(d.LastMouseShape as i64);
+        out.push(d.LastMouseSmall as i64);
+        out.push(d.RevertMouseCount as i64);
+        out.push(d.InitCount as i64);
+        out.push(d.LastInitTheater as i64);
+        out.push(d.CloseObjectCount as i64);
+        out.push((!d.CloseObjectValue.is_null()) as i64);
+        out.push(d.ReadBinaryCount as i64);
+        out.push(d.WriteBinaryCount as i64);
+        out.push(d.WriteBinaryValue as i64);
+        out.push(d.SetMapDimsCount as i64);
+        // DisplayClass fields.
+        out.push(d.TacticalCoord as i64);
+        out.push(d.TacLeptonWidth as i64);
+        out.push(d.TacLeptonHeight as i64);
+        out.push(d.ZoneCell as i64);
+        out.push(d.ZoneOffset as i64);
+        out.push((!d.CursorSize.is_null()) as i64);
+        for i in 0..50 {
+            out.push(if d.CursorSize.is_null() {
+                0
+            } else {
+                (*d.CursorSize.add(i)) as i64
+            });
+        }
+        out.push(d.ProximityCheck as i64);
+        out.push(object_tag(d.PendingObjectPtr));
+        out.push(type_tag(d.PendingObject as *const c_void));
+        out.push(d.PendingHouse as i64);
+        out.push(d.TacPixelX as i64);
+        out.push(d.TacPixelY as i64);
+        out.push(d.DesiredTacticalCoord as i64);
+        out.push(d.IsToRedraw as i64);
+        out.push(d.IsRepairMode as i64);
+        out.push(d.IsSellMode as i64);
+        out.push(d.IsTargettingMode as i64);
+        out.push(d.IsRubberBand as i64);
+        out.push(d.IsTentative as i64);
+        out.push(d.IsShadowPresent as i64);
+        out.push(d.BandX as i64);
+        out.push(d.BandY as i64);
+        out.push(d.NewX as i64);
+        out.push(d.NewY as i64);
+        // Globals.
+        out.push((*PassedProximity_85_get()) as i64);
+        out.push((*AllowVoice_64_get()) as i64);
+        out.push((*FormMove_65_get()) as i64);
+        out.push((*FormSpeed_66_get()) as i64);
+        out.push((*FormMaxSpeed_67_get()) as i64);
+        // TacButton.
+        let tac = &*TacButton_119_get();
+        out.push(tac.X as i64);
+        out.push(tac.Y as i64);
+        out.push(tac.Width as i64);
+        out.push(tac.Height as i64);
+        out.push(tac.Flags as i64);
+        out.push(tac.IsSticky as i64);
+        out.push(tac.ZapCount as i64);
+        out.push(tac.ActionCount as i64);
+        out.push(tac.LastActionFlags as i64);
+        // Layers.
+        for layer in Layer_104_get().iter() {
+            out.push(layer.ActiveCount as i64);
+            out.push(layer.OneTimeCount as i64);
+            out.push(layer.InitCount as i64);
+            out.push(layer.SubmitCount as i64);
+            out.push(layer.SortedAddCount as i64);
+            for i in 0..layer.ActiveCount {
+                out.push(object_tag(layer.Items[i as usize]));
+            }
+        }
+        // CurrentObject.
+        let cur = CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
+        let cur_count = DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Count_3(cur);
+        out.push(cur_count as i64);
+        for i in 0..cur_count {
+            let p = DynamicVectorArrayClass_ObjectClass_ptr__20__0_::operator_index_5(cur, i as u32);
+            out.push(object_tag(*p));
+        }
+        // Logic.
+        let logic = &*Logic_62_get();
+        out.push(logic.ActiveCount as i64);
+        for i in 0..logic.ActiveCount {
+            out.push(object_tag(logic.Items[i as usize]));
+        }
+        // Typed lists.
+        macro_rules! list_ids {
+            ($get:ident) => {{
+                let l = &*$get();
+                out.push(l.ActiveCount as i64);
+                for i in 0..l.ActiveCount {
+                    out.push(object_tag(l.Items[i as usize] as *const ObjectClass));
+                }
+            }};
+        }
+        list_ids!(Infantry_57_get);
+        list_ids!(Units_58_get);
+        list_ids!(Buildings_59_get);
+        list_ids!(Vessels_60_get);
+        list_ids!(Aircraft_61_get);
+        // CellRedraw.
+        let cr = CellRedraw_122_get_mut() as *mut BooleanVectorClass;
+        out.push(BooleanVectorClass::Length(cr) as i64);
+        let mut true_count: i64 = 0;
+        let mut checksum: i64 = 0;
+        let n = BooleanVectorClass::Length(cr);
+        for i in 0..n {
+            if BooleanVectorClass::Is_True(cr, i) {
+                true_count += 1;
+                checksum += (i as i64) + 1;
+            }
+        }
+        out.push(true_count);
+        out.push(checksum);
+        // Non-default cells.
+        let start = out.len();
+        out.push(0); // patched below
+        let mut count: i64 = 0;
+        if !array_data.is_null() {
+            for idx in 0..array_count {
+                let c = &*array_data.add(idx as usize);
+                if cell_is_default(c) {
+                    continue;
+                }
+                count += 1;
+                out.push(idx as i64);
+                out.push(c.MappedMask as i64);
+                out.push(c.VisibleMask as i64);
+                out.push(c.IsCursorHere as i64);
+                out.push(c.IsToShroud as i64);
+                out.push(c.IsWaypoint as i64);
+                out.push(c.RedrawCount as i64);
+                out.push(c.DrawCount as i64);
+                out.push(c.Owner as i64);
+                out.push(c.Overlay as i64);
+                out.push(c.Smudge as i64);
+                out.push(c.Land as i64);
+                out.push(c.ClearToMoveResult as i64);
+                out.push(c.JammingFlag as i64);
+                out.push((!c.Trigger.Ptr.is_null()) as i64);
+                out.push(object_tag(c.TechnoPtr as *const ObjectClass));
+                out.push(object_tag(c.BuildingPtr as *const ObjectClass));
+                out.push(object_tag(c.ObjectPtr));
+                for z in c.Zones.iter() {
+                    out.push(*z as i64);
+                }
+            }
+        }
+        out[start] = count;
+    }
+    out
+}
+
+fn table_checksum(data: &[u8]) -> i64 {
+    let mut s: i64 = 0;
+    for (i, v) in data.iter().enumerate() {
+        s += (*v as i64) * ((i as i64) + 1);
+    }
+    s
+}
+
+pub fn statics_snapshot() -> Vec<i64> {
+    let mut out: Vec<i64> = Vec::new();
+    unsafe {
+        setup_globals();
+        let wl = &*WindowList_89_get();
+        for i in 0..9 {
+            out.push(wl[WindowNumberType_WINDOW_TACTICAL as usize][i] as i64);
+        }
+        out.push((*Window_90_get()) as i64);
+        out.push((*LastTheater_78_get()) as i64);
+        out.push((*Scen_82_get()).Theater as i64);
+        out.push((*Scen_82_get()).Waypoint[98usize] as i64);
+        out.push((*Scen_82_get()).Views[0] as i64);
+        out.push((*Session_91_get()).Type as i64);
+        out.push((*Debug_Map_83_get()) as i64);
+        out.push((*Debug_Unshroud_84_get()) as i64);
+        out.push((*ShareAllyVisibility_87_get()) as i64);
+        out.push((*ScenarioInit_86_get()) as i64);
+        out.push((*GlyphXClientSidebarWidthInLeptons_88_get()) as i64);
+        out.push((!(*TransIconset_115_get()).is_null()) as i64);
+        out.push((!(*ShadowShapes_120_get()).is_null()) as i64);
+        // Palette tables (full contents).
+        macro_rules! table {
+            ($get:ident) => {{
+                for v in (*$get()).iter() {
+                    out.push(*v as i64);
+                }
+            }};
+        }
+        table!(FadingBrighten_105_get);
+        table!(FadingShade_106_get);
+        table!(FadingWayDark_107_get);
+        table!(FadingLight_108_get);
+        table!(FadingGreen_109_get);
+        table!(FadingYellow_110_get);
+        table!(FadingRed_111_get);
+        table!(TranslucentTable_112_get);
+        table!(WhiteTranslucentTable_113_get);
+        table!(MouseTranslucentTable_114_get);
+        table!(UnitShadow_116_get);
+        table!(UnitShadowAir_117_get);
+        table!(SpecialGhost_118_get);
+        table!(ShadowTrans_121_get);
+        out.push(table_checksum(&(*GamePalette_72_get()).Data));
+        out.push(table_checksum(&(*OriginalPalette_73_get()).Data));
+        out.push(table_checksum(&(*ColorRemaps_74_get())[0usize].RemapTable));
+        let td = *TheaterData_80_get();
+        out.push((!td.is_null()) as i64);
+        if !td.is_null() {
+            let mut h: i64 = 0;
+            for &b in (*td).Name.iter() {
+                if b == 0 { break; }
+                h = h * 31 + b as i64;
+            }
+            out.push(h);
+            out.push((*td).CacheCount as i64);
+        } else {
+            out.push(0);
+            out.push(0);
+        }
+        out.push((*SeenBuff_68_get()).W as i64);
+        out.push((*SeenBuff_68_get()).H as i64);
+        out.push((*HidPage_69_get()).W as i64);
+        out.push((*HidPage_69_get()).H as i64);
+        out.push((*HidPage_69_get()).DirectDraw as i64);
+        // Recorder + INI snapshots.
+        let mut rec = vec![0i64; 64];
+        let rec_n = Stub_Recorder_Snapshot_220(rec.as_mut_ptr(), 64) as usize;
+        out.push(rec_n as i64);
+        out.extend_from_slice(&rec[..rec_n.min(64)]);
+        let mut ini = vec![0i64; 2048];
+        let ini_n = Stub_INI_Snapshot_221(ini.as_mut_ptr(), 2048) as usize;
+        out.push(ini_n as i64);
+        out.extend_from_slice(&ini[..ini_n.min(2048)]);
+    }
+    out
+}
+
+// ---------------------------------------------------------------------------
+// Setters used by the harness (field-id based, mirrored in C++).
+// ---------------------------------------------------------------------------
+
+pub unsafe fn display_cell(d: *mut DisplayClass, cell: i32) -> *mut CellClass {
+    let mc = d as *mut MapClass;
+    MapClass::operator_index_26(mc, cell as i16)
+}
+
+pub unsafe fn cell_set_int(c: *mut CellClass, field: i32, value: i64) {
+    match field {
+        0 => (*c).Owner = value as HousesType,
+        1 => (*c).InfType = value as HousesType,
+        2 => (*c).Overlay = value as OverlayType,
+        3 => (*c).OverlayData = value as u8,
+        4 => (*c).Smudge = value as SmudgeType,
+        5 => (*c).SmudgeData = value as u8,
+        6 => (*c).Land = value as LandType,
+        7 => (*c).ClearToMoveResult = value != 0,
+        8 => (*c).JammingFlag = value != 0,
+        9 => (*c).IsCursorHere = value != 0,
+        10 => (*c).IsToShroud = value != 0,
+        11 => (*c).IsWaypoint = value != 0,
+        12 => (*c).IsMapped = value != 0,
+        13 => (*c).IsVisible = value != 0,
+        14 => (*c).TType = value as TemplateType,
+        15 => (*c).TIcon = value as u8,
+        16 => (*c).Jammed = value as u16,
+        17 => (*c).ID = value as i16,
+        18 => (*c).IsFlagged = value != 0,
+        19 => (*c).OverrideLand = value as LandType,
+        _ => {}
+    }
+}
+
+pub unsafe fn house_set(h: *mut HouseClass, field: i32, value: i64) {
+    match field {
+        0 => (*h).IsHuman = value != 0,
+        1 => (*h).IsPlayerControl = value != 0,
+        2 => (*h).IsActive = value != 0,
+        3 => (*h).IsDefeated = value != 0,
+        4 => (*h).BScan = value != 0,
+        5 => (*h).IsGPSActive = value != 0,
+        6 => (*h).RadarSpied = value as u32,
+        7 => (*h).AllyMask = value as u32,
+        8 => (*h).UnitToTeleport = value,
+        _ => {}
+    }
+}
+
+pub unsafe fn object_set(o: *mut ObjectClass, field: i32, value: i64) {
+    match field {
+        0 => (*o).Coord = value as u32,
+        1 => (*o).CenterCoordValue = value as u32,
+        2 => (*o).RttiKind = value as RTTIType,
+        3 => (*o).TechnoFlag = value != 0,
+        4 => (*o).FootFlag = value != 0,
+        5 => (*o).IsActive = value != 0,
+        6 => (*o).IsInLimbo = value != 0,
+        7 => (*o).Strength = value as i32,
+        8 => (*o).OwnerValue = value as HousesType,
+        9 => (*o).TargetValue = value,
+        10 => (*o).ActionVsObject = value as ActionType,
+        11 => (*o).ActionVsCell = value as ActionType,
+        12 => (*o).SelectResult = value != 0,
+        13 => (*o).SelectedByPlayer = value != 0,
+        14 => (*o).OwnedByPlayer = value != 0,
+        15 => (*o).PlayersArmy = value != 0,
+        16 => (*o).CanRepairFlag = value != 0,
+        17 => (*o).CanDemolishFlag = value != 0,
+        18 => (*o).Id = value as i32,
+        19 => (*o).Layer = value as LayerType,
+        20 => (*o).Height = value as i32,
+        _ => {}
+    }
+}
+
+pub unsafe fn techno_set(o: *mut ObjectClass, field: i32, value: i64) {
+    let t = o as *mut TechnoClass;
+    match field {
+        0 => (*t).CloakedFlag = value != 0,
+        1 => (*t).CloakedFlag2 = value != 0,
+        2 => (*t).DiscoveredFlag = value != 0,
+        3 => (*t).IsDiscoveredByPlayer = value != 0,
+        4 => (*t).CanTeleportFlag = value != 0,
+        5 => (*t).InRangeFlag = value != 0,
+        _ => {}
+    }
+}
+
+pub unsafe fn foot_set(o: *mut ObjectClass, field: i32, value: i64) {
+    let f = o as *mut FootClass;
+    match field {
+        0 => (*f).Group = value as i32,
+        1 => (*f).XFormOffset = value as i32,
+        2 => (*f).IsFormationMove = value != 0,
+        3 => { (*f).AdjustDestValue = value as i16; (*f).HasAdjustDest = true; }
+        _ => {}
+    }
+}
+
+pub unsafe fn unit_set(o: *mut ObjectClass, field: i32, value: i64) {
+    let u = o as *mut UnitClass;
+    match field {
+        0 => (*u).TypeId = value as i32,
+        1 => (*u).IsToHarvestFlag = value != 0,
+        _ => {}
+    }
+}
+
+pub unsafe fn type_set(t: *mut TechnoTypeClass, field: i32, value: i64) {
+    match field {
+        0 => (*t).IsSelectable = value != 0,
+        1 => (*t).TypeRtti = value as RTTIType,
+        2 => (*t).Adjacent = value as i32,
+        3 => (*t).IsWall = value != 0,
+        4 => (*t).IsBase = value != 0,
+        5 => (*t).WidthValue = value as i32,
+        6 => (*t).HeightValue = value as i32,
+        7 => (*t).IsToHarvest = value != 0,
+        8 => (*t).MaxSpeed = value as MPHType,
+        9 => (*t).Speed = value as SpeedType,
+        10 => (*t).SightRange = value as i32,
+        11 => (*t).IsFootprint = value != 0,
+        _ => {}
+    }
+}
+
+pub unsafe fn object_set_list(o: *mut ObjectClass, which: i32, values: *const i16, len: i32) {
+    for i in 0..32usize {
+        let v: i16 = if (i as i32) < len { *values.add(i) } else { 32767 };
+        if which == 0 {
+            (*o).OccupyListArr[i] = v;
+        } else {
+            (*o).OverlapListArr[i] = v;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// C ABI for the differential harness.
+// ---------------------------------------------------------------------------
+
+#[no_mangle]
+pub extern "C" fn cnc_display_setup_globals() {
+    setup_globals();
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_new() -> *mut DisplayClass {
+    Box::into_raw(new_display())
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_free(d: *mut DisplayClass) {
+    if !d.is_null() {
+        unsafe { drop(Box::from_raw(d)) };
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_map_ptr() -> *mut DisplayClass {
+    setup_globals();
+    unsafe { Map_124_get_mut() as *mut DisplayClass }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_tacbutton_ptr() -> *mut DisplayClass_TacticalClass {
+    unsafe { TacButton_119_get_mut() as *mut DisplayClass_TacticalClass }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_snapshot(d: *const DisplayClass, out: *mut i64, len: i32) -> i32 {
+    let snap = snapshot(d);
+    let n = snap.len().min(len.max(0) as usize);
+    unsafe {
+        for i in 0..n {
+            *out.add(i) = snap[i];
+        }
+    }
+    snap.len() as i32
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_statics_snapshot(out: *mut i64, len: i32) -> i32 {
+    let snap = statics_snapshot();
+    let n = snap.len().min(len.max(0) as usize);
+    unsafe {
+        for i in 0..n {
+            *out.add(i) = snap[i];
+        }
+    }
+    snap.len() as i32
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_one_time(d: *mut DisplayClass) {
+    unsafe { DisplayClass::One_Time(d) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_init_clear(d: *mut DisplayClass) {
+    unsafe { DisplayClass::Init_Clear(d) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_init_io(d: *mut DisplayClass) {
+    unsafe { DisplayClass::Init_IO(d) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_init_theater(d: *mut DisplayClass, theater: i32) {
+    unsafe { DisplayClass::Init_Theater(d, theater as TheaterType) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_view_dimensions(d: *mut DisplayClass, x: i32, y: i32, w: i32, h: i32) {
+    unsafe { DisplayClass::Set_View_Dimensions(d, x, y, w, h) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_cursor_shape(d: *mut DisplayClass, list: *const i16) {
+    unsafe { DisplayClass::Set_Cursor_Shape(d, list) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_cursor_pos(d: *mut DisplayClass, pos: i32) -> i32 {
+    unsafe { DisplayClass::Set_Cursor_Pos(d, pos as i16) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_get_occupy_dimensions(d: *const DisplayClass, list: *const i16, w: *mut i32, h: *mut i32) {
+    unsafe { DisplayClass::Get_Occupy_Dimensions(d, w, h, list) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cursor_mark(d: *mut DisplayClass, pos: i32, on: i32) {
+    unsafe { DisplayClass::Cursor_Mark(d, pos as i16, on != 0) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_passes_proximity_check(d: *const DisplayClass, obj: *const ObjectTypeClass, house: i32, list: *const i16, trycell: i32) -> i32 {
+    unsafe {
+        DisplayClass::Passes_Proximity_Check(d, obj, house as HousesType, list, trycell as i16) as i32
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_click_cell_calc(d: *const DisplayClass, x: i32, y: i32) -> i32 {
+    unsafe { DisplayClass::Click_Cell_Calc(d, x, y) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_pixel_to_coord(d: *const DisplayClass, x: i32, y: i32) -> u32 {
+    unsafe { DisplayClass::Pixel_To_Coord(d, x, y) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_coord_to_pixel(d: *const DisplayClass, coord: u32, x: *mut i32, y: *mut i32) -> i32 {
+    unsafe { DisplayClass::Coord_To_Pixel(d, coord, x, y) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_push_onto_tacmap(d: *mut DisplayClass, source: *mut u32, dest: *mut u32) -> i32 {
+    unsafe { DisplayClass::Push_Onto_TacMap(d, source, dest) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_scroll_map(d: *mut DisplayClass, facing: i32, distance: *mut i32, really: i32) -> i32 {
+    unsafe { DisplayClass::Scroll_Map(d, facing as DirType, distance, really != 0) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_refresh_cells(d: *mut DisplayClass, cell: i32, list: *const i16) {
+    unsafe { DisplayClass::Refresh_Cells(d, cell as i16, list) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_shadow(d: *const DisplayClass, cell: i32, house: *mut HouseClass) -> i32 {
+    unsafe { DisplayClass::Cell_Shadow(d, cell as i16, house) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_map_cell(d: *mut DisplayClass, cell: i32, house: *mut HouseClass, check_radar_spied: i32, and_for_allies: i32) -> i32 {
+    unsafe { DisplayClass::Map_Cell(d, cell as i16, house, check_radar_spied != 0, and_for_allies != 0) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_in_view(d: *const DisplayClass, cell: i32) -> i32 {
+    unsafe { DisplayClass::In_View(d, cell as i16) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_is_spot_free(d: *const DisplayClass, coord: u32) -> i32 {
+    unsafe { DisplayClass::Is_Spot_Free(d, coord) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_closest_free_spot(d: *const DisplayClass, coord: u32, any: i32) -> u32 {
+    unsafe { DisplayClass::Closest_Free_Spot(d, coord, any != 0) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_center_map(d: *mut DisplayClass, center: u32) -> u32 {
+    unsafe { DisplayClass::Center_Map(d, center) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_tactical_position(d: *mut DisplayClass, coord: u32) {
+    unsafe { DisplayClass::Set_Tactical_Position(d, coord) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_compute_start_pos(d: *mut DisplayClass, x: *mut i64, y: *mut i64) {
+    unsafe { DisplayClass::Compute_Start_Pos(d, x, y) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_sell_mode_control(d: *mut DisplayClass, control: i32) {
+    unsafe { DisplayClass::Sell_Mode_Control(d, control) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_repair_mode_control(d: *mut DisplayClass, control: i32) {
+    unsafe { DisplayClass::Repair_Mode_Control(d, control) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_encroach_shadow(d: *mut DisplayClass, house: *mut HouseClass) {
+    unsafe { DisplayClass::Encroach_Shadow(d, house) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_shroud_cell(d: *mut DisplayClass, cell: i32, house: *mut HouseClass) {
+    unsafe { DisplayClass::Shroud_Cell(d, cell as i16, house) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_flag_cell(d: *mut DisplayClass, cell: i32) {
+    unsafe { DisplayClass::Flag_Cell(d, cell as i16) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_is_cell_flagged(d: *const DisplayClass, cell: i32) -> i32 {
+    unsafe { DisplayClass::Is_Cell_Flagged(d, cell as i16) as i32 }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_text_overlap_list(d: *const DisplayClass, text: *const c_char, x: i32, y: i32, out: *mut i16, len: i32) -> i32 {
+    unsafe {
+        let p = DisplayClass::Text_Overlap_List(d, text, x, y);
+        if p.is_null() {
+            return 0;
+        }
+        let mut n: i32 = 0;
+        while n < len {
+            let v = *p.add(n as usize);
+            *out.add(n as usize) = v;
+            n += 1;
+            if v == 32767 {
+                break;
+            }
+        }
+        n
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_object(d: *const DisplayClass, cell: i32, x: i32, y: i32) -> *mut ObjectClass {
+    unsafe { DisplayClass::Cell_Object(d, cell as i16, x, y) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_next_object(d: *const DisplayClass, obj: *mut ObjectClass) -> *mut ObjectClass {
+    unsafe { DisplayClass::Next_Object(d, obj) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_prev_object(d: *const DisplayClass, obj: *mut ObjectClass) -> *mut ObjectClass {
+    unsafe { DisplayClass::Prev_Object(d, obj) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_calculated_cell(d: *const DisplayClass, dir: i32, waypoint: i32, cell: i32, loco: i32, zonecheck: i32, mzone: i32) -> i32 {
+    unsafe {
+        DisplayClass::Calculated_Cell(
+            d,
+            dir as SourceType,
+            waypoint,
+            cell as i16,
+            loco as SpeedType,
+            zonecheck != 0,
+            mzone as MZoneType,
+        ) as i32
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_select_these(d: *mut DisplayClass, c1: u32, c2: u32, additive: i32) {
+    unsafe { DisplayClass::Select_These(d, c1, c2, additive != 0) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_refresh_band(d: *mut DisplayClass) {
+    unsafe { DisplayClass::Refresh_Band(d) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_submit(d: *mut DisplayClass, obj: *const ObjectClass, layer: i32) {
+    unsafe { DisplayClass::Submit(d, obj, layer as LayerType) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_remove(d: *mut DisplayClass, obj: *const ObjectClass, layer: i32) {
+    unsafe { DisplayClass::Remove(d, obj, layer as LayerType) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_ai(d: *mut DisplayClass, input: *mut i32, x: i32, y: i32) {
+    unsafe { DisplayClass::AI(d, input as *mut KeyNumType, x, y) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_draw_it(d: *mut DisplayClass, forced: i32) {
+    unsafe { DisplayClass::Draw_It(d, forced != 0) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_redraw_icons(d: *mut DisplayClass) {
+    unsafe { DisplayClass::Redraw_Icons(d) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_redraw_shadow(d: *mut DisplayClass) {
+    unsafe { DisplayClass::Redraw_Shadow(d) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_all_to_look(d: *mut DisplayClass, house: *mut HouseClass, units_only: i32) {
+    unsafe { DisplayClass::All_To_Look(d, house, units_only != 0) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_constrained_look(d: *mut DisplayClass, center: u32, distance: i32, house: *mut HouseClass) {
+    unsafe { DisplayClass::Constrained_Look(d, center, distance as u16, house) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_read_ini(d: *mut DisplayClass, ini: *mut CCINIClass) {
+    unsafe { DisplayClass::Read_INI(d, ini) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_write_ini(d: *mut DisplayClass, ini: *mut CCINIClass) {
+    unsafe { DisplayClass::Write_INI(d, ini) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_mouse_right_press(d: *mut DisplayClass) {
+    unsafe { DisplayClass::Mouse_Right_Press(d) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_mouse_left_up(d: *mut DisplayClass, cell: i32, shadow: i32, obj: *mut ObjectClass, action: i32, wsmall: i32) {
+    unsafe { DisplayClass::Mouse_Left_Up(d, cell as i16, shadow != 0, obj, action as ActionType, wsmall != 0) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_mouse_left_release(d: *mut DisplayClass, cell: i32, x: i32, y: i32, obj: *mut ObjectClass, action: i32, wsmall: i32) {
+    unsafe { DisplayClass::Mouse_Left_Release(d, cell as i16, x, y, obj, action as ActionType, wsmall != 0) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_mouse_left_press(d: *mut DisplayClass, x: i32, y: i32) {
+    unsafe { DisplayClass::Mouse_Left_Press(d, x, y) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_mouse_left_held(d: *mut DisplayClass, x: i32, y: i32) {
+    unsafe { DisplayClass::Mouse_Left_Held(d, x, y) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_tactical_action(flags: u32, key: *mut i32) -> i32 {
+    unsafe {
+        let tac = TacButton_119_get_mut() as *mut DisplayClass_TacticalClass;
+        DisplayClass_TacticalClass::Action(tac, flags, key as *mut KeyNumType)
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_tactical_selection(flags: u32, key: *mut i32) -> i32 {
+    unsafe {
+        let tac = TacButton_119_get_mut() as *mut DisplayClass_TacticalClass;
+        DisplayClass_TacticalClass::Selection_At_Mouse(tac, flags, key as *mut KeyNumType)
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_tactical_command(flags: u32, key: *mut i32) -> i32 {
+    unsafe {
+        let tac = TacButton_119_get_mut() as *mut DisplayClass_TacticalClass;
+        DisplayClass_TacticalClass::Command_Object(tac, flags, key as *mut KeyNumType)
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_map_dimensions(d: *mut DisplayClass, x: i32, y: i32, w: i32, h: i32) {
+    unsafe { MapClass::Set_Map_Dimensions(d as *mut MapClass, x, y, w, h) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_pending(d: *mut DisplayClass, obj_ptr: *mut ObjectClass, obj_type: *const ObjectTypeClass, house: i32) {
+    unsafe {
+        (*d).PendingObjectPtr = obj_ptr;
+        (*d).PendingObject = obj_type;
+        (*d).PendingHouse = house as HousesType;
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_band(d: *mut DisplayClass, bx: i32, by: i32, nx: i32, ny: i32, rubber: i32) {
+    unsafe {
+        (*d).BandX = bx;
+        (*d).BandY = by;
+        (*d).NewX = nx;
+        (*d).NewY = ny;
+        (*d).IsRubberBand = rubber as u32;
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_tactical_coord(d: *mut DisplayClass, coord: u32) {
+    unsafe { (*d).TacticalCoord = coord; (*d).DesiredTacticalCoord = coord; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_is_small(d: *mut DisplayClass, v: i32) {
+    unsafe { (*d).IsSmall = v != 0; };
+}
+
+// ---------------------------------------------------------------------------
+// Maker / setter C ABI.
+// ---------------------------------------------------------------------------
+
+#[no_mangle]
+pub extern "C" fn cnc_display_registry_reset() {
+    type_registry_reset();
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_register_type(ptr: *const c_void) -> i32 {
+    type_register(ptr)
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_object(kind: i32) -> *mut ObjectClass {
+    setup_globals();
+    new_object(kind)
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_free_object(ptr: *mut ObjectClass) {
+    // Objects are leaked by the makers (harness lifetime = process);
+    // intentionally not freed to keep identities stable.
+    let _ = ptr;
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_techno_type() -> *mut TechnoTypeClass {
+    new_techno_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_building_type() -> *mut BuildingTypeClass {
+    new_building_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_unit_type() -> *mut UnitTypeClass {
+    new_unit_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_infantry_type() -> *mut InfantryTypeClass {
+    new_infantry_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_aircraft_type() -> *mut AircraftTypeClass {
+    new_aircraft_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_vessel_type() -> *mut VesselTypeClass {
+    new_vessel_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_object_type() -> *mut ObjectTypeClass {
+    new_object_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_new_trigger_type() -> *mut TriggerTypeClass {
+    new_trigger_type()
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_make_house(house: i32) -> *mut HouseClass {
+    setup_globals();
+    unsafe { HouseClass::Stub_Make_House(house as HousesType) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_house_set_house(h: *mut HouseClass, house: i32) {
+    unsafe { HouseClass::Stub_Set_House(h, house as HousesType) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_player(h: *mut HouseClass) {
+    unsafe { *PlayerPtr_56_get_mut() = h; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_player_ptr() -> *mut HouseClass {
+    unsafe { *PlayerPtr_56_get() }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_house_set(h: *mut HouseClass, field: i32, value: i64) {
+    unsafe { house_set(h, field, value) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_object_set(o: *mut ObjectClass, field: i32, value: i64) {
+    unsafe { object_set(o, field, value) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_techno_set(o: *mut ObjectClass, field: i32, value: i64) {
+    unsafe { techno_set(o, field, value) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_foot_set(o: *mut ObjectClass, field: i32, value: i64) {
+    unsafe { foot_set(o, field, value) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_unit_set(o: *mut ObjectClass, field: i32, value: i64) {
+    unsafe { unit_set(o, field, value) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_type_set(t: *mut TechnoTypeClass, field: i32, value: i64) {
+    unsafe { type_set(t, field, value) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_object_set_house(o: *mut ObjectClass, h: *mut HouseClass) {
+    unsafe { (*(o as *mut TechnoClass)).House = h; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_object_set_class(o: *mut ObjectClass, t: *mut TechnoTypeClass) {
+    unsafe {
+        (*(o as *mut TechnoClass)).Class = t;
+        (*o).TypePtr = t as *const ObjectTypeClass;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_object_set_list(o: *mut ObjectClass, which: i32, values: *const i16, len: i32) {
+    unsafe { object_set_list(o, which, values, len) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set(d: *mut DisplayClass, cell: i32, field: i32, value: i64) {
+    unsafe {
+        let c = display_cell(d, cell);
+        cell_set_int(c, field, value);
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_mapped(d: *mut DisplayClass, cell: i32, house: *mut HouseClass, set: i32) {
+    unsafe {
+        let c = display_cell(d, cell);
+        CellClass::Set_Mapped(c, house, set != 0);
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_visible(d: *mut DisplayClass, cell: i32, house: *mut HouseClass, set: i32) {
+    unsafe {
+        let c = display_cell(d, cell);
+        CellClass::Set_Visible(c, house, set != 0);
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_zone(d: *mut DisplayClass, cell: i32, mzone: i32, value: i32) {
+    unsafe {
+        let c = display_cell(d, cell);
+        (*c).Zones[mzone as usize] = value as u8;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_spotfree(d: *mut DisplayClass, cell: i32, spot: i32, value: i32) {
+    unsafe {
+        let c = display_cell(d, cell);
+        (*c).SpotFree[spot as usize] = value != 0;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_closest(d: *mut DisplayClass, cell: i32, coord: u32, has: i32) {
+    unsafe {
+        let c = display_cell(d, cell);
+        (*c).ClosestFreeValue = coord;
+        (*c).HasClosestFree = has != 0;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_techno(d: *mut DisplayClass, cell: i32, obj: *mut TechnoClass) {
+    unsafe { (*display_cell(d, cell)).TechnoPtr = obj; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_building(d: *mut DisplayClass, cell: i32, obj: *mut BuildingClass) {
+    unsafe { (*display_cell(d, cell)).BuildingPtr = obj; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_object(d: *mut DisplayClass, cell: i32, obj: *mut ObjectClass) {
+    unsafe { (*display_cell(d, cell)).ObjectPtr = obj; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_set_trigger(d: *mut DisplayClass, cell: i32, trig: *mut TriggerClass) {
+    unsafe {
+        let c = display_cell(d, cell);
+        (*c).Trigger.Ptr = trig;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_cell_reset_counts(d: *mut DisplayClass, cell: i32) {
+    unsafe {
+        let c = display_cell(d, cell);
+        (*c).RedrawCount = 0;
+        (*c).DrawCount = 0;
+        (*c).LastRedrawArg = 0;
+        (*c).LastDrawX = 0;
+        (*c).LastDrawY = 0;
+        (*c).LastDrawFlag = 0;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_smudge_bib(ty: i32, bib: i32) {
+    unsafe { Stub_Set_Smudge_Bib_182(ty, bib) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_overlay_wall(ty: i32, wall: i32) {
+    unsafe { Stub_Set_Overlay_Wall_183(ty, wall) };
+}
+
+// Lists: kind 0 Infantry, 1 Units, 2 Buildings, 3 Vessels, 4 Aircraft,
+// 5 Logic, 6 CurrentObject.
+#[no_mangle]
+pub extern "C" fn cnc_display_list_add(kind: i32, obj: *mut ObjectClass) {
+    unsafe {
+        match kind {
+            0 => {
+                let l = Infantry_57_get_mut();
+                (*l).Items[(*l).ActiveCount as usize] = obj as *mut InfantryClass;
+                (*l).ActiveCount += 1;
+            }
+            1 => {
+                let l = Units_58_get_mut();
+                (*l).Items[(*l).ActiveCount as usize] = obj as *mut UnitClass;
+                (*l).ActiveCount += 1;
+            }
+            2 => {
+                let l = Buildings_59_get_mut();
+                (*l).Items[(*l).ActiveCount as usize] = obj as *mut BuildingClass;
+                (*l).ActiveCount += 1;
+            }
+            3 => {
+                let l = Vessels_60_get_mut();
+                (*l).Items[(*l).ActiveCount as usize] = obj as *mut VesselClass;
+                (*l).ActiveCount += 1;
+            }
+            4 => {
+                let l = Aircraft_61_get_mut();
+                (*l).Items[(*l).ActiveCount as usize] = obj as *mut AircraftClass;
+                (*l).ActiveCount += 1;
+            }
+            5 => {
+                let l = Logic_62_get_mut();
+                (*l).Items[(*l).ActiveCount as usize] = obj;
+                (*l).ActiveCount += 1;
+            }
+            6 => {
+                let cur = CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
+                DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Add_7(cur, &obj);
+            }
+            _ => {}
+        }
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_list_clear(kind: i32) {
+    unsafe {
+        match kind {
+            0 => (*Infantry_57_get_mut()).ActiveCount = 0,
+            1 => (*Units_58_get_mut()).ActiveCount = 0,
+            2 => (*Buildings_59_get_mut()).ActiveCount = 0,
+            3 => (*Vessels_60_get_mut()).ActiveCount = 0,
+            4 => (*Aircraft_61_get_mut()).ActiveCount = 0,
+            5 => (*Logic_62_get_mut()).ActiveCount = 0,
+            6 => {
+                let cur = CurrentObject_63_get_mut() as *mut DynamicVectorArrayClass_ObjectClass_ptr__20__0_;
+                while DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Count_3(cur) > 0 {
+                    let first = *DynamicVectorArrayClass_ObjectClass_ptr__20__0_::operator_index_5(cur, 0);
+                    DynamicVectorArrayClass_ObjectClass_ptr__20__0_::Delete_9(cur, &first);
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+// Globals.
+#[no_mangle]
+pub extern "C" fn cnc_display_set_debug_map(v: i32) {
+    unsafe { *Debug_Map_83_get_mut() = v != 0; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_debug_unshroud(v: i32) {
+    unsafe { *Debug_Unshroud_84_get_mut() = v != 0; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_share_ally(v: i32) {
+    unsafe { *ShareAllyVisibility_87_get_mut() = v != 0; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_scenario_init(v: i32) {
+    unsafe { *ScenarioInit_86_get_mut() = v; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_glyphx_width(v: i32) {
+    unsafe { *GlyphXClientSidebarWidthInLeptons_88_get_mut() = v; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_window(v: i32) {
+    unsafe { *Window_90_get_mut() = v as WindowNumberType; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_windowlist_tactical(x: i32, y: i32, w: i32, h: i32) {
+    unsafe {
+        let wl = &mut *WindowList_89_get_mut();
+        wl[WindowNumberType_WINDOW_TACTICAL as usize][0] = x;
+        wl[WindowNumberType_WINDOW_TACTICAL as usize][1] = y;
+        wl[WindowNumberType_WINDOW_TACTICAL as usize][2] = w;
+        wl[WindowNumberType_WINDOW_TACTICAL as usize][3] = h;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_seenbuff(w: i32, h: i32) {
+    unsafe {
+        (*SeenBuff_68_get_mut()).W = w;
+        (*SeenBuff_68_get_mut()).H = h;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_hidpage(w: i32, h: i32, directdraw: i32) {
+    unsafe {
+        (*HidPage_69_get_mut()).W = w;
+        (*HidPage_69_get_mut()).H = h;
+        (*HidPage_69_get_mut()).DirectDraw = directdraw != 0;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_session_type(v: i32) {
+    unsafe { (*Session_91_get_mut()).Type = v as GameType; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_session_player(index: i32, house: i32, count: i32) {
+    unsafe {
+        let s = &mut *Session_91_get_mut();
+        s.Players.ActiveCount = count;
+        if index >= 0 && index < 16 {
+            s.Players.Storage[index as usize].Player.ID = house as HousesType;
+        }
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_messages_num(v: i32) {
+    unsafe { (*Session_91_get_mut()).Messages.NumMessagesValue = v; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_scen_theater(v: i32) {
+    unsafe { (*Scen_82_get_mut()).Theater = v as TheaterType; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_scen_waypoint(index: i32, cell: i32) {
+    unsafe { (*Scen_82_get_mut()).Waypoint[index as usize] = cell as i16; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_last_theater(v: i32) {
+    unsafe { *LastTheater_78_get_mut() = v as TheaterType; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_mouse(x: i32, y: i32) {
+    unsafe { *Stub_MouseX_98_get_mut() = x; *Stub_MouseY_99_get_mut() = y; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_keyboard_q(x: i32, y: i32) {
+    unsafe {
+        (*KeyboardObj_218_get_mut()).MouseQX = x;
+        (*KeyboardObj_218_get_mut()).MouseQY = y;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_shift(v: i32) {
+    unsafe { *Stub_ShiftDown_100_get_mut() = v; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_target_legal(v: i32) {
+    unsafe { *Stub_TargetLegalFlag_101_get_mut() = v; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_as_object(obj: *mut ObjectClass) {
+    unsafe { *Stub_AsObjectPtr_102_get_mut() = obj; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_random(values: *const i32, count: i32) {
+    unsafe { Stub_Set_Random_Values_154(values, count) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_allowvoice(v: i32) {
+    unsafe { *AllowVoice_64_get_mut() = v != 0; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_stub_reset() {
+    unsafe { Stub_Reset_Recorders_219() };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_recorder_snapshot(out: *mut i64, len: i32) -> i32 {
+    unsafe { Stub_Recorder_Snapshot_220(out, len) }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_ini_snapshot(out: *mut i64, len: i32) -> i32 {
+    unsafe { Stub_INI_Snapshot_221(out, len) }
+}
+
+// INI.
+#[no_mangle]
+pub extern "C" fn cnc_display_ini_new() -> *mut CCINIClass {
+    Box::into_raw(new_ini())
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_ini_free(ini: *mut CCINIClass) {
+    if !ini.is_null() {
+        unsafe { drop(Box::from_raw(ini)) };
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_ini_set_int(ini: *mut CCINIClass, section: *const c_char, entry: *const c_char, value: i32) {
+    unsafe { CCINIClass::Stub_Set_Int(ini, section, entry, value) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_ini_set_entry(ini: *mut CCINIClass, section: *const c_char, entry: *const c_char, trig: *mut TriggerTypeClass) {
+    unsafe { CCINIClass::Stub_Set_Entry(ini, section, entry, trig) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_ini_set_uu(ini: *mut CCINIClass, section: *const c_char, data: *const u8, len: i32) {
+    unsafe { CCINIClass::Stub_Set_UUBlock(ini, section, data, len) };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_ini_get_int(ini: *const CCINIClass, section: *const c_char, entry: *const c_char, defvalue: i32) -> i32 {
+    unsafe { CCINIClass::Get_Int(ini, section, entry, defvalue) }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_reset_theaterdata() {
+    unsafe {
+        let td = TheaterData_80_get_mut();
+        if !(*td).is_null() {
+            drop(Box::from_raw(*td));
+            *td = std::ptr::null_mut();
+        }
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_array_resize(d: *mut DisplayClass, n: i32) {
+    unsafe {
+        VectorClass_CellClass_::Resize(&raw mut (*(d as *mut MapClass)).Array, n);
+    };
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_set_proximity(d: *mut DisplayClass, v: i32) {
+    unsafe { (*d).ProximityCheck = v != 0; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_object_get(o: *mut ObjectClass, field: i32) -> i64 {
+    unsafe {
+        match field {
+            0 => (*o).ClickCount as i64,
+            1 => (*o).SelectCount as i64,
+            2 => (*o).UnselectCount as i64,
+            3 => (*o).LookCount as i64,
+            4 => (*o).MarkCount as i64,
+            5 => (*o).RenderCount as i64,
+            6 => (*o).LastClickAction as i64,
+            7 => (*(o as *mut TechnoClass)).RevealedCount as i64,
+            8 => (*o).SelectedByPlayer as i64,
+            _ => 0,
+        }
+    }
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_map_set_close_object(d: *mut DisplayClass, obj: *mut ObjectClass) {
+    unsafe { (*(d as *mut MapClass)).CloseObjectValue = obj; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_write_binary_value(d: *mut DisplayClass, v: i32) {
+    unsafe { (*(d as *mut MapClass)).WriteBinaryValue = v; };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_form_speed(speed: i32, maxspeed: i32) {
+    unsafe {
+        *FormSpeed_66_get_mut() = speed as SpeedType;
+        *FormMaxSpeed_67_get_mut() = maxspeed as MPHType;
+    };
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_reset_tacbutton_counters() {
+    unsafe {
+        let t = TacButton_119_get_mut();
+        (*t).ZapCount = 0;
+        (*t).ActionCount = 0;
+        (*t).LastActionFlags = 0;
+    };
+}
+#[no_mangle]
+pub extern "C" fn cnc_display_set_scen_view0(v: i32) {
+    unsafe { (*Scen_82_get_mut()).Views[0] = v as i16; };
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_reset_layer_counters() {
+    unsafe {
+        for layer in Layer_104_get_mut().iter_mut() {
+            layer.ActiveCount = 0;
+            layer.OneTimeCount = 0;
+            layer.InitCount = 0;
+            layer.SubmitCount = 0;
+            layer.SortedAddCount = 0;
+        }
+    };
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_display_set_rule_ally_reveal(v: i32) {
+    unsafe { (*Rule_92_get_mut()).IsAllyReveal = v != 0; };
+}

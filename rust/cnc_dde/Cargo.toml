@@ -1,0 +1,13 @@
+[package]
+name = "cnc_dde"
+version = "0.1.0"
+description = "The Instance_Class DDE client/server object from the C&C Remastered Red Alert source"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }

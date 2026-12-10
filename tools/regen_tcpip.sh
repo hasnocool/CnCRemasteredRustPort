@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Re-translate cpp/extracted/tcpip (`TcpipManagerClass` from REDALERT/TCPIP.CPP).
+#
+# Closure: `tcpipstub.cpp` (the Winsock/Win32 recorders) and `tcpip.cpp`
+# (the shipped bodies), in that order so the post-step's numeric
+# suffixes are stable.
+#
+# `tools/prepare_tcpip.py` runs first and asserts the extraction is
+# still prepared: the umbrella routed at the stub, every live member
+# present, and 0 compile errors in both TUs under the shipped defines.
+#
+# `tools/patch_tcpip.py` is the post-step: it publishes the fields,
+# pins the Winsock constants to their shipped values, and restores
+# the constructor/destructor the normaliser drops.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+export PATH="$HOME/.cargo/bin:$PATH"
+
+cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+[[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
+
+python3 "$root/tools/prepare_tcpip.py" cpp/extracted/tcpip
+
+cd cpp/extracted/tcpip
+python3 - <<'PY'
+import json, os
+root = os.getcwd()
+def args(file):
+    return [
+        "clang", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w",
+        "-DTRUE_FALSE_DEFINED", "-DENGLISH", "-DWIN32", "-DNDEBUG",
+        "-D_WINDOWS", "-D_USRDLL", "-DREDALERT_EXPORTS",
+        "-ftrivial-auto-var-init=zero",
+        "-I.", "-isystem", os.path.join(root, "..", "..", "win32shim"),
+        "-c", file, "-o", file + ".o",
+    ]
+files = ["tcpipstub.cpp", "tcpip.cpp"]
+json.dump(
+    [{"directory": root, "file": f, "arguments": args(f)} for f in files],
+    open("compile_commands.json", "w"), indent=1,
+)
+PY
+rm -f tcpip.raw.rs
+"$cpp2rust" --model=unsafe --dir=. -o tcpip.raw.rs
+cd "$root"
+python3 tools/normalize_cpp2rust.py cpp/extracted/tcpip/tcpip.raw.rs /tmp/cnc_tcpip.1.rs
+python3 tools/patch_tcpip.py /tmp/cnc_tcpip.1.rs /tmp/cnc_tcpip.2.rs
+mkdir -p rust/cnc_tcpip/generated
+cp /tmp/cnc_tcpip.2.rs rust/cnc_tcpip/src/generated.rs
+cp cpp/extracted/tcpip/tcpip.raw.rs rust/cnc_tcpip/generated/tcpip.raw.rs
+rm -f cpp/extracted/tcpip/compile_commands.json cpp/extracted/tcpip/tcpip.raw.rs \
+      cpp/extracted/tcpip/tcpipstub.o cpp/extracted/tcpip/tcpip.o
+echo "done"

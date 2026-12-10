@@ -1,0 +1,24 @@
+pub unsafe fn Destroy_Connection_0(mut _a0: i32, mut _a1: i32) {}
+pub unsafe fn Process_Global_Packet_1(
+    mut _a0: *mut GlobalPacketType,
+    mut _a1: *mut IPXAddressClass,
+) -> bool {
+    return false;
+}
+pub unsafe fn Client_Remote_Connect_2() -> bool {
+    return false;
+}
+pub unsafe fn Server_Remote_Connect_3() -> bool {
+    return false;
+}
+pub unsafe fn Init_Network_4() -> bool {
+    return false;
+}
+pub unsafe fn Remote_Connect_5() -> bool {
+    return false;
+}
+#[derive(Clone, Copy, Default)]
+pub struct IPXAddressClass;
+#[derive(Clone, Copy, Default)]
+pub struct GlobalPacketType;
+pub unsafe fn __cpp2rust_init_globals() {}

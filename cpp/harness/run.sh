@@ -1586,6 +1586,46 @@ echo "==> compiling WinStub differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -Icpp/extracted/winstub -isystem cpp/win32shim cpp/harness/winstub_diff.cpp cpp/extracted/winstub/winstub.cpp cpp/extracted/winstub/winstubstub.cpp rust/target/release/libcnc_winstub.a -lpthread -ldl -lm -o /tmp/cnc_winstub_diff
 defer_run "==> running WinStub" /tmp/cnc_winstub_diff
 
+echo "==> compiling CCDDE differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/ccdde -isystem cpp/win32shim cpp/harness/ccdde_diff.cpp cpp/extracted/ccdde/ccdde.cpp cpp/extracted/ccdde/ccddestub.cpp rust/target/release/libcnc_ccdde.a -lpthread -ldl -lm -o /tmp/cnc_ccdde_diff
+defer_run "==> running CCDDE" /tmp/cnc_ccdde_diff
+
+echo "==> compiling DDE differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/dde -isystem cpp/win32shim cpp/harness/dde_diff.cpp cpp/extracted/dde/dde.cpp cpp/extracted/dde/ddestub.cpp rust/target/release/libcnc_dde.a -lpthread -ldl -lm -o /tmp/cnc_dde_diff
+defer_run "==> running DDE" /tmp/cnc_dde_diff
+
+echo "==> compiling Init differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/init -isystem cpp/win32shim cpp/harness/init_diff.cpp cpp/extracted/init/init.cpp cpp/extracted/init/initstub.cpp rust/target/release/libcnc_init.a -lpthread -ldl -lm -o /tmp/cnc_init_diff
+defer_run "==> running Init" /tmp/cnc_init_diff
+
+echo "==> compiling Team differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/team -isystem cpp/win32shim cpp/harness/team_diff.cpp cpp/extracted/team/team.cpp cpp/extracted/team/teamstub.cpp rust/target/release/libcnc_team.a -lpthread -ldl -lm -o /tmp/cnc_team_diff
+defer_run "==> running Team" /tmp/cnc_team_diff
+
+echo "==> compiling NetDlg differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/netdlg -isystem cpp/win32shim cpp/harness/netdlg_diff.cpp cpp/extracted/netdlg/netdlg.cpp rust/target/release/libcnc_netdlg.a -lpthread -ldl -lm -o /tmp/cnc_netdlg_diff
+defer_run "==> running NetDlg" /tmp/cnc_netdlg_diff
+
+echo "==> compiling Tcpip differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/tcpip cpp/harness/tcpip_diff.cpp cpp/extracted/tcpip/tcpip.cpp cpp/extracted/tcpip/tcpipstub.cpp rust/target/release/libcnc_tcpip.a -lpthread -ldl -lm -o /tmp/cnc_tcpip_diff
+defer_run "==> running Tcpip" /tmp/cnc_tcpip_diff
+
+echo "==> compiling Internet differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/internet cpp/harness/internet_diff.cpp cpp/extracted/internet/internet.cpp cpp/extracted/internet/internetstub.cpp rust/target/release/libcnc_internet.a -lpthread -ldl -lm -o /tmp/cnc_internet_diff
+defer_run "==> running Internet" /tmp/cnc_internet_diff
+
+echo "==> compiling NullDlg differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/nulldlg -isystem cpp/win32shim cpp/harness/nulldlg_diff.cpp cpp/extracted/nulldlg/nulldlg.cpp rust/target/release/libcnc_nulldlg.a -lpthread -ldl -lm -o /tmp/cnc_nulldlg_diff
+defer_run "==> running NullDlg" /tmp/cnc_nulldlg_diff
+
+echo "==> compiling Display differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/display -isystem cpp/win32shim cpp/harness/display_diff.cpp cpp/extracted/display/display.cpp cpp/extracted/display/displaystub.cpp rust/target/release/libcnc_display.a -lpthread -ldl -lm -o /tmp/cnc_display_diff
+defer_run "==> running Display" /tmp/cnc_display_diff
+
+echo "==> compiling Scenario differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -DNDEBUG -D_WINDOWS -D_USRDLL -DREDALERT_EXPORTS -Icpp/extracted/scenario -isystem cpp/win32shim cpp/harness/scenario_diff.cpp cpp/extracted/scenario/scenario.cpp cpp/extracted/scenario/scenstub.cpp cpp/extracted/scenario/fixed.cpp rust/target/release/libcnc_scenario.a -lpthread -ldl -lm -o /tmp/cnc_scenario_diff
+defer_run "==> running Scenario" /tmp/cnc_scenario_diff
+
 flush_runs
 
 # ---- the summary the contracts quote ---------------------------------------
