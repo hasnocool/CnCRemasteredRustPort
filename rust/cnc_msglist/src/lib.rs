@@ -467,6 +467,13 @@ pub fn reset_record() {
     unsafe { generated::msglist_record_reset() }
 }
 
+/// Clear the gadget focus global. `Add_Edit` sets focus to the edit
+/// label, and freeing that label (remove/drop) never clears it, so the
+/// next `Set_Focus` dereferences a dangling pointer.
+pub fn reset_focus() {
+    unsafe { *generated::Focused_5_get_mut() = std::ptr::null_mut() }
+}
+
 /// Set `TickCount`, the shipped timer conversion the timeout arithmetic uses
 /// (`MSGLIST.CPP:1071`).
 pub fn set_tick(value: u32) {

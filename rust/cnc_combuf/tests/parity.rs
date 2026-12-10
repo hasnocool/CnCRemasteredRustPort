@@ -6,6 +6,12 @@
 use cnc_combuf::{mono_log, mono_log_reset, CommBuffer};
 use std::ffi::{c_char, CString};
 
+/// The mono log is process-wide; serialise the tests that reset/read it.
+fn serial() -> std::sync::MutexGuard<'static, ()> {
+    static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    SERIAL.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 #[test]
 fn queue_send_unqueue_roundtrip_and_shift() {
     let mut q = CommBuffer::new(4, 3, 16, 4);
@@ -109,6 +115,7 @@ fn packet(id: u64, code: u8, fill: u8) -> Vec<u8> {
 
 #[test]
 fn mono_debug_print2_formats_queue() {
+    let _guard = serial();
     mono_log_reset();
     let mut q = CommBuffer::new(3, 2, 32, 0);
     assert_eq!(q.queue_send(&packet(42, 7, b'S'), None), 1);
@@ -132,6 +139,7 @@ fn mono_debug_print2_formats_queue() {
 
 #[test]
 fn mono_debug_print_delegates_when_small() {
+    let _guard = serial();
     mono_log_reset();
     let mut q = CommBuffer::new(4, 4, 16, 0); // MaxSend <= 16
     q.mono_debug_print(1);

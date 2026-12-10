@@ -2,6 +2,13 @@
 #![allow(static_mut_refs)]
 use cnc_building_td::*;
 
+/// `BuildingTypes_79` is a process-wide `LazyCell` mutated via
+/// `force_mut`; serialise the tests that touch it.
+fn serial() -> std::sync::MutexGuard<'static, ()> {
+    static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    SERIAL.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 #[test]
 fn pinned_shipped_values() {
     assert_eq!(HousesType_HOUSE_NONE, -1);
@@ -49,6 +56,7 @@ fn set_type(
 
 #[test]
 fn ctor_defaults_and_captured() {
+    let _guard = serial();
     set_type(
         StructType_STRUCT_WEAP,
         2000,
@@ -91,6 +99,7 @@ fn ctor_defaults_and_captured() {
 
 #[test]
 fn power_output_and_refund() {
+    let _guard = serial();
     set_type(
         StructType_STRUCT_POWER,
         300,
@@ -123,6 +132,7 @@ fn power_output_and_refund() {
 
 #[test]
 fn as_target_and_center() {
+    let _guard = serial();
     set_type(
         StructType_STRUCT_WEAP,
         2000,

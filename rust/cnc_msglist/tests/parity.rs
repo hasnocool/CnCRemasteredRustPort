@@ -3,9 +3,9 @@
 // the citations name the lines it came from.
 
 use cnc_msglist::{
-    color_remap, record, reset_record, set_logic_page, set_tick, MessageList, MsgRecord,
-    KN_BACKSPACE, KN_ESC, KN_LMOUSE, KN_NONE, KN_RETURN, MAX_MESSAGE_LENGTH, MAX_NUM_MESSAGES,
-    PCOLOR_COUNT, PCOLOR_GREEN, PCOLOR_RED, TICKS_PER_MINUTE, WWKEY_VK_BIT,
+    color_remap, record, reset_focus, reset_record, set_logic_page, set_tick, MessageList,
+    MsgRecord, KN_BACKSPACE, KN_ESC, KN_LMOUSE, KN_NONE, KN_RETURN, MAX_MESSAGE_LENGTH,
+    MAX_NUM_MESSAGES, PCOLOR_COUNT, PCOLOR_GREEN, PCOLOR_RED, TICKS_PER_MINUTE, WWKEY_VK_BIT,
 };
 use std::ffi::CStr;
 
@@ -16,6 +16,7 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
 
 fn fresh() -> MsgRecord {
     reset_record();
+    reset_focus();
     set_tick(0);
     set_logic_page(true);
     record()
