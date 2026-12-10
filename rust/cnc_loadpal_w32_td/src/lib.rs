@@ -68,6 +68,9 @@ pub fn last_name() -> *const c_char {
 
 #[no_mangle]
 pub extern "C" fn cnc_loadpal_w32_td_load_palette(name: *mut c_char, ptr: *mut c_void) {
+    if name.is_null() {
+        return;
+    }
     load_palette(name, ptr)
 }
 #[no_mangle]
