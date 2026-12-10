@@ -169,6 +169,9 @@ pub extern "C" fn cnc_wsa_w32_td_open_animation(
     user_flags: WSAOpenType,
     palette: *mut u8,
 ) -> *mut c_void {
+    if name.is_null() {
+        return std::ptr::null_mut();
+    }
     open_animation(name, user_buffer, user_buffer_size, user_flags, palette)
 }
 #[no_mangle]

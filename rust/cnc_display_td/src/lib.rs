@@ -24,7 +24,6 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #![allow(static_mut_refs)]
-#![allow(deref_nullptr)]
 
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
@@ -1234,6 +1233,9 @@ pub extern "C" fn cnc_display_td_next_object(
     d: *const DisplayClass,
     obj: *mut ObjectClass,
 ) -> *mut ObjectClass {
+    if d.is_null() {
+        return std::ptr::null_mut();
+    }
     unsafe { DisplayClass::Next_Object(d as *mut DisplayClass, obj) }
 }
 #[no_mangle]
@@ -1241,6 +1243,9 @@ pub extern "C" fn cnc_display_td_prev_object(
     d: *const DisplayClass,
     obj: *mut ObjectClass,
 ) -> *mut ObjectClass {
+    if d.is_null() {
+        return std::ptr::null_mut();
+    }
     unsafe { DisplayClass::Prev_Object(d as *mut DisplayClass, obj) }
 }
 #[no_mangle]

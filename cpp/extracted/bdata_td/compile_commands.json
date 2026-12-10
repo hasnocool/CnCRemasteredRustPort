@@ -1,2 +1,2 @@
-[{"directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/extracted/bdata_td", "file": "bdata.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-DNDEBUG","-I.","-c","bdata.cpp","-o","bdata.o"]},
- {"directory": "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/extracted/bdata_td", "file": "bdatastub.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-DNDEBUG","-I.","-c","bdatastub.cpp","-o","bdatastub.o"]}]
+[{"directory": ".", "file": "bdata.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-DNDEBUG","-I.","-c","bdata.cpp","-o","bdata.o"]},
+ {"directory": ".", "file": "bdatastub.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-DNDEBUG","-I.","-c","bdatastub.cpp","-o","bdatastub.o"]}]

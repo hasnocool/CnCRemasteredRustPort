@@ -41,6 +41,43 @@ def struct_fields(text, name):
     return m.group(1)
 
 
+def fix_operator_index_bounds(text: str) -> str:
+    # Fix unchecked Vector.offset in operator_index_6/7 for VectorClass_CellClass_.
+    # Precondition: index must be in [0, VectorMax) for valid access.
+    # On out-of-range, return pointer to static zeroed CellClass to avoid OOB deref.
+    old6 = """    pub unsafe fn operator_index_6(this: *mut Self, mut index: i32) -> *mut CellClass {
+        return &mut (*(*this).Vector.offset((index) as isize));
+    }"""
+    new6 = """    pub unsafe fn operator_index_6(this: *mut Self, mut index: i32) -> *mut CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, VectorMax) for valid cell access.
+        if index < 0 || index >= (*this).VectorMax {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &mut ZERO_CELL;
+        }
+        return &mut (*(*this).Vector.offset((index) as isize));
+    }"""
+    old7 = """    pub unsafe fn operator_index_7(this: *const Self, mut index: i32) -> *const CellClass {
+        return &(*(*this).Vector.offset((index) as isize));
+    }"""
+    new7 = """    pub unsafe fn operator_index_7(this: *const Self, mut index: i32) -> *const CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, VectorMax) for valid cell access.
+        if index < 0 || index >= (*this).VectorMax {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &ZERO_CELL;
+        }
+        return &(*(*this).Vector.offset((index) as isize));
+    }"""
+    if old6 not in text:
+        raise SystemExit("patch: operator_index_6 pattern not found")
+    if old7 not in text:
+        raise SystemExit("patch: operator_index_7 pattern not found")
+    text = text.replace(old6, new6)
+    text = text.replace(old7, new7)
+    return text
+
+
 def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
     text = src.read_text()
@@ -270,6 +307,7 @@ impl MapClass {
     }
 }
 '''
+    text = fix_operator_index_bounds(text)
     dst.write_text(text)
     return 0
 

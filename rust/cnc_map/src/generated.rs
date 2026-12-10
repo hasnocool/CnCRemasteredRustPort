@@ -834,9 +834,21 @@ impl VectorClass_CellClass_ {
         (*this).Capacity_ = 0;
     }
     pub unsafe fn operator_index_6(this: *mut Self, mut index: i32) -> *mut CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, Count_) for valid cell access.
+        if index < 0 || index >= (*this).Count_ {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &mut ZERO_CELL;
+        }
         return &mut (*(*this).Data.offset((index) as isize));
     }
     pub unsafe fn operator_index_7(this: *const Self, mut index: i32) -> *const CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, Count_) for valid cell access.
+        if index < 0 || index >= (*this).Count_ {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &ZERO_CELL;
+        }
         return &(*(*this).Data.offset((index) as isize));
     }
     pub unsafe fn ID_8(this: *const Self, mut ptr: *const CellClass) -> i32 {

@@ -1233,9 +1233,21 @@ impl VectorClass_CellClass_ {
         (*this).IsAllocated = 0;
     }
     pub unsafe fn operator_index_6(this: *mut Self, mut index: i32) -> *mut CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, VectorMax) for valid cell access.
+        if index < 0 || index >= (*this).VectorMax {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &mut ZERO_CELL;
+        }
         return &mut (*(*this).Vector.offset((index) as isize));
     }
     pub unsafe fn operator_index_7(this: *const Self, mut index: i32) -> *const CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, VectorMax) for valid cell access.
+        if index < 0 || index >= (*this).VectorMax {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &ZERO_CELL;
+        }
         return &(*(*this).Vector.offset((index) as isize));
     }
 }

@@ -1757,7 +1757,7 @@ pub extern "C" fn cnc_ini_td_ww_write_string(
     value: *const std::ffi::c_char,
     buffer: *mut std::ffi::c_char,
 ) -> i32 {
-    if section.is_null() || key.is_null() || buffer.is_null() {
+    if section.is_null() || key.is_null() || value.is_null() || buffer.is_null() {
         return 0;
     }
     unsafe { WWWritePrivateProfileString_71(section, key, value, buffer) }

@@ -359,6 +359,7 @@ def main() -> None:
 
     text = fix_default_literals(text)
     text = fix_big_array_defaults(text)
+    text = fix_operator_index_bounds(text)
     crt_old = """                    ((*Theaters_75_get_mut())
                         [(theater) as usize]
                         .Root
@@ -415,3 +416,39 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+def fix_operator_index_bounds(text: str) -> str:
+    # Fix unchecked Data.offset in operator_index_6/7 for VectorClass_CellClass_.
+    # Precondition: index must be in [0, Count_) for valid access.
+    # On out-of-range, return pointer to static zeroed CellClass to avoid OOB deref.
+    old6 = """    pub unsafe fn operator_index_6(this: *mut Self, mut index: i32) -> *mut CellClass {
+        return &mut (*(*this).Data.offset((index) as isize));
+    }"""
+    new6 = """    pub unsafe fn operator_index_6(this: *mut Self, mut index: i32) -> *mut CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, Count_) for valid cell access.
+        if index < 0 || index >= (*this).Count_ {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &mut ZERO_CELL;
+        }
+        return &mut (*(*this).Data.offset((index) as isize));
+    }"""
+    old7 = """    pub unsafe fn operator_index_7(this: *const Self, mut index: i32) -> *const CellClass {
+        return &(*(*this).Data.offset((index) as isize));
+    }"""
+    new7 = """    pub unsafe fn operator_index_7(this: *const Self, mut index: i32) -> *const CellClass {
+        // Bounds check: return static zeroed element on OOB to avoid UB.
+        // Precondition: index in [0, Count_) for valid cell access.
+        if index < 0 || index >= (*this).Count_ {
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            return &ZERO_CELL;
+        }
+        return &(*(*this).Data.offset((index) as isize));
+    }"""
+    if old6 not in text:
+        raise SystemExit("patch_display: operator_index_6 pattern not found")
+    if old7 not in text:
+        raise SystemExit("patch_display: operator_index_7 pattern not found")
+    text = text.replace(old6, new6)
+    text = text.replace(old7, new7)
+    return text
