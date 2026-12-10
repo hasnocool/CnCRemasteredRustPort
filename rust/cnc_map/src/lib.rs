@@ -21,7 +21,6 @@
 #![allow(clippy::all)]
 #![allow(static_mut_refs)]
 
-
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 use std::ffi::{c_char, c_void};
