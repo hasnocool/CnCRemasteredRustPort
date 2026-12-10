@@ -116,6 +116,9 @@ fn void_to_fn<T>(p: *mut c_void) -> Option<T> {
 
 #[no_mangle]
 pub extern "C" fn cnc_palette_w32_td_set_palette(palette: *mut c_void) {
+    if palette.is_null() {
+        return;
+    }
     set_palette(palette);
 }
 #[no_mangle]
@@ -124,6 +127,9 @@ pub extern "C" fn cnc_palette_w32_td_set_palette_color(
     color: i32,
     data: *mut c_void,
 ) {
+    if data.is_null() {
+        return;
+    }
     set_palette_color(palette, color, data);
 }
 #[no_mangle]

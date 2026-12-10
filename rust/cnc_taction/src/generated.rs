@@ -2487,7 +2487,7 @@ pub const TActionType_TACTION_COUNT: TActionType = 37;
 pub const TActionType_TACTION_FIRST: TActionType = 0;
 #[repr(C)]
 #[derive(Copy, Clone)]
-pub struct anon_47 {
+pub union anon_47 {
     pub Theme: i32,
     pub Sound: i32,
     pub Speech: i32,
@@ -2496,23 +2496,11 @@ pub struct anon_47 {
     pub Quarry: i32,
     pub Movie: i32,
     pub Bool: bool,
-    pub Value: i64,
+    pub Value: i32,
 }
 impl Default for anon_47 {
     fn default() -> Self {
-        unsafe {
-            anon_47 {
-                Theme: (-1_i32),
-                Sound: 0,
-                Speech: 0,
-                House: HousesType_HOUSE_NONE,
-                Special: 0,
-                Quarry: 0,
-                Movie: 0,
-                Bool: false,
-                Value: (-1_i32 as i64),
-            }
-        }
+        unsafe { anon_47 { Value: -1 } }
     }
 }
 #[repr(C)]
@@ -2528,7 +2516,7 @@ pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Action).write(0_u8);
         CCPtr_TeamTypeClass_::construct_1(&raw mut (*this).Team, x);
         CCPtr_TriggerTypeClass_::construct_1(&raw mut (*this).Trigger, x);
-        
+        (&raw mut (*this).Data).write(<anon_47>::default());
     }
 pub unsafe fn Detach(this: *mut Self, mut target: i64) {
         if (unsafe { Is_Target_TeamType_30(target) })
@@ -2621,12 +2609,12 @@ pub unsafe fn Read_INI(this: *mut Self) {
                             )) as i64) as i32),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_56(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
                 _ => {
@@ -2658,12 +2646,12 @@ pub unsafe fn Read_INI(this: *mut Self) {
                             }),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_56(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
             }
@@ -2696,7 +2684,7 @@ pub unsafe fn operator_call(
             match { ((*this).Action as i32) } {
                 __v if __v == (TActionType_TACTION_TEXT_TRIGGER as i32) => {
                     (unsafe {
-                        let _id: i32 = ((*this).Data.Value as i32);
+                        let _id: i32 = (*this).Data.Value;
                         let _text: *mut c_char =
                             (*TutorialText_18_get_mut())
                                 [((*this).Data.Value) as usize];
@@ -2775,7 +2763,7 @@ pub unsafe fn operator_call(
                     (unsafe {
                         ScenarioClass::Set_Global_To(
                             &raw mut (*Scen_9_get_mut()),
-                            ((*this).Data.Value as i32),
+                            (*this).Data.Value,
                             true,
                         )
                     });
@@ -2785,7 +2773,7 @@ pub unsafe fn operator_call(
                     (unsafe {
                         ScenarioClass::Set_Global_To(
                             &raw mut (*Scen_9_get_mut()),
-                            ((*this).Data.Value as i32),
+                            (*this).Data.Value,
                             false,
                         )
                     });
@@ -2918,14 +2906,12 @@ pub unsafe fn operator_call(
                 }
                 __v if __v == (TActionType_TACTION_ADD_TIMER as i32) => {
                     (unsafe {
-                        let _value: i32 = ((((unsafe {
+                        let _value: i32 = ((unsafe {
                             CDTimerClass_FrameTimerClass_::to_i32(
                                 &raw const (*Scen_9_get_mut())
                                     .MissionTimer,
                             )
-                        }) as i64)
-                            + (((*this).Data.Value) * (((900) / (10)) as i64)))
-                            as i32);
+                        }) + (((*this).Data.Value) * ((900) / (10))));
                         CDTimerClass_FrameTimerClass_::operator_assign_4(
                             &raw mut (*Scen_9_get_mut())
                                 .MissionTimer,
@@ -2940,13 +2926,12 @@ pub unsafe fn operator_call(
                     break 'switch;
                 }
                 __v if __v == (TActionType_TACTION_SUB_TIMER as i32) => {
-                    if (((unsafe {
+                    if ((unsafe {
                         CDTimerClass_FrameTimerClass_::to_i32(
                             &raw const (*Scen_9_get_mut())
                                 .MissionTimer,
                         )
-                    }) as i64)
-                        <= (((*this).Data.Value) * (((900) / (10)) as i64)))
+                    }) <= (((*this).Data.Value) * ((900) / (10))))
                     {
                         (unsafe {
                             CDTimerClass_FrameTimerClass_::operator_assign_4(
@@ -2957,14 +2942,12 @@ pub unsafe fn operator_call(
                         });
                     } else {
                         (unsafe {
-                            let _value: i32 = ((((unsafe {
+                            let _value: i32 = ((unsafe {
                                 CDTimerClass_FrameTimerClass_::to_i32(
                                     &raw const (*Scen_9_get_mut())
                                     .MissionTimer,
                                 )
-                            }) as i64)
-                                - (((*this).Data.Value) * (((900) / (10)) as i64)))
-                                as i32);
+                            }) - (((*this).Data.Value) * ((900) / (10))));
                             CDTimerClass_FrameTimerClass_::operator_assign_4(
                                 &raw mut (*Scen_9_get_mut())
                                     .MissionTimer,
@@ -2984,7 +2967,7 @@ pub unsafe fn operator_call(
                         CDTimerClass_FrameTimerClass_::operator_assign_4(
                             &raw mut (*Scen_9_get_mut())
                                 .MissionTimer,
-                            ((((*this).Data.Value) * (((900) / (10)) as i64)) as i32),
+                            (((*this).Data.Value) * ((900) / (10))),
                         )
                     });
                     (unsafe {

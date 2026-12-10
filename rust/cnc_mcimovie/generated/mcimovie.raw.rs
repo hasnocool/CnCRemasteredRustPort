@@ -439,8 +439,8 @@ pub struct MCIMovie {
     mDeviceID: u32,
     mOpenParm: tagMCI_OPEN_PARMS,
     mPlayParm: tagMCI_PLAY_PARMS,
-    mWidth: i64,
-    mHeight: i64,
+    mWidth: i32,
+    mHeight: i32,
 }
 impl MCIMovie {
     pub unsafe fn construct(this: *mut Self, mut mainWindow: *mut ::libc::c_void) {
@@ -450,25 +450,25 @@ impl MCIMovie {
         (&raw mut (*this).mDeviceID).write(0_u32);
         (&raw mut (*this).mOpenParm).write(<tagMCI_OPEN_PARMS>::default());
         (&raw mut (*this).mPlayParm).write(<tagMCI_PLAY_PARMS>::default());
-        (&raw mut (*this).mWidth).write(0_i64);
-        (&raw mut (*this).mHeight).write(0_i64);
+        (&raw mut (*this).mWidth).write(0_i32);
+        (&raw mut (*this).mHeight).write(0_i32);
         (*this).mWidth = {
-            (*this).mHeight = 0_i64;
+            (*this).mHeight = 0;
             (*this).mHeight
         };
     }
-    pub unsafe fn GetWidth(this: *mut Self) -> i64 {
+    pub unsafe fn GetWidth(this: *mut Self) -> i32 {
         return (if (((*this).mDeviceID) != 0) {
             (*this).mWidth
         } else {
-            0_i64
+            0
         });
     }
-    pub unsafe fn GetHeight(this: *mut Self) -> i64 {
+    pub unsafe fn GetHeight(this: *mut Self) -> i32 {
         return (if (((*this).mDeviceID) != 0) {
             (*this).mHeight
         } else {
-            0_i64
+            0
         });
     }
 }
@@ -538,8 +538,8 @@ impl MCIMovie {
             (unsafe { mciGetErrorString_2(rc, buffer.as_mut_ptr(), 512_u32) });
             return false;
         }
-        (*this).mWidth = ((rectParm.rc.right) - (rectParm.rc.left));
-        (*this).mHeight = ((rectParm.rc.bottom) - (rectParm.rc.top));
+        (*this).mWidth = (((rectParm.rc.right) - (rectParm.rc.left)) as i32);
+        (*this).mHeight = (((rectParm.rc.bottom) - (rectParm.rc.top)) as i32);
         breakParm.dwCallback = (Default::default() as u64);
         breakParm.nVirtKey = 27;
         breakParm.hwndBreak = (*this).mMainWindow;

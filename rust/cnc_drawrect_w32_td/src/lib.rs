@@ -113,6 +113,21 @@ pub extern "C" fn cnc_drawrect_w32_td_line_get(
     dy: *mut i32,
     color: *mut i32,
 ) {
+    if sx.is_null() {
+        return;
+    }
+    if sy.is_null() {
+        return;
+    }
+    if dx.is_null() {
+        return;
+    }
+    if dy.is_null() {
+        return;
+    }
+    if color.is_null() {
+        return;
+    }
     unsafe {
         generated::CNC_DRAWRECT_W32_TD_LineGet(index, sx, sy, dx, dy, color);
     }

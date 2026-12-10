@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Validate getshape_w32_td extraction (TIBERIANDAWN/WIN32LIB/GETSHAPE.CPP). Idempotent."""
+"""Validate getshape_w32_td extraction (TIBERIANDAWN/WIN32LIB/GETSHAPE.CPP). Idempotent.
+
+Width pin: the shipped `long Offsets[]` (SHAPE.H) and the `long offset`
+local are 32-bit Win32 longs; this host's `long` is 64-bit, so both are
+pinned to int32_t (header here, local via the transform below)."""
 import subprocess, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
@@ -14,7 +18,12 @@ def main():
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
     orig = (REPO / "CnC_Remastered_Collection/TIBERIANDAWN/WIN32LIB/GETSHAPE.CPP").read_bytes()
     expect = orig.replace(b'#include "wwstd.h"\n#include\t"shape.h"', b'#include "getshape_w32_td.h"', 1)
-    assert (root / "getshape.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    assert expect.count(b"long offset;") == 1, "offset pin site missing"
+    expect = expect.replace(b"long offset;", b"int32_t offset;", 1)
+    (root / "getshape.cpp").write_bytes(expect)
+    hdr = (root / "getshape_w32_td.h").read_text()
+    assert "int32_t Offsets[];" in hdr and "stdint.h" in hdr, "header width pin missing"
+    assert (root / "getshape.cpp").read_bytes() == expect, "not pinned transform of pristine"
     for tu in ["getshape.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_getshape_w32_td_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

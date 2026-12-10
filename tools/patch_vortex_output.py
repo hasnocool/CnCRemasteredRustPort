@@ -32,6 +32,35 @@ def struct_fields(text, name):
         raise SystemExit("patch_vortex_output: struct %s not found" % name)
     return m.group(1)
 
+def pack_vortex_flags(text):
+    # REDALERT/VORTEX.H:188,193,198,203: four signed `int :1` in one
+    # word, in declaration order, immediately before Theater. Reads
+    # sign-extend the bit (-1/0), as a shipped signed bitfield promotes.
+    fields = (("Active", 0), ("StartShutdown", 1), ("StartHiding", 2), ("Hidden", 3))
+    bits = dict(fields)
+    text = replace_n(text,
+        "    pub Active: i32,\n    pub StartShutdown: i32,\n    pub StartHiding: i32,\n    pub Hidden: i32,\n",
+        "    pub VortexFlags: i32,\n", 1, "ChronalVortexClass bitfield word")
+    for name, _ in fields:
+        if "(&raw mut (*this).%s).write" % name in text:
+            raise SystemExit("patch_vortex_output: unexpected zero-write for %s" % name)
+
+    def assign(m):
+        field, rhs = m.group(1), m.group(2).strip()
+        bit = bits[field]
+        return ("(*this).VortexFlags = ((*this).VortexFlags & !%d_i32) | "
+                "((((%s) as i32) & 1) << %d);" % (1 << bit, rhs, bit))
+
+    text, n = re.subn(r"\(\*this\)\.(%s)\s*=\s*([^;]+);" % "|".join(n for n, _ in fields), assign, text)
+    if n != 14:
+        raise SystemExit("patch_vortex_output: vortex bitfield assignments %d != 14" % n)
+    for name, bit in fields:
+        text = re.sub(r"\(\*this\)\.%s\b" % name,
+                      lambda m, b=bit: "((((*this).VortexFlags << %d) >> 31))" % (31 - b), text)
+    if re.search(r"\.(%s)\b" % "|".join(n for n, _ in fields), text):
+        raise SystemExit("patch_vortex_output: a widened vortex bitfield survived")
+    return text
+
 
 def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
@@ -104,6 +133,7 @@ def main():
     if n != 1:
         raise SystemExit("patch_vortex_output: oldpage cast %d, want 1" % n)
 
+    text = pack_vortex_flags(text)
     dst.write_text(text)
     return 0
 

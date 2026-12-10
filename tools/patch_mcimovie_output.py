@@ -8,6 +8,10 @@
   * reroutes the stub's two snprintf("%d") sites to cnc_sprintf and
     free_unsafe to cnc_free;
   * makes SizeDestination/AttachWindow public for the harness.
+  * Win32 width pin: LONG is 32-bit, so the restored POINT/RECT fields
+    are i32 (prepare pins mWidth/mHeight/GetWidth/GetHeight in the
+    header). SizeDestination's RECT-as-POINT cast + offset(1) then
+    lands on right/bottom exactly as in Win32 (POINT is 8 bytes).
 
 Usage: patch_mcimovie_output.py IN.rs OUT.rs
 """
@@ -53,12 +57,19 @@ def main():
         "use std::ffi::{c_char, c_void};\n",
         "use std::ffi::{c_char, c_void};\n"
         "#[repr(C)]\n#[derive(Copy, Clone, Default)]\n"
-        "pub struct tagPOINT {\n    pub x: i64,\n    pub y: i64,\n}\n"
+        "pub struct tagPOINT {\n    pub x: i32,\n    pub y: i32,\n}\n"
         "pub type POINT = tagPOINT;\n"
         "#[repr(C)]\n#[derive(Copy, Clone, Default)]\n"
-        "pub struct tagRECT {\n    pub left: i64,\n    pub top: i64,\n    pub right: i64,\n    pub bottom: i64,\n}\n"
+        "pub struct tagRECT {\n    pub left: i32,\n    pub top: i32,\n    pub right: i32,\n    pub bottom: i32,\n}\n"
         "pub type RECT = tagRECT;\n",
         1, "POINT/RECT definitions")
+
+    # Stub recorder ints land in the pinned i32 RECT/POINT fields.
+    for field in ("WhereLeft", "WhereTop", "WhereRight", "WhereBottom",
+                  "ClientLeft", "ClientTop", "ClientRight", "ClientBottom",
+                  "ScreenOffX", "ScreenOffY"):
+        text = replace_n(text, ".%s as i64" % field, ".%s as i32" % field, 1,
+                         "%s cast" % field)
 
     # snprintf("%d") sites -> cnc_sprintf (both stub sites).
     def _sprintf_repl(m):

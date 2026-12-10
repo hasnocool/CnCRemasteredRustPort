@@ -196,7 +196,7 @@ void MCI::CloseDevice(MCIDEVICEID id)
 bool MCI::GetDeviceDescription(const char* name, MCIDevice* caps)
 	{
 	MCIDEVICEID id;
-	unsigned long result;
+	uint32_t result;
 
 	// Copy the name
 	strncpy(caps->name, name, 63);
@@ -253,8 +253,8 @@ bool MCI::GetDeviceDescription(const char* name, MCIDevice* caps)
 *
 ****************************************************************************/
 
-bool MCI::GetCapability(MCIDEVICEID id, unsigned long capItem,
-		unsigned long* result)
+bool MCI::GetCapability(MCIDEVICEID id, uint32_t capItem,
+		uint32_t* result)
 	{
 	MCIERROR rc;
 	MCI_GETDEVCAPS_PARMS devCaps;
@@ -284,9 +284,9 @@ bool MCI::GetCapability(MCIDEVICEID id, unsigned long capItem,
 *
 ****************************************************************************/
 
-const char* MCI::GetDeviceTypeName(unsigned long type)
+const char* MCI::GetDeviceTypeName(uint32_t type)
 	{
-	static struct _DeviceType {unsigned long typeID; const char* typeName;}
+	static struct _DeviceType {uint32_t typeID; const char* typeName;}
 		_deviceTypeNames[] =
 		{
 			{MCI_DEVTYPE_ANIMATION, "Animation"},

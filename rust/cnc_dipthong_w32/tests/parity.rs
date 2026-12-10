@@ -1,6 +1,12 @@
 use cnc_dipthong_w32::*;
 use std::ffi::{c_char, CStr};
 
+fn lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::LazyLock<std::sync::Mutex<()>> =
+        std::sync::LazyLock::new(|| std::sync::Mutex::new(()));
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 fn bytes_to_cstr(buf: &[u8]) -> String {
     let end = buf.iter().position(|b| *b == 0).unwrap_or(buf.len());
     String::from_utf8_lossy(&buf[..end]).into_owned()
@@ -12,6 +18,7 @@ fn raw_bytes(buf: &[u8]) -> Vec<u8> {
 
 #[test]
 fn dip_the_and_hello_match_shipped_tables() {
+    let _g = lock();
     let mut dest = [0u8; 32];
     let n = dip_text(c"the".as_ptr(), dest.as_mut_ptr() as *mut c_char);
     assert_eq!(n, 2);
@@ -25,6 +32,7 @@ fn dip_the_and_hello_match_shipped_tables() {
 
 #[test]
 fn undip_roundtrips_dipped_text() {
+    let _g = lock();
     let mut dipped = [0u8; 32];
     dip_text(c"hello".as_ptr(), dipped.as_mut_ptr() as *mut c_char);
     let mut out = [0u8; 32];
@@ -57,6 +65,7 @@ fn undip_roundtrips_dipped_text() {
 
 #[test]
 fn dip_high_bytes_emit_extend_prefix() {
+    let _g = lock();
     // Byte 200 > 127: emits (char)KA_EXTEND = 0x1B, then 200-127 = 73.
     let src = [200u8, 0, 0];
     let mut dest = [0u8; 8];
@@ -70,6 +79,7 @@ fn dip_high_bytes_emit_extend_prefix() {
 
 #[test]
 fn dip_empty_string_returns_zero() {
+    let _g = lock();
     let src = [0u8, 0];
     let mut dest = [0xEEu8; 4];
     assert_eq!(
@@ -84,6 +94,7 @@ fn dip_empty_string_returns_zero() {
 
 #[test]
 fn fixup_text_dead_extend_branch_and_null_guards() {
+    let _g = lock();
     // KA_EXTEND is 0x101B; a signed char promotes to at most 127, so the
     // extend branch is dead shipped code: 0x1B passes through unchanged.
     let src = [0x1Bu8, 65, 0];
@@ -119,6 +130,7 @@ fn string_block() -> Vec<u8> {
 
 #[test]
 fn extract_string_from_block_and_internet_table() {
+    let _g = lock();
     let block = string_block();
     let p = block.as_ptr() as *const std::ffi::c_void;
     let get = |i: i32| unsafe {

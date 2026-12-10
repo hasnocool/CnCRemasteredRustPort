@@ -109,3 +109,37 @@ fn sequential_scenario() {
         assert_eq!((*ev9.raw()).Data.Value, 4567);
     }
 }
+
+#[test]
+fn read_ini_value_feeds_operator_members() {
+    let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    unsafe {
+        record_reset();
+        cnc_taction_set_new_ini_format(2);
+        // PLAY_MUSIC: Read_INI writes Data.Value; operator() must
+        // read it back through Data.Theme (one union storage).
+        let mut ev = TAction::new(TACTION_NONE);
+        let text = CString::new("EVT,20,0,0,4").unwrap();
+        let mut buf = text.into_bytes_with_nul();
+        cnc_taction_strtok_prime(buf.as_mut_ptr() as *mut c_char);
+        ev.read_ini();
+        assert_eq!((*ev.raw()).Action, TACTION_PLAY_MUSIC);
+        assert_eq!((*ev.raw()).Data.Value, 4);
+        assert_eq!((*ev.raw()).Data.Theme, 4);
+        assert!(ev.call(HOUSE_GOOD, std::ptr::null_mut(), -1, 0));
+        assert_eq!((*record_get()).QueueSongCalls, 1);
+        assert_eq!((*record_get()).LastSong, 4);
+        // PLAY_SOUND (19): same flow through Data.Sound.
+        record_reset();
+        let mut ev2 = TAction::new(TACTION_NONE);
+        let text2 = CString::new("EVT,19,0,0,9").unwrap();
+        let mut buf2 = text2.into_bytes_with_nul();
+        cnc_taction_strtok_prime(buf2.as_mut_ptr() as *mut c_char);
+        ev2.read_ini();
+        assert_eq!((*ev2.raw()).Action as i32, 19);
+        assert_eq!((*ev2.raw()).Data.Sound, 9);
+        assert!(ev2.call(HOUSE_GOOD, std::ptr::null_mut(), -1, 0));
+        assert_eq!((*record_get()).SoundCalls, 1);
+        assert_eq!((*record_get()).LastSound, 9);
+    }
+}

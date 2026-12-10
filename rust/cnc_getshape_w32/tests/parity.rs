@@ -60,7 +60,7 @@ fn extract_shape_count_and_offsets() {
     unsafe {
         let count_ptr = base as *mut u16;
         *count_ptr = 3;
-        let off_ptr = base.add(offset_of!(ShapeBlock_Type, Offsets)) as *mut i64;
+        let off_ptr = base.add(offset_of!(ShapeBlock_Type, Offsets)) as *mut i32;
         *off_ptr = 0;
         *off_ptr.add(1) = 16;
         *off_ptr.add(2) = 32;

@@ -32,7 +32,7 @@ pub struct tagMCI_INFO_PARMS {
 #[derive(Copy, Clone, Default)]
 pub struct tagMCI_GETDEVCAPS_PARMS {
     pub dwCallback: u64,
-    pub dwReturn: u64,
+    pub dwReturn: u32,
     pub dwItem: u64,
 }
 #[repr(C)]
@@ -207,9 +207,9 @@ pub unsafe fn mciSendCommand(
                 let mut p: *mut tagMCI_GETDEVCAPS_PARMS =
                     ((dwParam as *mut c_void) as *mut tagMCI_GETDEVCAPS_PARMS);
                 if (!(p).is_null()) && (((*p).dwItem) < (16_u64)) {
-                    (*p).dwReturn = ((*record_0_get_mut())
+                    (*p).dwReturn = (((*record_0_get_mut())
                         .CapsValues[((*p).dwItem) as usize]
-                        as u64);
+                        as u64) as u32);
                 }
                 return ((*record_0_get_mut()).CapsResult
                     as u64);
@@ -284,7 +284,7 @@ pub unsafe fn CNC_MCI_DeviceName_Set(mut index1based: i32, mut name: *const c_ch
 pub struct _MCIDevice {
     pub name: [c_char; 64],
     pub description: [c_char; 64],
-    pub type_: u64,
+    pub type_: u32,
     pub canEject: bool,
     pub canPlay: bool,
     pub canRecord: bool,
@@ -300,7 +300,7 @@ impl Default for _MCIDevice {
             _MCIDevice {
                 name: [(0 as c_char); 64],
                 description: [(0 as c_char); 64],
-                type_: 0_u64,
+                type_: 0_u32,
                 canEject: false,
                 canPlay: false,
                 canRecord: false,
@@ -452,7 +452,7 @@ pub unsafe fn GetDeviceDescription(
         mut caps: *mut _MCIDevice,
     ) -> bool {
         let mut id: u32 = 0_u32;
-        let mut result: u64 = 0_u64;
+        let mut result: u32 = 0_u32;
         (unsafe { cnc_strncpy((*caps).name.as_mut_ptr(), name, 63_usize) });
         if (({
             id = (unsafe { MCI::OpenDevice(this, name) });
@@ -462,31 +462,31 @@ pub unsafe fn GetDeviceDescription(
             return false;
         }
         (unsafe { MCI::GetProductName(this, id, (*caps).description.as_mut_ptr()) });
-        if (unsafe { MCI::GetCapability(this, id, 1_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 1_u32, (&mut result as *mut u32)) }) {
             (*caps).type_ = result;
         }
-        if (unsafe { MCI::GetCapability(this, id, 2_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 2_u32, (&mut result as *mut u32)) }) {
             (*caps).canEject = (if ((result) != 0) { true } else { false });
         }
-        if (unsafe { MCI::GetCapability(this, id, 3_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 3_u32, (&mut result as *mut u32)) }) {
             (*caps).canPlay = (if ((result) != 0) { true } else { false });
         }
-        if (unsafe { MCI::GetCapability(this, id, 4_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 4_u32, (&mut result as *mut u32)) }) {
             (*caps).canRecord = (if ((result) != 0) { true } else { false });
         }
-        if (unsafe { MCI::GetCapability(this, id, 5_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 5_u32, (&mut result as *mut u32)) }) {
             (*caps).canSave = (if ((result) != 0) { true } else { false });
         }
-        if (unsafe { MCI::GetCapability(this, id, 6_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 6_u32, (&mut result as *mut u32)) }) {
             (*caps).usesDevElem = (if ((result) != 0) { true } else { false });
         }
-        if (unsafe { MCI::GetCapability(this, id, 7_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 7_u32, (&mut result as *mut u32)) }) {
             (*caps).hasAudio = (if ((result) != 0) { true } else { false });
         }
-        if (unsafe { MCI::GetCapability(this, id, 8_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 8_u32, (&mut result as *mut u32)) }) {
             (*caps).hasVideo = (if ((result) != 0) { true } else { false });
         }
-        if (unsafe { MCI::GetCapability(this, id, 9_u64, (&mut result as *mut u64)) }) {
+        if (unsafe { MCI::GetCapability(this, id, 9_u32, (&mut result as *mut u32)) }) {
             (*caps).reqElemFile = (if ((result) != 0) { true } else { false });
         }
         (unsafe { MCI::CloseDevice(this, id) });
@@ -495,8 +495,8 @@ pub unsafe fn GetDeviceDescription(
 pub unsafe fn GetCapability(
         this: *mut Self,
         mut id: u32,
-        mut capItem: u64,
-        mut result: *mut u64,
+        mut capItem: u32,
+        mut result: *mut u32,
     ) -> bool {
         let mut rc: u64 = 0_u64;
         let mut devCaps: tagMCI_GETDEVCAPS_PARMS = <tagMCI_GETDEVCAPS_PARMS>::default();
@@ -509,7 +509,7 @@ pub unsafe fn GetCapability(
             }
             __tmp_4
         };
-        devCaps.dwItem = capItem;
+        devCaps.dwItem = (capItem as u64);
         rc = (unsafe {
             mciSendCommand(
                 id,
@@ -524,12 +524,12 @@ pub unsafe fn GetCapability(
         (*result) = devCaps.dwReturn;
         return true;
     }
-pub unsafe fn GetDeviceTypeName(this: *mut Self, mut type_: u64) -> *const c_char {
+pub unsafe fn GetDeviceTypeName(this: *mut Self, mut type_: u32) -> *const c_char {
         let mut i: i32 = 0;
         'loop_: while (((*_deviceTypeNames_12_get_mut())
             [(i) as usize]
             .typeID)
-            != (0_u64))
+            != (0_u32))
         {
             if (((*_deviceTypeNames_12_get_mut())
                 [(i) as usize]
@@ -588,7 +588,7 @@ pub unsafe fn EnumerateDevices(
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct _DeviceType_11 {
-    pub typeID: u64,
+    pub typeID: u32,
     pub typeName: *const c_char,
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
@@ -606,51 +606,51 @@ unsafe fn __static_init__deviceTypeNames_12() -> _deviceTypeNames_12_SyncCell<[_
     _deviceTypeNames_12_SyncCell(unsafe { 
         [
             _DeviceType_11 {
-                typeID: 1_u64,
+                typeID: 1_u32,
                 typeName: c"Animation".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 2_u64,
+                typeID: 2_u32,
                 typeName: c"CD Audio".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 3_u64,
+                typeID: 3_u32,
                 typeName: c"DAT".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 4_u64,
+                typeID: 4_u32,
                 typeName: c"Digital Video".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 5_u64,
+                typeID: 5_u32,
                 typeName: c"Other".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 6_u64,
+                typeID: 6_u32,
                 typeName: c"Overlay".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 7_u64,
+                typeID: 7_u32,
                 typeName: c"Scanner".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 8_u64,
+                typeID: 8_u32,
                 typeName: c"MIDI Sequencer".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 9_u64,
+                typeID: 9_u32,
                 typeName: c"VCR".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 10_u64,
+                typeID: 10_u32,
                 typeName: c"VideoDisc".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 11_u64,
+                typeID: 11_u32,
                 typeName: c"Wave Audio".as_ptr(),
             },
             _DeviceType_11 {
-                typeID: 0_u64,
+                typeID: 0_u32,
                 typeName: std::ptr::null(),
             },
         ]

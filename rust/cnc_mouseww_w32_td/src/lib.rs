@@ -108,7 +108,7 @@ pub fn get_mouse_x() -> i32 {
 pub fn get_mouse_y() -> i32 {
     unsafe { generated::Get_Mouse_Y() }
 }
-pub fn process_mouse_callback(event_id: u32, res1: u32, user: u64, res2: u64, res3: u64) {
+pub fn process_mouse_callback(event_id: u32, res1: u32, user: u32, res2: u32, res3: u32) {
     unsafe {
         generated::Process_Mouse(event_id, res1, user, res2, res3);
     }
@@ -184,6 +184,9 @@ pub extern "C" fn cnc_mouseww_w32_td_new(
 }
 #[no_mangle]
 pub extern "C" fn cnc_mouseww_w32_td_destroy(this: *mut WWMouseClass) {
+    if this.is_null() {
+        return;
+    }
     destroy_mouse(this);
 }
 #[no_mangle]
@@ -242,9 +245,9 @@ pub extern "C" fn cnc_mouseww_w32_td_get_mouse_y() -> i32 {
 pub extern "C" fn cnc_mouseww_w32_td_process_callback(
     event_id: u32,
     res1: u32,
-    user: u64,
-    res2: u64,
-    res3: u64,
+    user: u32,
+    res2: u32,
+    res3: u32,
 ) {
     process_mouse_callback(event_id, res1, user, res2, res3);
 }

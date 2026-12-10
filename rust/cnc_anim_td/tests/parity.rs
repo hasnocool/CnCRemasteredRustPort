@@ -137,9 +137,18 @@ fn ai_end_deletes() {
             AnimClass::AI(&mut *a);
         }
         assert_eq!((*a).IsActive, 0);
-        assert_eq!((*a).IsToDelete, 0);
+        assert_eq!((*a).AnimFlags & 1, 0);
         assert_eq!((*a).Stage.Stage, 3);
     }
+}
+
+#[test]
+fn bitfield_word_layout() {
+    // ANIM.H: four `unsigned :1` share one word before VisibleFlags.
+    assert_eq!(
+        std::mem::offset_of!(AnimClass, VisibleFlags),
+        std::mem::offset_of!(AnimClass, AnimFlags) + 4
+    );
 }
 
 #[test]

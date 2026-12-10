@@ -96,17 +96,29 @@ pub extern "C" fn cnc_buffer_w32_new_default() -> *mut BufferClass {
 }
 #[no_mangle]
 pub extern "C" fn cnc_buffer_w32_destroy(this: *mut BufferClass) {
+    if this.is_null() {
+        return;
+    }
     buffer_destroy(this);
 }
 #[no_mangle]
 pub extern "C" fn cnc_buffer_w32_ptr(this: *mut BufferClass) -> *mut c_void {
+    if this.is_null() {
+        return std::ptr::null_mut();
+    }
     buffer_ptr(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_buffer_w32_size(this: *mut BufferClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     buffer_size(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_buffer_w32_allocated(this: *mut BufferClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     buffer_allocated(this)
 }

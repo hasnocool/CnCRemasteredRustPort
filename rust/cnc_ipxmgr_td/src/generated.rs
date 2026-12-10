@@ -917,9 +917,7 @@ impl Default for IPXManagerClass_RealModeDataType {
 #[repr(C)]
 #[derive(Clone)]
 pub struct IPXManagerClass {
-    IPXStatus: u32,
-    Listening: u32,
-    RealMemAllocd: u32,
+    IPXFlags: u32,
     Glb_MaxPacketLen: i32,
     Glb_NumPackets: i32,
     Pvt_MaxPacketLen: i32,
@@ -966,9 +964,7 @@ pub unsafe fn construct(
         mut socket: u16,
         mut product_id: u16,
     ) {
-        (&raw mut (*this).IPXStatus).write(0_u32);
-        (&raw mut (*this).Listening).write(0_u32);
-        (&raw mut (*this).RealMemAllocd).write(0_u32);
+        (&raw mut (*this).IPXFlags).write(0_u32);
         (&raw mut (*this).Glb_MaxPacketLen).write(0_i32);
         (&raw mut (*this).Glb_NumPackets).write(0_i32);
         (&raw mut (*this).Pvt_MaxPacketLen).write(0_i32);
@@ -1006,12 +1002,12 @@ pub unsafe fn construct(
         (&raw mut (*this).BadConnection).write(0_i32);
         let mut i: i32 = 0_i32;
         if ((unsafe { IPX_SPX_Installed_1() }) == (0)) {
-            (*this).IPXStatus = 0_u32;
+            (*this).IPXFlags = ((*this).IPXFlags & !1_u32) | ((((0_u32) as u32) & 1) << 0);
         } else {
-            (*this).IPXStatus = 1_u32;
+            (*this).IPXFlags = ((*this).IPXFlags & !1_u32) | ((((1_u32) as u32) & 1) << 0);
         }
-        (*this).Listening = 0_u32;
-        (*this).RealMemAllocd = 0_u32;
+        (*this).IPXFlags = ((*this).IPXFlags & !2_u32) | ((((0_u32) as u32) & 1) << 1);
+        (*this).IPXFlags = ((*this).IPXFlags & !4_u32) | ((((0_u32) as u32) & 1) << 2);
         (*this).Glb_MaxPacketLen = glb_maxlen;
         (*this).Glb_NumPackets = glb_num_packets;
         (*this).Pvt_MaxPacketLen = pvt_maxlen;
@@ -1019,7 +1015,7 @@ pub unsafe fn construct(
         (*this).ProductID = product_id;
         (*this).Socket = (((((socket as u64) & (255_u64)) << (8))
             | (((socket as u64) & (65280_u64)) >> (8))) as u16);
-        if ((*this).IPXStatus != 0) {
+        if ((((*this).IPXFlags >> 0) & 1) != 0) {
             (*this).ConnectionNum = (unsafe { IPX_Get_Connection_Number_3() });
         } else {
             (*this).ConnectionNum = 0;
@@ -1049,9 +1045,9 @@ pub unsafe fn construct(
     /// free the stub objects (their dtors only free the stub Queue).
     pub unsafe fn destroy(this: *mut Self) {
         let mut i: i32 = 0;
-        if ((*this).Listening) != 0 {
+        if ((((*this).IPXFlags >> 1) & 1)) != 0 {
             IPXConnClass::Stop_Listening();
-            (*this).Listening = 0;
+            (*this).IPXFlags = ((*this).IPXFlags & !2_u32) | ((((0) as u32) & 1) << 1);
         }
         if !((*this).GlobalChannel).is_null() {
             let p: *mut IPXGlobalConnClass = (*this).GlobalChannel;
@@ -1068,27 +1064,27 @@ pub unsafe fn construct(
             i += 1;
         }
         (*this).NumConnections = 0;
-        if ((*this).RealMemAllocd) != 0 {
+        if ((((*this).IPXFlags >> 2) & 1)) != 0 {
             Self::Free_RealMode_Mem(this);
-            (*this).RealMemAllocd = 0;
+            (*this).IPXFlags = ((*this).IPXFlags & !4_u32) | ((((0) as u32) & 1) << 2);
         }
     }
 pub unsafe fn Init(this: *mut Self) -> i32 {
         let mut i: i32 = 0_i32;
         if !((*(unsafe { cnc_ipxmgr_td_game_to_play_obj_34() })) == (4)) {
-            if !((*this).IPXStatus != 0) {
+            if !((((*this).IPXFlags >> 0) & 1) != 0) {
                 return ((false) as i32);
             }
-            if ((*this).Listening != 0) {
+            if ((((*this).IPXFlags >> 1) & 1) != 0) {
                 (unsafe { IPXConnClass::Stop_Listening() });
-                (*this).Listening = 0_u32;
+                (*this).IPXFlags = ((*this).IPXFlags & !2_u32) | ((((0_u32) as u32) & 1) << 1);
             }
-            if ((*this).RealMemAllocd != 0) {
+            if ((((*this).IPXFlags >> 2) & 1) != 0) {
                 (unsafe { IPXManagerClass::Free_RealMode_Mem(this) });
-                (*this).RealMemAllocd = 0_u32;
+                (*this).IPXFlags = ((*this).IPXFlags & !4_u32) | ((((0_u32) as u32) & 1) << 2);
             }
         } else {
-            (*this).IPXStatus = 1_u32;
+            (*this).IPXFlags = ((*this).IPXFlags & !1_u32) | ((((1_u32) as u32) & 1) << 0);
         }
         if !((*this).GlobalChannel).is_null() {
             {
@@ -1119,7 +1115,7 @@ pub unsafe fn Init(this: *mut Self) -> i32 {
             if !((unsafe { IPXManagerClass::Alloc_RealMode_Mem(this) }) != 0) {
                 return ((false) as i32);
             }
-            (*this).RealMemAllocd = 1_u32;
+            (*this).IPXFlags = ((*this).IPXFlags & !4_u32) | ((((1_u32) as u32) & 1) << 2);
         }
         (*this).GlobalChannel = {
             let mut __p: *mut IPXGlobalConnClass =
@@ -1178,11 +1174,11 @@ pub unsafe fn Init(this: *mut Self) -> i32 {
                 return ((false) as i32);
             }
         }
-        (*this).Listening = 1_u32;
+        (*this).IPXFlags = ((*this).IPXFlags & !2_u32) | ((((1_u32) as u32) & 1) << 1);
         return ((true) as i32);
     }
 pub unsafe fn Is_IPX(this: *mut Self) -> i32 {
-        return (((*this).IPXStatus) as i32);
+        return (((((*this).IPXFlags >> 0) & 1)) as i32);
     }
 pub unsafe fn Set_Timing(
         this: *mut Self,
@@ -1239,7 +1235,7 @@ pub unsafe fn Create_Connection(
         mut name: *mut c_char,
         mut address: *mut IPXAddressClass,
     ) -> bool {
-        if !((*this).IPXStatus != 0) {
+        if !((((*this).IPXFlags >> 0) & 1) != 0) {
             return (false);
         }
         if (((*this).NumConnections) == (6)) {
@@ -1293,7 +1289,7 @@ pub unsafe fn Create_Connection(
 pub unsafe fn Delete_Connection(this: *mut Self, mut id: i32) -> bool {
         let mut i: i32 = 0_i32;
         let mut j: i32 = 0_i32;
-        if !((*this).IPXStatus != 0) {
+        if !((((*this).IPXFlags >> 0) & 1) != 0) {
             return (false);
         }
         if (((*this).NumConnections) == (0)) {
@@ -1388,7 +1384,7 @@ pub unsafe fn Send_Global_Message(
         mut address: *mut IPXAddressClass,
     ) -> i32 {
         let mut rc: i32 = 0_i32;
-        if (!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)) {
+        if (!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)) {
             return ((false) as i32);
         }
         rc = (unsafe {
@@ -1412,7 +1408,7 @@ pub unsafe fn Get_Global_Message(
         mut address: *mut IPXAddressClass,
         mut product_id: *mut u16,
     ) -> i32 {
-        if (!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)) {
+        if (!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)) {
             return ((false) as i32);
         }
         return (unsafe {
@@ -1434,7 +1430,7 @@ pub unsafe fn Send_Private_Message(
     ) -> i32 {
         let mut i: i32 = 0_i32;
         let mut connect_idx: i32 = 0_i32;
-        if ((!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)))
+        if ((!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)))
             || (((*this).NumConnections) == (0))
         {
             return ((false) as i32);
@@ -1512,7 +1508,7 @@ pub unsafe fn Get_Private_Message(
         let mut i: i32 = 0_i32;
         let mut rc: i32 = 0_i32;
         let mut c_id: i32 = 0_i32;
-        if ((!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)))
+        if ((!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)))
             || (((*this).NumConnections) == (0))
         {
             return ((false) as i32);
@@ -1720,13 +1716,13 @@ pub unsafe fn Get_Bad_Connection(this: *mut Self) -> i32 {
         return ((*this).BadConnection);
     }
 pub unsafe fn Global_Num_Send(this: *mut Self) -> i32 {
-        if (!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)) {
+        if (!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)) {
             return (0);
         }
         return (unsafe { CommBufferClass::Num_Send(&raw mut (*(*(*this).GlobalChannel).Queue)) });
     }
 pub unsafe fn Global_Num_Receive(this: *mut Self) -> i32 {
-        if (!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)) {
+        if (!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)) {
             return (0);
         }
         return (unsafe {
@@ -1736,7 +1732,7 @@ pub unsafe fn Global_Num_Receive(this: *mut Self) -> i32 {
 pub unsafe fn Private_Num_Send(this: *mut Self, mut id: i32) -> i32 {
         let mut i: i32 = 0_i32;
         let mut maxnum: i32 = 0_i32;
-        if ((!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)))
+        if ((!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)))
             || (((*this).NumConnections) == (0))
         {
             return ((false) as i32);
@@ -1777,7 +1773,7 @@ pub unsafe fn Private_Num_Send(this: *mut Self, mut id: i32) -> i32 {
 pub unsafe fn Private_Num_Receive(this: *mut Self, mut id: i32) -> i32 {
         let mut i: i32 = 0_i32;
         let mut maxnum: i32 = 0_i32;
-        if ((!((*this).IPXStatus != 0)) || (!((*this).Listening != 0)))
+        if ((!((((*this).IPXFlags >> 0) & 1) != 0)) || (!((((*this).IPXFlags >> 1) & 1) != 0)))
             || (((*this).NumConnections) == (0))
         {
             return (0);
@@ -2049,3 +2045,5 @@ unsafe fn Free_RealMode_Mem(this: *mut Self) -> i32 {
 }
 
 pub unsafe fn __cpp2rust_init_globals() {}
+
+const _: () = assert!(std::mem::offset_of!(IPXManagerClass, Glb_MaxPacketLen) == 4);

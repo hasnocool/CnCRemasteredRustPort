@@ -17,6 +17,7 @@
 #define _MCIMOVIE_H_
 
 #include "mcimoviestub.h"
+#include <stdint.h>
 
 #ifdef MCIMPEG
 
@@ -31,10 +32,10 @@ class MCIMovie
 		bool Pause(void);
 		bool Close(void);
 
-		LONG GetWidth(void)
+		int32_t GetWidth(void)
 			{return ((mDeviceID) ? mWidth : 0);}
 
-		LONG GetHeight(void)
+		int32_t GetHeight(void)
 			{return ((mDeviceID) ? mHeight : 0);}
 
 	protected:
@@ -46,7 +47,7 @@ class MCIMovie
 		MCI_PLAY_PARMS mPlayParm;
 
 		// Video stream dimension
-		LONG mWidth, mHeight;
+		int32_t mWidth, mHeight;
 
 	private:
 		bool SizeDestination(void);

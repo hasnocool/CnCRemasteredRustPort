@@ -9,6 +9,12 @@
     TACTION_DESTROY_TRIGGER is mis-translated (truncated field,
     unbalanced parens); rewritten as a direct wrapped-pointer
     compare, matching CCPtr::operator==.
+  * The `Data` union (REDALERT/TACTION.H:106-116) keeps its
+    shipped overlay: cpp2rust emits a true union once the stub
+    declares one. Its `Default` restores the shipped ctor bits
+    (`Data.Theme = THEME_NONE; Data.Value = -1;` -- one storage,
+    all bits set), which the zeroed union default would lose.
+    `Value` is the Win32 `long`, pinned to i32 in the stub.
 
 Usage: patch_taction_output.py IN.rs OUT.rs
 """
@@ -24,6 +30,26 @@ def replace_n(text, old, new, expected, what):
                          % (what, count, expected))
     return text.replace(old, new)
 
+def fix_data_union(text):
+    m = re.search(r"pub struct TActionClass \{[^}]*pub Data: (\w+),", text, re.S)
+    if not m:
+        raise SystemExit("patch_taction_output: TActionClass Data field missing")
+    name = m.group(1)
+    um = re.search(r"pub union %s \{([^}]*)\}" % name, text, re.S)
+    if not um or "pub Value: i32," not in um.group(1):
+        raise SystemExit("patch_taction_output: Data union %s missing or Value not i32" % name)
+    old = ("impl Default for %s {\n"
+           "    fn default() -> Self {\n"
+           "        unsafe { std::mem::zeroed() }\n"
+           "    }\n"
+           "}") % name
+    new = ("impl Default for %s {\n"
+           "    fn default() -> Self {\n"
+           "        unsafe { %s { Value: -1 } }\n"
+           "    }\n"
+           "}") % (name, name)
+    return replace_n(text, old, new, 1, "Data union Default impl")
+
 
 def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
@@ -31,6 +57,7 @@ def main():
 
     if "strtok_56(" not in text:
         raise SystemExit("patch_taction_output: strtok_56 call sites missing")
+    text = fix_data_union(text)
 
     text = replace_n(text,
         """            cnc_snprintf(

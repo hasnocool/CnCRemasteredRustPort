@@ -13,6 +13,7 @@
 
 #include <windows.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -94,7 +95,7 @@ typedef struct tagMCI_INFO_PARMS {
 
 typedef struct tagMCI_GETDEVCAPS_PARMS {
 	DWORD dwCallback;
-	DWORD dwReturn;
+	uint32_t dwReturn;
 	DWORD dwItem;
 } MCI_GETDEVCAPS_PARMS;
 

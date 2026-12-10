@@ -173,14 +173,23 @@ pub extern "C" fn cnc_keyboard_w32_td_new() -> *mut WWKeyboardClass {
 }
 #[no_mangle]
 pub extern "C" fn cnc_keyboard_w32_td_check(this: *mut WWKeyboardClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     kbd_check(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_keyboard_w32_td_get(this: *mut WWKeyboardClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     kbd_get(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_keyboard_w32_td_put(this: *mut WWKeyboardClass, key: i32) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     kbd_put(this, key)
 }
 #[no_mangle]
@@ -190,10 +199,16 @@ pub extern "C" fn cnc_keyboard_w32_td_put_key_message(
     release: i32,
     dbl: i32,
 ) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     kbd_put_key_message(this, vk, release, dbl)
 }
 #[no_mangle]
 pub extern "C" fn cnc_keyboard_w32_td_clear(this: *mut WWKeyboardClass) {
+    if this.is_null() {
+        return;
+    }
     kbd_clear(this);
 }
 #[no_mangle]
@@ -214,6 +229,24 @@ pub extern "C" fn cnc_keyboard_w32_td_split(
     rls: *mut i32,
     dbl: *mut i32,
 ) {
+    if key.is_null() {
+        return;
+    }
+    if shift.is_null() {
+        return;
+    }
+    if ctrl.is_null() {
+        return;
+    }
+    if alt.is_null() {
+        return;
+    }
+    if rls.is_null() {
+        return;
+    }
+    if dbl.is_null() {
+        return;
+    }
     kbd_split(this, key, shift, ctrl, alt, rls, dbl);
 }
 #[no_mangle]
@@ -232,14 +265,23 @@ pub extern "C" fn cnc_keyboard_w32_td_message_handler(
 }
 #[no_mangle]
 pub extern "C" fn cnc_keyboard_w32_td_mouse_qx(this: *mut WWKeyboardClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     mouse_qx(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_keyboard_w32_td_mouse_qy(this: *mut WWKeyboardClass) -> i32 {
+    if this.is_null() {
+        return 0;
+    }
     mouse_qy(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_keyboard_w32_td_vk_remap(this: *mut WWKeyboardClass, index: usize) -> u8 {
+    if this.is_null() {
+        return 0;
+    }
     vk_remap(this, index)
 }
 #[no_mangle]

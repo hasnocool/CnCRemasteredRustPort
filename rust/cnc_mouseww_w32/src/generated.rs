@@ -409,8 +409,8 @@ pub unsafe fn LeaveCriticalSection(mut cs: *mut CRITICAL_SECTION) {
 }
 pub unsafe fn GetCursorPos(mut pt: *mut tagPOINT) -> i32 {
     (*CursorPosCalls_3_get_mut()).postfix_inc();
-    (*pt).x = (*StubCursorX_1_get_mut());
-    (*pt).y = (*StubCursorY_2_get_mut());
+    (*pt).x = ((*StubCursorX_1_get_mut()) as i32);
+    (*pt).y = ((*StubCursorY_2_get_mut()) as i32);
     return (1);
 }
 pub unsafe fn timeBeginPeriod(mut uPeriod: u32) -> u32 {
@@ -425,8 +425,8 @@ pub unsafe fn timeSetEvent(
     mut uDelay: u32,
     mut uResolution: u32,
     mut lpFunction: Option<
-unsafe fn(u32, u32, u64, u64, u64)>,
-    mut dwUser: u64,
+unsafe fn(u32, u32, u32, u32, u32)>,
+    mut dwUser: u32,
     mut fuEvent: u32,
 ) -> u32 {
     return ((42) as u32);
@@ -764,9 +764,9 @@ pub unsafe fn Unblock_Mouse(mut buffer: *mut GraphicBufferClass) {
 pub unsafe fn Process_Mouse(
     mut event_id: u32,
     mut res1: u32,
-    mut user: u64,
-    mut res2: u64,
-    mut res3: u64,
+    mut user: u32,
+    mut res2: u32,
+    mut res3: u32,
 ) {
     if (!(*_Mouse_29_get_mut()).is_null())
         && (!((*in_mouse_callback_33_get_mut()) != 0))
@@ -926,8 +926,8 @@ pub unsafe fn __cpp2rust_init_globals() {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagPOINT {
-    pub x: i64,
-    pub y: i64,
+    pub x: i32,
+    pub y: i32,
 }
 
 impl WWMouseClass {

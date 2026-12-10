@@ -205,6 +205,48 @@ def replace_once(text, old, new, what):
         fail(f"block not unique ({text.count(old)}): {what}")
     return text.replace(old, new, 1)
 
+def pack_anim_flags(text):
+    # ANIM.H:144,150,155,162: four `unsigned :1` in one word, in
+    # declaration order, immediately before VisibleFlags.
+    fields = (("IsToDelete", 0), ("IsBrandNew", 1), ("IsAlternate", 2), ("IsInvisible", 3))
+    bits = dict(fields)
+    text = replace_once(text,
+        "    pub IsToDelete: u32,\n    pub IsBrandNew: u32,\n    pub IsAlternate: u32,\n    pub IsInvisible: u32,\n",
+        "    pub AnimFlags: u32,\n", "AnimClass bitfield word")
+    writes = "".join("        (&raw mut (*this).%s).write(0_u32);\n" % n for n, _ in fields)
+    if text.count(writes) != 2:
+        fail("AnimClass bitfield zero-writes %d != 2" % text.count(writes))
+    text = text.replace(writes, "        (&raw mut (*this).AnimFlags).write(0_u32);\n")
+
+    def rhs_reads(rhs, recv):
+        for name, bit in fields:
+            rhs = re.sub(r"(?<![\w])%s\.%s\b" % (re.escape(recv), name),
+                         lambda m, b=bit, r=recv: "((%s.AnimFlags >> %d) & 1)" % (r, b), rhs)
+        return rhs
+
+    def assign(m):
+        recv, field, rhs = m.group(1), m.group(2), m.group(3).strip()
+        bit = bits[field]
+        rhs = rhs_reads(rhs, recv)
+        return ("(%s).AnimFlags = ((%s).AnimFlags & !%d_u32) | "
+                "((((%s) as u32) & 1) << %d);" % (recv, recv, 1 << bit, rhs, bit))
+
+    total = 0
+    for recv_pat in (r"\(\*this\)", r"\bself"):
+        text, n = re.subn(r"(%s)\.(%s)\s*=\s*([^;]+);" % (recv_pat, "|".join(n for n, _ in fields)), assign, text)
+        total += n
+    if total != 11:
+        fail("AnimClass bitfield assignments %d != 11" % total)
+    for name, bit in fields:
+        text = re.sub(r"\(\*this\)\.%s\b" % name,
+                      lambda m, b=bit: "(((*this).AnimFlags >> %d) & 1)" % b, text)
+        text = re.sub(r"\bself\.%s\b" % name,
+                      lambda m, b=bit: "((self.AnimFlags >> %d) & 1)" % b, text)
+    for name, _ in fields:
+        if ".%s" % name in text:
+            fail("AnimClass bitfield access survived: %s" % name)
+    return text
+
 
 def main():
     if len(sys.argv) != 3:
@@ -441,6 +483,7 @@ def main():
     if n_priv < 5:
         fail(f"private method pub-ify count {n_priv}")
 
+    text = pack_anim_flags(text)
     if "Box::from_raw" in text:
         fail("a Box::from_raw survived the patch")
     if "pub unsafe fn destroy" not in text:

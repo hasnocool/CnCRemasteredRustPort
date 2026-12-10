@@ -2,17 +2,17 @@ use std::ffi::{c_char, c_void};
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagPOINT {
-    pub x: i64,
-    pub y: i64,
+    pub x: i32,
+    pub y: i32,
 }
 pub type POINT = tagPOINT;
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagRECT {
-    pub left: i64,
-    pub top: i64,
-    pub right: i64,
-    pub bottom: i64,
+    pub left: i32,
+    pub top: i32,
+    pub right: i32,
+    pub bottom: i32,
 }
 pub type RECT = tagRECT;
 #[repr(C)]
@@ -223,13 +223,13 @@ pub unsafe fn mciSendCommand(
                     let mut p: *mut tagMCI_DGV_RECT_PARMS =
                         ((dwParam as *mut c_void) as *mut tagMCI_DGV_RECT_PARMS);
                     (*p).rc.left = ((*record_0_get_mut())
-                        .WhereLeft as i64);
+                        .WhereLeft as i32);
                     (*p).rc.top = ((*record_0_get_mut())
-                        .WhereTop as i64);
+                        .WhereTop as i32);
                     (*p).rc.right = ((*record_0_get_mut())
-                        .WhereRight as i64);
+                        .WhereRight as i32);
                     (*p).rc.bottom = ((*record_0_get_mut())
-                        .WhereBottom as i64);
+                        .WhereBottom as i32);
                 }
                 return ((*record_0_get_mut()).WhereResult
                     as u64);
@@ -292,13 +292,13 @@ pub unsafe fn GetClientRect(mut hWnd: *mut c_void, mut lpRect: *mut tagRECT) -> 
         .postfix_inc();
     if !(lpRect).is_null() {
         (*lpRect).left =
-            ((*record_0_get_mut()).ClientLeft as i64);
+            ((*record_0_get_mut()).ClientLeft as i32);
         (*lpRect).top =
-            ((*record_0_get_mut()).ClientTop as i64);
+            ((*record_0_get_mut()).ClientTop as i32);
         (*lpRect).right =
-            ((*record_0_get_mut()).ClientRight as i64);
+            ((*record_0_get_mut()).ClientRight as i32);
         (*lpRect).bottom =
-            ((*record_0_get_mut()).ClientBottom as i64);
+            ((*record_0_get_mut()).ClientBottom as i32);
     }
     return 1;
 }
@@ -308,9 +308,9 @@ pub unsafe fn ClientToScreen(mut hWnd: *mut c_void, mut lpPoint: *mut tagPOINT) 
         .postfix_inc();
     if !(lpPoint).is_null() {
         (*lpPoint).x +=
-            ((*record_0_get_mut()).ScreenOffX as i64);
+            ((*record_0_get_mut()).ScreenOffX as i32);
         (*lpPoint).y +=
-            ((*record_0_get_mut()).ScreenOffY as i64);
+            ((*record_0_get_mut()).ScreenOffY as i32);
     }
     return 1;
 }
@@ -388,8 +388,8 @@ pub struct MCIMovie {
     pub mDeviceID: u32,
     pub mOpenParm: tagMCI_OPEN_PARMS,
     pub mPlayParm: tagMCI_PLAY_PARMS,
-    pub mWidth: i64,
-    pub mHeight: i64,
+    pub mWidth: i32,
+    pub mHeight: i32,
 }
 impl MCIMovie {
 pub unsafe fn construct(this: *mut Self, mut mainWindow: *mut c_void) {
@@ -399,25 +399,25 @@ pub unsafe fn construct(this: *mut Self, mut mainWindow: *mut c_void) {
         (&raw mut (*this).mDeviceID).write(0_u32);
         (&raw mut (*this).mOpenParm).write(<tagMCI_OPEN_PARMS>::default());
         (&raw mut (*this).mPlayParm).write(<tagMCI_PLAY_PARMS>::default());
-        (&raw mut (*this).mWidth).write(0_i64);
-        (&raw mut (*this).mHeight).write(0_i64);
+        (&raw mut (*this).mWidth).write(0_i32);
+        (&raw mut (*this).mHeight).write(0_i32);
         (*this).mWidth = {
-            (*this).mHeight = 0_i64;
+            (*this).mHeight = 0;
             (*this).mHeight
         };
     }
-pub unsafe fn GetWidth(this: *mut Self) -> i64 {
+pub unsafe fn GetWidth(this: *mut Self) -> i32 {
         return (if (((*this).mDeviceID) != 0) {
             (*this).mWidth
         } else {
-            0_i64
+            0
         });
     }
-pub unsafe fn GetHeight(this: *mut Self) -> i64 {
+pub unsafe fn GetHeight(this: *mut Self) -> i32 {
         return (if (((*this).mDeviceID) != 0) {
             (*this).mHeight
         } else {
-            0_i64
+            0
         });
     }
 pub unsafe fn Open(
@@ -476,8 +476,8 @@ pub unsafe fn Open(
             (unsafe { mciGetErrorString(rc, buffer.as_mut_ptr(), 512_u32) });
             return false;
         }
-        (*this).mWidth = ((rectParm.rc.right) - (rectParm.rc.left));
-        (*this).mHeight = ((rectParm.rc.bottom) - (rectParm.rc.top));
+        (*this).mWidth = (((rectParm.rc.right) - (rectParm.rc.left)) as i32);
+        (*this).mHeight = (((rectParm.rc.bottom) - (rectParm.rc.top)) as i32);
         breakParm.dwCallback = (0_u64);
         breakParm.nVirtKey = 27;
         breakParm.hwndBreak = (*this).mMainWindow;

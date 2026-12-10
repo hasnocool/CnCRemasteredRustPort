@@ -105,17 +105,20 @@ struct TActionClass {
 
 	CCPtr<TriggerTypeClass> Trigger;	// Trigger type pointer for this action (if needed).
 
-	struct {
-		ThemeType			Theme = THEME_NONE;
-		VocType				Sound = 0;
-		VoxType				Speech = 0;
-		HousesType			House = HOUSE_NONE;
-		SpecialWeaponType Special = 0;
-		QuarryType			Quarry = 0;
-		VQType				Movie = 0;
-		bool					Bool = false;
-		long					Value = -1;
+	union {
+		ThemeType			Theme;
+		VocType				Sound;
+		VoxType				Speech;
+		HousesType			House;
+		SpecialWeaponType Special;
+		QuarryType			Quarry;
+		VQType				Movie;
+		bool					Bool;
+		int32_t				Value;
 	} Data;
+	/* Shipped union (REDALERT/TACTION.H:106-116): members overlay
+	** one storage. Value is the shipped Win32 `long` (32-bit),
+	** pinned to int32_t for the Linux build. */
 
 	TActionClass(void) : Action(TACTION_NONE) {
 		Data.Theme = THEME_NONE;

@@ -105,6 +105,9 @@ pub extern "C" fn cnc_timerdwn_w32_new(timer: u32, on: i32) -> *mut CountDownTim
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerdwn_w32_time(this: *mut CountDownTimerClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     countdown_time(this)
 }
 #[no_mangle]
@@ -113,18 +116,30 @@ pub extern "C" fn cnc_timerdwn_w32_set(
     set: i64,
     start: i32,
 ) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     countdown_set(this, set, start)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerdwn_w32_reset_obj(this: *mut CountDownTimerClass, start: i32) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     countdown_reset(this, start)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerdwn_w32_start(this: *mut CountDownTimerClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     countdown_start(this)
 }
 #[no_mangle]
 pub extern "C" fn cnc_timerdwn_w32_stop(this: *mut CountDownTimerClass) -> i64 {
+    if this.is_null() {
+        return 0;
+    }
     countdown_stop(this)
 }
 #[no_mangle]

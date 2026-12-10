@@ -307,6 +307,9 @@ pub fn recorder_blit_calls() -> i32 {
 
 #[no_mangle]
 pub extern "C" fn cnc_windows_w32_window_print_text(s: *const c_char) {
+    if s.is_null() {
+        return;
+    }
     window_print_text(s);
 }
 #[no_mangle]
@@ -445,6 +448,9 @@ pub extern "C" fn cnc_windows_w32_print_calls() -> i32 {
 }
 #[no_mangle]
 pub extern "C" fn cnc_windows_w32_print_last_text(buf: *mut c_char, cap: i32) {
+    if buf.is_null() {
+        return;
+    }
     unsafe {
         generated::CNC_WINDOWS_W32_PrintLastText(buf, cap);
     }

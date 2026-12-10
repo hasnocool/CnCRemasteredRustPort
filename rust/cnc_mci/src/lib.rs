@@ -23,6 +23,9 @@
 //! mirrors the record accessors. `tools/patch_mci_output.py`
 //! stabilises the recorder names and reroutes the stub's
 //! `snprintf` sites to `cnc_sprintf`.
+//!
+//! Win32 width pin: MCI.H `unsigned long` type/capItem/result and
+//! `dwReturn` are 32-bit; prepare_mci.py pins them to `uint32_t`.
 
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
@@ -119,11 +122,11 @@ impl Mci {
         unsafe { MCI::GetDeviceDescription(self.raw, name, caps) }
     }
 
-    pub fn get_capability(&mut self, id: u32, item: u64, result: *mut u64) -> bool {
+    pub fn get_capability(&mut self, id: u32, item: u32, result: *mut u32) -> bool {
         unsafe { MCI::GetCapability(self.raw, id, item, result) }
     }
 
-    pub fn get_device_type_name(&mut self, ty: u64) -> *const c_char {
+    pub fn get_device_type_name(&mut self, ty: u32) -> *const c_char {
         unsafe { MCI::GetDeviceTypeName(self.raw, ty) }
     }
 
@@ -330,14 +333,14 @@ pub unsafe extern "C" fn cnc_mci_get_device_description(
 pub unsafe extern "C" fn cnc_mci_get_capability(
     ptr: *mut c_void,
     id: u32,
-    item: u64,
-    result: *mut u64,
+    item: u32,
+    result: *mut u32,
 ) -> i32 {
     (*(ptr as *mut Mci)).get_capability(id, item, result) as i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mci_get_device_type_name(ptr: *mut c_void, ty: u64) -> *const c_char {
+pub unsafe extern "C" fn cnc_mci_get_device_type_name(ptr: *mut c_void, ty: u32) -> *const c_char {
     (*(ptr as *mut Mci)).get_device_type_name(ty)
 }
 

@@ -28,6 +28,14 @@ Fixes (every replacement asserted):
    assignments) is spelled with the cast the flattened layout needs.
 4. **snprintf routing.** The two stub `snprintf` sites route to the
    crate helper `crate::cnc_snprintf`.
+5. **GlobalPacketType union.** The stub declares the shipped
+   overlay (DEFINES.H/SESSION.H); cpp2rust emits it as a named
+   union field. The union type is renamed `GlobalPacketUnion`,
+   its field `U`, and every `.anon_N.` access follows.
+6. **CRC width.** Win32 `unsigned long` is 32-bit: `Add_CRC` and
+   `Compute_Name_CRC` become u32 (the stub pins NameCRC to
+   uint32_t; the byte conversion truncates the sign-extended
+   char to u32, matching Win32 `(unsigned long)(signed char)`).
 """
 import re
 import sys
@@ -348,6 +356,82 @@ def fix_crt_args(text):
         "MPlayerScenarios .into() sites", 1, flags=re.S)
     return text
 
+def fix_crc_and_union(text):
+    # GlobalPacketType union: rename the cpp2rust union type/field
+    # and every access through it.
+    m = re.search(r"pub struct GlobalPacketType \{\n    pub Command: [^\n]+\n    pub Name: [^\n]+\n    pub (\w+): (\w+),\n\}", text)
+    if not m or m.group(1) != m.group(2):
+        raise SystemExit("patch_netdlg_td: GlobalPacketType union field not found")
+    field = m.group(1)
+    text = replace_once(text, "pub union %s {" % field,
+                        "pub union GlobalPacketUnion {",
+                        "the GlobalPacketType union definition")
+    text = replace_once(text, "impl Default for %s {" % field,
+                        "impl Default for GlobalPacketUnion {",
+                        "the GlobalPacketType union Default impl")
+    text = replace_once(text, "    pub %s: %s," % (field, field),
+                        "    pub U: GlobalPacketUnion,",
+                        "the GlobalPacketType union field")
+    text, n = re.subn(r"\.%s\b" % field, ".U", text)
+    if n == 0:
+        raise SystemExit("patch_netdlg_td: no .%s accesses to rename" % field)
+    if re.search(r"\b%s\b" % field, text):
+        raise SystemExit("patch_netdlg_td: %s survived the union rename" % field)
+
+    # CRC width: Win32 unsigned long is 32-bit. Rewrite the two
+    # function spans in place (targeted replaces, each asserted).
+    def span(pattern, transform, what):
+        mm = re.search(pattern, text, re.S)
+        if not mm:
+            raise SystemExit("patch_netdlg_td: %s span missing" % what)
+        new = transform(mm.group(0))
+        if new == mm.group(0):
+            raise SystemExit("patch_netdlg_td: %s span unchanged" % what)
+        return text[:mm.start()] + new + text[mm.end():]
+
+    def sub_once(span_text, old, new, what):
+        if span_text.count(old) != 1:
+            raise SystemExit("patch_netdlg_td: %s occurs %d times in span, want once"
+                             % (what, span_text.count(old)))
+        return span_text.replace(old, new, 1)
+
+    def fix_add_crc(span_text):
+        span_text = sub_once(span_text,
+                             "(mut crc: *mut u64, mut val: u64)",
+                             "(mut crc: *mut u32, mut val: u32)",
+                             "Add_CRC signature")
+        span_text = sub_once(span_text, "(2147483648_u64)", "(2147483648_u32)",
+                             "Add_CRC hibit mask")
+        span_text = sub_once(span_text,
+                             "    (*crc) = ((((((*crc).wrapping_mul(2_u64)).wrapping_add(val)).wrapping_add((hibit as u64)))\n        as u32) as u64);",
+                             "    (*crc) = (*crc).wrapping_mul(2_u32);\n    (*crc) = (*crc).wrapping_add(val);\n    (*crc) = (*crc).wrapping_add((hibit as u32));",
+                             "Add_CRC shift/add body")
+        return span_text
+
+    text = span(r"pub unsafe fn Add_CRC_\d+\(mut crc: \*mut u64, mut val: u64\) \{.*?\n\}\n",
+                fix_add_crc, "Add_CRC")
+
+    def fix_compute(span_text):
+        span_text = sub_once(span_text, ") -> u64 {", ") -> u32 {",
+                             "Compute_Name_CRC return")
+        span_text = sub_once(span_text, "let mut crc: u64 = 0_u64;",
+                             "let mut crc: u32 = 0_u32;",
+                             "Compute_Name_CRC accumulator")
+        span_text = sub_once(span_text, "(&mut crc as *mut u64)",
+                             "(&mut crc as *mut u32)",
+                             "Compute_Name_CRC crc pointer")
+        span_text = sub_once(span_text, "(buf[(i) as usize] as u64)",
+                             "(buf[(i) as usize] as u32)",
+                             "Compute_Name_CRC byte conversion")
+        return span_text
+
+    text = span(r"pub unsafe fn Compute_Name_CRC_\d+\(mut name: \*mut c_char\) -> u64 \{.*?\n\}\n",
+                fix_compute, "Compute_Name_CRC")
+    # NameCRC (u32) compared against the u32 return.
+    text = replace_once(text, ".NameCRC as u64)", ".NameCRC)",
+                        "the NameCRC comparison cast")
+    return text
+
 
 def assert_shape(text):
     required = (
@@ -371,7 +455,8 @@ def assert_shape(text):
         (r"pub unsafe fn Send_Join_Queries_\d+\(", "Send_Join_Queries missing"),
         (r"pub struct GadgetClass \{", "GadgetClass struct missing"),
         (r"pub struct GlobalPacketType \{", "GlobalPacketType struct missing"),
-        (r"anon_82_COMMAND_AND_CONQUER: anon_82 = 43521;", "COMMAND_AND_CONQUER (0xAA01) missing"),
+        (r"anon_\d+_COMMAND_AND_CONQUER: anon_\d+ = 43521;", "COMMAND_AND_CONQUER (0xAA01) missing"),
+        (r"pub union anon_\d+ \{", "GlobalPacketType union missing"),
     )
     for pattern, why in required:
         if not re.search(pattern, text):
@@ -393,6 +478,7 @@ def main():
     text = fix_base_calls(text)
     text = fix_crt_args(text)
     text = text.replace("cnc_snprintf(", "crate::cnc_snprintf(")
+    text = fix_crc_and_union(text)
     if re.search(r"\blibc::", text):
         raise SystemExit("patch_netdlg_td: a libc-qualified name survived")
     depth = text.count("{") - text.count("}")

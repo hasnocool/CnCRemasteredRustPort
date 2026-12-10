@@ -6,6 +6,9 @@ it; restore it from the shipped body (note: the shipped destructor does
 not free EraseBuffer -- replicated). Stable names for the suffixed free
 and stub functions. The shim tagPOINT type is also missing from the
 generated crate (normaliser drops it as external); define it here.
+Width pin: DWORD callback/timeSetEvent parameters are pinned to uint32_t
+in prepare; the restored tagPOINT LONG fields are i32 here. The stub
+cursor globals stay i64 (recorder API), cast at the GetCursorPos writes.
 """
 import re, sys
 from pathlib import Path
@@ -19,8 +22,8 @@ POSTLUDE = '''
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagPOINT {
-    pub x: i64,
-    pub y: i64,
+    pub x: i32,
+    pub y: i32,
 }
 
 impl WWMouseClass {
@@ -60,6 +63,11 @@ def main():
     for name in NAMES:
         text = re.sub(r"\b%s_\d+\b" % name, name, text)
     text = re.sub(r"\b(CNC_MOUSEWW_W32_TD_[A-Za-z]+?)_\d+\b", r"\1", text)
+    # Pinned tagPOINT is i32; stub cursor globals stay i64 (recorder API).
+    for stub, field in (("StubCursorX_1", "x"), ("StubCursorY_2", "y")):
+        old = "(*pt).%s = (*%s_get_mut());" % (field, stub)
+        assert text.count(old) == 1, f"GetCursorPos {field} cast site missing"
+        text = text.replace(old, "(*pt).%s = ((*%s_get_mut()) as i32);" % (field, stub))
     text = text.rstrip() + "\n" + POSTLUDE
     dst.write_text(text)
     return 0

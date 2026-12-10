@@ -16,8 +16,8 @@ void cnc_mci_close_device(void *, unsigned int);
 void *cnc_mci_new_device(void);
 void cnc_mci_destroy_device(void *);
 int cnc_mci_get_device_description(void *, char const *, void *);
-int cnc_mci_get_capability(void *, unsigned int, unsigned long, unsigned long *);
-char const *cnc_mci_get_device_type_name(void *, unsigned long);
+int cnc_mci_get_capability(void *, unsigned int, uint32_t, uint32_t *);
+char const *cnc_mci_get_device_type_name(void *, uint32_t);
 int cnc_mci_enumerate_devices(void *, void *, void *);
 void cnc_mci_snapshot(long long *, int);
 void cnc_mci_device_snapshot(void *, long long *, int);
@@ -154,7 +154,7 @@ int main(void) {
         compare_record("open-fail");
 
         CNC_MCI_Caps_Set(0, MCI_GETDEVCAPS_CAN_PLAY, 1); cnc_mci_caps_set(0, MCI_GETDEVCAPS_CAN_PLAY, 1);
-        unsigned long r1 = 999, r2 = 999;
+        uint32_t r1 = 999, r2 = 999;
         CHECK(cm.GetCapability(55, MCI_GETDEVCAPS_CAN_PLAY, &r1) == true, "cap-cpp");
         CHECK(cnc_mci_get_capability(rm, 55, MCI_GETDEVCAPS_CAN_PLAY, &r2) == 1, "cap-rust");
         CHECK(r1 == 1 && r1 == r2, "cap-val");
@@ -176,7 +176,7 @@ int main(void) {
     {
         reset_both();
         MCI cm; void *rm = cnc_mci_new();
-        struct { unsigned long id; const char *want; } cases[] = {
+        struct { uint32_t id; const char *want; } cases[] = {
             {MCI_DEVTYPE_ANIMATION, "Animation"},
             {MCI_DEVTYPE_CD_AUDIO, "CD Audio"},
             {MCI_DEVTYPE_DAT, "DAT"},

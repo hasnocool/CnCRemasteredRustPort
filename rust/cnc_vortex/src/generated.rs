@@ -1882,10 +1882,7 @@ pub struct ChronalVortexClass {
     pub State: ChronalVortexClass_AnimStateType,
     pub VortexRemapTables: [[u8; 256]; 16],
     pub LightningRemap: [u8; 256],
-    pub Active: i32,
-    pub StartShutdown: i32,
-    pub StartHiding: i32,
-    pub Hidden: i32,
+    pub VortexFlags: i32,
     pub Theater: TheaterType,
     pub LastAttackFrame: i32,
     pub ZapFrame: i32,
@@ -1903,7 +1900,7 @@ pub struct ChronalVortexClass {
 }
 impl ChronalVortexClass {
 pub unsafe fn Is_Active(this: *mut Self) -> bool {
-        return (((*this).Active) != 0);
+        return ((((((*this).VortexFlags << 31) >> 31))) != 0);
     }
 pub unsafe fn Get_Position(this: *mut Self) -> i64 {
         return ((*this).Position);
@@ -1927,7 +1924,7 @@ pub unsafe fn Set_Damage(this: *mut Self, mut damage: i32) {
         (*this).Damage = damage;
     }
 pub unsafe fn Appear(this: *mut Self, mut coordinate: i64) {
-        if ((*this).Active != 0) {
+        if (((((*this).VortexFlags << 31) >> 31)) != 0) {
             return;
         }
         let mut x: i32 = (unsafe { Lepton_To_Pixel_3((unsafe { Coord_X_1(coordinate) })) });
@@ -1940,14 +1937,14 @@ pub unsafe fn Appear(this: *mut Self, mut coordinate: i64) {
         (*this).AnimateDir = 1;
         (*this).AnimateFrame = 0;
         (*this).State = ChronalVortexClass_AnimStateType_STATE_GROW;
-        (*this).Active = (true as i32);
+        (*this).VortexFlags = ((*this).VortexFlags & !1_i32) | (((((true as i32)) as i32) & 1) << 0);
         (*this).Animate = 0;
-        (*this).StartShutdown = (false as i32);
+        (*this).VortexFlags = ((*this).VortexFlags & !2_i32) | (((((false as i32)) as i32) & 1) << 1);
         (*this).LastAttackFrame = (*Frame_17_get_mut());
         (*this).TargetObject = 0_i64;
         (*this).ZapFrame = 0;
-        (*this).Hidden = (false as i32);
-        (*this).StartHiding = (false as i32);
+        (*this).VortexFlags = ((*this).VortexFlags & !8_i32) | (((((false as i32)) as i32) & 1) << 3);
+        (*this).VortexFlags = ((*this).VortexFlags & !4_i32) | (((((false as i32)) as i32) & 1) << 2);
         (*this).XDir = 0;
         (*this).YDir = 0;
         (*this).DesiredXDir = (unsafe {
@@ -1962,28 +1959,28 @@ pub unsafe fn Appear(this: *mut Self, mut coordinate: i64) {
         });
     }
 pub unsafe fn Disappear(this: *mut Self) {
-        if ((*this).Hidden != 0) {
-            (*this).Active = (false as i32);
+        if (((((*this).VortexFlags << 28) >> 31)) != 0) {
+            (*this).VortexFlags = ((*this).VortexFlags & !1_i32) | (((((false as i32)) as i32) & 1) << 0);
         } else {
-            (*this).StartShutdown = (true as i32);
+            (*this).VortexFlags = ((*this).VortexFlags & !2_i32) | (((((true as i32)) as i32) & 1) << 1);
         }
     }
 pub unsafe fn Hide(this: *mut Self) {
-        if !((*this).StartShutdown != 0) {
-            (*this).StartHiding = (true as i32);
+        if !(((((*this).VortexFlags << 30) >> 31)) != 0) {
+            (*this).VortexFlags = ((*this).VortexFlags & !4_i32) | (((((true as i32)) as i32) & 1) << 2);
         }
     }
 pub unsafe fn Show(this: *mut Self) {
-        if !((*this).StartShutdown != 0) {
-            if ((*this).Hidden != 0) {
-                (*this).Hidden = (false as i32);
-                (*this).StartHiding = (false as i32);
+        if !(((((*this).VortexFlags << 30) >> 31)) != 0) {
+            if (((((*this).VortexFlags << 28) >> 31)) != 0) {
+                (*this).VortexFlags = ((*this).VortexFlags & !8_i32) | (((((false as i32)) as i32) & 1) << 3);
+                (*this).VortexFlags = ((*this).VortexFlags & !4_i32) | (((((false as i32)) as i32) & 1) << 2);
                 (*this).AnimateFrame = 0;
                 (*this).State = ChronalVortexClass_AnimStateType_STATE_GROW;
                 (*this).XDir = 0;
                 (*this).YDir = 0;
             } else {
-                (*this).StartHiding = (false as i32);
+                (*this).VortexFlags = ((*this).VortexFlags & !4_i32) | (((((false as i32)) as i32) & 1) << 2);
                 if (((*this).State as i32)
                     == (ChronalVortexClass_AnimStateType_STATE_SHRINK as i32))
                 {
@@ -1994,8 +1991,8 @@ pub unsafe fn Show(this: *mut Self) {
         }
     }
 pub unsafe fn Stop(this: *mut Self) {
-        if ((*this).Active != 0) {
-            (*this).Active = (false as i32);
+        if (((((*this).VortexFlags << 31) >> 31)) != 0) {
+            (*this).VortexFlags = ((*this).VortexFlags & !1_i32) | (((((false as i32)) as i32) & 1) << 0);
         }
     }
 pub unsafe fn Load(this: *mut Self, file: *mut Straw) {
@@ -2034,10 +2031,10 @@ pub unsafe fn Save(this: *mut Self, file: *mut Pipe) {
     }
 pub unsafe fn AI(this: *mut Self) {
         let mut chance: i32 = 0_i32;
-        if ((*this).Active != 0) {
+        if (((((*this).VortexFlags << 31) >> 31)) != 0) {
             (unsafe { ChronalVortexClass::Movement(this) });
             (unsafe { ChronalVortexClass::Zap_Target(this) });
-            if ((*this).Hidden != 0)
+            if (((((*this).VortexFlags << 28) >> 31)) != 0)
                 && (((*Frame_17_get_mut())
                     - ((*this).HiddenFrame))
                     > (50))
@@ -2054,25 +2051,25 @@ pub unsafe fn AI(this: *mut Self) {
                     (*this).AnimateFrame += (*this).AnimateDir;
                     if (((*this).AnimateFrame) > (16)) {
                         (*this).AnimateFrame = 1;
-                        if ((*this).StartShutdown != 0) {
+                        if (((((*this).VortexFlags << 30) >> 31)) != 0) {
                             if (((*this).State as i32)
                                 == (ChronalVortexClass_AnimStateType_STATE_SHRINK as i32))
                             {
                                 (unsafe { ChronalVortexClass::Set_Redraw(this) });
-                                (*this).Active = (false as i32);
+                                (*this).VortexFlags = ((*this).VortexFlags & !1_i32) | (((((false as i32)) as i32) & 1) << 0);
                                 (*this).AnimateFrame = 0;
                             } else {
                                 (unsafe { ChronalVortexClass::Attack(this) });
                                 (*this).State = ChronalVortexClass_AnimStateType_STATE_SHRINK;
                             }
                         } else {
-                            if ((*this).StartHiding != 0) {
+                            if (((((*this).VortexFlags << 29) >> 31)) != 0) {
                                 if (((*this).State as i32)
                                     == (ChronalVortexClass_AnimStateType_STATE_SHRINK as i32))
                                 {
                                     (unsafe { ChronalVortexClass::Set_Redraw(this) });
-                                    (*this).StartHiding = (false as i32);
-                                    (*this).Hidden = (true as i32);
+                                    (*this).VortexFlags = ((*this).VortexFlags & !4_i32) | (((((false as i32)) as i32) & 1) << 2);
+                                    (*this).VortexFlags = ((*this).VortexFlags & !8_i32) | (((((true as i32)) as i32) & 1) << 3);
                                     (*this).HiddenFrame =
                                         (*Frame_17_get_mut());
                                     if ((unsafe { Random_Pick_29(0, 4) }) == (4)) {
@@ -2151,7 +2148,7 @@ unsafe fn Movement(this: *mut Self) {
             }
         }
         if (((*this).State as i32) == (ChronalVortexClass_AnimStateType_STATE_ROTATE as i32))
-            || ((*this).Hidden != 0)
+            || (((((*this).VortexFlags << 28) >> 31)) != 0)
         {
             if (((*this).XDir) < ((*this).DesiredXDir)) {
                 (*this).XDir.postfix_inc();
@@ -2193,7 +2190,7 @@ unsafe fn Movement(this: *mut Self) {
         }
     }
 pub unsafe fn Set_Target(this: *mut Self, mut target: *mut ObjectClass) {
-        if ((*this).Active != 0) {
+        if (((((*this).VortexFlags << 31) >> 31)) != 0) {
             (*this).ZapFrame = 0;
             (*this).TargetObject = 0_i64;
             if !((target).is_null()) {
@@ -2313,7 +2310,7 @@ unsafe fn Attack(this: *mut Self) {
         }
     }
 unsafe fn Zap_Target(this: *mut Self) {
-        if ((!((*this).Hidden != 0)) && (unsafe { Target_Legal_35((*this).TargetObject) }))
+        if ((!(((((*this).VortexFlags << 28) >> 31)) != 0)) && (unsafe { Target_Legal_35((*this).TargetObject) }))
             && (((*this).ZapFrame) < (1))
         {
             let mut x: i32 =
@@ -2481,7 +2478,7 @@ unsafe fn Coordinate_Remap(
         }
     }
 pub unsafe fn Render(this: *mut Self) {
-        if ((*this).Active != 0) && (!((*this).Hidden != 0)) {
+        if (((((*this).VortexFlags << 31) >> 31)) != 0) && (!(((((*this).VortexFlags << 28) >> 31)) != 0)) {
             let mut fname: [c_char; 80] = [(0 as c_char); 80];
             let mut frame: i32 = 0_i32;
             'switch: {
@@ -2825,7 +2822,7 @@ pub unsafe fn Render(this: *mut Self) {
         }
     }
 pub unsafe fn Set_Redraw(this: *mut Self) {
-        if ((*this).Active != 0) {
+        if (((((*this).VortexFlags << 31) >> 31)) != 0) {
             let mut xc: i16 = (unsafe { Coord_XCell_5((*this).Position) });
             let mut yc: i16 = (unsafe { Coord_YCell_6((*this).Position) });
             let mut cell: i16 = 0_i16;

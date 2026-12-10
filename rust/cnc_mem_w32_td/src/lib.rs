@@ -3,6 +3,8 @@
 //! TimerClass/TickCount and Mem_Copy are in the stub TU; the stub tick
 //! advances by 16 per Get_Ticks call so the >>4 time stamps tick once
 //! per Time() call. CNC_MEM_W32_TD_* controls drive both sides identically.
+//! Win32 width pin: shipped `long`/`unsigned long` are 32-bit; the prepare
+//! pre-pass pins them to `int32_t`/`uint32_t` (sentinel -1 reads 0xFFFFFFFF).
 #![allow(
     non_snake_case,
     non_camel_case_types,
@@ -43,10 +45,10 @@ mod generated {
 pub use generated::*;
 use std::ffi::c_void;
 
-pub fn mem_init(buffer: *mut c_void, size: i64) -> i32 {
+pub fn mem_init(buffer: *mut c_void, size: i32) -> i32 {
     unsafe { generated::Mem_Init(buffer, size) }
 }
-pub fn mem_alloc(poolptr: *mut c_void, lsize: i64, id: u64) -> *mut c_void {
+pub fn mem_alloc(poolptr: *mut c_void, lsize: i32, id: u32) -> *mut c_void {
     unsafe { generated::Mem_Alloc(poolptr, lsize, id) }
 }
 pub fn mem_free(poolptr: *mut c_void, buffer: *mut c_void) -> i32 {
@@ -67,10 +69,10 @@ pub fn mem_in_use(node: *mut c_void) {
         generated::Mem_In_Use(node);
     }
 }
-pub fn mem_find(poolptr: *mut c_void, id: u64) -> *mut c_void {
+pub fn mem_find(poolptr: *mut c_void, id: u32) -> *mut c_void {
     unsafe { generated::Mem_Find(poolptr, id) }
 }
-pub fn mem_get_id(node: *mut c_void) -> u64 {
+pub fn mem_get_id(node: *mut c_void) -> u32 {
     unsafe { generated::Mem_Get_ID(node) }
 }
 pub fn mem_find_oldest(poolptr: *mut c_void) -> *mut c_void {
@@ -79,13 +81,13 @@ pub fn mem_find_oldest(poolptr: *mut c_void) -> *mut c_void {
 pub fn mem_free_oldest(poolptr: *mut c_void) -> *mut c_void {
     unsafe { generated::Mem_Free_Oldest(poolptr) }
 }
-pub fn mem_pool_size(poolptr: *mut c_void) -> i64 {
+pub fn mem_pool_size(poolptr: *mut c_void) -> i32 {
     unsafe { generated::Mem_Pool_Size(poolptr) }
 }
-pub fn mem_avail(poolptr: *mut c_void) -> i64 {
+pub fn mem_avail(poolptr: *mut c_void) -> i32 {
     unsafe { generated::Mem_Avail(poolptr) }
 }
-pub fn mem_largest_avail(poolptr: *mut c_void) -> i64 {
+pub fn mem_largest_avail(poolptr: *mut c_void) -> i32 {
     unsafe { generated::Mem_Largest_Avail(poolptr) }
 }
 pub fn mem_cleanup(poolptr: *mut c_void) {
@@ -98,21 +100,21 @@ pub fn reset() {
         generated::CNC_MEM_W32_TD_Reset();
     }
 }
-pub fn set_tick(value: i64) {
+pub fn set_tick(value: i32) {
     unsafe {
         generated::CNC_MEM_W32_TD_SetTick(value);
     }
 }
-pub fn tick() -> i64 {
+pub fn tick() -> i32 {
     unsafe { generated::CNC_MEM_W32_TD_Tick() }
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_init(buffer: *mut c_void, size: i64) -> i32 {
+pub extern "C" fn cnc_mem_w32_td_init(buffer: *mut c_void, size: i32) -> i32 {
     mem_init(buffer, size)
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_alloc(poolptr: *mut c_void, lsize: i64, id: u64) -> *mut c_void {
+pub extern "C" fn cnc_mem_w32_td_alloc(poolptr: *mut c_void, lsize: i32, id: u32) -> *mut c_void {
     mem_alloc(poolptr, lsize, id)
 }
 #[no_mangle]
@@ -132,11 +134,11 @@ pub extern "C" fn cnc_mem_w32_td_in_use(node: *mut c_void) {
     mem_in_use(node);
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_find(poolptr: *mut c_void, id: u64) -> *mut c_void {
+pub extern "C" fn cnc_mem_w32_td_find(poolptr: *mut c_void, id: u32) -> *mut c_void {
     mem_find(poolptr, id)
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_get_id(node: *mut c_void) -> u64 {
+pub extern "C" fn cnc_mem_w32_td_get_id(node: *mut c_void) -> u32 {
     mem_get_id(node)
 }
 #[no_mangle]
@@ -148,15 +150,15 @@ pub extern "C" fn cnc_mem_w32_td_free_oldest(poolptr: *mut c_void) -> *mut c_voi
     mem_free_oldest(poolptr)
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_pool_size(poolptr: *mut c_void) -> i64 {
+pub extern "C" fn cnc_mem_w32_td_pool_size(poolptr: *mut c_void) -> i32 {
     mem_pool_size(poolptr)
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_avail(poolptr: *mut c_void) -> i64 {
+pub extern "C" fn cnc_mem_w32_td_avail(poolptr: *mut c_void) -> i32 {
     mem_avail(poolptr)
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_largest_avail(poolptr: *mut c_void) -> i64 {
+pub extern "C" fn cnc_mem_w32_td_largest_avail(poolptr: *mut c_void) -> i32 {
     mem_largest_avail(poolptr)
 }
 #[no_mangle]
@@ -168,10 +170,10 @@ pub extern "C" fn cnc_mem_w32_td_reset() {
     reset();
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_set_tick(value: i64) {
+pub extern "C" fn cnc_mem_w32_td_set_tick(value: i32) {
     set_tick(value);
 }
 #[no_mangle]
-pub extern "C" fn cnc_mem_w32_td_tick() -> i64 {
+pub extern "C" fn cnc_mem_w32_td_tick() -> i32 {
     tick()
 }

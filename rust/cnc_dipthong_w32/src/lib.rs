@@ -58,10 +58,22 @@ pub fn extract_string(data: *const std::ffi::c_void, string: i32) -> *mut c_char
 
 #[no_mangle]
 pub extern "C" fn cnc_dipthong_w32_dip_text(source: *const c_char, dest: *mut c_char) -> i32 {
+    if source.is_null() {
+        return 0;
+    }
+    if dest.is_null() {
+        return 0;
+    }
     dip_text(source, dest)
 }
 #[no_mangle]
 pub extern "C" fn cnc_dipthong_w32_undip_text(source: *const c_char, dest: *mut c_char) -> i32 {
+    if source.is_null() {
+        return 0;
+    }
+    if dest.is_null() {
+        return 0;
+    }
     undip_text(source, dest)
 }
 #[no_mangle]

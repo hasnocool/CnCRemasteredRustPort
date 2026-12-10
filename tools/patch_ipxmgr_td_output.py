@@ -220,6 +220,37 @@ def restore_default_ctor(text: str) -> str:
                         "        IPXAddressClass::construct_0(&raw mut (*this).Address);\n" + glob_anchor, 1)
     return text
 
+def pack_ipx_flags(text: str) -> str:
+    # IPXMGR.H:257-259: three `unsigned int :1` in one word, in
+    # declaration order, immediately before Glb_MaxPacketLen (offset 4).
+    fields = (("IPXStatus", 0), ("Listening", 1), ("RealMemAllocd", 2))
+    bits = dict(fields)
+    old = "    IPXStatus: u32,\n    Listening: u32,\n    RealMemAllocd: u32,\n"
+    if text.count(old) != 1:
+        raise SystemExit("patch_ipxmgr_td_output: IPXManagerClass bitfield word not found")
+    text = text.replace(old, "    IPXFlags: u32,\n", 1)
+    writes = "".join("        (&raw mut (*this).%s).write(0_u32);\n" % n for n, _ in fields)
+    if text.count(writes) != 1:
+        raise SystemExit("patch_ipxmgr_td_output: IPXManagerClass zero-writes %d != 1" % text.count(writes))
+    text = text.replace(writes, "        (&raw mut (*this).IPXFlags).write(0_u32);\n")
+
+    def assign(m):
+        field, rhs = m.group(1), m.group(2).strip()
+        bit = bits[field]
+        return ("(*this).IPXFlags = ((*this).IPXFlags & !%d_u32) | "
+                "((((%s) as u32) & 1) << %d);" % (1 << bit, rhs, bit))
+
+    text, n = re.subn(r"\(\*this\)\.(%s)\s*=\s*([^;]+);" % "|".join(n for n, _ in fields), assign, text)
+    if n != 11:
+        raise SystemExit("patch_ipxmgr_td_output: IPX bitfield assignments %d != 11" % n)
+    for name, bit in fields:
+        text = re.sub(r"\(\*this\)\.%s\b" % name,
+                      lambda m, b=bit: "(((*this).IPXFlags >> %d) & 1)" % b, text)
+    if re.search(r"\.(%s)\b" % "|".join(n for n, _ in fields), text):
+        raise SystemExit("patch_ipxmgr_td_output: a widened IPX bitfield survived")
+    text += "\nconst _: () = assert!(std::mem::offset_of!(IPXManagerClass, Glb_MaxPacketLen) == 4);\n"
+    return text
+
 
 def main() -> int:
     if len(sys.argv) != 3:
@@ -238,6 +269,7 @@ def main() -> int:
     if head not in text:
         raise SystemExit("patch_ipxmgr_td_output: use-line anchor missing")
     text = text.replace(head, head + MONO_SUPPORT + WINSOCK_STATIC, 1)
+    text = pack_ipx_flags(text)
     Path(sys.argv[2]).write_text(text)
     print("patch_ipxmgr_td_output: externs routed, Winsock formed, "
           "IPXAddressClass default ctor restored, Mono_Printf restored")

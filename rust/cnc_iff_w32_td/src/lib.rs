@@ -94,6 +94,9 @@ pub fn recorder_open_calls() -> i32 {
 
 #[no_mangle]
 pub extern "C" fn cnc_iff_w32_td_open_iff_file(filename: *const c_char) -> i32 {
+    if filename.is_null() {
+        return 0;
+    }
     open_iff_file(filename)
 }
 #[no_mangle]
@@ -111,6 +114,9 @@ pub extern "C" fn cnc_iff_w32_td_read_iff_chunk(
     buffer: *mut c_void,
     maxsize: u64,
 ) -> u64 {
+    if buffer.is_null() {
+        return 0;
+    }
     read_iff_chunk(fh, id, buffer, maxsize)
 }
 #[no_mangle]
@@ -124,6 +130,9 @@ pub extern "C" fn cnc_iff_w32_td_write_iff_chunk(
 }
 #[no_mangle]
 pub extern "C" fn cnc_iff_w32_td_open_file(name: *const c_char, mode: i32) -> i32 {
+    if name.is_null() {
+        return 0;
+    }
     open_file(name, mode)
 }
 #[no_mangle]

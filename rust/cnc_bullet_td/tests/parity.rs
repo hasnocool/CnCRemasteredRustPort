@@ -22,6 +22,25 @@ fn reset() {
 }
 
 #[test]
+fn bitfield_word_layout() {
+    // BULLET.H:111,116 share one word before Altitude; IsLocked is its
+    // own word before SaveLoadPadding. TYPE.H: twelve bits share one
+    // word before BulletTypeClass::Type.
+    assert_eq!(
+        std::mem::offset_of!(BulletClass, Altitude),
+        std::mem::offset_of!(BulletClass, BulletFlags) + 4
+    );
+    assert_eq!(
+        std::mem::offset_of!(BulletClass, SaveLoadPadding),
+        std::mem::offset_of!(BulletClass, BulletLockedFlags) + 4
+    );
+    assert_eq!(
+        std::mem::offset_of!(BulletTypeClass, Type),
+        std::mem::offset_of!(BulletTypeClass, BulletTypeFlags) + 4
+    );
+}
+
+#[test]
 fn construction_state() {
     let _clock = take_clock();
     reset();

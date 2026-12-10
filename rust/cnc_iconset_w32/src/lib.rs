@@ -93,6 +93,9 @@ pub extern "C" fn cnc_iconset_w32_load_icon_set(
     iconsetptr: *mut c_void,
     buffsize: i64,
 ) -> *mut c_void {
+    if filename.is_null() {
+        return std::ptr::null_mut();
+    }
     load_icon_set(filename, iconsetptr, buffsize)
 }
 #[no_mangle]
