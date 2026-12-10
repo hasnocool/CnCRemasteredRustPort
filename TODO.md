@@ -44,7 +44,7 @@ subset, every time, and no contract has been made green by narrowing one.
 > snapshots every `rust/cnc_*/src/generated.rs` before each script and compares
 > all of them after, then fails if any checked-in translation was not covered.
 
-## Done: 84 units
+## Done: 109 units
 
 | # | Unit | Crate |
 |---|---|---|
@@ -73,27 +73,52 @@ subset, every time, and no contract has been made green by narrowing one.
 | 61 | `msglist` | `cnc_msglist` |
 | 62 | `rules` | `cnc_rules` |
 | 63 | `lzw` | `cnc_lzw` |
-| 64 | `surface` | `cnc_surface` |
-| 65 | `dynavec` | `cnc_dynavec` |
-| 66 | `seqconn` | `cnc_seqconn` |
-| 67 | `event` | `cnc_event` |
-| 68 | `debug` (TD) | `cnc_debug_td` |
-| 69 | `vector` (TD) | `cnc_vector_td` |
-| 70 | `trigger` (TD) | `cnc_trigger_td` |
-| 71 | `event` (TD) | `cnc_event_td` |
-| 72 | `monoc` | `cnc_monoc` |
-| 73 | `target` | `cnc_target` |
-| 74 | `goptions` | `cnc_goptions` |
-| 75 | `goptions` (TD) | `cnc_goptions_td` |
-| 76 | `list` | `cnc_list` |
-| 77 | `list` (TD) | `cnc_list_td` |
-| 78 | `rawfile` | `cnc_rawfile` |
-| 79 | `special` | `cnc_special` |
-| 80 | `special` (TD) | `cnc_special_td` |
-| 81 | `expand` | `cnc_expand` |
-| 82 | `expand` (TD) | `cnc_expand_td` |
-| 83 | `globals` | `cnc_globals` |
-| 84 | `globals` (TD) | `cnc_globals_td` |
+| 64 | `event` | `cnc_event` |
+| 65 | `debug` (TD) | `cnc_debug_td` |
+| 66 | `vector` (TD) | `cnc_vector_td` |
+| 67 | `trigger` (TD) | `cnc_trigger_td` |
+| 68 | `event` (TD) | `cnc_event_td` |
+| 69 | `monoc` | `cnc_monoc` |
+| 70 | `target` | `cnc_target` |
+| 71 | `goptions` | `cnc_goptions` |
+| 72 | `goptions` (TD) | `cnc_goptions_td` |
+| 73 | `list` | `cnc_list` |
+| 74 | `list` (TD) | `cnc_list_td` |
+| 75 | `rawfile` | `cnc_rawfile` |
+| 76 | `special` | `cnc_special` |
+| 77 | `special` (TD) | `cnc_special_td` |
+| 78 | `expand` | `cnc_expand` |
+| 79 | `expand` (TD) | `cnc_expand_td` |
+| 80 | `globals` | `cnc_globals` |
+| 81 | `globals` (TD) | `cnc_globals_td` |
+| 82 | `_wsproto` | `cnc__wsproto` |
+| 83 | `ipx95` (TD) | `cnc_ipx95_td` |
+| 84 | `lzo1x_d` | `cnc_lzo1x_d` |
+| 85 | `lzo1x_c` | `cnc_lzo1x_c` |
+| 86 | `ipx` | `cnc_ipx` |
+| 87 | `ipxmgr` | `cnc_ipxmgr` |
+| 88 | `iomap` | `cnc_iomap` |
+| 89 | `map` | `cnc_map` |
+| 90 | `turret` (TD) | `cnc_turret_td` |
+| 91 | `terrain` | `cnc_terrain` |
+| 92 | `reinf` | `cnc_reinf` |
+| 93 | `factory` (TD) | `cnc_factory_td` |
+| 94 | `bullet` | `cnc_bullet` |
+| 95 | `anim` | `cnc_anim` |
+| 96 | `aadata` (TD) | `cnc_aadata_td` |
+| 97 | `teamtype` (TD) | `cnc_teamtype_td` |
+| 98 | `saveload` (TD) | `cnc_saveload_td` |
+| 99 | `sidebarglyphx` | `cnc_sidebarglyphx` |
+| 100 | `sidebar` | `cnc_sidebar` |
+| 101 | `startup` | `cnc_startup` |
+| 102 | `mplayer` | `cnc_mplayer` |
+| 103 | `mapsel` (TD) | `cnc_mapsel_td` |
+| 104 | `radar` | `cnc_radar` |
+| 105 | `findpath` | `cnc_findpath` |
+| 106 | `ini` (TD) | `cnc_ini_td` |
+| 107 | `ioobj` | `cnc_ioobj` |
+| 108 | `combuf` | `cnc_combuf` |
+| 109 | `winstub` | `cnc_winstub` |
 
 (The 1–39 and 40–55 rows are summarised here deliberately: their per-unit
 evidence is in `docs/hybrid-migration.md`'s disposition table, which is the source

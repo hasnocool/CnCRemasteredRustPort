@@ -1,0 +1,13 @@
+[package]
+name = "cnc__wsproto"
+version = "0.1.0"
+edition = "2021"
+description = "Scaffold for the C&C Remastered cnc__wsproto module"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }

@@ -1,0 +1,16 @@
+[package]
+name = "cnc_lzo1x_c"
+version = "0.1.0"
+edition = "2021"
+description = "Scaffold for the C&C Remastered cnc_lzo1x_c module"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
+
+[dev-dependencies]
+cnc_lzo1xd = { path = "../cnc_lzo1xd" }
