@@ -16,6 +16,8 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
 
 fn fresh() -> MsgRecord {
     reset_record();
+    // Focus too: freeing an edit label never clears the focus global,
+    // so the next Add_Edit would dereference a dangling pointer.
     reset_focus();
     set_tick(0);
     set_logic_page(true);
@@ -402,6 +404,9 @@ fn focus_second_edit_color_and_empty_list_operations() {
     assert_eq!(record().PrintFore, PCOLOR_RED as u32);
 
     list.remove_edit();
+    // remove_edit freed the focused label; clear the dangling focus
+    // global before the operations below.
+    reset_focus();
     assert!(!list.has_edit_focus());
     assert!(!list.concat_message(Some("Player"), 1, "tail", 10));
     assert_eq!(list.manage(), 0);
