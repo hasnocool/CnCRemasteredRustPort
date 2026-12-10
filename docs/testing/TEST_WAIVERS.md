@@ -44,6 +44,10 @@ when a real translation (`src/generated.rs` with live code) lands.
 | cnc_wol_opt | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
 | cnc_wolapiob | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
 | cnc_woledit | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_alloc_td | TIBERIANDAWN/ALLOC.CPP | Whole file `#if (0)` at ALLOC.CPP:40-EOF (lib.rs doc) | lib.rs 11 lines, 0 pub fn, no generated.rs |
+| cnc_bench | (no shipped TU) | Empty scaffold, compiled-out convention (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_bigcheck | REDALERT/BIGCHECK.CPP | Whole body `#ifdef WOLAPI_INTEGRATION` BIGCHECK.CPP:19-81 (lib.rs doc) | lib.rs 24 lines, 0 pub fn, no generated.rs |
+| cnc_class | (no shipped TU) | Empty scaffold, compiled-out convention (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
 
-Verification for the 35 crates above: `cargo test --tests` and clippy pass
+Verification for the 39 crates above: `cargo test --tests` and clippy pass
 with 0 tests (nothing to run). Waivers recorded wave-3 (fix/1to1-blockers-wave3).

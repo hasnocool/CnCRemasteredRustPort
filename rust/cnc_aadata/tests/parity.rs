@@ -1,23 +1,19 @@
 use cnc_aadata::*;
-use std::sync::Mutex;
-
-/// The Win32 surface is process-global; every test that scripts it holds this.
-static SCRIPT: Mutex<()> = Mutex::new(());
 
 /// `AADATA.CPP:7-23`: 7 static aircraft type records.
 /// Expect exactly 7 aircraft types initialized.
 #[test]
 fn seven_aircraft_types_initialized() {
-    unsafe { cnc_adata_init_heap() };
-    let count = cnc_adata_heap_count();
+    init_heap();
+    let count = heap_count();
     assert_eq!(count, 7, "AADATA.CPP:7 static records should initialize 7 aircraft types");
 }
 
 /// `AADATA.CPP`: `AircraftTypeClass::Init_Heap` copies the 7 shipped records.
 #[test]
 fn init_heap_copies_seven_records() {
-    unsafe { cnc_adata_init_heap() };
-    let count = cnc_adata_heap_count();
+    init_heap();
+    let count = heap_count();
     // After init, heap should have 7 active entries
     assert_eq!(count, 7, "Init_Heap should copy 7 aircraft records onto the fixed heap");
 }
@@ -26,24 +22,22 @@ fn init_heap_copies_seven_records() {
 #[test]
 fn aircraft_type_constants_match_cpp() {
     // From generated adata.raw.rs - the 7 aircraft types initialized in AADATA.CPP static init:
-    // BadgerPlane(AIRCRAFT_BADGER), U2Plane(AIRCRAFT_U2), MigPlane(AIRCRAFT_MIG),
-    // YakPlane(AIRCRAFT_YAK), TransportHeli(AIRCRAFT_TRANSPORT), AttackHeli(AIRCRAFT_LONGBOW), OrcaHeli(AIRCRAFT_HIND)
-    use cnc_aadata::AircraftType;
+    // BadgerPlane(AircraftType_AIRCRAFT_BADGER), U2Plane(AircraftType_AIRCRAFT_U2), MigPlane(AircraftType_AIRCRAFT_MIG),
+    // YakPlane(AircraftType_AIRCRAFT_YAK), TransportHeli(AircraftType_AIRCRAFT_TRANSPORT), AttackHeli(AircraftType_AIRCRAFT_LONGBOW), OrcaHeli(AircraftType_AIRCRAFT_HIND)
     // These are the 7 types from AADATA.CPP initialization order
-    assert_eq!(AircraftType_AIRCRAFT_BADGER as i32, 1, "AIRCRAFT_BADGER should be 1");
-    assert_eq!(AircraftType_AIRCRAFT_U2 as i32, 2, "AIRCRAFT_U2 should be 2");
-    assert_eq!(AircraftType_AIRCRAFT_MIG as i32, 3, "AIRCRAFT_MIG should be 3");
-    assert_eq!(AircraftType_AIRCRAFT_YAK as i32, 4, "AIRCRAFT_YAK should be 4");
-    assert_eq!(AircraftType_AIRCRAFT_LONGBOW as i32, 5, "AIRCRAFT_LONGBOW should be 5");
-    assert_eq!(AircraftType_AIRCRAFT_HIND as i32, 6, "AIRCRAFT_HIND should be 6");
-    assert_eq!(AircraftType_AIRCRAFT_TRANSPORT as i32, 0, "AIRCRAFT_TRANSPORT should be 0");
-    assert_eq!(AircraftType_AIRCRAFT_COUNT as i32, 7, "AIRCRAFT_COUNT should be 7");
+    assert_eq!(AircraftType_AIRCRAFT_BADGER as i32, 1, "AircraftType_AIRCRAFT_BADGER should be 1");
+    assert_eq!(AircraftType_AIRCRAFT_U2 as i32, 2, "AircraftType_AIRCRAFT_U2 should be 2");
+    assert_eq!(AircraftType_AIRCRAFT_MIG as i32, 3, "AircraftType_AIRCRAFT_MIG should be 3");
+    assert_eq!(AircraftType_AIRCRAFT_YAK as i32, 4, "AircraftType_AIRCRAFT_YAK should be 4");
+    assert_eq!(AircraftType_AIRCRAFT_LONGBOW as i32, 5, "AircraftType_AIRCRAFT_LONGBOW should be 5");
+    assert_eq!(AircraftType_AIRCRAFT_HIND as i32, 6, "AircraftType_AIRCRAFT_HIND should be 6");
+    assert_eq!(AircraftType_AIRCRAFT_TRANSPORT as i32, 0, "AircraftType_AIRCRAFT_TRANSPORT should be 0");
+    assert_eq!(AircraftType_AIRCRAFT_COUNT as i32, 7, "AircraftType_AIRCRAFT_COUNT should be 7");
 }
 
 /// Verify MissionType enum values match generated code.
 #[test]
 fn mission_type_constants_match_cpp() {
-    use cnc_aadata::MissionType;
     // From generated adata.raw.rs - values as produced by cpp2rust
     assert_eq!(MissionType_MISSION_NONE as i32, -1, "MISSION_NONE should be -1");
     assert_eq!(MissionType_MISSION_SLEEP as i32, 0, "MISSION_SLEEP should be 0");

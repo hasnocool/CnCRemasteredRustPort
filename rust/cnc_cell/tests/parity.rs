@@ -1,8 +1,4 @@
 use cnc_cell::*;
-use std::sync::Mutex;
-
-/// The Win32 surface is process-global; every test that scripts it holds this.
-static SCRIPT: Mutex<()> = Mutex::new(());
 
 /// `CELL.CPP`: Map grid cell types.
 /// Verify KindType enum values map to C++ definitions.

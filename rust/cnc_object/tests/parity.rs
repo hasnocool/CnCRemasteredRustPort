@@ -1,8 +1,4 @@
 use cnc_object::*;
-use std::sync::Mutex;
-
-/// The Win32 surface is process-global; every test that scripts it holds this.
-static SCRIPT: Mutex<()> = Mutex::new(());
 
 /// `OBJECT.CPP`: C ABI functions have expected behaviors.
 /// Verify cnc_object_init resets the object class.
