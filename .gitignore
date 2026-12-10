@@ -89,3 +89,7 @@ logs/
 .cache/
 *.tmp
 *.bak
+
+# local agent scratch (not repo truth)
+AGENTS.md
+artifact-inventory.md

@@ -1,7 +1,7 @@
 # CnC Remastered → Rust
 
-Working notes and five working slices for migrating the C&C Remastered
-Collection C++ source to Rust.
+Working notes for migrating the C&C Remastered Collection C++ source
+to Rust (348-crate workspace; see "What works today").
 
 ## Read this first
 
@@ -31,9 +31,7 @@ Three hundred and forty-eight crates — `cnc_support` plus 347 migrated modules
 dependency-free Rust and checked against
 the original C++ with differential harnesses — including on **real asset bytes
 from the installed game** (`SETUP.MIX` plus the on-disk `.INI` files)
-(superseded by `tools/gen_todo.py`'s `assert migrated-modules (crates minus
-cnc_support): 140` — the "fifty-eight modules" tally counted the workspace's
-crates):
+(count enforced by `tools/gen_todo.py` drift check):
 
 | Module | Differential result |
 |---|---|
@@ -218,6 +216,7 @@ missing vendor header, or a genuine typo in the shipped source.
 ## Commands
 
 ```bash
+scripts/ci-local.sh                # primary local CI gate (fmt/clippy/test + harness)
 cd rust && cargo test              # Rust unit tests (debug and release)
 cd rust && cargo test --release
 cd .. && cpp/harness/run.sh        # original C++ vs translated Rust
@@ -227,8 +226,8 @@ tools/reproduce_all.sh             # every regen_*.sh must reproduce its checked
 
 `tools/reproduce_all.sh` is the contract that keeps the two halves honest: a
 re-translation that silently changed shape, or a patch whose post-steps no
-longer match, fails there rather than in a reviewer's diff. All 56 of them
-reproduce today.
+longer match, fails there rather than in a reviewer's diff. All 327 tracked regen scripts reproduce today (347 checked-in
+translations covered).
 
 ## Layout
 
@@ -296,5 +295,5 @@ reproduce today.
 | `cpp/extracted/` | pre-transformed module extractions, one directory per module |
 | `cpp/harness/` | differential tests against the original C++, on real assets |
 | `rust/` | Rust workspace (`cnc_support`, `cnc_base64`, `cnc_crc`, `cnc_lcw`, `cnc_random`, `cnc_fixed`, `cnc_sha`, `cnc_rect`, `cnc_blowfish`, `cnc_lcwuncmp`, `cnc_rgb`, `cnc_hsv`, `cnc_mp`, `cnc_dtable`, `cnc_itable`, `cnc_straw`, `cnc_pipe`, `cnc_crcstraw`, `cnc_crcpipe`, `cnc_b64straw`, `cnc_b64pipe`, `cnc_blwstraw`, `cnc_blowpipe`, `cnc_lcwstraw`, `cnc_lcwpipe`, `cnc_palette`, `cnc_lzo1xc`, `cnc_lzo1xd`, `cnc_lzostraw`, `cnc_lzopipe`, `cnc_lzwstraw`, `cnc_lzwpipe`, `cnc_rndstraw`, `cnc_shastraw`, `cnc_shapipe`, `cnc_pkstraw`, `cnc_pkpipe`, `cnc_cstraw`, `cnc_field`, `cnc_ini`, `cnc_buff`, `cnc_shape`,
-`cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`) |
+`cnc_mixfile`, `cnc_packet`, `cnc_ramfile`, `cnc_bfiofile`, `cnc_xstraw`, `cnc_bmp8`, `cnc_flasher`, `cnc_facing`, `cnc_fuse`, `cnc_intro`, `cnc_intro_td`, `cnc_ipx95`, `cnc_face`, `cnc_door`, `cnc_coord`, `cnc_fly`, …) — truncated list; full 348 in `rust/Cargo.toml` |
 | `docs/` | findings, plan, and minimal repros |

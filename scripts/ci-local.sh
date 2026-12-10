@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ci-local.sh -- central local CI gate (AGENTS.md section 4, 5.2, 14.3, 14.6).
+# ci-local.sh -- central local CI gate (see docs/hybrid-migration.md + TODO.md).
 #
 # Remote CI (.github/workflows/ci.yml) runs this same script, so local and
 # remote validation cannot diverge: change the checks here, not in the
@@ -30,7 +30,7 @@ print_usage() {
     printf '%s\n' \
         "Usage: bash scripts/ci-local.sh [OPTIONS]" \
         "" \
-        "Central local CI gate (AGENTS.md section 4). Remote CI runs this same" \
+        "Central local CI gate. Remote CI runs this same" \
         "script; see docs/development/LOCAL_CI.md and docs/development/CI_WORKFLOW.md." \
         "The script works from any current directory and always uses the rust/" \
         "workspace manifest. It never modifies source files." \
@@ -61,7 +61,7 @@ print_usage() {
         "  - Documentation validation: no doc validation tooling configured." \
         "" \
         "Logging: output is tee'd to logs/ci-local.log, overwritten each run" \
-        "unless --append-log is given (AGENTS.md section 5.2)." \
+        "unless --append-log is given." \
         "" \
         "Exit codes: 0 = all mandatory stages passed; 1 = preflight or mandatory" \
         "stage failure (including missing --full prerequisites); 2 = usage error."
