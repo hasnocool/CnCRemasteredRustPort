@@ -51,6 +51,30 @@ pub use cnc_support::goto_block;
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -64,9 +88,15 @@ pub use generated::*;
 // these drive the identical recorder state in `generated`.
 // ---------------------------------------------------------------------------
 
+// Only the macro below calls this, always with `addr_of_mut!` of a static
+// cell, so the raw pointer is valid for the returned reference's lifetime.
+fn force_cell<T>(cell: *mut std::cell::LazyCell<T>) -> &'static mut T {
+    unsafe { std::cell::LazyCell::force_mut(&mut *cell) }
+}
+
 macro_rules! cell_mut {
     ($name:ident) => {
-        unsafe { std::cell::LazyCell::force_mut(&mut *&raw mut $name) }
+        force_cell(std::ptr::addr_of_mut!($name))
     };
 }
 
@@ -156,9 +186,12 @@ pub fn reset_world() {
     *cell_mut!(CNC_Ini_Triggers_86) = unsafe { std::mem::zeroed() };
     *cell_mut!(CNC_Ini_TriggersCount_87) = 0;
     unsafe {
-        CNC_Ini_ShapeStorage.iter_mut().for_each(|v| *v = 0);
+        (*std::ptr::addr_of_mut!(CNC_Ini_ShapeStorage))
+            .iter_mut()
+            .for_each(|v| *v = 0);
     }
-    *cell_mut!(_ShapeBuffer_88) = unsafe { CNC_Ini_ShapeStorage.as_mut_ptr() };
+    *cell_mut!(_ShapeBuffer_88) =
+        unsafe { (*std::ptr::addr_of_mut!(CNC_Ini_ShapeStorage)).as_mut_ptr() };
     *cell_mut!(_ShapeBufferSize_89) = 16384;
     *cell_mut!(ScenarioInit_90) = 0;
     *cell_mut!(Scenario_91) = 0;
@@ -576,7 +609,7 @@ pub fn player_house_index() -> i32 {
     if p.is_null() {
         return -1;
     }
-    let base = unsafe { cell_mut!(CNC_Ini_Houses_138).as_mut_ptr() };
+    let base = cell_mut!(CNC_Ini_Houses_138).as_mut_ptr();
     ((p as usize - base as usize) / std::mem::size_of::<HouseClass>()) as i32
 }
 pub fn set_player_house(index: i32) {

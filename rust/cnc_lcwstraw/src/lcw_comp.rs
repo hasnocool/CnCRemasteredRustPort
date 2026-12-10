@@ -49,7 +49,7 @@ unsafe fn lcw_comp(source: *const u8, dest: *mut u8, datasize: usize) -> usize {
         return 3;
     }
 
-    let mut out = 0usize; // edi, as an index into dest
+    let mut out: usize; // edi, as an index into dest
 
     // ---- prologue -------------------------------------------------------
     // al = 0x81; stosb; al = source[0]; stosb
@@ -63,13 +63,11 @@ unsafe fn lcw_comp(source: *const u8, dest: *mut u8, datasize: usize) -> usize {
 
     let mut inlen: u32 = 1;
     let mut lenoff: usize = 0; // dest[...] holds the current literal-run count
-    let mut count: usize = 1;
+    let mut count: usize;
     let mut matchoff: usize = 0;
-    let mut ndest: usize;
 
     // ---- _loop ----------------------------------------------------------
     'outer: loop {
-        ndest = out;
         let mut search_from = a1stsrc;
         count = 1;
 
@@ -120,7 +118,6 @@ unsafe fn lcw_comp(source: *const u8, dest: *mut u8, datasize: usize) -> usize {
                     std::ptr::write(dest.add(out + 3), cur);
                     out += 4;
                     src = next_src;
-                    ndest = out;
                     search_from = next_src;
                     // jmp searchloop, with esi advanced per the dec above
                     continue;

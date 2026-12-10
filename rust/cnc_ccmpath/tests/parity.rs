@@ -3,7 +3,7 @@
 //! Every pinned value below is read off the shipped function, not guessed:
 //!
 //! * `MPATH` is **0** in the shipped build -- `REDALERT/DEFINES.H:179`
-//!   (`#define MPATH	0`, "Define this to 1 to enable MPath-specific code"),
+//!   (`#define MPATH  0`, "Define this to 1 to enable MPath-specific code"),
 //!   so the whole `#if(MPATH)` unit compiles out.
 //! * `Init_MPATH`'s live body is exactly `return (1);` --
 //!   `REDALERT/CCMPATH.CPP:53-93`, the `#else` branch at `:89-91`.
@@ -79,7 +79,7 @@ fn destroy_connection_cannot_change_the_callers_copies() {
             assert_eq!(id, sent_id);
             assert_eq!(error, sent_error);
             unsafe {
-                let (mut rid, mut rerror) = (id, error);
+                let (rid, rerror) = (id, error);
                 cnc_ccmpath_destroy_connection(rid, rerror);
                 assert_eq!(id, rid);
                 assert_eq!(error, rerror);

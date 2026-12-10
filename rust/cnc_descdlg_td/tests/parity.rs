@@ -89,7 +89,7 @@ fn the_dialog_geometry_is_the_shipped_enum() {
 fn the_window_and_logic_page_are_set_before_the_buttons() {
     let record = run("", &[KN_RETURN]);
     assert_eq!(record.SetWindowCalls, 1);
-    assert_eq!(record.WindowID, WINDOW_EDITOR as i32);
+    assert_eq!(record.WindowID, WINDOW_EDITOR);
     assert_eq!(
         (record.WinX, record.WinY, record.WinW, record.WinH),
         (OPTION_X, OPTION_Y, OPTION_WIDTH, OPTION_HEIGHT)

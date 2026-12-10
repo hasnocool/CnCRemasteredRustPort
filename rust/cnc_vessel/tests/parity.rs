@@ -1,11 +1,12 @@
 //! Parity checks for the Red Alert `VesselClass` translation.
 //! Expectations read off shipped `VESSEL.CPP`/`VESSEL.H`/`DEFINES.H`; the C++
 //! differential harness drives the same sequences through shipped bodies.
+#![allow(static_mut_refs)]
 use cnc_vessel::*;
 
 fn set_type(index: i32, f: impl Fn(&mut VesselTypeClass)) {
     unsafe {
-        let types = std::cell::LazyCell::force_mut(&mut *&raw mut VesselTypes_176);
+        let types = std::cell::LazyCell::force_mut(&mut VesselTypes_176);
         f(&mut *TFixedIHeapClass_VesselTypeClass_::Ptr_10(
             types, index,
         ));
@@ -58,10 +59,10 @@ fn ctor_defaults() {
 fn recloak_pulse() {
     let mut v = new_vessel();
     // Fresh PulseCountDown(0): Time() == 0, recloak allowed.
-    assert_eq!(unsafe { v.raw.Is_Allowed_To_Recloak() }, true);
+    assert!(unsafe { v.raw.Is_Allowed_To_Recloak() });
     v.raw.PulseCountDown.DelayTime = 100;
     v.raw.PulseCountDown.Started = 0;
-    assert_eq!(unsafe { v.raw.Is_Allowed_To_Recloak() }, false);
+    assert!(!unsafe { v.raw.Is_Allowed_To_Recloak() });
 }
 
 fn door_and_shape() {

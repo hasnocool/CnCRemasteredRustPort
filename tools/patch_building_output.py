@@ -198,6 +198,25 @@ def main():
     # fixed is Copy (two-word union), like cnc_techno.
     text = text.replace("#[repr(C)]\n\npub struct fixed {",
                         "#[repr(C)]\n#[derive(Copy, Clone)]\npub struct fixed {", 1)
+    # --- make harness-driven BuildingClass methods pub ---
+    # Ported from tools/patch_building_td_output.py:504-507 (TD pub-ify step
+    # RA lacked). RA list = methods hand-pubbed in ae46a18, called from
+    # rust/cnc_building/src/lib.rs / tests/parity.rs via `(*b).raw.M(...)`.
+    # TD pattern `\nunsafe fn` misses RA's indented methods, so match indent.
+    for _m in ("Center_Coord", "Can_Demolish", "Can_Capture", "Pip_Count",
+               "Fire_Direction", "Target_Coord"):
+        text, n = re.subn(r"(?m)^([ \t]*)(?:pub )?unsafe fn %s\(" % _m,
+                          r"\1pub unsafe fn %s(" % _m, text)
+        if n == 0:
+            fail("pub-ify pattern not found: %s" % _m)
+    # anon_44 is fixed::Data::Composite. Shipped cpp/extracted/building/
+    # buildingstub.h:1982-1989: `#ifdef BIG_ENDIAN Whole/Fraction #else
+    # Fraction/Whole` -- shipped little-endian order is Fraction below
+    # Whole. cpp2rust emits Whole first; swap to shipped order.
+    text, n = re.subn(r"(pub struct anon_44 \{\n)([ \t]*)pub Whole: u16,\n[ \t]*pub Fraction: u16,",
+                      r"\1\2pub Fraction: u16,\n\2pub Whole: u16,", text, count=1)
+    if n == 0 and not re.search(r"pub struct anon_44 \{\n[ \t]*pub Fraction: u16,\n[ \t]*pub Whole: u16,", text):
+        fail("anon_44 Composite order pattern not found")
     # BuildingClass own SaveLoadPadding is private in raw, dropped by flattening.
     if "pub SaveLoadPadding_BuildingClass" not in text:
         text, n = re.subn(r"(pub struct BuildingClass \{[^}]*?pub PlacementDelay:[^\n]*\n)",

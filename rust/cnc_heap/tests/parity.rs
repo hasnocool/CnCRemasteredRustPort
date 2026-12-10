@@ -275,7 +275,7 @@ fn save_writes_the_count_then_each_index_and_record() {
     expected.extend_from_slice(&3i32.to_le_bytes());
     for index in 0..3i32 {
         expected.extend_from_slice(&index.to_le_bytes());
-        expected.extend(std::iter::repeat(0x30 + index as u8).take(16));
+        expected.extend(std::iter::repeat_n(0x30 + index as u8, 16));
     }
     assert_eq!(stream, expected.as_slice());
 }

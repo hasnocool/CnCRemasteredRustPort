@@ -22,7 +22,7 @@ fn main() {
     let mut ini = cnc_ini::Ini::new();
     println!("load={}", ini.load(&mut source));
     println!("sections={}", ini.section_count());
-    for s in 0..ini.section_count() {
+    if ini.section_count() > 0 {
         // The section names come back through the entry index, which is the
         // only surface the original exposes.
         let mut name = None;
@@ -34,7 +34,6 @@ fn main() {
             }
         }
         let _ = name;
-        break;
     }
     // Walk the file itself for section names, exactly as the harness does.
     let text = std::fs::read(&path).expect("read");

@@ -26,6 +26,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -56,7 +80,9 @@ pub unsafe fn as_reference(type_: InfantryType) -> *const InfantryTypeClass {
 }
 
 /// `InfantryTypeClass::From_Name` (`IDATA.CPP:1966-1984`).
-pub fn from_name(name: *const c_char) -> InfantryType {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn from_name(name: *const c_char) -> InfantryType {
     unsafe { generated::InfantryTypeClass::From_Name(name) }
 }
 
@@ -219,7 +245,7 @@ pub unsafe fn snapshot(unit: *const InfantryTypeClass) -> [i64; SNAPSHOT_LEN] {
     at += 1;
     out[at] = u.Level as i64;
     at += 1;
-    out[at] = u.Pre as i64;
+    out[at] = u.Pre;
     at += 1;
     out[at] = u.Risk as i64;
     at += 1;
@@ -359,7 +385,9 @@ pub extern "C" fn cnc_idata_td_init_theater(theater: TheaterType) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_idata_td_occupy_list(unit: *const InfantryTypeClass) -> *const i16 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_idata_td_occupy_list(unit: *const InfantryTypeClass) -> *const i16 {
     unsafe { occupy_list(unit) }
 }
 

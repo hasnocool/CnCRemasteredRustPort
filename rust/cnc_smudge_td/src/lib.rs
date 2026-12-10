@@ -19,6 +19,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -113,6 +137,8 @@ unsafe fn reset_map() {
 /// Allocate the pool's backing store and reset the world to its shipped
 /// defaults.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_pool_init(count: i32) {
     let mut len = if count <= 0 { POOL_CAP } else { count as usize };
     if len > POOL_CAP {
@@ -147,17 +173,23 @@ pub unsafe extern "C" fn cnc_smudge_pool_init(count: i32) {
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_world_reset(game_active: i32, scenario_init: i32) {
     *generated::smudge_game_active_mut() = game_active != 0;
     *generated::smudge_scenario_init_mut() = scenario_init;
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_map_reset() {
     reset_map();
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_map_dims(x: i32, y: i32, w: i32, h: i32) {
     let map = map_mut();
     map.MapCellX = x;
@@ -167,6 +199,8 @@ pub unsafe extern "C" fn cnc_smudge_map_dims(x: i32, y: i32, w: i32, h: i32) {
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_cell_set(
     index: i32,
     ttype: u8,
@@ -190,6 +224,8 @@ pub unsafe extern "C" fn cnc_smudge_cell_set(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_type_set(
     slot: i32,
     width: i32,
@@ -207,6 +243,8 @@ pub unsafe extern "C" fn cnc_smudge_type_set(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_overlay_type_set(slot: i32, is_wall: i32, name: *const c_char) {
     let entry = &mut generated::overlay_types_mut()[slot as usize];
     entry.IsWall = is_wall as u32;
@@ -214,31 +252,43 @@ pub unsafe extern "C" fn cnc_smudge_overlay_type_set(slot: i32, is_wall: i32, na
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_type_width(slot: i32) -> i32 {
     generated::smudge_types_mut()[slot as usize].Width
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_pool_alloc() -> *mut SmudgeClass {
     SmudgeClass::operator_new(std::mem::size_of::<SmudgeClass>()) as *mut SmudgeClass
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_pool_free(object: *mut SmudgeClass) {
     SmudgeClass::operator_delete(object as *mut c_void);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_pool_id(object: *const SmudgeClass) -> i32 {
     SmudgeHeapClass::ID(pool_mut(), object as *const c_void)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_pool_active() -> i32 {
     pool_mut().ActiveCount
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_make(type_: i8, pos: u32, house: i8) -> *mut SmudgeClass {
     let object = cnc_smudge_pool_alloc();
     if !object.is_null() {
@@ -248,36 +298,50 @@ pub unsafe extern "C" fn cnc_smudge_make(type_: i8, pos: u32, house: i8) -> *mut
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_init() {
     SmudgeClass::Init();
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_mark(object: *mut SmudgeClass, mark: u8) -> bool {
     SmudgeClass::Mark(&mut *object, mark)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_disown(object: *mut SmudgeClass, cell: i16) {
     SmudgeClass::Disown(object, cell);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_read_ini(buffer: *mut c_char) {
     SmudgeClass::Read_INI(buffer);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_write_ini(buffer: *mut c_char) {
     SmudgeClass::Write_INI(buffer);
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_smudge_shape_buffer_size() -> i64 {
     *generated::smudge_shape_buffer_size_mut()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_cell_snapshot(index: i32, out: *mut CellSnapshot) -> i32 {
     let cell = &map_mut().Array[index as usize];
     *out = CellSnapshot {
@@ -295,6 +359,8 @@ pub unsafe extern "C" fn cnc_smudge_cell_snapshot(index: i32, out: *mut CellSnap
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_smudge_object_snapshot(
     object: *const SmudgeClass,
     out: *mut ObjectSnapshot,
@@ -331,6 +397,8 @@ pub fn world_reset(game_active: bool, scenario_init: i32) {
     unsafe { cnc_smudge_world_reset(game_active as i32, scenario_init) }
 }
 
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
 pub fn cell_set(
     index: i32,
     ttype: u8,
@@ -391,7 +459,9 @@ pub fn make(type_: i8, pos: u32, house: i8) -> *mut SmudgeClass {
     unsafe { cnc_smudge_make(type_, pos, house) }
 }
 
-pub fn mark(object: *mut SmudgeClass, mark: u8) -> bool {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn mark(object: *mut SmudgeClass, mark: u8) -> bool {
     unsafe { cnc_smudge_mark(object, mark) }
 }
 
@@ -399,7 +469,9 @@ pub fn init() {
     unsafe { cnc_smudge_init() }
 }
 
-pub fn object_snapshot(object: *const SmudgeClass) -> ObjectSnapshot {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn object_snapshot(object: *const SmudgeClass) -> ObjectSnapshot {
     let mut snapshot = ObjectSnapshot::default();
     unsafe { cnc_smudge_object_snapshot(object, &mut snapshot) };
     snapshot

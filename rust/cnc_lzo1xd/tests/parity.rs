@@ -5,7 +5,6 @@
 //! `t` more; `M4` with `m_pos == op` is the end marker), and the differential
 //! harness pins the compressed bytes against the original C++.
 
-use cnc_lzo1xc;
 use cnc_lzo1xd::{decompress, LZO_E_OK};
 
 /// Round-trip a payload through compress and decompress.

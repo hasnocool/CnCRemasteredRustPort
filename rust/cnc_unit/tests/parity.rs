@@ -1,11 +1,12 @@
 //! Parity checks for the Red Alert `UnitClass` translation.
 //! Expectations read off shipped `UNIT.CPP`/`UNIT.H`/`DEFINES.H`; the C++
 //! differential harness drives the same sequences through shipped bodies.
+#![allow(static_mut_refs)]
 use cnc_unit::*;
 
 fn set_type(index: i32, f: impl Fn(&mut UnitTypeClass)) {
     unsafe {
-        let types = std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_173);
+        let types = std::cell::LazyCell::force_mut(&mut UnitTypes_173);
         f(&mut *TFixedIHeapClass_UnitTypeClass_::Ptr_10(types, index));
     }
 }
@@ -81,21 +82,15 @@ fn pip_and_crew() {
 
 fn flag_attach_remove_and_limbo() {
     let mut u = new_unit();
-    assert_eq!(
-        unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_GOOD) },
-        true
-    );
+    assert!(unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_GOOD) });
     assert_eq!(u.raw.Flagged, HousesType_HOUSE_GOOD);
-    assert_eq!(
-        unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_BAD) },
-        false
-    );
-    assert_eq!(unsafe { UnitClass::Flag_Remove(&mut u.raw) }, true);
+    assert!(!unsafe { UnitClass::Flag_Attach(&mut u.raw, HousesType_HOUSE_BAD) });
+    assert!(unsafe { UnitClass::Flag_Remove(&mut u.raw) });
     assert_eq!(u.raw.Flagged, HousesType_HOUSE_NONE);
-    assert_eq!(unsafe { UnitClass::Flag_Remove(&mut u.raw) }, false);
+    assert!(!unsafe { UnitClass::Flag_Remove(&mut u.raw) });
 
     u.raw.Flagged = HousesType_HOUSE_GOOD;
-    assert_eq!(unsafe { u.raw.Limbo() }, true);
+    assert!(unsafe { u.raw.Limbo() });
     assert_eq!(u.raw.IsInLimbo, 1);
     assert_eq!(u.raw.Flagged, HousesType_HOUSE_NONE);
 }

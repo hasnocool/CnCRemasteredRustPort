@@ -31,6 +31,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -619,7 +643,7 @@ pub fn cell_set(
 
 pub fn cell_get(cell: i32, field: i32) -> i64 {
     unsafe {
-        let c = &generated::StubMapCells_76_get()[((cell as usize) & 0x3FFF)];
+        let c = &generated::StubMapCells_76_get()[(cell as usize) & 0x3FFF];
         match field {
             0 => c.Overlay as i64,
             1 => c.Land as i64,
@@ -639,7 +663,7 @@ pub fn cell_get(cell: i32, field: i32) -> i64 {
 
 pub fn cell_techno_is(cell: i32, techno: *mut TechnoClass) -> i32 {
     unsafe {
-        let c = &generated::StubMapCells_76_get()[((cell as usize) & 0x3FFF)];
+        let c = &generated::StubMapCells_76_get()[(cell as usize) & 0x3FFF];
         (c.TechnoFixture == techno) as i32
     }
 }
@@ -1525,7 +1549,7 @@ pub unsafe extern "C" fn cnc_bullet_cell_techno_is(cell: i32, techno: *mut Techn
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_cell_clear(cell: i32) {
     unsafe {
-        let c = &mut generated::StubMapCells_76_get_mut()[((cell as usize) & 0x3FFF)];
+        let c = &mut generated::StubMapCells_76_get_mut()[(cell as usize) & 0x3FFF];
         *c = CellClass::default();
         c.OverrideLand = std::mem::transmute(-1i8);
     }
@@ -1584,11 +1608,11 @@ pub unsafe extern "C" fn cnc_bullet_map_get(field: i32) -> i64 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_map_remove_obj_is(expected: *const ObjectClass) -> i32 {
-    unsafe { (map().LastRemoveObj == expected) as i32 }
+    (map().LastRemoveObj == expected) as i32
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_map_submit_obj_is(expected: *const ObjectClass) -> i32 {
-    unsafe { (map().LastSubmitObj == expected) as i32 }
+    (map().LastSubmitObj == expected) as i32
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_set_rule(homing: i32, ballistic: i32, gravity: i32) {

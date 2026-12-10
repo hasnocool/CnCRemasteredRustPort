@@ -102,16 +102,16 @@ fn every_diff_record_is_the_difficulty_default() {
 
 #[test]
 fn each_construction_is_independent() {
-    let mut first = rules_default();
+    let mut _first = rules_default();
     let second = rules_default();
-    first.MaxIQ = 9;
-    first.Diff[0].ArmorBias = 0.5;
+    _first.MaxIQ = 9;
+    _first.Diff[0].ArmorBias = 0.5;
     assert_eq!(second.MaxIQ, 5);
     assert_eq!(second.Diff[0].ArmorBias, 1.0);
 
-    let mut a = difficulty_default();
+    let mut _a = difficulty_default();
     let b = difficulty_default();
-    a.CostBias = 4.0;
+    _a.CostBias = 4.0;
     assert_eq!(b.CostBias, 1.0);
 }
 

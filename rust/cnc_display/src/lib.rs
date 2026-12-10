@@ -41,6 +41,30 @@ pub unsafe fn free_unsafe(ptr: *mut std::ffi::c_void) {
     unsafe { free(ptr) }
 }
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -135,7 +159,7 @@ pub fn new_display() -> Box<DisplayClass> {
 }
 
 pub fn new_cell() -> Box<CellClass> {
-    let mut boxed: Box<CellClass> = unsafe { std::mem::zeroed() };
+    let mut boxed: Box<CellClass> = Box::new(unsafe { std::mem::zeroed() });
     unsafe { cell_ctor_fields(&mut *boxed) };
     boxed
 }

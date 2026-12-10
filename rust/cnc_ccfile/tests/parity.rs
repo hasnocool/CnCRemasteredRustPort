@@ -64,7 +64,7 @@ fn the_constructor_sets_the_position_and_takes_the_name() {
     write_file(&path, b"0123456789abcdef");
     let n = cname(path.to_str().unwrap());
 
-    let mut f = unsafe { GameFile::new_named(name_ptr(&n)) };
+    let f = unsafe { GameFile::new_named(name_ptr(&n)) };
     assert_eq!(f.position(), 0, "Position(0)");
     assert!(!f.is_open(), "a fresh object is closed");
     assert!(!f.is_resident(), "no mixfile member");

@@ -23,8 +23,7 @@
 use cnc_gscreen_td::{
     cnc_gscreen_td_add_button, cnc_gscreen_td_blit_display, cnc_gscreen_td_create,
     cnc_gscreen_td_destroy, cnc_gscreen_td_destroy_gadget, cnc_gscreen_td_flag_to_redraw,
-    cnc_gscreen_td_flags, cnc_gscreen_td_init, cnc_gscreen_td_init_clear, cnc_gscreen_td_init_io,
-    cnc_gscreen_td_init_theater, cnc_gscreen_td_input, cnc_gscreen_td_make_gadget,
+    cnc_gscreen_td_flags, cnc_gscreen_td_init, cnc_gscreen_td_input, cnc_gscreen_td_make_gadget,
     cnc_gscreen_td_one_time, cnc_gscreen_td_push_input, cnc_gscreen_td_push_key,
     cnc_gscreen_td_record, cnc_gscreen_td_record_reset, cnc_gscreen_td_remove_button,
     cnc_gscreen_td_render, cnc_gscreen_td_set_seen_width, ICON_PIXEL_W, KN_BUTTON, KN_NONE,

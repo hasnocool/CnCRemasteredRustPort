@@ -18,6 +18,7 @@
 //!   `Conquer_Clip_Text_Print` with `PixWidth` as an `int` width;
 //! * `Color` is a `RemapControlType *`, and `UserData1`/`UserData2` are the
 //!   shipped `unsigned long`, four bytes on Win32, pinned to `u32` here.
+#![allow(static_mut_refs)]
 
 use cnc_txtlabel::*;
 use std::ffi::c_char;

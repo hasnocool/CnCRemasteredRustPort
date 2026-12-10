@@ -3,7 +3,6 @@
 //! vendor source by `cpp/harness/lzo1x_c_diff.cpp`; here round-trip through
 //! the shipped decompressor crate and check the C ABI agrees with safe API.
 
-use cnc_lzo1x_c;
 use cnc_lzo1xd::{decompress, LZO_E_OK};
 
 fn roundtrip(data: &[u8]) {

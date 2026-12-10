@@ -4,6 +4,7 @@
 //! `DEFINES.H` values; the C++ differential harness
 //! (`cpp/harness/house_td_diff.cpp`) drives the same sequences through the
 //! shipped bodies and compares.
+#![allow(static_mut_refs)]
 use std::os::raw::c_char;
 
 use cnc_house_td::*;
@@ -242,7 +243,7 @@ fn can_build_and_read_ini() {
             0,
             1 << HousesType_HOUSE_GOOD,
         );
-        let table = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_71);
+        let table = std::cell::LazyCell::force_mut(&mut BuildingTypes_71);
         table[StructType_STRUCT_REFINERY as usize].Ownable = 1 << HousesType_HOUSE_GOOD;
         cnc_house_td_set_build_level(5);
         cnc_house_td_set_game_to_play(0);
@@ -252,7 +253,7 @@ fn can_build_and_read_ini() {
         HouseClass::Can_Build_32(&h.raw, StructType_STRUCT_REFINERY, HousesType_HOUSE_GOOD)
     });
     unsafe {
-        let table = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_71);
+        let table = std::cell::LazyCell::force_mut(&mut BuildingTypes_71);
         table[StructType_STRUCT_REFINERY as usize].Scenario = 9;
     }
     // Level gate only applies outside GAME_NORMAL for a computer house:
@@ -268,7 +269,7 @@ fn can_build_and_read_ini() {
         )
     });
     unsafe {
-        let table = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_71);
+        let table = std::cell::LazyCell::force_mut(&mut BuildingTypes_71);
         table[StructType_STRUCT_REFINERY as usize].IsBuildable = 0;
     }
     assert!(!unsafe {

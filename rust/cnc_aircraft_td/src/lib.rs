@@ -7,10 +7,34 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use cnc_support::libcshim::{cnc_atoi, cnc_strchr, cnc_strlen, cnc_strncpy};
+use cnc_support::libcshim::{cnc_strchr, cnc_strlen, cnc_strncpy};
 pub use cnc_support::postfix;
 use std::os::raw::c_char;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::fx::*;
     use crate::libcshim::*;
@@ -389,7 +413,7 @@ impl BuildingTypeClass {
 }
 impl UnitTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> UnitType {
-        (-1 as UnitType)
+        -1 as UnitType
     }
     pub unsafe fn Create_One_Of(_this: *const Self, _house: *mut HouseClass) -> *mut ObjectClass {
         std::ptr::null_mut()
@@ -397,7 +421,7 @@ impl UnitTypeClass {
 }
 impl InfantryTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> InfantryType {
-        (-1 as InfantryType)
+        -1 as InfantryType
     }
     pub unsafe fn Create_One_Of(_this: *const Self, _house: *mut HouseClass) -> *mut ObjectClass {
         std::ptr::null_mut()
@@ -405,7 +429,7 @@ impl InfantryTypeClass {
 }
 impl AircraftTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> AircraftType {
-        (-1 as AircraftType)
+        -1 as AircraftType
     }
     pub unsafe fn Create_One_Of(_this: *const Self, _house: *mut HouseClass) -> *mut ObjectClass {
         std::ptr::null_mut()
@@ -413,7 +437,7 @@ impl AircraftTypeClass {
 }
 impl OverlayTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> OverlayType {
-        (-1 as OverlayType)
+        -1 as OverlayType
     }
 }
 
@@ -827,9 +851,9 @@ impl AbstractClass {
 impl ObjectClass {
     pub unsafe fn Class_Of(_this: *const Self) -> *const TechnoTypeClass {
         static DUMMY: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-        (*DUMMY.get_or_init(|| {
+        *DUMMY.get_or_init(|| {
             Box::leak(Box::new(unsafe { std::mem::zeroed() })) as *const TechnoTypeClass as usize
-        }) as *const TechnoTypeClass)
+        }) as *const TechnoTypeClass
     }
     pub unsafe fn Mark(_this: *const Self, _mark: MarkType) {}
     pub unsafe fn Can_Enter_Cell(_this: *const Self, _cell: i16, _facing: FacingType) -> MoveType {
@@ -1358,7 +1382,7 @@ pub unsafe fn WWWritePrivateProfileString_173(
     true
 }
 pub unsafe fn XYP_Coord_149(x: i32, y: i32) -> u32 {
-    (((x << 8) | (y & 0xFF)) as u32)
+    ((x << 8) | (y & 0xFF)) as u32
 }
 pub unsafe fn rand_169() -> i32 {
     0
@@ -1400,9 +1424,9 @@ pub unsafe fn strtok_171(string: *mut c_char, delimiters: *const c_char) -> *mut
 impl BulletTypeClass {
     pub unsafe fn As_Reference(_type: BulletType) -> *const BulletTypeClass {
         static DUMMY: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-        (*DUMMY.get_or_init(|| {
+        *DUMMY.get_or_init(|| {
             Box::leak(Box::new(unsafe { std::mem::zeroed() })) as *const BulletTypeClass as usize
-        }) as *const BulletTypeClass)
+        }) as *const BulletTypeClass
     }
 }
 
@@ -1534,7 +1558,7 @@ pub unsafe fn Cardinal_To_Fixed_160(base: u32, cardinal: u32) -> u32 {
     if base == 0 {
         cardinal
     } else {
-        ((cardinal << 8) / base)
+        (cardinal << 8) / base
     }
 }
 pub unsafe fn Coord_Add_187(coord: u32, add: i64) -> u32 {
@@ -1556,7 +1580,7 @@ pub unsafe fn Sound_Effect_201(_sound: i32, _volume: i32, _priority: i32) {}
 pub unsafe fn Sound_Effect_204(_sound: i32, _coord: u32) {}
 pub unsafe fn Speak_161(_vox: VoxType, _house: *mut HouseClass, _coord: u32) {}
 pub unsafe fn XYP_Coord_188(x: i32, y: i32) -> u32 {
-    (((x << 8) | (y & 0xFF)) as u32)
+    ((x << 8) | (y & 0xFF)) as u32
 }
 pub unsafe fn Queue_Mission_198(
     _whom: u16,

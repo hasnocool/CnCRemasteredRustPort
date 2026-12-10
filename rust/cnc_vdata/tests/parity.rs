@@ -120,12 +120,21 @@ fn the_table_is_the_five_shipped_entries() {
 #[test]
 fn from_name_is_case_insensitive_and_returns_none_for_a_miss() {
     ensure_heap();
-    assert_eq!(from_name(c"ss".as_ptr()), VesselType_VESSEL_SS);
-    assert_eq!(from_name(c"CA".as_ptr()), VesselType_VESSEL_CA);
-    assert_eq!(from_name(c"LST".as_ptr()), VesselType_VESSEL_TRANSPORT);
-    assert_eq!(from_name(c"pt".as_ptr()), VesselType_VESSEL_PT);
-    assert_eq!(from_name(c"nope".as_ptr()), VesselType_VESSEL_NONE);
-    assert_eq!(from_name(std::ptr::null()), VesselType_VESSEL_NONE);
+    assert_eq!(unsafe { from_name(c"ss".as_ptr()) }, VesselType_VESSEL_SS);
+    assert_eq!(unsafe { from_name(c"CA".as_ptr()) }, VesselType_VESSEL_CA);
+    assert_eq!(
+        unsafe { from_name(c"LST".as_ptr()) },
+        VesselType_VESSEL_TRANSPORT
+    );
+    assert_eq!(unsafe { from_name(c"pt".as_ptr()) }, VesselType_VESSEL_PT);
+    assert_eq!(
+        unsafe { from_name(c"nope".as_ptr()) },
+        VesselType_VESSEL_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(std::ptr::null()) },
+        VesselType_VESSEL_NONE
+    );
 }
 
 #[test]

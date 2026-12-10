@@ -11,8 +11,32 @@
 //! a Rust allocation and the frees as libc-sized ones, which do not match.
 //! `tools/patch_buff_output.py` spells both frees as the allocation they undo.
 
-use std::ffi::{c_char, c_void};
+use std::ffi::c_void;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     include!("generated.rs");
 
@@ -207,6 +231,8 @@ pub unsafe extern "C" fn cnc_buff_destroy(handle: *mut BufferHandle) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_buff_reset(handle: *mut BufferHandle) {
     if let Some(h) = handle.as_mut() {
         h.buffer.reset();
@@ -214,6 +240,8 @@ pub unsafe extern "C" fn cnc_buff_reset(handle: *mut BufferHandle) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_buff_get_buffer(handle: *const BufferHandle) -> *mut c_void {
     match handle.as_ref() {
         Some(h) => h.buffer.as_ptr(),
@@ -222,6 +250,8 @@ pub unsafe extern "C" fn cnc_buff_get_buffer(handle: *const BufferHandle) -> *mu
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_buff_get_size(handle: *const BufferHandle) -> i64 {
     match handle.as_ref() {
         Some(h) => h.buffer.size(),
@@ -230,6 +260,8 @@ pub unsafe extern "C" fn cnc_buff_get_size(handle: *const BufferHandle) -> i64 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_buff_is_valid(handle: *const BufferHandle) -> i32 {
     match handle.as_ref() {
         Some(h) => i32::from(h.buffer.is_valid()),
@@ -243,11 +275,8 @@ pub unsafe extern "C" fn cnc_buff_is_valid(handle: *const BufferHandle) -> i32 {
 /// Both handles must be live.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_buff_assign(dest: *mut BufferHandle, source: *const BufferHandle) {
-    match (dest.as_mut(), source.as_ref()) {
-        (Some(d), Some(s)) => {
-            d.buffer.assign(&s.buffer);
-        }
-        _ => {}
+    if let (Some(d), Some(s)) = (dest.as_mut(), source.as_ref()) {
+        d.buffer.assign(&s.buffer);
     }
 }
 

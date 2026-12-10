@@ -42,8 +42,5 @@ fn every_entry_is_within_the_documented_range() {
     for i in 0..DIFF_TABLE_LEN {
         let value = diff(i).expect("in range");
         assert!((-61436..=61436).contains(&value), "index {i} = {value}");
-        // Only values divisible by 1 occur, and the source uses them all; a
-        // byte-swap or stride error would break the divisibility pattern.
-        assert_eq!(value % 1, 0, "index {i}");
     }
 }

@@ -62,6 +62,8 @@ fn cstr(p: *const c_char) -> String {
         .into_owned()
 }
 
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
 fn new_drop(
     font_h: i32,
     font_ys: i32,
@@ -78,7 +80,7 @@ fn new_drop(
 ) -> Box<DropList> {
     set_font(font_h, font_ys);
     reset_print_record();
-    DropList::new(id, text, max_len, flags, x, y, w, h, up, down)
+    unsafe { DropList::new(id, text, max_len, flags, x, y, w, h, up, down) }
 }
 
 #[test]
@@ -163,8 +165,8 @@ fn add_item_copies_and_appends() {
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
-    assert_eq!(drop.add_item(text(b"alpha\0")), 0);
-    assert_eq!(drop.add_item(text(b"beta\0")), 1);
+    assert_eq!(unsafe { drop.add_item(text(b"alpha\0")) }, 0);
+    assert_eq!(unsafe { drop.add_item(text(b"beta\0")) }, 1);
     assert_eq!(drop.list_count(), 2);
     assert_eq!(cstr(drop.text()), "beta", "Add_Item writes through String");
     assert!(drop.is_to_repaint(), "Add_Item flags the redraw");
@@ -192,9 +194,9 @@ fn set_selected_index_is_the_shipped_body() {
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
-    drop.add_item(text(b"alpha\0"));
-    drop.add_item(text(b"beta\0"));
-    drop.add_item(text(b"gamma\0"));
+    unsafe { drop.add_item(text(b"alpha\0")) };
+    unsafe { drop.add_item(text(b"beta\0")) };
+    unsafe { drop.add_item(text(b"gamma\0")) };
 
     drop.set_selected_index(1);
     assert_eq!(drop.list_selected_index(), 1);
@@ -226,10 +228,10 @@ fn set_selected_index_text_matches_case_insensitively() {
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
-    drop.add_item(text(b"Alpha\0"));
-    drop.add_item(text(b"BETA\0"));
-    drop.add_item(text(b"gamma\0"));
-    drop.set_selected_index_text(text(b"beta\0"));
+    unsafe { drop.add_item(text(b"Alpha\0")) };
+    unsafe { drop.add_item(text(b"BETA\0")) };
+    unsafe { drop.add_item(text(b"gamma\0")) };
+    unsafe { drop.set_selected_index_text(text(b"beta\0")) };
     assert_eq!(drop.list_selected_index(), 1, "BETA matched by beta");
     assert_eq!(cstr(drop.text()), "BETA", "the stored spelling is copied");
 }
@@ -294,8 +296,8 @@ fn the_list_peer_copies_the_current_item_and_answers_the_key() {
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
-    drop.add_item(text(b"one\0"));
-    drop.add_item(text(b"two\0"));
+    unsafe { drop.add_item(text(b"one\0")) };
+    unsafe { drop.add_item(text(b"two\0")) };
     drop.set_selected_index(1);
     let (_, key) = drop.peer_to_peer(0x0001, 0, 0);
     assert_eq!(key, 9 | 0x8000);
@@ -378,7 +380,7 @@ fn the_copy_constructor_copies_shallowly_and_rebinds_peers() {
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
-    src.add_item(text(b"one\0"));
+    unsafe { src.add_item(text(b"one\0")) };
     src.set_selected_index(0);
 
     let cpy = DropList::copy_of(&src);
@@ -417,7 +419,7 @@ fn the_assignment_copies_the_state_and_rebinds_peers() {
         &up as *const Shape as *const c_void,
         &down as *const Shape as *const c_void,
     );
-    src.add_item(text(b"item\0"));
+    unsafe { src.add_item(text(b"item\0")) };
     src.set_selected_index(0);
     let mut dst = new_drop(
         5,
@@ -465,8 +467,8 @@ fn a_too_long_list_installs_the_scroll_bar() {
     );
     assert_eq!(drop.list_line_height(), 7);
     assert_eq!(drop.list_line_count(), 1);
-    drop.add_item(text(b"a\0"));
-    drop.add_item(text(b"b\0"));
+    unsafe { drop.add_item(text(b"a\0")) };
+    unsafe { drop.add_item(text(b"b\0")) };
     assert!(drop.list_is_scroll_active());
     assert_eq!(drop.list_width(), 100, "narrowed by the 11px slider");
     assert_eq!(drop.peer_flags(), 1 | 2 | 4 | 8 | 16);

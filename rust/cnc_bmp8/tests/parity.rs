@@ -164,8 +164,7 @@ fn init_builds_the_palette_with_the_shipped_channel_order() {
     // that is, `rgbBlue = i`, `rgbGreen = i*3`, `rgbRed = i*7`, `rgbReserved =
     // 0`. The module's `palPalEntry[i]` reads those four bytes in order and
     // names them peRed, peGreen, peBlue, peFlags.
-    for i in 0..256usize {
-        let e = p.colors[i];
+    for (i, &e) in p.colors.iter().enumerate() {
         let expected_red = (i & 0xFF) as u8;
         let expected_green = ((i * 3) & 0xFF) as u8;
         let expected_blue = ((i * 7) & 0xFF) as u8;

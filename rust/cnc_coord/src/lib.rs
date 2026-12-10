@@ -51,6 +51,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -452,12 +476,12 @@ pub unsafe extern "C" fn cnc_coord_spillage_list(
     let list = coord_spillage_list(c as u32, maxsize);
     *count = list_len(&list);
     static mut STORAGE: Vec<i16> = Vec::new();
-    STORAGE.clear();
+    (*std::ptr::addr_of_mut!(STORAGE)).clear();
     for v in &list {
-        STORAGE.push(*v);
+        (*std::ptr::addr_of_mut!(STORAGE)).push(*v);
     }
-    STORAGE.push(REFRESH_EOL as i16);
-    STORAGE.as_ptr()
+    (*std::ptr::addr_of_mut!(STORAGE)).push(REFRESH_EOL as i16);
+    (*std::ptr::addr_of_mut!(STORAGE)).as_ptr()
 }
 
 /// The rectangle spillage list, the same way.
@@ -471,12 +495,12 @@ pub unsafe extern "C" fn cnc_coord_spillage_list_rect(
     let list = coord_spillage_list_rect(c as u32, &*rect, nocenter != 0);
     *count = list_len(&list);
     static mut STORAGE: Vec<i16> = Vec::new();
-    STORAGE.clear();
+    (*std::ptr::addr_of_mut!(STORAGE)).clear();
     for v in &list {
-        STORAGE.push(*v);
+        (*std::ptr::addr_of_mut!(STORAGE)).push(*v);
     }
-    STORAGE.push(REFRESH_EOL as i16);
-    STORAGE.as_ptr()
+    (*std::ptr::addr_of_mut!(STORAGE)).push(REFRESH_EOL as i16);
+    (*std::ptr::addr_of_mut!(STORAGE)).as_ptr()
 }
 
 #[test]

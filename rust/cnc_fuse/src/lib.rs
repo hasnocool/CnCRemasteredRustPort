@@ -2,6 +2,30 @@ use std::ffi::{c_char, c_void};
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -67,22 +91,22 @@ impl Fuse {
 
     /// `Timer`: frames until the fuse fires, or zero.
     pub fn timer(&self) -> u8 {
-        unsafe { self.raw.Timer }
+        self.raw.Timer
     }
 
     /// `Arming`: frames before the fuse starts looking for closeness.
     pub fn arming(&self) -> u8 {
-        unsafe { self.raw.Arming }
+        self.raw.Arming
     }
 
     /// `HeadTo`: the coordinate the fuse is watching.
     pub fn head_to(&self) -> Coordinate {
-        unsafe { self.raw.HeadTo }
+        self.raw.HeadTo
     }
 
     /// `Proximity`: the closeness last seen, as a signed 16-bit value.
     pub fn proximity(&self) -> i16 {
-        unsafe { self.raw.Proximity }
+        self.raw.Proximity
     }
 
     /// `Arm_Fuse`: set the countdown and the target.

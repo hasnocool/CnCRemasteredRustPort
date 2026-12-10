@@ -27,6 +27,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -138,7 +162,7 @@ fn mouse_y() -> i32 {
 fn rec_hide_mouse(x1: i32, y1: i32, x2: i32, y2: i32) {
     unsafe {
         let i = DRAW_RECORD.HideCalls;
-        if i >= 0 && i < 8 {
+        if (0..8).contains(&i) {
             let i = i as usize;
             DRAW_RECORD.HideX1[i] = x1;
             DRAW_RECORD.HideY1[i] = y1;
@@ -158,7 +182,7 @@ fn rec_show_mouse() {
 fn rec_draw_box(x: i32, y: i32, w: i32, h: i32, style: u32, filled: bool) {
     unsafe {
         let i = DRAW_RECORD.BoxCalls;
-        if i >= 0 && i < 8 {
+        if (0..8).contains(&i) {
             let i = i as usize;
             DRAW_RECORD.BoxX[i] = x;
             DRAW_RECORD.BoxY[i] = y;
@@ -174,7 +198,7 @@ fn rec_draw_box(x: i32, y: i32, w: i32, h: i32, style: u32, filled: bool) {
 fn rec_fill_rect(sx: i32, sy: i32, dx: i32, dy: i32, color: u8) {
     unsafe {
         let i = DRAW_RECORD.FillCalls;
-        if i >= 0 && i < 8 {
+        if (0..8).contains(&i) {
             let i = i as usize;
             DRAW_RECORD.FillX1[i] = sx;
             DRAW_RECORD.FillY1[i] = sy;
@@ -198,19 +222,19 @@ static mut THE_SCHEME: RemapControlType = RemapControlType { Bright: 15 };
 static mut STUCK_ON: *mut GaugeClass = std::ptr::null_mut();
 
 fn slider_logic_page() -> *mut GraphicViewPortClass {
-    unsafe { &raw mut SEEN_BUFF }
+    &raw mut SEEN_BUFF
 }
 
 fn slider_seen_buff() -> *mut GraphicViewPortClass {
-    unsafe { &raw mut SEEN_BUFF }
+    &raw mut SEEN_BUFF
 }
 
 fn slider_color_scheme() -> *mut RemapControlType {
-    unsafe { &raw mut THE_SCHEME }
+    &raw mut THE_SCHEME
 }
 
 fn slider_stuck_on_ptr() -> *mut *mut GaugeClass {
-    unsafe { &raw mut STUCK_ON }
+    &raw mut STUCK_ON
 }
 
 /// The shipped `GaugeClass::StuckOn`, for tests and the harness.
@@ -279,12 +303,10 @@ impl Slider {
     /// else for a null peer.
     pub fn peer_to_peer(&mut self, flags: u32, which: i32) {
         let mut key: KeyNumType = KN_NONE;
-        let whom = unsafe {
-            match which {
-                1 => self.raw.PlusGadget as *mut generated::ControlClass,
-                2 => self.raw.MinusGadget as *mut generated::ControlClass,
-                _ => std::ptr::null_mut(),
-            }
+        let whom = match which {
+            1 => self.raw.PlusGadget as *mut generated::ControlClass,
+            2 => self.raw.MinusGadget as *mut generated::ControlClass,
+            _ => std::ptr::null_mut(),
         };
         unsafe { SliderClass::Peer_To_Peer(&mut self.raw, flags, &mut key, whom) }
     }
@@ -506,6 +528,8 @@ pub unsafe extern "C" fn cnc_slider_peer_to_peer(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_maximum(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -514,6 +538,8 @@ pub unsafe extern "C" fn cnc_slider_get_maximum(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_value(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -522,6 +548,8 @@ pub unsafe extern "C" fn cnc_slider_get_value(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_thumb(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -530,6 +558,8 @@ pub unsafe extern "C" fn cnc_slider_get_thumb(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_thumb_size(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -538,6 +568,8 @@ pub unsafe extern "C" fn cnc_slider_get_thumb_size(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_thumb_start(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -546,6 +578,8 @@ pub unsafe extern "C" fn cnc_slider_get_thumb_start(slider: *mut Slider) -> i32 
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_horizontal(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -554,6 +588,8 @@ pub unsafe extern "C" fn cnc_slider_get_horizontal(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_belongs(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -562,6 +598,8 @@ pub unsafe extern "C" fn cnc_slider_get_belongs(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_colorized(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -570,6 +608,8 @@ pub unsafe extern "C" fn cnc_slider_get_colorized(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_to_repaint(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -578,6 +618,8 @@ pub unsafe extern "C" fn cnc_slider_get_to_repaint(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_x(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -586,6 +628,8 @@ pub unsafe extern "C" fn cnc_slider_get_x(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_y(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -594,6 +638,8 @@ pub unsafe extern "C" fn cnc_slider_get_y(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_width(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -602,6 +648,8 @@ pub unsafe extern "C" fn cnc_slider_get_width(slider: *mut Slider) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_slider_get_height(slider: *mut Slider) -> i32 {
     if slider.is_null() {
         return 0;
@@ -679,7 +727,7 @@ pub extern "C" fn cnc_slider_set_mouse(x: i32, y: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_slider_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }
 
 #[no_mangle]

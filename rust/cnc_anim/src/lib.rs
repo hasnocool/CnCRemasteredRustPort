@@ -33,6 +33,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -594,7 +618,7 @@ pub fn cell_set(
 
 pub fn cell_get(cell: i32, field: i32) -> i64 {
     unsafe {
-        let c = &generated::StubMapCells_79_get()[((cell as usize) & 0x3FFF)];
+        let c = &generated::StubMapCells_79_get()[(cell as usize) & 0x3FFF];
         match field {
             0 => c.Overlay as i64,
             1 => c.Land as i64,
@@ -614,7 +638,7 @@ pub fn cell_get(cell: i32, field: i32) -> i64 {
 
 pub fn cell_techno_is(cell: i32, techno: *mut TechnoClass) -> i32 {
     unsafe {
-        let c = &generated::StubMapCells_79_get()[((cell as usize) & 0x3FFF)];
+        let c = &generated::StubMapCells_79_get()[(cell as usize) & 0x3FFF];
         (c.TechnoFixture == techno) as i32
     }
 }
@@ -1522,7 +1546,7 @@ pub unsafe extern "C" fn cnc_anim_cell_techno_is(cell: i32, techno: *mut TechnoC
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_cell_clear(cell: i32) {
     unsafe {
-        let c = &mut generated::StubMapCells_79_get_mut()[((cell as usize) & 0x3FFF)];
+        let c = &mut generated::StubMapCells_79_get_mut()[(cell as usize) & 0x3FFF];
         *c = CellClass::default();
         c.OverrideLand = std::mem::transmute(-1i8);
     }
@@ -1584,11 +1608,11 @@ pub unsafe extern "C" fn cnc_anim_map_get(field: i32) -> i64 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_map_remove_obj_is(expected: *const ObjectClass) -> i32 {
-    unsafe { (map().LastRemoveObj == expected) as i32 }
+    (map().LastRemoveObj == expected) as i32
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_map_submit_obj_is(expected: *const ObjectClass) -> i32 {
-    unsafe { (map().LastSubmitObj == expected) as i32 }
+    (map().LastSubmitObj == expected) as i32
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_set_rule(atom_damage: i32, drop_zone_radius: i32) {
@@ -2046,7 +2070,7 @@ pub unsafe extern "C" fn cnc_anim_gold_remap_is(expected: usize) -> i32 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_map_sight_house_is(expected: *mut HouseClass) -> i32 {
-    unsafe { (map().LastSightHouse == expected) as i32 }
+    (map().LastSightHouse == expected) as i32
 }
 
 #[no_mangle]
@@ -2056,18 +2080,16 @@ pub unsafe extern "C" fn cnc_anim_house_set_remap(h: *mut HouseClass, ptr: usize
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_map_reset_sight() {
-    unsafe {
-        let m = map();
-        m.LastSightCell = 0;
-        m.LastSightRange = 0;
-        m.LastSightHouse = std::ptr::null_mut();
-        m.LastSightIncremental = false;
-    }
+    let m = map();
+    m.LastSightCell = 0;
+    m.LastSightRange = 0;
+    m.LastSightHouse = std::ptr::null_mut();
+    m.LastSightIncremental = false;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_cell_set_tiberium(cell: i32, level: i32) {
     unsafe {
-        generated::StubMapCells_79_get_mut()[((cell as usize) & 0x3FFF)].TiberiumLevel = level;
+        generated::StubMapCells_79_get_mut()[(cell as usize) & 0x3FFF].TiberiumLevel = level;
     }
 }
 #[no_mangle]

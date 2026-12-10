@@ -4,6 +4,7 @@
 //! and `DEFINES.H` values; the C++ differential harness
 //! (`cpp/harness/aircraft_td_diff.cpp`) drives the same sequences through
 //! the shipped bodies and compares.
+#![allow(static_mut_refs)]
 use cnc_aircraft_td::*;
 
 fn new_air(type_: AircraftType, house: HousesType) -> Aircraft {
@@ -12,7 +13,7 @@ fn new_air(type_: AircraftType, house: HousesType) -> Aircraft {
 
 fn set_type_field(index: usize, f: impl Fn(&mut AircraftTypeClass)) {
     unsafe {
-        let types = std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTypes_111);
+        let types = std::cell::LazyCell::force_mut(&mut AircraftTypes_111);
         f(&mut types[index]);
     }
 }

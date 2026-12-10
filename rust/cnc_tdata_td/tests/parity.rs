@@ -17,10 +17,10 @@ use cnc_tdata_td::{
     overlap_list, radar_calls, radar_record, reset_create, reset_radar, set_last_theater, snapshot,
     ArmorType_ARMOR_COUNT, ArmorType_ARMOR_NONE, ArmorType_ARMOR_STEEL, ArmorType_ARMOR_WOOD,
     TerrainTypeClass, TerrainType_TERRAIN_COUNT, TerrainType_TERRAIN_FIRST,
-    TerrainType_TERRAIN_NONE, TerrainType_TERRAIN_ROCK3, TerrainType_TERRAIN_ROCK7,
-    TerrainType_TERRAIN_TREE1, TerrainType_TERRAIN_TREE2, TheaterType_THEATER_COUNT,
-    TheaterType_THEATER_DESERT, TheaterType_THEATER_JUNGLE, TheaterType_THEATER_NONE,
-    TheaterType_THEATER_TEMPERATE, TheaterType_THEATER_WINTER, SNAPSHOT_LEN,
+    TerrainType_TERRAIN_NONE, TerrainType_TERRAIN_ROCK7, TerrainType_TERRAIN_TREE1,
+    TheaterType_THEATER_COUNT, TheaterType_THEATER_DESERT, TheaterType_THEATER_JUNGLE,
+    TheaterType_THEATER_NONE, TheaterType_THEATER_TEMPERATE, TheaterType_THEATER_WINTER,
+    SNAPSHOT_LEN,
 };
 
 // `Init` writes the table's `ImageData`, so every case holds this for its
@@ -312,10 +312,22 @@ fn the_constructor_is_the_shipped_initialiser() {
 fn from_name_is_case_insensitive_and_returns_none_for_a_miss() {
     let _serial = serial();
     init();
-    assert_eq!(from_name(c"t01".as_ptr()), TerrainType_TERRAIN_TREE1);
-    assert_eq!(from_name(c"ROCK7".as_ptr()), TerrainType_TERRAIN_ROCK7);
-    assert_eq!(from_name(c"nope".as_ptr()), TerrainType_TERRAIN_NONE);
-    assert_eq!(from_name(std::ptr::null()), TerrainType_TERRAIN_NONE);
+    assert_eq!(
+        unsafe { from_name(c"t01".as_ptr()) },
+        TerrainType_TERRAIN_TREE1
+    );
+    assert_eq!(
+        unsafe { from_name(c"ROCK7".as_ptr()) },
+        TerrainType_TERRAIN_ROCK7
+    );
+    assert_eq!(
+        unsafe { from_name(c"nope".as_ptr()) },
+        TerrainType_TERRAIN_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(std::ptr::null()) },
+        TerrainType_TERRAIN_NONE
+    );
 }
 
 #[test]
@@ -348,12 +360,8 @@ fn init_loads_every_theater_token() {
     let _serial = serial();
     set_last_theater(TheaterType_THEATER_NONE);
     init_theater(TheaterType_THEATER_TEMPERATE);
-    for index in 0..32 {
-        assert_eq!(
-            field(entry(index as i8), 11),
-            TOKENS[index],
-            "token {index}"
-        );
+    for (index, &token) in TOKENS.iter().enumerate() {
+        assert_eq!(field(entry(index as i8), 11), token, "token {index}");
     }
 }
 
@@ -390,7 +398,7 @@ fn create_one_of_constructs_the_shipped_type_and_cell() {
     reset_create();
     let object = unsafe { create_one_of(entry(1), std::ptr::null_mut()) };
     assert!(!object.is_null());
-    assert_eq!(unsafe { create_record(0) }, (1, -1));
+    assert_eq!(create_record(0), (1, -1));
 }
 
 #[test]
@@ -400,7 +408,7 @@ fn create_and_place_uses_the_shipped_cell() {
     reset_create();
     let placed = unsafe { create_and_place(entry(27), 0x0081, 0) };
     assert!(placed);
-    assert_eq!(unsafe { create_record(0) }, (27, 0x0081));
+    assert_eq!(create_record(0), (27, 0x0081));
 }
 
 #[test]

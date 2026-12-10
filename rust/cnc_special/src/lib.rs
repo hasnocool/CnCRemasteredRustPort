@@ -30,6 +30,30 @@ pub use cnc_support::postfix;
 
 use std::ffi::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -239,7 +263,7 @@ pub unsafe fn text_string(text: i32) -> *const c_char {
         472 => b"Select a difficulty level.",
         _ => &[],
     };
-    let mut length = 0usize;
+    let length: usize;
     if source.is_empty()
         && text != 37
         && text != 27
@@ -586,7 +610,7 @@ pub unsafe extern "C" fn cnc_special_input_clear() {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_special_input_add(key: i32) {
-    if INPUT_COUNT < INPUT_KEYS.len() {
+    if INPUT_COUNT < (*std::ptr::addr_of_mut!(INPUT_KEYS)).len() {
         INPUT_KEYS[INPUT_COUNT] = key;
         INPUT_COUNT += 1;
     }

@@ -28,6 +28,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -102,6 +126,7 @@ static mut MOUSE: (i32, i32) = (0, 0);
 
 /// Clear the recorder and put a sentinel in every argument slot, so an
 /// unrecorded call can never be mistaken for a painted zero.
+#[allow(clippy::field_reassign_with_default)]
 pub fn reset_draw_record() {
     let mut blank = DrawRecord::default();
     blank.BoxX = -1;
@@ -179,7 +204,7 @@ pub(crate) fn rec_draw_box(x: i32, y: i32, w: i32, h: i32, style: u32, filled: b
 pub(crate) fn rec_fill_rect(sx: i32, sy: i32, dx: i32, dy: i32, color: u8) {
     unsafe {
         let i = DRAW_RECORD.FillCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.FillX1[i as usize] = sx;
             DRAW_RECORD.FillY1[i as usize] = sy;
             DRAW_RECORD.FillX2[i as usize] = dx;
@@ -491,7 +516,7 @@ pub extern "C" fn cnc_checkbox_set_mouse(x: i32, y: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_checkbox_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }
 
 #[no_mangle]

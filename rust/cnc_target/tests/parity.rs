@@ -7,19 +7,18 @@
 // coordinate helpers `INLINE.H` and `COORD.CPP:69`.
 
 use cnc_target::{
-    as_aircraft, as_animation, as_building, as_bullet, as_cell, as_coord, as_infantry,
-    as_movement_coord, as_object, as_target_cell, as_target_coord, as_team, as_teamtype, as_techno,
-    as_trigger, as_unit, as_vessel, build_target, cell_coord, cell_x, cell_y, coord_cell, coord_x,
-    coord_y, is_target_aircraft, is_target_animation, is_target_building, is_target_bullet,
-    is_target_cell, is_target_infantry, is_target_object, is_target_team, is_target_teamtype,
-    is_target_template, is_target_terrain, is_target_trigger, is_target_triggertype,
-    is_target_unit, is_target_vessel, reset_pools, set_slot, slot, slot_counts, target_kind,
-    target_legal, target_value, xy_coord, RTTI_AIRCRAFT, RTTI_AIRCRAFTTYPE, RTTI_ANIM,
-    RTTI_ANIMTYPE, RTTI_BUILDING, RTTI_BUILDINGTYPE, RTTI_BULLET, RTTI_BULLETTYPE, RTTI_CELL,
-    RTTI_COUNT, RTTI_INFANTRY, RTTI_INFANTRYTYPE, RTTI_NONE, RTTI_OVERLAY, RTTI_OVERLAYTYPE,
-    RTTI_SMUDGE, RTTI_SMUDGETYPE, RTTI_TEAM, RTTI_TEAMTYPE, RTTI_TEMPLATE, RTTI_TERRAIN,
-    RTTI_TERRAINTYPE, RTTI_TRIGGER, RTTI_TRIGGERTYPE, RTTI_UNIT, RTTI_UNITTYPE, RTTI_VESSEL,
-    RTTI_VESSELTYPE, TARGET_EXPONENT, TARGET_MANTISSA, TARGET_NONE,
+    as_building, as_cell, as_coord, as_movement_coord, as_object, as_target_cell, as_target_coord,
+    as_team, as_teamtype, as_techno, as_trigger, as_unit, as_vessel, build_target, cell_coord,
+    cell_x, cell_y, coord_cell, coord_x, coord_y, is_target_aircraft, is_target_animation,
+    is_target_building, is_target_bullet, is_target_cell, is_target_infantry, is_target_object,
+    is_target_team, is_target_teamtype, is_target_template, is_target_terrain, is_target_trigger,
+    is_target_triggertype, is_target_unit, is_target_vessel, reset_pools, set_slot, slot,
+    slot_counts, target_kind, target_legal, target_value, xy_coord, RTTI_AIRCRAFT,
+    RTTI_AIRCRAFTTYPE, RTTI_ANIM, RTTI_ANIMTYPE, RTTI_BUILDING, RTTI_BUILDINGTYPE, RTTI_BULLET,
+    RTTI_BULLETTYPE, RTTI_CELL, RTTI_COUNT, RTTI_INFANTRY, RTTI_INFANTRYTYPE, RTTI_NONE,
+    RTTI_OVERLAY, RTTI_OVERLAYTYPE, RTTI_SMUDGE, RTTI_SMUDGETYPE, RTTI_TEAM, RTTI_TEAMTYPE,
+    RTTI_TEMPLATE, RTTI_TERRAIN, RTTI_TERRAINTYPE, RTTI_TRIGGER, RTTI_TRIGGERTYPE, RTTI_UNIT,
+    RTTI_UNITTYPE, RTTI_VESSEL, RTTI_VESSELTYPE, TARGET_EXPONENT, TARGET_MANTISSA, TARGET_NONE,
 };
 
 /// The pools are process-global (the differential needs that), so every test

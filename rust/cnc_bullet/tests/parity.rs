@@ -28,7 +28,7 @@ fn construction_state() {
     let slot = bullet_type_slot(1);
     bullet_type_set_field(slot, 0, 1);
     let tgt = unsafe { cnc_bullet_build_target(7, 0x1234) };
-    let mut b = Bullet::new(1, tgt, std::ptr::null_mut(), 100, WARHEAD_AP, 40);
+    let b = Bullet::new(1, tgt, std::ptr::null_mut(), 100, WARHEAD_AP, 40);
     assert!(!b.is_null());
     assert!(b.is_active());
     assert_eq!(b.rtti(), RTTI_BULLET);
@@ -53,9 +53,7 @@ fn unlimbo_arms_fuse_and_flies() {
     bullet_type_set_field(slot, 1, 10); // ROT
     let house = make_house(false, false, false, HOUSE_NONE);
     let ty = make_techno_type(0x7100, false, false);
-    let air = make_aircraft(9, house, ty, xy(0x4080, 0x1080), 300, 100, unsafe {
-        std::mem::transmute(3i8)
-    });
+    let air = make_aircraft(9, house, ty, xy(0x4080, 0x1080), 300, 100, 3i8);
     register_object(air as *mut ObjectClass);
     let mut b = Bullet::new(5, 0, air as *mut TechnoClass, 100, WARHEAD_AP, 40);
     b.set_coord(xy(0x1080, 0x2080));

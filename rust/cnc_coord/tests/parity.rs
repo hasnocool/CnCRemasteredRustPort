@@ -464,13 +464,14 @@ fn a_large_objects_list_is_capped() {
 #[test]
 fn the_rectangle_list_walks_the_rectangles_cells() {
     let c = coord(300, 300);
-    let mut r = TRect_unsigned_short_::default();
-    r.X = 300;
-    r.Y = 300;
     // A one-pixel rectangle at the coordinate spills into the centre cell only,
     // and the offset is the rectangle's own cell minus the coordinate's.
-    r.Width = 1;
-    r.Height = 1;
+    let mut r = TRect_unsigned_short_ {
+        X: 300,
+        Y: 300,
+        Width: 1,
+        Height: 1,
+    };
     assert_eq!(
         coord_spillage_list_rect(c, &r, true),
         vec![1548, REFRESH_EOL as i16]

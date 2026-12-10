@@ -39,6 +39,30 @@ use std::ffi::{c_char, c_void};
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use cnc_support::libcshim::*;
     include!("generated.rs");
@@ -92,7 +116,7 @@ impl Buffer {
     /// bytes, which the object does not own.
     pub fn over(bytes: &[u8]) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
-        let mut backing = bytes.to_vec();
+        let backing = bytes.to_vec();
         unsafe {
             generated::Buffer::construct_3(
                 &mut raw,
@@ -274,7 +298,7 @@ impl BufferPipe {
         let Some(backing) = self._backing.as_deref() else {
             return &[];
         };
-        let take = std::cmp::min(unsafe { self.raw.Index }.max(0) as usize, backing.len());
+        let take = std::cmp::min(self.raw.Index.max(0) as usize, backing.len());
         &backing[..take]
     }
 }

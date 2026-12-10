@@ -36,12 +36,11 @@ use cnc_debug_td::{
     stub_seenbuff_last_color, stub_set_as_pointer_result, stub_set_debug_flag,
     stub_set_game_to_play, stub_set_heap, stub_set_keyboard_check_result,
     stub_set_logic_page_calls, stub_set_map_cells, stub_set_map_pixel_coord, stub_set_mono_enabled,
-    stub_set_mono_page, stub_set_mouse, stub_set_net_mono_mode, stub_set_player,
-    stub_set_scenario_init, stub_set_weapon_range, stub_setup_buildings, stub_setup_current,
-    stub_setup_teams, stub_sound_calls, AIRCRAFT_ORCA, ANIM_ART_EXP1, GAME_NORMAL, HOUSE_BAD,
-    HOUSE_GOOD, KN_ALT_BIT, KN_B, KN_BUTTON, KN_C, KN_CTRL_BIT, KN_DELETE, KN_F, KN_F3, KN_F4,
-    KN_F7, KN_GRAVE, KN_INSERT, KN_K, KN_L, KN_M, KN_O, KN_P, KN_R, KN_SHIFT_BIT, KN_W, KN_Z, RED,
-    WARHEAD_HE, WEAPON_RIFLE,
+    stub_set_mono_page, stub_set_mouse, stub_set_player, stub_set_scenario_init,
+    stub_set_weapon_range, stub_setup_buildings, stub_setup_current, stub_setup_teams,
+    stub_sound_calls, AIRCRAFT_ORCA, ANIM_ART_EXP1, GAME_NORMAL, HOUSE_BAD, HOUSE_GOOD, KN_ALT_BIT,
+    KN_B, KN_BUTTON, KN_C, KN_CTRL_BIT, KN_DELETE, KN_F, KN_F3, KN_F4, KN_F7, KN_GRAVE, KN_INSERT,
+    KN_K, KN_L, KN_M, KN_O, KN_P, KN_R, KN_SHIFT_BIT, KN_W, KN_Z, RED, WARHEAD_HE, WEAPON_RIFLE,
 };
 
 static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());

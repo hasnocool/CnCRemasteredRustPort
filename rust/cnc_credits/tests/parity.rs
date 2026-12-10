@@ -21,12 +21,6 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
     SERIAL.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-fn printed_text(record: &cnc_credits::DrawRecord, i: usize) -> &[u8] {
-    let bytes = &record.PrintText[i];
-    let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
-    &bytes[..end]
-}
-
 #[test]
 fn the_shipped_constructor_is_null() {
     let _serial = serial();
@@ -84,7 +78,7 @@ fn the_forced_read_snaps_and_flags_a_redraw() {
     assert_eq!(credit.current(), 1000, "CREDITS.CPP:195-196");
     assert!(credit.is_to_redraw(), "CREDITS.CPP:203");
     assert!(!credit.is_audible(), "a forced snap is silent");
-    assert!(credit.is_up() == false, "the direction is not rewritten");
+    assert!(!credit.is_up(), "the direction is not rewritten");
     assert_eq!(credit.countdown(), 0, "a forced snap skips the delay");
 
     let record = draw_record();

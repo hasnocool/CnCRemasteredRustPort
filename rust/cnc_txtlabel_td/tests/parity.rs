@@ -19,6 +19,7 @@
 //!   `Conquer_Clip_Text_Print` with `PixWidth` converted to `unsigned`;
 //! * `UserData` is the shipped `unsigned long`, four bytes on Win32, pinned to
 //!   `u32` here.
+#![allow(static_mut_refs)]
 
 use cnc_txtlabel_td::*;
 use std::ffi::CString;
@@ -206,7 +207,7 @@ fn set_text_repoints_and_the_next_draw_uses_it() {
     unsafe {
         assert_eq!(
             CNC_TXT_CALL_TEXT,
-            second.as_ptr() as *const i8,
+            second.as_ptr(),
             "the renderer receives the replacement"
         );
     }

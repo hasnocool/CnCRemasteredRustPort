@@ -32,6 +32,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -71,34 +95,34 @@ impl Slider {
     }
 
     pub fn set_maximum(&mut self, value: i32) -> bool {
-        unsafe { generated::SliderClass::Set_Maximum(&mut *self.raw, value) != 0 }
+        unsafe { generated::SliderClass::Set_Maximum(&mut self.raw, value) != 0 }
     }
 
     pub fn set_value(&mut self, value: i32) -> bool {
-        unsafe { generated::SliderClass::Set_Value(&mut *self.raw, value) != 0 }
+        unsafe { generated::SliderClass::Set_Value(&mut self.raw, value) != 0 }
     }
 
     pub fn set_thumb_size(&mut self, value: i32) {
-        unsafe { generated::SliderClass::Set_Thumb_Size(&mut *self.raw, value) }
+        unsafe { generated::SliderClass::Set_Thumb_Size(&mut self.raw, value) }
     }
 
     pub fn bump(&mut self, up: bool) -> bool {
-        unsafe { generated::SliderClass::Bump(&mut *self.raw, up as i32) != 0 }
+        unsafe { generated::SliderClass::Bump(&mut self.raw, up as i32) != 0 }
     }
 
     pub fn step(&mut self, up: bool) -> bool {
-        unsafe { generated::SliderClass::Step(&mut *self.raw, up as i32) != 0 }
+        unsafe { generated::SliderClass::Step(&mut self.raw, up as i32) != 0 }
     }
 
     pub fn action(&mut self, flags: u32, key: &mut i32) -> bool {
         let mut local = *key;
-        let result = unsafe { generated::SliderClass::Action(&mut *self.raw, flags, &mut local) };
+        let result = unsafe { generated::SliderClass::Action(&mut self.raw, flags, &mut local) };
         *key = local;
         result != 0
     }
 
     pub fn draw_me(&mut self, forced: bool) -> bool {
-        unsafe { generated::SliderClass::Draw_Me(&mut *self.raw, forced as i32) != 0 }
+        unsafe { generated::SliderClass::Draw_Me(&mut self.raw, forced as i32) != 0 }
     }
 
     /// `Peer_To_Peer(flags, key, whom)`: a peer gadget was touched. `whom` is
@@ -108,7 +132,7 @@ impl Slider {
         let mut local = *key;
         unsafe {
             generated::SliderClass::Peer_To_Peer(
-                &mut *self.raw,
+                &mut self.raw,
                 flags,
                 &mut local,
                 whom as *mut generated::ControlClass,

@@ -88,11 +88,7 @@ fn the_prefix_deref_helper() {
     assert_eq!(w.prefix_dec_deref(), 4);
     let data = [1i32, 2, 3];
     let mut p = unsafe { data.as_ptr().add(2) };
-    assert_eq!(
-        unsafe { p.prefix_dec_deref() },
-        2,
-        "a pointer is dereferenced"
-    );
+    assert_eq!(p.prefix_dec_deref(), 2, "a pointer is dereferenced");
 }
 
 // ---------------------------------------------------------------------------
@@ -112,7 +108,7 @@ fn the_string_helpers() {
         assert_eq!(cnc_strcmp(c"abc".as_ptr(), c"abc".as_ptr()), 0);
         assert!(cnc_strcmp(c"abc".as_ptr(), c"abd".as_ptr()) < 0);
         assert!(cnc_strcmp(c"abd".as_ptr(), c"abc".as_ptr()) > 0);
-        assert_eq!(cnc_strcmp(c"a".as_ptr(), c"ab".as_ptr()) < 0, true);
+        assert!(cnc_strcmp(c"a".as_ptr(), c"ab".as_ptr()) < 0);
     }
 }
 

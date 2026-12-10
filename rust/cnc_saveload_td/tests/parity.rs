@@ -23,14 +23,14 @@ fn setup_globals() {
     set_player_house(HousesType_HOUSE_GOOD);
     selection_clear();
     // misc scalars
-    unsafe {
-        global_set_pub(0, 777);
-        global_set_pub(1, 55);
-        global_set_pub(2, 3);
-        global_set_pub(3, 99);
-        global_set_pub(4, 1);
-        global_set_pub(5, 2);
-    }
+
+    global_set_pub(0, 777);
+    global_set_pub(1, 55);
+    global_set_pub(2, 3);
+    global_set_pub(3, 99);
+    global_set_pub(4, 1);
+    global_set_pub(5, 2);
+
     for i in 0..28 {
         array_set_pub(0, i, (i * 3) as i64);
     }
@@ -89,21 +89,21 @@ fn target_conversions() {
     heap_names_init();
     unsafe {
         let inf = InfantryTypeClass::As_Reference(InfantryType_INFANTRY_E2);
-        let t = TechnoType_To_Target_75(inf as *const TechnoTypeClass);
+        let t = TechnoType_To_Target_75(inf);
         assert_eq!(t, (3u16 << 12) | 1); // KIND_INFANTRY=3, E2=1
-        assert_eq!(Target_To_TechnoType_76(t), inf as *const TechnoTypeClass);
+        assert_eq!(Target_To_TechnoType_76(t), inf);
         let unt = UnitTypeClass::As_Reference(UnitType_UNIT_MTANK);
-        let t2 = TechnoType_To_Target_75(unt as *const TechnoTypeClass);
+        let t2 = TechnoType_To_Target_75(unt);
         assert_eq!(t2, (2u16 << 12) | 1); // KIND_UNIT=2, MTANK=1
-        assert_eq!(Target_To_TechnoType_76(t2), unt as *const TechnoTypeClass);
+        assert_eq!(Target_To_TechnoType_76(t2), unt);
         let air = AircraftTypeClass::As_Reference(AircraftType_AIRCRAFT_ORCA);
-        let t3 = TechnoType_To_Target_75(air as *const TechnoTypeClass);
+        let t3 = TechnoType_To_Target_75(air);
         assert_eq!(t3, (6u16 << 12) | 4); // KIND_AIRCRAFT=6, ORCA=4
-        assert_eq!(Target_To_TechnoType_76(t3), air as *const TechnoTypeClass);
+        assert_eq!(Target_To_TechnoType_76(t3), air);
         let bld = BuildingTypeClass::As_Reference(StructType_STRUCT_HELIPAD);
-        let t4 = TechnoType_To_Target_75(bld as *const TechnoTypeClass);
+        let t4 = TechnoType_To_Target_75(bld);
         assert_eq!(t4, (4u16 << 12) | 9); // KIND_BUILDING=4, HELIPAD=9
-        assert_eq!(Target_To_TechnoType_76(t4), bld as *const TechnoTypeClass);
+        assert_eq!(Target_To_TechnoType_76(t4), bld);
         assert_eq!(Target_To_TechnoType_76(0), std::ptr::null());
         let other = TechnoTypeClass::default();
         assert_eq!(TechnoType_To_Target_75(&other), 0);
@@ -127,10 +127,10 @@ fn misc_roundtrip() {
     // scramble globals, then load back
     set_scenario(99);
     set_frame(1);
-    unsafe {
-        global_set_pub(0, 0);
-        array_set_pub(0, 0, 0);
-    }
+
+    global_set_pub(0, 0);
+    array_set_pub(0, 0, 0);
+
     selection_clear();
     set_player_ptr(std::ptr::null_mut());
     unsafe {
@@ -143,13 +143,13 @@ fn misc_roundtrip() {
     assert_eq!(player_house(), unsafe {
         HouseClass::As_Pointer(HousesType_HOUSE_GOOD)
     });
-    assert_eq!(unsafe { global_get_pub(0) }, 777);
-    assert_eq!(unsafe { array_get_pub(0, 5) }, 15);
+    assert_eq!(global_get_pub(0), 777);
+    assert_eq!(array_get_pub(0, 5), 15);
     assert_eq!(selection_count(0), 1);
     assert_eq!(selection_get(0, 0), obj1);
     assert_eq!(selection_count(2), 2);
     assert_eq!(selection_get(2, 1), obj1);
-    let win = unsafe { str_get_pub(0) };
+    let win = str_get_pub(0);
     assert_eq!(
         unsafe { std::ffi::CStr::from_ptr(win) }.to_str().unwrap(),
         "WIN.VQ"

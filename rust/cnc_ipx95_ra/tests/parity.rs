@@ -39,13 +39,15 @@ fn the_api_stubs_all_answer_zero() {
     let mut buffer = [0x11u8; 16];
     assert!(!ipx_get_outstanding_buffer95(&mut buffer));
     assert_eq!(
-        ipx_send_packet95(
-            buffer.as_mut_ptr(),
-            buffer.as_mut_ptr(),
-            16,
-            buffer.as_mut_ptr(),
-            buffer.as_mut_ptr()
-        ),
+        unsafe {
+            ipx_send_packet95(
+                buffer.as_mut_ptr(),
+                buffer.as_mut_ptr(),
+                16,
+                buffer.as_mut_ptr(),
+                buffer.as_mut_ptr(),
+            )
+        },
         0
     );
     assert_eq!(ipx_broadcast_packet95_ptr(), 0);
@@ -54,12 +56,14 @@ fn the_api_stubs_all_answer_zero() {
     ipx_close_socket95(0x0451);
     assert_eq!(ipx_get_connection_number95(), 0);
     assert_eq!(
-        ipx_get_local_target95(
-            buffer.as_mut_ptr(),
-            buffer.as_mut_ptr(),
-            0x0451,
-            buffer.as_mut_ptr()
-        ),
+        unsafe {
+            ipx_get_local_target95(
+                buffer.as_mut_ptr(),
+                buffer.as_mut_ptr(),
+                0x0451,
+                buffer.as_mut_ptr(),
+            )
+        },
         0
     );
     ipx_shut_down95();
@@ -69,7 +73,7 @@ fn the_api_stubs_all_answer_zero() {
 /// test above reads as one claim per API stub.
 fn ipx_broadcast_packet95_ptr() -> i32 {
     let mut buffer = [0x11u8; 16];
-    cnc_ipx95_ra::ipx_broadcast_packet95(buffer.as_mut_ptr(), 16)
+    unsafe { cnc_ipx95_ra::ipx_broadcast_packet95(buffer.as_mut_ptr(), 16) }
 }
 
 /// `IPX_Open_Socket` is `-1`, and it is *not* the `*95` stub's `0`. This is the
@@ -154,7 +158,7 @@ fn windowsnt_starts_false() {
 /// the game reads -- pinned individually above, and as a group here.
 #[test]
 fn the_three_sentinel_values_are_not_the_same() {
-    assert_eq!(ipx_initialise(), false);
+    assert!(!ipx_initialise());
     assert_eq!(ipx_open_socket(1), -1);
     assert_eq!(ipx_close_socket(1), 0);
     assert_eq!(ipx_get_connection_number(), -1);

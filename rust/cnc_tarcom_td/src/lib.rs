@@ -37,6 +37,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -66,11 +90,11 @@ static mut UNIT_TYPE: UnitTypeClass = UnitTypeClass {
 static mut WEAPONS: [WeaponTypeClass; WEAPON_COUNT] = [WeaponTypeClass { Sound: -1 }; WEAPON_COUNT];
 
 pub(crate) fn unit_type_ptr() -> *mut UnitTypeClass {
-    unsafe { &raw mut UNIT_TYPE }
+    &raw mut UNIT_TYPE
 }
 
 pub(crate) fn weapons_ptr() -> *mut [WeaponTypeClass; WEAPON_COUNT] {
-    unsafe { &raw mut WEAPONS }
+    &raw mut WEAPONS
 }
 
 /// The harness input, laid out identically to `CNC_TarCom_Config` in
@@ -516,7 +540,7 @@ pub extern "C" fn cnc_tarcom_td_config() -> *mut CNC_TarCom_Config {
 
 #[no_mangle]
 pub extern "C" fn cnc_tarcom_td_record() -> *const CNC_TarCom_Record {
-    unsafe { &raw const RECORD }
+    &raw const RECORD
 }
 
 #[no_mangle]

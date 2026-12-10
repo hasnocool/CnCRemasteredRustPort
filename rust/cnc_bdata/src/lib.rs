@@ -24,6 +24,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -104,13 +128,13 @@ unsafe fn snapshot_of(building: *const BuildingTypeClass) -> [i64; SNAPSHOT_LEN]
     out[33] = b.SightRange as i64;
     out[34] = b.Cost as i64;
     out[35] = b.Level as i64;
-    out[36] = b.Prerequisite as i64;
+    out[36] = b.Prerequisite;
     out[37] = b.Risk as i64;
     out[38] = b.Reward as i64;
     out[39] = b.MaxSpeed as i64;
     out[40] = b.Speed as i64;
     out[41] = b.MaxAmmo as i64;
-    out[42] = b.Ownable as i64;
+    out[42] = b.Ownable;
     out[43] = b.CameoData as usize as i64;
     out[44] = b.Rotation as i64;
     out[45] = b.ROT as i64;

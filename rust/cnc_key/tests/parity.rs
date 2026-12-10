@@ -346,7 +346,7 @@ fn to_ascii_refuses_an_untranslatable_key() {
 fn down_reads_the_async_state() {
     let _serial = SCRIPT.lock().unwrap_or_else(|e| e.into_inner());
     fresh();
-    let mut k = WWKeyboardClass::default();
+    let k = WWKeyboardClass::default();
     unsafe {
         cnc_script_set_async(0x20, -1);
     }

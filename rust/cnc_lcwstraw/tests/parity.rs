@@ -2,11 +2,11 @@ use cnc_lcwstraw::{CompControl, LcwStraw, SourceStraw};
 
 fn payload() -> Vec<u8> {
     let mut v = Vec::new();
-    v.extend(std::iter::repeat(0xAA).take(2000));
+    v.extend(std::iter::repeat_n(0xAA, 2000));
     v.extend((0..1000u32).map(|i| (i * 7 + 3) as u8));
-    v.extend(std::iter::repeat(0x55).take(1500));
+    v.extend(std::iter::repeat_n(0x55, 1500));
     v.extend((0..500u32).map(|i| (i * 11 + 1) as u8));
-    v.extend(std::iter::repeat(0x00).take(3000));
+    v.extend(std::iter::repeat_n(0x00, 3000));
     v
 }
 

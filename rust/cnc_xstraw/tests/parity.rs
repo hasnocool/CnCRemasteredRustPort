@@ -78,10 +78,10 @@ fn a_straw_over_an_empty_buffer_is_valid_but_is_not_read() {
 #[test]
 fn a_buffer_pipe_writes_into_the_buffer() {
     let backing = vec![0u8; 32];
-    let mut buffer = Buffer::over(&backing);
+    let buffer = Buffer::over(&backing);
     assert!(buffer.is_valid());
     {
-        let mut pipe = BufferPipe::from_buffer(&mut buffer);
+        let mut pipe = BufferPipe::from_buffer(&buffer);
         assert!(pipe.is_valid());
         assert_eq!(pipe.put(b"first"), 5, "the write lands in the buffer");
         assert_eq!(pipe.put(b"second"), 6);

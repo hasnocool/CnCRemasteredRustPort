@@ -43,6 +43,30 @@
 
 use std::ffi::c_char;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     include!("generated.rs");
 }
@@ -103,7 +127,7 @@ static mut RECORD: SuperRecord = SuperRecord {
 };
 
 unsafe fn frame_mut() -> &'static mut i32 {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Frame_0))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Frame_0))
 }
 
 pub(crate) unsafe fn fx_speak(voice: c_char) {
@@ -517,12 +541,16 @@ pub extern "C" fn cnc_super_td_cardinal_to_fixed(base: u32, cardinal: u32) -> u3
 
 /// Set the fixture's `Frame` clock.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_super_td_set_frame(value: i32) {
     set_frame(value);
 }
 
 /// Reset the clock and the voice recorder.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_super_td_reset() {
     reset_fixture();
 }

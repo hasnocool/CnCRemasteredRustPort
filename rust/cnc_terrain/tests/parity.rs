@@ -5,9 +5,9 @@ use cnc_terrain::{
     record_ptr, record_reset, set_as_coord_value, set_build_frame_count_return,
     set_cell_clear_float_return, set_cell_clear_return, set_cell_monolith, set_frame,
     set_growth_rate, set_image_null, set_ini_entry, set_is_selected_return, set_object_mark_return,
-    set_object_unlimbo_return, set_occupy, set_overlap, set_radar_icon, set_take_damage_damage_out,
-    set_take_damage_return, set_theater, set_type, DirType_DIR_N, FacingType_FACING_NONE,
-    MarkType_MARK_CHANGE, MarkType_MARK_DOWN, MarkType_MARK_UP, MoveType_MOVE_NO, MoveType_MOVE_OK,
+    set_occupy, set_overlap, set_radar_icon, set_take_damage_damage_out, set_take_damage_return,
+    set_theater, set_type, DirType_DIR_N, FacingType_FACING_NONE, MarkType_MARK_CHANGE,
+    MarkType_MARK_DOWN, MarkType_MARK_UP, MoveType_MOVE_NO, MoveType_MOVE_OK,
     ResultType_RESULT_DESTROYED, ResultType_RESULT_NONE, Terrain, TerrainType_TERRAIN_MINE,
     TerrainType_TERRAIN_NONE, TerrainType_TERRAIN_TREE1, WarheadType_WARHEAD_FIRE,
     WarheadType_WARHEAD_HE, WarheadType_WARHEAD_SA, XY_Coord_5,
@@ -78,7 +78,7 @@ fn constructor_bad_theater_unlimbo_deletes() {
     record_reset();
     setup_tree_type();
     set_theater(1); // type theater mask is only bit0 -> Unlimbo fails
-    let mut t = Terrain::new(TerrainType_TERRAIN_TREE1, 100);
+    let t = Terrain::new(TerrainType_TERRAIN_TREE1, 100);
     assert_eq!(t.get_is_active(), 0);
     let r = rec();
     assert_eq!(r.PoolFree_Calls, 1);
@@ -137,8 +137,6 @@ fn take_damage_small_arms_and_immune_blocked() {
     );
     assert_eq!(res2, ResultType_RESULT_NONE);
     assert_eq!(rec().TakeDamage_Calls, 0);
-    drop(t);
-    drop(t2);
 }
 
 #[test]
@@ -347,13 +345,13 @@ fn limbo_clears_monolith_when_not_in_limbo() {
     t.set_is_in_limbo(0);
     set_cell_monolith(257, true);
     assert!(t.limbo());
-    assert_eq!(cnc_terrain::get_cell_monolith(257), false);
+    assert!(!cnc_terrain::get_cell_monolith(257));
     assert_eq!(rec().ObjectLimbo_Calls, 1);
     // In limbo -> monolith untouched.
     t.set_is_in_limbo(1);
     set_cell_monolith(257, true);
     assert!(t.limbo());
-    assert_eq!(cnc_terrain::get_cell_monolith(257), true);
+    assert!(cnc_terrain::get_cell_monolith(257));
 }
 
 #[test]

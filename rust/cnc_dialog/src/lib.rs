@@ -24,6 +24,30 @@
 
 pub use cnc_support::{libcshim, postfix};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -64,6 +88,8 @@ pub enum VaArg {
 }
 
 pub trait FromVaArg {
+    /// # Safety
+    /// `arg` must be the `VaArg` variant the shipped varargs call passes for this type.
     unsafe fn from_va(arg: &VaArg) -> Self;
 }
 
@@ -530,27 +556,27 @@ pub fn record() -> DialogRecord {
 }
 
 pub fn window_list() -> *mut [[i32; 9]; 9] {
-    unsafe { &raw mut WINDOW_LIST }
+    &raw mut WINDOW_LIST
 }
 
 pub fn seen_buff() -> *mut generated::GraphicViewPortClass {
-    unsafe { &raw mut SEEN_BUFF }
+    &raw mut SEEN_BUFF
 }
 
 pub fn hid_page() -> *mut generated::GraphicViewPortClass {
-    unsafe { &raw mut HID_PAGE }
+    &raw mut HID_PAGE
 }
 
 pub fn logic_page_slot() -> *mut *mut generated::GraphicViewPortClass {
-    unsafe { &raw mut LOGIC_PAGE }
+    &raw mut LOGIC_PAGE
 }
 
 pub fn wwmouse() -> *mut generated::WWMouseClass {
-    unsafe { &raw mut WW_MOUSE }
+    &raw mut WW_MOUSE
 }
 
 pub fn color_remaps() -> *mut [generated::RemapControlType; 11] {
-    unsafe { &raw mut COLOR_REMAPS }
+    &raw mut COLOR_REMAPS
 }
 
 pub fn debug_map() -> bool {
@@ -558,15 +584,15 @@ pub fn debug_map() -> bool {
 }
 
 pub fn font_x_spacing() -> *mut i32 {
-    unsafe { &raw mut FONT_X_SPACING }
+    &raw mut FONT_X_SPACING
 }
 
 pub fn font_y_spacing() -> *mut i32 {
-    unsafe { &raw mut FONT_Y_SPACING }
+    &raw mut FONT_Y_SPACING
 }
 
 pub fn font_height() -> *mut c_char {
-    unsafe { &raw mut FONT_HEIGHT }
+    &raw mut FONT_HEIGHT
 }
 
 pub fn font_token(index: usize) -> *const c_void {
@@ -586,7 +612,7 @@ fn copy_bytes(dest: &mut [u8; 64], source: *const c_char) {
 pub(crate) fn rec_fill_rect(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
     unsafe {
         let index = RECORD.FillCalls;
-        if index >= 0 && index < 64 {
+        if (0..64).contains(&index) {
             RECORD.Fill[index as usize] = BoxCall {
                 x1,
                 y1,
@@ -602,7 +628,7 @@ pub(crate) fn rec_fill_rect(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
 pub(crate) fn rec_draw_rect(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
     unsafe {
         let index = RECORD.DrawRectCalls;
-        if index >= 0 && index < 64 {
+        if (0..64).contains(&index) {
             RECORD.DrawRect[index as usize] = BoxCall {
                 x1,
                 y1,
@@ -618,7 +644,7 @@ pub(crate) fn rec_draw_rect(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
 pub(crate) fn rec_draw_line(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
     unsafe {
         let index = RECORD.DrawLineCalls;
-        if index >= 0 && index < 64 {
+        if (0..64).contains(&index) {
             RECORD.DrawLine[index as usize] = BoxCall {
                 x1,
                 y1,
@@ -634,7 +660,7 @@ pub(crate) fn rec_draw_line(x1: i32, y1: i32, x2: i32, y2: i32, color: i32) {
 pub(crate) fn rec_put_pixel(x: i32, y: i32, color: i32) {
     unsafe {
         let index = RECORD.PutPixelCalls;
-        if index >= 0 && index < 64 {
+        if (0..64).contains(&index) {
             RECORD.PutPixel[index as usize] = BoxCall {
                 x1: x,
                 y1: y,
@@ -650,7 +676,7 @@ pub(crate) fn rec_put_pixel(x: i32, y: i32, color: i32) {
 pub(crate) fn rec_print(text: *const c_char, x: u32, y: u32, fore: i32, back: i32) {
     unsafe {
         let index = RECORD.PrintCalls;
-        if index >= 0 && index < 32 {
+        if (0..32).contains(&index) {
             let mut call = TextCall {
                 text: [0; 64],
                 x,
@@ -668,7 +694,7 @@ pub(crate) fn rec_print(text: *const c_char, x: u32, y: u32, fore: i32, back: i3
 pub(crate) fn rec_blit(x1: i32, y1: i32, x2: i32, y2: i32, w: i32, h: i32, has_source: i32) {
     unsafe {
         let index = RECORD.BlitCalls;
-        if index >= 0 && index < 32 {
+        if (0..32).contains(&index) {
             RECORD.Blit[index as usize] = BlitCall {
                 x1,
                 y1,
@@ -692,7 +718,7 @@ pub(crate) fn rec_logic_page() {
 pub(crate) fn rec_hide_mouse(x1: i32, y1: i32, x2: i32, y2: i32) {
     unsafe {
         let index = RECORD.HideCalls;
-        if index >= 0 && index < 16 {
+        if (0..16).contains(&index) {
             RECORD.Hide[index as usize] = HideCall { x1, y1, x2, y2 };
         }
         RECORD.HideCalls += 1;
@@ -707,7 +733,7 @@ pub(crate) fn rec_show_mouse() {
 
 pub(crate) fn rec_retrieve(name: *const c_char) {
     unsafe {
-        copy_bytes(&mut RECORD.RetrieveName, name);
+        copy_bytes(&mut *std::ptr::addr_of_mut!(RECORD.RetrieveName), name);
         RECORD.RetrieveCalls += 1;
     }
 }
@@ -722,7 +748,7 @@ pub(crate) fn rec_draw_shape(
 ) {
     unsafe {
         let index = RECORD.ShapeCalls;
-        if index >= 0 && index < 32 {
+        if (0..32).contains(&index) {
             RECORD.Shape[index as usize] = ShapeCall {
                 shape_num,
                 x,
@@ -756,8 +782,9 @@ pub(crate) fn rec_set_font(_font: *const c_void) {
 pub(crate) fn rec_set_font_palette(palette: *const u8) {
     unsafe {
         if !palette.is_null() {
-            for i in 0..16 {
-                RECORD.FontPalette[i] = *palette.add(i);
+            let src = std::slice::from_raw_parts(palette, 16);
+            for (i, s) in src.iter().enumerate() {
+                RECORD.FontPalette[i] = *s;
             }
         }
         RECORD.SetFontPaletteCalls += 1;
@@ -781,13 +808,15 @@ fn str_args(value: *const c_char) -> Box<[VaArg]> {
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_dialog_reset() {
     reset_record();
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_dialog_record() -> *const DialogRecord {
-    unsafe { &raw const RECORD }
+    &raw const RECORD
 }
 
 #[no_mangle]
@@ -841,6 +870,8 @@ pub extern "C" fn cnc_draw_box(x: i32, y: i32, w: i32, h: i32, up: u8, filled: i
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_format_window_string(
     string: *mut c_char,
     maxlinelen: i32,
@@ -851,11 +882,15 @@ pub unsafe extern "C" fn cnc_format_window_string(
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_window_box(window: u8, style: u8) {
     generated::Window_Box_53(window, style)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_simple_text_print(
     text: *const c_char,
     x: u32,
@@ -868,6 +903,8 @@ pub unsafe extern "C" fn cnc_simple_text_print(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_fancy_text_int(
     text: i32,
     x: u32,
@@ -887,6 +924,8 @@ pub unsafe extern "C" fn cnc_fancy_text_int(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_fancy_text_str(
     text: *const c_char,
     x: u32,
@@ -905,6 +944,8 @@ pub unsafe extern "C" fn cnc_fancy_text_str(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_fancy_text_str_int(
     text: *const c_char,
     x: u32,
@@ -918,6 +959,8 @@ pub unsafe extern "C" fn cnc_fancy_text_str_int(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_clip_text_print(
     text: *const c_char,
     x: u32,
@@ -932,6 +975,8 @@ pub unsafe extern "C" fn cnc_clip_text_print(
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_plain_text_int(
     text: i32,
     x: u32,
@@ -945,6 +990,8 @@ pub unsafe extern "C" fn cnc_plain_text_int(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_plain_text_str(
     text: *const c_char,
     x: u32,
@@ -958,16 +1005,22 @@ pub unsafe extern "C" fn cnc_plain_text_str(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_font_palette(color: i32) -> *const u8 {
     generated::Font_Palette_65(color)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_draw_caption_int(text: i32, x: i32, y: i32, w: i32) {
     generated::Draw_Caption_67(text, x, y, w)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_draw_caption_str(text: *const c_char, x: i32, y: i32, w: i32) {
     generated::Draw_Caption_68(text, x, y, w)
 }

@@ -24,7 +24,10 @@ fn build(input: &[u32], sorted: bool) -> (Layer, Vec<*mut ObjectClass>) {
     let mut objects = Vec::new();
     for &key in input {
         let object = create_object(key);
-        assert!(layer.submit(object, sorted), "the submit was accepted");
+        assert!(
+            unsafe { layer.submit(object, sorted) },
+            "the submit was accepted"
+        );
         objects.push(object);
     }
     (layer, objects)
@@ -195,7 +198,10 @@ fn init_is_the_shipped_clear() {
     assert!(layer.object_at(0).is_null(), "no element survives");
 
     let object = create_object(9);
-    assert!(layer.submit(object, true), "the layer accepts after Init");
+    assert!(
+        unsafe { layer.submit(object, true) },
+        "the layer accepts after Init"
+    );
     assert_eq!(keys(&layer), vec![9], "the new object is the only one");
     assert_eq!(layer.length(), 10, "the first Add grows again");
 

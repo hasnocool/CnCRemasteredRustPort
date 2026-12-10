@@ -1,6 +1,29 @@
 pub use cnc_support::postfix;
-use std::ffi::c_void;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     include!("generated.rs");
 }
@@ -50,6 +73,7 @@ impl Facing {
     }
 
     /// `FacingClass(DirType dir)`.
+    #[allow(clippy::self_named_constructors)]
     pub fn facing(dir: u8) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe { generated::FacingClass::construct_1(&mut raw, dir as generated::DirType) };

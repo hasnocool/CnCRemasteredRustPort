@@ -19,10 +19,32 @@
 //!   `tools/normalize_cpp2rust.py`; the earlier line-anchored regex missed the
 //!   multi-line form this module uses.
 
-use std::ffi::c_void;
-
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -105,6 +127,8 @@ impl Rgb {
         Self::widen(self.blue)
     }
 
+    #[allow(clippy::self_named_constructors)]
+    #[allow(clippy::wrong_self_convention)]
     fn to_wide_generated(&self) -> generated::RGBClass {
         let mut value = unsafe { std::mem::zeroed() };
         unsafe {
@@ -158,6 +182,8 @@ pub struct Hsv {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_rgb_difference(
     r: i32,
     g: i32,
@@ -172,6 +198,8 @@ pub unsafe extern "C" fn cnc_rgb_difference(
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_rgb_red_component(r: i32, g: i32, b: i32) -> i32 {
     Rgb::new(r as u8, g as u8, b as u8).red_component()
 }
@@ -179,6 +207,8 @@ pub unsafe extern "C" fn cnc_rgb_red_component(r: i32, g: i32, b: i32) -> i32 {
 /// `RGBClass::Set`: register the colour (given as 6-bit gun values) at `color`
 /// in the current palette.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_rgb_set(color: i32, r: u8, g: u8, b: u8) {
     let value = generated::RGBClass::new_6bit(r, g, b);
     generated::RGBClass::Set(&value, color);

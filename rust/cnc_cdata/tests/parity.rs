@@ -13,14 +13,13 @@ use cnc_cdata::{
     as_reference, construct_fresh, coord_fixup, create_and_place, create_calls, create_cell,
     create_one_of, create_type, destroy, from_name, heap_count, init_theater, land_type, name,
     occupy_list, one_time, snapshot, ArmorType_ARMOR_CONCRETE, ArmorType_ARMOR_NONE,
-    HousesType_HOUSE_COUNT, HousesType_HOUSE_GOOD, HousesType_HOUSE_NONE, LandType_LAND_BEACH,
-    LandType_LAND_CLEAR, LandType_LAND_COUNT, LandType_LAND_NONE, LandType_LAND_RIVER,
-    LandType_LAND_ROUGH, LandType_LAND_WATER, RTTIType_RTTI_TEMPLATETYPE, TemplateTypeClass,
-    TemplateType_TEMPLATE_CLEAR1, TemplateType_TEMPLATE_COUNT, TemplateType_TEMPLATE_FIRST,
-    TemplateType_TEMPLATE_NONE, TemplateType_TEMPLATE_SHORE01, TemplateType_TEMPLATE_WATER,
-    TemplateType_TEMPLATE_XTRA0016, TheaterType_THEATER_COUNT, TheaterType_THEATER_INTERIOR,
-    TheaterType_THEATER_NONE, TheaterType_THEATER_SNOW, TheaterType_THEATER_TEMPERATE,
-    SNAPSHOT_LEN,
+    HousesType_HOUSE_COUNT, HousesType_HOUSE_GOOD, HousesType_HOUSE_NONE, LandType_LAND_CLEAR,
+    LandType_LAND_COUNT, LandType_LAND_NONE, LandType_LAND_RIVER, LandType_LAND_ROUGH,
+    RTTIType_RTTI_TEMPLATETYPE, TemplateTypeClass, TemplateType_TEMPLATE_CLEAR1,
+    TemplateType_TEMPLATE_COUNT, TemplateType_TEMPLATE_FIRST, TemplateType_TEMPLATE_NONE,
+    TemplateType_TEMPLATE_SHORE01, TemplateType_TEMPLATE_WATER, TemplateType_TEMPLATE_XTRA0016,
+    TheaterType_THEATER_COUNT, TheaterType_THEATER_INTERIOR, TheaterType_THEATER_NONE,
+    TheaterType_THEATER_SNOW, TheaterType_THEATER_TEMPERATE, SNAPSHOT_LEN,
 };
 
 // `Init`, the heap and the creation recorders mutate shared state, so every
@@ -125,12 +124,12 @@ fn the_table_is_the_400_shipped_entries() {
 #[test]
 fn from_name_is_the_shipped_case_insensitive_lookup() {
     let _serial = serial();
-    assert_eq!(from_name(c"CLEAR1".as_ptr()), 0);
-    assert_eq!(from_name(c"clear1".as_ptr()), 0);
-    assert_eq!(from_name(c"D01".as_ptr()), 173);
-    assert_eq!(from_name(c"XTRA0016".as_ptr()), 399);
-    assert_eq!(from_name(c"nope".as_ptr()), 65535);
-    assert_eq!(from_name(std::ptr::null()), 65535);
+    assert_eq!(unsafe { from_name(c"CLEAR1".as_ptr()) }, 0);
+    assert_eq!(unsafe { from_name(c"clear1".as_ptr()) }, 0);
+    assert_eq!(unsafe { from_name(c"D01".as_ptr()) }, 173);
+    assert_eq!(unsafe { from_name(c"XTRA0016".as_ptr()) }, 399);
+    assert_eq!(unsafe { from_name(c"nope".as_ptr()) }, 65535);
+    assert_eq!(unsafe { from_name(std::ptr::null()) }, 65535);
 }
 
 #[test]

@@ -10,7 +10,7 @@ fn xy(x: u32, y: u32) -> u32 {
     x | (y << 16)
 }
 fn anim_type(v: i8) -> AnimType {
-    unsafe { std::mem::transmute(v) }
+    v
 }
 
 fn reset() {
@@ -87,7 +87,7 @@ fn attach_detach_and_from_name() {
     anim_type_set_field(slot, 4, 1);
     anim_type_set_field(slot, 14, -1);
     anim_type_set_field(slot, 11, -1);
-    anim_type_set_ininame(slot, b"SMOKE1\0".as_ptr() as *const std::ffi::c_char);
+    anim_type_set_ininame(slot, c"SMOKE1".as_ptr() as *const std::ffi::c_char);
     let house = make_house(false, false, false, HOUSE_NONE);
     let ty = make_techno_type(0x7100, false, false);
     let tech = make_techno(RTTI_ANIM, 7, house, ty, xy(0x3080, 0x4080), 0, 100);
@@ -102,6 +102,6 @@ fn attach_detach_and_from_name() {
     a.detach(tgt, true);
     assert!(a.is_to_delete());
     assert_eq!(a.xobject(), 0);
-    let found = unsafe { cnc_anim_anim_from_name(b"smoke1\0".as_ptr() as *const std::ffi::c_char) };
+    let found = unsafe { cnc_anim_anim_from_name(c"smoke1".as_ptr() as *const std::ffi::c_char) };
     assert_eq!(found, 10);
 }

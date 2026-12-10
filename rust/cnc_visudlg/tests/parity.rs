@@ -53,7 +53,7 @@ fn run_as(keys: &[i32], game_type: i32) -> VisuDlgRecord {
     }
 }
 
-fn events<'a>(record: &'a VisuDlgRecord, kind: i32) -> Vec<&'a VisuDlgEvent> {
+fn events(record: &VisuDlgRecord, kind: i32) -> Vec<&VisuDlgEvent> {
     record
         .Event
         .iter()
@@ -77,12 +77,10 @@ const KIND_DRAW_ALL: i32 = 11;
 const KIND_DRAW_VISIT: i32 = 12;
 const KIND_OPTION: i32 = 13;
 const KIND_SLIDER_CREATE: i32 = 14;
-const KIND_SLIDER_THUMB: i32 = 15;
 const KIND_SLIDER_VALUE: i32 = 16;
 const KIND_SLIDER_BUMP: i32 = 17;
 const KIND_TEXT_BUTTON: i32 = 18;
 const KIND_TOGGLE: i32 = 19;
-const KIND_FLAG_TO_REDRAW: i32 = 20;
 
 #[test]
 fn the_dialog_geometry_is_the_shipped_enum() {

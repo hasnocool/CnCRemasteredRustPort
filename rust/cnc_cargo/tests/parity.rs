@@ -151,8 +151,8 @@ fn quantity_is_the_shipped_unsigned_char_and_wraps_at_256() {
     // removal, back to zero after the last.
     assert_eq!(cargo.detach_object(), units[0]);
     assert_eq!(cargo.quantity(), 255);
-    for i in 1..256 {
-        assert_eq!(cargo.detach_object(), units[i]);
+    for &unit in units.iter().skip(1) {
+        assert_eq!(cargo.detach_object(), unit);
     }
     assert_eq!(cargo.quantity(), 0);
     assert!(cargo.attached_object().is_null());

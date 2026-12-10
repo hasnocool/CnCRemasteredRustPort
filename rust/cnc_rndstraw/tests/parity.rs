@@ -4,7 +4,7 @@
 //! `RNDSTRAW.CPP` (and the SHA-1 of the scrambled buffer, from the reference
 //! implementation), not by running the Rust code.
 
-use cnc_rndstraw::{RandomStraw, SEED_BUFFER_BYTES};
+use cnc_rndstraw::RandomStraw;
 
 /// The seed buffer is 32 `RandomClass`s of eight bytes: 2048 bits.
 #[test]

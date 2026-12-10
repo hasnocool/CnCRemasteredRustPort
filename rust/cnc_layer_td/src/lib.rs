@@ -28,6 +28,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -67,14 +91,18 @@ impl Layer {
 
     /// `LayerClass::Submit`: append, or insert in sorted order
     /// (`LAYER.CPP:59-67`).
-    pub fn submit(&mut self, object: *const ObjectClass, sort: bool) -> bool {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn submit(&mut self, object: *const ObjectClass, sort: bool) -> bool {
         unsafe { generated::LayerClass::Submit(&mut self.raw, object, sort) }
     }
 
     /// `LayerClass::Sorted_Add`: grow by `Length()+GrowthStep` when needed,
     /// then insert where the existing object is strictly greater
     /// (`LAYER.CPP:118-155`).
-    pub fn sorted_add(&mut self, object: *const ObjectClass) -> bool {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn sorted_add(&mut self, object: *const ObjectClass) -> bool {
         unsafe { generated::LayerClass::Sorted_Add(&mut self.raw, object) != 0 }
     }
 

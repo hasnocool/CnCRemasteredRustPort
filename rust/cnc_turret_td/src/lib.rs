@@ -25,6 +25,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -222,7 +246,7 @@ pub unsafe fn rec_unit_type_ptr(classid: UnitType) -> *const UnitTypeClass {
     if (classid as i32) < 0 || (classid as i32) >= 64 {
         return std::ptr::null();
     }
-    unsafe { &raw const (*(&raw const UNIT_TYPE_TABLE))[(classid as usize)] }
+    unsafe { &raw const (*(&raw const UNIT_TYPE_TABLE))[classid as usize] }
 }
 
 pub unsafe fn rec_drive_construct(classid: UnitType, house: HousesType) {
@@ -254,7 +278,7 @@ pub unsafe fn weapon_ptr(index: usize) -> *const WeaponTypeClass {
 }
 
 pub unsafe fn bullet_type_ptr(type_: BulletType) -> *const BulletTypeClass {
-    unsafe { &raw const (*(&raw const BULLET_TYPES))[(type_ as usize)] }
+    unsafe { &raw const (*(&raw const BULLET_TYPES))[type_ as usize] }
 }
 
 pub unsafe fn rec_drive_ai() {

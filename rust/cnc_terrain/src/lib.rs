@@ -21,6 +21,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -414,10 +438,10 @@ pub unsafe fn rec_is_selected() -> bool {
     rec_ref().IsSelected_Return != 0
 }
 pub unsafe fn rec_overlap_list() -> *const i16 {
-    unsafe { (&raw const OVERLAP_BUF) as *const i16 }
+    (&raw const OVERLAP_BUF) as *const i16
 }
 pub unsafe fn rec_occupy_list() -> *const i16 {
-    unsafe { (&raw const OCCUPY_BUF) as *const i16 }
+    (&raw const OCCUPY_BUF) as *const i16
 }
 pub unsafe fn rec_as_coord(_target: u32) -> u32 {
     let r = rec_mut();
@@ -481,14 +505,12 @@ pub unsafe fn rec_cell_clear_float(speed: SpeedType) -> bool {
     r.CellClearFloat_Return != 0
 }
 pub unsafe fn rec_cell_spread(this: *mut CellClass, flag: bool) {
-    unsafe {
-        let base = (&raw mut CELLS) as *mut CellClass;
-        let idx = ((this as usize) - (base as usize)) / std::mem::size_of::<CellClass>();
-        let r = rec_mut();
-        r.CellSpread_Calls += 1;
-        r.CellSpread_LastCell = idx as i32;
-        r.CellSpread_LastFlag = flag as i32;
-    }
+    let base = (&raw mut CELLS) as *mut CellClass;
+    let idx = ((this as usize) - (base as usize)) / std::mem::size_of::<CellClass>();
+    let r = rec_mut();
+    r.CellSpread_Calls += 1;
+    r.CellSpread_LastCell = idx as i32;
+    r.CellSpread_LastFlag = flag as i32;
 }
 pub unsafe fn rec_type_ptr(index: i32) -> *const TerrainTypeClass {
     unsafe {

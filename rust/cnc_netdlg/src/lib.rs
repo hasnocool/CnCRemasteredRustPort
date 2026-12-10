@@ -30,6 +30,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -51,7 +75,12 @@ pub fn destroy_connection(id: i32, error: i32) {
 
 /// `Process_Global_Packet(packet, address)`: the shipped stub ignores both
 /// arguments and returns `false` (no packet handled).
-pub fn process_global_packet(packet: *mut GlobalPacketType, address: *mut IPXAddressClass) -> bool {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn process_global_packet(
+    packet: *mut GlobalPacketType,
+    address: *mut IPXAddressClass,
+) -> bool {
     unsafe { generated::Process_Global_Packet_1(packet, address) }
 }
 
@@ -81,6 +110,8 @@ pub fn remote_connect() -> bool {
 
 /// `Destroy_Connection`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_netdlg_destroy_connection(id: i32, error: i32) {
     destroy_connection(id, error);
 }
@@ -89,6 +120,8 @@ pub unsafe extern "C" fn cnc_netdlg_destroy_connection(id: i32, error: i32) {
 /// `cnc_face` widens its `u8` returns: a 1-byte `bool` return leaves the
 /// upper bits of the return register unguaranteed for an `int` reader.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_netdlg_process_global_packet(
     packet: *mut GlobalPacketType,
     address: *mut IPXAddressClass,
@@ -98,24 +131,32 @@ pub unsafe extern "C" fn cnc_netdlg_process_global_packet(
 
 /// `Client_Remote_Connect`, widened to `i32`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_netdlg_client_remote_connect() -> i32 {
     client_remote_connect() as i32
 }
 
 /// `Server_Remote_Connect`, widened to `i32`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_netdlg_server_remote_connect() -> i32 {
     server_remote_connect() as i32
 }
 
 /// `Init_Network`, widened to `i32`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_netdlg_init_network() -> i32 {
     init_network() as i32
 }
 
 /// `Remote_Connect`, widened to `i32`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_netdlg_remote_connect() -> i32 {
     remote_connect() as i32
 }

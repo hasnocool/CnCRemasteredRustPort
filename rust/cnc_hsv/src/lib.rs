@@ -11,6 +11,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -82,6 +106,8 @@ impl Hsv {
         self.to_generated().value_component()
     }
 
+    #[allow(clippy::self_named_constructors)]
+    #[allow(clippy::wrong_self_convention)]
     fn to_generated(&self) -> generated::HSVClass {
         generated::HSVClass::new(self.hue, self.saturation, self.value)
     }
@@ -131,6 +157,8 @@ pub struct CncRgb {
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_hsv_to_rgb(hue: u8, saturation: u8, value: u8) -> CncRgb {
     let rgb = Hsv::new(hue, saturation, value).to_rgb();
     CncRgb {
@@ -141,6 +169,8 @@ pub unsafe extern "C" fn cnc_hsv_to_rgb(hue: u8, saturation: u8, value: u8) -> C
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_hsv_value_component(hue: u8, saturation: u8, value: u8) -> i32 {
     Hsv::new(hue, saturation, value).value_component()
 }
@@ -148,6 +178,8 @@ pub unsafe extern "C" fn cnc_hsv_value_component(hue: u8, saturation: u8, value:
 /// `HSVClass::Set`: convert to RGB and register the colour at `color` in the
 /// current palette.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_hsv_set(hue: u8, saturation: u8, value: u8, color: i32) {
     Hsv::new(hue, saturation, value).set(color);
 }

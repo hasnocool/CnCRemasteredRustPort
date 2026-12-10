@@ -31,11 +31,7 @@ fn unaligned_input_matches_aligned() {
         let slice = &storage[offset..offset + 1024];
         let mut a = CrcEngine::new(0);
         let mut b = CrcEngine::new(0);
-        assert_eq!(
-            a.update(slice),
-            b.update(&slice.to_vec()),
-            "offset {offset}"
-        );
+        assert_eq!(a.update(slice), b.update(slice), "offset {offset}");
     }
 }
 

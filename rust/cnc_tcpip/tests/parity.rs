@@ -67,7 +67,7 @@ fn sequential_scenario() {
     record_reset();
     inet_addr_result_set(0x01020304);
     socket_result_set(7);
-    planet_ip_set(b"1.2.3.4\0".as_ptr() as *const i8);
+    planet_ip_set(c"1.2.3.4".as_ptr());
     planet_port_set(1234);
     start_client(obj);
     let snap = snapshot_values(obj);
@@ -87,7 +87,7 @@ fn sequential_scenario() {
     assert_eq!(get_connection_status(obj), 8); // UNABLE_TO_CONNECT
 
     // Host address copy and protocol toggle.
-    set_host_address(obj, b"10.0.0.9\0".as_ptr() as *mut i8);
+    set_host_address(obj, c"10.0.0.9".as_ptr() as *mut i8);
     set_protocol_udp(obj, 0);
     assert_eq!(snapshot_values(obj)[12], 0);
 

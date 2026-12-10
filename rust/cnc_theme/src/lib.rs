@@ -27,6 +27,30 @@
 
 pub use cnc_support::{libcshim, postfix};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -138,7 +162,7 @@ pub fn record() -> ThemeRecord {
 }
 
 pub fn options() -> *const generated::GameOptionsClass {
-    unsafe { &raw const OPTIONS }
+    &raw const OPTIONS
 }
 
 pub fn scores_present() -> bool {
@@ -164,11 +188,11 @@ pub fn player_ptr() -> *mut generated::HouseClass {
 }
 
 pub fn session() -> *const generated::SessionClass {
-    unsafe { &raw const SESSION }
+    &raw const SESSION
 }
 
 pub fn scen() -> *const generated::ScenarioClass {
-    unsafe { &raw const SCEN }
+    &raw const SCEN
 }
 
 pub fn set_options(score_volume: i32, repeat: bool, shuffle: bool) {
@@ -221,7 +245,7 @@ fn copy_name(dest: &mut [u8; 64], source: *const c_char) {
 pub(crate) fn rec_file_available(filename: *const c_char) -> bool {
     unsafe {
         RECORD.FileCalls += 1;
-        copy_name(&mut RECORD.FileName, filename);
+        copy_name(&mut *std::ptr::addr_of_mut!(RECORD.FileName), filename);
         RECORD.FileAvailable != 0
     }
 }
@@ -229,7 +253,7 @@ pub(crate) fn rec_file_available(filename: *const c_char) -> bool {
 pub(crate) fn rec_stream(filename: *const c_char, volume: i32, _real_time_start: bool) -> i32 {
     unsafe {
         RECORD.StreamCalls += 1;
-        copy_name(&mut RECORD.StreamName, filename);
+        copy_name(&mut *std::ptr::addr_of_mut!(RECORD.StreamName), filename);
         RECORD.StreamVolume = volume;
         1
     }
@@ -320,7 +344,9 @@ impl Theme {
         Self { raw }
     }
 
-    pub fn from_name(&self, name: *const c_char) -> i32 {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn from_name(&self, name: *const c_char) -> i32 {
         unsafe { generated::ThemeClass::From_Name(&self.raw, name) as i32 }
     }
 
@@ -357,7 +383,7 @@ impl Theme {
     }
 
     pub fn still_playing(&mut self) -> i32 {
-        unsafe { generated::ThemeClass::Still_Playing(&mut self.raw) }
+        unsafe { generated::ThemeClass::Still_Playing(&self.raw) }
     }
 
     pub fn track_length(&self, index: i32) -> i32 {
@@ -676,7 +702,7 @@ pub extern "C" fn cnc_theme_set_file_available(available: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_theme_record() -> *const ThemeRecord {
-    unsafe { &raw const RECORD }
+    &raw const RECORD
 }
 
 #[no_mangle]

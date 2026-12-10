@@ -93,7 +93,7 @@ fn the_ten_static_houses_are_the_shipped_table() {
         assert_eq!(object.Color, color);
         assert_eq!(object.BrightColor, bright);
         assert_eq!(object.RemapColor as i32, remap_color);
-        assert_eq!(object.RemapTable, remap_table(table as i32));
+        assert_eq!(object.RemapTable, remap_table(table));
         assert_eq!(object.Prefix as u8, prefix);
         assert_eq!(object.FirepowerBias, 1.0);
         assert_eq!(object.GroundspeedBias, 1.0);

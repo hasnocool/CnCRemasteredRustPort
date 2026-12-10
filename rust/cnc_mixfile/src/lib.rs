@@ -41,6 +41,30 @@
 use cnc_support::libcshim::cnc_free;
 use std::ffi::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use cnc_support::{libcshim::*, postfix::*};
     include!("generated.rs");
@@ -148,7 +172,7 @@ impl MixFile {
             // what an unlinking return leaves behind -- so the links are the
             // record of which of the two this was, and the destructor needs it
             // (an object that never linked in must not be unlinked out).
-            let linked = !(*raw).NextNode.is_null() && !(*raw).PrevNode.is_null();
+            let linked = !raw.NextNode.is_null() && !raw.PrevNode.is_null();
             Self { raw, linked }
         }
     }
@@ -198,7 +222,7 @@ impl MixFile {
     pub fn entries(&self) -> Vec<SubBlock> {
         let count = self.count().max(0) as usize;
         unsafe {
-            let ptr = (*self.raw).HeaderBuffer;
+            let ptr = self.raw.HeaderBuffer;
             if ptr.is_null() {
                 return Vec::new();
             }
@@ -260,7 +284,7 @@ impl MixFile {
     /// The archive's data section, once `Cache` has loaded it.
     pub fn data(&self) -> Option<&[u8]> {
         unsafe {
-            let data = (*self.raw).Data;
+            let data = self.raw.Data;
             if data.is_null() {
                 return None;
             }
@@ -311,6 +335,8 @@ pub unsafe extern "C" fn cnc_mixfile_destroy(handle: *mut MixFile) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_mixfile_is_available(handle: *const MixFile) -> i32 {
     match handle.as_ref() {
         Some(f) => i32::from(f.is_available()),
@@ -319,6 +345,8 @@ pub unsafe extern "C" fn cnc_mixfile_is_available(handle: *const MixFile) -> i32
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_mixfile_count(handle: *const MixFile) -> i32 {
     match handle.as_ref() {
         Some(f) => f.count(),
@@ -327,6 +355,8 @@ pub unsafe extern "C" fn cnc_mixfile_count(handle: *const MixFile) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_mixfile_data_size(handle: *const MixFile) -> i32 {
     match handle.as_ref() {
         Some(f) => f.data_size(),
@@ -335,6 +365,8 @@ pub unsafe extern "C" fn cnc_mixfile_data_size(handle: *const MixFile) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_mixfile_data_start(handle: *const MixFile) -> i32 {
     match handle.as_ref() {
         Some(f) => f.data_start(),
@@ -343,6 +375,8 @@ pub unsafe extern "C" fn cnc_mixfile_data_start(handle: *const MixFile) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_mixfile_has_digest(handle: *const MixFile) -> i32 {
     match handle.as_ref() {
         Some(f) => i32::from(f.has_digest()),
@@ -351,6 +385,8 @@ pub unsafe extern "C" fn cnc_mixfile_has_digest(handle: *const MixFile) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_mixfile_is_encrypted(handle: *const MixFile) -> i32 {
     match handle.as_ref() {
         Some(f) => i32::from(f.is_encrypted()),

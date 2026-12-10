@@ -193,8 +193,7 @@ fn the_slider_state_is_bound_and_converted_by_the_shipped_arithmetic() {
 
     // Both constructors: maximum 255, thumb 1, a 212-pixel track, so the
     // 255-value thumb is 1 pixel and `MAX(size, 4)` makes it 4.
-    for index in 0..2 {
-        let entry = record.Slider[index];
+    for (index, entry) in record.Slider.iter().enumerate().take(2) {
         assert_eq!((entry.op, entry.id), (2, 100 + index as i32));
         assert_eq!((entry.value, entry.cur, entry.max), (1, 0, 255));
         assert_eq!(

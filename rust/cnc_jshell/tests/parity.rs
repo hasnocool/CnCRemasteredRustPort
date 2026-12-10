@@ -4,7 +4,7 @@
 // arithmetic is the risk: the icon offsets, the 256-entry fade table and the
 // 32-bit file positions all still compile when wrong.
 use cnc_jshell::*;
-use std::ffi::{c_void, CStr};
+use std::ffi::c_void;
 
 fn palette_from_shipped_ramp() -> PaletteClass {
     let mut palette = zeroed_palette();
@@ -30,14 +30,13 @@ fn the_icon_offsets_are_the_shipped_nine_centres() {
 
     // A mounted set: Map at 256, Icons at 512.
     let mut set = vec![0u8; 1024];
-    for i in 0..1024 {
-        set[i] = (i * 7 + 1) as u8;
+    for (i, byte) in set.iter_mut().enumerate() {
+        *byte = (i * 7 + 1) as u8;
     }
     set[256] = 0;
-    let mut set = set;
     let map = 256u32;
     let icons = 512u32;
-    set[map as usize + 0] = 0;
+    set[map as usize] = 0;
     // Write the two 32-bit offsets at their shipped positions.
     let icon_type = set.as_mut_ptr() as *mut IControl_Type;
     unsafe {
@@ -181,12 +180,7 @@ fn load_picture_divides_the_decompressed_size_by_8000() {
         Buffer: dest.as_mut_ptr() as *mut c_void,
         Size: 32,
     };
-    let answer = load_picture(
-        CStr::from_bytes_with_nul(b"anything\0").unwrap(),
-        &mut sb,
-        &mut db,
-        std::ptr::null_mut(),
-    );
+    let answer = load_picture(c"anything", &mut sb, &mut db, std::ptr::null_mut());
     assert_eq!(answer, 0);
     assert_eq!(&dest[..5], &payload);
 }

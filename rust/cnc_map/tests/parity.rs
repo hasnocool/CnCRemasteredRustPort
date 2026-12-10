@@ -110,9 +110,9 @@ fn place_pickup_overlap() {
         cnc_map_object_set(obj, 9, LAYER_GROUND as i64);
         cnc_map_object_set_list(obj, 0, 0, 0);
         cnc_map_object_set_list(obj, 0, 1, 1);
-        cnc_map_object_set_list(obj, 0, 2, REFRESH_EOL as i32);
+        cnc_map_object_set_list(obj, 0, 2, REFRESH_EOL);
         cnc_map_object_set_list(obj, 1, 0, 0);
-        cnc_map_object_set_list(obj, 1, 1, REFRESH_EOL as i32);
+        cnc_map_object_set_list(obj, 1, 1, REFRESH_EOL);
         let center = xy(20, 20);
         cnc_map_place_down(center, obj);
         let mut snap = [0i64; 40];
@@ -172,7 +172,7 @@ fn overpass_and_binary_roundtrip() {
         let mut snap = [0i64; 40];
         cnc_map_cell_snapshot(100, snap.as_mut_ptr(), 40);
         assert_eq!(snap[1], 100 % 7);
-        assert_eq!(snap[2], 100 % 251);
+        assert_eq!(snap[2], 100);
         assert_eq!(snap[25], 1); // Recalc_Attributes ran on read
     }
 }
@@ -257,8 +257,8 @@ fn validate_and_bridges() {
         cnc_map_cell_set(cell, 2, 0);
         cnc_map_cell_set(cell + 1, 1, TEMPLATE_BRIDGE1H as i64);
         cnc_map_cell_set(cell + 1, 2, 1);
-        cnc_map_cell_set_template_name(cell, b"bridge1d\0".as_ptr() as *const i8, 0);
-        cnc_map_cell_set_template_name(cell + 1, b"bridge1d\0".as_ptr() as *const i8, 0);
+        cnc_map_cell_set_template_name(cell, c"bridge1d".as_ptr(), 0);
+        cnc_map_cell_set_template_name(cell + 1, c"bridge1d".as_ptr(), 0);
         cnc_map_set_scen(0, 3, 0);
         assert_eq!(cnc_map_destroy_bridge_at(cell), 1);
         let mut stub = [0i64; 32];

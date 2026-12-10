@@ -156,8 +156,8 @@ fn the_outline_uses_the_uninset_coordinates() {
         ),
         (110, 20, 110, 40)
     );
-    for i in 0..4 {
-        assert_eq!(record.LineColor[i], 9);
+    for &color in record.LineColor.iter() {
+        assert_eq!(color, 9);
     }
 
     // The working rectangle is inset by one pixel on every side.

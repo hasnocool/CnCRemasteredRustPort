@@ -50,6 +50,30 @@ use std::ffi::c_char;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::LazyLock;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -366,7 +390,7 @@ pub(crate) fn rec_text_string(n: i32) -> *const c_char {
 pub(crate) fn coord_cell(coord: u32) -> i16 {
     /* The shipped composite's bitfields, on the 32-bit coordinate. */
     let high = coord >> 16;
-    ((((high & 0xFF00) >> 2) | ((coord >> 8) & 0xFF)) as i16)
+    (((high & 0xFF00) >> 2) | ((coord >> 8) & 0xFF)) as i16
 }
 
 pub(crate) fn rec_mouse_x() -> i32 {
@@ -417,11 +441,11 @@ pub(crate) fn rec_text_overlap_list(text: *const c_char, x: i32, y: i32) -> *con
             let ch = if text.is_null() {
                 0u8
             } else {
-                (unsafe { *text.add(j % len) }) as u8
+                (*text.add(j % len)) as u8
             };
-            OVERLAP[j] = (((j as i32 * 37 + x * 3 + y * 5 + ch as i32) & 0x7FFF) as i16);
+            OVERLAP[j] = ((j as i32 * 37 + x * 3 + y * 5 + ch as i32) & 0x7FFF) as i16;
         }
-        OVERLAP.as_ptr()
+        (*std::ptr::addr_of_mut!(OVERLAP)).as_ptr()
     }
 }
 

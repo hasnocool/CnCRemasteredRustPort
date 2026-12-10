@@ -35,6 +35,30 @@ pub use cnc_support::postfix;
 
 use std::ffi::c_void;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -442,5 +466,5 @@ pub extern "C" fn cnc_shapebtn_draw_reset() {
 
 #[no_mangle]
 pub extern "C" fn cnc_shapebtn_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }

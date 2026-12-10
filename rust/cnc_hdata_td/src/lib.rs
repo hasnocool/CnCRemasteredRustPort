@@ -28,6 +28,30 @@
 
 pub use cnc_support::{libcshim, postfix};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -100,6 +124,8 @@ pub unsafe fn as_reference(house: i32) -> *const HouseTypeClass {
 /// `HouseTypeClass::One_Time` (`HDATA.CPP:284-292`): the special house takes
 /// `COLOR_BAD` / `COLOR_BRIGHT_BAD`. Idempotent, and already part of
 /// [`ensure_init`]; exposed because the shipped build calls it explicitly.
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn one_time() {
     ensure_init();
     unsafe { generated::HouseTypeClass::One_Time() }
@@ -144,6 +170,8 @@ pub extern "C" fn cnc_hdata_td_sizeof_house() -> usize {
 
 /// The static object for one house number; `null` outside the shipped range.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_hdata_td_house(index: i32) -> *const HouseTypeClass {
     if !(0..HOUSE_COUNT).contains(&index) {
         return std::ptr::null();
@@ -152,6 +180,8 @@ pub unsafe extern "C" fn cnc_hdata_td_house(index: i32) -> *const HouseTypeClass
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_hdata_td_from_name(name: *const c_char) -> i32 {
     unsafe { from_name(name) }
 }

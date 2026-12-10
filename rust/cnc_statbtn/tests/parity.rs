@@ -262,7 +262,7 @@ fn draw_text_offsets_by_the_shipped_bits_and_gates_on_the_stored_string() {
     assert!(button.draw_me(true));
     assert_eq!(rec().fancy_calls, 0, "the stored String gates the print");
     assert_eq!(rec().buffer_to_page_calls, 1);
-    assert!(button.is_to_repaint() == false);
+    assert!(!button.is_to_repaint());
 }
 
 #[test]

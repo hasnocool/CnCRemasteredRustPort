@@ -19,6 +19,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -151,6 +175,7 @@ fn cstr(value: *const c_char) -> String {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
+#[allow(non_snake_case)]
 pub struct OptionsRecord {
     pub ScoreVolCalls: i32,
     pub LastScoreVol: i32,
@@ -191,7 +216,7 @@ pub fn record() -> OptionsRecord {
 pub fn reset_engine() {
     *STATE.lock().unwrap() = State::default();
     unsafe {
-        *(&raw mut SLOW_PALETTE) = 0;
+        SLOW_PALETTE = 0;
     }
 }
 
@@ -224,10 +249,16 @@ pub fn theme_still_playing() -> i32 {
     state.theme_playing as i32
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_set_name(_name: *const c_char) {}
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn file_is_available() -> i32 {
     STATE.lock().unwrap().file_available as i32
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_read(buffer: *mut c_void, size: i32) -> i32 {
     let mut state = STATE.lock().unwrap();
     state.file_reads += 1;
@@ -242,6 +273,8 @@ pub unsafe fn file_read(buffer: *mut c_void, size: i32) -> i32 {
     }
     count as i32
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_write(buffer: *mut c_void, size: i32) -> i32 {
     let mut state = STATE.lock().unwrap();
     state.file_writes += 1;
@@ -252,6 +285,8 @@ pub unsafe fn file_write(buffer: *mut c_void, size: i32) -> i32 {
     }
     size
 }
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn file_close() {}
 
 pub fn ini_load() -> i32 {
@@ -264,36 +299,48 @@ pub fn ini_save() -> i32 {
     state.ini_saves += 1;
     1
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_get_int(section: *const c_char, entry: *const c_char, def: i32) -> i32 {
     let key = (cstr(section), cstr(entry));
     let mut state = STATE.lock().unwrap();
     state.ini_reads += 1;
     state.ini_ints.get(&key).copied().unwrap_or(def)
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_get_fixed_bits(section: *const c_char, entry: *const c_char, def: u32) -> u32 {
     let key = (cstr(section), cstr(entry));
     let mut state = STATE.lock().unwrap();
     state.ini_reads += 1;
     state.ini_fixed.get(&key).copied().unwrap_or(def)
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_get_bool(section: *const c_char, entry: *const c_char, def: i32) -> i32 {
     let key = (cstr(section), cstr(entry));
     let mut state = STATE.lock().unwrap();
     state.ini_reads += 1;
     state.ini_bools.get(&key).copied().unwrap_or(def)
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_put_int(section: *const c_char, entry: *const c_char, value: i32) {
     let key = (cstr(section), cstr(entry));
     let mut state = STATE.lock().unwrap();
     state.ini_puts += 1;
     state.ini_ints.insert(key, value);
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_put_fixed(section: *const c_char, entry: *const c_char, value: u32) {
     let key = (cstr(section), cstr(entry));
     let mut state = STATE.lock().unwrap();
     state.ini_puts += 1;
     state.ini_fixed.insert(key, value);
 }
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_put_bool(section: *const c_char, entry: *const c_char, value: i32) {
     let key = (cstr(section), cstr(entry));
     let mut state = STATE.lock().unwrap();
@@ -304,14 +351,14 @@ pub unsafe fn ini_put_bool(section: *const c_char, entry: *const c_char, value: 
 /// # Safety
 /// The returned reference aliases the shipped `SlowPalette` global.
 pub fn slow_palette_mut() -> &'static mut i32 {
-    unsafe { &mut *(&raw mut SLOW_PALETTE) }
+    unsafe { &mut *std::ptr::addr_of_mut!(SLOW_PALETTE) }
 }
 pub fn slow_palette() -> i32 {
     unsafe { SLOW_PALETTE }
 }
 pub fn set_slow_palette(value: i32) {
     unsafe {
-        *(&raw mut SLOW_PALETTE) = value;
+        SLOW_PALETTE = value;
     }
 }
 
@@ -368,10 +415,10 @@ impl Options {
         self.raw.IsPaletteScroll != 0
     }
     pub fn key_force_move1(&self) -> u32 {
-        self.raw.KeyForceMove1 as u32
+        self.raw.KeyForceMove1
     }
     pub fn key_team10(&self) -> u32 {
-        self.raw.KeyTeam10 as u32
+        self.raw.KeyTeam10
     }
 
     pub fn set_brightness_raw(&mut self, raw: u32) {
@@ -523,6 +570,8 @@ pub extern "C" fn cnc_options_create() -> *mut Options {
     Box::into_raw(Box::new(Options::new()))
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_destroy(options: *mut Options) {
     if !options.is_null() {
         drop(Box::from_raw(options));
@@ -541,6 +590,8 @@ pub extern "C" fn cnc_options_set_file_available(on: i32) {
     set_file_available(on != 0)
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_set_file_text(text: *const c_char) {
     set_file_text(&cstr(text))
 }
@@ -549,6 +600,8 @@ pub extern "C" fn cnc_options_set_theme_playing(on: i32) {
     set_theme_playing(on != 0)
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_set_ini_int(
     section: *const c_char,
     entry: *const c_char,
@@ -557,6 +610,8 @@ pub unsafe extern "C" fn cnc_options_set_ini_int(
     set_ini_int(&cstr(section), &cstr(entry), value)
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_set_ini_fixed(
     section: *const c_char,
     entry: *const c_char,
@@ -565,6 +620,8 @@ pub unsafe extern "C" fn cnc_options_set_ini_fixed(
     set_ini_fixed_raw(&cstr(section), &cstr(entry), value)
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_set_ini_bool(
     section: *const c_char,
     entry: *const c_char,
@@ -573,6 +630,8 @@ pub unsafe extern "C" fn cnc_options_set_ini_bool(
     set_ini_bool(&cstr(section), &cstr(entry), value)
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_ini_get_int(
     section: *const c_char,
     entry: *const c_char,
@@ -580,6 +639,8 @@ pub unsafe extern "C" fn cnc_options_ini_get_int(
     ini_lookup_int(&cstr(section), &cstr(entry))
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_ini_get_fixed(
     section: *const c_char,
     entry: *const c_char,
@@ -587,6 +648,8 @@ pub unsafe extern "C" fn cnc_options_ini_get_fixed(
     ini_lookup_fixed_raw(&cstr(section), &cstr(entry))
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_options_ini_get_bool(
     section: *const c_char,
     entry: *const c_char,
@@ -740,6 +803,7 @@ impl PartialOrd for generated::fixed {
     }
 }
 
+#[allow(clippy::non_canonical_clone_impl)]
 impl Clone for generated::fixed {
     fn clone(&self) -> Self {
         fixed_stat(fixed_to_raw(self))

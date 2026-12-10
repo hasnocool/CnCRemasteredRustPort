@@ -28,6 +28,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -88,12 +112,16 @@ pub fn desired_facing256(srcx: i32, srcy: i32, dstx: i32, dsty: i32) -> u8 {
 /// reaching the harness as 256. The harness caught it, which is what the grid
 /// sweep is for.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_face_desired_facing8(x1: i32, y1: i32, x2: i32, y2: i32) -> i32 {
     desired_facing8(x1, y1, x2, y2) as i32
 }
 
 /// `Desired_Facing256`, widened for the same reason.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_face_desired_facing256(
     srcx: i32,
     srcy: i32,
@@ -106,6 +134,8 @@ pub unsafe extern "C" fn cnc_face_desired_facing256(
 /// The `DirType` values, so the harness can check both sides agree on them
 /// before comparing any facing.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_face_dir(i: i32) -> i32 {
     match i {
         0 => DIR_MIN as i32,

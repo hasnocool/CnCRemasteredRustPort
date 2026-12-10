@@ -29,6 +29,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -164,47 +188,47 @@ static mut ACTIVE_LOGIC: *mut LogicClass = std::ptr::null_mut();
 static mut REMOVE_ON_AI: i32 = -1;
 
 unsafe fn game_mut() -> &'static mut u8 {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::GameToPlay_3))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::GameToPlay_3))
 }
 
 unsafe fn crate_maker_mut() -> &'static mut bool {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::CrateMaker_4))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::CrateMaker_4))
 }
 
 unsafe fn frame_mut() -> &'static mut i64 {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Frame_0))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Frame_0))
 }
 
 unsafe fn timer_mut() -> &'static mut TCountDownTimerClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::CrateTimer_6))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::CrateTimer_6))
 }
 
 unsafe fn map_mut() -> &'static mut MapClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Map_5))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Map_5))
 }
 
 unsafe fn units_mut() -> &'static mut generated::TFixedIHeapClass_UnitClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Units_7))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Units_7))
 }
 
 unsafe fn infantry_mut() -> &'static mut generated::TFixedIHeapClass_InfantryClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Infantry_8))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Infantry_8))
 }
 
 unsafe fn aircraft_mut() -> &'static mut generated::TFixedIHeapClass_AircraftClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Aircraft_9))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Aircraft_9))
 }
 
 unsafe fn buildings_mut() -> &'static mut generated::TFixedIHeapClass_BuildingClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Buildings_10))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Buildings_10))
 }
 
 unsafe fn teams_mut() -> &'static mut TFixedIHeapClass_TeamClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Teams_11))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Teams_11))
 }
 
 unsafe fn factories_mut() -> &'static mut TFixedIHeapClass_FactoryClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Factories_12))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Factories_12))
 }
 
 /// One recorded AI dispatch: the object's fixture id, in call order.
@@ -213,6 +237,8 @@ pub fn record() -> *const LogicRecord {
 }
 
 /// Reset every fixture input and the recorder.
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn reset_fixture() {
     RECORD = LogicRecord::default();
     *game_mut() = 0;
@@ -227,10 +253,10 @@ pub unsafe fn reset_fixture() {
     ACTIVE_LOGIC = std::ptr::null_mut();
     REMOVE_ON_AI = -1;
     OBJECT_CURSOR = 0;
-    for slot in OBJECTS.iter_mut() {
+    for slot in (*std::ptr::addr_of_mut!(OBJECTS)).iter_mut() {
         *slot = EMPTY_OBJECT;
     }
-    for slot in TYPES.iter_mut() {
+    for slot in (*std::ptr::addr_of_mut!(TYPES)).iter_mut() {
         *slot = EMPTY_TYPE;
     }
     for index in 0..HOUSE_COUNT as usize {
@@ -245,24 +271,34 @@ pub unsafe fn reset_fixture() {
     factories_mut().ActiveCount = 0;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_game(game: i32) {
     *game_mut() = game as u8;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_crate_maker(on: bool) {
     *crate_maker_mut() = on;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_frame(frame: i64) {
     *frame_mut() = frame;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_crate_timer(delay: i64) {
     let timer = timer_mut();
     timer.Started = *frame_mut();
     timer.DelayTime = delay;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_random(value: i32) {
     FIXTURE_RANDOM = value;
 }
@@ -270,12 +306,16 @@ pub unsafe fn set_random(value: i32) {
 /// The fixture's stand-in for the game's destructor: the object with this id
 /// removes itself from the active layer during its own `AI`, which is the only
 /// way the shipped `count_diff < 0` correction is observable.
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_remove_on_ai(id: i32) {
     REMOVE_ON_AI = id;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_house(house: i32, present: bool, active: bool, human: bool) {
-    if house < 0 || house >= HOUSE_COUNT {
+    if !(0..HOUSE_COUNT).contains(&house) {
         return;
     }
     let index = house as usize;
@@ -306,7 +346,7 @@ unsafe fn make_object(
     if house >= 0 {
         object.House = fx_as_pointer(house as i8);
     }
-    if type_index >= 0 && (type_index as usize) < TYPES.len() {
+    if type_index >= 0 && (type_index as usize) < (*std::ptr::addr_of_mut!(TYPES)).len() {
         TYPES[type_index as usize].Type = type_index;
         object.Class = &TYPES[type_index as usize] as *const ObjectTypeClass;
     }
@@ -320,6 +360,8 @@ unsafe fn push_generic<T>(items: &mut [*mut T; 64], count: &mut i32, object: *mu
     *count += 1;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_unit(
     id: i32,
     locked: bool,
@@ -333,6 +375,8 @@ pub unsafe fn add_unit(
     push_generic(&mut list.Items, &mut list.ActiveCount, object);
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_infantry(
     id: i32,
     locked: bool,
@@ -346,6 +390,8 @@ pub unsafe fn add_infantry(
     push_generic(&mut list.Items, &mut list.ActiveCount, object);
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_aircraft(
     id: i32,
     locked: bool,
@@ -359,6 +405,8 @@ pub unsafe fn add_aircraft(
     push_generic(&mut list.Items, &mut list.ActiveCount, object);
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_building(
     id: i32,
     locked: bool,
@@ -372,6 +420,8 @@ pub unsafe fn add_building(
     push_generic(&mut list.Items, &mut list.ActiveCount, object);
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_team(id: i32) {
     let index = OBJECT_CURSOR;
     let _ = index;
@@ -388,6 +438,8 @@ pub unsafe fn add_team(id: i32) {
     list.ActiveCount += 1;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_factory(id: i32) {
     let list = factories_mut();
     if (list.ActiveCount as usize) < list.Items.len() {
@@ -399,6 +451,8 @@ pub unsafe fn add_factory(id: i32) {
     list.ActiveCount += 1;
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn add_logic_object(
     logic: *mut LogicClass,
     id: i32,
@@ -416,21 +470,27 @@ pub unsafe fn add_logic_object(
     object
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn logic_count(logic: *const LogicClass) -> i32 {
     (*logic).ActiveCount
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn object_recently_created(logic: *const LogicClass, index: i32) -> i32 {
     let list = &*logic;
     if index < 0 || index >= list.ActiveCount {
-        return (-1);
+        return -1;
     }
     (*(list.Items[index as usize])).IsRecentlyCreated as i32
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn house_scan(house: i32, which: i32) -> u64 {
-    if house < 0 || house >= HOUSE_COUNT {
-        return (0);
+    if !(0..HOUSE_COUNT).contains(&house) {
+        return 0;
     }
     let pointer = &HOUSES[house as usize];
     match which {
@@ -445,6 +505,8 @@ pub unsafe fn house_scan(house: i32, which: i32) -> u64 {
     }
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn timer_value() -> i64 {
     let timer = timer_mut();
     let remain = timer.DelayTime - (*frame_mut() - timer.Started);
@@ -474,9 +536,7 @@ pub fn fx_random(_minval: i32, _maxval: i32) -> i32 {
 }
 
 fn record_event(kind: i32, id: i32) {
-    unsafe {
-        record_event_unchecked(kind, id);
-    }
+    record_event_unchecked(kind, id);
 }
 
 fn record_event_unchecked(kind: i32, id: i32) {
@@ -560,10 +620,12 @@ pub fn fx_house_ai(id: i32) {
     }
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn fx_as_pointer(house: i8) -> *mut HouseClass {
     let index = house as i32;
-    if index < 0 || index >= HOUSE_COUNT {
-        return (std::ptr::null_mut());
+    if !(0..HOUSE_COUNT).contains(&index) {
+        return std::ptr::null_mut();
     }
     if HOUSE_PRESENT[index as usize] {
         &mut HOUSES[index as usize]
@@ -582,6 +644,8 @@ pub extern "C" fn cnc_logic_td_create() -> *mut LogicClass {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_logic_td_destroy(logic: *mut LogicClass) {
     if !logic.is_null() {
         drop(Box::from_raw(logic));
@@ -589,12 +653,16 @@ pub unsafe extern "C" fn cnc_logic_td_destroy(logic: *mut LogicClass) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_logic_td_ai(logic: *mut LogicClass) {
     ACTIVE_LOGIC = logic;
     LogicClass::AI(logic);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_logic_td_clear_recently_created_bits(logic: *mut LogicClass) {
     LogicClass::Clear_Recently_Created_Bits(logic);
 }
@@ -738,7 +806,9 @@ pub extern "C" fn cnc_logic_td_add_factory(id: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_add_logic_object(
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_td_add_logic_object(
     logic: *mut LogicClass,
     id: i32,
     recently_created: i32,
@@ -759,7 +829,9 @@ pub extern "C" fn cnc_logic_td_house_scan(house: i32, which: i32) -> u64 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_object_recently_created(
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_td_object_recently_created(
     logic: *const LogicClass,
     index: i32,
 ) -> i32 {
@@ -772,6 +844,8 @@ pub extern "C" fn cnc_logic_td_timer_value() -> i64 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_logic_count(logic: *const LogicClass) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_td_logic_count(logic: *const LogicClass) -> i32 {
     unsafe { logic_count(logic) }
 }

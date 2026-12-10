@@ -66,7 +66,7 @@ fn the_constructor_takes_the_first_shapes_extent() {
     let _serial = serial();
     set_logic_page_is_seen_buff(false);
     let header = shape(21, 13);
-    let button = ShapeButton::new(7, shape_ptr(&header), 30, 40);
+    let button = unsafe { ShapeButton::new(7, shape_ptr(&header), 30, 40) };
 
     assert_eq!(button.x(), 30);
     assert_eq!(button.y(), 40);
@@ -87,7 +87,7 @@ fn a_forced_draw_on_the_seen_page_brackets_the_shape_with_the_mouse() {
     set_logic_page_is_seen_buff(true);
     reset_draw_record();
     let header = shape(21, 13);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 10, 20);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 10, 20) };
 
     assert!(button.draw_me(true));
 
@@ -122,7 +122,7 @@ fn an_unseen_page_draws_the_shape_without_the_mouse_bracket() {
     set_logic_page_is_seen_buff(false);
     reset_draw_record();
     let header = shape(9, 8);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 10, 20);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 10, 20) };
 
     assert!(button.draw_me(true));
 
@@ -139,7 +139,7 @@ fn an_unforced_unaltered_draw_renders_nothing() {
     set_logic_page_is_seen_buff(true);
     reset_draw_record();
     let header = shape(5, 5);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 10, 20);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 10, 20) };
 
     assert!(!button.draw_me(false));
 
@@ -155,7 +155,7 @@ fn the_repaint_flag_forces_one_draw_and_is_cleared() {
     set_logic_page_is_seen_buff(true);
     reset_draw_record();
     let header = shape(5, 5);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 0, 0);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 0, 0) };
     button.set_to_repaint(true);
 
     assert!(button.draw_me(false));
@@ -172,7 +172,7 @@ fn pressed_selects_the_down_shape() {
     set_logic_page_is_seen_buff(false);
     reset_draw_record();
     let header = shape(5, 5);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 0, 0);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 0, 0) };
     button.set_pressed(true);
 
     assert!(button.draw_me(true));
@@ -185,7 +185,7 @@ fn disabled_selects_the_disabled_shape_before_pressed() {
     set_logic_page_is_seen_buff(false);
     reset_draw_record();
     let header = shape(5, 5);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 0, 0);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 0, 0) };
     button.set_pressed(true);
     button.set_disabled(true);
 
@@ -198,7 +198,7 @@ fn reflecting_the_button_state_uses_is_on_and_ignores_pressed() {
     let _serial = serial();
     set_logic_page_is_seen_buff(false);
     let header = shape(5, 5);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 0, 0);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 0, 0) };
     button.set_reflect_button_state(true);
 
     reset_draw_record();
@@ -225,7 +225,7 @@ fn a_null_shape_never_draws() {
     let _serial = serial();
     set_logic_page_is_seen_buff(true);
     reset_draw_record();
-    let mut button = ShapeButton::new(1, std::ptr::null(), 5, 6);
+    let mut button = unsafe { ShapeButton::new(1, std::ptr::null(), 5, 6) };
 
     assert_eq!(button.width(), 0, "the constructor zeroes the extent");
     assert_eq!(button.height(), 0);
@@ -241,13 +241,13 @@ fn a_null_shape_never_draws() {
 fn set_shape_takes_the_new_extent_and_a_null_leaves_it_alone() {
     let _serial = serial();
     set_logic_page_is_seen_buff(false);
-    let mut button = ShapeButton::new(1, std::ptr::null(), 0, 0);
+    let mut button = unsafe { ShapeButton::new(1, std::ptr::null(), 0, 0) };
     let first = shape(17, 12);
 
-    button.set_shape(shape_ptr(&first));
+    unsafe { button.set_shape(shape_ptr(&first)) };
     assert_eq!((button.width(), button.height()), (17, 12));
 
-    button.set_shape(std::ptr::null());
+    unsafe { button.set_shape(std::ptr::null()) };
     assert_eq!(
         (button.width(), button.height()),
         (17, 12),
@@ -261,7 +261,7 @@ fn the_mouse_rect_follows_the_button_origin() {
     set_logic_page_is_seen_buff(true);
     reset_draw_record();
     let header = shape(20, 11);
-    let mut button = ShapeButton::new(1, shape_ptr(&header), 100, 200);
+    let mut button = unsafe { ShapeButton::new(1, shape_ptr(&header), 100, 200) };
 
     assert!(button.draw_me(true));
 

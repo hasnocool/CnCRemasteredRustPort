@@ -29,11 +29,35 @@
 //! The file layer is the stub's de-virtualised `CCFileClass` over real files,
 //! so a table the crate writes through `write_interpolation_palette` is
 //! readable by the C++ side of the differential and vice versa.
-use std::ffi::{c_char, c_void};
+use std::ffi::c_char;
 
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -178,26 +202,36 @@ pub unsafe extern "C" fn cnc_interpal_increase_luminance_abi(
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_changed_abi() -> i32 {
     cnc_interpal_changed()
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_set_changed_abi(value: i32) {
     cnc_interpal_set_changed(value)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_copy_type_abi() -> i32 {
     cnc_interpal_copy_type()
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_set_copy_type_abi(value: i32) {
     cnc_interpal_set_copy_type(value)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_interpal_interpolation_palette_abi() -> *mut u8 {
     cnc_interpal_interpolation_palette()
 }
@@ -210,6 +244,8 @@ pub unsafe extern "C" fn cnc_interpal_set_interpolation_palette_abi(value: *mut 
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_interpal_table_abi() -> *mut u8 {
     cnc_interpal_table()
 }

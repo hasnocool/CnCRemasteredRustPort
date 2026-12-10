@@ -24,6 +24,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use super::postfix::*;
     use cnc_support::libcshim::*;
@@ -63,7 +87,9 @@ pub unsafe fn as_reference(type_: TerrainType) -> *mut TerrainTypeClass {
 }
 
 /// `TerrainTypeClass::From_Name` (`TDATA.CPP:719-732`).
-pub fn from_name(name: *const c_char) -> TerrainType {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn from_name(name: *const c_char) -> TerrainType {
     unsafe { generated::TerrainTypeClass::From_Name(name) }
 }
 
@@ -128,6 +154,8 @@ pub unsafe fn overlap_list(terrain: *const TerrainTypeClass) -> *const i16 {
 
 /// `TerrainTypeClass::operator new` (`TDATA.CPP:548-551`): allocate from the
 /// fixed heap.
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn new_terrain() -> *mut TerrainTypeClass {
     generated::TerrainTypeClass::operator_new(std::mem::size_of::<TerrainTypeClass>()).cast()
 }
@@ -188,6 +216,8 @@ pub unsafe fn snapshot(terrain: *const TerrainTypeClass) -> [i64; SNAPSHOT_LEN] 
 ///
 /// # Safety
 /// `ininame` must be a valid C string that outlives the object.
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
 pub unsafe fn construct_fresh(
     terrain: TerrainType,
     theater: i32,
@@ -318,8 +348,8 @@ pub unsafe extern "C" fn cnc_tdata_snapshot(
 ) -> usize {
     let values = snapshot(terrain);
     let count = values.len().min(length);
-    for index in 0..count {
-        *out.add(index) = values[index];
+    for (index, &value) in values.iter().take(count).enumerate() {
+        *out.add(index) = value;
     }
     count
 }

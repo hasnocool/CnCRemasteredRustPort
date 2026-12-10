@@ -2,6 +2,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -35,6 +59,8 @@ impl Rect {
         self.width > 0 && self.height > 0
     }
 
+    #[allow(clippy::self_named_constructors)]
+    #[allow(clippy::wrong_self_convention)]
     fn to_generated(&self) -> generated::Rect {
         let mut value = unsafe { std::mem::zeroed() };
         unsafe { generated::Rect::construct(&mut value, self.x, self.y, self.width, self.height) };
@@ -75,16 +101,22 @@ impl Rect {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_rect_size(x: i32, y: i32, w: i32, h: i32) -> i32 {
     Rect::new(x, y, w, h).size()
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_rect_is_valid(x: i32, y: i32, w: i32, h: i32) -> i32 {
     i32::from(Rect::new(x, y, w, h).is_valid())
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_rect_intersect(
     ax: i32,
     ay: i32,

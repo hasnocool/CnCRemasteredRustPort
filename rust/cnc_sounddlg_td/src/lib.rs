@@ -61,6 +61,30 @@ pub use cnc_support::postfix;
 use std::ffi::{c_char, c_void};
 use std::ptr::null_mut;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -421,7 +445,7 @@ static SHAPE_BTN_PLAY: [u8; 16] = [22, 0, 11, 0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
 static SHAPE_BTN_PLAY_H: [u8; 16] = [44, 0, 22, 0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6];
 
 pub unsafe fn shape_width(data: *const c_void) -> u16 {
-    (*(data as *const u16))
+    *(data as *const u16)
 }
 
 pub unsafe fn shape_height(data: *const c_void) -> u16 {
@@ -488,7 +512,7 @@ pub unsafe fn theme_track_length(_this: *mut ThemeClass, index: ThemeType) -> i3
     theme_length(index as i32)
 }
 
-pub unsafe fn theme_is_allowed(this: *const ThemeClass, index: ThemeType) -> bool {
+pub unsafe fn theme_is_allowed(_this: *const ThemeClass, index: ThemeType) -> bool {
     let index = index as i32;
     if index < 0 || index >= ThemeType_THEME_COUNT as i32 {
         return false;
@@ -496,11 +520,11 @@ pub unsafe fn theme_is_allowed(this: *const ThemeClass, index: ThemeType) -> boo
     THEME_ALLOWED[index as usize] != 0
 }
 
-pub unsafe fn theme_full_name(this: *const ThemeClass, index: ThemeType) -> *const c_char {
+pub unsafe fn theme_full_name(_this: *const ThemeClass, index: ThemeType) -> *const c_char {
     theme_name(index as i32)
 }
 
-pub unsafe fn theme_queue_song(this: *mut ThemeClass, index: ThemeType) {
+pub unsafe fn theme_queue_song(_this: *mut ThemeClass, index: ThemeType) {
     if RECORD.ThemeQueueCalls < 8 {
         RECORD.ThemeQueueSong[RECORD.ThemeQueueCalls as usize] = index as i32;
     }

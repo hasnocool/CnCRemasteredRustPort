@@ -40,7 +40,7 @@ fn fresh_sidebar_is_shipped_ctor_state() {
     let sb = new_sidebar();
     let snap = snapshot(&sb);
     assert_eq!(snap[0], -1); // player null
-    for col in 0..2 {
+    for (col, column) in sb.Column.iter().enumerate() {
         let base = 1 + col * 302;
         assert_eq!(snap[base], 0, "IsBuilding col {col}");
         assert_eq!(snap[base + 1], 0, "BuildableCount col {col}");
@@ -51,7 +51,7 @@ fn fresh_sidebar_is_shipped_ctor_state() {
             assert_eq!(snap[o + 2], -1);
             assert_eq!(snap[o + 3], 0);
         }
-        assert!(sb.Column[col].ParentSidebar.is_null());
+        assert!(column.ParentSidebar.is_null());
     }
 }
 
@@ -122,7 +122,7 @@ fn add_routes_columns_dedupes_and_speaks() {
     }
     assert_eq!(sb.Column[0].BuildableCount, 2);
     assert_eq!(sb.Column[1].BuildableCount, 3);
-    assert_eq!(sb.Column[0].Buildables[0].BuildableViaCapture, true);
+    assert!(sb.Column[0].Buildables[0].BuildableViaCapture);
     let stub = stub_snapshot();
     // 4 successful non-special adds spoke VOX_NEW_CONSTRUCT(5); the
     // duplicate and the special add did not.

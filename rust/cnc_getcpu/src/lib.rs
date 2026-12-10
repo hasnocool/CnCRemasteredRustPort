@@ -25,6 +25,30 @@
 
 pub use cnc_support::libcshim;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 pub mod generated {
     use crate::libcshim::*;
     include!("generated.rs");
@@ -95,9 +119,6 @@ mod cpuid_impl {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
-use cpuid_impl::*;
-
 #[cfg(not(target_arch = "x86_64"))]
 compile_error!("cnc_getcpu only supports x86_64 (CPUID.ASM was x86)");
 
@@ -124,7 +145,7 @@ pub unsafe extern "C" fn cnc_getcpu_cpu_type() -> i8 {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_getcpu_vendor_id() -> *const i8 {
     #[cfg(target_arch = "x86_64")]
-    return cpuid_impl::VendorID.as_ptr() as *const i8;
+    return (*std::ptr::addr_of_mut!(cpuid_impl::VendorID)).as_ptr() as *const i8;
     #[cfg(not(target_arch = "x86_64"))]
     return core::ptr::null();
 }

@@ -9,8 +9,8 @@ use cnc_pipe::Pipe;
 #[test]
 fn put_at_end_of_chain_returns_full_length() {
     let mut end = Pipe::new();
-    let mut buf = [0u8; 17]; // arbitrary non-power-of-two length
-    let n = end.put(&mut buf);
+    let buf = [0u8; 17]; // arbitrary non-power-of-two length
+    let n = end.put(&buf);
     // Measured from shipped body: returns exactly `length` (17), not 0, not clamped.
     assert_eq!(n, 17);
 }
@@ -26,8 +26,8 @@ fn put_to_null_detaches_and_clears_backlink() {
     // Detach
     head.put_off(); // calls Put_To(nullptr)
                     // After detach, head has no downstream; a Put goes to the end-of-chain path.
-    let mut buf = [0u8; 5];
-    assert_eq!(head.put(&mut buf), 5);
+    let buf = [0u8; 5];
+    assert_eq!(head.put(&buf), 5);
 }
 
 /// Pipe::Flush at the end of a chain returns 0 (no internal staging buffer).
@@ -47,8 +47,8 @@ fn put_to_same_target_twice_is_noop() {
     let mut tail = Pipe::new();
     head.put_to(&mut tail);
     head.put_to(&mut tail); // second call with same target
-    let mut buf = [0u8; 3];
-    assert_eq!(head.put(&mut buf), 3);
+    let buf = [0u8; 3];
+    assert_eq!(head.put(&buf), 3);
 }
 
 /// Chained Put forwards to downstream; end-of-chain returns the full length.

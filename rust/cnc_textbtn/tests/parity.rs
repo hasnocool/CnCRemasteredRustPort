@@ -1,3 +1,4 @@
+#![allow(static_mut_refs)]
 // read off the shipped function, not guessed
 //
 // `REDALERT/TEXTBTN.CPP:72-89`, `:103-109`, `:140-158`, `:177-203`,

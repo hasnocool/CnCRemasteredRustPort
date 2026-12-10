@@ -30,6 +30,30 @@ macro_rules! switch {
     }};
 }
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::fx::*;
     use crate::libcshim::*;
@@ -113,7 +137,7 @@ impl ObjectClass {
     }
     pub unsafe fn Class_Of(_this: *const Self) -> *const ObjectTypeClass {
         static mut DUMMY: std::mem::MaybeUninit<ObjectTypeClass> = std::mem::MaybeUninit::zeroed();
-        &raw const (*DUMMY.assume_init_ref()) as *const ObjectTypeClass
+        &raw const (*(*std::ptr::addr_of_mut!(DUMMY)).assume_init_ref()) as *const ObjectTypeClass
     }
     pub unsafe fn Health_Ratio(_this: *const Self, __return: *mut fixed) {
         std::ptr::write(__return, std::mem::zeroed());
@@ -637,7 +661,7 @@ impl WeaponTypeClass {
 impl SmudgeTypeClass {
     pub unsafe fn As_Reference(_type: SmudgeType) -> *const SmudgeTypeClass {
         static mut DUMMY: std::mem::MaybeUninit<SmudgeTypeClass> = std::mem::MaybeUninit::zeroed();
-        &raw const (*DUMMY.assume_init_ref()) as *const SmudgeTypeClass
+        &raw const (*(*std::ptr::addr_of_mut!(DUMMY)).assume_init_ref()) as *const SmudgeTypeClass
     }
 }
 
@@ -828,7 +852,7 @@ impl TriggerClass {
 impl WarheadTypeClass {
     pub unsafe fn As_Pointer(_warhead: WarheadType) -> *const Self {
         static mut DUMMY: std::mem::MaybeUninit<WarheadTypeClass> = std::mem::MaybeUninit::zeroed();
-        &raw const (*DUMMY.assume_init_ref()) as *const Self
+        &raw const (*(*std::ptr::addr_of_mut!(DUMMY)).assume_init_ref()) as *const Self
     }
 }
 impl WeaponTypeClass {

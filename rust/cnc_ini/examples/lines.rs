@@ -21,11 +21,7 @@ fn main() {
     let mut source = cnc_ini::SourceStraw::new(bytes);
     let mut buf = vec![0u8; cnc_ini::MAX_LINE_LENGTH];
     let mut index = 0usize;
-    loop {
-        let (len, eof) = match cnc_ini::read_line(&mut source, &mut buf) {
-            Some(v) => v,
-            None => break,
-        };
+    while let Some((len, eof)) = cnc_ini::read_line(&mut source, &mut buf) {
         println!(
             "{index} {} {}",
             len,

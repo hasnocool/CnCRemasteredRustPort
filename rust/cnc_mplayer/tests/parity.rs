@@ -63,7 +63,7 @@ fn select_skirmish_keeps_looping() {
     set_ipx_active(true);
     push_keys(&[101 | KN_BUTTON, KN_ESC]);
     assert_eq!(select_mplayer_game(), GAME_NORMAL);
-    unsafe { assert_eq!((*Session_9_get()).Type, GAME_SKIRMISH) }
+    unsafe { assert_eq!(Session_9_get().Type, GAME_SKIRMISH) }
 }
 
 #[test]
@@ -89,8 +89,8 @@ fn select_surfaces_restored_redraws() {
     push_keys(&[KN_ESC]);
     assert_eq!(select_mplayer_game(), GAME_NORMAL);
     unsafe {
-        assert_eq!((*AllSurfaces_8_get()).SurfacesRestored, 0);
-        assert_eq!((*VisiblePage_2_get()).BlitCalls, 1);
+        assert_eq!(AllSurfaces_8_get().SurfacesRestored, 0);
+        assert_eq!(VisiblePage_2_get().BlitCalls, 1);
     }
 }
 

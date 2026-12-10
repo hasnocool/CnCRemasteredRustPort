@@ -36,10 +36,33 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
-use crate::libcshim::*;
-use std::ffi::{c_char, c_void, CStr};
+use std::ffi::{c_char, c_void};
 use std::sync::atomic::{AtomicI32, AtomicU32, Ordering};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -163,7 +186,13 @@ pub extern "C" fn cnc_ipxconn_winsock_connected() -> i32 {
 pub unsafe extern "C" fn cnc_ipxconn_winsock_write(buffer: *mut c_void, length: i32) {
     WINSOCK_WRITES.fetch_add(1, Ordering::Relaxed);
     WINSOCK_WRITE_LEN.store(length, Ordering::Relaxed);
-    unsafe { copy_packet(&mut WINSOCK_WRITE_BUF, buffer.cast(), length) };
+    unsafe {
+        copy_packet(
+            &mut *std::ptr::addr_of_mut!(WINSOCK_WRITE_BUF),
+            buffer.cast(),
+            length,
+        )
+    };
 }
 
 /// `IPX_Open_Socket`.
@@ -226,10 +255,10 @@ pub unsafe extern "C" fn cnc_ipxconn_send_packet(
     SEND_CALLS.fetch_add(1, Ordering::Relaxed);
     SEND_LEN.store(length, Ordering::Relaxed);
     unsafe {
-        copy_into(&mut SEND_DEST, buf);
-        copy_packet(&mut SEND_BUF, packet, length);
-        copy_into(&mut SEND_NET, net);
-        copy_into(&mut SEND_NODE, node);
+        copy_into(&mut *std::ptr::addr_of_mut!(SEND_DEST), buf);
+        copy_packet(&mut *std::ptr::addr_of_mut!(SEND_BUF), packet, length);
+        copy_into(&mut *std::ptr::addr_of_mut!(SEND_NET), net);
+        copy_into(&mut *std::ptr::addr_of_mut!(SEND_NODE), node);
     }
     SEND_RESULT.load(Ordering::Relaxed)
 }
@@ -242,7 +271,7 @@ pub unsafe extern "C" fn cnc_ipxconn_send_packet(
 pub unsafe extern "C" fn cnc_ipxconn_broadcast_packet(buf: *mut u8, length: i32) -> i32 {
     BROADCAST_CALLS.fetch_add(1, Ordering::Relaxed);
     BROADCAST_LEN.store(length, Ordering::Relaxed);
-    unsafe { copy_packet(&mut BROADCAST_BUF, buf, length) };
+    unsafe { copy_packet(&mut *std::ptr::addr_of_mut!(BROADCAST_BUF), buf, length) };
     BROADCAST_RESULT.load(Ordering::Relaxed)
 }
 
@@ -448,13 +477,13 @@ pub fn reset_stub() {
     START_LISTENING_RESULT.store(0, Ordering::Relaxed);
     SHUT_DOWN_CALLS.store(0, Ordering::Relaxed);
     unsafe {
-        WINSOCK_WRITE_BUF.fill(0);
-        LOCAL_TARGET_BRIDGE.fill(0);
-        SEND_BUF.fill(0);
-        SEND_DEST.fill(0);
-        SEND_NET.fill(0);
-        SEND_NODE.fill(0);
-        BROADCAST_BUF.fill(0);
+        (*std::ptr::addr_of_mut!(WINSOCK_WRITE_BUF)).fill(0);
+        (*std::ptr::addr_of_mut!(LOCAL_TARGET_BRIDGE)).fill(0);
+        (*std::ptr::addr_of_mut!(SEND_BUF)).fill(0);
+        (*std::ptr::addr_of_mut!(SEND_DEST)).fill(0);
+        (*std::ptr::addr_of_mut!(SEND_NET)).fill(0);
+        (*std::ptr::addr_of_mut!(SEND_NODE)).fill(0);
+        (*std::ptr::addr_of_mut!(BROADCAST_BUF)).fill(0);
     }
 }
 
@@ -877,20 +906,18 @@ pub unsafe extern "C" fn cnc_ipxconn_configure(
     handler_rm_ptr: i32,
     maxpacketlen: i32,
 ) {
-    unsafe {
-        configure(
-            socket,
-            conn_num,
-            listen_ecb.cast(),
-            send_ecb.cast(),
-            listen_header.cast(),
-            send_header.cast(),
-            listen_buf,
-            send_buf,
-            handler_rm_ptr,
-            maxpacketlen,
-        )
-    };
+    configure(
+        socket,
+        conn_num,
+        listen_ecb.cast(),
+        send_ecb.cast(),
+        listen_header.cast(),
+        send_header.cast(),
+        listen_buf,
+        send_buf,
+        handler_rm_ptr,
+        maxpacketlen,
+    );
 }
 
 /// `Start_Listening`.

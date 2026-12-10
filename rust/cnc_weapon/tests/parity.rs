@@ -394,7 +394,7 @@ fn allowed_threats_reads_the_two_bullet_flags() {
             (ThreatType_THREAT_INFANTRY
                 | ThreatType_THREAT_VEHICLES
                 | ThreatType_THREAT_BOATS
-                | ThreatType_THREAT_BUILDINGS) as u16
+                | ThreatType_THREAT_BUILDINGS)
         );
         (*weapon).Bullet = bullet_ptr(2) as *const _;
         assert_eq!(allowed_threats(weapon) as u16, 188);

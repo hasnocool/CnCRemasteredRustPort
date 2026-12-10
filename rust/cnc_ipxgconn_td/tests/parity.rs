@@ -147,7 +147,7 @@ fn receive_packet_rejects_a_foreign_magic_number() {
 #[test]
 fn receive_packet_queues_data_and_stamps_the_sender() {
     let _g = fresh();
-    let mut conn = make();
+    let _conn = make();
     let sender = addr([1, 2, 3, 4], [5, 6, 7, 8, 9, 10]);
     for code in [DATA_ACK, DATA_NOACK] {
         reset_stub();

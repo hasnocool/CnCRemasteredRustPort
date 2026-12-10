@@ -5,8 +5,8 @@ fn a_fresh_link_is_unlinked() {
     let mut link = Pipe::new();
     // Nothing linked downstream, so Put accepts everything and returns the
     // count -- which is what the original's end-of-chain behaviour is.
-    let mut buffer = [0u8; 8];
-    assert_eq!(link.put(&mut buffer), 8);
+    let buffer = [0u8; 8];
+    assert_eq!(link.put(&buffer), 8);
 }
 
 #[test]

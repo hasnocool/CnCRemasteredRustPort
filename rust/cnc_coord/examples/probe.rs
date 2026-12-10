@@ -117,11 +117,12 @@ fn main() {
     println!();
     for (w, h) in [(1i32, 1), (1, 5), (5, 5), (10, 10), (20, 20)] {
         let c = coord(300, 300);
-        let mut r = TRect_unsigned_short_::default();
-        r.X = 300;
-        r.Y = 300;
-        r.Width = w as u16;
-        r.Height = h as u16;
+        let r = TRect_unsigned_short_ {
+            X: 300,
+            Y: 300,
+            Width: w as u16,
+            Height: h as u16,
+        };
         let l = coord_spillage_list_rect(c, &r, true);
         println!(
             "spillage_rect(coord(300,300), {}x{}) = {} entries {:?}",

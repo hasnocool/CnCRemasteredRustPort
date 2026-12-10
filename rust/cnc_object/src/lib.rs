@@ -7,11 +7,34 @@
 #![allow(clippy::all)]
 
 pub use cnc_support::libcshim;
-use cnc_support::libcshim::cnc_strncpy;
 pub use cnc_support::postfix;
 use std::ffi::c_void;
 use std::os::raw::c_char;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     pub type KeyNumType = i32;
     use crate::fx::*;
@@ -448,7 +471,7 @@ pub unsafe extern "C" fn cnc_object_set_type_armor(p: *mut ObjectType, v: i32) {
     (*p).raw.Armor = v as ArmorType;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_set_type_is_leader(p: *mut ObjectType, v: u32) {
+pub unsafe extern "C" fn cnc_object_set_type_is_leader(_p: *mut ObjectType, v: u32) {
     let _ = v;
 }
 #[no_mangle]
@@ -682,7 +705,7 @@ pub unsafe extern "C" fn cnc_object_unselect_all_except_owner(p: *mut Object) {
     ObjectClass::Unselect_All_Players_Except_Owner(&raw mut (*p).raw)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_object_init(p: *mut Object) {
+pub unsafe extern "C" fn cnc_object_init(_p: *mut Object) {
     ObjectClass::Init()
 }
 #[no_mangle]

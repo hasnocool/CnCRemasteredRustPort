@@ -102,6 +102,8 @@ fn c_order(order: std::cmp::Ordering) -> i32 {
 // entry therefore spells the libc name explicitly.
 macro_rules! stdio_shim {
     ($($libc:ident => $name:ident($($arg:ident: $ty:ty),*) -> $ret:ty);* $(;)?) => {$(
+        /// # Safety
+        /// Arguments must match the corresponding C library function's contract.
         #[no_mangle]
         pub unsafe extern "C" fn $name($($arg: $ty),*) -> $ret {
             unsafe {
@@ -207,7 +209,7 @@ pub unsafe extern "C" fn cnc_strcasecmp(a: *const c_char, b: *const c_char) -> i
             let ca = (*a.add(i) as u8).to_ascii_lowercase();
             let cb = (*b.add(i) as u8).to_ascii_lowercase();
             if ca != cb {
-                return c_order((ca as i32).cmp(&(cb as i32))).into();
+                return c_order((ca as i32).cmp(&(cb as i32)));
             }
             if ca == 0 {
                 return 0;
@@ -359,8 +361,10 @@ pub unsafe extern "C" fn cnc_strncat(
 
 /// `tolower`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_tolower(c: i32) -> i32 {
-    if c < 0 || c > 255 {
+    if !(0..=255).contains(&c) {
         return c;
     }
     (c as u8).to_ascii_lowercase() as i32
@@ -585,6 +589,7 @@ pub unsafe extern "C" fn cnc_strncpy(
 /// # Safety
 /// `dst` must be writable for the formatted length plus one, and `fmt` must be a
 /// valid NUL-terminated format string.
+#[allow(improper_ctypes_definitions)]
 #[no_mangle]
 pub unsafe extern "C" fn cnc_sprintf(
     dst: *mut c_char,

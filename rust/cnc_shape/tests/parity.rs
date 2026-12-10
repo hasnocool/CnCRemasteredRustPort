@@ -69,12 +69,12 @@ fn the_installed_buffer_is_the_memory_the_size_claims() {
     with_globals(|| {
         let mut backing = [0u8; 256];
         unsafe { set_shape_buffer(backing.as_mut_ptr().cast(), 256) };
-        unsafe {
-            for (i, b) in backing.iter_mut().enumerate() {
-                *b = (i as u8).wrapping_mul(3);
-            }
+
+        for (i, b) in backing.iter_mut().enumerate() {
+            *b = (i as u8).wrapping_mul(3);
         }
-        let view = unsafe { shape_buffer() as *const u8 };
+
+        let view = shape_buffer() as *const u8;
         unsafe {
             for i in 0..256usize {
                 assert_eq!(*view.add(i), (i as u8).wrapping_mul(3));

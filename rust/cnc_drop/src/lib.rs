@@ -32,6 +32,30 @@
 
 pub use cnc_support::{libcshim, postfix};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -161,7 +185,9 @@ impl DropList {
     /// int x, int y, int w, int h, void const * up, void const * down)`
     /// (`DROP.CPP:39-49`).
     #[allow(clippy::too_many_arguments)]
-    pub fn new(
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn new(
         id: i32,
         text: *const c_char,
         max_len: i32,
@@ -224,7 +250,9 @@ impl DropList {
 
     /// `Add_Item` (`DROP.CPP:88-93`): copy into `String`, flag the redraw and
     /// append to the list; returns the shipped `List.Count()-1`.
-    pub fn add_item(&mut self, text: *const c_char) -> i32 {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn add_item(&mut self, text: *const c_char) -> i32 {
         unsafe { generated::DropListClass::Add_Item(&mut self.raw, text) }
     }
 
@@ -243,7 +271,9 @@ impl DropList {
 
     /// `Set_Selected_Index(char const *)` (`DROP.CPP:197-207`), the shipped
     /// case-insensitive `stricmp` match.
-    pub fn set_selected_index_text(&mut self, text: *const c_char) {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn set_selected_index_text(&mut self, text: *const c_char) {
         unsafe { generated::DropListClass::Set_Selected_Index_12(&mut self.raw, text) }
     }
 
@@ -493,16 +523,16 @@ impl DropList {
         if self.raw.Prev.is_null() {
             bits |= 2;
         }
-        if self.raw.Next as *const generated::LinkClass == l {
+        if std::ptr::eq(self.raw.Next, l) {
             bits |= 4;
         }
-        if self.raw.Prev as *const generated::LinkClass == l {
+        if std::ptr::eq(self.raw.Prev, l) {
             bits |= 8;
         }
-        if self.raw.Next as *const generated::LinkClass == b {
+        if std::ptr::eq(self.raw.Next, b) {
             bits |= 16;
         }
-        if self.raw.Prev as *const generated::LinkClass == b {
+        if std::ptr::eq(self.raw.Prev, b) {
             bits |= 32;
         }
         if self.raw.List.Next.is_null() {
@@ -511,10 +541,10 @@ impl DropList {
         if self.raw.List.Prev.is_null() {
             bits |= 128;
         }
-        if self.raw.List.Prev as *const generated::LinkClass == d {
+        if std::ptr::eq(self.raw.List.Prev, d) {
             bits |= 256;
         }
-        if self.raw.List.Next as *const generated::LinkClass == d {
+        if std::ptr::eq(self.raw.List.Next, d) {
             bits |= 512;
         }
         bits
@@ -543,10 +573,10 @@ impl LinkNode {
         if self.raw.Prev.is_null() {
             bits |= 2;
         }
-        if self.raw.Next as *const generated::LinkClass == d {
+        if std::ptr::eq(self.raw.Next, d) {
             bits |= 4;
         }
-        if self.raw.Prev as *const generated::LinkClass == d {
+        if std::ptr::eq(self.raw.Prev, d) {
             bits |= 8;
         }
         bits

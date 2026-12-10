@@ -11,12 +11,12 @@ use cnc_trigger::{
     game_active, house_ptr, logic_trigger_id, logic_triggers_count, logic_triggers_set,
     map_cell_trigger, map_trigger_id, map_triggers_count, map_triggers_set, new_type, set_frame,
     set_game_active, set_logic_trigger_id, set_map_cell_trigger, set_map_trigger_id, spring,
-    trigger_count, trigger_id, trigger_init, trigger_ptr, AttachType_ATTACH_GENERAL,
-    AttachType_ATTACH_MAP, AttachType_ATTACH_NONE, HousesType_HOUSE_NONE, HousesType_HOUSE_USSR,
-    MultiStyleType_MULTI_AND, MultiStyleType_MULTI_LINKED, MultiStyleType_MULTI_ONLY,
-    MultiStyleType_MULTI_OR, ObjectClass, RTTIType_RTTI_TRIGGER, RTTIType_RTTI_TRIGGERTYPE,
-    TActionType_TACTION_ALLOWWIN, TActionType_TACTION_NONE, TEventType_TEVENT_ANY,
-    TEventType_TEVENT_ATTACKED, TEventType_TEVENT_NONE, TICKS_PER_SECOND,
+    trigger_count, trigger_id, trigger_init, AttachType_ATTACH_GENERAL, AttachType_ATTACH_MAP,
+    AttachType_ATTACH_NONE, HousesType_HOUSE_NONE, HousesType_HOUSE_USSR, MultiStyleType_MULTI_AND,
+    MultiStyleType_MULTI_LINKED, MultiStyleType_MULTI_ONLY, MultiStyleType_MULTI_OR, ObjectClass,
+    RTTIType_RTTI_TRIGGER, RTTIType_RTTI_TRIGGERTYPE, TActionType_TACTION_ALLOWWIN,
+    TActionType_TACTION_NONE, TEventType_TEVENT_ANY, TEventType_TEVENT_ATTACKED,
+    TEventType_TEVENT_NONE, TICKS_PER_SECOND,
 };
 
 /// The pools and the frame clock are process-global (the differential needs
@@ -109,7 +109,7 @@ fn the_constructor_takes_the_pool_id_and_leaves_the_active_flag() {
         assert_eq!((*trigger).Event1.IsTripped, 0);
         assert_eq!((*trigger).Event1.Timer.DelayTime, 0);
         assert_eq!((*trigger).Event1.Timer.Started, 0);
-        assert_eq!(as_target(trigger), (26 << 24) | 0);
+        assert_eq!(as_target(trigger), (26 << 24));
 
         delete(trigger);
     }
@@ -275,8 +275,8 @@ fn a_semipersistant_trigger_counts_its_attachments() {
 
     let answer = unsafe { spring(trigger, TEventType_TEVENT_ANY, &mut object, 77, false) };
     assert!(!answer, "one attachment left, so not sprung");
-    assert_eq!(object.Trigger.is_null(), true, "the object is detached");
-    assert_eq!(map_cell_trigger(77).is_null(), true, "the cell is detached");
+    assert!(object.Trigger.is_null(), "the object is detached");
+    assert!(map_cell_trigger(77).is_null(), "the cell is detached");
     assert_eq!(unsafe { (*trigger).AttachCount }, 1);
     assert_eq!(detach_record().Calls, 0);
 
@@ -414,7 +414,7 @@ fn detach_is_the_target_kind_test_only() {
         detach(trigger, (27 << 24) | 5, true);
         detach(trigger, (26 << 24) | 5, true);
         detach(trigger, 0, true);
-        assert_eq!(game_active(), false);
+        assert!(!game_active());
         delete(trigger);
     }
     assert_eq!(logic_triggers_count(), 0);

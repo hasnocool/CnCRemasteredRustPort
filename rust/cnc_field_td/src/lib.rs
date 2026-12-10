@@ -25,10 +25,34 @@
 //! class lives in `cnc_field`. The TD `PacketClass` that walks the list these
 //! fields make is migrated in `cnc_packet_td`.
 
-use std::ffi::{c_char, c_void};
+use std::ffi::c_char;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -89,7 +113,7 @@ pub struct Field {
 impl Field {
     /// An empty field: the original's default constructor.
     pub fn new() -> Self {
-        let mut raw = unsafe { std::mem::zeroed() };
+        let raw = unsafe { std::mem::zeroed() };
         Self {
             raw,
             wire_order: false,
@@ -298,6 +322,8 @@ pub fn round_trip(field: &mut Field) {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_create_i8(id: *const u8, data: i8) -> *mut Field {
     let id: [u8; 4] = std::slice::from_raw_parts(id, 4)
         .try_into()
@@ -306,6 +332,8 @@ pub unsafe extern "C" fn cnc_field_td_create_i8(id: *const u8, data: i8) -> *mut
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_create_u8(id: *const u8, data: u8) -> *mut Field {
     let id: [u8; 4] = std::slice::from_raw_parts(id, 4)
         .try_into()
@@ -314,6 +342,8 @@ pub unsafe extern "C" fn cnc_field_td_create_u8(id: *const u8, data: u8) -> *mut
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_create_i16(id: *const u8, data: i16) -> *mut Field {
     let id: [u8; 4] = std::slice::from_raw_parts(id, 4)
         .try_into()
@@ -322,6 +352,8 @@ pub unsafe extern "C" fn cnc_field_td_create_i16(id: *const u8, data: i16) -> *m
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_create_u16(id: *const u8, data: u16) -> *mut Field {
     let id: [u8; 4] = std::slice::from_raw_parts(id, 4)
         .try_into()
@@ -330,6 +362,8 @@ pub unsafe extern "C" fn cnc_field_td_create_u16(id: *const u8, data: u16) -> *m
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_create_i32(id: *const u8, data: i32) -> *mut Field {
     let id: [u8; 4] = std::slice::from_raw_parts(id, 4)
         .try_into()
@@ -338,6 +372,8 @@ pub unsafe extern "C" fn cnc_field_td_create_i32(id: *const u8, data: i32) -> *m
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_create_u32(id: *const u8, data: u32) -> *mut Field {
     let id: [u8; 4] = std::slice::from_raw_parts(id, 4)
         .try_into()
@@ -346,6 +382,8 @@ pub unsafe extern "C" fn cnc_field_td_create_u32(id: *const u8, data: u32) -> *m
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_destroy(handle: *mut Field) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));
@@ -353,6 +391,8 @@ pub unsafe extern "C" fn cnc_field_td_destroy(handle: *mut Field) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_host_to_net(handle: *mut Field) {
     if let Some(f) = handle.as_mut() {
         f.host_to_net();
@@ -360,6 +400,8 @@ pub unsafe extern "C" fn cnc_field_td_host_to_net(handle: *mut Field) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_field_td_net_to_host(handle: *mut Field) {
     if let Some(f) = handle.as_mut() {
         f.net_to_host();

@@ -19,9 +19,8 @@ use cnc_tdata::{
     ArmorType_ARMOR_NONE, ArmorType_ARMOR_STEEL, ArmorType_ARMOR_WOOD, RTTIType_RTTI_TERRAINTYPE,
     TerrainTypeClass, TerrainType_TERRAIN_COUNT, TerrainType_TERRAIN_FIRST,
     TerrainType_TERRAIN_MINE, TerrainType_TERRAIN_NONE, TerrainType_TERRAIN_TREE1,
-    TerrainType_TERRAIN_TREE2, TheaterType_THEATER_COUNT, TheaterType_THEATER_INTERIOR,
-    TheaterType_THEATER_NONE, TheaterType_THEATER_SNOW, TheaterType_THEATER_TEMPERATE,
-    SNAPSHOT_LEN,
+    TheaterType_THEATER_COUNT, TheaterType_THEATER_INTERIOR, TheaterType_THEATER_NONE,
+    TheaterType_THEATER_SNOW, TheaterType_THEATER_TEMPERATE, SNAPSHOT_LEN,
 };
 
 // `Init` writes the table's `ImageData` and `Init_Heap` fills the fixed heap,
@@ -330,10 +329,22 @@ fn the_constructor_is_the_shipped_initialiser() {
 fn from_name_is_case_insensitive_and_returns_none_for_a_miss() {
     let _serial = serial();
     ensure_heap();
-    assert_eq!(from_name(c"t01".as_ptr()), TerrainType_TERRAIN_TREE1);
-    assert_eq!(from_name(c"MINE".as_ptr()), TerrainType_TERRAIN_MINE);
-    assert_eq!(from_name(c"nope".as_ptr()), TerrainType_TERRAIN_NONE);
-    assert_eq!(from_name(std::ptr::null()), TerrainType_TERRAIN_NONE);
+    assert_eq!(
+        unsafe { from_name(c"t01".as_ptr()) },
+        TerrainType_TERRAIN_TREE1
+    );
+    assert_eq!(
+        unsafe { from_name(c"MINE".as_ptr()) },
+        TerrainType_TERRAIN_MINE
+    );
+    assert_eq!(
+        unsafe { from_name(c"nope".as_ptr()) },
+        TerrainType_TERRAIN_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(std::ptr::null()) },
+        TerrainType_TERRAIN_NONE
+    );
 }
 
 #[test]
@@ -367,12 +378,8 @@ fn init_loads_every_theater_token() {
     ensure_heap();
     set_last_theater(TheaterType_THEATER_NONE);
     init_theater(TheaterType_THEATER_TEMPERATE);
-    for index in 0..35 {
-        assert_eq!(
-            field(entry(index as i8), 13),
-            TOKENS[index],
-            "token {index}"
-        );
+    for (index, &token) in TOKENS.iter().enumerate() {
+        assert_eq!(field(entry(index as i8), 13), token, "token {index}");
     }
 }
 
@@ -406,7 +413,7 @@ fn create_one_of_constructs_the_shipped_type_and_cell() {
     reset_create();
     let object = unsafe { create_one_of(entry(1), std::ptr::null_mut()) };
     assert!(!object.is_null());
-    assert_eq!(unsafe { create_record(0) }, (1, -1));
+    assert_eq!(create_record(0), (1, -1));
 }
 
 #[test]
@@ -416,7 +423,7 @@ fn create_and_place_uses_the_shipped_cell() {
     reset_create();
     let placed = unsafe { create_and_place(entry(34), 0x0081, 0) };
     assert!(placed);
-    assert_eq!(unsafe { create_record(0) }, (34, 0x0081));
+    assert_eq!(create_record(0), (34, 0x0081));
 }
 
 #[test]

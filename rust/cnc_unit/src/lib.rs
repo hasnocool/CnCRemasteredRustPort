@@ -22,6 +22,30 @@ pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 use std::os::raw::c_char;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::fx::*;
     use crate::libcshim::*;
@@ -105,7 +129,7 @@ impl ObjectClass {
     }
     pub unsafe fn Class_Of(_this: *const Self) -> *const ObjectTypeClass {
         static mut DUMMY: std::mem::MaybeUninit<ObjectTypeClass> = std::mem::MaybeUninit::zeroed();
-        &raw const (*DUMMY.assume_init_ref()) as *const ObjectTypeClass
+        &raw const (*(*std::ptr::addr_of_mut!(DUMMY)).assume_init_ref()) as *const ObjectTypeClass
     }
     pub unsafe fn Health_Ratio(_this: *const Self, __return: *mut fixed) {
         std::ptr::write(__return, std::mem::zeroed());
@@ -558,7 +582,7 @@ impl WeaponTypeClass {
 impl SmudgeTypeClass {
     pub unsafe fn As_Reference(_type: SmudgeType) -> *const SmudgeTypeClass {
         static mut DUMMY: std::mem::MaybeUninit<SmudgeTypeClass> = std::mem::MaybeUninit::zeroed();
-        &raw const (*DUMMY.assume_init_ref()) as *const SmudgeTypeClass
+        &raw const (*(*std::ptr::addr_of_mut!(DUMMY)).assume_init_ref()) as *const SmudgeTypeClass
     }
 }
 
@@ -878,7 +902,7 @@ pub unsafe extern "C" fn cnc_unit_as_target(unit: *const Unit) -> i32 {
     ObjectClass::As_Target(&raw const (*unit).raw as *const ObjectClass) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_unit_units_add(unit: *mut Unit) {
+pub unsafe extern "C" fn cnc_unit_units_add(_unit: *mut Unit) {
     let vec = std::cell::LazyCell::force_mut(&mut *&raw mut Units_130);
     DynamicVectorClass_UnitClass_ptr_::Alloc(vec);
 }

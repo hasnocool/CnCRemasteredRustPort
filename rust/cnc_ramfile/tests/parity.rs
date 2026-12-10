@@ -212,7 +212,7 @@ fn a_null_buffer_means_the_object_allocates_its_own() {
 fn a_wrapper_owned_buffer_outlives_the_call() {
     let buffer = (0..32u8).collect::<Vec<u8>>();
     let mut f = RamFile::from_buffer(buffer);
-    assert!(f.is_open() == false);
+    assert!(!f.is_open());
     assert!(f.open(READ));
     assert_eq!(f.size(), 32);
     let mut out = [0u8; 32];

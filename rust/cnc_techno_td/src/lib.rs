@@ -8,10 +8,33 @@
 
 pub use cnc_support::libcshim;
 use cnc_support::libcshim::CrtArg;
-use cnc_support::libcshim::{cnc_atoi, cnc_strchr, cnc_strlen, cnc_strncpy};
 pub use cnc_support::postfix;
 use std::os::raw::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::fx::*;
     use crate::libcshim::*;
@@ -40,7 +63,7 @@ macro_rules! owner_house {
 macro_rules! owner_none {
     ($name:ident) => {
         impl $name {
-            pub unsafe fn owner_house(this: *const Self) -> *mut HouseClass {
+            pub unsafe fn owner_house(_this: *const Self) -> *mut HouseClass {
                 std::ptr::null_mut()
             }
         }
@@ -528,7 +551,7 @@ impl BuildingTypeClass {
 }
 impl UnitTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> UnitType {
-        (-1 as UnitType)
+        -1 as UnitType
     }
     pub unsafe fn Create_One_Of(_this: *const Self, _house: *mut HouseClass) -> *mut ObjectClass {
         std::ptr::null_mut()
@@ -536,7 +559,7 @@ impl UnitTypeClass {
 }
 impl InfantryTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> InfantryType {
-        (-1 as InfantryType)
+        -1 as InfantryType
     }
     pub unsafe fn Create_One_Of(_this: *const Self, _house: *mut HouseClass) -> *mut ObjectClass {
         std::ptr::null_mut()
@@ -544,7 +567,7 @@ impl InfantryTypeClass {
 }
 impl AircraftTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> AircraftType {
-        (-1 as AircraftType)
+        -1 as AircraftType
     }
     pub unsafe fn Create_One_Of(_this: *const Self, _house: *mut HouseClass) -> *mut ObjectClass {
         std::ptr::null_mut()
@@ -552,7 +575,7 @@ impl AircraftTypeClass {
 }
 impl OverlayTypeClass {
     pub unsafe fn From_Name(_name: *const c_char) -> OverlayType {
-        (-1 as OverlayType)
+        -1 as OverlayType
     }
 }
 

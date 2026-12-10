@@ -261,14 +261,14 @@ fn from_name_matches_case_insensitively_then_by_substring() {
     let _serial = serial();
     let mut theme = reset();
     let name = CString::new("airstrik").unwrap();
-    assert_eq!(theme.from_name(name.as_ptr()), 0);
+    assert_eq!(unsafe { theme.from_name(name.as_ptr()) }, 0);
 
     let name = CString::new(text_string(627)).unwrap();
-    assert_eq!(theme.from_name(name.as_ptr()), 0);
+    assert_eq!(unsafe { theme.from_name(name.as_ptr()) }, 0);
 
     let name = CString::new("no such theme").unwrap();
-    assert_eq!(theme.from_name(name.as_ptr()), THEME_NONE);
-    assert_eq!(theme.from_name(std::ptr::null()), THEME_NONE);
+    assert_eq!(unsafe { theme.from_name(name.as_ptr()) }, THEME_NONE);
+    assert_eq!(unsafe { theme.from_name(std::ptr::null()) }, THEME_NONE);
 }
 
 #[test]

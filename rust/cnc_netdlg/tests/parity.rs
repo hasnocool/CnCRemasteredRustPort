@@ -24,7 +24,7 @@ fn every_predicate_answers_false() {
     assert!(!init_network(), "Init_Network stub");
     assert!(!remote_connect(), "Remote_Connect stub");
     assert!(
-        !process_global_packet(std::ptr::null_mut(), std::ptr::null_mut()),
+        !unsafe { process_global_packet(std::ptr::null_mut(), std::ptr::null_mut()) },
         "Process_Global_Packet stub, null arguments"
     );
 }
@@ -35,9 +35,9 @@ fn every_predicate_answers_false() {
 fn process_global_packet_ignores_its_arguments() {
     let mut packet = GlobalPacketType;
     let mut address = IPXAddressClass;
-    assert!(!process_global_packet(&mut packet, &mut address));
-    assert!(!process_global_packet(&mut packet, std::ptr::null_mut()));
-    assert!(!process_global_packet(std::ptr::null_mut(), &mut address));
+    assert!(!unsafe { process_global_packet(&mut packet, &mut address) });
+    assert!(!unsafe { process_global_packet(&mut packet, std::ptr::null_mut()) });
+    assert!(!unsafe { process_global_packet(std::ptr::null_mut(), &mut address) });
 }
 
 /// `Destroy_Connection`'s shipped body is empty: no `(id, error)` pair has

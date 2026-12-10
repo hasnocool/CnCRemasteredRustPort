@@ -61,7 +61,7 @@ const NAMES: [&str; 86] = [
     "PARABOMB", "VEH-HIT2", "FLAGFLY", "MOVEFLSH", "FIRE3", "FIRE2", "FIRE1", "FIRE4", "BEACON",
 ];
 
-const FIELDS: [[i64; 41]; 86] = [
+static FIELDS: [[i64; 41]; 86] = [
     [
         4, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 67, 6, 0, 1,
         0, 0, -1, -1, 1, 77, -1, -1, 256, 0, -1,
@@ -492,10 +492,10 @@ fn one_time_loads_the_shipped_tokens() {
     ensure_heap();
     unsafe { cnc_adata::clear_image_data() };
     one_time();
-    for index in 0..86usize {
+    for (index, &token) in TOKENS.iter().enumerate() {
         assert_eq!(
             unsafe { image_data(entry(index as i8)) } as i64,
-            TOKENS[index],
+            token,
             "token {index}"
         );
     }
@@ -508,10 +508,10 @@ fn init_loads_the_theater_tokens() {
     unsafe { cnc_adata::clear_image_data() };
     one_time();
     init_theater(TheaterType_THEATER_TEMPERATE);
-    for index in 0..86usize {
+    for (index, &token) in THEATER_TOKENS.iter().enumerate() {
         assert_eq!(
             unsafe { image_data(entry(index as i8)) } as i64,
-            THEATER_TOKENS[index],
+            token,
             "theater token {index}"
         );
     }
@@ -521,8 +521,8 @@ fn init_loads_the_theater_tokens() {
 fn anim_name_is_the_shipped_name() {
     let _guard = serial();
     ensure_heap();
-    for index in 0..86usize {
-        assert_eq!(c_string(anim_name(index as i8)), NAMES[index]);
+    for (index, &name) in NAMES.iter().enumerate() {
+        assert_eq!(c_string(anim_name(index as i8)), name);
     }
     assert_eq!(c_string(anim_name(AnimType_ANIM_NONE)), "");
 }

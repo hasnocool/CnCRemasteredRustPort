@@ -260,11 +260,11 @@ fn the_table_is_the_twenty_two_shipped_entries() {
 #[test]
 fn from_name_is_case_insensitive_and_returns_none_for_a_miss() {
     init();
-    assert_eq!(from_name(c"HTNK".as_ptr()), UnitType_UNIT_HTANK);
-    assert_eq!(from_name(c"mcv".as_ptr()), 16);
-    assert_eq!(from_name(c"STEG".as_ptr()), UnitType_UNIT_STEG);
-    assert_eq!(from_name(c"nope".as_ptr()), UnitType_UNIT_NONE);
-    assert_eq!(from_name(std::ptr::null()), UnitType_UNIT_NONE);
+    assert_eq!(unsafe { from_name(c"HTNK".as_ptr()) }, UnitType_UNIT_HTANK);
+    assert_eq!(unsafe { from_name(c"mcv".as_ptr()) }, 16);
+    assert_eq!(unsafe { from_name(c"STEG".as_ptr()) }, UnitType_UNIT_STEG);
+    assert_eq!(unsafe { from_name(c"nope".as_ptr()) }, UnitType_UNIT_NONE);
+    assert_eq!(unsafe { from_name(std::ptr::null()) }, UnitType_UNIT_NONE);
 }
 
 #[test]

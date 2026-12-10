@@ -25,6 +25,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -48,6 +72,7 @@ pub const DEFAULT_FLAGS: u32 = LEFTPRESS | RIGHTPRESS;
 /// compares them field by field.
 #[repr(C)]
 #[derive(Copy, Clone)]
+#[allow(non_snake_case)]
 pub struct PeerRecord {
     pub Calls: i32,
     pub Flags: [u32; 4],
@@ -85,7 +110,7 @@ pub fn peer_record() -> PeerRecord {
 pub(crate) fn rec_peer_notify(flags: u32, key: i32, from_id: u32) {
     unsafe {
         let i = PEER_RECORD.Calls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             PEER_RECORD.Flags[i as usize] = flags;
             PEER_RECORD.Key[i as usize] = key;
             PEER_RECORD.FromID[i as usize] = from_id;
@@ -464,7 +489,7 @@ pub unsafe extern "C" fn cnc_control_peer_set_to_repaint(peer: *mut Peer, flag: 
 
 #[no_mangle]
 pub extern "C" fn cnc_control_peer_record() -> *const PeerRecord {
-    unsafe { &raw const PEER_RECORD }
+    &raw const PEER_RECORD
 }
 
 #[no_mangle]

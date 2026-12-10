@@ -232,11 +232,7 @@ fn the_countdown_expires_exactly_on_its_zero_tick() {
 
     for frame_value in [0i32, 1, (delay - 1) as i32, delay as i32, delay as i32 + 1] {
         set_frame(frame_value);
-        let want_value = if (frame_value as u32) < delay {
-            delay - frame_value as u32
-        } else {
-            0
-        };
+        let want_value = delay.saturating_sub(frame_value as u32);
         assert_eq!(crate_.timer_value(), want_value, "frame {}", frame_value);
         assert_eq!(
             crate_.is_expired(),

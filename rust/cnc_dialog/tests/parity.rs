@@ -19,7 +19,7 @@ use cnc_dialog::{
     cnc_draw_caption_int, cnc_fancy_text_str_int, cnc_font_palette, cnc_format_window_string,
     cnc_plain_text_int, cnc_simple_text_print, cnc_window_box, DialogRecord, TextCall,
 };
-use std::ffi::{c_char, CStr, CString};
+use std::ffi::{CStr, CString};
 
 const WINDOW_PARTIAL: i32 = 6;
 const BOXSTYLE_DOWN: u8 = 0;
@@ -58,7 +58,7 @@ fn text(record: &DialogRecord, index: usize) -> String {
 fn draw_box_down_is_the_shipped_background_lines_and_corners() {
     let _serial = serial();
     reset();
-    unsafe { cnc_draw_box(10, 20, 100, 50, BOXSTYLE_DOWN, 1) };
+    cnc_draw_box(10, 20, 100, 50, BOXSTYLE_DOWN, 1);
     let record = record();
 
     assert_eq!(record.FillCalls, 1);
@@ -87,7 +87,7 @@ fn draw_box_down_is_the_shipped_background_lines_and_corners() {
 fn draw_box_disabled_down_uses_the_shipped_colours() {
     let _serial = serial();
     reset();
-    unsafe { cnc_draw_box(0, 0, 10, 10, BOXSTYLE_DIS_DOWN, 1) };
+    cnc_draw_box(0, 0, 10, 10, BOXSTYLE_DIS_DOWN, 1);
     let record = record();
     assert_eq!(record.Fill[0].color, 13); // DKGREY
     assert_eq!(record.DrawLine[0].color, 15); // WHITE shadow
@@ -99,7 +99,7 @@ fn draw_box_disabled_down_uses_the_shipped_colours() {
 fn draw_box_variants_use_one_rect_for_box_and_border() {
     let _serial = serial();
     reset();
-    unsafe { cnc_draw_box(0, 0, 10, 10, BOXSTYLE_BORDER, 0) };
+    cnc_draw_box(0, 0, 10, 10, BOXSTYLE_BORDER, 0);
     let record = record();
     assert_eq!(record.DrawRectCalls, 1);
     assert_eq!(record.DrawLineCalls, 0);
@@ -111,7 +111,7 @@ fn draw_box_variants_use_one_rect_for_box_and_border() {
 fn dialog_box_sets_the_partial_window_and_draws_the_seven_shapes() {
     let _serial = serial();
     reset();
-    unsafe { cnc_dialog_box(0, 0, 200, 100) };
+    cnc_dialog_box(0, 0, 200, 100);
     let record = record();
     assert_eq!(record.LogicPageCalls, 2);
     assert_eq!(record.RetrieveCalls, 7);

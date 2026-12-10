@@ -11,7 +11,7 @@ fn packet_transport_starts_null_and_stores_assignment() {
     assert!(packet_transport_is_null(), "shipped initialiser is 0");
     assert!(packet_transport().is_null());
 
-    let sentinel = Box::into_raw(Box::new(WinsockInterfaceClass::default()));
+    let sentinel = Box::into_raw(Box::new(WinsockInterfaceClass));
     unsafe { set_packet_transport(sentinel) };
     assert_eq!(packet_transport(), sentinel);
     assert!(!packet_transport_is_null());

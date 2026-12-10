@@ -208,7 +208,7 @@ fn is_allowed_gates_on_the_shipped_four_tests() {
 #[test]
 fn next_song_advances_skips_and_repeats() {
     let _serial = serial();
-    let mut theme = reset();
+    let theme = reset();
     assert_eq!(theme.next_song(0), 1);
 
     set_theme_available(1, false);
@@ -233,17 +233,17 @@ fn next_song_advances_skips_and_repeats() {
 #[test]
 fn from_name_matches_case_insensitively_then_by_substring() {
     let _serial = serial();
-    let mut theme = reset();
+    let theme = reset();
     let name = CString::new("bigf226m").unwrap();
-    assert_eq!(theme.from_name(name.as_ptr()), 0);
+    assert_eq!(unsafe { theme.from_name(name.as_ptr()) }, 0);
 
     let name = CString::new(text_string(435)).unwrap();
-    assert_eq!(theme.from_name(name.as_ptr()), 0);
+    assert_eq!(unsafe { theme.from_name(name.as_ptr()) }, 0);
 
     let name = CString::new("no such theme").unwrap();
-    assert_eq!(theme.from_name(name.as_ptr()), THEME_NONE);
+    assert_eq!(unsafe { theme.from_name(name.as_ptr()) }, THEME_NONE);
 
-    assert_eq!(theme.from_name(std::ptr::null()), THEME_NONE);
+    assert_eq!(unsafe { theme.from_name(std::ptr::null()) }, THEME_NONE);
 }
 
 #[test]

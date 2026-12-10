@@ -82,7 +82,7 @@ fn fill_in_parses() {
     let _g = lock();
     init();
     let p = teamtype_new();
-    let mut entry =
+    let entry =
         cstr("GoodGuy,1,0,1,0,1,9,4,2,7,4,E1:2,MTNK:3,TRAN:1,XXXX:9,2,Attack Base:5,Guard:1,0,1");
     let name = cstr("Alpha");
     unsafe {

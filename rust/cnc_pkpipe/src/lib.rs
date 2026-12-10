@@ -16,6 +16,30 @@ use std::ffi::c_void;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -285,12 +309,12 @@ impl SinkPipe {
             offset: 0,
             total: 0,
         });
-        unsafe {
-            // The segment holds the second reference; the struct holds the
-            // first, so the state lives exactly as long as the segment chain.
-            raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
-            raw.Kind = generated::PipeKind::Sink;
-        }
+
+        // The segment holds the second reference; the struct holds the
+        // first, so the state lives exactly as long as the segment chain.
+        raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
+        raw.Kind = generated::PipeKind::Sink;
+
         Self { raw, state }
     }
 
@@ -335,6 +359,8 @@ impl Drop for SinkPipe {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_pkpipe_create_encrypt(rnd: *mut RandomStraw) -> *mut PKPipe {
     match rnd.as_mut() {
         Some(r) => Box::into_raw(Box::new(PKPipe::new(CryptControl::Encrypt, r))),
@@ -343,6 +369,8 @@ pub unsafe extern "C" fn cnc_pkpipe_create_encrypt(rnd: *mut RandomStraw) -> *mu
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_pkpipe_create_decrypt(rnd: *mut RandomStraw) -> *mut PKPipe {
     match rnd.as_mut() {
         Some(r) => Box::into_raw(Box::new(PKPipe::new(CryptControl::Decrypt, r))),
@@ -351,6 +379,8 @@ pub unsafe extern "C" fn cnc_pkpipe_create_decrypt(rnd: *mut RandomStraw) -> *mu
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_pkpipe_destroy(handle: *mut PKPipe) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));
@@ -392,6 +422,8 @@ pub unsafe extern "C" fn cnc_pkpipe_put(
 
 /// Create a sink pipe with room for `capacity` bytes.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_pkpipe_sink_create(capacity: i32) -> *mut SinkPipe {
     Box::into_raw(Box::new(SinkPipe::new(capacity.max(0) as usize)))
 }
@@ -453,11 +485,15 @@ pub unsafe extern "C" fn cnc_pkpipe_attach_segment(handle: *mut PKPipe, other: *
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_pkpipe_rnd_create() -> *mut RandomStraw {
     Box::into_raw(Box::new(RandomStraw::new()))
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_pkpipe_rnd_destroy(handle: *mut RandomStraw) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));
@@ -501,6 +537,8 @@ pub unsafe extern "C" fn cnc_pkpipe_pkey_create(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_pkpipe_pkey_destroy(handle: *mut PKey) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));

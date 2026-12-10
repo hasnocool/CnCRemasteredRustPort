@@ -1,5 +1,4 @@
 use cnc_techno_td::*;
-use std::os::raw::c_char;
 
 fn make_type() -> TechnoType {
     TechnoType::new(
@@ -141,7 +140,7 @@ fn techno_ctor_defaults_and_queries() {
     assert_eq!(raw.IsOwnedByPlayer, 1);
     assert_eq!(raw.IsALemon, 0);
     assert!(!raw.House.is_null());
-    assert_eq!(unsafe { (&*raw).Owner() }, HousesType_HOUSE_GOOD);
+    assert_eq!(unsafe { raw.Owner() }, HousesType_HOUSE_GOOD);
     assert!(unsafe { TechnoClass::Is_Techno(raw) });
     assert_eq!(unsafe { TechnoClass::Tiberium_Load(raw) }, 0);
     assert_eq!(unsafe { TechnoClass::Pip_Count(raw) }, 0);

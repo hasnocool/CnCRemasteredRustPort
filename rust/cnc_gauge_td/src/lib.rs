@@ -30,6 +30,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -81,42 +105,42 @@ impl Gauge {
     }
 
     pub fn set_maximum(&mut self, value: i32) -> bool {
-        unsafe { generated::GaugeClass::Set_Maximum(&mut *self.raw, value) != 0 }
+        unsafe { generated::GaugeClass::Set_Maximum(&mut self.raw, value) != 0 }
     }
 
     pub fn set_value(&mut self, value: i32) -> bool {
-        unsafe { generated::GaugeClass::Set_Value(&mut *self.raw, value) != 0 }
+        unsafe { generated::GaugeClass::Set_Value(&mut self.raw, value) != 0 }
     }
 
     pub fn pixel_to_value(&mut self, pixel: i32) -> i32 {
-        unsafe { generated::GaugeClass::Pixel_To_Value(&mut *self.raw, pixel) }
+        unsafe { generated::GaugeClass::Pixel_To_Value(&mut self.raw, pixel) }
     }
 
     pub fn value_to_pixel(&mut self, value: i32) -> i32 {
-        unsafe { generated::GaugeClass::Value_To_Pixel(&mut *self.raw, value) }
+        unsafe { generated::GaugeClass::Value_To_Pixel(&mut self.raw, value) }
     }
 
     pub fn draw_me(&mut self, forced: bool) -> bool {
-        unsafe { generated::GaugeClass::Draw_Me(&mut *self.raw, forced as i32) != 0 }
+        unsafe { generated::GaugeClass::Draw_Me(&mut self.raw, forced as i32) != 0 }
     }
 
     pub fn action(&mut self, flags: u32, key: &mut i32) -> bool {
         let mut local = *key;
-        let result = unsafe { generated::GaugeClass::Action(&mut *self.raw, flags, &mut local) };
+        let result = unsafe { generated::GaugeClass::Action(&mut self.raw, flags, &mut local) };
         *key = local;
         result != 0
     }
 
     pub fn thumb_pixels(&mut self) -> i32 {
-        unsafe { generated::GaugeClass::Thumb_Pixels(&mut *self.raw) }
+        unsafe { generated::GaugeClass::Thumb_Pixels(&mut self.raw) }
     }
 
     pub fn use_thumb(&mut self, on: bool) {
-        unsafe { generated::GaugeClass::Use_Thumb(&mut *self.raw, on as i32) }
+        unsafe { generated::GaugeClass::Use_Thumb(&mut self.raw, on as i32) }
     }
 
     pub fn value(&mut self) -> i32 {
-        unsafe { generated::GaugeClass::Get_Value(&mut *self.raw) }
+        unsafe { generated::GaugeClass::Get_Value(&self.raw) }
     }
 
     pub fn maximum(&self) -> i32 {
@@ -192,15 +216,15 @@ impl TriColorGauge {
     }
 
     pub fn set_red_limit(&mut self, value: i32) -> bool {
-        unsafe { generated::TriColorGaugeClass::Set_Red_Limit(&mut *self.raw, value) != 0 }
+        unsafe { generated::TriColorGaugeClass::Set_Red_Limit(&mut self.raw, value) != 0 }
     }
 
     pub fn set_yellow_limit(&mut self, value: i32) -> bool {
-        unsafe { generated::TriColorGaugeClass::Set_Yellow_Limit(&mut *self.raw, value) != 0 }
+        unsafe { generated::TriColorGaugeClass::Set_Yellow_Limit(&mut self.raw, value) != 0 }
     }
 
     pub fn draw_me(&mut self, forced: bool) -> bool {
-        unsafe { generated::TriColorGaugeClass::Draw_Me(&mut *self.raw, forced as i32) != 0 }
+        unsafe { generated::TriColorGaugeClass::Draw_Me(&mut self.raw, forced as i32) != 0 }
     }
 
     /// `GaugeClass::Set_Maximum` on the tri-color gauge (not overridden).

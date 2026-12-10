@@ -152,11 +152,11 @@ fn palette_index_wraps_modulo_color_count() {
     let mut palette = palette_new(&rgb_new(0, 0, 0));
     // Give entry 0 a distinct value, then read it through index 256.
     unsafe {
-        (*palette_index_mut(&mut palette, 0)).Red = 42;
-        assert_eq!(42, (*palette_index(&palette, 256)).Red);
+        palette_index_mut(&mut palette, 0).Red = 42;
+        assert_eq!(42, palette_index(&palette, 256).Red);
         assert_eq!(
-            (*palette_index(&palette, 513)).Red,
-            (*palette_index(&palette, 1)).Red
+            palette_index(&palette, 513).Red,
+            palette_index(&palette, 1).Red
         );
     }
 }
@@ -239,12 +239,12 @@ fn closest_color_is_the_first_strict_improvement() {
     let mut palette = palette_new(&rgb_new(0, 0, 0));
     // Entry 7 sits at stored (12, 12, 12); entry 100 at the same distance.
     unsafe {
-        (*palette_index_mut(&mut palette, 7)).Red = 12;
-        (*palette_index_mut(&mut palette, 7)).Green = 12;
-        (*palette_index_mut(&mut palette, 7)).Blue = 12;
-        (*palette_index_mut(&mut palette, 100)).Red = 12;
-        (*palette_index_mut(&mut palette, 100)).Green = 12;
-        (*palette_index_mut(&mut palette, 100)).Blue = 12;
+        palette_index_mut(&mut palette, 7).Red = 12;
+        palette_index_mut(&mut palette, 7).Green = 12;
+        palette_index_mut(&mut palette, 7).Blue = 12;
+        palette_index_mut(&mut palette, 100).Red = 12;
+        palette_index_mut(&mut palette, 100).Green = 12;
+        palette_index_mut(&mut palette, 100).Blue = 12;
     }
     let target = rgb_new(48, 48, 48); // stored (12, 12, 12)
     assert_eq!(
@@ -277,9 +277,9 @@ fn set_palette_copies_the_768_bytes() {
     reset();
     let mut palette = palette_new(&rgb_new(0, 0, 0));
     unsafe {
-        (*palette_index_mut(&mut palette, 5)).Red = 63;
-        (*palette_index_mut(&mut palette, 5)).Green = 31;
-        (*palette_index_mut(&mut palette, 5)).Blue = 7;
+        palette_index_mut(&mut palette, 5).Red = 63;
+        palette_index_mut(&mut palette, 5).Green = 31;
+        palette_index_mut(&mut palette, 5).Blue = 7;
     }
     set_palette(&palette);
     let bytes = current_palette_bytes();
@@ -383,9 +383,9 @@ fn the_fade_intermediates_are_the_shipped_ramp() {
     set_palette(&original);
     let mut dest = palette_new(&rgb_new(0, 0, 0));
     unsafe {
-        (*palette_index_mut(&mut dest, 0)).Red = 40;
-        (*palette_index_mut(&mut dest, 0)).Green = 20;
-        (*palette_index_mut(&mut dest, 0)).Blue = 10;
+        palette_index_mut(&mut dest, 0).Red = 40;
+        palette_index_mut(&mut dest, 0).Green = 20;
+        palette_index_mut(&mut dest, 0).Blue = 10;
     }
     install_windows_timer(60);
     // time = 2: two intermediates at adjust 0 and 128, then the final.
@@ -423,18 +423,14 @@ fn the_record_snapshots_the_unit() {
         [0u8; CURRENT_PALETTE_BYTES], rec.current_palette,
         "the palette starts zeroed"
     );
-    assert_eq!(false, rec.timer_installed, "WindowsTimer starts null");
+    assert!(!rec.timer_installed, "WindowsTimer starts null");
     assert_eq!(0, rec.sys_ticks);
 
     let mut palette = palette_new(&rgb_new(255, 0, 0));
     unsafe {
-        (*palette_index_mut(&mut palette, 1)).Green = 9;
+        palette_index_mut(&mut palette, 1).Green = 9;
     }
     set_palette(&palette);
     let rec = record();
-    assert_eq!(
-        9,
-        rec.current_palette[1 * 3 + 1],
-        "the record sees the copy"
-    );
+    assert_eq!(9, rec.current_palette[3 + 1], "the record sees the copy");
 }

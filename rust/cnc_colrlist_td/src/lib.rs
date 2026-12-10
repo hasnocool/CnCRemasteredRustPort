@@ -33,6 +33,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -144,7 +168,11 @@ pub fn logic_page() -> *mut generated::GraphicViewPortClass {
 }
 
 /// `Conquer_Clip_Text_Print` (`FUNCTION.H:444`), recorded.
-pub fn print_text(
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
+pub unsafe fn print_text(
     text: *const c_char,
     x: u32,
     y: u32,
@@ -291,7 +319,9 @@ impl ColorList {
 
     /// `Add_Item(char const * text, char color)` -- append the colour, then the
     /// base item (`COLRLIST.CPP:103-107`).
-    pub fn add_item(&mut self, text: *const c_char, color: c_char) -> i32 {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn add_item(&mut self, text: *const c_char, color: c_char) -> i32 {
         unsafe { generated::ColorListClass::Add_Item_3(&mut self.raw, text, color) }
     }
 
@@ -301,7 +331,9 @@ impl ColorList {
     }
 
     /// `Remove_Item(char const * text)` (`COLRLIST.CPP:147-155`).
-    pub fn remove_item(&mut self, text: *const c_char) {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn remove_item(&mut self, text: *const c_char) {
         unsafe { generated::ColorListClass::Remove_Item(&mut self.raw, text) }
     }
 
@@ -447,6 +479,8 @@ pub extern "C" fn cnc_colrlist_td_create(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_destroy(list: *mut ColorList) {
     if list.is_null() {
         return;
@@ -456,6 +490,8 @@ pub unsafe extern "C" fn cnc_colrlist_td_destroy(list: *mut ColorList) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_add_item(
     list: *mut ColorList,
     text: *const c_char,
@@ -465,6 +501,8 @@ pub unsafe extern "C" fn cnc_colrlist_td_add_item(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_add_item_int(
     list: *mut ColorList,
     text: i32,
@@ -474,11 +512,15 @@ pub unsafe extern "C" fn cnc_colrlist_td_add_item_int(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_remove_item(list: *mut ColorList, text: *const c_char) {
     (*list).remove_item(text)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_set_selected_style(
     list: *mut ColorList,
     style: u32,
@@ -488,6 +530,8 @@ pub unsafe extern "C" fn cnc_colrlist_td_set_selected_style(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_draw_entry(
     list: *mut ColorList,
     index: i32,
@@ -500,70 +544,104 @@ pub unsafe extern "C" fn cnc_colrlist_td_draw_entry(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_x(list: *const ColorList) -> i32 {
     (*list).x()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_y(list: *const ColorList) -> i32 {
     (*list).y()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_width(list: *const ColorList) -> i32 {
     (*list).width()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_height(list: *const ColorList) -> i32 {
     (*list).height()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_flags(list: *const ColorList) -> u32 {
     (*list).flags()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_id(list: *const ColorList) -> u32 {
     (*list).id()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_to_repaint(list: *const ColorList) -> i32 {
     (*list).is_to_repaint() as i32
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_text_flags(list: *const ColorList) -> u16 {
     (*list).text_flags()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_line_height(list: *const ColorList) -> i32 {
     (*list).line_height_field()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_line_count(list: *const ColorList) -> i32 {
     (*list).line_count()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_selected_index(list: *const ColorList) -> i32 {
     (*list).selected_index()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_current_top_index(list: *const ColorList) -> i32 {
     (*list).current_top_index()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_style(list: *const ColorList) -> u32 {
     (*list).style()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_select_color(list: *const ColorList) -> i32 {
     (*list).select_color()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_count(list: *const ColorList) -> i32 {
     (*list).count()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_colors_count(list: *const ColorList) -> i32 {
     (*list).colors_count()
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_item(
     list: *const ColorList,
     index: i32,
@@ -571,6 +649,8 @@ pub unsafe extern "C" fn cnc_colrlist_td_get_item(
     (*list).item(index)
 }
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_colrlist_td_get_color(list: *const ColorList, index: i32) -> i32 {
     (*list).color(index) as i32
 }

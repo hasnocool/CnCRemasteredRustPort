@@ -14,7 +14,7 @@ fn construction_from_int_clears_the_fraction() {
         let f = Fixed::from_int(value);
         assert_eq!(f.raw(), (value << 16) as u32, "value {value}");
         // The original rounds to nearest, so -1 reads back as 65535.
-        let expected = ((f.raw() + (1 << 15)) >> 16) as u32;
+        let expected = (f.raw() + (1 << 15)) >> 16;
         assert_eq!(f.to_int(), expected, "value {value}");
     }
 }

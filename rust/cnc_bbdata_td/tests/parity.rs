@@ -213,13 +213,9 @@ fn the_constructor_is_the_shipped_initialiser() {
 fn one_time_loads_every_visible_shape_and_skips_the_invisible() {
     let _serial = serial();
     one_time();
-    for index in 0..19 {
+    for (index, &token) in TOKENS.iter().enumerate() {
         let bullet = entry(index as i8);
-        assert_eq!(
-            field(bullet, 11),
-            TOKENS[index],
-            "entry {index} ImageData token"
-        );
+        assert_eq!(field(bullet, 11), token, "entry {index} ImageData token");
         assert_eq!(field(bullet, 12), 0, "RadarIcon untouched");
     }
     // The eleven visible entries get the token of `<IniName>.SHP`.

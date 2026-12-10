@@ -177,7 +177,7 @@ pub unsafe extern "C" fn cnc_init_set_state(id: i32, value: i64) {
         match id {
             0 => *Seed_133_get_mut() = value,
             1 => *CustomSeed_134_get_mut() = value as u16,
-            2 => (*Session_69_get_mut()).Type = std::mem::transmute(value as i32),
+            2 => (*Session_69_get_mut()).Type = i32::cast_unsigned(value as i32),
             3 => (*Session_69_get_mut()).Play = value != 0,
             4 => (*Session_69_get_mut()).Record = value != 0,
             5 => (*Session_69_get_mut()).LoadGame = value != 0,
@@ -214,7 +214,7 @@ pub unsafe extern "C" fn cnc_init_set_state(id: i32, value: i64) {
             }
             23 => (*Session_69_get_mut()).RecordFile.DataLen = 0,
             24 => (*Scen_70_get_mut()).Scenario = value as i32,
-            25 => (*Session_69_get_mut()).Type = std::mem::transmute(value as i32),
+            25 => (*Session_69_get_mut()).Type = i32::cast_unsigned(value as i32),
             26 => {
                 let sb = SpeechBuffer_41_get_mut();
                 for slot in sb.iter_mut() {

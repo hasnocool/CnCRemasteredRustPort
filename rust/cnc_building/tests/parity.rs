@@ -1,4 +1,5 @@
 //! Parity checks for the Red Alert `BuildingClass` translation.
+#![allow(static_mut_refs)]
 use cnc_building::*;
 
 #[test]
@@ -41,7 +42,7 @@ fn set_type(t: StructType, cost: i32, power: i32, drain: i32, cap: u32, strength
 
 fn type_slot(t: StructType) -> *mut BuildingTypeClass {
     unsafe {
-        let vec = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_109);
+        let vec = std::cell::LazyCell::force_mut(&mut BuildingTypes_109);
         *DynamicVectorClass_BuildingTypeClass_ptr_::Ptr_6(vec, t as i32)
     }
 }
@@ -90,8 +91,8 @@ fn ctor_and_queries() {
     assert_eq!(unsafe { b.raw.Target_Coord() }, center);
 
     assert_eq!(unsafe { b.raw.Pip_Count() }, 0);
-    assert_eq!(unsafe { b.raw.Can_Demolish() }, false);
-    assert_eq!(unsafe { b.raw.Can_Capture() }, false);
+    assert!(!unsafe { b.raw.Can_Demolish() });
+    assert!(!unsafe { b.raw.Can_Capture() });
     assert_eq!(unsafe { b.raw.Fire_Direction() }, DirType_DIR_N);
     assert_eq!(
         unsafe { TechnoClass::Refund_Amount(&b.raw as *const BuildingClass as *const TechnoClass) },
@@ -108,7 +109,7 @@ fn ctor_and_queries() {
     unsafe {
         (*type_slot(StructType_STRUCT_WEAP)).IsCaptureable = 1;
     }
-    assert_eq!(unsafe { b.raw.Can_Capture() }, true);
+    assert!(unsafe { b.raw.Can_Capture() });
     unsafe {
         (*type_slot(StructType_STRUCT_WEAP)).IsCaptureable = 0;
         (*type_slot(StructType_STRUCT_WEAP)).FoundationFace = 0;

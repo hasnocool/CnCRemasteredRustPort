@@ -50,6 +50,30 @@ pub use cnc_support::postfix;
 
 use std::ffi::{c_char, CStr};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -483,11 +507,11 @@ pub unsafe extern "C" fn cnc_confdlg_td_record() -> *const ConfDlgRecord {
 
 #[test]
 fn the_crate_is_wired() {
-    let mut dialog: ConfirmationClass = unsafe { std::mem::zeroed() };
+    let dialog: ConfirmationClass = unsafe { std::mem::zeroed() };
     let _ = dialog;
     // `Process(int)` delegates to the string overload; with an empty input
     // queue the scripted source yields 0 and the loop would spin, so only the
     // symbol wiring is checked here.
-    let _ = cnc_confdlg_td_process as usize;
-    let _ = cnc_confdlg_td_process_string as usize;
+    let _ = cnc_confdlg_td_process as *const () as usize;
+    let _ = cnc_confdlg_td_process_string as *const () as usize;
 }

@@ -85,11 +85,7 @@ fn parity_suite() {
         assert_eq!((a.get_x(), a.get_y()), (0, 10));
         a.printf_str(
             "%d-%s-%x",
-            &[
-                VaArg::Int(42),
-                VaArg::Str(b"hi\0".as_ptr() as *const i8),
-                VaArg::UInt(255),
-            ],
+            &[VaArg::Int(42), VaArg::Str(c"hi".as_ptr()), VaArg::UInt(255)],
         );
         let row: Vec<u8> = (0..8).map(|c| cell(0, 10, c).0).collect();
         assert_eq!(&row, b"42-hi-ff");
@@ -181,7 +177,7 @@ fn parity_suite() {
     reset_pages();
     assert_eq!(Mono::current_page(), -1);
     unsafe {
-        cnc_monoc_td_mono_print(b"WRAP\0".as_ptr() as *const c_void);
+        cnc_monoc_td_mono_print(c"WRAP".as_ptr() as *const c_void);
     }
     assert_eq!(Mono::current_page(), 0);
     assert_eq!(cell(0, 0, 0).0, b'W');
@@ -196,7 +192,7 @@ fn parity_suite() {
     assert_eq!(
         unsafe {
             cnc_monoc_td_mono_printf(
-                b"%d\0".as_ptr() as *const i8,
+                c"%d".as_ptr(),
                 kinds.as_ptr(),
                 ints.as_ptr(),
                 strs.as_ptr(),
@@ -212,7 +208,7 @@ fn parity_suite() {
     assert_eq!(
         unsafe {
             cnc_monoc_td_mono_printf(
-                b"%d\0".as_ptr() as *const i8,
+                c"%d".as_ptr(),
                 kinds.as_ptr(),
                 ints.as_ptr(),
                 strs.as_ptr(),

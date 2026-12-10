@@ -1,4 +1,5 @@
 //! Parity checks for the Tiberian Dawn `BuildingClass` translation.
+#![allow(static_mut_refs)]
 use cnc_building_td::*;
 
 #[test]
@@ -18,6 +19,8 @@ fn pinned_shipped_values() {
     assert_eq!(std::mem::size_of::<u16>(), 2);
 }
 
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
 fn set_type(
     t: StructType,
     cost: i32,
@@ -30,8 +33,8 @@ fn set_type(
     ammo: i32,
 ) {
     unsafe {
-        let slot = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_79))
-            [(t as i32) as usize];
+        let slot =
+            &mut (*std::cell::LazyCell::force_mut(&mut BuildingTypes_79))[(t as i32) as usize];
         slot.Type = t;
         slot.Cost = cost;
         slot.Power = power;

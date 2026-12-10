@@ -9,14 +9,14 @@
 // `BuildingClass` recorder are the stub in `bdatastub.cpp`.
 
 use cnc_bdata::{
-    as_reference, bib_and_offset, coord_fixup, cost_of, create_and_place, create_one_of,
-    dimensions, flush_for_placement, from_name, full_name, heap_count, height, init_heap,
-    init_theater, max_pips, name, occupy_hash, one_time, overlap_hash, raw_cost, read_ini_snapshot,
-    record, reset_record, snapshot, width, AbstractTypeClass, ArmorType_ARMOR_COUNT,
-    BSizeType_BSIZE_COUNT, BStateType_BSTATE_COUNT, BuildingTypeClass, FacingType_FACING_COUNT,
-    HousesType_HOUSE_NEUTRAL, ObjectTypeClass, SmudgeType_SMUDGE_NONE, StructType_STRUCT_COUNT,
-    StructType_STRUCT_FIRST, StructType_STRUCT_NONE, StructType_STRUCT_PILLBOX, TechnoTypeClass,
-    TheaterType_THEATER_COUNT, TheaterType_THEATER_TEMPERATE, SNAPSHOT_LEN,
+    bib_and_offset, coord_fixup, cost_of, create_and_place, create_one_of, dimensions,
+    flush_for_placement, from_name, full_name, heap_count, height, init_heap, init_theater,
+    max_pips, name, occupy_hash, one_time, raw_cost, read_ini_snapshot, record, reset_record,
+    snapshot, width, AbstractTypeClass, ArmorType_ARMOR_COUNT, BSizeType_BSIZE_COUNT,
+    BStateType_BSTATE_COUNT, BuildingTypeClass, FacingType_FACING_COUNT, HousesType_HOUSE_NEUTRAL,
+    ObjectTypeClass, SmudgeType_SMUDGE_NONE, StructType_STRUCT_COUNT, StructType_STRUCT_FIRST,
+    StructType_STRUCT_NONE, StructType_STRUCT_PILLBOX, TechnoTypeClass, TheaterType_THEATER_COUNT,
+    TheaterType_THEATER_TEMPERATE, SNAPSHOT_LEN,
 };
 
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -43,7 +43,7 @@ const NAMES: [&str; 84] = [
     "V30", "V31", "V32", "V33", "V34", "V35", "V36", "V37", "BARL", "BRL3",
 ];
 
-const REFS: [[i64; 96]; 84] = [
+static REFS: [[i64; 96]; 84] = [
     [
         6, 0, 425, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0,
         0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, -1, -1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
@@ -637,7 +637,7 @@ const METHODS: [[i64; 10]; 84] = [
     [1, 1, 1, 0, 0, 0, 457, 0, 0, 1528165739],
 ];
 
-const ONE: [[i64; 96]; 84] = [
+static ONE: [[i64; 96]; 84] = [
     [
         6, 0, 425, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 4170983351, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1,
         0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, -1, -1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1144,7 +1144,7 @@ const ONE: [[i64; 96]; 84] = [
     ],
 ];
 
-const THEATER: [[i64; 96]; 84] = [
+static THEATER: [[i64; 96]; 84] = [
     [
         6, 0, 425, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 4170983351, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1,
         0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, -1, -1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1651,7 +1651,7 @@ const THEATER: [[i64; 96]; 84] = [
     ],
 ];
 
-const THEATER2: [[i64; 96]; 84] = [
+static THEATER2: [[i64; 96]; 84] = [
     [
         6, 0, 425, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 4170983351, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1,
         0, 0, 0, 0, 0, 0, 0, 0, 4294967295, 0, 0, 0, 0, -1, -1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -2245,13 +2245,7 @@ const FROM: [[i64; 2]; 84] = [
     [83, -1],
 ];
 
-const INI_OK: [i64; 84] = [
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-];
-
-const INI: [[i64; 96]; 84] = [
+static INI: [[i64; 96]; 84] = [
     [
         6, 0, 425, 1, 0, 1, 1, 0, 0, 1, 1, 1, 179, 4170983351, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 1, 0,
         1, 0, 0, 0, 0, 72, 883, 383, 835, 308, 15420, 261, 261, 255, 4, 476, 64789, 0, 1, 19, 0, 0,

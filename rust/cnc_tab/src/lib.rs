@@ -44,6 +44,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     include!("generated.rs");
 }
@@ -246,10 +270,12 @@ static METAL_SCHEME_COLOR: AtomicU32 = AtomicU32::new(0);
 /// unrecorded call can never be mistaken for a painted zero. The inputs keep
 /// their current values; the two in-record inputs are copied in.
 pub fn reset_draw_record() {
-    let mut blank = DrawRecord::default();
-    blank.TheWidth = WIDTH.load(Ordering::Relaxed);
-    blank.MissionTimerActive = MISSION_TIMER_ACTIVE.load(Ordering::Relaxed);
-    blank.MissionTimerValue = MISSION_TIMER_VALUE.load(Ordering::Relaxed);
+    let blank = DrawRecord {
+        TheWidth: WIDTH.load(Ordering::Relaxed),
+        MissionTimerActive: MISSION_TIMER_ACTIVE.load(Ordering::Relaxed),
+        MissionTimerValue: MISSION_TIMER_VALUE.load(Ordering::Relaxed),
+        ..Default::default()
+    };
     METAL_SCHEME_COLOR.store(0, Ordering::Relaxed);
     unsafe {
         DRAW_RECORD = blank;
@@ -338,7 +364,7 @@ pub fn metal_scheme_color() -> u8 {
 pub(crate) fn rec_base_draw_it(complete: bool) {
     unsafe {
         let i = DRAW_RECORD.BaseDrawItCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.BaseDrawItComplete[i as usize] = complete as i32;
         }
         DRAW_RECORD.BaseDrawItCalls += 1;
@@ -348,7 +374,7 @@ pub(crate) fn rec_base_draw_it(complete: bool) {
 pub(crate) fn rec_draw_shape(shapenum: i32, x: i32, y: i32, window: u8, flags: u32) {
     unsafe {
         let i = DRAW_RECORD.ShapeCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.ShapeNum[i as usize] = shapenum;
             DRAW_RECORD.ShapeX[i as usize] = x;
             DRAW_RECORD.ShapeY[i as usize] = y;
@@ -362,7 +388,7 @@ pub(crate) fn rec_draw_shape(shapenum: i32, x: i32, y: i32, window: u8, flags: u
 pub(crate) fn rec_fancy_text_print(text: i32, x: u32, y: u32, fore: u32, back: u32, flag: u16) {
     unsafe {
         let i = DRAW_RECORD.TextCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.TextNum[i as usize] = text;
             DRAW_RECORD.TextX[i as usize] = x as i32;
             DRAW_RECORD.TextY[i as usize] = y as i32;
@@ -377,7 +403,7 @@ pub(crate) fn rec_fancy_text_print(text: i32, x: u32, y: u32, fore: u32, back: u
 pub(crate) fn rec_base_ai(input: u32, x: i32, y: i32) {
     unsafe {
         let i = DRAW_RECORD.BaseAICalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.BaseAIInput[i as usize] = input as i32;
             DRAW_RECORD.BaseAIX[i as usize] = x;
             DRAW_RECORD.BaseAIY[i as usize] = y;
@@ -408,7 +434,7 @@ pub(crate) fn rec_queue_options() -> bool {
 pub(crate) fn rec_activate(control: i32) {
     unsafe {
         let i = DRAW_RECORD.ActivateCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.ActivateControl[i as usize] = control;
         }
         DRAW_RECORD.ActivateCalls += 1;
@@ -418,7 +444,7 @@ pub(crate) fn rec_activate(control: i32) {
 pub(crate) fn rec_override_mouse_shape(mouse: i32, wwsmall: bool) {
     unsafe {
         let i = DRAW_RECORD.MouseShapeCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.MouseShapeType[i as usize] = mouse;
             DRAW_RECORD.MouseShapeSmall[i as usize] = wwsmall as i32;
         }
@@ -441,8 +467,8 @@ pub(crate) fn rec_raw_file() {
     const NAME: &[u8] = b"tabs.shp";
     unsafe {
         let i = DRAW_RECORD.RawFileCalls;
-        if i >= 0 && i < 4 {
-            copy_name(NAME, &mut DRAW_RECORD.RawFileName);
+        if (0..4).contains(&i) {
+            copy_name(NAME, &mut *std::ptr::addr_of_mut!(DRAW_RECORD.RawFileName));
         }
         DRAW_RECORD.RawFileCalls += 1;
     }
@@ -455,18 +481,18 @@ pub(crate) fn rec_mfcd_retrieve() -> *const c_void {
     const NAME: &[u8] = b"TABS.SHP";
     unsafe {
         let i = DRAW_RECORD.RetrieveCalls;
-        if i >= 0 && i < 4 {
-            copy_name(NAME, &mut DRAW_RECORD.RetrieveName);
+        if (0..4).contains(&i) {
+            copy_name(NAME, &mut *std::ptr::addr_of_mut!(DRAW_RECORD.RetrieveName));
         }
         DRAW_RECORD.RetrieveCalls += 1;
     }
-    1 as *const c_void
+    std::ptr::dangling::<c_void>()
 }
 
 pub(crate) fn rec_flag_to_redraw(complete: bool) {
     unsafe {
         let i = DRAW_RECORD.FlagToRedrawCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.FlagToRedrawComplete[i as usize] = complete as i32;
         }
         DRAW_RECORD.FlagToRedrawCalls += 1;
@@ -736,5 +762,5 @@ pub extern "C" fn cnc_tab_draw_reset() {
 
 #[no_mangle]
 pub extern "C" fn cnc_tab_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }

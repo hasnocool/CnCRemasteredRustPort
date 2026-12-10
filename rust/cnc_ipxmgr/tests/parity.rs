@@ -4,7 +4,6 @@
 //! are asserted directly against the Rust translation.
 
 use cnc_ipxmgr::*;
-use std::ffi::c_void;
 use std::sync::{Mutex, MutexGuard, OnceLock};
 
 /// The stub ABI state is process-global (one scripted world for both

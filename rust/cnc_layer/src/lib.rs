@@ -26,6 +26,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -48,9 +72,9 @@ pub struct LayerObject {
 impl LayerObject {
     /// An object whose `Coord` is the sorting coordinate.
     pub fn new(coord: u32) -> Self {
-        let mut raw = generated::ObjectClass::default();
-        raw.Coord = coord;
-        Self { raw }
+        Self {
+            raw: generated::ObjectClass { Coord: coord },
+        }
     }
 
     /// The shipped `Sort_Y()` (`OBJECT.CPP:612-619`).
@@ -164,6 +188,8 @@ pub extern "C" fn cnc_layer_create(size: u32) -> *mut Layer {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_destroy(layer: *mut Layer) {
     if !layer.is_null() {
         drop(Box::from_raw(layer));
@@ -176,6 +202,8 @@ pub extern "C" fn cnc_layer_object_create(coord: u32) -> *mut LayerObject {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_object_destroy(object: *mut LayerObject) {
     if !object.is_null() {
         drop(Box::from_raw(object));
@@ -183,6 +211,8 @@ pub unsafe extern "C" fn cnc_layer_object_destroy(object: *mut LayerObject) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_object_coord(object: *const LayerObject) -> u32 {
     if object.is_null() {
         return 0;
@@ -191,6 +221,8 @@ pub unsafe extern "C" fn cnc_layer_object_coord(object: *const LayerObject) -> u
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_submit(
     layer: *mut Layer,
     object: *const LayerObject,
@@ -203,6 +235,8 @@ pub unsafe extern "C" fn cnc_layer_submit(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_sorted_add(
     layer: *mut Layer,
     object: *const LayerObject,
@@ -214,6 +248,8 @@ pub unsafe extern "C" fn cnc_layer_sorted_add(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_sort(layer: *mut Layer) {
     if !layer.is_null() {
         (*layer).sort();
@@ -221,6 +257,8 @@ pub unsafe extern "C" fn cnc_layer_sort(layer: *mut Layer) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_init(layer: *mut Layer) {
     if !layer.is_null() {
         (*layer).init();
@@ -228,6 +266,8 @@ pub unsafe extern "C" fn cnc_layer_init(layer: *mut Layer) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_count(layer: *const Layer) -> i32 {
     if layer.is_null() {
         return 0;
@@ -236,6 +276,8 @@ pub unsafe extern "C" fn cnc_layer_count(layer: *const Layer) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_length(layer: *const Layer) -> u32 {
     if layer.is_null() {
         return 0;
@@ -244,6 +286,8 @@ pub unsafe extern "C" fn cnc_layer_length(layer: *const Layer) -> u32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_growth_step(layer: *const Layer) -> i32 {
     if layer.is_null() {
         return 0;
@@ -252,6 +296,8 @@ pub unsafe extern "C" fn cnc_layer_growth_step(layer: *const Layer) -> i32 {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_set_growth_step(layer: *mut Layer, step: i32) -> i32 {
     if layer.is_null() {
         return 0;
@@ -260,6 +306,8 @@ pub unsafe extern "C" fn cnc_layer_set_growth_step(layer: *mut Layer, step: i32)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_layer_coord_at(layer: *const Layer, index: u32) -> i32 {
     if layer.is_null() {
         return -1;

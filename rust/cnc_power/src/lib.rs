@@ -61,6 +61,30 @@ pub use cnc_support::postfix;
 use std::ffi::{c_char, c_void};
 use std::ptr::null_mut;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -355,7 +379,9 @@ pub unsafe fn rec_draw_shape(
         which = 2;
     }
     let mut fading = 0;
-    if !fadingdata.is_null() && fadingdata == FADING_RED.as_ptr() as *const c_void {
+    if !fadingdata.is_null()
+        && fadingdata == (*std::ptr::addr_of_mut!(FADING_RED)).as_ptr() as *const c_void
+    {
         fading = 1;
     }
     let i = RECORD.DrawCalls;
@@ -381,7 +407,9 @@ pub unsafe fn mfcd_retrieve(filename: *const c_char) -> *const c_void {
         name = 1;
     }
     rec_retrieve(0, name);
-    let shape = SHAPE_BUF.as_ptr().add(SHAPE_SLOT) as *const c_void;
+    let shape = (*std::ptr::addr_of_mut!(SHAPE_BUF))
+        .as_ptr()
+        .add(SHAPE_SLOT) as *const c_void;
     SHAPE_SLOT += 16;
     if name == 0 {
         MARKER_SHAPE_PTR = shape;

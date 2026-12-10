@@ -32,6 +32,30 @@ pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 use std::os::raw::c_char;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::fx::*;
     use crate::libcshim::*;
@@ -81,7 +105,11 @@ pub unsafe fn GetSystemTimeAsFileTime_66(ft: *mut FILETIME) -> i32 {
 /// `CCDebugString`: the recorder.
 pub unsafe fn CCDebugString_64(string: *mut c_char) {
     DEBUG_CALLS += 1;
-    record_str(DEBUG_LAST.as_mut_ptr(), 256, string.cast_const());
+    record_str(
+        (*std::ptr::addr_of_mut!(DEBUG_LAST)).as_mut_ptr(),
+        256,
+        string.cast_const(),
+    );
 }
 
 /// `Text_String`: returns the shipped warning's shape.
@@ -998,7 +1026,7 @@ pub extern "C" fn cnc_event_td_debug_calls() -> i32 {
 }
 #[no_mangle]
 pub extern "C" fn cnc_event_td_debug_last() -> *const c_char {
-    unsafe { DEBUG_LAST.as_ptr() }
+    unsafe { (*std::ptr::addr_of_mut!(DEBUG_LAST)).as_ptr() }
 }
 #[no_mangle]
 pub extern "C" fn cnc_event_td_text_string_last() -> i32 {

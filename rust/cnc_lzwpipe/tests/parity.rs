@@ -107,11 +107,7 @@ fn round_trips_through_both_directions() {
         compressor.put(&data);
         compressor.flush();
         let compressed = compressed_sink.collected();
-        assert_eq!(
-            compressed.len() % 1,
-            0,
-            "the compressed stream is not empty"
-        );
+        assert!(!compressed.is_empty(), "the compressed stream is not empty");
         assert!(!compressed.is_empty(), "something was compressed");
 
         let mut restored_sink = SinkPipe::new();
@@ -148,7 +144,7 @@ fn the_block_headers_round_trip() {
     while off + 4 <= compressed.len() {
         let comp = u16::from_le_bytes([compressed[off], compressed[off + 1]]) as usize;
         let uncomp = u16::from_le_bytes([compressed[off + 2], compressed[off + 3]]) as usize;
-        counts.push(uncomp as usize);
+        counts.push(uncomp);
         off += 4 + comp;
     }
     assert_eq!(off, compressed.len());

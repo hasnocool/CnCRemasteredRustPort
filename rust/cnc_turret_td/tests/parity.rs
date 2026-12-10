@@ -10,8 +10,7 @@ use cnc_turret_td::{
     FireErrorType_FIRE_FACING, FireErrorType_FIRE_MOVING, FireErrorType_FIRE_OK,
     FireErrorType_FIRE_ROTATING, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD, Turret,
     UnitType_UNIT_APC, UnitType_UNIT_ARTY, UnitType_UNIT_FTANK, UnitType_UNIT_GUNBOAT,
-    UnitType_UNIT_HTANK, UnitType_UNIT_LTANK, UnitType_UNIT_MSAM, UnitType_UNIT_MTANK,
-    WeaponType_WEAPON_105MM, WeaponType_WEAPON_75MM, XY_Coord_5,
+    UnitType_UNIT_HTANK, UnitType_UNIT_LTANK, UnitType_UNIT_MSAM, UnitType_UNIT_MTANK, XY_Coord_5,
 };
 
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());

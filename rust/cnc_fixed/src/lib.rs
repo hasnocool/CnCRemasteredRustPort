@@ -17,6 +17,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -98,10 +122,6 @@ impl Fixed {
         generated::fixed::raw_bits(&self.raw)
     }
 
-    fn from_raw(raw: generated::fixed) -> Self {
-        Self { raw }
-    }
-
     /// Convert to integer, rounding to nearest as the original does.
     pub fn to_int(&self) -> u32 {
         unsafe { generated::fixed::to_u32(&self.raw) }
@@ -152,6 +172,8 @@ impl std::ops::Sub for Fixed {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_fixed_mul(a: *const Fixed, b: *const Fixed, out: *mut Fixed) {
     unsafe {
         let lhs = std::ptr::read(a);
@@ -161,6 +183,8 @@ pub unsafe extern "C" fn cnc_fixed_mul(a: *const Fixed, b: *const Fixed, out: *m
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_fixed_div(a: *const Fixed, b: *const Fixed, out: *mut Fixed) {
     unsafe {
         let lhs = std::ptr::read(a);
@@ -170,6 +194,8 @@ pub unsafe extern "C" fn cnc_fixed_div(a: *const Fixed, b: *const Fixed, out: *m
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_fixed_to_int(a: *const Fixed) -> u32 {
     unsafe { (*a).to_int() }
 }

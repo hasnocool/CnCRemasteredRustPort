@@ -16,6 +16,30 @@ use std::ffi::c_void;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -77,11 +101,17 @@ impl SinkPipe {
     pub fn new() -> Self {
         let mut raw: generated::Pipe = unsafe { std::mem::zeroed() };
         let state = std::rc::Rc::new(SinkState { data: Vec::new() });
-        unsafe {
-            raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
-            raw.Kind = generated::PipeKind::Sink;
-        }
+
+        raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
+        raw.Kind = generated::PipeKind::Sink;
+
         Self { raw, state }
+    }
+}
+
+impl Default for SinkPipe {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -127,7 +157,7 @@ pub trait HasPipePrefix {
 
 impl HasPipePrefix for ShaPipe {
     unsafe fn pipe_prefix(&mut self) -> *mut generated::Pipe {
-        (self.raw.get() as *mut generated::SHAPipe).cast::<generated::Pipe>()
+        (self.raw.get()).cast::<generated::Pipe>()
     }
 }
 
@@ -177,7 +207,7 @@ impl ShaPipe {
     pub fn put_to<T: HasPipePrefix>(&mut self, to: &mut T) {
         unsafe {
             generated::Pipe::put_to_shim(
-                (self.raw.get() as *mut generated::SHAPipe).cast::<generated::Pipe>(),
+                (self.raw.get()).cast::<generated::Pipe>(),
                 to.pipe_prefix(),
             );
         }
@@ -200,6 +230,8 @@ impl Default for ShaPipe {
 
 /// Create a sink pipe that records everything written into it.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_shapipe_sink_create() -> *mut SinkPipe {
     Box::into_raw(Box::new(SinkPipe::new()))
 }
@@ -254,10 +286,7 @@ pub unsafe extern "C" fn cnc_shapipe_attach_sink(handle: *mut ShaPipe, sink: *mu
     if let (Some(s), Some(k)) = (handle.as_mut(), sink.as_ref()) {
         let sink_ptr: *mut generated::Pipe =
             &k.raw as *const generated::Pipe as *mut generated::Pipe;
-        generated::Pipe::put_to_shim(
-            (s.raw.get() as *mut generated::SHAPipe).cast::<generated::Pipe>(),
-            sink_ptr,
-        );
+        generated::Pipe::put_to_shim((s.raw.get()).cast::<generated::Pipe>(), sink_ptr);
     }
 }
 
@@ -294,12 +323,16 @@ pub unsafe extern "C" fn cnc_shapipe_flush(handle: *mut ShaPipe) -> i32 {
 
 /// Create a hashing pipe segment.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_shapipe_create() -> *mut ShaPipe {
     Box::into_raw(Box::new(ShaPipe::new()))
 }
 
 /// Destroy a hashing pipe segment.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_shapipe_destroy(handle: *mut ShaPipe) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));

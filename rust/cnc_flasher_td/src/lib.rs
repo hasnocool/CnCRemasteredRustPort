@@ -25,6 +25,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -52,36 +76,34 @@ impl Flasher {
 
     /// The total count, which is what `Process` drives.
     pub fn flash_count(&self) -> u32 {
-        unsafe { self.raw.FlashCount }
+        self.raw.FlashCount
     }
 
     /// Set the total count through the shipped 7-bit field width.
     pub fn set_flash_count(&mut self, count: u32) {
-        unsafe { self.raw.FlashCount = count & FLASH_COUNT_MASK };
+        self.raw.FlashCount = count & FLASH_COUNT_MASK;
     }
 
     /// `IsBlushing`, which `Process` sets on the odd ticks.
     pub fn is_blushing(&self) -> bool {
-        unsafe { self.raw.IsBlushing != 0 }
+        self.raw.IsBlushing != 0
     }
 
     /// Player `index`'s count, which the 2019 per-player change keeps separate
     /// from the total.
     pub fn count_for(&self, index: usize) -> u32 {
-        unsafe {
-            self.raw
-                .FlashCountPerPlayer
-                .get(index)
-                .copied()
-                .unwrap_or(0)
-        }
+        self.raw
+            .FlashCountPerPlayer
+            .get(index)
+            .copied()
+            .unwrap_or(0)
     }
 
     /// Set player `index`'s count. The shipped array holds `HOUSE_COUNT`
     /// entries; an index outside it is refused rather than written.
     pub fn set_count_for(&mut self, index: usize, count: u32) {
         if index < HOUSE_COUNT {
-            unsafe { self.raw.FlashCountPerPlayer[index] = count };
+            self.raw.FlashCountPerPlayer[index] = count;
         }
     }
 

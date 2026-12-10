@@ -83,7 +83,7 @@ fn destroy_connection_cannot_change_the_callers_copies() {
             assert_eq!(id, sent_id);
             assert_eq!(error, sent_error);
             unsafe {
-                let (mut rid, mut rerror) = (id, error);
+                let (rid, rerror) = (id, error);
                 cnc_ccten_destroy_connection(rid, rerror);
                 assert_eq!(id, rid);
                 assert_eq!(error, rerror);
@@ -102,17 +102,14 @@ fn send_alliance_cannot_change_the_callers_copies() {
     let ptr = name.as_mut_ptr();
     for ally in [0, 1, -1, 0x7FFF] {
         let (sent_ptr, sent_ally) = (ptr, ally);
-        send_ten_alliance(sent_ptr, sent_ally);
+        unsafe { send_ten_alliance(sent_ptr, sent_ally) };
         assert_eq!(ptr, sent_ptr);
         assert_eq!(ally, sent_ally);
         unsafe {
-            let (mut rptr, mut rally) = (ptr, ally);
+            let (rptr, rally) = (ptr, ally);
             cnc_ccten_send_alliance(rptr, rally);
             assert_eq!(ptr, rptr);
             assert_eq!(ally, rally);
-            // Silence the unused-assignment warning for the ABI call.
-            rptr = rptr.wrapping_offset(0);
-            rally = rally.wrapping_add(0);
         }
     }
 }

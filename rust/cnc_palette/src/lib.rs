@@ -21,6 +21,30 @@ use std::ffi::c_void;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -85,11 +109,6 @@ impl Rgb {
         unsafe { &*(self as *const Rgb).cast::<generated::RGBClass>() }
     }
 
-    /// A mutable view of this colour as the generated type.
-    pub(crate) fn as_raw_mut(&mut self) -> &mut generated::RGBClass {
-        unsafe { &mut *(self as *mut Rgb).cast::<generated::RGBClass>() }
-    }
-
     /// Read a generated colour back into a safe one.
     pub(crate) unsafe fn from_raw(raw: &generated::RGBClass) -> Self {
         *(raw as *const generated::RGBClass).cast::<Rgb>()
@@ -141,7 +160,7 @@ impl Palette {
     pub fn get_mut(&mut self, index: usize) -> &mut Rgb {
         unsafe {
             &mut *(generated::PaletteClass::operator_index_3(&mut self.raw, index as u32)
-                as *mut generated::RGBClass as *mut Rgb)
+                as *mut Rgb)
         }
     }
 
@@ -296,12 +315,16 @@ pub(crate) unsafe fn palette_set_entry(color: i32, this: *const generated::RGBCl
 
 /// Create a palette.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palette_create() -> *mut Palette {
     Box::into_raw(Box::new(Palette::new()))
 }
 
 /// Create a palette filled with one colour (`PaletteClass(RGBClass const &)`).
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palette_create_from(red: u8, green: u8, blue: u8) -> *mut Palette {
     Box::into_raw(Box::new(Palette::filled(&Rgb { red, green, blue })))
 }
@@ -421,6 +444,8 @@ pub unsafe extern "C" fn cnc_palette_write_entry(
 
 /// How many bytes a palette's `Get_Data` returns.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_palette_data_len() -> i32 {
     (COLOR_COUNT * std::mem::size_of::<Rgb>()) as i32
 }

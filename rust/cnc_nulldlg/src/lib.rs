@@ -21,6 +21,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -65,6 +89,8 @@ pub fn select_serial_dialog() -> GameType {
 /// The return is widened to `i32`; the shipped values are 0 through 8, so
 /// the widening is lossless and keeps the harness reading a full register.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_nulldlg_select_serial_dialog() -> i32 {
     select_serial_dialog() as i32
 }
@@ -72,6 +98,8 @@ pub unsafe extern "C" fn cnc_nulldlg_select_serial_dialog() -> i32 {
 /// The `GameType` values, so the harness can check both sides agree on them
 /// before comparing any behaviour. Out-of-range indices return -1.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_nulldlg_game_type(i: i32) -> i32 {
     match i {
         0 => GAME_NORMAL as i32,

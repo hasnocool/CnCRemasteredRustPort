@@ -30,6 +30,30 @@ pub use cnc_support::postfix;
 use std::ffi::c_void;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -128,7 +152,7 @@ pub fn set_logic_page_is_seen_buff(on: bool) {
 pub(crate) fn rec_hide_mouse(x1: i32, y1: i32, x2: i32, y2: i32) {
     unsafe {
         let i = DRAW_RECORD.HideCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             let i = i as usize;
             DRAW_RECORD.HideX1[i] = x1;
             DRAW_RECORD.HideY1[i] = y1;
@@ -155,7 +179,7 @@ pub(crate) fn rec_draw_shape(
 ) {
     unsafe {
         let i = DRAW_RECORD.ShapeCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             let i = i as usize;
             DRAW_RECORD.ShapeNum[i] = shapenum;
             DRAW_RECORD.ShapeX[i] = x;
@@ -178,7 +202,9 @@ impl ShapeButton {
     /// `ShapeButtonClass(unsigned id, void const * shapes, int x, int y)`:
     /// `ToggleClass(id, x, y, 0, 0)`, then the shape's own extent when the
     /// pointer is non-null (`SHAPEBTN.CPP:84-91`).
-    pub fn new(id: u32, shape: *const c_void, x: i32, y: i32) -> Self {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn new(id: u32, shape: *const c_void, x: i32, y: i32) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe { generated::ShapeButtonClass::construct_1(&mut raw, id, shape, x, y) };
         Self { raw }
@@ -186,7 +212,9 @@ impl ShapeButton {
 
     /// `Set_Shape(data)`: stores the pointer and, when non-null, takes the
     /// first frame's width and height (`SHAPEBTN.CPP:94-101`).
-    pub fn set_shape(&mut self, shape: *const c_void) {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn set_shape(&mut self, shape: *const c_void) {
         unsafe { self.raw.Set_Shape(shape) };
     }
 
@@ -262,7 +290,7 @@ impl ShapeButton {
 
 impl Default for ShapeButton {
     fn default() -> Self {
-        Self::new(0, std::ptr::null(), 0, 0)
+        unsafe { Self::new(0, std::ptr::null(), 0, 0) }
     }
 }
 
@@ -270,14 +298,16 @@ impl Default for ShapeButton {
 // C ABI boundary for the C++ side of the differential harness.
 // ---------------------------------------------------------------------------
 
+/// # Safety
+/// `shape` must be valid for the accesses the shipped constructor performs, for the duration of the call.
 #[no_mangle]
-pub extern "C" fn cnc_shapebtn_td_create(
+pub unsafe extern "C" fn cnc_shapebtn_td_create(
     id: u32,
     shape: *const c_void,
     x: i32,
     y: i32,
 ) -> *mut ShapeButton {
-    Box::into_raw(Box::new(ShapeButton::new(id, shape, x, y)))
+    Box::into_raw(Box::new(unsafe { ShapeButton::new(id, shape, x, y) }))
 }
 
 /// # Safety
@@ -470,7 +500,7 @@ pub extern "C" fn cnc_shapebtn_td_set_logic_page_seen(on: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_shapebtn_td_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }
 
 #[no_mangle]

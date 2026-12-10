@@ -33,7 +33,7 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
 
 fn fresh(h: i32) -> CheckList {
     set_line_height(10);
-    let mut list = CheckList::new(
+    let list = CheckList::new(
         7,
         10,
         20,
@@ -102,12 +102,12 @@ fn add_item_boxes_the_text_and_sets_the_index() {
     let _serial = serial();
     let mut list = fresh(61);
     let t1 = cstr("alpha");
-    let index = list.add_item(t1.as_ptr());
+    let index = unsafe { list.add_item(t1.as_ptr()) };
     assert_eq!(index, 0, "CHEKLIST.CPP:117-121 returns List.Count()-1");
     assert_eq!(list.count(), 1);
     assert!(list.is_to_repaint(), "the base Add_Item flags the redraw");
     let t2 = cstr("beta");
-    assert_eq!(list.add_item(t2.as_ptr()), 1);
+    assert_eq!(unsafe { list.add_item(t2.as_ptr()) }, 1);
     assert_eq!(rust_str(list.get_item(1)), "beta");
     assert_eq!(list.selected_index(), 0, "adding does not select");
 }
@@ -117,7 +117,7 @@ fn check_item_and_is_checked_use_the_node_flag() {
     let _serial = serial();
     let mut list = fresh(61);
     let t = cstr("entry");
-    list.add_item(t.as_ptr());
+    unsafe { list.add_item(t.as_ptr()) };
     assert!(!list.is_checked(0), "new nodes start unchecked");
     list.check_item(0, true);
     assert!(list.is_checked(0), "CHEKLIST.CPP:236-245");
@@ -135,7 +135,7 @@ fn action_toggles_the_selected_entry_on_left_press() {
     let _serial = serial();
     let mut list = fresh(61);
     let t = cstr("entry");
-    list.add_item(t.as_ptr());
+    unsafe { list.add_item(t.as_ptr()) };
     // The press must come from inside the list; the shipped base selects by
     // `Get_Mouse_Y` (`LIST.CPP:329-333`).
     set_mouse_y(10 + 1);
@@ -153,7 +153,7 @@ fn a_read_only_list_ignores_every_event() {
     let _serial = serial();
     let mut list = fresh(61);
     let t = cstr("entry");
-    list.add_item(t.as_ptr());
+    unsafe { list.add_item(t.as_ptr()) };
     list.set_read_only(true);
     let mut key: u32 = KN_NONE;
     let rc = list.action(LEFTPRESS, &mut key);
@@ -167,7 +167,7 @@ fn the_base_action_selects_by_mouse_y_and_line_height() {
     let mut list = fresh(61);
     for name in ["alpha", "beta", "gamma", "delta", "epsilon", "zeta"] {
         let t = cstr(name);
-        list.add_item(t.as_ptr());
+        unsafe { list.add_item(t.as_ptr()) };
     }
     set_mouse_y(20 + 1 + 3 * 10); // Y+1 + 3 lines down
     let mut key: u32 = KN_NONE;
@@ -183,7 +183,7 @@ fn the_keyboard_steps_the_selection() {
     let mut list = fresh(61);
     for name in ["alpha", "beta", "gamma"] {
         let t = cstr(name);
-        list.add_item(t.as_ptr());
+        unsafe { list.add_item(t.as_ptr()) };
     }
     let mut key: u32 = KN_UP;
     let rc = list.action(KEYBOARD, &mut key);
@@ -212,11 +212,11 @@ fn remove_item_frees_the_matching_entry() {
     let a = cstr("alpha");
     let b = cstr("Beta");
     let c = cstr("gamma");
-    list.add_item(a.as_ptr());
-    list.add_item(b.as_ptr());
-    list.add_item(c.as_ptr());
+    unsafe { list.add_item(a.as_ptr()) };
+    unsafe { list.add_item(b.as_ptr()) };
+    unsafe { list.add_item(c.as_ptr()) };
     // `stricmp` semantics: case-insensitive match (`CHEKLIST.CPP:178`).
-    list.remove_item(cstr("BETA").as_ptr());
+    unsafe { list.remove_item(cstr("BETA").as_ptr()) };
     assert_eq!(list.count(), 2);
     assert_eq!(rust_str(list.get_item(0)), "alpha");
     assert_eq!(rust_str(list.get_item(1)), "gamma");
@@ -228,7 +228,7 @@ fn the_destructor_deletes_every_entry() {
     let mut list = fresh(61);
     for name in ["alpha", "beta", "gamma"] {
         let t = cstr(name);
-        list.add_item(t.as_ptr());
+        unsafe { list.add_item(t.as_ptr()) };
     }
     assert_eq!(list.count(), 3);
     list.destroy();
@@ -242,10 +242,10 @@ fn set_selected_index_by_text_is_case_insensitive() {
     let a = cstr("alpha");
     let b = cstr("Beta");
     let c = cstr("gamma");
-    list.add_item(a.as_ptr());
-    list.add_item(b.as_ptr());
-    list.add_item(c.as_ptr());
-    list.set_selected_index_text(cstr("GAMMA").as_ptr());
+    unsafe { list.add_item(a.as_ptr()) };
+    unsafe { list.add_item(b.as_ptr()) };
+    unsafe { list.add_item(c.as_ptr()) };
+    unsafe { list.set_selected_index_text(cstr("GAMMA").as_ptr()) };
     assert_eq!(list.selected_index(), 2, "CHEKLIST.CPP:204-216");
     assert!(list.is_to_repaint());
 }
@@ -256,7 +256,7 @@ fn draw_entry_prints_the_prefix_and_fills_the_selection() {
     set_scheme_shadow(0x2A);
     let mut list = fresh(61);
     let t = cstr("entry");
-    list.add_item(t.as_ptr());
+    unsafe { list.add_item(t.as_ptr()) };
     list.check_item(0, true);
     assert!(list.is_checked(0), "probe");
     record_reset();
@@ -272,7 +272,7 @@ fn draw_entry_prints_the_prefix_and_fills_the_selection() {
         assert_eq!((*rec).PrintBack[0], 0, "TBLACK");
         assert_eq!(
             (*rec).PrintFlags[0] as u32,
-            (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u32 | TPF_MEDIUM_COLOR,
+            (LEFTPRESS | LEFTRELEASE | KEYBOARD) | TPF_MEDIUM_COLOR,
             "CHEKLIST.CPP:352-354 sets MEDIUM on the stored TextFlags"
         );
         assert_eq!((*rec).FillRectCalls, 0, "unselected draws no fill");
@@ -284,7 +284,7 @@ fn draw_entry_prints_the_prefix_and_fills_the_selection() {
     unsafe {
         assert_eq!(
             (*rec).PrintFlags[0] as u32,
-            (LEFTPRESS | LEFTRELEASE | KEYBOARD) as u32 | TPF_BRIGHT_COLOR,
+            (LEFTPRESS | LEFTRELEASE | KEYBOARD) | TPF_BRIGHT_COLOR,
             "CHEKLIST.CPP:349"
         );
         assert_eq!((*rec).FillRectCalls, 1, "CHEKLIST.CPP:350");

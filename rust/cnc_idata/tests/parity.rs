@@ -1906,11 +1906,23 @@ fn the_table_is_the_twenty_four_shipped_entries() {
 #[test]
 fn from_name_is_case_insensitive_and_returns_none_for_a_miss() {
     ensure_heap();
-    assert_eq!(from_name(c"e1".as_ptr()), InfantryType_INFANTRY_E1);
-    assert_eq!(from_name(c"DOG".as_ptr()), InfantryType_INFANTRY_DOG);
-    assert_eq!(from_name(c"C10".as_ptr()), 20);
-    assert_eq!(from_name(c"nope".as_ptr()), InfantryType_INFANTRY_NONE);
-    assert_eq!(from_name(std::ptr::null()), InfantryType_INFANTRY_NONE);
+    assert_eq!(
+        unsafe { from_name(c"e1".as_ptr()) },
+        InfantryType_INFANTRY_E1
+    );
+    assert_eq!(
+        unsafe { from_name(c"DOG".as_ptr()) },
+        InfantryType_INFANTRY_DOG
+    );
+    assert_eq!(unsafe { from_name(c"C10".as_ptr()) }, 20);
+    assert_eq!(
+        unsafe { from_name(c"nope".as_ptr()) },
+        InfantryType_INFANTRY_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(std::ptr::null()) },
+        InfantryType_INFANTRY_NONE
+    );
 }
 
 #[test]

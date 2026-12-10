@@ -35,10 +35,12 @@ fn the_struct_is_the_shipped_eight_word_state() {
 /// `sosCODECInitStream` clears exactly the two resume fields.
 #[test]
 fn init_stream_clears_the_sample_index_and_prediction() {
-    let mut info = SosCompressInfo::default();
-    info.dwSampleIndex = 1234;
-    info.dwPredicted = -4321;
-    info.dwDifference = 99;
+    let mut info = SosCompressInfo {
+        dwSampleIndex: 1234,
+        dwPredicted: -4321,
+        dwDifference: 99,
+        ..Default::default()
+    };
     init_stream(&mut info);
     assert_eq!(info.dwSampleIndex, 0);
     assert_eq!(info.dwPredicted, 0);

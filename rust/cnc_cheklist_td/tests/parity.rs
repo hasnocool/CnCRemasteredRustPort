@@ -74,9 +74,9 @@ fn check_item_writes_the_shipped_bytes_and_ignores_null_entries() {
     let mut list = CheckList::new(1, 0, 0, 100, 50, 0);
     let mut one = *b"one\0";
     let mut two = *b"two\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
-    list.add_item(std::ptr::null());
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
+    unsafe { list.add_item(std::ptr::null()) };
 
     assert_eq!(list.count(), 3, "three entries were added");
     assert!(!list.is_checked(0), "a fresh entry is not checked");
@@ -104,8 +104,8 @@ fn a_read_only_list_does_not_action() {
     let mut list = CheckList::new(1, 10, 20, 100, 50, 0);
     let mut one = *b"one\0";
     let mut two = *b"two\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
     list.set_read_only(true);
 
     set_mouse_y(21);
@@ -128,9 +128,9 @@ fn a_left_press_selects_and_toggles_the_entry_under_the_mouse() {
     let mut one = *b"one\0";
     let mut two = *b"two\0";
     let mut three = *b"three\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
-    list.add_item(text(&mut three));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
+    unsafe { list.add_item(text(&mut three)) };
 
     set_mouse_y(21);
     let (rc, _key) = list.action(LEFTPRESS, 0);
@@ -153,9 +153,9 @@ fn the_mouse_row_follows_line_height_and_the_gadget_origin() {
     let mut one = *b"one\0";
     let mut two = *b"two\0";
     let mut three = *b"three\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
-    list.add_item(text(&mut three));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
+    unsafe { list.add_item(text(&mut three)) };
 
     set_mouse_y(41);
     let (_rc, _key) = list.action(LEFTPRESS, 0);
@@ -180,9 +180,9 @@ fn keyboard_steps_do_not_toggle_and_return_id_or_button() {
     let mut one = *b"one\0";
     let mut two = *b"two\0";
     let mut three = *b"three\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
-    list.add_item(text(&mut three));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
+    unsafe { list.add_item(text(&mut three)) };
 
     let (rc, key) = list.action(KEYBOARD, KN_DOWN);
     assert_eq!(rc, 1, "the keyboard event is processed");
@@ -207,8 +207,8 @@ fn an_unrelated_keyboard_key_is_not_consumed() {
     let mut list = CheckList::new(1, 10, 20, 100, 50, 0);
     let mut one = *b"one\0";
     let mut two = *b"two\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
 
     let (rc, key) = list.action(KEYBOARD, KN_NONE);
     assert_eq!(rc, 0, "the KEYBOARD flag is cleared and no action runs");
@@ -223,8 +223,8 @@ fn a_left_release_is_consumed_without_a_toggle() {
     let mut list = CheckList::new(1, 10, 20, 100, 50, 0);
     let mut one = *b"one\0";
     let mut two = *b"two\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
 
     set_mouse_y(21);
     let (rc, key) = list.action(LEFTRELEASE, KN_UP);
@@ -245,8 +245,8 @@ fn a_zero_id_returns_kn_none_but_still_toggles() {
     let mut list = CheckList::new(0, 10, 20, 100, 50, 0);
     let mut one = *b"one\0";
     let mut two = *b"two\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
 
     set_mouse_y(21);
     let (rc, key) = list.action(LEFTPRESS, 0x7777);
@@ -263,9 +263,9 @@ fn a_non_standard_line_height_changes_the_row_count() {
     let mut one = *b"one\0";
     let mut two = *b"two\0";
     let mut three = *b"three\0";
-    list.add_item(text(&mut one));
-    list.add_item(text(&mut two));
-    list.add_item(text(&mut three));
+    unsafe { list.add_item(text(&mut one)) };
+    unsafe { list.add_item(text(&mut two)) };
+    unsafe { list.add_item(text(&mut three)) };
 
     assert_eq!(list.line_height_field(), 7, "the closure input is carried");
     assert_eq!(list.line_count(), 7, "(50-1)/7 is 7");

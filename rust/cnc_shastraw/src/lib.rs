@@ -13,6 +13,30 @@ use std::ffi::c_void;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -67,11 +91,10 @@ impl SourceStraw {
     pub fn new(data: Vec<u8>) -> Self {
         let mut raw: generated::Straw = unsafe { std::mem::zeroed() };
         let state = std::rc::Rc::new(SourceState { data, served: 0 });
-        unsafe {
-            raw.Source =
-                (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
-            raw.Kind = generated::StrawKind::Source;
-        }
+
+        raw.Source = (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
+        raw.Kind = generated::StrawKind::Source;
+
         Self { raw, state }
     }
 }
@@ -157,11 +180,15 @@ impl Default for ShaStraw {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_shastraw_create() -> *mut ShaStraw {
     Box::into_raw(Box::new(ShaStraw::new()))
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_shastraw_destroy(handle: *mut ShaStraw) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));
@@ -202,6 +229,8 @@ pub unsafe extern "C" fn cnc_shastraw_result(handle: *const ShaStraw, out: *mut 
 
 /// Create a source straw that serves `data` in order.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_shastraw_source_create(data: *const u8, len: i32) -> *mut SourceStraw {
     let bytes = std::slice::from_raw_parts(data, len as usize);
     Box::into_raw(Box::new(SourceStraw::new(bytes.to_vec())))

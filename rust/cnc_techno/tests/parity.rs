@@ -69,11 +69,11 @@ fn ctor_defaults() {
 
 fn how_many_survivors_and_combat_damage() {
     let mut t = new_techno();
-    let mut ty = new_type();
-    attach(&mut t, &ty);
+    let mut _ty = new_type();
+    attach(&mut t, &_ty);
     // No crew -> 0 survivors; crew -> 1 (TECHNO.CPP How_Many_Survivors).
     assert_eq!(unsafe { TechnoClass::How_Many_Survivors(&t.raw) }, 0);
-    ty.raw.IsCrew = 1;
+    _ty.raw.IsCrew = 1;
     assert_eq!(unsafe { TechnoClass::How_Many_Survivors(&t.raw) }, 1);
     // No weapons -> Combat_Damage 0 for primary, secondary and average.
     assert_eq!(unsafe { TechnoClass::Combat_Damage(&t.raw, 0) }, 0);
@@ -89,7 +89,7 @@ fn type_costs() {
     assert_eq!(ty.raw.Level, (-1_i32 as u32));
     assert_eq!(ty.raw.MaxAmmo, -1);
     assert_eq!(ty.raw.Prerequisite, 0);
-    assert_eq!(unsafe { TechnoTypeClass::Is_Two_Shooter(&ty.raw) }, false);
+    assert!(!unsafe { TechnoTypeClass::Is_Two_Shooter(&ty.raw) });
 }
 
 fn repair_cost_and_step() {

@@ -191,7 +191,7 @@ fn the_compass_values_are_k_shifted_by_five() {
     for k in 0..8u8 {
         let facing = desired_facing8(0, 0, (10 * (k as i32)) % 1000, (10 * (k as i32)) % 1000);
         assert!(
-            facing % 32 == 0 || facing == DIR_MAX,
+            facing.is_multiple_of(32) || facing == DIR_MAX,
             "a facing is a multiple of 32 (or the sentinel)"
         );
         let _ = facing;
@@ -217,7 +217,13 @@ fn a_grid_of_pairs_keeps_the_invariants() {
                 continue;
             }
             let f = desired_facing8(0, 0, dx * 10, dy * 10);
-            assert!(f % 32 == 0, "({},{}) -> {} is a multiple of 32", dx, dy, f);
+            assert!(
+                f.is_multiple_of(32),
+                "({},{}) -> {} is a multiple of 32",
+                dx,
+                dy,
+                f
+            );
             // A u8 is always 0..=255, so the fit is structural rather than a check.
         }
     }

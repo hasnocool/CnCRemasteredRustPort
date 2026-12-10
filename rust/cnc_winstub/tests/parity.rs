@@ -30,9 +30,8 @@ fn focus_loss_and_restore() {
     assert_eq!(cell(&s, 51), 1); // Stop_Primary_Sound_Buffer
     assert_eq!(cell(&s, 38), 1); // WWMouse Clear_Cursor_Clip
 
-    unsafe {
-        cnc_winstub_focus_restore();
-    }
+    cnc_winstub_focus_restore();
+
     let s = snap();
     assert_eq!(cell(&s, 54), 1); // Restore_Cached_Icons
     assert_eq!(cell(&s, 35), 1); // Map.Flag_To_Redraw
@@ -92,7 +91,7 @@ fn vq_palette_flag_check_and_mask() {
     assert_eq!(unsafe { cnc_winstub_set_palette_last() }, pal.as_mut_ptr());
 
     // Second check is a no-op (flag cleared).
-    unsafe { cnc_winstub_check_vq_palette_set() };
+    cnc_winstub_check_vq_palette_set();
     assert_eq!(cell(&snap(), 55), 1);
 }
 
@@ -149,13 +148,8 @@ fn globals_and_noop_stubs() {
     unsafe {
         cnc_winstub_output(1, 2);
         cnc_winstub_check_for_focus_loss();
-        cnc_winstub_wwdebug_string(b"hi\0".as_ptr() as *mut i8);
-        cnc_winstub_window_dialog_box(
-            std::ptr::null_mut(),
-            b"x\0".as_ptr() as *const i8,
-            std::ptr::null_mut(),
-            0,
-        );
+        cnc_winstub_wwdebug_string(c"hi".as_ptr() as *mut i8);
+        cnc_winstub_window_dialog_box(std::ptr::null_mut(), c"x".as_ptr(), std::ptr::null_mut(), 0);
         cnc_winstub_colour_debug(3);
     }
     assert_eq!(snap(), before);
@@ -208,6 +202,8 @@ fn memory_error_handler_sequence() {
     assert_eq!(sb, "Abort");
 }
 
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
 fn pcx_header(
     id: u8,
     version: u8,
@@ -262,7 +258,7 @@ fn pcx_equal_width_rle_and_palette() {
     let mut palette = vec![0u8; 768];
     let pic = unsafe {
         cnc_winstub_read_pcx_file(
-            b"parity_eq.pcx\0".as_ptr() as *mut i8,
+            c"parity_eq.pcx".as_ptr() as *mut i8,
             palette.as_mut_ptr() as *mut i8,
             std::ptr::null_mut(),
             0,
@@ -274,8 +270,8 @@ fn pcx_equal_width_rle_and_palette() {
     let buf = unsafe { cnc_winstub_pic_buffer(pic) };
     let pixels = unsafe { std::slice::from_raw_parts(buf, 8) };
     assert_eq!(pixels, [0xAA, 0xBB, 0xCC, 0xCC, 0xCC, 0xDD, 0xEE, 0xFF]);
-    for i in 0..768 {
-        assert_eq!(palette[i], (i % 32) as u8, "palette byte {i}");
+    for (i, &byte) in palette.iter().enumerate() {
+        assert_eq!(byte, (i % 32) as u8, "palette byte {i}");
     }
     assert!(pal_start > 0);
     unsafe { cnc_winstub_pic_destroy(pic) };
@@ -295,7 +291,7 @@ fn pcx_unequal_width_and_buff_branch() {
     register_file("parity_uneq.pcx", data);
     let pic = unsafe {
         cnc_winstub_read_pcx_file(
-            b"parity_uneq.pcx\0".as_ptr() as *mut i8,
+            c"parity_uneq.pcx".as_ptr() as *mut i8,
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             0,
@@ -319,7 +315,7 @@ fn pcx_unequal_width_and_buff_branch() {
     let mut buff = vec![0u8; 64];
     let pic = unsafe {
         cnc_winstub_read_pcx_file(
-            b"parity_buff.pcx\0".as_ptr() as *mut i8,
+            c"parity_buff.pcx".as_ptr() as *mut i8,
             std::ptr::null_mut(),
             buff.as_mut_ptr() as *mut c_void,
             64,
@@ -342,7 +338,7 @@ fn pcx_validation_and_load_title_screen() {
     register_file("parity_bad.pcx", bad);
     let pic = unsafe {
         cnc_winstub_read_pcx_file(
-            b"parity_bad.pcx\0".as_ptr() as *mut i8,
+            c"parity_bad.pcx".as_ptr() as *mut i8,
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             0,
@@ -353,7 +349,7 @@ fn pcx_validation_and_load_title_screen() {
     // Missing file -> NULL.
     let pic = unsafe {
         cnc_winstub_read_pcx_file(
-            b"parity_missing.pcx\0".as_ptr() as *mut i8,
+            c"parity_missing.pcx".as_ptr() as *mut i8,
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             0,
@@ -367,7 +363,7 @@ fn pcx_validation_and_load_title_screen() {
     register_file("parity_and.pcx", data);
     let pic = unsafe {
         cnc_winstub_read_pcx_file(
-            b"parity_and.pcx\0".as_ptr() as *mut i8,
+            c"parity_and.pcx".as_ptr() as *mut i8,
             std::ptr::null_mut(),
             std::ptr::null_mut(),
             0,
@@ -384,7 +380,7 @@ fn pcx_validation_and_load_title_screen() {
     let mut palette = vec![0u8; 768];
     unsafe {
         cnc_winstub_load_title_screen(
-            b"parity_title.pcx\0".as_ptr() as *mut i8,
+            c"parity_title.pcx".as_ptr() as *mut i8,
             vp,
             palette.as_mut_ptr(),
         );

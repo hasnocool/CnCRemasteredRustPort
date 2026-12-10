@@ -5,7 +5,6 @@
 //! followed by the end marker), and the differential harness pins the
 //! compressed bytes against the original C++.
 
-use cnc_lzo1xc;
 use cnc_lzo1xd::{decompress, LZO_E_OK};
 
 /// Compress through the state-machine rewrite, decompress through the raw

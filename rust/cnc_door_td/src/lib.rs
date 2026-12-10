@@ -45,6 +45,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -84,7 +108,7 @@ impl Door {
 
     /// The raw byte countdown, so a caller can see the TD clock directly.
     pub fn stage_timer(&self) -> i32 {
-        unsafe { self.inner.Control.StageTimer as i32 }
+        self.inner.Control.StageTimer as i32
     }
 
     /// The rate the door is currently advancing at, in frames per stage.
@@ -94,7 +118,7 @@ impl Door {
 
     /// The shipped `unsigned char Stages`, which is `stages - 1` from a request.
     pub fn stages(&self) -> i32 {
-        unsafe { self.inner.Stages as i32 }
+        self.inner.Stages as i32
     }
 
     /// Is a redraw requested? `AI()` sets this every frame the stage changed,

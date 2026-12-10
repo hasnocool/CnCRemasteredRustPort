@@ -31,6 +31,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -220,7 +244,7 @@ pub(crate) fn rec_show_mouse() {
 pub(crate) fn rec_draw_box(x: i32, y: i32, w: i32, h: i32, style: u8, filled: bool) {
     unsafe {
         let i = DRAW_RECORD.BoxCalls;
-        if i >= 0 && i < 10 {
+        if (0..10).contains(&i) {
             DRAW_RECORD.BoxX[i as usize] = x;
             DRAW_RECORD.BoxY[i as usize] = y;
             DRAW_RECORD.BoxW[i as usize] = w;
@@ -235,7 +259,7 @@ pub(crate) fn rec_draw_box(x: i32, y: i32, w: i32, h: i32, style: u8, filled: bo
 pub(crate) fn rec_draw_line(sx: i32, sy: i32, dx: i32, dy: i32, color: u8) {
     unsafe {
         let i = DRAW_RECORD.LineCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.LineX1[i as usize] = sx;
             DRAW_RECORD.LineY1[i as usize] = sy;
             DRAW_RECORD.LineX2[i as usize] = dx;
@@ -249,7 +273,7 @@ pub(crate) fn rec_draw_line(sx: i32, sy: i32, dx: i32, dy: i32, color: u8) {
 pub(crate) fn rec_desired_facing8(x1: i32, y1: i32, x2: i32, y2: i32) -> i32 {
     unsafe {
         let i = DRAW_RECORD.DesiredCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.DesiredX1[i as usize] = x1;
             DRAW_RECORD.DesiredY1[i as usize] = y1;
             DRAW_RECORD.DesiredX2[i as usize] = x2;
@@ -263,7 +287,7 @@ pub(crate) fn rec_desired_facing8(x1: i32, y1: i32, x2: i32, y2: i32) -> i32 {
 pub(crate) fn rec_peer(flags: u32, key: i32, from_id: u32) {
     unsafe {
         let i = DRAW_RECORD.PeerCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.PeerFlags[i as usize] = flags as i32;
             DRAW_RECORD.PeerKey[i as usize] = key;
             DRAW_RECORD.PeerFromID[i as usize] = from_id as i32;
@@ -648,7 +672,7 @@ pub extern "C" fn cnc_dial8_set_logic_page_seen(on: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_dial8_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }
 
 #[no_mangle]

@@ -72,7 +72,7 @@ fn a_legal_target_sweeps_in_the_shipped_order() {
     for (kind, count) in counts.iter().enumerate() {
         for index in 0..*count {
             assert_eq!(record.Kind[slot], kind as i32, "collection order");
-            assert_eq!(record.Index[slot], index as i32, "index order");
+            assert_eq!(record.Index[slot], index, "index order");
             assert_eq!(record.Target[slot], build_target(28, 3));
             assert_eq!(record.All[slot], 1);
             slot += 1;

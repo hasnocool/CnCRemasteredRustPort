@@ -23,6 +23,30 @@ use std::ffi::c_void;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -89,10 +113,10 @@ impl SinkPipe {
     pub fn new() -> Self {
         let mut raw: generated::Pipe = unsafe { std::mem::zeroed() };
         let state = std::rc::Rc::new(SinkState { data: Vec::new() });
-        unsafe {
-            raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
-            raw.Kind = generated::PipeKind::Sink;
-        }
+
+        raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
+        raw.Kind = generated::PipeKind::Sink;
+
         Self { raw, state }
     }
 
@@ -213,16 +237,22 @@ impl Drop for LzwPipe {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_lzwpipe_create_compress(blocksize: i32) -> *mut LzwPipe {
     Box::into_raw(Box::new(LzwPipe::new(CompControl::Compress, blocksize)))
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_lzwpipe_create_decompress(blocksize: i32) -> *mut LzwPipe {
     Box::into_raw(Box::new(LzwPipe::new(CompControl::Decompress, blocksize)))
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_lzwpipe_destroy(handle: *mut LzwPipe) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));
@@ -262,6 +292,8 @@ pub unsafe extern "C" fn cnc_lzwpipe_flush(handle: *mut LzwPipe) -> i32 {
 
 /// Create a sink pipe that records everything written into it.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_lzwpipe_sink_create() -> *mut SinkPipe {
     Box::into_raw(Box::new(SinkPipe::new()))
 }

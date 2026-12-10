@@ -81,9 +81,9 @@ fn type_records_are_shipped() {
             unsafe { CStr::from_ptr(types[2].IniName.as_ptr()) }.to_bytes(),
             b"WATER2"
         );
-        for slot in 0..3 {
-            assert_eq!(types[slot].Width, 1);
-            assert_eq!(types[slot].Height, 1);
+        for ty in types.iter().take(3) {
+            assert_eq!(ty.Width, 1);
+            assert_eq!(ty.Height, 1);
         }
         assert_eq!(types[0].Land, 0);
         assert_eq!(types[1].Land, 2);
@@ -153,8 +153,8 @@ fn a_forced_lift_clears_a_matching_cell() {
         let index = 10 + 5 * MAP_CELL_W;
         cell_set(index, TEMPLATE_WATER, 0, OVERLAY_NONE, 0, -1, 0, 3, 0, 0);
         let object = make(TEMPLATE_WATER, -1);
-        force_down(object, cell_coord(index));
-        assert!(mark(object, MARK_UP));
+        unsafe { force_down(object, cell_coord(index)) };
+        assert!(unsafe { mark(object, MARK_UP) });
         let c = cell(index);
         assert_eq!(c.TType, TEMPLATE_NONE);
         assert_eq!(c.TIcon, 0);
@@ -172,8 +172,8 @@ fn a_lift_leaves_a_non_matching_cell_alone() {
         let index = 10 + 5 * MAP_CELL_W;
         cell_set(index, TEMPLATE_WATER, 3, OVERLAY_NONE, 0, -1, 0, 3, 0, 0);
         let object = make(TEMPLATE_WATER, -1);
-        force_down(object, cell_coord(index));
-        assert!(mark(object, MARK_UP));
+        unsafe { force_down(object, cell_coord(index)) };
+        assert!(unsafe { mark(object, MARK_UP) });
         let c = cell(index);
         assert_eq!(c.TType, TEMPLATE_WATER);
         assert_eq!(c.TIcon, 3);
@@ -188,7 +188,7 @@ fn as_target_encodes_the_kind_and_pool_index() {
         reset();
         let object = make(TEMPLATE_WATER, -1);
         assert_eq!(unsafe { cnc_template_pool_id(object) }, 0);
-        assert_eq!(as_target(object), 28672);
+        assert_eq!(unsafe { as_target(object) }, 28672);
         unsafe { cnc_template_pool_free(object) };
     });
 }
@@ -198,7 +198,7 @@ fn a_two_by_one_type_marks_both_cells() {
     run(|| {
         let _guard = serial();
         reset();
-        type_set(3, 2, 1, 0, CStr::from_bytes_with_nul(b"TEST\0").unwrap());
+        type_set(3, 2, 1, 0, c"TEST");
         set_cell(300);
         set_cell(301);
         make(3, 300);
@@ -255,7 +255,7 @@ fn mark_up_on_a_limbo_object_is_false() {
         let _guard = serial();
         reset();
         let object = make(TEMPLATE_WATER, -1);
-        assert!(!mark(object, MARK_UP));
+        assert!(!unsafe { mark(object, MARK_UP) });
         unsafe { cnc_template_pool_free(object) };
     });
 }

@@ -62,7 +62,7 @@ const NAMES: [&str; 85] = [
 // Size, Biggest, Damage, Delay, Start, LoopStart, LoopEnd, Stages, Loops,
 // Sound, ChainTo, VirtualStages, VirtualScale, VirtualAnim]`, the shipped
 // declaration order of `TYPE.H:232-1680`.
-const ENTRIES: [[i64; 36]; 85] = [
+static ENTRIES: [[i64; 36]; 85] = [
     [
         0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 67, 6, 0, 1, 0, 0, -1,
         -1, 1, 81, -1, -1, 256, -1,

@@ -51,5 +51,5 @@ fn encode_and_decode_are_distinct_directions() {
     let mut e2 = encode;
     let mut d2 = decode;
     assert_eq!(e2.get(&mut buffer), d2.get(&mut buffer));
-    assert_eq!(CodeControl::Encode != CodeControl::Decode, true);
+    assert!(CodeControl::Encode != CodeControl::Decode);
 }

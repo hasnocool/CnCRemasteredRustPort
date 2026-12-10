@@ -21,6 +21,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -69,7 +93,7 @@ static mut ORIGINAL_PALETTE: [u8; 768] = [0; 768];
 static mut GAME_PALETTE: [u8; 768] = [0; 768];
 
 pub fn shape_buffer_ptr() -> *mut c_char {
-    unsafe { SHAPE_BUFFER.as_mut_ptr() as *mut c_char }
+    unsafe { (*std::ptr::addr_of_mut!(SHAPE_BUFFER)).as_mut_ptr() as *mut c_char }
 }
 
 pub fn shape_buffer_size() -> i32 {
@@ -77,11 +101,11 @@ pub fn shape_buffer_size() -> i32 {
 }
 
 pub fn original_palette_ptr() -> *mut c_void {
-    unsafe { ORIGINAL_PALETTE.as_mut_ptr() as *mut c_void }
+    unsafe { (*std::ptr::addr_of_mut!(ORIGINAL_PALETTE)).as_mut_ptr() as *mut c_void }
 }
 
 pub fn game_palette_ptr() -> *mut c_void {
-    unsafe { GAME_PALETTE.as_mut_ptr() as *mut c_void }
+    unsafe { (*std::ptr::addr_of_mut!(GAME_PALETTE)).as_mut_ptr() as *mut c_void }
 }
 
 #[derive(Default)]
@@ -141,6 +165,7 @@ fn cstr(value: *const c_char) -> String {
 /// The state shared with the harness.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
+#[allow(non_snake_case)]
 pub struct OptionsRecord {
     pub ScoreVolCalls: i32,
     pub LastScoreVol: i32,
@@ -206,23 +231,23 @@ static mut SLOW_PALETTE: i32 = 0;
 /// # Safety
 /// The returned reference aliases the shipped `Special` global.
 pub fn special_mut() -> &'static mut generated::SpecialClass {
-    unsafe { &mut *(&raw mut SPECIAL) }
+    unsafe { &mut *std::ptr::addr_of_mut!(SPECIAL) }
 }
 
 /// # Safety
 /// The returned reference aliases the shipped `MPlayerMax` global.
 pub fn mplayer_max_mut() -> &'static mut i32 {
-    unsafe { &mut *(&raw mut MPLAYER_MAX) }
+    unsafe { &mut *std::ptr::addr_of_mut!(MPLAYER_MAX) }
 }
 
 /// # Safety
 /// The returned reference aliases the shipped `SlowPalette` global.
 pub fn slow_palette_mut() -> &'static mut i32 {
-    unsafe { &mut *(&raw mut SLOW_PALETTE) }
+    unsafe { &mut *std::ptr::addr_of_mut!(SLOW_PALETTE) }
 }
 
 pub fn special_bit(bit: i32) -> bool {
-    let special = unsafe { &*special_mut() };
+    let special = &*special_mut();
     match bit {
         0 => special.IsNamed != 0,
         1 => special.IsThreePoint != 0,
@@ -277,14 +302,20 @@ pub fn set_in_main_loop(on: bool) {
     STATE.lock().unwrap().in_main_loop = on as i32;
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_set_name<T>(_file: *mut T, name: *const c_char) {
     STATE.lock().unwrap().file_name = cstr(name);
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_is_available<T>(_file: *mut T) -> i32 {
     STATE.lock().unwrap().file_available as i32
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_read<T>(_file: *mut T, buffer: *mut c_void, size: i32) -> i32 {
     let mut state = STATE.lock().unwrap();
     state.file_reads += 1;
@@ -300,6 +331,8 @@ pub unsafe fn file_read<T>(_file: *mut T, buffer: *mut c_void, size: i32) -> i32
     count as i32
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_write<T>(_file: *mut T, buffer: *mut c_void, size: i32) -> i32 {
     let mut state = STATE.lock().unwrap();
     state.file_writes += 1;
@@ -311,8 +344,12 @@ pub unsafe fn file_write<T>(_file: *mut T, buffer: *mut c_void, size: i32) -> i3
     size
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn file_close<T>(_file: *mut T) {}
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_get_int(
     section: *const c_char,
     entry: *const c_char,
@@ -325,6 +362,8 @@ pub unsafe fn ini_get_int(
     state.ini_ints.get(&key).copied().unwrap_or(def as i64) as i32
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_get_string(
     section: *const c_char,
     entry: *const c_char,
@@ -351,6 +390,8 @@ pub unsafe fn ini_get_string(
     count as i32
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn ini_write_int(
     section: *const c_char,
     entry: *const c_char,
@@ -363,6 +404,8 @@ pub unsafe fn ini_write_int(
     state.ini_ints.insert(key, value as i64);
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn obfuscate(value: *const c_char) -> i64 {
     let text = cstr(value);
     let mut state = STATE.lock().unwrap();
@@ -418,7 +461,7 @@ impl Options {
     }
 
     pub fn get_brightness(&self) -> i32 {
-        unsafe { generated::OptionsClass::Get_Brightness((&self.raw as *const _)) }
+        unsafe { generated::OptionsClass::Get_Brightness(&self.raw as *const _) }
     }
 
     pub fn set_color(&mut self, color: i32) {
@@ -426,7 +469,7 @@ impl Options {
     }
 
     pub fn get_color(&self) -> i32 {
-        unsafe { generated::OptionsClass::Get_Color((&self.raw as *const _)) }
+        unsafe { generated::OptionsClass::Get_Color(&self.raw as *const _) }
     }
 
     pub fn set_contrast(&mut self, contrast: i32) {
@@ -434,7 +477,7 @@ impl Options {
     }
 
     pub fn get_contrast(&self) -> i32 {
-        unsafe { generated::OptionsClass::Get_Contrast((&self.raw as *const _)) }
+        unsafe { generated::OptionsClass::Get_Contrast(&self.raw as *const _) }
     }
 
     pub fn set_tint(&mut self, tint: i32) {
@@ -442,15 +485,15 @@ impl Options {
     }
 
     pub fn get_tint(&self) -> i32 {
-        unsafe { generated::OptionsClass::Get_Tint((&self.raw as *const _)) }
+        unsafe { generated::OptionsClass::Get_Tint(&self.raw as *const _) }
     }
 
     pub fn normalize_delay(&self, delay: i32) -> i32 {
-        unsafe { generated::OptionsClass::Normalize_Delay((&self.raw as *const _), delay) }
+        unsafe { generated::OptionsClass::Normalize_Delay(&self.raw as *const _, delay) }
     }
 
     pub fn normalize_sound(&self, volume: i32) -> i32 {
-        unsafe { generated::OptionsClass::Normalize_Sound((&self.raw as *const _), volume) }
+        unsafe { generated::OptionsClass::Normalize_Sound(&self.raw as *const _, volume) }
     }
 
     pub fn load_settings(&mut self) {
@@ -466,7 +509,7 @@ impl Options {
     }
 
     pub fn fixup_palette(&self) {
-        unsafe { generated::OptionsClass::Fixup_Palette((&self.raw as *const _)) }
+        unsafe { generated::OptionsClass::Fixup_Palette(&self.raw as *const _) }
     }
 
     pub fn game_speed(&self) -> u32 {

@@ -39,10 +39,10 @@ const CORPUS: [i32; 16] = [
 fn the_shipped_answer_is_true_for_every_argument() {
     let mut dialog = ConfirmationClass::default();
     for value in CORPUS {
-        assert_eq!(process(&mut dialog, value), true, "text = {value}");
+        assert!(process(&mut dialog, value), "text = {value}");
     }
     // The pinned shipped value, spelled separately from the loop.
-    assert_eq!(process(&mut dialog, 0), true);
+    assert!(process(&mut dialog, 0));
 }
 
 #[test]
@@ -51,7 +51,7 @@ fn the_argument_never_changes_the_answer() {
     for low in 0..=255 {
         for high in [0, 1, 0x100, 0x7FFF_FFFFu32 as i32] {
             let value = low | high;
-            assert_eq!(process(&mut dialog, value), true, "text = {value}");
+            assert!(process(&mut dialog, value), "text = {value}");
         }
     }
     for value in [i32::MIN, -1, 0, 1, i32::MAX] {
@@ -71,7 +71,7 @@ fn calling_process_leaves_the_empty_class_unchanged() {
         .to_vec()
     };
     for value in CORPUS {
-        assert_eq!(process(&mut dialog, value), true);
+        assert!(process(&mut dialog, value));
     }
     let after = unsafe {
         std::slice::from_raw_parts(

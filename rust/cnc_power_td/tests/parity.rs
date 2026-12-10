@@ -111,13 +111,13 @@ fn one_time_factor1_geometry() {
     // PowLineWidth = 4.
     let g = power().geometry();
     assert_eq!(g[0], 320 - 24); // PowX
-    assert_eq!(g[1], 20 + 96 + (13 << 0)); // PowY
-    assert_eq!(g[2], 8 << 0); // PowWidth
+    assert_eq!(g[1], 20 + 96 + 13); // PowY
+    assert_eq!(g[2], 8); // PowWidth
     assert_eq!(g[3], 200 - (20 + 96 + 13)); // PowHeight
-    assert_eq!(g[4], 5 << 0); // PowLineSpace
-    assert_eq!(g[5], (8 << 0) - 4); // PowLineWidth
-                                    // The shape lookups: POWER.SHP (factor 0) through the mix file and
-                                    // PWRBAR.SHP through the hires layer.
+    assert_eq!(g[4], 5); // PowLineSpace
+    assert_eq!(g[5], 8 - 4); // PowLineWidth
+                             // The shape lookups: POWER.SHP (factor 0) through the mix file and
+                             // PWRBAR.SHP through the hires layer.
     let r = record();
     assert_eq!(r.RetrieveCalls, 2);
     assert_eq!(r.RetrieveWhich[0], 0); // mix
@@ -247,8 +247,8 @@ fn draw_it_color_rule_zero_when_power_covers_drain() {
     // Power 200 covers Drain 100: `Drain > Power` is false and
     // `Drain > Power*2` is false, so color 0 -> frames 2 and 3.
     assert_eq!(r.DrawCalls, 5);
-    assert_eq!(r.DrawShapeNum[2], 2 + 0);
-    assert_eq!(r.DrawShapeNum[3], 3 + 0);
+    assert_eq!(r.DrawShapeNum[2], 2);
+    assert_eq!(r.DrawShapeNum[3], 3);
 }
 
 #[test]

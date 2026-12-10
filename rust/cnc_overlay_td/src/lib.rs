@@ -21,6 +21,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -98,8 +122,7 @@ unsafe fn reset_map() {
     map.RemoveCount = 0;
     map.OverlapUpCount = 0;
     map.OverlapDownCount = 0;
-    for i in 0..MAP_CELL_TOTAL {
-        let cell = &mut map.Array[i];
+    for (i, cell) in map.Array.iter_mut().enumerate() {
         cell.Overlay = OVERLAY_NONE;
         cell.OverlayData = 0;
         cell.Owner = HOUSE_NONE;
@@ -118,6 +141,8 @@ unsafe fn reset_map() {
 /// Allocate the transitory pool's backing store and reset the world to its
 /// shipped defaults.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_pool_init(count: i32) {
     let mut len = if count <= 0 { OVERLAY_MAX } else { count };
     if len > 512 {
@@ -154,32 +179,44 @@ pub unsafe extern "C" fn cnc_overlay_pool_init(count: i32) {
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_world_reset(game_active: i32, scenario_init: i32) {
     *generated::overlay_game_active_mut() = game_active != 0;
     *generated::overlay_scenario_init_mut() = scenario_init;
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_game_type(game_to_play: i8) {
     *generated::overlay_game_to_play_mut() = game_to_play;
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_special_gross(gross: i32) {
     generated::overlay_special_mut().IsGross = gross as u32;
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_crate_count() -> i32 {
     *generated::overlay_crate_count_mut()
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_map_reset() {
     reset_map();
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_map_dims(x: i32, y: i32, w: i32, h: i32) {
     let map = map_mut();
     map.MapCellX = x;
@@ -189,6 +226,8 @@ pub unsafe extern "C" fn cnc_overlay_map_dims(x: i32, y: i32, w: i32, h: i32) {
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_cell_set(
     index: i32,
     overlay: i8,
@@ -218,6 +257,8 @@ pub unsafe extern "C" fn cnc_overlay_cell_set(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_type_name(slot: i32) -> *const c_char {
     generated::overlay_types_mut()[slot as usize]
         .IniName
@@ -225,46 +266,64 @@ pub unsafe extern "C" fn cnc_overlay_type_name(slot: i32) -> *const c_char {
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_type_land(slot: i32) -> i32 {
     generated::overlay_types_mut()[slot as usize].Land as i32
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_type_is_wall(slot: i32) -> i32 {
     generated::overlay_types_mut()[slot as usize].IsWall as i32
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_type_is_crate(slot: i32) -> i32 {
     generated::overlay_types_mut()[slot as usize].IsCrate as i32
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_type_is_crushable(slot: i32) -> i32 {
     generated::overlay_types_mut()[slot as usize].IsCrushable as i32
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_pool_alloc() -> *mut OverlayClass {
     OverlayClass::operator_new(std::mem::size_of::<OverlayClass>()) as *mut OverlayClass
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_pool_free(object: *mut OverlayClass) {
     OverlayClass::operator_delete(object as *mut c_void);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_pool_id(object: *const OverlayClass) -> i32 {
     OverlayHeapClass::ID(generated::overlay_pool_mut(), object as *const c_void)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_pool_active() -> i32 {
     generated::overlay_pool_mut().ActiveCount
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_make(type_: i8, pos: i16, house: i8) -> *mut OverlayClass {
     let object = cnc_overlay_pool_alloc();
     if !object.is_null() {
@@ -274,31 +333,43 @@ pub unsafe extern "C" fn cnc_overlay_make(type_: i8, pos: i16, house: i8) -> *mu
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_init() {
     OverlayClass::Init();
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_mark(object: *mut OverlayClass, mark: u8) -> bool {
     OverlayClass::Mark(&mut *object, mark)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_read_ini(buffer: *mut c_char) {
     OverlayClass::Read_INI(buffer);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_write_ini(buffer: *mut c_char) {
     OverlayClass::Write_INI(buffer);
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_shape_buffer_size() -> i64 {
     *generated::overlay_shape_buffer_size_mut()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_cell_snapshot(index: i32, out: *mut CellSnapshot) -> i32 {
     let cell = &map_mut().Array[index as usize];
     *out = CellSnapshot {
@@ -316,6 +387,8 @@ pub unsafe extern "C" fn cnc_overlay_cell_snapshot(index: i32, out: *mut CellSna
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_overlay_object_snapshot(
     object: *const OverlayClass,
     out: *mut ObjectSnapshot,
@@ -396,7 +469,9 @@ pub fn make(type_: i8, pos: i16, house: i8) -> *mut OverlayClass {
     unsafe { cnc_overlay_make(type_, pos, house) }
 }
 
-pub fn mark(object: *mut OverlayClass, mark: u8) -> bool {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn mark(object: *mut OverlayClass, mark: u8) -> bool {
     unsafe { cnc_overlay_mark(object, mark) }
 }
 
@@ -412,7 +487,9 @@ pub fn write_ini(buffer: &mut [u8]) {
     unsafe { cnc_overlay_write_ini(buffer.as_mut_ptr() as *mut c_char) }
 }
 
-pub fn object_snapshot(object: *const OverlayClass) -> ObjectSnapshot {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn object_snapshot(object: *const OverlayClass) -> ObjectSnapshot {
     let mut snapshot = ObjectSnapshot::default();
     unsafe { cnc_overlay_object_snapshot(object, &mut snapshot) };
     snapshot

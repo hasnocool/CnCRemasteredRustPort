@@ -20,7 +20,7 @@ use cnc_profile_td::*;
 use std::ffi::CStr;
 
 fn profile(bytes: &[u8]) -> Vec<u8> {
-    let mut v = bytes.to_vec();
+    let v = bytes.to_vec();
     assert_eq!(v.last(), Some(&0), "the fixture is NUL-terminated");
     v
 }

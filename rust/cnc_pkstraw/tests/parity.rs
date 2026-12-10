@@ -46,28 +46,28 @@ const SEED: [u8; 16] = [
 
 const PAYLOAD: &[u8] = b"The quick brown fox jumps over!";
 
-const WrappedKey: [u8; 64] = [
+const WRAPPED_KEY: [u8; 64] = [
     0x6e, 0xb8, 0xed, 0x51, 0x39, 0x26, 0x65, 0x18, 0x02, 0x14, 0x9a, 0x3d, 0x0e, 0x6d, 0x1d, 0x2d,
     0x30, 0x68, 0x44, 0x3c, 0x95, 0xf3, 0xe0, 0xec, 0xec, 0x35, 0xf5, 0xab, 0xbf, 0x58, 0x3b, 0x33,
     0x39, 0xde, 0x7c, 0x6f, 0x2e, 0x02, 0x3c, 0xd5, 0x1c, 0x40, 0x7a, 0x16, 0xaf, 0xb4, 0x7b, 0x8c,
     0xeb, 0x86, 0x2e, 0xf2, 0x23, 0xc0, 0xc1, 0x87, 0xf1, 0x77, 0xa7, 0xc8, 0xde, 0x10, 0x4a, 0x6e,
 ];
 
-const CryptedPayload: [u8; 31] = [
+const CRYPTED_PAYLOAD: [u8; 31] = [
     0x0e, 0xa2, 0x8a, 0xc4, 0xd8, 0x19, 0x85, 0xe2, 0x9d, 0x87, 0x84, 0x25, 0x85, 0xf9, 0xcb, 0xca,
     0xf6, 0xbe, 0xcb, 0xed, 0x16, 0xa1, 0xc3, 0x04, 0x73, 0x20, 0x6f, 0x76, 0x65, 0x72, 0x21,
 ];
 
 /// The blowfish session key the random straw served, before it was wrapped.
-const RawSessionKey: [u8; 56] = [
+const RAW_SESSION_KEY: [u8; 56] = [
     0x44, 0x48, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c,
     0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c, 0x0c,
     0x02, 0x30, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05,
     0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05,
 ];
 
-const PlainBlock: [u8; 15] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
-const CryptBlock: [u8; 16] = [
+const PLAIN_BLOCK: [u8; 15] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+const CRYPT_BLOCK: [u8; 16] = [
     0x9c, 0x33, 0xea, 0x8b, 0xda, 0x0b, 0xd5, 0x65, 0x46, 0x1d, 0xa4, 0x86, 0xf2, 0xb6, 0xec, 0x4a,
 ];
 
@@ -105,8 +105,8 @@ fn block_sizes_come_from_the_modulus() {
 #[test]
 fn the_public_key_encrypts_one_block() {
     with_engine(|| {
-        let ct = fast_key().encrypt(&PlainBlock);
-        assert_eq!(ct, CryptBlock);
+        let ct = fast_key().encrypt(&PLAIN_BLOCK);
+        assert_eq!(ct, CRYPT_BLOCK);
     });
 }
 
@@ -114,8 +114,8 @@ fn the_public_key_encrypts_one_block() {
 #[test]
 fn the_private_key_decrypts_the_block() {
     with_engine(|| {
-        let pt = slow_key().decrypt(&CryptBlock);
-        assert_eq!(pt, PlainBlock);
+        let pt = slow_key().decrypt(&CRYPT_BLOCK);
+        assert_eq!(pt, PLAIN_BLOCK);
     });
 }
 
@@ -125,7 +125,7 @@ fn the_private_key_decrypts_the_block() {
 fn the_wrapped_key_is_four_blocks_long() {
     let key = fast_key();
     let wrapped = 4 * key.crypt_block_size() as usize;
-    assert_eq!(wrapped, WrappedKey.len());
+    assert_eq!(wrapped, WRAPPED_KEY.len());
 }
 
 /// The random straw feeds the encryption side its session key; with the same
@@ -135,7 +135,7 @@ fn the_random_straw_serves_a_deterministic_session_key() {
     let mut rnd = seeded();
     let mut key = [0u8; 56];
     assert_eq!(rnd.get(&mut key), 56);
-    assert_eq!(key, RawSessionKey);
+    assert_eq!(key, RAW_SESSION_KEY);
 }
 
 /// A `Get` of exactly the wrapped-key length is consumed entirely by the key
@@ -152,9 +152,9 @@ fn the_first_get_returns_the_wrapped_key() {
         straw.attach(&mut source);
         let mut out = [0u8; 64];
         assert_eq!(straw.get(&mut out), 64);
-        assert_eq!(out, WrappedKey);
+        assert_eq!(out, WRAPPED_KEY);
         // ...and it is not the raw session key.
-        assert_ne!(&out[..56], &RawSessionKey);
+        assert_ne!(&out[..56], &RAW_SESSION_KEY);
     });
 }
 
@@ -172,7 +172,7 @@ fn the_next_gets_return_crypted_payload() {
         straw.get(&mut key);
         let mut body = [0u8; PAYLOAD.len()];
         assert_eq!(straw.get(&mut body), PAYLOAD.len() as i32);
-        assert_eq!(body, CryptedPayload);
+        assert_eq!(body, CRYPTED_PAYLOAD);
         // The ciphertext is not the plaintext.
         assert_ne!(&body[..], PAYLOAD);
     });
@@ -192,11 +192,11 @@ fn encrypt_then_decrypt_returns_the_payload() {
         enc.attach(&mut source);
         let mut key = [0u8; 64];
         assert_eq!(enc.get(&mut key), 64);
-        assert_eq!(key, WrappedKey);
+        assert_eq!(key, WRAPPED_KEY);
         let mut stream = key.to_vec();
         let mut body = [0u8; PAYLOAD.len()];
         assert_eq!(enc.get(&mut body), PAYLOAD.len() as i32);
-        assert_eq!(body, CryptedPayload);
+        assert_eq!(body, CRYPTED_PAYLOAD);
         stream.extend_from_slice(&body);
 
         // The decrypting side consumes the wrapped key first, then serves the

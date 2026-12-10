@@ -35,7 +35,7 @@ fn an_allocated_buffer_owns_its_memory() {
     assert_eq!(buffer.size(), 64);
     assert!(!buffer.as_ptr().is_null());
     assert!(buffer.as_bytes().iter().all(|b| *b == 0));
-    let written = unsafe { buffer.as_bytes() };
+    let written = buffer.as_bytes();
     assert_eq!(written.len(), 64);
     drop(buffer);
 }

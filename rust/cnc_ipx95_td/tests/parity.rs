@@ -62,7 +62,7 @@ fn there_is_no_connection_number() {
 /// rather than as a group.
 #[test]
 fn the_three_sentinel_values_are_not_the_same() {
-    assert_eq!(ipx_initialise(), false);
+    assert!(!ipx_initialise());
     assert_eq!(ipx_open_socket(1), -1);
     assert_eq!(ipx_close_socket(1), 0);
     assert_eq!(ipx_get_connection_number(), -1);

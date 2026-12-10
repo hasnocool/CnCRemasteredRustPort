@@ -78,22 +78,10 @@ fn the_heap_is_the_shipped_twenty_five_rows() {
 #[test]
 fn from_name_is_case_insensitive() {
     let _serial = serial();
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"SBAG\0").unwrap()),
-        OverlayType_OVERLAY_SANDBAG_WALL as i32
-    );
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"sbag\0").unwrap()),
-        OverlayType_OVERLAY_SANDBAG_WALL as i32
-    );
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"FENC\0").unwrap()),
-        OverlayType_OVERLAY_FENCE as i32
-    );
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"nope\0").unwrap()),
-        OverlayType_OVERLAY_NONE as i32
-    );
+    assert_eq!(from_name(c"SBAG"), OverlayType_OVERLAY_SANDBAG_WALL as i32);
+    assert_eq!(from_name(c"sbag"), OverlayType_OVERLAY_SANDBAG_WALL as i32);
+    assert_eq!(from_name(c"FENC"), OverlayType_OVERLAY_FENCE as i32);
+    assert_eq!(from_name(c"nope"), OverlayType_OVERLAY_NONE as i32);
     unsafe {
         assert_eq!(
             cnc_odata_from_name(std::ptr::null()),

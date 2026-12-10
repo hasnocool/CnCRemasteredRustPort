@@ -1,3 +1,4 @@
+#![allow(static_mut_refs)]
 // read off the shipped function, not guessed
 //
 // `TIBERIANDAWN/TEXTBTN.CPP:56-80`, `:96-107`, `:133-153`, `:170-185`,
@@ -186,7 +187,7 @@ fn the_forced_draw_hides_boxes_and_shows_in_that_order() {
         assert_eq!(record.box_style, BoxStyleEnum_BOXSTYLE_RAISED as i32);
         assert_eq!(record.box_filled, 1, "Draw_Background passes true");
         assert_eq!(record.fancy_calls, 1);
-        assert_eq!(record.fancy_fore, ColorType_WHITE as u32);
+        assert_eq!(record.fancy_fore, ColorType_WHITE);
     }
 }
 
@@ -307,7 +308,7 @@ fn tpf_8point_shares_a_bit_with_the_gradient_selector() {
 
         reset_record();
         button.draw_text(bytes(&mut text));
-        assert_eq!(TEXTBTN_RECORD.fancy_fore, ColorType_GREEN as u32);
+        assert_eq!(TEXTBTN_RECORD.fancy_fore, ColorType_GREEN);
         assert_eq!(
             TEXTBTN_RECORD.fancy_flag,
             (0x0002 | 0x4000 | 0x1000 | 0x0100) as u16
@@ -339,10 +340,10 @@ fn the_gradient_text_uses_cc_green_and_the_gradient_palette_bits() {
             "X + (Width >> 1) - 1, Y + 1"
         );
         assert_eq!(
-            TEXTBTN_RECORD.fancy_fore, ColorType_GREEN as u32,
+            TEXTBTN_RECORD.fancy_fore, ColorType_GREEN,
             "CC_GREEN is GREEN, 3"
         );
-        assert_eq!(TEXTBTN_RECORD.fancy_back, ColorType_TBLACK as u32);
+        assert_eq!(TEXTBTN_RECORD.fancy_back, ColorType_TBLACK);
         assert_eq!(
             TEXTBTN_RECORD.fancy_flag,
             (0x0006 | 0x4000 | 0x1000 | 0x0100) as u16,
@@ -366,7 +367,7 @@ fn the_gradient_text_uses_cc_green_and_the_gradient_palette_bits() {
             (0x0006 | 0x0100) as u16,
             "disabled adds no colour bits"
         );
-        assert_eq!(TEXTBTN_RECORD.fancy_fore, ColorType_GREEN as u32);
+        assert_eq!(TEXTBTN_RECORD.fancy_fore, ColorType_GREEN);
     }
 }
 
@@ -380,7 +381,7 @@ fn the_plain_text_colours_are_the_shipped_six_way_selection() {
         reset_record();
         button.draw_text(bytes(&mut text));
         assert_eq!(
-            TEXTBTN_RECORD.fancy_fore, ColorType_WHITE as u32,
+            TEXTBTN_RECORD.fancy_fore, ColorType_WHITE,
             "off and unpressed is WHITE, 15"
         );
         assert_eq!(TEXTBTN_RECORD.fancy_flag, (0x0001 | 0x0100) as u16);
@@ -388,17 +389,14 @@ fn the_plain_text_colours_are_the_shipped_six_way_selection() {
         button.set_on(true);
         reset_record();
         button.draw_text(bytes(&mut text));
-        assert_eq!(
-            TEXTBTN_RECORD.fancy_fore, ColorType_RED as u32,
-            "IsOn is RED, 8"
-        );
+        assert_eq!(TEXTBTN_RECORD.fancy_fore, ColorType_RED, "IsOn is RED, 8");
 
         button.set_on(false);
         button.set_pressed(true);
         reset_record();
         button.draw_text(bytes(&mut text));
         assert_eq!(
-            TEXTBTN_RECORD.fancy_fore, ColorType_LTGREY as u32,
+            TEXTBTN_RECORD.fancy_fore, ColorType_LTGREY,
             "pressed without NOSHADOW is LTGREY, 14"
         );
 
@@ -416,7 +414,7 @@ fn the_plain_text_colours_are_the_shipped_six_way_selection() {
         shaded.set_pressed(true);
         shaded.draw_text(bytes(&mut text));
         assert_eq!(
-            TEXTBTN_RECORD.fancy_fore, ColorType_GREY as u32,
+            TEXTBTN_RECORD.fancy_fore, ColorType_GREY,
             "pressed with NOSHADOW is DKGREY = GREY, 13"
         );
 
@@ -424,7 +422,7 @@ fn the_plain_text_colours_are_the_shipped_six_way_selection() {
         reset_record();
         button.draw_text(bytes(&mut text));
         assert_eq!(
-            TEXTBTN_RECORD.fancy_fore, ColorType_LTGREY as u32,
+            TEXTBTN_RECORD.fancy_fore, ColorType_LTGREY,
             "disabled is LTGREY, 14"
         );
     }

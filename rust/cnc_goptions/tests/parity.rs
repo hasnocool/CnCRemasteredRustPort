@@ -1,3 +1,4 @@
+#![allow(static_mut_refs)]
 // Parity tests for `REDALERT/GOPTIONS.CPP`, with every expected number read
 // off the shipped sources (the exact lines are named in `src/lib.rs`), not
 // from a run of this translation:
@@ -39,16 +40,14 @@ static mut SCENARIO_BUF: [u8; 16] = *b"SCENARIO.INI\0\0\0\0";
 static mut BRIEF_BUF: [u8; 16] = *b"MOVIE.VQA\0\0\0\0\0\0\0";
 
 fn reset() {
-    unsafe {
-        cnc_goptions_init_globals();
-        cnc_goptions_record_reset();
-        cnc_goptions_set_flags(0, 0);
-        cnc_goptions_set_load_result(0);
-        cnc_goptions_set_restate(0);
-        cnc_goptions_set_surrender(0);
-        cnc_goptions_set_message_box(0);
-        cnc_goptions_set_main_loop(0);
-    }
+    cnc_goptions_init_globals();
+    cnc_goptions_record_reset();
+    cnc_goptions_set_flags(0, 0);
+    cnc_goptions_set_load_result(0);
+    cnc_goptions_set_restate(0);
+    cnc_goptions_set_surrender(0);
+    cnc_goptions_set_message_box(0);
+    cnc_goptions_set_main_loop(0);
 }
 
 fn setup(session_type: i32, seen_w: i32, seen_h: i32) {
@@ -68,7 +67,7 @@ fn setup(session_type: i32, seen_w: i32, seen_h: i32) {
 fn run(session_type: i32, inputs: &[i32]) -> CNC_GOptions_Record {
     setup(session_type, 320, 200);
     for key in inputs {
-        unsafe { cnc_goptions_push_input(*key) };
+        cnc_goptions_push_input(*key);
     }
     unsafe {
         let obj = cnc_goptions_create();
@@ -173,7 +172,7 @@ fn normal_resume_cycles_and_saves() {
 fn internet_quit_goes_through_surrender() {
     let _serial = serial();
     reset();
-    unsafe { cnc_goptions_set_surrender(1) };
+    cnc_goptions_set_surrender(1);
     let rec = run(GAME_INTERNET, &[BUTTON_QUIT | KN_BUTTON]);
     assert_eq!(rec.ButtonCreations, 4);
     let ids: Vec<i32> = rec.Buttons[..4].iter().map(|b| b.id).collect();
@@ -232,7 +231,7 @@ fn load_save_delete_modes_reach_the_load_dialog() {
 fn quit_message_box_abort_continues_restart_ends() {
     let _serial = serial();
     reset();
-    unsafe { cnc_goptions_set_message_box(1) };
+    cnc_goptions_set_message_box(1);
     let rec = run(
         GAME_NORMAL,
         &[BUTTON_QUIT | KN_BUTTON, BUTTON_RESUME | KN_BUTTON],
@@ -246,9 +245,9 @@ fn quit_message_box_abort_continues_restart_ends() {
     assert_eq!(rec.DrawAllCalls, 2);
 
     reset();
-    unsafe { cnc_goptions_set_message_box(2) };
+    cnc_goptions_set_message_box(2);
     let _rec = run(GAME_NORMAL, &[BUTTON_QUIT | KN_BUTTON]);
-    assert_eq!(unsafe { cnc_goptions_restarts_get() }, 1);
+    assert_eq!(cnc_goptions_restarts_get(), 1);
 }
 
 #[test]
@@ -273,14 +272,14 @@ fn restate_false_plays_movie_and_fades() {
     assert_eq!(rec.ThemeSongLast, -2);
     assert_eq!(rec.MapRedrawCalls, 3);
     assert_eq!(rec.MapRenderCalls, 2);
-    assert_eq!(unsafe { cnc_goptions_breakout_get() }, 1);
+    assert_eq!(cnc_goptions_breakout_get(), 1);
 }
 
 #[test]
 fn restate_true_skips_movie_and_theme() {
     let _serial = serial();
     reset();
-    unsafe { cnc_goptions_set_restate(1) };
+    cnc_goptions_set_restate(1);
     let rec = run(GAME_NORMAL, &[BUTTON_RESTATE | KN_BUTTON]);
     assert_eq!(rec.PlayMovieCalls, 0);
     assert_eq!(rec.ThemeSongCalls, 0);

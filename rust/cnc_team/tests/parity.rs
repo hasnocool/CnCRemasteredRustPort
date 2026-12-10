@@ -184,8 +184,8 @@ fn add_remove_chain() {
     let tt = teamtype_for(HousesType_HOUSE_SPAIN, 3, it as *const TechnoTypeClass);
     let t = team_new(tt, h);
     let mut f = [std::ptr::null_mut::<FootClass>(); 3];
-    for i in 0..3 {
-        f[i] = foot_infantry(
+    for (i, slot) in f.iter_mut().enumerate() {
+        *slot = foot_infantry(
             200 + i as i32,
             h,
             it as *const TechnoTypeClass,
@@ -194,8 +194,8 @@ fn add_remove_chain() {
             3 + 2 * i as i32,
         );
     }
-    for i in 0..3 {
-        assert!(unsafe { TeamClass::Add(t, f[i]) });
+    for member in f {
+        assert!(unsafe { TeamClass::Add(t, member) });
     }
     unsafe {
         assert_eq!((*t).Total, 3);
@@ -445,7 +445,7 @@ fn took_damage_switches_target() {
         (*t).IsMoving = 1;
         (*t).Target = 0;
         TeamClass::Took_Damage(t, f, ResultType_RESULT_LIGHT, src as *mut TechnoClass);
-        assert_eq!((*t).Target, (*src).RTTI as i64 * 0 + ((28i64) << 24) | 610);
+        assert_eq!((*t).Target, ((28i64) << 24) | 610);
     }
     // suicide teams never switch
     unsafe {

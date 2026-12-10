@@ -65,6 +65,30 @@ pub use cnc_support::postfix;
 
 use std::ffi::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -379,7 +403,9 @@ pub unsafe fn rec_shape(shape: *const c_void, frame: i32, x: i32, y: i32, window
             y,
             window,
             flags,
-            shape_is_options: (shape == OPTIONS_SHAPE.as_ptr() as *const c_void) as i32,
+            shape_is_options: (shape
+                == (*std::ptr::addr_of_mut!(OPTIONS_SHAPE)).as_ptr() as *const c_void)
+                as i32,
         };
     }
     RECORD.ShapeCalls += 1;
@@ -411,7 +437,7 @@ pub unsafe fn mix_retrieve(filename: *const c_char) -> *const c_void {
     }
     RECORD.MixRetrieveCalls += 1;
     RECORD.MixLastIsOptions = is_options;
-    OPTIONS_SHAPE.as_ptr() as *const c_void
+    (*std::ptr::addr_of_mut!(OPTIONS_SHAPE)).as_ptr() as *const c_void
 }
 
 pub unsafe fn rec_hide_mouse() {
@@ -876,9 +902,21 @@ pub fn set_scen(
 ) {
     unsafe {
         SCENARIO_NAME = scenario;
-        copy_into(BRIEF_MOVIE.as_mut_ptr(), brief, 64);
-        copy_into(ACTION_MOVIE.as_mut_ptr(), action, 64);
-        copy_into(VERSION_TEXT.as_mut_ptr(), version_text, 16);
+        copy_into(
+            (*std::ptr::addr_of_mut!(BRIEF_MOVIE)).as_mut_ptr(),
+            brief,
+            64,
+        );
+        copy_into(
+            (*std::ptr::addr_of_mut!(ACTION_MOVIE)).as_mut_ptr(),
+            action,
+            64,
+        );
+        copy_into(
+            (*std::ptr::addr_of_mut!(VERSION_TEXT)).as_mut_ptr(),
+            version_text,
+            16,
+        );
     }
 }
 

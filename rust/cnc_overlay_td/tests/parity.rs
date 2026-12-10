@@ -75,13 +75,13 @@ fn type_records_are_shipped() {
             b"CONC"
         );
         assert_eq!(types[0].Land, 1);
-        assert_eq!(types[0].IsWall, false);
+        assert!(!types[0].IsWall);
         assert_eq!(
             unsafe { CStr::from_ptr(types[1].IniName.as_ptr()) }.to_bytes(),
             b"SBAG"
         );
         assert_eq!(types[1].Land, 4);
-        assert_eq!(types[1].IsWall, true);
+        assert!(types[1].IsWall);
         assert_eq!(
             unsafe { CStr::from_ptr(types[6].IniName.as_ptr()) }.to_bytes(),
             b"TI1"
@@ -101,14 +101,14 @@ fn type_records_are_shipped() {
             unsafe { CStr::from_ptr(types[28].IniName.as_ptr()) }.to_bytes(),
             b"WCRATE"
         );
-        assert_eq!(types[28].IsCrate, true);
+        assert!(types[28].IsCrate);
         assert_eq!(
             unsafe { CStr::from_ptr(types[29].IniName.as_ptr()) }.to_bytes(),
             b"SCRATE"
         );
-        assert_eq!(types[29].IsCrate, true);
-        assert_eq!(types[2].IsCrushable, true);
-        assert_eq!(types[20].IsCrushable, true);
+        assert!(types[29].IsCrate);
+        assert!(types[2].IsCrushable);
+        assert!(types[20].IsCrushable);
     });
 }
 
@@ -367,7 +367,7 @@ fn mark_up_on_a_limbo_object_is_false() {
         let _guard = serial();
         reset();
         let object = make(OVERLAY_CONCRETE, -1, HOUSE_NONE);
-        assert!(!mark(object, MARK_UP));
+        assert!(!unsafe { mark(object, MARK_UP) });
         unsafe { cnc_overlay_pool_free(object) };
     });
 }
@@ -384,7 +384,7 @@ fn an_inactive_game_leaves_the_overlay_in_limbo() {
         assert!(!object.is_null());
         assert_eq!(cell(index).Overlay, OVERLAY_NONE);
         assert_eq!(unsafe { cnc_overlay_pool_active() }, 1);
-        let snapshot = object_snapshot(object);
+        let snapshot = unsafe { object_snapshot(object) };
         assert_eq!(snapshot.IsInLimbo, 1);
         assert_eq!(snapshot.ClassType, OVERLAY_CONCRETE as i32);
         unsafe { cnc_overlay_pool_free(object) };

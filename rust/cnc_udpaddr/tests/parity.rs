@@ -12,19 +12,19 @@ use cnc_udpaddr::*;
 #[test]
 fn the_shipped_function_always_answers_false() {
     // The live statement above `#if (0)//PG`, not the dead dialog's `true`.
-    assert_eq!(get_broadcast_addresses(), false);
+    assert!(!get_broadcast_addresses());
 }
 
 #[test]
 fn the_generated_entry_answers_false() {
     // The translation of `bool Get_Broadcast_Addresses (void)` itself.
-    assert_eq!(unsafe { Get_Broadcast_Addresses_0() }, false);
+    assert!(!unsafe { Get_Broadcast_Addresses_0() });
 }
 
 #[test]
 fn the_abi_answers_false_and_is_stable() {
     for _ in 0..64 {
-        assert_eq!(unsafe { cnc_udpaddr_get_broadcast_addresses() }, false);
+        assert!(!unsafe { cnc_udpaddr_get_broadcast_addresses() });
     }
 }
 
@@ -32,7 +32,7 @@ fn the_abi_answers_false_and_is_stable() {
 fn there_is_no_state_to_change_the_answer() {
     // Nothing is initialised and nothing is read: the shipped unit defines no
     // global, and the dead dialog's INI/filescreen work is compiled out.
-    assert_eq!(get_broadcast_addresses(), false);
+    assert!(!get_broadcast_addresses());
     unsafe { __cpp2rust_init_globals() };
-    assert_eq!(get_broadcast_addresses(), false);
+    assert!(!get_broadcast_addresses());
 }

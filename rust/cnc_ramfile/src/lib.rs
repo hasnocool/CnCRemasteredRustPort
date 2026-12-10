@@ -35,6 +35,30 @@ use std::ffi::c_void;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
 
@@ -76,7 +100,7 @@ impl RamFile {
         };
         unsafe { generated::RAMFileClass::construct(&mut raw, ptr, len) };
         // The constructor sets `IsAllocated` exactly when it allocated.
-        let owned = unsafe { raw.IsAllocated };
+        let owned = raw.IsAllocated;
         Self { raw, owned }
     }
 
@@ -87,7 +111,7 @@ impl RamFile {
     pub fn allocating(len: usize) -> Self {
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe { generated::RAMFileClass::construct(&mut raw, std::ptr::null_mut(), len as i32) };
-        let owned = unsafe { raw.IsAllocated };
+        let owned = raw.IsAllocated;
         Self { raw, owned }
     }
 
@@ -100,7 +124,7 @@ impl RamFile {
     /// A file over a buffer this wrapper owns, so the object can allocate or
     /// free it as the original does.
     pub fn from_buffer(mut buffer: Vec<u8>) -> Self {
-        let mut out = Self::new(Some(&mut buffer));
+        let out = Self::new(Some(&mut buffer));
         // The buffer's lifetime becomes the object's: the original takes the
         // pointer as given and never copies out of it.
         std::mem::forget(buffer);
@@ -241,7 +265,7 @@ impl Drop for RamFile {
         unsafe {
             generated::RAMFileClass::Close(&mut self.raw);
             if self.owned && !self.raw.Buffer.is_null() {
-                drop(Box::from_raw(std::slice::from_raw_parts_mut(
+                drop(Box::from_raw(std::ptr::slice_from_raw_parts_mut(
                     self.raw.Buffer,
                     self.raw.MaxLength.max(0) as usize,
                 )));

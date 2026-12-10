@@ -22,7 +22,7 @@ fn make_type(immune: bool, sentient: bool, max_strength: u16, name: i32) -> Obje
             false,
             immune,
             name,
-            b"TEST\0".as_ptr() as *const std::ffi::c_char,
+            c"TEST".as_ptr() as *const std::ffi::c_char,
             0,
             max_strength,
         );
@@ -62,7 +62,7 @@ fn parity_suite() {
         false,
         true,
         42,
-        b"ABCD\0".as_ptr() as *const std::ffi::c_char,
+        c"ABCD".as_ptr() as *const std::ffi::c_char,
         3,
         77,
     );

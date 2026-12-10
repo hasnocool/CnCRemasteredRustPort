@@ -43,9 +43,8 @@ fn a_real_address_is_not_broadcast() {
 fn a_single_non_ff_byte_defeats_broadcast() {
     // `IPXADDR.CPP:285-294` requires every one of the ten bytes.
     let mut bytes = ([0xff; 4], [0xff; 6]);
-    let mut address = from_network_node(&bytes.0, &bytes.1);
     bytes.0[3] = 0xfe;
-    address = from_network_node(&bytes.0, &bytes.1);
+    let mut address = from_network_node(&bytes.0, &bytes.1);
     assert!(!unsafe { address.is_broadcast() });
 
     let mut node = [0xff; 6];

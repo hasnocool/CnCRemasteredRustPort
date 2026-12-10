@@ -66,7 +66,7 @@ fn constructor_defaults_and_pool() {
     assert_eq!(trigger_id(t), 0);
     assert_eq!(trigger_ptr(0), t);
     // As_Target: Build_Target(KIND_TRIGGER=10, id) with mantissa 12.
-    assert_eq!(unsafe { as_target(t) }, (10 << 12) | 0);
+    assert_eq!(unsafe { as_target(t) }, (10 << 12));
     let t2 = create();
     assert_eq!(trigger_count(), 2);
     assert_eq!(trigger_id(t2), 1);
@@ -150,12 +150,12 @@ fn spring_object_win_volatile_removes() {
     let t = create();
     set(t, 3, EVENT_PLAYER_ENTERED as i64);
     set(t, 4, ACTION_WIN as i64);
-    let obj = unsafe { cnc_trigger_td_object_new() };
+    let obj = cnc_trigger_td_object_new();
     // Mismatch: no spring, no removal.
-    assert_eq!(unsafe { spring_object(t, EVENT_DISCOVERED, obj) }, false);
+    assert!(!unsafe { spring_object(t, EVENT_DISCOVERED, obj) });
     assert_eq!(trigger_count(), 1);
     // Match: player flagged to win, volatile trigger removes itself.
-    assert_eq!(unsafe { spring_object(t, EVENT_PLAYER_ENTERED, obj) }, true);
+    assert!(unsafe { spring_object(t, EVENT_PLAYER_ENTERED, obj) });
     assert_eq!(unsafe { cnc_trigger_td_house_get(player, 2) }, 1, "IsToWin");
     assert_eq!(trigger_count(), 0);
     unsafe { cnc_trigger_td_object_delete(obj) };
@@ -170,8 +170,8 @@ fn spring_object_persistant_stays_and_any_matches() {
     set(t, 1, PERSISTANT as i64);
     set(t, 3, EVENT_ANY as i64);
     set(t, 4, ACTION_LOSE as i64);
-    let obj = unsafe { cnc_trigger_td_object_new() };
-    assert_eq!(unsafe { spring_object(t, EVENT_ATTACKED, obj) }, true);
+    let obj = cnc_trigger_td_object_new();
+    assert!(unsafe { spring_object(t, EVENT_ATTACKED, obj) });
     assert_eq!(
         unsafe { cnc_trigger_td_house_get(player, 3) },
         1,
@@ -193,10 +193,10 @@ fn spring_time_counts_down_then_rearms() {
     set(t, 4, ACTION_NONE as i64);
     set(t, 6, 2);
     set(t, 7, 2);
-    let obj = unsafe { cnc_trigger_td_object_new() };
-    assert_eq!(unsafe { spring_object(t, EVENT_TIME, obj) }, false);
+    let obj = cnc_trigger_td_object_new();
+    assert!(!unsafe { spring_object(t, EVENT_TIME, obj) });
     assert_eq!(field(t, 6), 1);
-    assert_eq!(unsafe { spring_object(t, EVENT_TIME, obj) }, true);
+    assert!(unsafe { spring_object(t, EVENT_TIME, obj) });
     assert_eq!(field(t, 6), 2, "Data re-armed from DataCopy");
     unsafe { cnc_trigger_td_object_delete(obj) };
 }
@@ -212,19 +212,10 @@ fn spring_house_credits_gate() {
     set(t, 4, ACTION_WIN as i64);
     set(t, 5, HOUSE_GOOD as i64);
     set(t, 6, 5000);
-    assert_eq!(
-        unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 4999) },
-        false
-    );
+    assert!(!unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 4999) });
     assert_eq!(unsafe { cnc_trigger_td_house_get(player, 2) }, 0);
-    assert_eq!(
-        unsafe { spring_house(t, EVENT_CREDITS, HOUSE_BAD, 9000) },
-        false
-    );
-    assert_eq!(
-        unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 5000) },
-        true
-    );
+    assert!(!unsafe { spring_house(t, EVENT_CREDITS, HOUSE_BAD, 9000) });
+    assert!(unsafe { spring_house(t, EVENT_CREDITS, HOUSE_GOOD, 5000) });
     assert_eq!(unsafe { cnc_trigger_td_house_get(player, 2) }, 1);
 }
 
@@ -239,10 +230,10 @@ fn spring_cell_semipersistant_detaches_over_attachments() {
     set(t, 3, EVENT_PLAYER_ENTERED as i64);
     set(t, 4, ACTION_NONE as i64);
     cnc_trigger_td_map_cell_set_is_trigger(7, 1);
-    assert_eq!(unsafe { spring_cell(t, EVENT_PLAYER_ENTERED, 7) }, false);
+    assert!(!unsafe { spring_cell(t, EVENT_PLAYER_ENTERED, 7) });
     assert_eq!(field(t, 2), 1);
     assert_eq!(cnc_trigger_td_map_cell_is_trigger(7), 0);
-    assert_eq!(unsafe { spring_cell(t, EVENT_PLAYER_ENTERED, 7) }, true);
+    assert!(unsafe { spring_cell(t, EVENT_PLAYER_ENTERED, 7) });
     // Last attachment: becomes volatile, springs, and removes itself.
     assert_eq!(trigger_count(), 0);
 }
@@ -268,7 +259,7 @@ fn remove_sweeps_cells_objects_and_house_lists() {
     unsafe { cnc_trigger_td_infantry_set_trigger(i, t) };
     unsafe { cnc_trigger_td_building_set_trigger(b, t) };
     unsafe { cnc_trigger_td_terrain_set_trigger(te, t) };
-    assert_eq!(unsafe { remove(t) }, true);
+    assert!(unsafe { remove(t) });
     assert_eq!(trigger_count(), 0);
     assert_eq!(cnc_trigger_td_map_cell_is_trigger(3), 0);
     assert!(cnc_trigger_td_cell_trigger(3).is_null());
@@ -392,9 +383,6 @@ fn spring_all_hunt_sweeps_teams() {
     unsafe { cnc_trigger_td_unit_set_house(u1, human) };
     unsafe { cnc_trigger_td_unit_set_team(u0, team) };
     unsafe { cnc_trigger_td_unit_set_team(u1, team) };
-    assert_eq!(
-        unsafe { spring_house(t, EVENT_HOUSE_DISCOVERED, HOUSE_GOOD, 0) },
-        true
-    );
+    assert!(unsafe { spring_house(t, EVENT_HOUSE_DISCOVERED, HOUSE_GOOD, 0) });
     assert_eq!(unsafe { cnc_trigger_td_team_removed(team) }, 1);
 }

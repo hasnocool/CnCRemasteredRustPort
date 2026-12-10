@@ -41,6 +41,30 @@ pub use cnc_support::postfix;
 
 use std::ffi::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -223,11 +247,15 @@ pub unsafe fn file_is_available(name: *const c_char) -> i32 {
 pub unsafe fn file_read(name: *const c_char, buffer: *mut c_void, size: i64) -> i64 {
     if !buffer.is_null() && size > 0 {
         let dest = buffer as *mut c_char;
-        let mut length = c_string_len(FILE_TEXT.as_ptr()) as i64;
+        let mut length = c_string_len((*std::ptr::addr_of_mut!(FILE_TEXT)).as_ptr()) as i64;
         if length > size {
             length = size;
         }
-        std::ptr::copy_nonoverlapping(FILE_TEXT.as_ptr(), dest, length as usize);
+        std::ptr::copy_nonoverlapping(
+            (*std::ptr::addr_of_mut!(FILE_TEXT)).as_ptr(),
+            dest,
+            length as usize,
+        );
         let mut i = length;
         while i < size {
             *dest.add(i as usize) = 0;
@@ -283,25 +311,25 @@ pub unsafe fn house_prefix(house: i32) -> c_char {
         return HOUSE_PREFIXES[house as usize];
     }
     match house {
-        HousesType_HOUSE_GOOD_I32 => b'G' as c_char,
-        HousesType_HOUSE_BAD_I32 => b'B' as c_char,
-        HousesType_HOUSE_JP_I32 => b'J' as c_char,
-        HousesType_HOUSE_MULTI1_I32 => b'M' as c_char,
+        HOUSES_TYPE_HOUSE_GOOD_I32 => b'G' as c_char,
+        HOUSES_TYPE_HOUSE_BAD_I32 => b'B' as c_char,
+        HOUSES_TYPE_HOUSE_JP_I32 => b'J' as c_char,
+        HOUSES_TYPE_HOUSE_MULTI1_I32 => b'M' as c_char,
         _ => b'X' as c_char,
     }
 }
 
-const HousesType_HOUSE_GOOD_I32: i32 = 0;
-const HousesType_HOUSE_BAD_I32: i32 = 1;
-const HousesType_HOUSE_JP_I32: i32 = 3;
-const HousesType_HOUSE_MULTI1_I32: i32 = 4;
+const HOUSES_TYPE_HOUSE_GOOD_I32: i32 = 0;
+const HOUSES_TYPE_HOUSE_BAD_I32: i32 = 1;
+const HOUSES_TYPE_HOUSE_JP_I32: i32 = 3;
+const HOUSES_TYPE_HOUSE_MULTI1_I32: i32 = 4;
 
 pub fn random_pick(min: i32, _max: i32) -> i32 {
     min
 }
 
 pub fn string_pixel_width(text: *const c_char) -> i32 {
-    (6 * c_string_len(text) as i32)
+    6 * c_string_len(text) as i32
 }
 
 /// `FUNCTION.H:774`'s text lookup, the same stable ring as the C++ recorder.

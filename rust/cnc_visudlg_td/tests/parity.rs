@@ -55,10 +55,10 @@ fn event(kind: i32, nth: usize) -> VisuDlgEvent {
     let record = record();
     let count = (record.EventCount as usize).min(1024);
     let mut seen = 0;
-    for index in 0..count {
-        if record.Event[index].kind == kind {
+    for &entry in record.Event.iter().take(count) {
+        if entry.kind == kind {
             if seen == nth {
-                return record.Event[index];
+                return entry;
             }
             seen += 1;
         }

@@ -192,10 +192,10 @@ fn init_ddraw_pins() {
     set_screen_size(800, 600);
     assert!(init_ddraw());
     unsafe {
-        let visible = &*VisiblePage_12_get();
+        let visible = VisiblePage_12_get();
         assert_eq!(visible.Flags, GBC_VISIBLE | GBC_VIDEOMEM);
         assert_eq!(visible.InitCalls, 1);
-        let hidden = &*HiddenPage_13_get();
+        let hidden = HiddenPage_13_get();
         assert_eq!(hidden.Flags, GBC_VIDEOMEM);
         assert_eq!(SeenBuff_14_get().Width, 3072);
     }
@@ -255,7 +255,7 @@ fn read_setup_options_pins() {
         assert!(!*VideoBackBufferAllowed_80_get());
         assert!(!*AllowHardwareBlitFills_32_get());
         assert_eq!(Ipx_8_get().Socket, 0x4005);
-        let session = &*Session_5_get();
+        let session = Session_5_get();
         assert_eq!(session.IsBridge, 1);
         assert_eq!(session.BridgeNet.NetworkNumber, [1, 2, 3, 4]);
         assert_eq!(session.BridgeNet.NodeAddress, [0xff; 6]);

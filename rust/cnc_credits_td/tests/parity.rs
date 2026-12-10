@@ -65,7 +65,7 @@ fn the_forced_read_snaps_and_flags_a_redraw() {
     assert_eq!(credit.current(), 1000);
     assert!(credit.is_to_redraw());
     assert!(!credit.is_audible(), "a forced snap is silent");
-    assert!(credit.is_up() == false, "the direction is not rewritten");
+    assert!(!credit.is_up(), "the direction is not rewritten");
     assert_eq!(credit.countdown(), 0, "a forced snap skips the delay");
 
     let record = draw_record();

@@ -165,7 +165,7 @@ fn read_write_open_creates_a_missing_file() {
     let dir = scratch("rdwr");
     let path = dir.join("fresh.bin");
     let mut f = RawFile::new();
-    assert!(f.open_named(path.to_str().unwrap(), (READ | WRITE)));
+    assert!(f.open_named(path.to_str().unwrap(), READ | WRITE));
     assert_eq!(f.write(b"0123456789"), 10);
     assert_eq!(f.seek(0, SEEK_SET), 0);
     let mut buf = [0u8; 10];
@@ -186,7 +186,7 @@ fn a_bias_window_moves_seeks_reads_and_writes() {
     let data = pattern(100, 7);
     let path = seed_file(&dir, "bias.bin", &data);
     let mut f = RawFile::with_name(path.to_str().unwrap());
-    assert!(f.open((READ | WRITE)));
+    assert!(f.open(READ | WRITE));
     f.bias(10, 30);
     assert_eq!(f.bias_start(), 10);
     assert_eq!(f.bias_length(), 30);
@@ -222,7 +222,7 @@ fn date_time_round_trips_and_obeys_the_rights_check() {
     let path = seed_file(&dir, "dates.bin", &pattern(16, 9));
     let mut f = RawFile::with_name(path.to_str().unwrap());
     // Open READ|WRITE: the shipped Rights==READ check refuses the stamp.
-    assert!(f.open((READ | WRITE)));
+    assert!(f.open(READ | WRITE));
     assert!(!f.set_date_time(DT1));
     f.close();
     // Closed: opens READ, stamps, closes.

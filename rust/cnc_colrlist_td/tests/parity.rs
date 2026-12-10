@@ -74,8 +74,8 @@ fn add_item_appends_the_colour_before_the_text() {
     let second = entry("beta");
 
     // The base returns `List.Count()-1`.
-    assert_eq!(list.add_item(first.as_ptr(), 4), 0);
-    assert_eq!(list.add_item(second.as_ptr(), 11), 1);
+    assert_eq!(unsafe { list.add_item(first.as_ptr(), 4) }, 0);
+    assert_eq!(unsafe { list.add_item(second.as_ptr(), 11) }, 1);
     assert_eq!(list.count(), 2);
     assert_eq!(list.colors_count(), 2);
     assert!(list.is_to_repaint());
@@ -114,11 +114,11 @@ fn remove_item_deletes_the_parallel_colour() {
     let alpha = entry("alpha");
     let beta = entry("beta");
     let gamma = entry("gamma");
-    list.add_item(alpha.as_ptr(), 4);
-    list.add_item(beta.as_ptr(), 3);
-    list.add_item(gamma.as_ptr(), 11);
+    unsafe { list.add_item(alpha.as_ptr(), 4) };
+    unsafe { list.add_item(beta.as_ptr(), 3) };
+    unsafe { list.add_item(gamma.as_ptr(), 11) };
 
-    list.remove_item(beta.as_ptr());
+    unsafe { list.remove_item(beta.as_ptr()) };
     assert_eq!(list.count(), 2);
     assert_eq!(list.colors_count(), 2);
     assert_eq!(list.item(0), alpha.as_ptr());
@@ -130,7 +130,7 @@ fn remove_item_deletes_the_parallel_colour() {
 
     // A text not present is a no-op.
     let missing = entry("missing");
-    list.remove_item(missing.as_ptr());
+    unsafe { list.remove_item(missing.as_ptr()) };
     assert_eq!(list.count(), 2);
     assert_eq!(list.colors_count(), 2);
 }
@@ -152,7 +152,7 @@ fn destructor_clears_the_colours_only() {
     set_line_height(10);
     let mut list = ColorList::new(1, 0, 0, 100, 50, 0);
     let text = entry("alpha");
-    list.add_item(text.as_ptr(), 4);
+    unsafe { list.add_item(text.as_ptr(), 4) };
     list.set_selected_style(SELECT_BOX, 99);
 
     list.destroy();
@@ -167,7 +167,7 @@ fn draw_entry_unselected_uses_the_entry_colour() {
     set_line_height(11);
     let mut list = ColorList::new(1, 0, 0, 100, 50, 0x0022);
     let text = entry("zeta");
-    list.add_item(text.as_ptr(), 4);
+    unsafe { list.add_item(text.as_ptr(), 4) };
 
     record_reset();
     list.draw_entry(0, 30, 40, 70, false);
@@ -191,7 +191,7 @@ fn draw_entry_highlight_promotes_the_gradient_flag() {
     let text = entry("alpha");
 
     let mut list = ColorList::new(1, 0, 0, 100, 50, 0x0006);
-    list.add_item(text.as_ptr(), 4);
+    unsafe { list.add_item(text.as_ptr(), 4) };
     // The default TD sentinel selects the entry's own colour.
     assert_eq!(list.select_color(), -1);
     record_reset();
@@ -205,7 +205,7 @@ fn draw_entry_highlight_promotes_the_gradient_flag() {
 
     // With an explicit selection colour the branch prints in that colour.
     let mut select = ColorList::new(1, 0, 0, 100, 50, 0x0006);
-    select.add_item(text.as_ptr(), 4);
+    unsafe { select.add_item(text.as_ptr(), 4) };
     select.set_selected_style(SELECT_HIGHLIGHT, 99);
     record_reset();
     select.draw_entry(0, 1, 2, 50, true);
@@ -215,7 +215,7 @@ fn draw_entry_highlight_promotes_the_gradient_flag() {
 
     // Without the gradient bit the flag is stored unchanged.
     let mut plain = ColorList::new(1, 0, 0, 100, 50, 0x0010);
-    plain.add_item(text.as_ptr(), 4);
+    unsafe { plain.add_item(text.as_ptr(), 4) };
     plain.set_selected_style(SELECT_HIGHLIGHT, 99);
     record_reset();
     plain.draw_entry(0, 1, 2, 50, true);
@@ -230,7 +230,7 @@ fn draw_entry_box_is_width_minus_two_and_line_height_minus_two() {
     set_line_height(11);
     let mut list = ColorList::new(1, 0, 0, 100, 50, 0);
     let text = entry("alpha");
-    list.add_item(text.as_ptr(), 4);
+    unsafe { list.add_item(text.as_ptr(), 4) };
     list.set_selected_style(SELECT_BOX, 99);
 
     record_reset();
@@ -255,7 +255,7 @@ fn draw_entry_bar_and_invert_use_the_shipped_extents() {
 
     // SELECT_BAR with the gradient font: width-1/LineHeight-1, bright flag.
     let mut list = ColorList::new(1, 0, 0, 100, 50, 0x0006);
-    list.add_item(text.as_ptr(), 4);
+    unsafe { list.add_item(text.as_ptr(), 4) };
     list.set_selected_style(SELECT_BAR, 99);
     record_reset();
     list.draw_entry(0, 5, 6, 30, true);
@@ -271,7 +271,7 @@ fn draw_entry_bar_and_invert_use_the_shipped_extents() {
 
     // SELECT_BAR without the gradient bit: width-2/LineHeight-2, plain flags.
     let mut plain = ColorList::new(1, 0, 0, 100, 50, 0);
-    plain.add_item(text.as_ptr(), 4);
+    unsafe { plain.add_item(text.as_ptr(), 4) };
     plain.set_selected_style(SELECT_BAR, 99);
     record_reset();
     plain.draw_entry(0, 5, 6, 30, true);
@@ -285,7 +285,7 @@ fn draw_entry_bar_and_invert_use_the_shipped_extents() {
 
     // SELECT_INVERT gradient fills with the entry colour and prints BLACK.
     let mut invert = ColorList::new(1, 0, 0, 100, 50, 0x0006);
-    invert.add_item(text.as_ptr(), 4);
+    unsafe { invert.add_item(text.as_ptr(), 4) };
     invert.set_selected_style(SELECT_INVERT, 99);
     record_reset();
     invert.draw_entry(0, 5, 6, 30, true);
@@ -300,7 +300,7 @@ fn draw_entry_bar_and_invert_use_the_shipped_extents() {
 
     // The non-gradient invert fills the entry colour and prints LTGREY.
     let mut plain_invert = ColorList::new(1, 0, 0, 100, 50, 0);
-    plain_invert.add_item(text.as_ptr(), 4);
+    unsafe { plain_invert.add_item(text.as_ptr(), 4) };
     plain_invert.set_selected_style(SELECT_INVERT, 99);
     record_reset();
     plain_invert.draw_entry(0, 5, 6, 30, true);
@@ -318,7 +318,7 @@ fn draw_entry_none_prints_the_entry_colour_even_when_selected() {
     set_line_height(9);
     let mut list = ColorList::new(1, 0, 0, 100, 50, 0);
     let text = entry("alpha");
-    list.add_item(text.as_ptr(), 4);
+    unsafe { list.add_item(text.as_ptr(), 4) };
     list.set_selected_style(SELECT_NONE, 99);
 
     record_reset();

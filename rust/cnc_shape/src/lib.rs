@@ -16,9 +16,33 @@
 //! `tools/prepare_shape.py`, because the original is Win32 code and cpp2rust
 //! runs where `long` is 64.
 
-use std::ffi::{c_char, c_void};
+use std::ffi::c_void;
 use std::sync::atomic::Ordering;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     include!("generated.rs");
 }
@@ -100,12 +124,16 @@ pub unsafe extern "C" fn cnc_shape_get_buffer() -> *mut c_void {
 
 /// The size the Rust statics hold.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_shape_get_size() -> i32 {
     shape_buffer_size()
 }
 
 /// How many times a buffer was installed.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_shape_install_count() -> u64 {
     cnc_shape_installs.load(Ordering::SeqCst)
 }
@@ -126,6 +154,8 @@ pub unsafe extern "C" fn cnc_shape_byte_at(index: i32) -> i32 {
 
 /// Fill the installed buffer with a pattern, for the same proof.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_shape_fill(seed: u8) -> i32 {
     let buffer = shape_buffer();
     let size = shape_buffer_size();

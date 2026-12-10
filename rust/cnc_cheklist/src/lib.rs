@@ -31,6 +31,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -187,7 +211,11 @@ pub fn bound(original: i32, min: i32, max: i32) -> i32 {
 }
 
 /// `Conquer_Clip_Text_Print`, recorded (`FUNCTION.H:597`).
-pub fn print_text(
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
+pub unsafe fn print_text(
     text: *const c_char,
     x: u32,
     y: u32,
@@ -291,7 +319,9 @@ pub fn text_string(value: i32) -> *const c_char {
 }
 
 /// The case-insensitive compare `Remove_Item`/`Set_Selected_Index` reach.
-pub fn stricmp(first: *const c_char, second: *const c_char) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn stricmp(first: *const c_char, second: *const c_char) -> i32 {
     unsafe {
         let mut i = 0usize;
         loop {
@@ -318,7 +348,9 @@ pub fn stricmp(first: *const c_char, second: *const c_char) -> i32 {
 
 /// The module's only `sprintf` call copies the item text after the two-byte
 /// prefix (`CHEKLIST.CPP:345`).
-pub fn sprintf(buffer: *mut c_char, text: *const c_char) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn sprintf(buffer: *mut c_char, text: *const c_char) -> i32 {
     unsafe {
         let mut i = 0usize;
         loop {
@@ -398,7 +430,9 @@ impl CheckList {
 
     /// `Add_Item(char const * text)` (`CHEKLIST.CPP:117-121`): box the text
     /// into a `CheckObject` and add it.
-    pub fn add_item(&mut self, text: *const c_char) -> i32 {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn add_item(&mut self, text: *const c_char) -> i32 {
         unsafe { generated::CheckListClass::Add_Item_4(&mut self.raw, text) }
     }
 
@@ -419,12 +453,16 @@ impl CheckList {
     }
 
     /// `Remove_Item(char const * text)` (`CHEKLIST.CPP:175-186`).
-    pub fn remove_item(&mut self, text: *const c_char) {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn remove_item(&mut self, text: *const c_char) {
         unsafe { generated::CheckListClass::Remove_Item_7(&mut self.raw, text) }
     }
 
     /// `Set_Selected_Index(char const * text)` (`CHEKLIST.CPP:204-216`).
-    pub fn set_selected_index_text(&mut self, text: *const c_char) {
+    /// # Safety
+    /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+    pub unsafe fn set_selected_index_text(&mut self, text: *const c_char) {
         unsafe { generated::CheckListClass::Set_Selected_Index_9(&mut self.raw, text) }
     }
 
@@ -637,36 +675,50 @@ pub unsafe extern "C" fn cnc_cheklist_set_read_only(list: *mut CheckList, rdonly
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_count(list: *const CheckList) -> i32 {
     (*list).count()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_get_selected_index(list: *const CheckList) -> i32 {
     (*list).selected_index()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_get_current_top_index(list: *const CheckList) -> i32 {
     (*list).current_top_index()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_get_to_repaint(list: *const CheckList) -> i32 {
     (*list).is_to_repaint() as i32
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_get_line_height(list: *const CheckList) -> i32 {
     (*list).line_height_field()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_get_line_count(list: *const CheckList) -> i32 {
     (*list).line_count()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_get_text_flags(list: *const CheckList) -> u16 {
     (*list).text_flags()
 }
@@ -700,6 +752,8 @@ pub extern "C" fn cnc_cheklist_record_reset() {
 /// builds the same bytes in the harness; this keeps the crate's callers from
 /// allocating.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_cheklist_make_text(text: *const c_char) -> *mut CheckObject {
     let mut raw: CheckObject = std::mem::zeroed();
     CheckObject::construct(&mut raw, text, false);

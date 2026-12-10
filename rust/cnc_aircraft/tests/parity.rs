@@ -4,6 +4,7 @@
 //! and `DEFINES.H` values; the C++ differential harness
 //! (`cpp/harness/aircraft_diff.cpp`) drives the same sequences through
 //! the shipped bodies and compares.
+#![allow(static_mut_refs)]
 use cnc_aircraft::*;
 
 fn new_air(type_: AircraftType, house: HousesType) -> Aircraft {
@@ -12,7 +13,7 @@ fn new_air(type_: AircraftType, house: HousesType) -> Aircraft {
 
 fn set_type_field(index: usize, f: impl Fn(&mut AircraftTypeClass)) {
     unsafe {
-        let types = std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTypes_184);
+        let types = std::cell::LazyCell::force_mut(&mut AircraftTypes_184);
         f(&mut *TFixedIHeapClass_AircraftTypeClass_::Ptr_10(
             types,
             index as i32,
@@ -55,7 +56,7 @@ fn ctor_defaults() {
     assert_eq!(air.raw.Ammo, 6);
     assert_eq!(air.raw.Height, 256); // FLIGHT_LEVEL (OBJECT.H)
     assert_eq!(air.raw.Strength, 100);
-    assert_eq!(air.raw.Passenger, false);
+    assert!(!air.raw.Passenger);
     assert_eq!(air.raw.IsSecondShot, 1);
     assert_eq!(
         unsafe { AircraftClass::to_AircraftType(&air.raw) },
@@ -96,7 +97,7 @@ fn layer_and_pose() {
         t.Type = AircraftType_AIRCRAFT_HIND;
         t.IsFixedWing = 0;
     });
-    let mut air = new_air(AircraftType_AIRCRAFT_HIND, HousesType_HOUSE_GOOD);
+    let air = new_air(AircraftType_AIRCRAFT_HIND, HousesType_HOUSE_GOOD);
     assert_eq!(unsafe { air.raw.In_Which_Layer() }, LayerType_LAYER_GROUND);
     set_type_field(6, |t| t.IsFixedWing = 1);
     assert_eq!(unsafe { air.raw.In_Which_Layer() }, LayerType_LAYER_TOP);

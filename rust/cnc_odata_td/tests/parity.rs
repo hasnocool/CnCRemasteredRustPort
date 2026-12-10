@@ -84,22 +84,10 @@ fn the_constructor_writes_the_shipped_fields() {
 #[test]
 fn from_name_is_case_insensitive() {
     let _serial = serial();
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"ROAD\0").unwrap()),
-        OverlayType_OVERLAY_ROAD as i32
-    );
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"road\0").unwrap()),
-        OverlayType_OVERLAY_ROAD as i32
-    );
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"SBAG\0").unwrap()),
-        OverlayType_OVERLAY_SANDBAG_WALL as i32
-    );
-    assert_eq!(
-        from_name(CStr::from_bytes_with_nul(b"nope\0").unwrap()),
-        OverlayType_OVERLAY_NONE as i32
-    );
+    assert_eq!(from_name(c"ROAD"), OverlayType_OVERLAY_ROAD as i32);
+    assert_eq!(from_name(c"road"), OverlayType_OVERLAY_ROAD as i32);
+    assert_eq!(from_name(c"SBAG"), OverlayType_OVERLAY_SANDBAG_WALL as i32);
+    assert_eq!(from_name(c"nope"), OverlayType_OVERLAY_NONE as i32);
     unsafe {
         assert_eq!(
             cnc_odata_td_from_name(std::ptr::null()),

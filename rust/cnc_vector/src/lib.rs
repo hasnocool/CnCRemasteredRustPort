@@ -32,6 +32,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 pub mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -64,7 +88,7 @@ impl BooleanVector {
     /// owns the packed array. `buffer` must hold at least `(size + 7) / 8`
     /// bytes.
     pub fn with_buffer(size: u32, buffer: &mut [u8]) -> Self {
-        let needed = ((size + 7) / 8) as usize;
+        let needed = size.div_ceil(8) as usize;
         assert!(
             buffer.len() >= needed,
             "buffer too small for the boolean vector"
@@ -206,7 +230,7 @@ pub unsafe extern "C" fn cnc_vector_new_with_buffer(
     size: u32,
     buffer: *mut u8,
 ) -> *mut BooleanVector {
-    let needed = ((size + 7) / 8) as usize;
+    let needed = size.div_ceil(8) as usize;
     let slice = std::slice::from_raw_parts_mut(buffer, needed);
     Box::into_raw(Box::new(BooleanVector::with_buffer(size, slice)))
 }

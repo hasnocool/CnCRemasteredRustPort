@@ -105,8 +105,10 @@ fn get_node_matches_the_shipped_cell_and_building_tests() {
 
     set_building_type(StructType_STRUCT_GAP, "GAP");
     let coord = coord_for_cell(100);
-    let mut btype = cnc_base::BuildingTypeClass::default();
-    btype.Type = StructType_STRUCT_GAP;
+    let mut btype = cnc_base::BuildingTypeClass {
+        Type: StructType_STRUCT_GAP,
+        ..Default::default()
+    };
     let building = cnc_base::BuildingClass {
         Coord: coord,
         RTTI: RTTIType_RTTI_BUILDING,
@@ -115,7 +117,7 @@ fn get_node_matches_the_shipped_cell_and_building_tests() {
     unsafe {
         let by_building = BaseClass::Get_Node_14(&mut base, &building);
         assert_eq!(by_building, BaseClass::Get_Node_15(&mut base, 0));
-        assert_eq!(BaseClass::Is_Node(&mut base, &building), true);
+        assert!(BaseClass::Is_Node(&mut base, &building));
     }
 }
 
@@ -135,9 +137,9 @@ fn get_building_scans_the_cell_and_its_overlappers() {
         coord,
     );
 
-    let mut base = base_with_nodes(&[(StructType_STRUCT_GAP, cell)]);
+    let base = base_with_nodes(&[(StructType_STRUCT_GAP, cell)]);
     unsafe {
-        assert_eq!(BaseClass::Is_Built(&base, 0), true);
+        assert!(BaseClass::Is_Built(&base, 0));
         assert_eq!(
             BaseClass::Get_Building(&base, 0),
             BaseClass::Get_Building(&base, 0)
@@ -149,9 +151,9 @@ fn get_building_scans_the_cell_and_its_overlappers() {
 
     // The type must match too: the same cell with a different node type is not
     // the node's building.
-    let mut other = base_with_nodes(&[(StructType_STRUCT_NONE, cell)]);
+    let other = base_with_nodes(&[(StructType_STRUCT_NONE, cell)]);
     unsafe {
-        assert_eq!(BaseClass::Is_Built(&other, 0), false);
+        assert!(!BaseClass::Is_Built(&other, 0));
         assert!(BaseClass::Get_Building(&other, 0).is_null());
     }
 }
@@ -194,7 +196,7 @@ fn save_and_load_round_trip_the_shipped_words() {
     assert!(written > 0);
 
     let mut loaded = new_base();
-    assert_eq!(load(&mut loaded, &buffer[..written as usize]), true);
+    assert!(load(&mut loaded, &buffer[..written as usize]));
     assert_eq!(loaded.House, HousesType_HOUSE_USSR);
     assert_eq!(node_count(&loaded), 2);
     assert_eq!(node(&loaded, 0).Type, StructType_STRUCT_GAP);
@@ -210,7 +212,7 @@ fn load_rejects_the_wrong_size_word() {
     let mut base = new_base();
     let mut buffer = vec![0u8; 64];
     buffer[0..4].copy_from_slice(&1234i32.to_le_bytes());
-    assert_eq!(load(&mut base, &buffer), false);
+    assert!(!load(&mut base, &buffer));
 }
 
 #[test]

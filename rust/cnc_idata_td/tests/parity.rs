@@ -17,11 +17,10 @@ use cnc_idata_td::{
     create_record, from_name, full_name, image_data, ini_name, init, occupy_list, one_time,
     reset_create, snapshot, unlimbo_calls, unlimbo_record, ArmorType_ARMOR_NONE, DoType_DO_COUNT,
     HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD, InfantryTypeClass, InfantryType_INFANTRY_CHAN,
-    InfantryType_INFANTRY_COUNT, InfantryType_INFANTRY_E1, InfantryType_INFANTRY_E2,
-    InfantryType_INFANTRY_E3, InfantryType_INFANTRY_E7, InfantryType_INFANTRY_FIRST,
-    InfantryType_INFANTRY_NONE, MPHType_MPH_SLOW, MissionType_MISSION_DECONSTRUCTION,
-    RTTIType_RTTI_INFANTRYTYPE, StructType_STRUCT_EYE, WeaponType_WEAPON_COUNT,
-    WeaponType_WEAPON_M16, WeaponType_WEAPON_NONE, SNAPSHOT_LEN,
+    InfantryType_INFANTRY_COUNT, InfantryType_INFANTRY_E1, InfantryType_INFANTRY_E7,
+    InfantryType_INFANTRY_FIRST, InfantryType_INFANTRY_NONE, MPHType_MPH_SLOW,
+    MissionType_MISSION_DECONSTRUCTION, RTTIType_RTTI_INFANTRYTYPE, StructType_STRUCT_EYE,
+    WeaponType_WEAPON_COUNT, WeaponType_WEAPON_M16, WeaponType_WEAPON_NONE, SNAPSHOT_LEN,
 };
 
 // The table is shared; every case holds this for its whole body.
@@ -47,7 +46,7 @@ const NAMES: [&str; 20] = [
     "C9", "C10", "MOEBIUS", "DELPHI", "CHAN",
 ];
 
-const FIELDS: [[i64; 147]; 20] = [
+static FIELDS: [[i64; 147]; 20] = [
     [
         101, 1, 1, 1, 1, 0, 0, 0, 1, 0, 50, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 100, 1, 1, 0,
         24, 10, 8, -1, 1019, 0, 3, -1, 0, 1, 0, 0, 0, 0, 0, 2, 2, 0, 1, 1, 8, 1, 1, 192, 1, 8, 16,
@@ -285,16 +284,16 @@ fn one_time_loads_the_shipped_tokens() {
     init();
     unsafe { clear_image_data() };
     one_time();
-    for index in 0..20usize {
+    for (index, token) in TOKENS.iter().enumerate() {
         let unit = entry(index as i8);
         assert_eq!(
             unsafe { image_data(unit) } as i64,
-            TOKENS[index][0],
+            token[0],
             "image token {index}"
         );
         assert_eq!(
             unsafe { cameo_data(unit) } as i64,
-            TOKENS[index][1],
+            token[1],
             "cameo token {index}"
         );
     }
@@ -304,12 +303,27 @@ fn one_time_loads_the_shipped_tokens() {
 fn from_name_is_case_insensitive() {
     let _guard = serial();
     init();
-    assert_eq!(from_name(c"e1".as_ptr()), InfantryType_INFANTRY_E1);
-    assert_eq!(from_name(c"E7".as_ptr()), InfantryType_INFANTRY_NONE);
-    assert_eq!(from_name(c"E6".as_ptr()), InfantryType_INFANTRY_E7);
-    assert_eq!(from_name(c"c10".as_ptr()), 16);
-    assert_eq!(from_name(c"nope".as_ptr()), InfantryType_INFANTRY_NONE);
-    assert_eq!(from_name(std::ptr::null()), InfantryType_INFANTRY_NONE);
+    assert_eq!(
+        unsafe { from_name(c"e1".as_ptr()) },
+        InfantryType_INFANTRY_E1
+    );
+    assert_eq!(
+        unsafe { from_name(c"E7".as_ptr()) },
+        InfantryType_INFANTRY_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(c"E6".as_ptr()) },
+        InfantryType_INFANTRY_E7
+    );
+    assert_eq!(unsafe { from_name(c"c10".as_ptr()) }, 16);
+    assert_eq!(
+        unsafe { from_name(c"nope".as_ptr()) },
+        InfantryType_INFANTRY_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(std::ptr::null()) },
+        InfantryType_INFANTRY_NONE
+    );
 }
 
 #[test]

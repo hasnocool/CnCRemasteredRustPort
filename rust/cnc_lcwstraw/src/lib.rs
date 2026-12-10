@@ -14,6 +14,30 @@ pub use cnc_support::postfix;
 
 mod lcw_comp;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -79,11 +103,10 @@ impl SourceStraw {
             data: data.into(),
             offset: 0,
         });
-        unsafe {
-            raw.Source =
-                (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
-            raw.Kind = generated::StrawKind::Source;
-        }
+
+        raw.Source = (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
+        raw.Kind = generated::StrawKind::Source;
+
         Self { raw, state }
     }
 
@@ -178,16 +201,22 @@ impl Drop for LcwStraw {
 // ---------------------------------------------------------------------------
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_lcwstraw_create_compress(blocksize: i32) -> *mut LcwStraw {
     Box::into_raw(Box::new(LcwStraw::new(CompControl::Compress, blocksize)))
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_lcwstraw_create_decompress(blocksize: i32) -> *mut LcwStraw {
     Box::into_raw(Box::new(LcwStraw::new(CompControl::Decompress, blocksize)))
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_lcwstraw_destroy(handle: *mut LcwStraw) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));

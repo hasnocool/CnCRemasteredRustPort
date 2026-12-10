@@ -29,6 +29,30 @@
 
 pub use cnc_support::{libcshim, postfix};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -114,11 +138,11 @@ impl Abstract {
     }
 
     pub fn owner(&self) -> i8 {
-        unsafe { self.raw.Owner() as i8 }
+        unsafe { self.raw.Owner() }
     }
 
     pub fn can_enter_cell(&self, cell: i16) -> u8 {
-        unsafe { self.raw.Can_Enter_Cell(cell, -1) as u8 }
+        unsafe { self.raw.Can_Enter_Cell(cell, -1) }
     }
 
     pub fn ai(&mut self) {

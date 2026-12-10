@@ -31,10 +31,34 @@
 //! the file. That is what the shipped transform does, it is what both halves do,
 //! and a translation that "fixed" it would fail the differential.
 
-use std::ffi::{c_char, c_void};
+use std::ffi::c_char;
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -127,8 +151,7 @@ impl Bmp8 {
         unsafe {
             let rec = generated::bmp8_recorder_0_get();
             let mut out = Vec::new();
-            for i in 0..rec.read_count as usize {
-                let r = &rec.reads[i];
+            for r in rec.reads.iter().take(rec.read_count as usize) {
                 out.push(Bmp8Read {
                     requested: r.requested,
                     count: r.count,
@@ -208,7 +231,7 @@ pub struct Bmp8Read {
 pub fn reset_recorder() {
     unsafe {
         let rec = generated::bmp8_recorder_0_get_mut();
-        *rec = unsafe { std::mem::zeroed() };
+        *rec = std::mem::zeroed();
     }
 }
 
@@ -218,7 +241,6 @@ pub fn reset_recorder() {
 
 /// `BMP8::Init`, and the module's own outputs, for the harness to compare
 /// against the original C++'s.
-
 /// Clear the recorder: the C++ side has the same global, and a harness that
 /// loads more than once in one process would need it.
 #[no_mangle]
@@ -310,7 +332,7 @@ pub unsafe extern "C" fn cnc_bmp8_palette_version(handle: *const Bmp8) -> u32 {
 pub unsafe extern "C" fn cnc_bmp8_palette_entry(handle: *const Bmp8, index: i32) -> u32 {
     let Some(f) = handle.as_ref() else { return 0 };
     let Some(p) = f.palette() else { return 0 };
-    if index < 0 || index >= 256 {
+    if !(0..256).contains(&index) {
         return 0;
     }
     let e = p.colors[index as usize];

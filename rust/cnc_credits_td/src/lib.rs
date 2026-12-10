@@ -26,6 +26,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -163,7 +187,7 @@ pub fn bound(original: i32, min: i32, max: i32) -> i32 {
 pub(crate) fn rec_sound_effect(voc: i32, volume: i32, variation: i32) {
     unsafe {
         let i = DRAW_RECORD.SoundCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.SoundVoc[i as usize] = voc;
             DRAW_RECORD.SoundVolume[i as usize] = volume;
             DRAW_RECORD.SoundVariation[i as usize] = variation;
@@ -195,7 +219,7 @@ pub(crate) fn rec_text_print(
     }
     unsafe {
         let i = DRAW_RECORD.PrintCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.PrintText[i as usize] = bytes;
             DRAW_RECORD.PrintX[i as usize] = x as i32;
             DRAW_RECORD.PrintY[i as usize] = y as i32;
@@ -211,7 +235,7 @@ pub(crate) fn rec_text_print(
 pub(crate) fn rec_map_flag(complete: bool) {
     unsafe {
         let i = DRAW_RECORD.MapCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.MapComplete[i as usize] = complete as i32;
         }
         DRAW_RECORD.MapCalls += 1;
@@ -498,7 +522,7 @@ pub extern "C" fn cnc_credits_td_set_seen_width(width: i32) {
 
 #[no_mangle]
 pub extern "C" fn cnc_credits_td_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }
 
 #[no_mangle]

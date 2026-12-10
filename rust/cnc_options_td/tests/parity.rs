@@ -18,10 +18,10 @@
 
 use cnc_options_td::{
     ini_get, ini_write_count, mplayer_max, reset_engine, set_file_available, set_file_text,
-    set_in_main_loop, set_ini_int, set_ini_string, set_obfuscate, slow_palette, special_bit,
-    Options, DEFAULT_GAME_SPEED, PARM_3POINT, PARM_6PLAYER, PARM_BIB, PARM_COMBAT, PARM_HELIPAD,
-    PARM_HUMAN, PARM_IQ, PARM_MCV, PARM_SCORE, PARM_SCROLLING, PARM_SQUISH, PARM_TREETARGET,
-    PARM_TRUENAME, VOC_BLEEPY3,
+    set_in_main_loop, set_ini_string, set_obfuscate, slow_palette, special_bit, Options,
+    DEFAULT_GAME_SPEED, PARM_3POINT, PARM_6PLAYER, PARM_BIB, PARM_COMBAT, PARM_HELIPAD, PARM_HUMAN,
+    PARM_IQ, PARM_MCV, PARM_SCORE, PARM_SCROLLING, PARM_SQUISH, PARM_TREETARGET, PARM_TRUENAME,
+    VOC_BLEEPY3,
 };
 
 fn serial() -> std::sync::MutexGuard<'static, ()> {

@@ -42,6 +42,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -173,10 +197,10 @@ pub fn stub_reset() {
         map.CoordPixelResult = true;
         map.PixelCalls = 0;
         map.CoordPixelCalls = 0;
-        (*generated::CurrentObject_55_get_mut()).ItemCount = 0;
-        (*generated::Buildings_56_get_mut()).ItemCount = 0;
-        (*generated::Teams_57_get_mut()).ItemCount = 0;
-        (*generated::Logic_58_get_mut()).DebugDumpCalls = 0;
+        generated::CurrentObject_55_get_mut().ItemCount = 0;
+        generated::Buildings_56_get_mut().ItemCount = 0;
+        generated::Teams_57_get_mut().ItemCount = 0;
+        generated::Logic_58_get_mut().DebugDumpCalls = 0;
         let seen = generated::SeenBuff_59_get_mut();
         seen.DrawLineCalls = 0;
         seen.LastX = 0;
@@ -371,34 +395,34 @@ pub fn stub_map_cells() -> (i32, i32, i32, i32) {
     }
 }
 pub fn stub_set_map_pixel_coord(v: u32) {
-    unsafe { (*generated::Map_54_get_mut()).PixelCoord = v };
+    unsafe { generated::Map_54_get_mut().PixelCoord = v };
 }
 pub fn stub_set_map_coord_pixel_result(v: bool) {
-    unsafe { (*generated::Map_54_get_mut()).CoordPixelResult = v };
+    unsafe { generated::Map_54_get_mut().CoordPixelResult = v };
 }
 pub fn stub_map_recalc_calls() -> i32 {
-    unsafe { (*generated::Map_54_get()).RecalcCalls }
+    unsafe { generated::Map_54_get().RecalcCalls }
 }
 pub fn stub_map_redraw_calls() -> i32 {
-    unsafe { (*generated::Map_54_get()).RedrawCalls }
+    unsafe { generated::Map_54_get().RedrawCalls }
 }
 pub fn stub_map_cursor_pos_calls() -> i32 {
-    unsafe { (*generated::Map_54_get()).CursorPosCalls }
+    unsafe { generated::Map_54_get().CursorPosCalls }
 }
 pub fn stub_map_cursor_shape_calls() -> i32 {
-    unsafe { (*generated::Map_54_get()).CursorShapeCalls }
+    unsafe { generated::Map_54_get().CursorShapeCalls }
 }
 pub fn stub_map_last_cursor_shape() -> i32 {
-    unsafe { (*generated::Map_54_get()).LastCursorShape }
+    unsafe { generated::Map_54_get().LastCursorShape }
 }
 pub fn stub_map_pending_object_is_null() -> bool {
-    unsafe { (*generated::Map_54_get()).PendingObject.is_null() }
+    unsafe { generated::Map_54_get().PendingObject.is_null() }
 }
 pub fn stub_map_pending_house() -> HousesType {
-    unsafe { (*generated::Map_54_get()).PendingHouse }
+    unsafe { generated::Map_54_get().PendingHouse }
 }
 pub fn stub_map_pending_ptr_is_null() -> bool {
-    unsafe { (*generated::Map_54_get()).PendingObjectPtr.is_null() }
+    unsafe { generated::Map_54_get().PendingObjectPtr.is_null() }
 }
 
 /// Fill `CurrentObject` with `count` fresh recorder objects (Box-backed,
@@ -407,14 +431,14 @@ pub fn stub_setup_current(count: i32) {
     unsafe {
         let cur = generated::CurrentObject_55_get_mut();
         let n = count.clamp(0, 16);
-        for i in 0..n as usize {
-            cur.Items[i] = new_object();
+        for slot in cur.Items.iter_mut().take(n as usize) {
+            *slot = new_object();
         }
         cur.ItemCount = n;
     }
 }
 pub fn stub_current_count() -> i32 {
-    unsafe { (*generated::CurrentObject_55_get()).ItemCount }
+    unsafe { generated::CurrentObject_55_get().ItemCount }
 }
 unsafe fn current_item(index: i32) -> *mut ObjectClass {
     let cur = generated::CurrentObject_55_get();
@@ -587,14 +611,14 @@ pub fn stub_setup_buildings(count: i32) {
     unsafe {
         let b = generated::Buildings_56_get_mut();
         let n = count.clamp(0, 64);
-        for i in 0..n as usize {
-            b.Items[i] = box_zeroed::<BuildingClass>();
+        for slot in b.Items.iter_mut().take(n as usize) {
+            *slot = box_zeroed::<BuildingClass>();
         }
         b.ItemCount = n;
     }
 }
 pub fn stub_buildings_count() -> i32 {
-    unsafe { (*generated::Buildings_56_get()).ItemCount }
+    unsafe { generated::Buildings_56_get().ItemCount }
 }
 pub fn stub_building_update_calls(index: i32) -> i32 {
     unsafe {
@@ -610,14 +634,14 @@ pub fn stub_setup_teams(count: i32) {
     unsafe {
         let t = generated::Teams_57_get_mut();
         let n = count.clamp(0, 64);
-        for i in 0..n as usize {
-            t.Items[i] = box_zeroed::<TeamClass>();
+        for slot in t.Items.iter_mut().take(n as usize) {
+            *slot = box_zeroed::<TeamClass>();
         }
         t.ItemCount = n;
     }
 }
 pub fn stub_teams_count() -> i32 {
-    unsafe { (*generated::Teams_57_get()).ItemCount }
+    unsafe { generated::Teams_57_get().ItemCount }
 }
 pub fn stub_set_weapon_range(index: i32, range: i32) {
     unsafe {
@@ -676,20 +700,17 @@ pub fn stub_set_logic_page_calls() -> i32 {
 pub fn stub_logic_page_is_seenbuff() -> bool {
     unsafe {
         let lp = *generated::LogicPage_60_get();
-        !lp.is_null()
-            && lp
-                == (generated::SeenBuff_59_get() as *const GraphicBufferClass
-                    as *mut GraphicBufferClass)
+        !lp.is_null() && std::ptr::eq(lp, generated::SeenBuff_59_get())
     }
 }
 pub fn stub_seenbuff_draw_line_calls() -> i32 {
-    unsafe { (*generated::SeenBuff_59_get()).DrawLineCalls }
+    unsafe { generated::SeenBuff_59_get().DrawLineCalls }
 }
 pub fn stub_seenbuff_last_color() -> i32 {
-    unsafe { (*generated::SeenBuff_59_get()).LastColor }
+    unsafe { generated::SeenBuff_59_get().LastColor }
 }
 pub fn stub_logic_debug_dump_calls() -> i32 {
-    unsafe { (*generated::Logic_58_get()).DebugDumpCalls }
+    unsafe { generated::Logic_58_get().DebugDumpCalls }
 }
 pub fn stub_mono_array0_clear_calls() -> i32 {
     unsafe { generated::MonoArray_51_get()[0].ClearCalls }
@@ -718,7 +739,7 @@ pub fn stub_mono_current_last_attrib() -> i32 {
         if p.is_null() {
             0
         } else {
-            (*p).LastAttrib as i32
+            (*p).LastAttrib
         }
     }
 }

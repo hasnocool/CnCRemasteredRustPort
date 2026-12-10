@@ -9,7 +9,7 @@ use cnc_scenario::*;
 use std::ffi::c_char;
 
 fn xy(x: i16, y: i16) -> i16 {
-    ((y as i16) << 7) | (x as i16)
+    (y << 7) | x
 }
 
 fn name_string(s: *const ScenarioClass) -> String {
@@ -37,12 +37,12 @@ fn scenario_parity() {
         assert_eq!((*s).TransitTheme, ThemeType_THEME_NONE);
         assert_eq!((*s).PlayerHouse, HousesType_HOUSE_GREECE);
         assert_eq!((*s).FadeTimer.Value, 0);
-        assert!(ScenarioClass::Set_Global_To(s, 5, true) == false);
+        assert!(!ScenarioClass::Set_Global_To(s, 5, true));
         assert!((*s).GlobalFlags[5]);
         assert_eq!((*s).IsGlobalChanged, 1);
         assert!(ScenarioClass::Set_Global_To(s, 5, true));
-        assert!(ScenarioClass::Set_Global_To(s, 30, true) == false);
-        assert!(ScenarioClass::Set_Global_To(s, -1, true) == false);
+        assert!(!ScenarioClass::Set_Global_To(s, 30, true));
+        assert!(!ScenarioClass::Set_Global_To(s, -1, true));
     }
 
     // Set_Scenario_Name(int, ...) spelling (SCENARIO.CPP:1859-1987).

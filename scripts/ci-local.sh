@@ -23,7 +23,6 @@ APPEND_LOG=0
 START_ALL=""
 FAILED_STAGE=""
 PASSED=()
-WARNED=()
 SKIPPED=()
 
 print_usage() {
@@ -49,8 +48,7 @@ print_usage() {
         "  3. cargo check --manifest-path rust/Cargo.toml --workspace --all-targets" \
         "  4. cargo test --manifest-path rust/Cargo.toml --workspace --tests" \
         "  5. cargo build --manifest-path rust/Cargo.toml --release" \
-        "  6. cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets" \
-        "     (warn-only in v1: failures print a warning and the run continues)" \
+        "  6. cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --keep-going -- -D warnings" \
         "  --full adds, in order:" \
         "  7. cargo test --manifest-path rust/Cargo.toml --release --workspace --tests" \
         "  8. bash tools/reproduce_all.sh        (requires cpp2rust in PATH)" \
@@ -109,12 +107,6 @@ print_summary() {
     else
         printf '  - %s\n' "${PASSED[@]}"
     fi
-    echo "[INFO] Warned stages (${#WARNED[@]}):"
-    if (( ${#WARNED[@]} == 0 )); then
-        echo "  - none"
-    else
-        printf '  - %s\n' "${WARNED[@]}"
-    fi
     echo "[INFO] Skipped checks (${#SKIPPED[@]}):"
     if (( ${#SKIPPED[@]} == 0 )); then
         echo "  - none"
@@ -159,25 +151,6 @@ stage_git_diff_check() {
     git diff --check || return 1
     echo "[INFO] CMD: git diff --cached --check"
     git diff --cached --check || return 1
-}
-
-run_clippy_warn_only() {
-    local name="clippy (warn-only)"
-    local start end
-    start="$(date +%s)"
-    echo "======================================================================"
-    echo "[INFO] STAGE: ${name}"
-    echo "[INFO] CMD: cargo clippy --manifest-path ${MANIFEST} --workspace --all-targets"
-    echo "======================================================================"
-    if cargo clippy --manifest-path "${MANIFEST}" --workspace --all-targets; then
-        end="$(date +%s)"
-        PASSED+=("${name} ($(( end - start ))s)")
-        echo "[INFO] PASSED: ${name} ($(( end - start ))s)"
-    else
-        end="$(date +%s)"
-        WARNED+=("${name} ($(( end - start ))s) exited nonzero; warn-only in v1")
-        echo "[WARN] clippy exited nonzero (${name}, $(( end - start ))s). Warn-only in v1: translated code is not lint-clean yet. Continuing; see docs/development/LOCAL_CI.md for the tightening path."
-    fi
 }
 
 preflight() {
@@ -253,7 +226,11 @@ main() {
     run_mandatory "cargo check" cargo check --manifest-path "${MANIFEST}" --workspace --all-targets
     run_mandatory "cargo test" cargo test --manifest-path "${MANIFEST}" --workspace --tests
     run_mandatory "cargo build --release" cargo build --manifest-path "${MANIFEST}" --release
-    run_clippy_warn_only
+    # Clippy is mandatory: --keep-going checks remaining crates after a
+    # failure (without it coverage is silently incomplete) and -D warnings
+    # makes warnings fatal. Generated modules carry an allow list in their
+    # lib.rs (regen-proof); hand-written code stays deny-warnings clean.
+    run_mandatory "cargo clippy" cargo clippy --manifest-path "${MANIFEST}" --workspace --all-targets --keep-going -- -D warnings
 
     if (( FULL )); then
         run_full_stages

@@ -147,7 +147,7 @@ fn as_target_and_from_name_follow_the_pool() {
         cnc_trigtype::TriggerTypeClass::Set_Name(first, cstring("Alpha").as_ptr());
         cnc_trigtype::TriggerTypeClass::Set_Name(second, cstring("beta").as_ptr());
     }
-    assert_eq!(unsafe { as_target(first) }, (27 << 24) | 0);
+    assert_eq!(unsafe { as_target(first) }, (27 << 24));
     assert_eq!(unsafe { as_target(second) }, (27 << 24) | 1);
     assert_eq!(unsafe { from_name(cstring("ALPHA").as_ptr()) }, first);
     assert_eq!(unsafe { from_name(cstring("Beta").as_ptr()) }, second);
@@ -234,7 +234,7 @@ fn fill_in_default_format_reads_every_token() {
     set_new_ini_format(2);
     let type_ = create();
     let name = cstring("TRIG1");
-    let mut entry = cstring("2,3,1,2,8,1,42,6,0,-7,15,2,3,99,0,0,0,-1");
+    let entry = cstring("2,3,1,2,8,1,42,6,0,-7,15,2,3,99,0,0,0,-1");
     unsafe {
         fill_in(type_, name.as_ptr().cast_mut(), entry.as_ptr().cast_mut());
         assert_eq!(
@@ -274,7 +274,7 @@ fn fill_in_old_format_resolves_teams_and_stores_trigger_names() {
     let name = cstring("TRIG1");
     // Header, then per event: event,skip,skip,team,data,skip; per
     // action: action,team,trigger-name,data.
-    let mut entry =
+    let entry =
         cstring("1,2,0,3,8,x,x,TEAM_B,42,x,6,x,x,TEAM_A,-7,x,15,TEAM_A,OTHER,99,1,TEAM_B,TRIG1,-1");
     unsafe {
         fill_in(type_, name.as_ptr().cast_mut(), entry.as_ptr().cast_mut());

@@ -65,5 +65,5 @@ fn keys_up_to_the_documented_limit_work() {
 fn a_key_over_the_limit_is_rejected() {
     // The original C++ asserts here too; keeping the assert means a caller that
     // passes an over-long key fails loudly in both languages.
-    let _ = encrypt(&vec![b'k'; 80], b"payload!!");
+    let _ = encrypt(&[b'k'; 80], b"payload!!");
 }

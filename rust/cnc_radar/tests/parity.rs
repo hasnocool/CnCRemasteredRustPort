@@ -88,7 +88,7 @@ fn click_geometry() {
     zoom_mode(xy_cell(30, 40));
     radar_activate(3);
     let mut x = 480 + 6 + 1 + 31;
-    let mut y = 14 + 7 + 0 + 16;
+    let mut y = (14 + 7) + 16;
     assert_eq!(click_in_radar(&mut x, &mut y, true), 1);
     assert_eq!((x, y), (10, 5));
     assert_eq!(
@@ -208,7 +208,7 @@ fn radar_pixel_stack_and_cell_on_radar() {
     radar_pixel(0);
     assert!(cell_is_plot(0));
     assert_eq!(cnc_radar::pixel_ptr(), 1);
-    let _ = activate_pulse();
+    activate_pulse();
 }
 
 #[test]

@@ -28,6 +28,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -199,7 +223,7 @@ pub extern "C" fn cnc_hdata_sizeof_base() -> usize {
 
 #[no_mangle]
 pub extern "C" fn cnc_hdata_house_count_field() -> i32 {
-    unsafe { (*as_reference(0)).House as i32 }
+    (*as_reference(0)).House as i32
 }
 
 /// Run `Read_INI` on a copy; `out` receives the seven raw biases.

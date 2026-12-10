@@ -41,6 +41,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -151,17 +175,17 @@ impl Carryover {
         raw.Next = std::ptr::null_mut();
         raw.Prev = std::ptr::null_mut();
         raw.RTTI = rtti;
-        unsafe {
-            if rtti == RTTIType_RTTI_BUILDING {
-                raw.Type.Building = type_value;
-            } else if rtti == RTTIType_RTTI_INFANTRY {
-                raw.Type.Infantry = type_value;
-            } else if rtti == RTTIType_RTTI_VESSEL {
-                raw.Type.Vessel = type_value;
-            } else {
-                raw.Type.Unit = type_value;
-            }
+
+        if rtti == RTTIType_RTTI_BUILDING {
+            raw.Type.Building = type_value;
+        } else if rtti == RTTIType_RTTI_INFANTRY {
+            raw.Type.Infantry = type_value;
+        } else if rtti == RTTIType_RTTI_VESSEL {
+            raw.Type.Vessel = type_value;
+        } else {
+            raw.Type.Unit = type_value;
         }
+
         raw.Cell = cell;
         raw.Strength = strength;
         raw.House = house;

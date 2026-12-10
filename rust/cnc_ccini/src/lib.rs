@@ -32,6 +32,30 @@ use std::rc::Rc;
 
 use cnc_support::libcshim::cnc_strcasecmp;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::cnc_strcat;
     use crate::libcshim::*;
@@ -116,10 +140,10 @@ impl SourceStraw {
             data: data.into(),
             offset: 0,
         });
-        unsafe {
-            raw.Source = (Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
-            raw.Kind = StrawKind::Source;
-        }
+
+        raw.Source = (Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
+        raw.Kind = StrawKind::Source;
+
         Self { raw, state }
     }
 
@@ -177,10 +201,10 @@ impl SinkPipe {
         let state = Rc::new(SinkState {
             data: RefCell::new(Vec::new()),
         });
-        unsafe {
-            raw.Sink = (Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
-            raw.Kind = PipeKind::Sink;
-        }
+
+        raw.Sink = (Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
+        raw.Kind = PipeKind::Sink;
+
         Self { raw, state }
     }
 

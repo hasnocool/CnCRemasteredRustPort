@@ -56,7 +56,6 @@ macro_rules! goto_block {
 /// `goto!('label)` where the label is a `goto_block!` label.
 ///
 /// The labels are block labels, and cpp2rust emits forward jumps. Rust has no
-
 pub mod postfix {
     /// `cast_const` on a pointer that is already `*const`.
     ///

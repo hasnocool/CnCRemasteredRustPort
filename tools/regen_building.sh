@@ -20,6 +20,10 @@ cd "$root"
 python3 tools/normalize_cpp2rust.py cpp/extracted/building/building.raw.rs /tmp/cnc_building.1.rs
 python3 tools/patch_building_output.py /tmp/cnc_building.1.rs /tmp/cnc_building.2.rs
 cp /tmp/cnc_building.2.rs rust/cnc_building/src/generated.rs
+# Committed generated.rs is rustfmt-normalized (ae46a18). lib.rs pulls it
+# in via include!(), so cargo fmt skips it; run rustfmt on the file itself
+# so regen reproduces the committed file byte-for-byte.
+rustfmt --edition 2021 rust/cnc_building/src/generated.rs
 cp cpp/extracted/building/building.raw.rs rust/cnc_building/generated/building.raw.rs
 rm -f cpp/extracted/building/compile_commands.json cpp/extracted/building/building.raw.rs cpp/extracted/building/building.o
 echo "done"

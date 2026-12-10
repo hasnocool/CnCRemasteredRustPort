@@ -30,12 +30,11 @@ fn fill_pattern(data: &mut Vec<u8>, mut seed: u32, iterations: usize) {
                 }
                 let mut back = ((seed >> 12) as usize) % data.len();
                 let count = 3 + ((seed >> 20) % 40) as usize;
-                for _ in 0..count {
-                    if back >= data.len() {
-                        break;
-                    }
+                let mut done = 0;
+                while done < count && back < data.len() {
                     data.push(data[back]);
                     back += 1;
+                    done += 1;
                 }
             }
         }

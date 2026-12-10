@@ -1,3 +1,4 @@
+#![allow(static_mut_refs)]
 // read off the shipped function, not guessed
 //
 // `REDALERT/SOUNDDLG.CPP` and `SOUNDDLG.H`, with the closure arithmetic
@@ -27,6 +28,7 @@ static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 /// Drive `Draw_Entry` on a locally built list (the extern entry always uses
 /// its own stub-flagged list, so the non-grad branch uses this).
+#[allow(non_snake_case)]
 fn ListClassDrawEntry(
     list: &mut MusicListClass,
     index: i32,
@@ -48,6 +50,8 @@ fn record() -> &'static cnc_sounddlg::CNC_Sounddlg_Record {
 
 /// Reset + drive one full `Process` run with the scripted key sequence.
 /// The caller holds the serial guard.
+#[allow(clippy::self_named_constructors)]
+#[allow(clippy::too_many_arguments)]
 fn run(
     keys: &[i32],
     game_type: i32,
@@ -94,9 +98,9 @@ const BUTTON_LISTBOX: i32 = 612;
 
 fn fancy(text: i32) -> cnc_sounddlg::CNC_Sounddlg_Fancy {
     let r = record();
-    for index in 0..(r.FancyCalls as usize).min(16) {
-        if r.Fancy[index].text == text {
-            return r.Fancy[index];
+    for &entry in r.Fancy.iter().take((r.FancyCalls as usize).min(16)) {
+        if entry.text == text {
+            return entry;
         }
     }
     panic!("no fancy text {}", text);

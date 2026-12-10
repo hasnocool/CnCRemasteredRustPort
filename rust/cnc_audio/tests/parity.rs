@@ -91,22 +91,10 @@ fn the_general_overload_is_the_intercept() {
 #[test]
 fn voc_from_name_is_case_insensitive() {
     let _serial = serial();
-    assert_eq!(
-        voc_from_name(CStr::from_bytes_with_nul(b"ACKNO\0").unwrap()),
-        VocType_VOC_ACKNOWL as i32
-    );
-    assert_eq!(
-        voc_from_name(CStr::from_bytes_with_nul(b"ackno\0").unwrap()),
-        VocType_VOC_ACKNOWL as i32
-    );
-    assert_eq!(
-        voc_from_name(CStr::from_bytes_with_nul(b"BOMBIT1\0").unwrap()),
-        VocType_VOC_TANYA_CHING as i32
-    );
-    assert_eq!(
-        voc_from_name(CStr::from_bytes_with_nul(b"nope\0").unwrap()),
-        VocType_VOC_NONE as i32
-    );
+    assert_eq!(voc_from_name(c"ACKNO"), VocType_VOC_ACKNOWL as i32);
+    assert_eq!(voc_from_name(c"ackno"), VocType_VOC_ACKNOWL as i32);
+    assert_eq!(voc_from_name(c"BOMBIT1"), VocType_VOC_TANYA_CHING as i32);
+    assert_eq!(voc_from_name(c"nope"), VocType_VOC_NONE as i32);
     unsafe {
         assert_eq!(
             cnc_audio_voc_from_name(std::ptr::null()),

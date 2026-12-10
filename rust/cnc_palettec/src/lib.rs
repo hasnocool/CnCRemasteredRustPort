@@ -51,11 +51,35 @@
     dead_code
 )]
 
-use std::ffi::{c_char, c_void};
+use std::ffi::c_char;
 
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -402,6 +426,8 @@ pub unsafe extern "C" fn cnc_palettec_rgb_adjust(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_rgb_difference(
     this_: *const RGBClass,
     rgb: *const RGBClass,
@@ -410,11 +436,15 @@ pub unsafe extern "C" fn cnc_palettec_rgb_difference(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_rgb_to_hsv(this_: *const RGBClass) -> HSVClass {
     rgb_to_hsv(&*this_)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_rgb_components(this_: *const RGBClass) -> i32 {
     let (r, g, b) = rgb_components(&*this_);
     // Pack the three components so one call checks all: red in bits 0..8,
@@ -423,6 +453,8 @@ pub unsafe extern "C" fn cnc_palettec_rgb_components(this_: *const RGBClass) -> 
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_rgb_set(this_: *const RGBClass, color: i32) {
     rgb_set(&*this_, color)
 }
@@ -433,6 +465,8 @@ pub extern "C" fn cnc_palettec_hsv_new(hue: i32, saturation: i32, value: i32) ->
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_hsv_components(this_: *const HSVClass) -> i32 {
     let (h, s, v) = hsv_components(&*this_);
     (h & 0xFF) | ((s & 0xFF) << 8) | ((v & 0xFF) << 16)
@@ -453,6 +487,8 @@ pub unsafe extern "C" fn cnc_palettec_palette_free(palette: *mut PaletteClass) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_palette_eq(
     this_: *const PaletteClass,
     palette: *const PaletteClass,
@@ -461,6 +497,8 @@ pub unsafe extern "C" fn cnc_palettec_palette_eq(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_palette_ne(
     this_: *const PaletteClass,
     palette: *const PaletteClass,
@@ -520,6 +558,8 @@ pub unsafe extern "C" fn cnc_palettec_palette_partial_adjust_to(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_palette_closest_color(
     this_: *const PaletteClass,
     rgb: *const RGBClass,
@@ -542,6 +582,8 @@ pub unsafe extern "C" fn cnc_palettec_palette_set(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_set_palette(palette: *const PaletteClass) {
     set_palette(&*palette)
 }
@@ -552,6 +594,8 @@ pub extern "C" fn cnc_palettec_black_color() -> RGBClass {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_palettec_current_palette() -> *mut PaletteClass {
     current_palette() as *const PaletteClass as *mut PaletteClass
 }

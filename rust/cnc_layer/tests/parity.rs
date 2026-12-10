@@ -133,7 +133,7 @@ fn submit_sorted_uses_sorted_add() {
 #[test]
 fn the_vector_grows_by_the_shipped_growth_step() {
     let mut layer = Layer::new();
-    let objects: Vec<LayerObject> = (0..10).map(|i| LayerObject::new(i)).collect();
+    let objects: Vec<LayerObject> = (0..10).map(LayerObject::new).collect();
     for object in &objects {
         assert!(layer.submit(object, false));
     }
@@ -149,7 +149,7 @@ fn the_vector_grows_by_the_shipped_growth_step() {
 #[test]
 fn a_sized_layer_grows_from_its_own_length() {
     let mut layer = Layer::with_size(3);
-    let objects: Vec<LayerObject> = (0..3).map(|i| LayerObject::new(i)).collect();
+    let objects: Vec<LayerObject> = (0..3).map(LayerObject::new).collect();
     for object in &objects {
         assert!(layer.submit(object, false));
     }

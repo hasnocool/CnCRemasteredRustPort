@@ -18,6 +18,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -83,6 +107,8 @@ pub struct CncSha {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_sha_create() -> *mut CncSha {
     Box::into_raw(Box::new(CncSha {
         engine: Sha1::new(),
@@ -90,6 +116,8 @@ pub unsafe extern "C" fn cnc_sha_create() -> *mut CncSha {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_sha_destroy(handle: *mut CncSha) {
     if !handle.is_null() {
         drop(Box::from_raw(handle));
@@ -97,6 +125,8 @@ pub unsafe extern "C" fn cnc_sha_destroy(handle: *mut CncSha) {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_sha_update(handle: *mut CncSha, data: *const c_void, len: i64) {
     if let Some(sha) = handle.as_mut() {
         let bytes = std::slice::from_raw_parts(data.cast::<u8>(), len as usize);
@@ -105,6 +135,8 @@ pub unsafe extern "C" fn cnc_sha_update(handle: *mut CncSha, data: *const c_void
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_sha_digest(handle: *mut CncSha, out: *mut u8) -> i32 {
     match handle.as_mut() {
         Some(sha) => {
@@ -117,6 +149,8 @@ pub unsafe extern "C" fn cnc_sha_digest(handle: *mut CncSha, out: *mut u8) -> i3
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_sha_digest_size() -> i32 {
     DIGEST_SIZE as i32
 }

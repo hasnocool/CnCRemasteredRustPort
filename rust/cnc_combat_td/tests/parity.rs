@@ -496,5 +496,5 @@ fn the_typedefs_are_the_shipped_widths() {
     assert_eq!(std::mem::size_of::<LandType>(), 1);
     assert_eq!(std::mem::size_of::<OverlayType>(), 1);
     assert_eq!(std::mem::size_of::<RTTIType>(), 1);
-    assert_eq!(std::mem::size_of::<CellClass>() > 0, true);
+    assert!(std::mem::size_of::<CellClass>() > 0);
 }

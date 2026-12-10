@@ -1,11 +1,12 @@
 //! Parity checks for the Red Alert `InfantryClass` translation.
 //! Expectations read off shipped `INFANTRY.CPP`/`INFANTRY.H`/`DEFINES.H`; the C++
 //! differential harness drives the same sequences through shipped bodies.
+#![allow(static_mut_refs)]
 use cnc_infantry::*;
 
 fn set_type(index: i32, f: impl Fn(&mut InfantryTypeClass)) {
     unsafe {
-        let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_186);
+        let types = std::cell::LazyCell::force_mut(&mut InfantryTypes_186);
         f(&mut *TFixedIHeapClass_InfantryTypeClass_::Ptr_10(
             types, index,
         ));
@@ -91,9 +92,9 @@ fn full_name_and_mission_attack() {
 fn do_action_and_limbo() {
     let mut u = new_infantry();
     // Zeroed DoControls: every choreographed action is refused.
-    assert_eq!(unsafe { u.raw.Do_Action(DoType_DO_LIE_DOWN, false) }, false);
+    assert!(!unsafe { u.raw.Do_Action(DoType_DO_LIE_DOWN, false) });
     set_type(0, |t| t.DoControls[DoType_DO_LIE_DOWN as usize].Count = 3);
-    assert_eq!(unsafe { u.raw.Do_Action(DoType_DO_LIE_DOWN, false) }, true);
+    assert!(unsafe { u.raw.Do_Action(DoType_DO_LIE_DOWN, false) });
     assert_eq!(u.raw.Doing, DoType_DO_LIE_DOWN);
     assert_eq!(u.raw.IsProne, 1);
 
@@ -110,7 +111,7 @@ fn do_action_and_limbo() {
         .unwrap()
         .join()
         .unwrap();
-    assert_eq!(limbo_result, true);
+    assert!(limbo_result);
     assert_eq!(in_limbo, 1);
 }
 

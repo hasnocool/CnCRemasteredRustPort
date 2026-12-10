@@ -41,6 +41,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -209,51 +233,51 @@ const EV_FADE: i32 = 15;
 const EV_VORTEX: i32 = 16;
 
 unsafe fn frame_mut() -> &'static mut i32 {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Frame_2))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Frame_2))
 }
 
 unsafe fn trigger_id_mut() -> &'static mut i32 {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::LogicTriggerID_6))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::LogicTriggerID_6))
 }
 
 unsafe fn scen_mut() -> &'static mut ScenarioClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Scen_7))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Scen_7))
 }
 
 unsafe fn special_mut() -> &'static mut SpecialClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Special_8))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Special_8))
 }
 
 unsafe fn rule_mut() -> &'static mut RulesClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Rule_9))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Rule_9))
 }
 
 unsafe fn triggers_mut() -> &'static mut DynamicVectorClass_TriggerClass_ptr_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::LogicTriggers_10))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::LogicTriggers_10))
 }
 
 unsafe fn time_quake_mut() -> &'static mut bool {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::TimeQuake_11))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::TimeQuake_11))
 }
 
 unsafe fn session_mut() -> &'static mut SessionClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Session_14))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Session_14))
 }
 
 unsafe fn map_mut() -> &'static mut MapClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Map_15))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Map_15))
 }
 
 unsafe fn teams_mut() -> &'static mut TFixedIHeapClass_TeamClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Teams_16))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Teams_16))
 }
 
 unsafe fn factories_mut() -> &'static mut TFixedIHeapClass_FactoryClass_ {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::Factories_17))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Factories_17))
 }
 
 unsafe fn player_ptr_mut() -> &'static mut *mut HouseClass {
-    std::cell::LazyCell::force_mut(&mut *(&raw mut generated::PlayerPtr_13))
+    std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::PlayerPtr_13))
 }
 
 fn record_event(kind: i32, id: i32) {
@@ -269,6 +293,8 @@ pub fn record() -> *const LogicRecord {
     &raw const RECORD
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn reset_fixture() {
     RECORD = LogicRecord::default();
     *frame_mut() = 0;
@@ -317,30 +343,42 @@ pub unsafe fn reset_fixture() {
     }
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_frame(frame: i32) {
     *frame_mut() = frame;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_game(game: i32) {
     session_mut().Type = game as u32;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_flags(global: bool, bridge: bool) {
     let scen = scen_mut();
     scen.IsGlobalChanged = global as u32;
     scen.IsBridgeChanged = bridge as u32;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_shadow(grow: bool, rate_raw: u32) {
     special_mut().IsShadowGrow = grow as u32;
     rule_mut().ShroudRate = fixed { Raw: rate_raw };
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_quake(on: bool, percent_raw: u32) {
     *time_quake_mut() = on;
     rule_mut().QuakeDamagePercent = fixed { Raw: percent_raw };
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_timer(which: i32, delay: u32, started: u32) {
     let scen = scen_mut();
     let timer = if which == 0 {
@@ -352,8 +390,10 @@ pub unsafe fn set_timer(which: i32, delay: u32, started: u32) {
     timer.Started = started;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_house(house: i32, present: bool, active: bool, human: bool) {
-    if house < 0 || house >= 20 {
+    if !(0..20).contains(&house) {
         return;
     }
     HOUSE_PRESENT[house as usize] = present;
@@ -361,10 +401,14 @@ pub unsafe fn set_house(house: i32, present: bool, active: bool, human: bool) {
     HOUSES[house as usize].IsHuman = human as u32;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_player_ptr(house: i32) {
     *player_ptr_mut() = fx_as_pointer(house as HousesType);
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_player(house: i32) {
     if NODE_CURSOR >= 16 {
         return;
@@ -376,6 +420,8 @@ pub unsafe fn add_player(house: i32) {
     NODE_CURSOR += 1;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_team(id: i32) {
     let teams = teams_mut();
     if teams.ActiveCount >= 64 {
@@ -386,6 +432,8 @@ pub unsafe fn add_team(id: i32) {
     teams.ActiveCount += 1;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_factory(id: i32) {
     let factories = factories_mut();
     if factories.ActiveCount >= 64 {
@@ -397,8 +445,10 @@ pub unsafe fn add_factory(id: i32) {
     factories.ActiveCount += 1;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn add_trigger(id: i32) {
-    if id < 0 || id >= 64 {
+    if !(0..64).contains(&id) {
         return;
     }
     let triggers = triggers_mut();
@@ -408,19 +458,27 @@ pub unsafe fn add_trigger(id: i32) {
     triggers.ActiveCount += 1;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_spring_true(trigger: i32, event: i32) {
     SPRING_TRUE_TRIGGER = trigger;
     SPRING_TRUE_EVENT = event;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn set_remove_on_ai(id: i32) {
     REMOVE_ON_AI = id;
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn set_active_logic(logic: *mut LogicClass) {
     ACTIVE_LOGIC = logic;
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn add_object(
     logic: *mut LogicClass,
     id: i32,
@@ -445,10 +503,14 @@ pub unsafe fn add_object(
     (*logic).ActiveCount += 1;
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn map_flasher() -> i32 {
     map_mut().FlasherTimer
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn timer_value(which: i32) -> u32 {
     let scen = scen_mut();
     let timer = if which == 0 {
@@ -459,6 +521,8 @@ pub unsafe fn timer_value(which: i32) -> u32 {
     CDTimerClass_FrameTimerClass_::Value(timer)
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn timer_active(which: i32) -> i32 {
     let scen = scen_mut();
     let timer = if which == 0 {
@@ -469,14 +533,20 @@ pub unsafe fn timer_active(which: i32) -> i32 {
     CDTimerClass_FrameTimerClass_::Is_Active(timer) as i32
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn logic_count(logic: *const LogicClass) -> i32 {
     (*logic).ActiveCount
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn trigger_count() -> i32 {
     triggers_mut().ActiveCount
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn trigger_id(index: i32) -> i32 {
     let triggers = triggers_mut();
     if index < 0 || index >= triggers.ActiveCount {
@@ -485,6 +555,8 @@ pub unsafe fn trigger_id(index: i32) -> i32 {
     (*triggers.Items[index as usize]).FixtureId
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn object_recently(logic: *const LogicClass, index: i32) -> i32 {
     if index < 0 || index >= (*logic).ActiveCount {
         return -1;
@@ -492,6 +564,8 @@ pub unsafe fn object_recently(logic: *const LogicClass, index: i32) -> i32 {
     (*(*logic).Items[index as usize]).IsRecentlyCreated as i32
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn object_id(logic: *const LogicClass, index: i32) -> i32 {
     if index < 0 || index >= (*logic).ActiveCount {
         return -1;
@@ -555,7 +629,9 @@ pub fn fx_map_redraw(complete: bool) {
     record_event(EV_MAP_REDRAW, complete as i32);
 }
 
-pub fn fx_encroach(house: *mut HouseClass) {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn fx_encroach(house: *mut HouseClass) {
     unsafe {
         RECORD.map_encroach += 1;
     }
@@ -581,6 +657,8 @@ pub fn fx_vortex() {
     record_event(EV_VORTEX, 0);
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn fx_object_ai(object: *mut ObjectClass) {
     RECORD.object_ai += 1;
     let id = (*object).FixtureId;
@@ -601,6 +679,8 @@ pub unsafe fn fx_object_ai(object: *mut ObjectClass) {
     }
 }
 
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn fx_take_damage(damage: i32) -> i32 {
     RECORD.take_damage_calls += 1;
     RECORD.take_damage_total += damage;
@@ -631,20 +711,24 @@ pub fn fx_shake(shakes: i32) {
     record_event(EV_SHAKE, shakes);
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn fx_as_trigger(target: i32) -> *mut TriggerClass {
     if Target_Kind_4(target) as i32 != generated::RTTIType_RTTI_TRIGGER as i32 {
         return std::ptr::null_mut();
     }
     let value = target & 0x00FFFFFF;
-    if value < 0 || value >= 64 || !TRIGGER_PRESENT[value as usize] {
+    if !(0..64).contains(&value) || !TRIGGER_PRESENT[value as usize] {
         return std::ptr::null_mut();
     }
     &raw mut TRIGGERS[value as usize]
 }
 
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe fn fx_as_pointer(house: HousesType) -> *mut HouseClass {
     let index = house as i32;
-    if index < 0 || index >= 20 || !HOUSE_PRESENT[index as usize] {
+    if !(0..20).contains(&index) || !HOUSE_PRESENT[index as usize] {
         return std::ptr::null_mut();
     }
     &raw mut HOUSES[index as usize]
@@ -660,21 +744,29 @@ pub extern "C" fn cnc_logic_create() -> *mut LogicClass {
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_logic_destroy(logic: *mut LogicClass) {
     drop(Box::from_raw(logic));
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_logic_ai(logic: *mut LogicClass) {
     LogicClass::AI(logic);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_logic_detach(logic: *mut LogicClass, kind: i32, value: i32) {
     LogicClass::Detach(logic, Build_Target_3(kind as u8, value), true);
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_logic_clear_recently(logic: *mut LogicClass) {
     LogicClass::Clear_Recently_Created_Bits(logic);
 }
@@ -755,13 +847,17 @@ pub extern "C" fn cnc_logic_set_remove_on_ai(id: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_set_active_logic(logic: *mut LogicClass) {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_set_active_logic(logic: *mut LogicClass) {
     unsafe { set_active_logic(logic) }
 }
 
 #[no_mangle]
 #[allow(clippy::too_many_arguments)]
-pub extern "C" fn cnc_logic_add_object(
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_add_object(
     logic: *mut LogicClass,
     id: i32,
     active: i32,
@@ -804,7 +900,9 @@ pub extern "C" fn cnc_logic_timer_active(which: i32) -> i32 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_logic_count(logic: *const LogicClass) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_logic_count(logic: *const LogicClass) -> i32 {
     unsafe { logic_count(logic) }
 }
 
@@ -819,11 +917,15 @@ pub extern "C" fn cnc_logic_trigger_id(index: i32) -> i32 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_object_recently(logic: *const LogicClass, index: i32) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_object_recently(logic: *const LogicClass, index: i32) -> i32 {
     unsafe { object_recently(logic, index) }
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_object_id(logic: *const LogicClass, index: i32) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe extern "C" fn cnc_logic_object_id(logic: *const LogicClass, index: i32) -> i32 {
     unsafe { object_id(logic, index) }
 }

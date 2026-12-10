@@ -141,7 +141,7 @@ fn create_builds_and_places_each_kind() {
         let carry = Carryover::from_record(rtti, type_value, 643, 300, HousesType_HOUSE_USSR);
         reset();
         set_scenario(1);
-        assert_eq!(carry.create(), false, "Create always answers false");
+        assert!(!carry.create(), "Create always answers false");
         let made = created();
         assert!(made.exists, "the kind has a constructor");
         assert_eq!(made.rtti, tag);
@@ -163,7 +163,7 @@ fn create_clears_the_scenario_flag_only_for_infantry() {
         Carryover::from_record(RTTIType_RTTI_INFANTRY, 3, 1, 100, HousesType_HOUSE_SPAIN);
     reset();
     set_scenario(1);
-    assert_eq!(infantry.create(), false);
+    assert!(!infantry.create());
     let made = created();
     assert!(made.exists);
     assert_eq!(
@@ -178,7 +178,7 @@ fn create_clears_the_scenario_flag_only_for_infantry() {
         Carryover::from_record(RTTIType_RTTI_INFANTRY, 3, 1, 100, HousesType_HOUSE_SPAIN);
     reset();
     set_scenario(7);
-    assert_eq!(infantry.create(), false);
+    assert!(!infantry.create());
     assert_eq!(scenario(), 1, "the bool save truncates a nonzero value");
 
     for rtti in [
@@ -189,7 +189,7 @@ fn create_clears_the_scenario_flag_only_for_infantry() {
         let carry = Carryover::from_record(rtti, 1, 1, 100, HousesType_HOUSE_SPAIN);
         reset();
         set_scenario(1);
-        assert_eq!(carry.create(), false);
+        assert!(!carry.create());
         assert_eq!(
             created().unlimbo_scenario,
             1,
@@ -213,7 +213,7 @@ fn create_with_an_unknown_kind_places_nothing() {
         let carry = Carryover::from_record(rtti, 0, 0, 0, HousesType_HOUSE_NONE);
         reset();
         set_scenario(7);
-        assert_eq!(carry.create(), false);
+        assert!(!carry.create());
         assert!(!created().exists, "no object was constructed");
         assert_eq!(scenario(), 7, "the flag is untouched");
     }

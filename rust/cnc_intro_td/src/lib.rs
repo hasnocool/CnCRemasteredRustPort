@@ -20,6 +20,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -96,48 +120,64 @@ pub fn choose_side() {
 
 /// `Choose_Side`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_choose_side() {
     generated::Choose_Side_2();
 }
 
 /// `Whom`, read.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_whom() -> i32 {
     whom() as i32
 }
 
 /// Set `Whom`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_set_whom(house: i32) {
     set_whom(house as HousesType);
 }
 
 /// `ScenPlayer`, read.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_scen_player() -> i32 {
     scen_player() as i32
 }
 
 /// Set `ScenPlayer`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_set_scen_player(slot: i32) {
     set_scen_player(slot as ScenarioPlayerEnum);
 }
 
 /// `HOUSE_GOOD`'s value, for the harness to check both sides agree on.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_house_good() -> i32 {
     HOUSE_GOOD as i32
 }
 
 /// `SCEN_PLAYER_GDI`'s value.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_scen_player_gdi() -> i32 {
     SCEN_PLAYER_GDI as i32
 }
 
 /// `HOUSE_COUNT`'s value.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_intro_td_house_count() -> i32 {
     HOUSE_COUNT as i32
 }

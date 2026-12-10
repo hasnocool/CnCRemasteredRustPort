@@ -36,6 +36,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -52,24 +76,12 @@ pub const RTTI_TRIGGERTYPE: i32 = 27;
 /// `DEFINES.H:589`'s `TARGET_MANTISSA`.
 pub const TARGET_MANTISSA: i32 = 24;
 
-/// The model's Kind tags, in the order the unit visits the collections.
-const KIND_HOUSES: i32 = 0;
-const KIND_TEAMS: i32 = 1;
-const KIND_TEAMTYPES: i32 = 2;
-const KIND_UNITS: i32 = 3;
-const KIND_VESSELS: i32 = 4;
-const KIND_AIRCRAFT: i32 = 5;
-const KIND_BUILDINGS: i32 = 6;
-const KIND_BULLETS: i32 = 7;
-const KIND_INFANTRY: i32 = 8;
-const KIND_ANIMS: i32 = 9;
 const KIND_MAP: i32 = 10;
 const KIND_LOGIC: i32 = 11;
 const KIND_VORTEX: i32 = 12;
 const KIND_TRIGGERTYPES: i32 = 13;
 const KIND_TRIGGERS: i32 = 14;
 
-const MAX_OBJECTS: usize = 8;
 const MAX_TRIGGERS: usize = 4;
 const RECORD_CALLS: usize = 64;
 const RECORD_DELETES: usize = 8;
@@ -159,12 +171,14 @@ pub(crate) fn trigger_types() -> *mut generated::TriggerTypeCollection {
 }
 
 fn blank_collection(kind: i32, scenario: i32) -> generated::TrackerCollection {
-    let mut collection = generated::TrackerCollection::default();
-    collection.Kind = kind;
-    collection.CountValue = ((kind + scenario).rem_euclid(4)) + 1;
-    for i in 0..MAX_OBJECTS {
-        collection.Objects[i].Kind = kind;
-        collection.Objects[i].Index = i as i32;
+    let mut collection = generated::TrackerCollection {
+        Kind: kind,
+        CountValue: ((kind + scenario).rem_euclid(4)) + 1,
+        ..Default::default()
+    };
+    for (i, object) in collection.Objects.iter_mut().enumerate() {
+        object.Kind = kind;
+        object.Index = i as i32;
     }
     collection
 }
@@ -251,10 +265,12 @@ pub(crate) unsafe fn as_trigger_type(target: i64) -> *mut generated::TriggerType
 // ---------------------------------------------------------------------------
 
 impl generated::TrackerCollection {
+    #[allow(non_snake_case)]
     pub unsafe fn Count(this: *mut Self) -> i32 {
         (*this).CountValue
     }
 
+    #[allow(non_snake_case)]
     pub unsafe fn Ptr(this: *mut Self, index: i32) -> *mut generated::TrackerObject {
         if index < 0 || index >= (*this).CountValue {
             return core::ptr::null_mut();
@@ -264,18 +280,21 @@ impl generated::TrackerCollection {
 }
 
 impl generated::TrackerObject {
+    #[allow(non_snake_case)]
     pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
         record_call((*this).Kind, (*this).Index, target, all as i32);
     }
 }
 
 impl generated::TrackerMapClass {
+    #[allow(non_snake_case)]
     pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
         record_call((*this).Kind, -1, target, all as i32);
     }
 }
 
 impl generated::TrackerVortexClass {
+    #[allow(non_snake_case)]
     pub unsafe fn Detach(this: *mut Self, target: i64) {
         // The shipped one-argument call; `-1` in `All` keeps its arity visible
         // in the record, exactly as the C++ recorder spells it.
@@ -284,10 +303,12 @@ impl generated::TrackerVortexClass {
 }
 
 impl generated::TriggerCollection {
+    #[allow(non_snake_case)]
     pub unsafe fn Count(this: *mut Self) -> i32 {
         (*this).CountValue
     }
 
+    #[allow(non_snake_case)]
     pub unsafe fn Ptr(this: *mut Self, index: i32) -> *mut generated::TriggerClass {
         if index < 0 || index >= (*this).CountValue {
             return core::ptr::null_mut();
@@ -297,10 +318,12 @@ impl generated::TriggerCollection {
 }
 
 impl generated::TriggerTypeCollection {
+    #[allow(non_snake_case)]
     pub unsafe fn Count(this: *mut Self) -> i32 {
         (*this).CountValue
     }
 
+    #[allow(non_snake_case)]
     pub unsafe fn Ptr(this: *mut Self, index: i32) -> *mut generated::TriggerTypeClass {
         if index < 0 || index >= (*this).CountValue {
             return core::ptr::null_mut();
@@ -310,20 +333,24 @@ impl generated::TriggerTypeCollection {
 }
 
 impl generated::TriggerClass {
+    #[allow(non_snake_case)]
     pub unsafe fn As_Target(this: *const Self) -> i64 {
         generated::Build_Target_0(RTTI_TRIGGER, (*this).ID)
     }
 
+    #[allow(non_snake_case)]
     pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
         record_call(KIND_TRIGGERS, (*this).ID, target, all as i32);
     }
 }
 
 impl generated::TriggerTypeClass {
+    #[allow(non_snake_case)]
     pub unsafe fn As_Target(this: *const Self) -> i64 {
         generated::Build_Target_0(RTTI_TRIGGERTYPE, (*this).ID)
     }
 
+    #[allow(non_snake_case)]
     pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
         record_call(KIND_TRIGGERTYPES, (*this).ID, target, all as i32);
     }
@@ -336,6 +363,8 @@ pub fn build_target(kind: i32, value: i32) -> i64 {
 }
 
 /// Write the same scenario the C++ model's `Tracker_Setup` writes.
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn setup(scenario: i32) {
     reset_record();
 
@@ -390,6 +419,8 @@ unsafe fn ensure_world() {
 }
 
 /// The unit's one entry point.
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe fn detach_this_from_all(target: i64, all: bool) {
     ensure_world();
     generated::Detach_This_From_All_16(target, all);

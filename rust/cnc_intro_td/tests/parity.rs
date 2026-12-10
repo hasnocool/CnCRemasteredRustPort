@@ -126,7 +126,7 @@ fn both_globals_round_trip_every_value() {
     fresh();
     for house in [HOUSE_NONE, HOUSE_GOOD, cnc_intro_td::HOUSE_BAD] {
         set_whom(house);
-        assert_eq!(whom(), house, "house {:?} round-trips", house as i8);
+        assert_eq!(whom(), house, "house {:?} round-trips", { house });
     }
     for slot in [
         SCEN_PLAYER_NONE,
@@ -134,7 +134,7 @@ fn both_globals_round_trip_every_value() {
         cnc_intro_td::SCEN_PLAYER_NOD,
     ] {
         set_scen_player(slot);
-        assert_eq!(scen_player(), slot, "slot {:?} round-trips", slot as i8);
+        assert_eq!(scen_player(), slot, "slot {:?} round-trips", { slot });
     }
     // And the module's assignments land in the same places those reads use.
     fresh();
@@ -160,6 +160,7 @@ fn the_globals_are_the_whole_api_surface() {
 /// Tiberian Dawn's enumerators are renumbered. That is the whole point of
 /// `patch_intro_td_output.py` refusing any other value.
 #[test]
+#[allow(clippy::assertions_on_constants)]
 fn the_two_crates_constants_are_not_interchangeable() {
     // Red Alert's `cnc_intro` spells HOUSE_GOOD 8; Tiberian Dawn's spells it 0.
     // In *this* enum, 8 is past `HOUSE_COUNT`, so 8 is not a house at all.

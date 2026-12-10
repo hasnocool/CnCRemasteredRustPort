@@ -341,12 +341,9 @@ fn read_ini_reads_the_present_section_and_falls_back_to_rate() {
     // `MISSION.CPP:557-583`: absent section answers false.
     ini_reset();
     let mut absent: cnc_mission::CCINIClass = unsafe { std::mem::zeroed() };
-    assert_eq!(
-        unsafe {
-            cnc_mission::MissionControlClass::Read_INI(&raw mut *control(0), &raw mut absent)
-        },
-        false
-    );
+    assert!(!unsafe {
+        cnc_mission::MissionControlClass::Read_INI(&raw mut *control(0), &raw mut absent)
+    });
 
     // Present section: the six booleans and the two fixed readers.
     ini_reset();

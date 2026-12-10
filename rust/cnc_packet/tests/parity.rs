@@ -23,7 +23,7 @@ fn record(id: [u8; 4], data_type: u16, data: &[u8]) -> Vec<u8> {
     out.extend_from_slice(data);
     // The pad that brings the running total to a four-byte boundary.
     let pad = (4 - (data.len() & 3)) & 3;
-    out.extend(std::iter::repeat(0u8).take(pad));
+    out.extend(std::iter::repeat_n(0u8, pad));
     out
 }
 

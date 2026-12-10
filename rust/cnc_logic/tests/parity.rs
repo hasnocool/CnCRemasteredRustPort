@@ -100,7 +100,7 @@ fn trigger_scan_orders_the_shipped_events() {
 fn mission_timer_speaks_the_shipped_reminders() {
     let _guard = LOCK.lock().unwrap();
     let cases = [
-        (1 * TICKS_PER_MINUTE, VoxType_VOX_TIME_1),
+        (TICKS_PER_MINUTE, VoxType_VOX_TIME_1),
         (2 * TICKS_PER_MINUTE, VoxType_VOX_TIME_2),
         (3 * TICKS_PER_MINUTE, VoxType_VOX_TIME_3),
         (4 * TICKS_PER_MINUTE, VoxType_VOX_TIME_4),
@@ -236,17 +236,14 @@ fn object_removal_corrects_the_index() {
         add_object(&mut logic, 12, true, false, false, 10, 10);
         set_remove_on_ai(11);
         run(&mut logic);
-        assert_eq!(logic_count(&mut logic), 2);
-        assert_eq!(object_id(&mut logic, 0), 10);
-        assert_eq!(object_id(&mut logic, 1), 12);
+        assert_eq!(logic_count(&logic), 2);
+        assert_eq!(object_id(&logic, 0), 10);
+        assert_eq!(object_id(&logic, 1), 12);
         let object_events: Vec<i32> = events()
             .into_iter()
             .filter(|event| *event / 100000 == 1)
             .collect();
-        assert_eq!(
-            object_events,
-            vec![1 * 100000 + 10, 1 * 100000 + 11, 1 * 100000 + 12]
-        );
+        assert_eq!(object_events, vec![100000 + 10, 100000 + 11, 100000 + 12]);
     }
 }
 

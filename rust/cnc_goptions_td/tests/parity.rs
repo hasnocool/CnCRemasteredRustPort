@@ -1,3 +1,4 @@
+#![allow(static_mut_refs)]
 // Parity tests for `TIBERIANDAWN/GOPTIONS.CPP`, with every expected number
 // read off the shipped sources (the exact lines are named in `src/lib.rs`),
 // not from a run of this translation:
@@ -49,19 +50,17 @@ static mut ACTION_BUF: [u8; 16] = *b"ACTION.VQA\0\0\0\0\0\0";
 static mut VERSION_BUF: [u8; 16] = *b"TD-1.0\0\0\0\0\0\0\0\0\0\0";
 
 fn reset() {
-    unsafe {
-        cnc_goptions_td_init_globals();
-        cnc_goptions_td_record_reset();
-        cnc_goptions_td_set_flags(0, 0);
-        cnc_goptions_td_set_load_result(0);
-        cnc_goptions_td_set_restate(0);
-        cnc_goptions_td_set_surrender(0);
-        cnc_goptions_td_set_message_box(0);
-        cnc_goptions_td_set_confirmation(0);
-        cnc_goptions_td_set_file_available(0);
-        cnc_goptions_td_set_version_number(7);
-        cnc_goptions_td_set_main_loop(0);
-    }
+    cnc_goptions_td_init_globals();
+    cnc_goptions_td_record_reset();
+    cnc_goptions_td_set_flags(0, 0);
+    cnc_goptions_td_set_load_result(0);
+    cnc_goptions_td_set_restate(0);
+    cnc_goptions_td_set_surrender(0);
+    cnc_goptions_td_set_message_box(0);
+    cnc_goptions_td_set_confirmation(0);
+    cnc_goptions_td_set_file_available(0);
+    cnc_goptions_td_set_version_number(7);
+    cnc_goptions_td_set_main_loop(0);
 }
 
 fn setup(game_type: i32, seen_w: i32, seen_h: i32) {
@@ -81,7 +80,7 @@ fn setup(game_type: i32, seen_w: i32, seen_h: i32) {
 fn run(game_type: i32, inputs: &[i32]) -> CNC_GOptions_Record {
     setup(game_type, 320, 200);
     for key in inputs {
-        unsafe { cnc_goptions_td_push_input(*key) };
+        cnc_goptions_td_push_input(*key);
     }
     unsafe {
         let obj = cnc_goptions_td_create();
@@ -191,7 +190,7 @@ fn draw_caption_selects_filigree_frames() {
     ] {
         reset();
         setup(GAME_NORMAL, 320, 200);
-        unsafe { cnc_goptions_td_draw_caption(text, 48, 50, 224) };
+        cnc_goptions_td_draw_caption(text, 48, 50, 224);
         let rec = unsafe { *cnc_goptions_td_record() };
         assert_eq!(rec.Shapes[0].frame, frame, "text {text}");
         assert_eq!(rec.Shapes[1].frame, frame + 1, "text {text}");
@@ -252,7 +251,7 @@ fn normal_resume_cycles_without_save_settings() {
 fn internet_quit_goes_through_confirmation() {
     let _serial = serial();
     reset();
-    unsafe { cnc_goptions_td_set_confirmation(1) };
+    cnc_goptions_td_set_confirmation(1);
     let rec = run(GAME_INTERNET, &[BUTTON_QUIT | KN_BUTTON]);
     assert_eq!(rec.ButtonCreations, 4);
     let ids: Vec<i32> = rec.Buttons[..4].iter().map(|b| b.id).collect();
@@ -272,7 +271,7 @@ fn internet_quit_goes_through_confirmation() {
 fn internet_delete_surrenders_with_destruct_event() {
     let _serial = serial();
     reset();
-    unsafe { cnc_goptions_td_set_surrender(1) };
+    cnc_goptions_td_set_surrender(1);
     let rec = run(GAME_INTERNET, &[BUTTON_DELETE | KN_BUTTON]);
     assert_eq!(rec.SurrenderCalls, 1);
     assert_eq!(rec.OutListAddCalls, 1);
@@ -325,7 +324,7 @@ fn load_save_delete_modes_reach_the_load_dialog() {
 fn quit_message_box_two_continues_one_restarts_zero_exits() {
     let _serial = serial();
     reset();
-    unsafe { cnc_goptions_td_set_message_box(2) };
+    cnc_goptions_td_set_message_box(2);
     let rec = run(
         GAME_NORMAL,
         &[BUTTON_QUIT | KN_BUTTON, BUTTON_RESUME | KN_BUTTON],
@@ -339,10 +338,10 @@ fn quit_message_box_two_continues_one_restarts_zero_exits() {
     assert_eq!(rec.DrawAllCalls, 2);
 
     reset();
-    unsafe { cnc_goptions_td_set_message_box(1) };
+    cnc_goptions_td_set_message_box(1);
     let rec = run(GAME_NORMAL, &[BUTTON_QUIT | KN_BUTTON]);
     assert_eq!(rec.QueueExitCalls, 0);
-    assert_eq!(unsafe { cnc_goptions_td_restarts_get() }, 1);
+    assert_eq!(cnc_goptions_td_restarts_get(), 1);
 
     reset();
     let rec = run(GAME_NORMAL, &[BUTTON_QUIT | KN_BUTTON]);
@@ -353,7 +352,7 @@ fn quit_message_box_two_continues_one_restarts_zero_exits() {
 fn restate_plays_brief_when_available_else_action() {
     let _serial = serial();
     reset();
-    unsafe { cnc_goptions_td_set_file_available(1) };
+    cnc_goptions_td_set_file_available(1);
     let rec = run(GAME_NORMAL, &[BUTTON_RESTATE | KN_BUTTON]);
     assert_eq!(rec.RestateCalls, 1);
     assert_eq!(rec.RestateScenIsSet, 1);
@@ -373,9 +372,9 @@ fn restate_plays_brief_when_available_else_action() {
     assert_eq!(rec.ThemeSongLast, -2);
     assert_eq!(rec.MapRedrawCalls, 3);
     assert_eq!(rec.MapRenderCalls, 2);
-    assert_eq!(unsafe { cnc_goptions_td_breakout_get() }, 1);
+    assert_eq!(cnc_goptions_td_breakout_get(), 1);
     // The fade ends with the whole palette zeroed.
-    let pal = unsafe { cnc_goptions_td_black_palette() };
+    let pal = cnc_goptions_td_black_palette();
     assert!(unsafe { std::slice::from_raw_parts(pal, 768) }
         .iter()
         .all(|b| *b == 0));
@@ -390,10 +389,10 @@ fn restate_plays_brief_when_available_else_action() {
 fn restate_true_skips_the_movie_work() {
     let _serial = serial();
     reset();
-    unsafe {
-        cnc_goptions_td_set_restate(1);
-        cnc_goptions_td_set_file_available(1);
-    }
+
+    cnc_goptions_td_set_restate(1);
+    cnc_goptions_td_set_file_available(1);
+
     let rec = run(
         GAME_NORMAL,
         &[BUTTON_RESTATE | KN_BUTTON, BUTTON_RESUME | KN_BUTTON],

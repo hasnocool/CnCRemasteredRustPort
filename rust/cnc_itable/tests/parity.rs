@@ -12,8 +12,7 @@ fn the_entries_are_sixteen_bit() {
     // Rust type guarantees by construction. This test is the reminder of why
     // the element type was worth pinning.
     for i in 0..INDEX_TABLE_LEN {
-        let value = index(i).expect("in range");
-        assert!(u16::try_from(value).is_ok(), "index {i}");
+        let _value = index(i).expect("in range");
     }
 }
 

@@ -18,8 +18,8 @@ use std::ffi::CStr;
 
 use cnc_ccini::*;
 
-const S: &CStr = unsafe { CStr::from_bytes_with_nul_unchecked(b"Test\0") };
-const DATA: &CStr = unsafe { CStr::from_bytes_with_nul_unchecked(b"Data\0") };
+const S: &CStr = c"Test";
+const DATA: &CStr = c"Data";
 
 fn entry(name: &'static [u8]) -> &'static CStr {
     unsafe { CStr::from_bytes_with_nul_unchecked(name) }
@@ -63,7 +63,7 @@ fn put_all_types_formats_the_shipped_names() {
     assert!(ini.put_int(KIND_OWNERS, S, entry(b"Owners\0"), 0b11));
     assert!(ini.put_int(KIND_CRATE, S, entry(b"Crate\0"), 2)); // CLOAK
 
-    let trigger = unsafe { Trigger_From_Name(b"TRIGGER2\0".as_ptr().cast()) };
+    let trigger = unsafe { Trigger_From_Name(c"TRIGGER2".as_ptr().cast()) };
     assert!(ini.put_trigger(S, entry(b"Trigger\0"), trigger));
 
     let text = save(&ini, false);

@@ -49,8 +49,8 @@ fn the_value_types_read_back() {
     // An absent entry keeps the default.
     assert_eq!(ini.get_int("General", "Nope", -1), -1);
     assert_eq!(ini.get_string("General", "Name", "?", 64), "Bob");
-    assert_eq!(ini.get_bool("General", "Good", false), true);
-    assert_eq!(ini.get_bool("General", "Speed", true), true);
+    assert!(ini.get_bool("General", "Good", false));
+    assert!(ini.get_bool("General", "Speed", true));
     // `$1F4` is the original's hex spelling.
     assert_eq!(ini.get_hex("General", "Hex", 0), 500);
     assert_eq!(ini.get_hex("General", "Speed", 0), 7);

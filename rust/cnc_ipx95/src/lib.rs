@@ -24,6 +24,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -48,12 +72,22 @@ pub fn ipx_shut_down95() {
 }
 
 /// `IPX_Send_Packet95`.
-pub fn ipx_send_packet95(_a: *mut u8, _b: *mut u8, _c: i32, _d: *mut u8, _e: *mut u8) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn ipx_send_packet95(
+    _a: *mut u8,
+    _b: *mut u8,
+    _c: i32,
+    _d: *mut u8,
+    _e: *mut u8,
+) -> i32 {
     unsafe { generated::IPX_Send_Packet95_3(_a, _b, _c, _d, _e) }
 }
 
 /// `IPX_Broadcast_Packet95`.
-pub fn ipx_broadcast_packet95(_a: *mut u8, _b: i32) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn ipx_broadcast_packet95(_a: *mut u8, _b: i32) -> i32 {
     unsafe { generated::IPX_Broadcast_Packet95_4(_a, _b) }
 }
 
@@ -78,7 +112,9 @@ pub fn ipx_get_connection_number95() -> i32 {
 }
 
 /// `IPX_Get_Local_Target95`.
-pub fn ipx_get_local_target95(_a: *mut u8, _b: *mut u8, _c: u16, _d: *mut u8) -> i32 {
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
+pub unsafe fn ipx_get_local_target95(_a: *mut u8, _b: *mut u8, _c: u16, _d: *mut u8) -> i32 {
     unsafe { generated::IPX_Get_Local_Target95_9(_a, _b, _c, _d) }
 }
 
@@ -127,26 +163,33 @@ pub fn ipx_get_local_target(
 /// The ten `extern "C"` API stubs, with the C linkage the shipped `ipx95.h`
 /// declares them with. The harness calls these directly, and the five
 /// `IPX_*` wrappers through their own C ABI below.
-
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_initialise() -> i32 {
-    i32::from(generated::IPX_Initialise_0())
+    generated::IPX_Initialise_0()
 }
 
 /// `IPX_Get_Outstanding_Buffer95`: the shipped spelling takes a caller buffer and
 /// answers `0` without touching it.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ipx95_get_outstanding_buffer95(buffer: *mut u8) -> i32 {
     generated::IPX_Get_Outstanding_Buffer95_1(buffer)
 }
 
 /// `IPX_Shut_Down95`: nothing to shut down.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_shut_down95() {
     generated::IPX_Shut_Down95_2()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ipx95_send_packet95(
     a: *mut u8,
     b: *mut u8,
@@ -158,31 +201,43 @@ pub unsafe extern "C" fn cnc_ipx95_send_packet95(
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ipx95_broadcast_packet95(a: *mut u8, b: i32) -> i32 {
     generated::IPX_Broadcast_Packet95_4(a, b)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_start_listening95() -> i32 {
     generated::IPX_Start_Listening95_5()
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_open_socket95(socket: i32) -> i32 {
     generated::IPX_Open_Socket95_6(socket)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_close_socket95(socket: i32) {
     generated::IPX_Close_Socket95_7(socket)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_get_connection_number95() -> i32 {
     generated::IPX_Get_Connection_Number95_8()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ipx95_get_local_target95(
     a: *mut u8,
     b: *mut u8,
@@ -193,28 +248,37 @@ pub unsafe extern "C" fn cnc_ipx95_get_local_target95(
 }
 
 /// The five `IPX_*` wrappers.
-
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_open_socket(socket: u16) -> i32 {
     generated::IPX_Open_Socket_10(socket)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_close_socket(socket: u16) -> i32 {
     generated::IPX_Close_Socket_11(socket)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_ipx95_get_connection_number() -> i32 {
     generated::IPX_Get_Connection_Number_12()
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ipx95_broadcast_packet(buf: *mut u8, buflen: i32) -> i32 {
     generated::IPX_Broadcast_Packet_13(buf, buflen)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ipx95_get_local_target(
     dest_network: *mut u8,
     dest_node: *mut u8,

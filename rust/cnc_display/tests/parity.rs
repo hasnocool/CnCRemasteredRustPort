@@ -278,8 +278,8 @@ fn ini_roundtrip() {
         assert_eq!(
             CCINIClass::Get_Int(
                 out_ptr,
-                b"Map\0".as_ptr() as *const c_char,
-                b"Width\0".as_ptr() as *const c_char,
+                c"Map".as_ptr() as *const c_char,
+                c"Width".as_ptr() as *const c_char,
                 -1
             ),
             50
@@ -287,8 +287,8 @@ fn ini_roundtrip() {
         assert_eq!(
             CCINIClass::Get_Int(
                 out_ptr,
-                b"Waypoints\0".as_ptr() as *const c_char,
-                b"98\0".as_ptr() as *const c_char,
+                c"Waypoints".as_ptr() as *const c_char,
+                c"98".as_ptr() as *const c_char,
                 -1
             ),
             1234
@@ -305,7 +305,7 @@ fn calculated_cell_north() {
     // Shipped Calculated_Cell probes one cell past the map edge
     // (incell = trycell + modifier); pad the array so that probe
     // stays inside the allocation in this test.
-    unsafe { cnc_display_array_resize(ptr, 16384 + 512) };
+    cnc_display_array_resize(ptr, 16384 + 512);
     unsafe {
         Stub_Set_Random_Values_154(rv.as_ptr(), 1);
         let cell = DisplayClass::Calculated_Cell(

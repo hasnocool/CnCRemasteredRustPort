@@ -128,13 +128,13 @@ fn the_table_is_the_216_shipped_entries() {
 #[test]
 fn from_name_is_the_shipped_case_insensitive_lookup() {
     let _serial = serial();
-    assert_eq!(from_name(c"CLEAR1".as_ptr()), 0);
-    assert_eq!(from_name(c"clear1".as_ptr()), 0);
-    assert_eq!(from_name(c"Water".as_ptr()), 255);
-    assert_eq!(from_name(c"D01".as_ptr()), 93);
-    assert_eq!(from_name(c"SH63".as_ptr()), 215);
-    assert_eq!(from_name(c"nope".as_ptr()), 255);
-    assert_eq!(from_name(std::ptr::null()), 255);
+    assert_eq!(unsafe { from_name(c"CLEAR1".as_ptr()) }, 0);
+    assert_eq!(unsafe { from_name(c"clear1".as_ptr()) }, 0);
+    assert_eq!(unsafe { from_name(c"Water".as_ptr()) }, 255);
+    assert_eq!(unsafe { from_name(c"D01".as_ptr()) }, 93);
+    assert_eq!(unsafe { from_name(c"SH63".as_ptr()) }, 215);
+    assert_eq!(unsafe { from_name(c"nope".as_ptr()) }, 255);
+    assert_eq!(unsafe { from_name(std::ptr::null()) }, 255);
 }
 
 #[test]

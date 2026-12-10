@@ -3,21 +3,19 @@
 
 use cnc_reinf::{
     aircraft_type_ptr, create_air, create_group, create_special, do_reinforcements,
-    get_is_initiated, get_is_loaner, get_passenger, get_scenario_init, house_ptr, need_to_take,
-    new_object, obj_next_id, object_ptr, pop_group_out_of_object, queue_create, record_ptr,
-    record_reset, register_aircraft, set_aircraft_type, set_cell_building, set_cell_unit,
-    set_exit_object_return, set_get_quantity_return, set_house, set_is_tanya_dead,
-    set_map_calc_cell_return, set_map_in_radar_return, set_next, set_object_aircraft_class,
-    set_object_house, set_object_type_ptr, set_object_unit_class, set_passenger, set_strength,
-    set_team_add_return, set_type, set_unlimbo_return, set_waypoint, teamtype_new, type_ptr,
+    get_is_initiated, get_is_loaner, get_scenario_init, house_ptr, need_to_take, new_object,
+    obj_next_id, object_ptr, pop_group_out_of_object, queue_create, record_ptr, record_reset,
+    register_aircraft, set_aircraft_type, set_cell_building, set_cell_unit, set_exit_object_return,
+    set_get_quantity_return, set_house, set_is_tanya_dead, set_map_calc_cell_return, set_next,
+    set_object_aircraft_class, set_object_house, set_object_type_ptr, set_object_unit_class,
+    set_strength, set_type, set_unlimbo_return, set_waypoint, teamtype_new, type_ptr,
     who_can_pop_out_of, AircraftType_AIRCRAFT_MIG, AircraftType_AIRCRAFT_TRANSPORT,
-    AircraftType_AIRCRAFT_YAK, DirType_DIR_N, HousesType_HOUSE_BAD, HousesType_HOUSE_GOOD,
-    InfantryType_INFANTRY_NONE, InfantryType_INFANTRY_TANYA, MissionType_MISSION_ATTACK,
-    MissionType_MISSION_UNLOAD, RTTIType_RTTI_AIRCRAFT, RTTIType_RTTI_BUILDING,
-    RTTIType_RTTI_INFANTRY, RTTIType_RTTI_UNIT, SourceType_SOURCE_EAST, SourceType_SOURCE_NONE,
-    SourceType_SOURCE_NORTH, SpeedType_SPEED_WINGED, StructType_STRUCT_AIRSTRIP,
-    TeamMissionType_TMISSION_ATT_WAYPT, TeamMissionType_TMISSION_NONE,
-    TeamMissionType_TMISSION_UNLOAD,
+    AircraftType_AIRCRAFT_YAK, DirType_DIR_N, HousesType_HOUSE_GOOD, InfantryType_INFANTRY_NONE,
+    InfantryType_INFANTRY_TANYA, MissionType_MISSION_ATTACK, MissionType_MISSION_UNLOAD,
+    RTTIType_RTTI_AIRCRAFT, RTTIType_RTTI_BUILDING, RTTIType_RTTI_INFANTRY, RTTIType_RTTI_UNIT,
+    SourceType_SOURCE_EAST, SourceType_SOURCE_NONE, SourceType_SOURCE_NORTH,
+    SpeedType_SPEED_WINGED, StructType_STRUCT_AIRSTRIP, TeamMissionType_TMISSION_ATT_WAYPT,
+    TeamMissionType_TMISSION_NONE, TeamMissionType_TMISSION_UNLOAD,
 };
 
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());

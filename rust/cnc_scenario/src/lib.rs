@@ -48,6 +48,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -77,7 +101,6 @@ mod generated {
 }
 
 pub use generated::*;
-use generated::*;
 use std::ffi::{c_char, c_void};
 
 static INIT_ONCE: std::sync::Once = std::sync::Once::new();
@@ -113,7 +136,7 @@ pub fn destroy_scenario(s: *mut ScenarioClass) {
 /// Construct a heap recorder `ObjectClass` for `Scan_Place_Object`.
 pub fn create_object() -> *mut ObjectClass {
     init();
-    let mut boxed: Box<ObjectClass> = unsafe { Box::new(std::mem::zeroed()) };
+    let boxed: Box<ObjectClass> = unsafe { Box::new(std::mem::zeroed()) };
     Box::into_raw(boxed)
 }
 

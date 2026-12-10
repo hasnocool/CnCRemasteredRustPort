@@ -28,6 +28,30 @@
 //! `GameTimerInUse` for its heartbeat, and `CONQUER.CPP` clears `PacketLater`
 //! when it gives up on a pending packet.
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     include!("generated.rs");
 }
@@ -121,90 +145,120 @@ pub fn register_game_end_time() {
 
 /// `Register_Game_Start_Time`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_register_game_start_time() {
     generated::Register_Game_Start_Time_13()
 }
 
 /// `Register_Game_End_Time`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_register_game_end_time() {
     generated::Register_Game_End_Time_14()
 }
 
 /// `Send_Statistics_Packet`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_send_statistics_packet() {
     generated::Send_Statistics_Packet_12()
 }
 
 /// `GameTimerInUse`, read.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_game_timer_in_use() -> i32 {
     game_timer_in_use() as i32
 }
 
 /// Set `GameTimerInUse`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_set_game_timer_in_use(value: i32) {
     set_game_timer_in_use(value != 0)
 }
 
 /// `GameEndTime`, read.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_game_end_time() -> i32 {
     game_end_time()
 }
 
 /// Set `GameEndTime`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_set_game_end_time(value: i32) {
     set_game_end_time(value)
 }
 
 /// `PacketLater`, read.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_stats_packet_later() -> *mut c_void {
     packet_later()
 }
 
 /// Set `PacketLater`.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_stats_set_packet_later(packet: *mut c_void) {
     set_packet_later(packet)
 }
 
 /// `GameTimer.Time()`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_game_timer_time() -> i32 {
     game_timer_time()
 }
 
 /// `GameTimer.Set(value, start)`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_game_timer_set(value: i32, start: i32) -> i32 {
     game_timer_set(value, start != 0)
 }
 
 /// Set the harness's system-timer counter.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_set_system_ticks(value: i32) {
     set_system_ticks(value)
 }
 
 /// Set the harness's user-timer counter.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_set_user_ticks(value: i32) {
     set_user_ticks(value)
 }
 
 /// `TimerSystemOn`, read.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_timer_system_on() -> i32 {
     timer_system_on() as i32
 }
 
 /// Set `TimerSystemOn`.
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_stats_set_timer_system_on(value: i32) {
     set_timer_system_on(value != 0)
 }

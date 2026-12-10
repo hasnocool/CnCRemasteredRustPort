@@ -156,8 +156,6 @@ const ONE_TIME: [(i64, i64, i64); 14] = [
     (2970952685, 3890051549, 8),
 ];
 
-const SHAPES: [i64; 4] = [1737906903, 3486221329, 3839504755, 3970604773];
-
 // `UDATA.CPP:1231-1268`: `(width, height, Max_Pips)`.
 const DIMS: [(i32, i32, i32); 14] = [
     (6, 6, 0),
@@ -295,10 +293,13 @@ fn the_constructor_is_the_shipped_initialiser() {
 fn from_name_is_case_insensitive_and_returns_none_for_a_miss() {
     let _serial = serial();
     ensure_heap();
-    assert_eq!(from_name(c"v2rl".as_ptr()), UnitType_UNIT_V2_LAUNCHER);
-    assert_eq!(from_name(c"TRUK".as_ptr()), UnitType_UNIT_TRUCK);
-    assert_eq!(from_name(c"nope".as_ptr()), UnitType_UNIT_NONE);
-    assert_eq!(from_name(std::ptr::null()), UnitType_UNIT_NONE);
+    assert_eq!(
+        unsafe { from_name(c"v2rl".as_ptr()) },
+        UnitType_UNIT_V2_LAUNCHER
+    );
+    assert_eq!(unsafe { from_name(c"TRUK".as_ptr()) }, UnitType_UNIT_TRUCK);
+    assert_eq!(unsafe { from_name(c"nope".as_ptr()) }, UnitType_UNIT_NONE);
+    assert_eq!(unsafe { from_name(std::ptr::null()) }, UnitType_UNIT_NONE);
 }
 
 #[test]
@@ -306,11 +307,11 @@ fn one_time_loads_every_token_and_sets_max_size() {
     let _serial = serial();
     ensure_heap();
     one_time();
-    for index in 0..14 {
+    for (index, want) in ONE_TIME.iter().enumerate() {
         let unit = entry(index as i8);
-        assert_eq!(field(unit, 43), ONE_TIME[index].0, "cameo {index}");
-        assert_eq!(field(unit, 13), ONE_TIME[index].1, "image {index}");
-        assert_eq!(field(unit, 70), ONE_TIME[index].2, "maxsize {index}");
+        assert_eq!(field(unit, 43), want.0, "cameo {index}");
+        assert_eq!(field(unit, 13), want.1, "image {index}");
+        assert_eq!(field(unit, 70), want.2, "maxsize {index}");
     }
     // The four special shape pointers are the `One_Time` tokens.
     assert_eq!(field(entry(0), 70), 8);
@@ -321,12 +322,11 @@ fn dimensions_and_max_pips_are_the_shipped_values() {
     let _serial = serial();
     ensure_heap();
     one_time();
-    for index in 0..14 {
+    for (index, &(want_width, want_height, want_pips)) in DIMS.iter().enumerate() {
         let unit = entry(index as i8);
         let mut width = 0;
         let mut height = 0;
         unsafe { dimensions(unit, &mut width, &mut height) };
-        let (want_width, want_height, want_pips) = DIMS[index];
         assert_eq!(width, want_width, "width {index}");
         assert_eq!(height, want_height, "height {index}");
         assert_eq!(unsafe { max_pips(unit) }, want_pips, "pips {index}");
@@ -361,7 +361,7 @@ fn create_one_of_reads_the_house_class() {
     let house = house_new(2);
     let object = unsafe { create_one_of(entry(UnitType_UNIT_LTANK), house.cast()) };
     assert!(!object.is_null());
-    assert_eq!(unsafe { create_record(0) }, (3, 2));
+    assert_eq!(create_record(0), (3, 2));
     unsafe { house_destroy(house) };
 }
 
@@ -372,9 +372,9 @@ fn create_and_place_uses_the_shipped_cell_and_direction() {
     reset_create();
     let placed = unsafe { create_and_place(entry(UnitType_UNIT_APC), 0x0081, 1) };
     assert!(placed);
-    assert_eq!(unsafe { create_record(0) }, (4, 1));
-    assert_eq!(unsafe { unlimbo_calls() }, 1);
-    assert_eq!(unsafe { unlimbo_record(0) }, (4, 25166208, 127));
+    assert_eq!(create_record(0), (4, 1));
+    assert_eq!(unlimbo_calls(), 1);
+    assert_eq!(unlimbo_record(0), (4, 25166208, 127));
 }
 
 #[test]

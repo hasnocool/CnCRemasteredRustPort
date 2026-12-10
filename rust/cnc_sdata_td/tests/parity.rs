@@ -133,12 +133,30 @@ fn the_table_is_the_fifteen_shipped_entries() {
 #[test]
 fn from_name_is_case_insensitive_and_returns_none_for_a_miss() {
     init();
-    assert_eq!(from_name(c"cr1".as_ptr()), SmudgeType_SMUDGE_CRATER1);
-    assert_eq!(from_name(c"BIB3".as_ptr()), SmudgeType_SMUDGE_BIB3);
-    assert_eq!(from_name(c"sc6".as_ptr()), SmudgeType_SMUDGE_SCORCH6);
-    assert_eq!(from_name(c"ScOrCh6".as_ptr()), SmudgeType_SMUDGE_NONE);
-    assert_eq!(from_name(c"nope".as_ptr()), SmudgeType_SMUDGE_NONE);
-    assert_eq!(from_name(std::ptr::null()), SmudgeType_SMUDGE_NONE);
+    assert_eq!(
+        unsafe { from_name(c"cr1".as_ptr()) },
+        SmudgeType_SMUDGE_CRATER1
+    );
+    assert_eq!(
+        unsafe { from_name(c"BIB3".as_ptr()) },
+        SmudgeType_SMUDGE_BIB3
+    );
+    assert_eq!(
+        unsafe { from_name(c"sc6".as_ptr()) },
+        SmudgeType_SMUDGE_SCORCH6
+    );
+    assert_eq!(
+        unsafe { from_name(c"ScOrCh6".as_ptr()) },
+        SmudgeType_SMUDGE_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(c"nope".as_ptr()) },
+        SmudgeType_SMUDGE_NONE
+    );
+    assert_eq!(
+        unsafe { from_name(std::ptr::null()) },
+        SmudgeType_SMUDGE_NONE
+    );
 }
 
 #[test]

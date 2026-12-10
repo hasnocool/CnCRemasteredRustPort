@@ -29,6 +29,30 @@ use std::ffi::{c_char, c_void};
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     // `INIClass()` is the default constructor, and the class has no explicit
     // one in the shipped source, so cpp2rust emits no `construct` for it. Its
@@ -129,7 +153,7 @@ impl Ini {
     /// `Save`: write the database to a pipe. Returns the number of bytes written.
     pub fn save<P: AsPipe>(&mut self, dest: &mut P) -> i32 {
         let pipe = dest.pipe_ptr();
-        unsafe { generated::INIClass::Save(&mut *self.raw, pipe) }
+        unsafe { generated::INIClass::Save(&*self.raw, pipe) }
     }
 
     /// `Is_Loaded`: whether any section has been read.
@@ -423,11 +447,10 @@ impl SourceStraw {
             offset: 0,
             requests: 0,
         });
-        unsafe {
-            raw.Source =
-                (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
-            raw.Kind = generated::StrawKind::Source;
-        }
+
+        raw.Source = (std::rc::Rc::into_raw(state.clone()) as *mut SourceState).cast::<c_void>();
+        raw.Kind = generated::StrawKind::Source;
+
         Self { raw, state }
     }
 
@@ -519,10 +542,10 @@ impl SinkPipe {
             offset: 0,
             pushed: 0,
         });
-        unsafe {
-            raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
-            raw.Kind = generated::PipeKind::Sink;
-        }
+
+        raw.Sink = (std::rc::Rc::into_raw(state.clone()) as *mut SinkState).cast::<c_void>();
+        raw.Kind = generated::PipeKind::Sink;
+
         Self { raw, state }
     }
 
@@ -589,10 +612,6 @@ fn null_terminated(text: &str) -> *mut c_char {
 
 fn pair(section: &str, entry: &str) -> (*mut c_char, *mut c_char) {
     (null_terminated(section), null_terminated(entry))
-}
-
-unsafe fn read_c_str(ptr: *const c_char) -> String {
-    unsafe { String::from_utf8_lossy(&read_c_bytes(ptr)).into_owned() }
 }
 
 /// The NUL-terminated bytes at `ptr`, as they are.
@@ -691,7 +710,7 @@ pub unsafe extern "C" fn cnc_ini_save(handle: *mut IniHandle, sink: *mut c_void)
         return 0;
     }
     let pipe = sink.cast::<generated::Pipe>();
-    i32::from(unsafe { generated::INIClass::Save(&mut *h.ini.raw, pipe) })
+    unsafe { generated::INIClass::Save(&*h.ini.raw, pipe) }
 }
 
 /// `INIClass::Is_Loaded`.
@@ -708,6 +727,8 @@ pub unsafe extern "C" fn cnc_ini_is_loaded(handle: *const IniHandle) -> i32 {
 
 /// `INIClass::Section_Count`.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_section_count(handle: *const IniHandle) -> i32 {
     match handle.as_ref() {
         Some(h) => h.ini.section_count(),
@@ -717,6 +738,8 @@ pub unsafe extern "C" fn cnc_ini_section_count(handle: *const IniHandle) -> i32 
 
 /// `INIClass::Entry_Count`; -1 when the section is absent, as the original does.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_entry_count(
     handle: *const IniHandle,
     section: *const c_char,
@@ -729,6 +752,8 @@ pub unsafe extern "C" fn cnc_ini_entry_count(
 
 /// `INIClass::Get_Int`.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_get_int(
     handle: *const IniHandle,
     section: *const c_char,
@@ -746,6 +771,8 @@ pub unsafe extern "C" fn cnc_ini_get_int(
 /// The differential harness walks both sides' entry lists side by side, so a
 /// count difference can be read as a list difference.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_get_entry(
     handle: *const IniHandle,
     section: *const c_char,
@@ -761,6 +788,8 @@ pub unsafe extern "C" fn cnc_ini_get_entry(
 
 /// `INIClass::Get_Hex`.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_get_hex(
     handle: *const IniHandle,
     section: *const c_char,
@@ -779,6 +808,8 @@ pub unsafe extern "C" fn cnc_ini_get_hex(
 /// spells it: the value, truncated to `size - 1` characters and always
 /// NUL-terminated.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_get_string(
     handle: *const IniHandle,
     section: *const c_char,
@@ -817,6 +848,8 @@ pub unsafe extern "C" fn cnc_ini_get_string(
 
 /// `INIClass::Get_Bool`.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_get_bool(
     handle: *const IniHandle,
     section: *const c_char,
@@ -833,6 +866,8 @@ pub unsafe extern "C" fn cnc_ini_get_bool(
 
 /// A source straw as an opaque handle.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_source_create(
     data: *const c_void,
     length: i32,
@@ -856,6 +891,8 @@ pub unsafe extern "C" fn cnc_ini_source_destroy(handle: *mut SourceStraw) {
 
 /// A sink pipe as an opaque handle.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_sink_create(capacity: i32) -> *mut SinkPipe {
     Box::into_raw(Box::new(SinkPipe::new(capacity.max(0) as usize)))
 }
@@ -871,6 +908,8 @@ pub unsafe extern "C" fn cnc_ini_sink_destroy(handle: *mut SinkPipe) {
 
 /// How many bytes the sink has stored.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_sink_stored(handle: *const SinkPipe) -> i32 {
     match handle.as_ref() {
         Some(s) => s.stored().len() as i32,
@@ -880,6 +919,8 @@ pub unsafe extern "C" fn cnc_ini_sink_stored(handle: *const SinkPipe) -> i32 {
 
 /// Copy the stored bytes out.
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_ini_sink_copy(
     handle: *const SinkPipe,
     dest: *mut c_void,

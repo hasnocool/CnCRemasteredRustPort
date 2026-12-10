@@ -39,7 +39,7 @@ prints a banner with its exact command and its elapsed time.
 | 3 | compilation | `cargo check --manifest-path rust/Cargo.toml --workspace --all-targets` |
 | 4 | tests | `cargo test --manifest-path rust/Cargo.toml --workspace --tests` |
 | 5 | release build | `cargo build --manifest-path rust/Cargo.toml --release` |
-| 6 | lint (warn-only) | `cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets` |
+| 6 | lint | `cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --keep-going -- -D warnings` |
 
 With `--full`, three more mandatory stages run after stage 6, in order:
 
@@ -74,7 +74,7 @@ the final summary:
 All output is tee'd to `logs/ci-local.log` at the repository root. Per
 AGENTS.md §5.2 the log is overwritten at the start of every run; pass
 `--append-log` to preserve previous runs. The final summary prints
-passed, warned, and skipped stages, total duration, and the log path.
+passed and skipped stages, total duration, and the log path.
 
 ## Exit codes
 
@@ -84,27 +84,42 @@ passed, warned, and skipped stages, total duration, and the log path.
 | 1 | Preflight failure, mandatory stage failure, or missing `--full` prerequisite. |
 | 2 | Usage error (unknown argument). |
 
-## Clippy: warn-only in v1, and the tightening path
+## Clippy: mandatory stage
 
-Stage 6 runs clippy but never fails the gate: a nonzero clippy exit
-prints a `[WARN]` line, is recorded under warned stages in the summary,
-and the run continues. Rationale: the translated code is not yet
-lint-clean (many crates carry `#[allow(clippy::all)]`), so a fatal
-clippy stage would fail every run without adding signal.
+Stage 6 is a mandatory stage. Any clippy warning fails the gate
+(exit 1) and stops the pipeline on the first failure, like every
+other mandatory stage. Exact command:
 
-Tightening path: once clippy passes cleanly on the workspace, make
-stage 6 mandatory by adding `-- -D warnings` to the clippy command in
-`scripts/ci-local.sh` and moving it into the mandatory stage list
-above. The same edit-only-the-script rule applies (see
-`CI_WORKFLOW.md`). Likewise, when registry dependencies and a
-committed lockfile are introduced, add `cargo audit` as a mandatory
-stage and remove the dependency-audit skip line.
+```bash
+cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --keep-going -- -D warnings
+```
+
+`--keep-going` (before `--`) keeps checking the remaining crates
+after a failure, so coverage is never silently incomplete; without
+it cargo stops at the first failing crate. `-D warnings` (after
+`--`) promotes warnings to errors.
+
+Baseline: the workspace passes this command cleanly. Generated
+modules carry an allow list in their crate `lib.rs`, which is
+regen-proof (regeneration does not remove it); hand-written code
+carries no such allow and stays deny-warnings clean.
+
+Debt note: `clippy::erasing_op` is silenced in generated code
+rather than fixed at the source. Cleaning up the generator so it
+emits code that needs no silencing, and then narrowing the
+generated allow list, is deferred debt — do not weaken this stage
+to pay it.
+
+Likewise, when registry dependencies and a committed lockfile are
+introduced, add `cargo audit` as a mandatory stage and remove the
+dependency-audit skip line.
 
 ## Current baseline
 
-At introduction, `cargo fmt -- --check` already fails across the
-workspace: the translated code is not rustfmt-clean (tens of thousands
-of diff lines). The gate therefore stops at stage 2 on the current
-tree. This is deliberate — fmt is mandatory per AGENTS.md §4 — and the
-tree needs a separate formatting pass before the full gate can go
-green. Do not weaken stage 2 to make the gate pass; fix the tree.
+The full gate passes on the current tree: every mandatory stage —
+whitespace, formatting, compilation, tests, release build, and the
+mandatory clippy stage — is green. Do not weaken any mandatory
+stage to make the gate pass; fix the tree. The remaining
+generated-code clippy debt is handled through the `lib.rs` allow
+list described in the clippy section above, with generator
+cleanup deferred.

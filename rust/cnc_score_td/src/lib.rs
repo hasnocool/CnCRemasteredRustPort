@@ -44,6 +44,30 @@ pub use cnc_support::postfix;
 
 use std::ffi::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -346,13 +370,13 @@ pub fn interpolation_palette_changed() -> *mut i32 {
 
 fn palette_id_of(pal: *mut u8) -> i32 {
     unsafe {
-        if pal == PALETTE_DATA.as_mut_ptr() {
+        if pal == (*std::ptr::addr_of_mut!(PALETTE_DATA)).as_mut_ptr() {
             return 1;
         }
-        if pal == BLACK_DATA.as_mut_ptr() {
+        if pal == (*std::ptr::addr_of_mut!(BLACK_DATA)).as_mut_ptr() {
             return 2;
         }
-        if pal == GAME_DATA.as_mut_ptr() {
+        if pal == (*std::ptr::addr_of_mut!(GAME_DATA)).as_mut_ptr() {
             return 3;
         }
         0
@@ -761,7 +785,7 @@ pub unsafe fn rec_get_buffer<T>(page: *mut T) -> *mut u8 {
     rec(OP_GET_BUFFER, page_id(page), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     let vp = page.cast::<GraphicViewPortClass>();
     if (*vp).CNC_Buffer.is_null() {
-        (*vp).CNC_Buffer = GET_BUFFER_POOL.as_mut_ptr();
+        (*vp).CNC_Buffer = (*std::ptr::addr_of_mut!(GET_BUFFER_POOL)).as_mut_ptr();
     }
     (*vp).CNC_Buffer
 }
@@ -844,7 +868,9 @@ pub unsafe fn file_read(this: *mut CCFileClass, buffer: *mut c_void, size: i64) 
         let pos = (*this).CNC_Pos;
         if pos >= 0 && pos + size <= FILE_SIZE && pos + size <= 4096 {
             std::ptr::copy_nonoverlapping(
-                FILE_DATA.as_ptr().add(pos as usize),
+                (*std::ptr::addr_of_mut!(FILE_DATA))
+                    .as_ptr()
+                    .add(pos as usize),
                 buffer as *mut u8,
                 size as usize,
             );
@@ -875,7 +901,9 @@ pub unsafe fn file_write(this: *mut CCFileClass, buffer: *const c_void, size: i6
         if pos >= 0 && pos + size <= 4096 {
             std::ptr::copy_nonoverlapping(
                 buffer as *const u8,
-                FILE_DATA.as_mut_ptr().add(pos as usize),
+                (*std::ptr::addr_of_mut!(FILE_DATA))
+                    .as_mut_ptr()
+                    .add(pos as usize),
                 size as usize,
             );
         }
@@ -1491,10 +1519,10 @@ pub unsafe fn score_reset() {
 
     MAP_OBJ.UnitShadow = [0; 256];
     WW_MOUSE = &raw mut MOUSE_OBJ;
-    PALETTE_PTR = PALETTE_DATA.as_mut_ptr();
-    BLACK_PTR = BLACK_DATA.as_mut_ptr();
-    GAME_PTR = GAME_DATA.as_mut_ptr();
-    INTERP_PTR = PALETTE_DATA.as_mut_ptr();
+    PALETTE_PTR = (*std::ptr::addr_of_mut!(PALETTE_DATA)).as_mut_ptr();
+    BLACK_PTR = (*std::ptr::addr_of_mut!(BLACK_DATA)).as_mut_ptr();
+    GAME_PTR = (*std::ptr::addr_of_mut!(GAME_DATA)).as_mut_ptr();
+    INTERP_PTR = (*std::ptr::addr_of_mut!(PALETTE_DATA)).as_mut_ptr();
     INTERP_CHANGED = 0;
     for i in 0..768 {
         PALETTE_DATA[i] = (i & 0xFF) as u8;
@@ -1519,9 +1547,9 @@ pub unsafe fn score_reset() {
         HOUSES[i].Class = &raw const HOUSE_TYPES[i];
     }
     PLAYER_PTR = &raw mut HOUSES[0];
-    init_infantry(&mut INFANTRY_E1);
-    init_infantry(&mut INFANTRY_E5);
-    init_infantry(&mut INFANTRY_C1);
+    init_infantry(&mut *std::ptr::addr_of_mut!(INFANTRY_E1));
+    init_infantry(&mut *std::ptr::addr_of_mut!(INFANTRY_E5));
+    init_infantry(&mut *std::ptr::addr_of_mut!(INFANTRY_C1));
     TICKCOUNT_OBJ.Accumulated = 0;
     TICKCOUNT_OBJ.StartedTick = 0;
     TICKCOUNT_OBJ.StartedFlag = 1;

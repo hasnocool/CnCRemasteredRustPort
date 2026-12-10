@@ -21,7 +21,7 @@ fn cstr(ptr: *const c_char) -> String {
 }
 
 fn reset_globals() {
-    planet_ip_set(b"206.154.108.87\0".as_ptr() as *const c_char);
+    planet_ip_set(c"206.154.108.87".as_ptr() as *const c_char);
     planet_port_set(1234);
     planet_is_host_set(false);
 }
@@ -38,12 +38,12 @@ fn sequential_scenario() {
     // Just_Path truncates at the last backslash (INTERNET.CPP:444-453).
     let mut dest = [0i8; 48];
     just_path(
-        b"C:\\FOO\\BAR.INI\0".as_ptr() as *mut c_char,
+        c"C:\\FOO\\BAR.INI".as_ptr() as *mut c_char,
         dest.as_mut_ptr(),
     );
     assert_eq!(cstr(dest.as_ptr()), "C:\\FOO");
     let mut dest = [b'x' as c_char; 48];
-    just_path(b"NOEXT\0".as_ptr() as *mut c_char, dest.as_mut_ptr());
+    just_path(c"NOEXT".as_ptr() as *mut c_char, dest.as_mut_ptr());
     assert_eq!(cstr(dest.as_ptr()), "NOEXT");
 
     // The four shipped return-false stubs (INTERNET.CPP:473-969).
@@ -60,7 +60,7 @@ fn sequential_scenario() {
     reset_globals();
     let text = b"[Internet]\nAddress=10.1.1.1\nHost=1\n\0";
     raw_set(1, (text.len() - 1) as i32, text.as_ptr(), text.len() as i32);
-    check_from_wchat(b"WCHAT.INI\0".as_ptr() as *mut c_char);
+    check_from_wchat(c"WCHAT.INI".as_ptr() as *mut c_char);
     assert_eq!(cstr(planet_ip_get()), "10.1.1.1");
     assert_eq!(planet_port_get(), 1234);
     assert!(!planet_is_host_get());
@@ -74,12 +74,12 @@ fn sequential_scenario() {
     reset_globals();
     let ini = b"[Options]\nHandle=Ace\nColor=3\nSide=1\nCredits=5000\nBases=1\nTiberium=1\nCrates=1\nShadow=5\nBuildLevel=4\nUnitCount=7\nSeed=99\nCapFlag=3\nBuildRate=80\nScenario=Second Mission\nAI=2\n[Internet]\nGameID=4242\nStartTime=777\nHWND=305419896\n[Timing]\nMaxAhead=12\nSendRate=5\n\0";
     ccfile_set(1, ini.as_ptr(), ini.len() as i32);
-    scenario_set(0, b"First Mission\0".as_ptr() as *const c_char);
-    scenario_set(1, b"Second Mission\0".as_ptr() as *const c_char);
-    scenario_set(2, b"Third Mission\0".as_ptr() as *const c_char);
+    scenario_set(0, c"First Mission".as_ptr() as *const c_char);
+    scenario_set(1, c"Second Mission".as_ptr() as *const c_char);
+    scenario_set(2, c"Third Mission".as_ptr() as *const c_char);
     scenario_count_set(3);
     find_window_set(0xBEEF as *mut std::ffi::c_void);
-    assert_eq!(read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char), 1);
+    assert_eq!(read_game_options(c"GAME.INI".as_ptr() as *mut c_char), 1);
     let snap = snapshot_values();
     assert_eq!(snap[0], 1); // ScenarioIndex
     assert_eq!(snap[2], 5000); // Credits
@@ -99,7 +99,7 @@ fn sequential_scenario() {
     record_reset();
     reset_globals();
     ccfile_set(0, ini.as_ptr(), ini.len() as i32);
-    assert_eq!(read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char), 0);
+    assert_eq!(read_game_options(c"GAME.INI".as_ptr() as *mut c_char), 0);
 
     // Host + missing scenario + CS CD not in drive: force, then the
     // recorder Emergency_Exit (RunningAsDLL false), then rescan.
@@ -108,13 +108,13 @@ fn sequential_scenario() {
     planet_is_host_set(true);
     let cs_ini = b"[Options]\nHandle=Host\nScenario=Missing Mission\n\0";
     ccfile_set(1, cs_ini.as_ptr(), cs_ini.len() as i32);
-    scenario_set(0, b"Alpha Mission\0".as_ptr() as *const c_char);
+    scenario_set(0, c"Alpha Mission".as_ptr() as *const c_char);
     scenario_count_set(1);
     expansion_cs_set(1);
     get_cd_index_set(5);
     force_cd_set(0);
     running_as_dll_set(false);
-    assert_eq!(read_game_options(b"GAME.INI\0".as_ptr() as *mut c_char), 1);
+    assert_eq!(read_game_options(c"GAME.INI".as_ptr() as *mut c_char), 1);
     let rec = unsafe { &*record_get() };
     assert_eq!(rec.ForceCDCalls, 1);
     assert_eq!(rec.ForceCDLastArg, 2);
@@ -126,7 +126,7 @@ fn sequential_scenario() {
     // DDE path: name null reads the DDE staging, never the file.
     record_reset();
     reset_globals();
-    dde_info_set(b"[Options]\nHandle=DDEPlayer\nCredits=123\0".as_ptr() as *const c_char);
+    dde_info_set(c"[Options]\nHandle=DDEPlayer\nCredits=123".as_ptr() as *const c_char);
     assert_eq!(read_game_options(std::ptr::null_mut()), 1);
     let rec = unsafe { &*record_get() };
     assert_eq!(rec.CCFileReadCalls, 0);

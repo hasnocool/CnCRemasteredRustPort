@@ -32,6 +32,30 @@
 //! readable by the C++ side of the differential and vice versa.
 use std::ffi::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use cnc_support::libcshim::*;
     include!("generated.rs");
@@ -72,7 +96,7 @@ pub fn write_interpolation_palette(name: &std::ffi::CStr) {
 
 /// `Create_Palette_Interpolation_Table`: the live body only clears the flag.
 pub fn create_palette_interpolation_table() {
-    unsafe { cnc_interpal_td_create_table() }
+    cnc_interpal_td_create_table()
 }
 
 /// `Increase_Palette_Luminance`: add each channel's percentage, clamp at
@@ -187,26 +211,36 @@ pub unsafe extern "C" fn cnc_interpal_td_interpolate(
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_td_changed() -> i32 {
     generated::cnc_interpal_td_changed()
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_td_set_changed(value: i32) {
     generated::cnc_interpal_td_set_changed(value)
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_td_copy_type() -> i32 {
     generated::cnc_interpal_td_copy_type()
 }
 
 #[no_mangle]
+/// # Safety
+/// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_interpal_td_set_copy_type(value: i32) {
     generated::cnc_interpal_td_set_copy_type(value)
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_interpal_td_interpolation_palette() -> *mut u8 {
     generated::cnc_interpal_td_interpolation_palette()
 }
@@ -219,6 +253,8 @@ pub unsafe extern "C" fn cnc_interpal_td_set_interpolation_palette(value: *mut u
 }
 
 #[no_mangle]
+/// # Safety
+/// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
 pub unsafe extern "C" fn cnc_interpal_td_table() -> *mut u8 {
     generated::cnc_interpal_td_table()
 }

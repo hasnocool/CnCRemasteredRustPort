@@ -99,7 +99,7 @@ fn one_time_loads_shapes_and_scales_window() {
     let _g = serial();
     let mut sb = new_sidebar();
     unsafe {
-        SidebarClass::One_Time(&mut *sb);
+        SidebarClass::One_Time(&mut sb);
     }
     let stub = stub_snapshot();
     assert_eq!(stub[9], 1, "PowerClass::One_Time");
@@ -135,7 +135,7 @@ fn init_io_buttons_and_zoom_gate() {
     let _g = serial();
     let mut sb = new_sidebar();
     unsafe {
-        SidebarClass::Init_IO(&mut *sb);
+        SidebarClass::Init_IO(&mut sb);
     }
     let st = statics_snapshot(Some(&sb));
     // Repair: ID 101, X (0x1f2/2)*2=498, Y (0x96/2)*2=150.
@@ -172,7 +172,7 @@ fn init_io_buttons_and_zoom_gate() {
     sb.IsRadarActive = true;
     set_is_zoomable(true);
     unsafe {
-        SidebarClass::Init_IO(&mut *sb);
+        SidebarClass::Init_IO(&mut sb);
     }
     let st = statics_snapshot(Some(&sb));
     assert_eq!(st[26 + 7], 0, "Zoom enabled");
@@ -184,7 +184,7 @@ fn init_io_buttons_and_zoom_gate() {
             Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32,
             Play: 0,
         };
-        SidebarClass::Init_IO(&mut *sb);
+        SidebarClass::Init_IO(&mut sb);
     }
     let st = statics_snapshot(Some(&sb));
     assert_eq!(st[26 + 7], 0, "Zoom enabled in glyphx session");
@@ -207,7 +207,7 @@ fn add_routing_speech_and_gates() {
     }
     assert_eq!(sb.Column[0].BuildableCount, 1);
     assert_eq!(sb.Column[1].BuildableCount, 2);
-    assert_eq!(sb.Column[0].Buildables[0].BuildableViaCapture, true);
+    assert!(sb.Column[0].Buildables[0].BuildableViaCapture);
     let stub = stub_snapshot();
     assert_eq!(stub[0], 2, "two non-special adds spoke");
     assert_eq!(stub[1], 5, "VOX_NEW_CONSTRUCT");
@@ -271,7 +271,7 @@ fn refresh_cells_flags_sidebar() {
     let mut sb = new_sidebar();
     let list = [32766i16, 0];
     unsafe {
-        SidebarClass::Refresh_Cells(&mut *sb, 7, list.as_ptr());
+        SidebarClass::Refresh_Cells(&mut sb, 7, list.as_ptr());
     }
     assert_eq!(sb.IsToRedraw, 1);
     assert_eq!(sb.Column[0].IsToRedraw, 1);
@@ -284,7 +284,7 @@ fn refresh_cells_flags_sidebar() {
     let list2 = [5i16];
     unsafe {
         sb.IsToRedraw = 0;
-        SidebarClass::Refresh_Cells(&mut *sb, 7, list2.as_ptr());
+        SidebarClass::Refresh_Cells(&mut sb, 7, list2.as_ptr());
     }
     assert_eq!(sb.IsToRedraw, 0);
     assert_eq!(stub_snapshot()[17], 2);
@@ -364,6 +364,7 @@ fn scroll_bounds_and_scold() {
     assert_eq!(stub[3], 72);
 }
 
+#[allow(non_snake_case)]
 fn SidebarClass_StripClass_Scroll(col: &mut SidebarClass_StripClass, up: bool) -> bool {
     unsafe { SidebarClass_StripClass::Scroll(col, up) }
 }
@@ -650,7 +651,7 @@ fn sidebar_draw_and_ai_paths() {
         *SidebarBottomShape_32_get_mut() = 0x3333usize as *mut std::ffi::c_void;
         sb.IsSidebarActive = 1;
         sb.IsToRedraw = 1;
-        SidebarClass::Draw_It(&mut *sb, false);
+        SidebarClass::Draw_It(&mut sb, false);
     }
     let stub = stub_snapshot();
     assert_eq!(stub[14], 1, "PowerClass::Draw_It");
@@ -665,7 +666,7 @@ fn sidebar_draw_and_ai_paths() {
     unsafe {
         Repair_33_get_mut().IsOn = 1;
         let mut input: KeyNumType = (101 | KeyNumType_KN_BUTTON) as KeyNumType;
-        SidebarClass::AI(&mut *sb, &mut input, 0, 0);
+        SidebarClass::AI(&mut sb, &mut input, 0, 0);
     }
     let stub = stub_snapshot();
     assert_eq!(sb.IsRepairActive, 1);
@@ -681,7 +682,7 @@ fn sidebar_draw_and_ai_paths() {
             Play: 0,
         };
         let mut input: KeyNumType = 0;
-        SidebarClass::AI(&mut *sb, &mut input, 0, 0);
+        SidebarClass::AI(&mut sb, &mut input, 0, 0);
     }
     assert_eq!(stub_snapshot()[16], 2);
     assert_eq!(stub_snapshot()[37], 1, "no repair-mode call in glyphx");
@@ -875,7 +876,7 @@ fn init_theater_and_reload() {
     h.ActLike = 2;
     set_player(&mut h);
     unsafe {
-        SidebarClass::Init_Theater(&mut *sb, TheaterType_THEATER_TEMPERATE);
+        SidebarClass::Init_Theater(&mut sb, TheaterType_THEATER_TEMPERATE);
     }
     let stub = stub_snapshot();
     assert_eq!(stub[12], 1, "PowerClass::Init_Theater");
@@ -892,7 +893,7 @@ fn init_theater_and_reload() {
     // Second Init_Theater same theater: LastTheater still NONE in this
     // closure, so both strips rebuild again.
     unsafe {
-        SidebarClass::Init_Theater(&mut *sb, TheaterType_THEATER_TEMPERATE);
+        SidebarClass::Init_Theater(&mut sb, TheaterType_THEATER_TEMPERATE);
     }
     assert_eq!(stub_snapshot()[66], 4);
     // Reload_Sidebar names: SIDE1US.SHP / SIDE2US.SHP / SIDE3US.SHP

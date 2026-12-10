@@ -41,6 +41,30 @@
 pub use cnc_support::libcshim;
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -188,17 +212,15 @@ pub fn make_techno_type(
     build_time: i32,
     created: *mut TechnoClass,
 ) -> *mut TechnoTypeClass {
-    unsafe {
-        let t = Box::leak(Box::new(TechnoTypeClass::default()));
-        (*t).Cost = cost;
-        (*t).BuildTime = build_time;
-        (*t).CreatedObject = created;
-        (*t).CreateCalls = 0;
-        (*t).LastCreateHouse = std::ptr::null_mut();
-        (*t).TimeCalls = 0;
-        (*t).LastBuildHouse = HOUSE_NONE;
-        t
-    }
+    let t = Box::leak(Box::new(TechnoTypeClass::default()));
+    (*t).Cost = cost;
+    (*t).BuildTime = build_time;
+    (*t).CreatedObject = created;
+    (*t).CreateCalls = 0;
+    (*t).LastCreateHouse = std::ptr::null_mut();
+    (*t).TimeCalls = 0;
+    (*t).LastBuildHouse = HOUSE_NONE;
+    t
 }
 
 /// Release a techno type fixture.

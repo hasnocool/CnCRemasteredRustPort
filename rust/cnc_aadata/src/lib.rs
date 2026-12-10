@@ -21,6 +21,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     use cnc_support::libcshim::*;
@@ -125,13 +149,13 @@ pub unsafe fn snapshot(obj: *const AircraftTypeClass) -> [i64; 71] {
         a.SightRange as i64,
         a.Cost as i64,
         a.Level as i64,
-        a.Prerequisite as i64,
+        a.Prerequisite,
         a.Risk as i64,
         a.Reward as i64,
         a.MaxSpeed as i64,
         a.Speed as i64,
         a.MaxAmmo as i64,
-        a.Ownable as i64,
+        a.Ownable,
         (a.CameoData != 0) as i64,
         a.Rotation as i64,
         a.ROT as i64,
@@ -176,7 +200,7 @@ pub unsafe fn ini_name(obj: *const AircraftTypeClass) -> *const c_char {
 /// # Safety
 /// `obj` must be live.
 pub unsafe fn image_data(obj: *const AircraftTypeClass) -> usize {
-    (*obj).ImageData as usize
+    (*obj).ImageData
 }
 
 // ---------------------------------------------------------------------------

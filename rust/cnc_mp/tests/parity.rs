@@ -12,8 +12,8 @@
 //! family both sides see half the bytes per digit that the algorithm was
 //! written for. Both sides therefore agree with each other and disagree with
 //! schoolbook arithmetic -- those cases are pinned at the *reference* value,
-//! which is what a translation must reproduce. Values below 2^64 (significance
-//! 1) additionally make `XMP_Prepare_Modulus` read one digit before its scratch
+//! which is what a translation must reproduce. Values below 2^64 (significance 1)
+//! additionally make `XMP_Prepare_Modulus` read one digit before its scratch
 //! array: defined garbage in C++, a panic here, so they are out of the
 //! testable domain and the harness says so too.
 

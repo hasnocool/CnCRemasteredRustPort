@@ -2,8 +2,6 @@
 //! The differential harness pins the C++ side; here the shipped behaviour
 //! is asserted directly: IPX/SPX reports not installed, always.
 
-use cnc_ipx;
-
 #[test]
 fn spx_not_installed_shipped() {
     assert_eq!(cnc_ipx::ipx_spx_installed(), 0);

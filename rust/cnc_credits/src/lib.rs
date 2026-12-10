@@ -30,6 +30,30 @@
 
 pub use cnc_support::postfix;
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::postfix::*;
     include!("generated.rs");
@@ -41,8 +65,6 @@ pub use generated::{
     TextPrintType_TPF_CENTER, TextPrintType_TPF_NOSHADOW, VocType_VOC_MONEY_DOWN,
     VocType_VOC_MONEY_UP,
 };
-
-use std::ffi::{c_char, CStr};
 
 /// The shipped `ColorType` names this unit passes (`WWSTD.H:318-340`).
 pub const TBLACK: u32 = 0;
@@ -193,7 +215,7 @@ pub fn timer_value() -> u64 {
     let remain = delay;
     if started != 0xFFFFFFFF_u64 {
         let value = frame() as u64;
-        return if value < remain { remain - value } else { 0 };
+        return remain.saturating_sub(value);
     }
     remain
 }
@@ -213,7 +235,7 @@ pub fn bound(original: i32, min: i32, max: i32) -> i32 {
 pub(crate) fn rec_sound_effect(voc: i32, volume: i32) {
     unsafe {
         let i = DRAW_RECORD.SoundCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.SoundVoc[i as usize] = voc;
             DRAW_RECORD.SoundVolume[i as usize] = volume;
         }
@@ -221,40 +243,10 @@ pub(crate) fn rec_sound_effect(voc: i32, volume: i32) {
     }
 }
 
-pub(crate) fn rec_text_print(
-    text: *const c_char,
-    x: u32,
-    y: u32,
-    fore: u32,
-    back: u32,
-    flag: u16,
-    data: i64,
-) {
-    let mut bytes = [0u8; 16];
-    if !text.is_null() {
-        let source = unsafe { CStr::from_ptr(text) }.to_bytes();
-        let n = source.len().min(15);
-        bytes[..n].copy_from_slice(&source[..n]);
-    }
-    unsafe {
-        let i = DRAW_RECORD.PrintCalls;
-        if i >= 0 && i < 4 {
-            DRAW_RECORD.PrintText[i as usize] = bytes;
-            DRAW_RECORD.PrintX[i as usize] = x as i32;
-            DRAW_RECORD.PrintY[i as usize] = y as i32;
-            DRAW_RECORD.PrintFore[i as usize] = fore as i32;
-            DRAW_RECORD.PrintBack[i as usize] = back as i32;
-            DRAW_RECORD.PrintFlag[i as usize] = flag as i32;
-            DRAW_RECORD.PrintData[i as usize] = data;
-        }
-        DRAW_RECORD.PrintCalls += 1;
-    }
-}
-
 pub(crate) fn rec_map_flag(complete: bool) {
     unsafe {
         let i = DRAW_RECORD.MapCalls;
-        if i >= 0 && i < 4 {
+        if (0..4).contains(&i) {
             DRAW_RECORD.MapComplete[i as usize] = complete as i32;
         }
         DRAW_RECORD.MapCalls += 1;
@@ -557,7 +549,7 @@ pub extern "C" fn cnc_credits_set_timer(started: u64, delay: u64, was_started: i
 
 #[no_mangle]
 pub extern "C" fn cnc_credits_draw_record() -> *const DrawRecord {
-    unsafe { &raw const DRAW_RECORD }
+    &raw const DRAW_RECORD
 }
 
 #[no_mangle]

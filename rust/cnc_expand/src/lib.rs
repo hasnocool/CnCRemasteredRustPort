@@ -39,6 +39,30 @@ pub use cnc_support::postfix;
 
 use std::ffi::{c_char, c_void};
 
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
 mod generated {
     use crate::libcshim::*;
     use crate::postfix::*;
@@ -224,11 +248,15 @@ pub unsafe fn file_is_available(name: *const c_char) -> i32 {
 pub unsafe fn file_read(name: *const c_char, buffer: *mut c_void, size: i64) -> i64 {
     if !buffer.is_null() && size > 0 {
         let dest = buffer as *mut c_char;
-        let mut length = c_string_len(FILE_TEXT.as_ptr()) as i64;
+        let mut length = c_string_len((*std::ptr::addr_of_mut!(FILE_TEXT)).as_ptr()) as i64;
         if length > size {
             length = size;
         }
-        std::ptr::copy_nonoverlapping(FILE_TEXT.as_ptr(), dest, length as usize);
+        std::ptr::copy_nonoverlapping(
+            (*std::ptr::addr_of_mut!(FILE_TEXT)).as_ptr(),
+            dest,
+            length as usize,
+        );
         let mut i = length;
         while i < size {
             *dest.add(i as usize) = 0;
@@ -295,7 +323,7 @@ pub unsafe fn cs_installed() -> bool {
 }
 
 pub fn string_pixel_width(text: *const c_char) -> i32 {
-    (6 * c_string_len(text) as i32)
+    6 * c_string_len(text) as i32
 }
 
 /// `FUNCTION.H`'s text lookup, the same stable ring as the C++ recorder.

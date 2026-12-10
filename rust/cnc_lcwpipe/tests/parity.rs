@@ -7,11 +7,11 @@ use cnc_lcwpipe::{CompControl, LcwPipe, SinkPipe};
 /// the buffer. The original has the same constraint.
 fn payload() -> Vec<u8> {
     let mut v = Vec::new();
-    v.extend(std::iter::repeat(0xAA).take(4000));
+    v.extend(std::iter::repeat_n(0xAA, 4000));
     v.extend((0..2000u32).map(|i| (i * 7 + 3) as u8));
-    v.extend(std::iter::repeat(0x55).take(3000));
+    v.extend(std::iter::repeat_n(0x55, 3000));
     v.extend((0..1000u32).map(|i| (i * 11 + 1) as u8));
-    v.extend(std::iter::repeat(0x00).take(6000));
+    v.extend(std::iter::repeat_n(0x00, 6000));
     v
 }
 

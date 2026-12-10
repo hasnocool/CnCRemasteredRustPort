@@ -5,11 +5,12 @@
 //! (`cpp/harness/cell_td_diff.cpp`) drives the same sequences through
 //! the shipped bodies and compares. One sequential test: the recorder
 //! globals (map, ground, type tables) are shared mutable state.
+#![allow(static_mut_refs)]
 use cnc_cell_td::*;
 use std::os::raw::c_char;
 
 unsafe fn map_cell(index: i32) -> *mut CellClass {
-    let map = std::cell::LazyCell::force_mut(&mut *&raw mut Map_47);
+    let map = std::cell::LazyCell::force_mut(&mut Map_47);
     MapClass::operator_index_2(map, index as i16)
 }
 
@@ -18,7 +19,7 @@ unsafe fn reset_cell(cell: *mut CellClass) {
 }
 
 unsafe fn set_ground(index: usize, color: i32, build: bool) {
-    let ground = std::cell::LazyCell::force_mut(&mut *&raw mut Ground_92);
+    let ground = std::cell::LazyCell::force_mut(&mut Ground_92);
     ground.Entries[index].Color = color;
     ground.Entries[index].Build = build;
 }
@@ -31,7 +32,7 @@ unsafe fn set_overlay(
     levels: i32,
     points: i32,
 ) {
-    let types = std::cell::LazyCell::force_mut(&mut *&raw mut OverlayTypes_113);
+    let types = std::cell::LazyCell::force_mut(&mut OverlayTypes_113);
     types[index].IsWall = is_wall;
     types[index].IsCrate = is_crate;
     types[index].Land = land;
@@ -102,7 +103,7 @@ fn map_number_coord_clear_icon() {
         assert_eq!(CellClass::Validate(c100), 1);
         // Cell_Coord over the stub pair: XY_Coord(Cell_X, Cell_Y).
         assert_eq!(CellClass::Cell_Coord(c100), XY_Coord_129(36, 1));
-        assert_eq!(CellClass::Clear_Icon(c100), (100 & 3) | ((100 >> 4) & 0xC));
+        assert_eq!(CellClass::Clear_Icon(c100), ((100 >> 4) & 0xC));
         let c65 = map_cell(65);
         assert_eq!(CellClass::Clear_Icon(c65), 5);
         // Adjacent_Cell: E is +1, NONE is self, COUNT is null.
@@ -169,7 +170,7 @@ fn land_and_recalc() {
         // Template default land.
         reset_cell(cell);
         {
-            let types = std::cell::LazyCell::force_mut(&mut *&raw mut TemplateTypes_114);
+            let types = std::cell::LazyCell::force_mut(&mut TemplateTypes_114);
             types[0].Land = LandType_LAND_ROAD;
             types[0].AltLand = LandType_LAND_BEACH;
             types[0].AltIcons = std::ptr::null();
@@ -181,7 +182,7 @@ fn land_and_recalc() {
         // AltIcons exception list.
         static ALT: [c_char; 3] = [5, -1, 0];
         {
-            let types = std::cell::LazyCell::force_mut(&mut *&raw mut TemplateTypes_114);
+            let types = std::cell::LazyCell::force_mut(&mut TemplateTypes_114);
             types[0].AltIcons = ALT.as_ptr();
         }
         (*cell).TIcon = 5;
@@ -240,9 +241,9 @@ fn generally_clear_and_color() {
         // ScenarioInit short-circuits the whole question.
         reset_cell(cell);
         (*cell).Flag.Composite = 0xFF;
-        *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_51) = 1;
+        *std::cell::LazyCell::force_mut(&mut ScenarioInit_51) = 1;
         assert!(CellClass::Is_Generally_Clear(cell, false));
-        *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_51) = 0;
+        *std::cell::LazyCell::force_mut(&mut ScenarioInit_51) = 0;
         assert!(!CellClass::Is_Generally_Clear(cell, false));
         // Flag-spot overlay and bib smudge block building.
         reset_cell(cell);
@@ -252,7 +253,7 @@ fn generally_clear_and_color() {
         (*cell).Smudge = SmudgeType_SMUDGE_BIB1;
         (*cell).Owner = HousesType_HOUSE_GOOD;
         {
-            let types = std::cell::LazyCell::force_mut(&mut *&raw mut SmudgeTypes_115);
+            let types = std::cell::LazyCell::force_mut(&mut SmudgeTypes_115);
             types[SmudgeType_SMUDGE_BIB1 as usize].IsBib = 1;
         }
         assert!(!CellClass::Is_Generally_Clear(cell, false));
@@ -261,7 +262,7 @@ fn generally_clear_and_color() {
 
 fn occupy_and_overlap() {
     unsafe {
-        *std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_62) = GameEnum_GAME_NORMAL;
+        *std::cell::LazyCell::force_mut(&mut GameToPlay_62) = GameEnum_GAME_NORMAL;
         let cell = map_cell(240);
         reset_cell(cell);
         let unit = new_object(RTTIType_RTTI_UNIT, 1);
@@ -368,13 +369,13 @@ fn flags_and_masks() {
         // single-player shortcut also sets the plain flags.
         let player = HouseClass::As_Pointer(2);
         {
-            let types = std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107);
+            let types = std::cell::LazyCell::force_mut(&mut HouseTypes_107);
             types[2].House = 2;
         }
-        (*player).Class = &((*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107))[2])
-            as *const HouseTypeClass;
+        (*player).Class =
+            &((*std::cell::LazyCell::force_mut(&mut HouseTypes_107))[2]) as *const HouseTypeClass;
         (*player).IsHuman = 1;
-        *std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_62) = GameEnum_GAME_NORMAL;
+        *std::cell::LazyCell::force_mut(&mut GameToPlay_62) = GameEnum_GAME_NORMAL;
         CellClass::Set_Mapped_57(cell, player, true);
         assert!(CellClass::Is_Mapped_58(cell, 2));
         assert_eq!((*cell).IsMapped, 1);
@@ -467,18 +468,18 @@ fn tiberium_adjust_and_clear_to_move() {
 
 fn goodie_checks() {
     unsafe {
-        *std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_62) = GameEnum_GAME_NORMAL;
+        *std::cell::LazyCell::force_mut(&mut GameToPlay_62) = GameEnum_GAME_NORMAL;
         let cell = map_cell(300);
         reset_cell(cell);
         let foot: Box<FootClass> = Box::new(std::mem::zeroed());
         let foot = Box::into_raw(foot);
         (*foot).House = HouseClass::As_Pointer(HousesType_HOUSE_GOOD);
         {
-            let types = std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107);
+            let types = std::cell::LazyCell::force_mut(&mut HouseTypes_107);
             types[0].House = HousesType_HOUSE_GOOD;
         }
-        (*(*foot).House).Class = &((*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_107))
-            [0]) as *const HouseTypeClass;
+        (*(*foot).House).Class =
+            &((*std::cell::LazyCell::force_mut(&mut HouseTypes_107))[0]) as *const HouseTypeClass;
         // No crate: the foot walks on.
         assert!(CellClass::Goodie_Check(cell, foot, false));
         // Steel crate, steel check, bad house: destroyed, nuke piece.
@@ -507,7 +508,7 @@ fn template_info() {
         let cell = map_cell(310);
         reset_cell(cell);
         {
-            let types = std::cell::LazyCell::force_mut(&mut *&raw mut TemplateTypes_114);
+            let types = std::cell::LazyCell::force_mut(&mut TemplateTypes_114);
             types[0].Land = LandType_LAND_CLEAR;
             types[0].AltIcons = std::ptr::null();
             let entry = &mut types[5];
