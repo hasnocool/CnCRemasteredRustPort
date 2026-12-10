@@ -11,3 +11,6 @@ crate-type = ["staticlib", "lib"]
 
 [dependencies]
 cnc_support = { path = "../cnc_support" }
+
+[dev-dependencies]
+cnc_ipxaddr = { path = "../cnc_ipxaddr" }
