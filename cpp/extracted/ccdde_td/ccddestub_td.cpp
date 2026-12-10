@@ -54,7 +54,7 @@ extern "C" void CNC_CCDDE_TD_Uninit_Result_Set(int result)
 	Record.UninitResult = result;
 }
 
-extern "C" void CNC_CCDDE_TD_Timer_Ticks_Set(long ticks)
+extern "C" void CNC_CCDDE_TD_Timer_Ticks_Set(int32_t ticks)
 {
 	Record.TimerTicks = ticks;
 }
@@ -69,7 +69,7 @@ void CCDebugString(char *string)
 	int slot = Record.DebugCalls;
 	Record.DebugCalls++;
 	if (slot < 8 && string) {
-		unsigned long i = 0;
+		uint32_t i = 0;
 		while (string[i] && i < sizeof(Record.DebugMsgs[slot]) - 1) {
 			Record.DebugMsgs[slot][i] = string[i];
 			i++;
@@ -88,14 +88,14 @@ unsigned int htonl(unsigned int value)
 	return __builtin_bswap32(value);
 }
 
-BOOL DdeUninitialize(DWORD idInst)
+BOOL DdeUninitialize(uint32_t idInst)
 {
 	Record.UninitCalls++;
 	Record.UninitId = idInst;
 	return Record.UninitResult;
 }
 
-HCONV DdeConnect(DWORD idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc)
+HCONV DdeConnect(uint32_t idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc)
 {
 	Record.ConnectCalls++;
 	Record.ConnectId = idInst;
@@ -112,10 +112,10 @@ BOOL DdeDisconnect(HCONV hConv)
 	return Record.DisconnectResult;
 }
 
-HDDEDATA DdeClientTransaction(LPBYTE pData, DWORD cbDataSize, HCONV hConv,
-	HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult)
+HDDEDATA DdeClientTransaction(LPBYTE pData, uint32_t cbDataSize, HCONV hConv,
+	HSZ hszItem, UINT wFmt, UINT wType, uint32_t dwTimeout, LPDWORD pdwResult)
 {
-	unsigned long n = cbDataSize;
+	uint32_t n = cbDataSize;
 	Record.TransactCalls++;
 	Record.TransactLen = cbDataSize;
 	Record.TransactConv = hConv;
@@ -143,29 +143,29 @@ TimerClass::TimerClass(BaseTimerEnum timer, BOOL on)
 	if (on && TimerSystemOn) Start();
 }
 
-long TimerClass::Get_Ticks(void)
+int32_t TimerClass::Get_Ticks(void)
 {
 	return Record.TimerTicks;
 }
 
-long TimerClass::Time(void)
+int32_t TimerClass::Time(void)
 {
 	if (Started) {
-		long ticks = Get_Ticks();
+		int32_t ticks = Get_Ticks();
 		Accumulated += ticks - (Started - 1);
 		Started = ticks + 1;
 	}
 	return Accumulated;
 }
 
-long TimerClass::Stop(void)
+int32_t TimerClass::Stop(void)
 {
-	long time = Time();
+	int32_t time = Time();
 	Started = 0;
 	return time;
 }
 
-long TimerClass::Start(void)
+int32_t TimerClass::Start(void)
 {
 	if (!Started) {
 		Started = Get_Ticks() + 1;
@@ -173,7 +173,7 @@ long TimerClass::Start(void)
 	return Time();
 }
 
-long TimerClass::Set(long value, BOOL start)
+int32_t TimerClass::Set(int32_t value, BOOL start)
 {
 	Started = 0;
 	Accumulated = value;
@@ -184,7 +184,7 @@ long TimerClass::Set(long value, BOOL start)
 /* --- Instance_Class: the shipped live bodies from TIBERIANDAWN/DDE.CPP
 ** (constructor tap only; the body still touches no field). --- */
 
-DWORD Instance_Class::id_inst;
+uint32_t Instance_Class::id_inst;
 BOOL Instance_Class::process_pokes;
 char Instance_Class::ascii_name[32];
 
@@ -192,7 +192,7 @@ Instance_Class::Instance_Class(LPSTR name1, LPSTR name2)
 {
 	Record.InstCtorCalls++;
 	if (name1) {
-		unsigned long i = 0;
+		uint32_t i = 0;
 		while (name1[i] && i < sizeof(Record.InstCtorName1) - 1) {
 			Record.InstCtorName1[i] = name1[i];
 			i++;
@@ -200,7 +200,7 @@ Instance_Class::Instance_Class(LPSTR name1, LPSTR name2)
 		Record.InstCtorName1[i] = 0;
 	}
 	if (name2) {
-		unsigned long i = 0;
+		uint32_t i = 0;
 		while (name2[i] && i < sizeof(Record.InstCtorName2) - 1) {
 			Record.InstCtorName2[i] = name2[i];
 			i++;
@@ -260,7 +260,7 @@ BOOL Instance_Class::Close_Poke_Connection(void)
 
 #define POKE_TIMEOUT 60*1000
 
-BOOL Instance_Class::Poke_Server(LPBYTE poke_data, DWORD poke_length)
+BOOL Instance_Class::Poke_Server(LPBYTE poke_data, uint32_t poke_length)
 {
 	if (DdeClientTransaction(
 		poke_data,

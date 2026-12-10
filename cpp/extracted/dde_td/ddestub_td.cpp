@@ -42,14 +42,14 @@ extern "C" void CNC_DDE_TD_Uninit_Result_Set(int result)
 	Record.UninitResult = result;
 }
 
-BOOL DdeUninitialize(DWORD idInst)
+BOOL DdeUninitialize(uint32_t idInst)
 {
 	Record.UninitCalls++;
 	Record.UninitId = idInst;
 	return Record.UninitResult;
 }
 
-HCONV DdeConnect(DWORD idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc)
+HCONV DdeConnect(uint32_t idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc)
 {
 	Record.ConnectCalls++;
 	Record.ConnectId = idInst;
@@ -66,10 +66,10 @@ BOOL DdeDisconnect(HCONV hConv)
 	return Record.DisconnectResult;
 }
 
-HDDEDATA DdeClientTransaction(LPBYTE pData, DWORD cbDataSize, HCONV hConv,
-	HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult)
+HDDEDATA DdeClientTransaction(LPBYTE pData, uint32_t cbDataSize, HCONV hConv,
+	HSZ hszItem, UINT wFmt, UINT wType, uint32_t dwTimeout, LPDWORD pdwResult)
 {
-	unsigned long n = cbDataSize;
+	uint32_t n = cbDataSize;
 	Record.TransactCalls++;
 	Record.TransactLen = cbDataSize;
 	Record.TransactConv = hConv;

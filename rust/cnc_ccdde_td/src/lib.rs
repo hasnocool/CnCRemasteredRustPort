@@ -39,6 +39,26 @@
 //!   connection to `remote_name`, frames the payload with
 //!   network-order length (`length + 8`) and type ints, pokes it,
 //!   closes, and reports each failure stage through `WWDebugString`.
+//!   The dead `#if (0)` `app_exists` pre-check at its head
+//!   (`CCDDE.CPP:381-390`: `Test_Server_Running(remote_name)` with a
+//!   "Connection to server failed!" early return) stays dead and is
+//!   not translated, as with the `#if (0)` bodies in `cnc_dde_td`;
+//!   the live body goes straight to `Open_Poke_Connection`.
+//!
+//! **Win32 width adaptations**: Win32 `long` and `DWORD` are 32-bit,
+//! but the shim's Linux `long`/`unsigned long` are 64-bit, so every
+//! `long`/`DWORD`-origin value is pinned to 32 bits
+//! (`tools/prepare_ccdde_td.py` spells them `int32_t`/`uint32_t` in
+//! the extraction; the Rust side is `i32`/`u32`):
+//! `Callback`/`DDE_Callback` `length` and the `DDE_ADVISE_*`
+//! constants, `TimerClass`'s `Started`/`Accumulated`/`Time`/`Start`/
+//! `Stop`/`Set`/`Get_Ticks` and the recorder's `TimerTicks`,
+//! `Instance_Class::id_inst` with `DdeUninitialize`/`DdeConnect`'s
+//! id, `Poke_Server`'s `poke_length`, `DdeClientTransaction`'s
+//! `cbDataSize`/`dwTimeout`/`pdwResult`, and the recorder's
+//! `UninitId`/`ConnectId`/`TransactLen`/`TransactTimeout`. No
+//! `i64`/`u64` is kept: values above the 32-bit range wrap/truncate
+//! exactly as the shipped Win32 build's did.
 //!
 //! **The closure** (`cpp/extracted/ccdde_td/ccddestub_td.h`) is the DDEML
 //! recorders, `Instance_Class`'s shipped live bodies, the flattened
@@ -99,9 +119,9 @@ pub use generated::{
 use std::ffi::{c_char, c_void};
 
 /// `DDE_ADVISE_CONNECT` (`DDE.H:37`).
-pub const DDE_ADVISE_CONNECT: i64 = -1;
+pub const DDE_ADVISE_CONNECT: i32 = -1;
 /// `DDE_ADVISE_DISCONNECT` (`DDE.H:38`).
-pub const DDE_ADVISE_DISCONNECT: i64 = -2;
+pub const DDE_ADVISE_DISCONNECT: i32 = -2;
 /// `CF_TEXT`, the clipboard format `Poke_Server` passes.
 pub const CF_TEXT: u32 = 1;
 /// `XTYP_POKE`, the transaction type `Poke_Server` passes.
@@ -156,43 +176,64 @@ pub fn global_server() -> *mut DDEServerClass {
 }
 
 /// `DDEServerClass::Callback` (`CCDDE.CPP:219-309`).
-pub fn callback(server: *mut DDEServerClass, data: *mut u8, length: i64) -> i32 {
+pub fn callback(server: *mut DDEServerClass, data: *mut u8, length: i32) -> i32 {
+    if server.is_null() {
+        return 0;
+    }
     unsafe { DDEServerClass::Callback(server, data, length) }
 }
 
 /// `DDE_Callback` (`CCDDE.CPP:86-89`): the wrapper over the global.
-pub fn dde_callback(data: *mut u8, length: i64) -> i32 {
+pub fn dde_callback(data: *mut u8, length: i32) -> i32 {
     init();
     unsafe { generated::DDE_Callback_29(data, length) }
 }
 
 /// `DDEServerClass::Enable` (`CCDDE.CPP:128-134`).
 pub fn enable(server: *mut DDEServerClass) {
+    if server.is_null() {
+        return;
+    }
     unsafe { DDEServerClass::Enable(server) }
 }
 
 /// `DDEServerClass::Disable` (`CCDDE.CPP:152-158`).
 pub fn disable(server: *mut DDEServerClass) {
+    if server.is_null() {
+        return;
+    }
     unsafe { DDEServerClass::Disable(server) }
 }
 
 /// `DDEServerClass::Get_MPlayer_Game_Info` (`CCDDE.CPP:310-313`).
 pub fn get_mplayer_game_info(server: *mut DDEServerClass) -> *mut c_char {
+    if server.is_null() {
+        return std::ptr::null_mut();
+    }
     unsafe { DDEServerClass::Get_MPlayer_Game_Info(server) }
 }
 
 /// `DDEServerClass::Get_MPlayer_Game_Info_Length` (`CCDDE.H:45`).
 pub fn get_mplayer_game_info_length(server: *mut DDEServerClass) -> i32 {
+    if server.is_null() {
+        return 0;
+    }
     unsafe { DDEServerClass::Get_MPlayer_Game_Info_Length(server) }
 }
 
 /// `DDEServerClass::Delete_MPlayer_Game_Info` (`CCDDE.CPP:331-339`).
 pub fn delete_mplayer_game_info(server: *mut DDEServerClass) {
+    if server.is_null() {
+        return;
+    }
     unsafe { DDEServerClass::Delete_MPlayer_Game_Info(server) }
 }
 
 /// `DDEServerClass::Time_Since_Heartbeat` (`CCDDE.CPP:355-358`).
 pub fn time_since_heartbeat(server: *mut DDEServerClass) -> i32 {
+    if server.is_null() {
+        return 0;
+    }
     unsafe { DDEServerClass::Time_Since_Heartbeat(server) }
 }
 
@@ -283,13 +324,13 @@ pub fn game_timer_get() -> *mut TimerClass {
 }
 
 /// `Instance_Class::id_inst` (the closure's static, `DDE.CPP:52`).
-pub fn id_inst_get() -> u64 {
+pub fn id_inst_get() -> u32 {
     init();
     unsafe { *generated::id_inst_5_get() }
 }
 
 /// Set `Instance_Class::id_inst`.
-pub fn id_inst_set(value: u64) {
+pub fn id_inst_set(value: u32) {
     init();
     unsafe { *generated::id_inst_5_get_mut() = value };
 }
@@ -340,7 +381,7 @@ pub fn uninit_result_set(result: i32) {
     unsafe { generated::CNC_CCDDE_TD_Uninit_Result_Set_16(result) }
 }
 
-pub fn timer_ticks_set(ticks: i64) {
+pub fn timer_ticks_set(ticks: i32) {
     init();
     unsafe { generated::CNC_CCDDE_TD_Timer_Ticks_Set_17(ticks) }
 }
@@ -371,13 +412,13 @@ pub unsafe extern "C" fn cnc_ccdde_td_global_server() -> *mut DDEServerClass {
 pub unsafe extern "C" fn cnc_ccdde_td_callback(
     server: *mut DDEServerClass,
     data: *mut u8,
-    length: i64,
+    length: i32,
 ) -> i32 {
     callback(server, data, length)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_dde_callback(data: *mut u8, length: i64) -> i32 {
+pub unsafe extern "C" fn cnc_ccdde_td_dde_callback(data: *mut u8, length: i32) -> i32 {
     dde_callback(data, length)
 }
 
@@ -478,22 +519,22 @@ pub unsafe extern "C" fn cnc_ccdde_td_game_timer_in_use_set(value: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_game_timer_started_get() -> i64 {
+pub unsafe extern "C" fn cnc_ccdde_td_game_timer_started_get() -> i32 {
     unsafe { (*game_timer_get()).Started }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_game_timer_started_set(value: i64) {
+pub unsafe extern "C" fn cnc_ccdde_td_game_timer_started_set(value: i32) {
     unsafe { (*game_timer_get()).Started = value };
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_game_timer_accumulated_get() -> i64 {
+pub unsafe extern "C" fn cnc_ccdde_td_game_timer_accumulated_get() -> i32 {
     unsafe { (*game_timer_get()).Accumulated }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_game_timer_accumulated_set(value: i64) {
+pub unsafe extern "C" fn cnc_ccdde_td_game_timer_accumulated_set(value: i32) {
     unsafe { (*game_timer_get()).Accumulated = value };
 }
 
@@ -503,12 +544,12 @@ pub unsafe extern "C" fn cnc_ccdde_td_game_timer_tick_type_get() -> u32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_id_inst_get() -> u64 {
+pub unsafe extern "C" fn cnc_ccdde_td_id_inst_get() -> u32 {
     id_inst_get()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_id_inst_set(value: u64) {
+pub unsafe extern "C" fn cnc_ccdde_td_id_inst_set(value: u32) {
     id_inst_set(value)
 }
 
@@ -553,7 +594,7 @@ pub unsafe extern "C" fn cnc_ccdde_td_uninit_result_set(result: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_ccdde_td_timer_ticks_set(ticks: i64) {
+pub unsafe extern "C" fn cnc_ccdde_td_timer_ticks_set(ticks: i32) {
     timer_ticks_set(ticks)
 }
 

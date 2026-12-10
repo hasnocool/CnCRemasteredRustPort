@@ -18,6 +18,23 @@
 //! only, which is ABI-compatible for the extra arguments on the
 //! harness platform (they are passed and ignored, as the shipped
 //! empty body ignores them).
+//!
+//! **Macro aliases excluded.** `W95TRACE.H:30-47` defines `TRACE`,
+//! `TRACE0`-`TRACE3` and `OutputDebugString` as preprocessor aliases
+//! for `OutputDebugStringW95`. They are compile-time aliases to the
+//! same no-op function, so Rust has no macro counterparts for them;
+//! callers use `output_debug_string_w95` (or the C ABI entry below)
+//! directly. No behaviour change.
+//!
+//! **Win32 width adaptations.** Inventory of `src/`: the only
+//! 64-bit integers are `VaArg::Int(i64)` / `VaArg::UInt(u64)` in
+//! `generated.rs`, inserted by `tools/patch_w95trace_output.py` as
+//! cpp2rust's synthetic variadic carrier. They are not Win32
+//! `long`/`unsigned long`/`DWORD`-origin (the sole named parameter
+//! is `LPCTSTR`, lowered to `*const c_char`), and are deliberately
+//! kept 64-bit so the variadic tail can carry 64-bit values; the
+//! shipped body is `#if 0`, so no variant is ever constructed or
+//! read. No other `i64`/`u64` occurs in `src/`.
 
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]

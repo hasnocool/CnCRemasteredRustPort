@@ -144,7 +144,7 @@ fn sequential_scenario() {
     let mut pkt = packet(payload, anon_9_DDE_PACKET_START_MPLAYER_GAME);
     record_reset();
     unsafe { (*server).LastHeartbeat = 999 };
-    assert_eq!(callback(server, pkt.as_mut_ptr(), pkt.len() as i64), 1);
+    assert_eq!(callback(server, pkt.as_mut_ptr(), pkt.len() as i32), 1);
     assert_eq!(debug_msg(0), "C&C95 - Received start game packet.");
     assert_eq!(get_mplayer_game_info_length(server), payload.len() as i32);
     assert_eq!(unsafe { (*server).LastHeartbeat }, 0);
@@ -158,7 +158,7 @@ fn sequential_scenario() {
     let mut tickle = packet(&[], anon_9_DDE_TICKLE);
     record_reset();
     assert_eq!(
-        callback(server, tickle.as_mut_ptr(), tickle.len() as i64),
+        callback(server, tickle.as_mut_ptr(), tickle.len() as i32),
         1
     );
     assert_eq!(debug_msg(0), "C&C95 - Received 'tickle' packet.");
@@ -174,7 +174,7 @@ fn sequential_scenario() {
     let mut beat = packet(&[], anon_9_DDE_PACKET_HEART_BEAT);
     record_reset();
     timer_ticks_set(5000);
-    assert_eq!(callback(server, beat.as_mut_ptr(), beat.len() as i64), 1);
+    assert_eq!(callback(server, beat.as_mut_ptr(), beat.len() as i32), 1);
     assert_eq!(debug_msg(0), "C&C95 - Received heart beat packet.");
     assert_eq!(unsafe { (*server).LastHeartbeat }, 5000);
     timer_ticks_set(5100);
@@ -182,14 +182,14 @@ fn sequential_scenario() {
 
     // --- heart-beat with the timer not in use ---
     game_timer_in_use_set(0);
-    assert_eq!(callback(server, beat.as_mut_ptr(), beat.len() as i64), 1);
+    assert_eq!(callback(server, beat.as_mut_ptr(), beat.len() as i32), 1);
     assert_eq!(unsafe { (*server).LastHeartbeat }, 0);
 
     // --- unrecognised packet type still returns TRUE ---
     record_reset();
     let mut unknown = packet(&[1, 2, 3], 99);
     assert_eq!(
-        callback(server, unknown.as_mut_ptr(), unknown.len() as i64),
+        callback(server, unknown.as_mut_ptr(), unknown.len() as i32),
         1
     );
     assert_eq!(debug_msg(0), "C&C95 - Received unrecognised packet.");

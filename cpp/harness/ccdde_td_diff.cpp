@@ -52,15 +52,15 @@
 /* Defined in CCDDE.CPP without a header declaration. */
 extern Instance_Class *DDE_Class;
 extern BOOL CC95AlreadyRunning;
-BOOL CALLBACK DDE_Callback(unsigned char *data, long length);
+BOOL CALLBACK DDE_Callback(unsigned char *data, int32_t length);
 
 extern "C" {
 void *cnc_ccdde_td_create(void);
 void cnc_ccdde_td_destroy(void *server);
 void *cnc_ccdde_td_global_server_init(void);
 void *cnc_ccdde_td_global_server(void);
-int cnc_ccdde_td_callback(void *server, unsigned char *data, long length);
-int cnc_ccdde_td_dde_callback(unsigned char *data, long length);
+int cnc_ccdde_td_callback(void *server, unsigned char *data, int32_t length);
+int cnc_ccdde_td_dde_callback(unsigned char *data, int32_t length);
 void cnc_ccdde_td_enable(void *server);
 void cnc_ccdde_td_disable(void *server);
 char *cnc_ccdde_td_get_mplayer_game_info(void *server);
@@ -78,13 +78,13 @@ void *cnc_ccdde_td_main_window_get(void);
 void cnc_ccdde_td_main_window_set(void *value);
 int cnc_ccdde_td_game_timer_in_use_get(void);
 void cnc_ccdde_td_game_timer_in_use_set(int value);
-long cnc_ccdde_td_game_timer_started_get(void);
-void cnc_ccdde_td_game_timer_started_set(long value);
-long cnc_ccdde_td_game_timer_accumulated_get(void);
-void cnc_ccdde_td_game_timer_accumulated_set(long value);
+int32_t cnc_ccdde_td_game_timer_started_get(void);
+void cnc_ccdde_td_game_timer_started_set(int32_t value);
+int32_t cnc_ccdde_td_game_timer_accumulated_get(void);
+void cnc_ccdde_td_game_timer_accumulated_set(int32_t value);
 unsigned cnc_ccdde_td_game_timer_tick_type_get(void);
-unsigned long cnc_ccdde_td_id_inst_get(void);
-void cnc_ccdde_td_id_inst_set(unsigned long value);
+uint32_t cnc_ccdde_td_id_inst_get(void);
+void cnc_ccdde_td_id_inst_set(uint32_t value);
 int cnc_ccdde_td_process_pokes_get(void);
 const char *cnc_ccdde_td_ascii_name_get(void);
 const void *cnc_ccdde_td_record_get(void);
@@ -93,7 +93,7 @@ void cnc_ccdde_td_connect_result_set(void *handle);
 void cnc_ccdde_td_transact_result_set(void *result);
 void cnc_ccdde_td_disconnect_result_set(int result);
 void cnc_ccdde_td_uninit_result_set(int result);
-void cnc_ccdde_td_timer_ticks_set(long ticks);
+void cnc_ccdde_td_timer_ticks_set(int32_t ticks);
 int cnc_ccdde_td_get_is_enabled(void *server);
 void cnc_ccdde_td_set_is_enabled(void *server, int value);
 int cnc_ccdde_td_get_last_heartbeat(void *server);
@@ -147,11 +147,11 @@ static void CompareRecorders(const char *where)
 	CHECK(cpp_rec->UninitCalls == rs_rec->UninitCalls,
 		"%s UninitCalls cpp=%d rs=%d", where, cpp_rec->UninitCalls, rs_rec->UninitCalls);
 	CHECK(cpp_rec->UninitId == rs_rec->UninitId,
-		"%s UninitId cpp=%lu rs=%lu", where, cpp_rec->UninitId, rs_rec->UninitId);
+		"%s UninitId cpp=%u rs=%u", where, cpp_rec->UninitId, rs_rec->UninitId);
 	CHECK(cpp_rec->ConnectCalls == rs_rec->ConnectCalls,
 		"%s ConnectCalls cpp=%d rs=%d", where, cpp_rec->ConnectCalls, rs_rec->ConnectCalls);
 	CHECK(cpp_rec->ConnectId == rs_rec->ConnectId,
-		"%s ConnectId cpp=%lu rs=%lu", where, cpp_rec->ConnectId, rs_rec->ConnectId);
+		"%s ConnectId cpp=%u rs=%u", where, cpp_rec->ConnectId, rs_rec->ConnectId);
 	CHECK(cpp_rec->ConnectName == rs_rec->ConnectName,
 		"%s ConnectName cpp=%p rs=%p", where, cpp_rec->ConnectName, rs_rec->ConnectName);
 	CHECK(cpp_rec->ConnectTopic == rs_rec->ConnectTopic,
@@ -172,7 +172,7 @@ static void CompareRecorders(const char *where)
 	CHECK(cpp_rec->TransactCalls == rs_rec->TransactCalls,
 		"%s TransactCalls cpp=%d rs=%d", where, cpp_rec->TransactCalls, rs_rec->TransactCalls);
 	CHECK(cpp_rec->TransactLen == rs_rec->TransactLen,
-		"%s TransactLen cpp=%lu rs=%lu", where, cpp_rec->TransactLen, rs_rec->TransactLen);
+		"%s TransactLen cpp=%u rs=%u", where, cpp_rec->TransactLen, rs_rec->TransactLen);
 	CHECK(cpp_rec->TransactConv == rs_rec->TransactConv,
 		"%s TransactConv cpp=%p rs=%p", where, cpp_rec->TransactConv, rs_rec->TransactConv);
 	CHECK(cpp_rec->TransactTopic == rs_rec->TransactTopic,
@@ -182,7 +182,7 @@ static void CompareRecorders(const char *where)
 	CHECK(cpp_rec->TransactType == rs_rec->TransactType,
 		"%s TransactType cpp=%u rs=%u", where, cpp_rec->TransactType, rs_rec->TransactType);
 	CHECK(cpp_rec->TransactTimeout == rs_rec->TransactTimeout,
-		"%s TransactTimeout cpp=%lu rs=%lu", where, cpp_rec->TransactTimeout,
+		"%s TransactTimeout cpp=%u rs=%u", where, cpp_rec->TransactTimeout,
 		rs_rec->TransactTimeout);
 	CHECK(cpp_rec->TransactResult == rs_rec->TransactResult,
 		"%s TransactResult cpp=%p rs=%p", where, cpp_rec->TransactResult, rs_rec->TransactResult);
@@ -205,7 +205,7 @@ static void CompareRecorders(const char *where)
 	CHECK(cpp_rec->EnableCbLast == rs_rec->EnableCbLast,
 		"%s EnableCbLast cpp=%d rs=%d", where, cpp_rec->EnableCbLast, rs_rec->EnableCbLast);
 	CHECK(cpp_rec->TimerTicks == rs_rec->TimerTicks,
-		"%s TimerTicks cpp=%ld rs=%ld", where, cpp_rec->TimerTicks, rs_rec->TimerTicks);
+		"%s TimerTicks cpp=%d rs=%d", where, cpp_rec->TimerTicks, rs_rec->TimerTicks);
 }
 
 static void ResetBoth()
@@ -247,8 +247,8 @@ static void CompareServer(DDEServerClass *cpp_srv, void *rs_srv, const char *whe
 	CHECK((int)Instance_Class::process_pokes == cnc_ccdde_td_process_pokes_get(),
 		"%s process_pokes cpp=%d rs=%d", where, (int)Instance_Class::process_pokes,
 		cnc_ccdde_td_process_pokes_get());
-	CHECK((unsigned long)Instance_Class::id_inst == cnc_ccdde_td_id_inst_get(),
-		"%s id_inst cpp=%lu rs=%lu", where, (unsigned long)Instance_Class::id_inst,
+	CHECK((uint32_t)Instance_Class::id_inst == cnc_ccdde_td_id_inst_get(),
+		"%s id_inst cpp=%u rs=%u", where, (uint32_t)Instance_Class::id_inst,
 		cnc_ccdde_td_id_inst_get());
 }
 
@@ -356,7 +356,7 @@ int main()
 		cnc_ccdde_td_destroy(rs2);
 		const CNC_CCDDE_TD_Record *rec = CNC_CCDDE_TD_Record_Get();
 		CHECK(rec->UninitCalls == 1 && rec->UninitId == 0x99,
-			"shipped destroy uninit calls=%d id=%lu", rec->UninitCalls, rec->UninitId);
+			"shipped destroy uninit calls=%d id=%u", rec->UninitCalls, rec->UninitId);
 		CompareRecorders("destroy2");
 		/* Re-point both globals at fresh instances for what follows:
 		** the shipped dtor deleted DDE_Class on both sides. */
@@ -442,8 +442,8 @@ int main()
 		cpp_srv->LastHeartbeat = 999;
 		cnc_ccdde_td_set_last_heartbeat(rs_srv, 999);
 		ResetBoth();
-		int cpp_r = cpp_srv->Callback(buf, (long)total);
-		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (long)total);
+		int cpp_r = cpp_srv->Callback(buf, (int32_t)total);
+		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (int32_t)total);
 		CHECK(cpp_r == TRUE && rs_r == TRUE, "start cpp=%d rs=%d", cpp_r, rs_r);
 		CHECK(std::strcmp(CNC_CCDDE_TD_Record_Get()->DebugMsgs[0],
 				"C&C95 - Received start game packet.") == 0,
@@ -464,8 +464,8 @@ int main()
 	{
 		unsigned char buf[16];
 		unsigned long total = BuildPacket(buf, nullptr, 0, DDEServerClass::DDE_TICKLE);
-		int cpp_r = cpp_srv->Callback(buf, (long)total);
-		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (long)total);
+		int cpp_r = cpp_srv->Callback(buf, (int32_t)total);
+		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (int32_t)total);
 		CHECK(cpp_r == TRUE && rs_r == TRUE, "tickle cpp=%d rs=%d", cpp_r, rs_r);
 		CHECK(std::strcmp(CNC_CCDDE_TD_Record_Get()->DebugMsgs[0],
 				"C&C95 - Received 'tickle' packet.") == 0,
@@ -488,8 +488,8 @@ int main()
 		ResetBoth();
 		CNC_CCDDE_TD_Timer_Ticks_Set(5000);
 		cnc_ccdde_td_timer_ticks_set(5000);
-		int cpp_r = cpp_srv->Callback(buf, (long)total);
-		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (long)total);
+		int cpp_r = cpp_srv->Callback(buf, (int32_t)total);
+		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (int32_t)total);
 		CHECK(cpp_r == TRUE && rs_r == TRUE, "beat cpp=%d rs=%d", cpp_r, rs_r);
 		CHECK(std::strcmp(CNC_CCDDE_TD_Record_Get()->DebugMsgs[0],
 				"C&C95 - Received heart beat packet.") == 0,
@@ -497,10 +497,10 @@ int main()
 		CHECK(cpp_srv->LastHeartbeat == 5000, "shipped beat stamp=%d",
 			cpp_srv->LastHeartbeat);
 		CHECK(GameTimer.Accumulated == cnc_ccdde_td_game_timer_accumulated_get(),
-			"beat accumulated cpp=%ld rs=%ld", GameTimer.Accumulated,
+			"beat accumulated cpp=%d rs=%d", GameTimer.Accumulated,
 			cnc_ccdde_td_game_timer_accumulated_get());
 		CHECK(GameTimer.Started == cnc_ccdde_td_game_timer_started_get(),
-			"beat started cpp=%ld rs=%ld", GameTimer.Started,
+			"beat started cpp=%d rs=%d", GameTimer.Started,
 			cnc_ccdde_td_game_timer_started_get());
 		CompareServer(cpp_srv, rs_srv, "beat-inuse");
 		CompareRecorders("beat-inuse");
@@ -511,7 +511,7 @@ int main()
 		CHECK(cpp_since == 100 && rs_since == 100, "since cpp=%d rs=%d",
 			cpp_since, rs_since);
 		CHECK(GameTimer.Accumulated == cnc_ccdde_td_game_timer_accumulated_get(),
-			"since accumulated cpp=%ld rs=%ld", GameTimer.Accumulated,
+			"since accumulated cpp=%d rs=%d", GameTimer.Accumulated,
 			cnc_ccdde_td_game_timer_accumulated_get());
 	}
 
@@ -523,8 +523,8 @@ int main()
 		GameTimerInUse = false;
 		cnc_ccdde_td_game_timer_in_use_set(FALSE);
 		ResetBoth();
-		int cpp_r = cpp_srv->Callback(buf, (long)total);
-		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (long)total);
+		int cpp_r = cpp_srv->Callback(buf, (int32_t)total);
+		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (int32_t)total);
 		CHECK(cpp_r == TRUE && rs_r == TRUE, "beat-off cpp=%d rs=%d", cpp_r, rs_r);
 		CHECK(cpp_srv->LastHeartbeat == 0, "shipped beat-off stamp=%d",
 			cpp_srv->LastHeartbeat);
@@ -538,8 +538,8 @@ int main()
 		unsigned char buf[16];
 		unsigned long total = BuildPacket(buf,
 			reinterpret_cast<const unsigned char *>("\x01\x02\x03"), 3, 99);
-		int cpp_r = cpp_srv->Callback(buf, (long)total);
-		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (long)total);
+		int cpp_r = cpp_srv->Callback(buf, (int32_t)total);
+		int rs_r = cnc_ccdde_td_callback(rs_srv, buf, (int32_t)total);
 		CHECK(cpp_r == TRUE && rs_r == TRUE, "unknown cpp=%d rs=%d", cpp_r, rs_r);
 		CHECK(std::strcmp(CNC_CCDDE_TD_Record_Get()->DebugMsgs[0],
 				"C&C95 - Received unrecognised packet.") == 0,
@@ -600,10 +600,10 @@ int main()
 				rec->TransactTopic == Sentinel(0xE0) &&
 				rec->TransactFormat == (unsigned)CF_TEXT &&
 				rec->TransactType == (unsigned)XTYP_POKE &&
-				rec->TransactTimeout == 60UL * 1000UL &&
+				rec->TransactTimeout == 60000u &&
 				std::memcmp(rec->TransactData, framed, framed_len) == 0 &&
 				rec->DisconnectCalls == 1 && rec->DisconnectHandle == Sentinel(0xC2),
-			"shipped send-ok len=%lu conv=%p topic=%p fmt=%u type=%u timeout=%lu disc=%d",
+			"shipped send-ok len=%u conv=%p topic=%p fmt=%u type=%u timeout=%u disc=%d",
 			rec->TransactLen, rec->TransactConv, rec->TransactTopic, rec->TransactFormat,
 			rec->TransactType, rec->TransactTimeout, rec->DisconnectCalls);
 		CompareRecorders("send-ok");
@@ -646,7 +646,7 @@ int main()
 	{
 		const CNC_CCDDE_TD_Record *rec = CNC_CCDDE_TD_Record_Get();
 		CHECK(rec->UninitCalls == 1 && rec->UninitId == 0x99,
-			"shipped final destroy uninit calls=%d id=%lu", rec->UninitCalls, rec->UninitId);
+			"shipped final destroy uninit calls=%d id=%u", rec->UninitCalls, rec->UninitId);
 		CompareRecorders("destroy-final");
 	}
 

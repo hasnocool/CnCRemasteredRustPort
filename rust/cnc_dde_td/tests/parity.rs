@@ -10,8 +10,8 @@ use cnc_dde_td::{
     ascii_name_get, close_poke_connection, connect_result_set, create, dde_callback, destroy,
     disconnect_result_set, enable_callback, id_inst_get, id_inst_set, open_poke_connection,
     poke_server, process_pokes_get, process_pokes_set, record_get, record_reset,
-    test_server_running, transact_result_set, CF_TEXT, DDE_ADVISE_CONNECT, DDE_ADVISE_DISCONNECT,
-    POKE_TIMEOUT, XTYP_POKE,
+    test_server_running, transact_result_set, CNC_DDE_TD_Record, CF_TEXT, DDE_ADVISE_CONNECT,
+    DDE_ADVISE_DISCONNECT, POKE_TIMEOUT, XTYP_POKE,
 };
 use std::ffi::c_void;
 
@@ -69,12 +69,24 @@ fn sequential_scenario() {
         assert!((*inst).hwnd.is_null());
     }
     assert_eq!(id_inst_get(), 0x1234);
+    // Win32 DWORD widths (DDE.H:85,145-146,155): recorder DWORD fields
+    // are u32, so the shared record layout packs them at 4-byte offsets.
+    assert_eq!(std::mem::offset_of!(CNC_DDE_TD_Record, UninitId), 4);
+    assert_eq!(std::mem::offset_of!(CNC_DDE_TD_Record, ConnectId), 16);
+    assert_eq!(std::mem::offset_of!(CNC_DDE_TD_Record, TransactLen), 80);
+    assert_eq!(
+        std::mem::offset_of!(CNC_DDE_TD_Record, TransactTimeout),
+        112
+    );
+    assert_eq!(std::mem::size_of_val(&CNC_DDE_TD_Record::default()), 200);
+    id_inst_set(u32::MAX);
+    assert_eq!(id_inst_get(), u32::MAX);
+    id_inst_set(0x1234);
     assert_eq!(process_pokes_get(), 0);
     // ascii_name is zero-filled storage; the dead constructor path is
     // the only writer and it never runs.
     let ascii = unsafe { std::slice::from_raw_parts(ascii_name_get() as *const u8, 32) };
     assert!(ascii.iter().all(|&b| b == 0));
-
     // Enable_Callback echoes its argument into the static (DDE.CPP:170-174).
     assert_eq!(enable_callback(inst, 1), 1);
     assert_eq!(process_pokes_get(), 1);
@@ -101,7 +113,7 @@ fn sequential_scenario() {
     let mut data = [0xDEu8, 0xAD, 0xBE, 0xEF, 0x01, 0x02];
     record_reset();
     transact_result_set(sentinel(0xD0));
-    assert_eq!(poke_server(inst, data.as_mut_ptr(), data.len() as u64), 1);
+    assert_eq!(poke_server(inst, data.as_mut_ptr(), data.len() as u32), 1);
     unsafe {
         let rec = &*record_get();
         assert_eq!(rec.TransactCalls, 1);

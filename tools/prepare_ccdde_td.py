@@ -24,6 +24,10 @@ What the pre-pass does:
 4. asserts every live member is still present;
 5. compiles both translation units under the exact flags
    `regen_ccdde_td.sh` uses and requires 0 errors.
+6. pins every Win32 `long`/`DWORD` reaching the translation to a
+   fixed 32-bit spelling (`int32_t`/`uint32_t`): Win32 `long` and
+   `DWORD` are 32-bit, the shim's Linux `long`/`unsigned long` are
+   64-bit, and cpp2rust would otherwise emit `i64`/`u64`.
 
 Deterministic and byte-stable from the pristine sources.
 
@@ -40,12 +44,12 @@ PRISTINE_H = ROOT / "CnC_Remastered_Collection" / "TIBERIANDAWN" / "CCDDE.H"
 PRISTINE_DDE_H = ROOT / "CnC_Remastered_Collection" / "TIBERIANDAWN" / "DDE.H"
 
 MEMBERS = (
-    "BOOL CALLBACK DDE_Callback (unsigned char *data, long length)",
+    "BOOL CALLBACK DDE_Callback (unsigned char *data, int32_t length)",
     "DDEServerClass::DDEServerClass(void)",
     "void DDEServerClass::Enable(void)",
     "void DDEServerClass::Disable(void)",
     "DDEServerClass::~DDEServerClass(void)",
-    "BOOL DDEServerClass::Callback(unsigned char *data, long length)",
+    "BOOL DDEServerClass::Callback(unsigned char *data, int32_t length)",
     "char *DDEServerClass::Get_MPlayer_Game_Info (void)",
     "void DDEServerClass::Delete_MPlayer_Game_Info(void)",
     "int DDEServerClass::Time_Since_Heartbeat(void)",
@@ -60,6 +64,13 @@ FLAGS = [
 ]
 
 
+def pin(text: str, pairs, where: str) -> str:
+    for old, new in pairs:
+        if text.count(old) != 1:
+            raise SystemExit(f"prepare_ccdde_td: {where} width pin {old!r} not found once")
+        text = text.replace(old, new, 1)
+    return text
+
 def derive_cpp(text: str) -> str:
     old = '#include <timer.h>'
     if text.count(old) != 1:
@@ -68,21 +79,41 @@ def derive_cpp(text: str) -> str:
     old = '#include "ccdde.h"'
     if text.count(old) != 1:
         raise SystemExit("prepare_ccdde_td: ccdde.h include not found once")
-    return text.replace(old, '#include "ccdde_td.h"', 1)
+    text = text.replace(old, '#include "ccdde_td.h"', 1)
+    return pin(text, (
+        ("BOOL CALLBACK DDE_Callback (unsigned char *data, long length)",
+         "BOOL CALLBACK DDE_Callback (unsigned char *data, int32_t length)"),
+        ("BOOL DDEServerClass::Callback(unsigned char *data, long length)",
+         "BOOL DDEServerClass::Callback(unsigned char *data, int32_t length)"),
+    ), "ccdde_td.cpp")
 
 
 def derive_ccdde_header(text: str) -> str:
     old = '#include "dde.h"'
     if text.count(old) != 1:
         raise SystemExit("prepare_ccdde_td: dde.h include not found once")
-    return text.replace(old, '#include "dde_td.h"', 1)
+    text = text.replace(old, '#include "dde_td.h"', 1)
+    return pin(text, (
+        ("Callback(unsigned char *data, long length)",
+         "Callback(unsigned char *data, int32_t length)"),
+    ), "ccdde_td.h")
 
 
 def derive_dde_header(text: str) -> str:
     anchor = "#define\t__DDE_H\n"
     if text.count(anchor) != 1:
         raise SystemExit("prepare_ccdde_td: __DDE_H guard not found once")
-    return text.replace(anchor, anchor + '\n#include "ccddestub_td.h"\n', 1)
+    text = text.replace(anchor, anchor + '\n#include "ccddestub_td.h"\n', 1)
+    return pin(text, (
+        ("Poke_Server( LPBYTE, DWORD)", "Poke_Server( LPBYTE, uint32_t)"),
+        ("Register_Server( BOOL (CALLBACK *)(LPBYTE, long))",
+         "Register_Server( BOOL (CALLBACK *)(LPBYTE, int32_t))"),
+        ("\t\t\tlong length\t\t\t\t// if >0 length of received data",
+         "\t\t\tint32_t length\t\t\t\t// if >0 length of received data"),
+        ("DWORD  dwData1,", "uint32_t  dwData1,"),
+        ("DWORD  dwData2 ", "uint32_t  dwData2 "),
+        ("static DWORD id_inst;", "static uint32_t id_inst;"),
+    ), "dde_td.h")
 
 
 def compile_check(root: Path, name: str) -> None:

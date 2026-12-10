@@ -51,12 +51,12 @@ int cnc_dde_td_enable_callback(void *instance, int flag);
 int cnc_dde_td_test_server_running(void *instance, void *name);
 int cnc_dde_td_open_poke_connection(void *instance, void *name);
 int cnc_dde_td_close_poke_connection(void *instance);
-int cnc_dde_td_poke_server(void *instance, unsigned char *data, unsigned long length);
+int cnc_dde_td_poke_server(void *instance, unsigned char *data, uint32_t length);
 void *cnc_dde_td_dde_callback(unsigned dde_event, unsigned u_fmt, void *hconv,
-	void *hsz1, void *hsz2, void *hdata, unsigned long data1,
-	unsigned long data2);
-unsigned long cnc_dde_td_id_inst_get(void);
-void cnc_dde_td_id_inst_set(unsigned long value);
+	void *hsz1, void *hsz2, void *hdata, uint32_t data1,
+	uint32_t data2);
+uint32_t cnc_dde_td_id_inst_get(void);
+void cnc_dde_td_id_inst_set(uint32_t value);
 int cnc_dde_td_process_pokes_get(void);
 void cnc_dde_td_process_pokes_set(int value);
 const char *cnc_dde_td_ascii_name_get(void);
@@ -114,13 +114,13 @@ static void CompareRecorders(const char *where)
 	CHECK(cpp_rec->UninitCalls == rs_rec->UninitCalls,
 		"%s UninitCalls cpp=%d rs=%d", where, cpp_rec->UninitCalls, rs_rec->UninitCalls);
 	CHECK(cpp_rec->UninitId == rs_rec->UninitId,
-		"%s UninitId cpp=%lu rs=%lu", where, cpp_rec->UninitId, rs_rec->UninitId);
+		"%s UninitId cpp=%u rs=%u", where, cpp_rec->UninitId, rs_rec->UninitId);
 	CHECK(cpp_rec->UninitResult == rs_rec->UninitResult,
 		"%s UninitResult cpp=%d rs=%d", where, cpp_rec->UninitResult, rs_rec->UninitResult);
 	CHECK(cpp_rec->ConnectCalls == rs_rec->ConnectCalls,
 		"%s ConnectCalls cpp=%d rs=%d", where, cpp_rec->ConnectCalls, rs_rec->ConnectCalls);
 	CHECK(cpp_rec->ConnectId == rs_rec->ConnectId,
-		"%s ConnectId cpp=%lu rs=%lu", where, cpp_rec->ConnectId, rs_rec->ConnectId);
+		"%s ConnectId cpp=%u rs=%u", where, cpp_rec->ConnectId, rs_rec->ConnectId);
 	CHECK(cpp_rec->ConnectName == rs_rec->ConnectName,
 		"%s ConnectName cpp=%p rs=%p", where, cpp_rec->ConnectName, rs_rec->ConnectName);
 	CHECK(cpp_rec->ConnectTopic == rs_rec->ConnectTopic,
@@ -141,7 +141,7 @@ static void CompareRecorders(const char *where)
 	CHECK(cpp_rec->TransactCalls == rs_rec->TransactCalls,
 		"%s TransactCalls cpp=%d rs=%d", where, cpp_rec->TransactCalls, rs_rec->TransactCalls);
 	CHECK(cpp_rec->TransactLen == rs_rec->TransactLen,
-		"%s TransactLen cpp=%lu rs=%lu", where, cpp_rec->TransactLen, rs_rec->TransactLen);
+		"%s TransactLen cpp=%u rs=%u", where, cpp_rec->TransactLen, rs_rec->TransactLen);
 	CHECK(cpp_rec->TransactConv == rs_rec->TransactConv,
 		"%s TransactConv cpp=%p rs=%p", where, cpp_rec->TransactConv, rs_rec->TransactConv);
 	CHECK(cpp_rec->TransactTopic == rs_rec->TransactTopic,
@@ -151,7 +151,7 @@ static void CompareRecorders(const char *where)
 	CHECK(cpp_rec->TransactType == rs_rec->TransactType,
 		"%s TransactType cpp=%u rs=%u", where, cpp_rec->TransactType, rs_rec->TransactType);
 	CHECK(cpp_rec->TransactTimeout == rs_rec->TransactTimeout,
-		"%s TransactTimeout cpp=%lu rs=%lu", where, cpp_rec->TransactTimeout,
+		"%s TransactTimeout cpp=%u rs=%u", where, cpp_rec->TransactTimeout,
 		rs_rec->TransactTimeout);
 	CHECK(cpp_rec->TransactResult == rs_rec->TransactResult,
 		"%s TransactResult cpp=%p rs=%p", where, cpp_rec->TransactResult, rs_rec->TransactResult);
@@ -163,7 +163,7 @@ static void CompareRecorders(const char *where)
 		"%s TransactData differs", where);
 }
 
-static void ResetBoth(unsigned long id_inst)
+static void ResetBoth(uint32_t id_inst)
 {
 	CNC_DDE_TD_Record_Reset();
 	cnc_dde_td_record_reset();
@@ -199,9 +199,9 @@ static void CompareFields(Instance_Class *cpp_inst, void *rs_inst, const char *w
 	CHECK(cpp_inst->dde_error == cnc_dde_td_get_dde_error(rs_inst),
 		"%s dde_error cpp=%d rs=%d", where, cpp_inst->dde_error,
 		cnc_dde_td_get_dde_error(rs_inst));
-	CHECK((unsigned long)Instance_Class::id_inst == cnc_dde_td_id_inst_get(),
+	CHECK((unsigned long)Instance_Class::id_inst == (unsigned long)cnc_dde_td_id_inst_get(),
 		"%s id_inst cpp=%lu rs=%lu", where, (unsigned long)Instance_Class::id_inst,
-		cnc_dde_td_id_inst_get());
+		(unsigned long)cnc_dde_td_id_inst_get());
 	CHECK((int)Instance_Class::process_pokes == cnc_dde_td_process_pokes_get(),
 		"%s process_pokes cpp=%d rs=%d", where, (int)Instance_Class::process_pokes,
 		cnc_dde_td_process_pokes_get());
@@ -270,7 +270,7 @@ int main()
 		CHECK(rec->ConnectCalls == 1 && rec->ConnectId == 0x1234 &&
 				rec->ConnectName == Sentinel(0xB1) &&
 				rec->ConnectTopic == Sentinel(0xB0) && rec->ConnectContext == nullptr,
-			"shipped DdeConnect args id=%lu name=%p topic=%p ctx=%p calls=%d",
+			"shipped DdeConnect args id=%u name=%p topic=%p ctx=%p calls=%d",
 			rec->ConnectId, rec->ConnectName, rec->ConnectTopic, rec->ConnectContext,
 			rec->ConnectCalls);
 		CompareFields(cpp_inst, rs_inst, "open-ok");
@@ -294,7 +294,7 @@ int main()
 				rec->TransactType == (unsigned)XTYP_POKE &&
 				rec->TransactTimeout == 60UL * 1000UL &&
 				std::memcmp(rec->TransactData, data, 6) == 0,
-			"shipped transaction len=%lu conv=%p topic=%p fmt=%u type=%u timeout=%lu",
+			"shipped transaction len=%u conv=%p topic=%p fmt=%u type=%u timeout=%u",
 			rec->TransactLen, rec->TransactConv, rec->TransactTopic, rec->TransactFormat,
 			rec->TransactType, rec->TransactTimeout);
 		CompareRecorders("poke-ok");
@@ -393,7 +393,7 @@ int main()
 	{
 		const CNC_DDE_TD_Record *rec = CNC_DDE_TD_Record_Get();
 		CHECK(rec->UninitCalls == 1 && rec->UninitId == 0x5678,
-			"shipped uninit calls=%d id=%lu", rec->UninitCalls, rec->UninitId);
+			"shipped uninit calls=%d id=%u", rec->UninitCalls, rec->UninitId);
 		CompareRecorders("destroy");
 	}
 

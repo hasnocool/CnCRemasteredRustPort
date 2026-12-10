@@ -21,15 +21,21 @@ What the pre-pass does:
    `#include "ddestub_td.h"` after the `__DDE_H` guard (the stub
    carries the DDEML handle types, entry points and recorder the live
    bodies reach -- see `ddestub_td.h`);
-3. asserts every live member is still present and the `#if (0)` bodies
+3. pins Win32 `DWORD`/`LPDWORD` to `uint32_t`/`uint32_t *` in both
+   derived files: the shim's `DWORD` is `unsigned long` (64-bit on
+   Linux) while Win32 `DWORD` is 32-bit, so `id_inst`, `Poke_Server`'s
+   length and `dde_callback`'s `dwData1`/`dwData2` must be `uint32_t`
+   for the C++ side to match the Rust `u32` side;
+4. asserts every live member is still present and the `#if (0)` bodies
    were not resurrected;
-4. compiles both translation units under the exact flags
+5. compiles both translation units under the exact flags
    `regen_dde_td.sh` uses and requires 0 errors.
 
 Deterministic and byte-stable from the pristine sources.
 
 Usage: prepare_dde_td.py [DIR]
 """
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -46,9 +52,9 @@ MEMBERS = (
     "Instance_Class::Test_Server_Running( HSZ name )",
     "Instance_Class::Open_Poke_Connection( HSZ name )",
     "Instance_Class::Close_Poke_Connection( void )",
-    "Instance_Class::Poke_Server( LPBYTE poke_data, DWORD poke_length )",
+    "Instance_Class::Poke_Server( LPBYTE poke_data, uint32_t poke_length )",
     "Instance_Class::dde_callback(",
-    "DWORD\tInstance_Class::id_inst;",
+    "uint32_t\tInstance_Class::id_inst;",
 )
 
 FLAGS = [
@@ -59,18 +65,30 @@ FLAGS = [
 ]
 
 
+def pin_win32_widths(text: str, name: str) -> str:
+    # LPDWORD first: `(LPDWORD) NULL` -> `(uint32_t *) NULL`.
+    text, n_ptr = re.subn(r"\bLPDWORD\b", "uint32_t *", text)
+    text, n_dword = re.subn(r"\bDWORD\b", "uint32_t", text)
+    if n_dword == 0:
+        raise SystemExit(f"prepare_dde_td: no DWORD to pin in {name}")
+    if re.search(r"\b(?:LP)?DWORD\b", text):
+        raise SystemExit(f"prepare_dde_td: unpinned DWORD remains in {name}")
+    return text
+
+
 def derive_cpp(text: str) -> str:
     old = '#include\t"dde.h"'
     if text.count(old) != 1:
         raise SystemExit("prepare_dde_td: dde.h include not found once")
-    return text.replace(old, '#include "dde_td.h"', 1)
+    return pin_win32_widths(text.replace(old, '#include "dde_td.h"', 1), "dde_td.cpp")
 
 
 def derive_header(text: str) -> str:
     anchor = "#define\t__DDE_H\n"
     if text.count(anchor) != 1:
         raise SystemExit("prepare_dde_td: __DDE_H guard not found once")
-    return text.replace(anchor, anchor + '\n#include "ddestub_td.h"\n', 1)
+    text = text.replace(anchor, anchor + '\n#include "ddestub_td.h"\n', 1)
+    return pin_win32_widths(text, "dde_td.h")
 
 
 def compile_check(root: Path, name: str) -> None:

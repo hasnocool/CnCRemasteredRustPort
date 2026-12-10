@@ -84,7 +84,7 @@ class	Instance_Class {
 		Send data routine:
 		- sends an unsolicited packet of data to the remote server
 		.....................................................................*/
-		BOOL	Poke_Server( LPBYTE, DWORD);
+		BOOL	Poke_Server( LPBYTE, uint32_t);
 
 		/*.....................................................................
 		Send data routine:
@@ -144,8 +144,8 @@ class	Instance_Class {
 			HSZ  hsz1,			// handle of a string
 			HSZ  hsz2,			// handle of a string
 			HDDEDATA  hdata,	// handle of a global memory object
-			DWORD  dwData1,	// transaction-specific data
-			DWORD  dwData2 	// transaction-specific data
+			uint32_t  dwData1,	// transaction-specific data
+			uint32_t  dwData2 	// transaction-specific data
 			);
 		HANDLE	instance;	// this application's instance
 		HWND		hwnd;			// valid window handle
@@ -154,7 +154,7 @@ class	Instance_Class {
 		member variables
 		.....................................................................*/
 
-		static DWORD id_inst;			// instance identifier set by DdeInitialize
+		static uint32_t id_inst;			// instance identifier set by DdeInitialize
 		static BOOL	process_pokes;		// controls response to pokes
 		static char ascii_name[32];	// name of server
 

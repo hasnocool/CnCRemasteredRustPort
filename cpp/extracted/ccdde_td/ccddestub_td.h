@@ -41,6 +41,7 @@
 #define CCDDESTUB_TD_H
 
 #include <windows.h>
+#include <cstdint>
 
 #ifndef TRUE
 #define TRUE 1
@@ -54,16 +55,16 @@ typedef void *HCONV;
 typedef void *HDDEDATA;
 typedef void *PCONVCONTEXT;
 typedef unsigned char *LPBYTE;
-typedef DWORD *LPDWORD;
+typedef uint32_t *LPDWORD;
 
 #define CF_TEXT 1
 #define XTYP_POKE 0x0190
 
-BOOL DdeUninitialize(DWORD idInst);
-HCONV DdeConnect(DWORD idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc);
+BOOL DdeUninitialize(uint32_t idInst);
+HCONV DdeConnect(uint32_t idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc);
 BOOL DdeDisconnect(HCONV hConv);
-HDDEDATA DdeClientTransaction(LPBYTE pData, DWORD cbDataSize, HCONV hConv,
-	HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult);
+HDDEDATA DdeClientTransaction(LPBYTE pData, uint32_t cbDataSize, HCONV hConv,
+	HSZ hszItem, UINT wFmt, UINT wType, uint32_t dwTimeout, LPDWORD pdwResult);
 
 unsigned int ntohl(unsigned int value);
 unsigned int htonl(unsigned int value);
@@ -77,18 +78,18 @@ class TimerClass {
 	public:
 		TimerClass(BaseTimerEnum timer = BT_SYSTEM, BOOL start = FALSE);
 		~TimerClass(void) {}
-		long Time(void);
-		long Start(void);
-		long Stop(void);
-		long Set(long value, BOOL start = TRUE);
+		int32_t Time(void);
+		int32_t Start(void);
+		int32_t Stop(void);
+		int32_t Set(int32_t value, BOOL start = TRUE);
 
 	protected:
-		long Started;
-		long Accumulated;
+		int32_t Started;
+		int32_t Accumulated;
 
 	private:
 		BaseTimerEnum TickType;
-		long Get_Ticks(void);
+		int32_t Get_Ticks(void);
 };
 
 extern BOOL TimerSystemOn;
@@ -103,10 +104,10 @@ struct CNC_CCDDE_TD_Record {
 	int DebugCalls;
 	char DebugMsgs[8][128];
 	int UninitCalls;
-	unsigned long UninitId;
+	uint32_t UninitId;
 	int UninitResult;
 	int ConnectCalls;
-	unsigned long ConnectId;
+	uint32_t ConnectId;
 	void *ConnectName;
 	void *ConnectTopic;
 	void *ConnectContext;
@@ -115,12 +116,12 @@ struct CNC_CCDDE_TD_Record {
 	void *DisconnectHandle;
 	int DisconnectResult;
 	int TransactCalls;
-	unsigned long TransactLen;
+	uint32_t TransactLen;
 	void *TransactConv;
 	void *TransactTopic;
 	unsigned TransactFormat;
 	unsigned TransactType;
-	unsigned long TransactTimeout;
+	uint32_t TransactTimeout;
 	void *TransactResult;
 	unsigned char TransactData[64];
 	int TransactDataLen;
@@ -129,7 +130,7 @@ struct CNC_CCDDE_TD_Record {
 	char InstCtorName2[32];
 	int EnableCbCalls;
 	int EnableCbLast;
-	long TimerTicks;
+	int32_t TimerTicks;
 };
 
 extern "C" {
@@ -139,7 +140,7 @@ void CNC_CCDDE_TD_Connect_Result_Set(void *handle);
 void CNC_CCDDE_TD_Transact_Result_Set(void *result);
 void CNC_CCDDE_TD_Disconnect_Result_Set(int result);
 void CNC_CCDDE_TD_Uninit_Result_Set(int result);
-void CNC_CCDDE_TD_Timer_Ticks_Set(long ticks);
+void CNC_CCDDE_TD_Timer_Ticks_Set(int32_t ticks);
 void CNC_CCDDE_TD_GameTimerInUse_Set(int in_use);
 }
 

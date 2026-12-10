@@ -21,17 +21,17 @@ pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
 )]
 #[memberwise(copy_assign)]
 pub struct TimerClass {
-    Started: i64,
-    Accumulated: i64,
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
 }
 impl TimerClass {
     pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Accumulated = 0_i64;
-        (*this).Started = 0_i64;
+        (*this).Accumulated = 0;
+        (*this).Started = 0;
         (*this).TickType = timer;
         if (on != 0) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut TimerSystemOn_0)) != 0) {
             (unsafe { TimerClass::Start(this) });
@@ -62,10 +62,10 @@ pub struct CNC_CCDDE_TD_Record {
     pub DebugCalls: i32,
     pub DebugMsgs: [[libc::c_char; 128]; 8],
     pub UninitCalls: i32,
-    pub UninitId: u64,
+    pub UninitId: u32,
     pub UninitResult: i32,
     pub ConnectCalls: i32,
-    pub ConnectId: u64,
+    pub ConnectId: u32,
     pub ConnectName: *mut ::libc::c_void,
     pub ConnectTopic: *mut ::libc::c_void,
     pub ConnectContext: *mut ::libc::c_void,
@@ -74,12 +74,12 @@ pub struct CNC_CCDDE_TD_Record {
     pub DisconnectHandle: *mut ::libc::c_void,
     pub DisconnectResult: i32,
     pub TransactCalls: i32,
-    pub TransactLen: u64,
+    pub TransactLen: u32,
     pub TransactConv: *mut ::libc::c_void,
     pub TransactTopic: *mut ::libc::c_void,
     pub TransactFormat: u32,
     pub TransactType: u32,
-    pub TransactTimeout: u64,
+    pub TransactTimeout: u32,
     pub TransactResult: *mut ::libc::c_void,
     pub TransactData: [u8; 64],
     pub TransactDataLen: i32,
@@ -88,7 +88,7 @@ pub struct CNC_CCDDE_TD_Record {
     pub InstCtorName2: [libc::c_char; 32],
     pub EnableCbCalls: i32,
     pub EnableCbLast: i32,
-    pub TimerTicks: i64,
+    pub TimerTicks: i32,
 }
 impl Default for CNC_CCDDE_TD_Record {
     fn default() -> Self {
@@ -97,10 +97,10 @@ impl Default for CNC_CCDDE_TD_Record {
                 DebugCalls: 0_i32,
                 DebugMsgs: [[(0 as libc::c_char); 128]; 8],
                 UninitCalls: 0_i32,
-                UninitId: 0_u64,
+                UninitId: 0_u32,
                 UninitResult: 0_i32,
                 ConnectCalls: 0_i32,
-                ConnectId: 0_u64,
+                ConnectId: 0_u32,
                 ConnectName: std::ptr::null_mut(),
                 ConnectTopic: std::ptr::null_mut(),
                 ConnectContext: std::ptr::null_mut(),
@@ -109,12 +109,12 @@ impl Default for CNC_CCDDE_TD_Record {
                 DisconnectHandle: std::ptr::null_mut(),
                 DisconnectResult: 0_i32,
                 TransactCalls: 0_i32,
-                TransactLen: 0_u64,
+                TransactLen: 0_u32,
                 TransactConv: std::ptr::null_mut(),
                 TransactTopic: std::ptr::null_mut(),
                 TransactFormat: 0_u32,
                 TransactType: 0_u32,
-                TransactTimeout: 0_u64,
+                TransactTimeout: 0_u32,
                 TransactResult: std::ptr::null_mut(),
                 TransactData: [0_u8; 64],
                 TransactDataLen: 0_i32,
@@ -123,7 +123,7 @@ impl Default for CNC_CCDDE_TD_Record {
                 InstCtorName2: [(0 as libc::c_char); 32],
                 EnableCbCalls: 0_i32,
                 EnableCbLast: 0_i32,
-                TimerTicks: 0_i64,
+                TimerTicks: 0_i32,
             }
         }
     }
@@ -170,7 +170,7 @@ impl Instance_Class {
             .InstCtorCalls
             .postfix_inc();
         if !(name1).is_null() {
-            let mut i: u64 = 0_u64;
+            let mut i: u32 = 0_u32;
             'loop_: while ((*name1.offset((i) as isize)) != 0)
                 && ((i as usize)
                     < ((::std::mem::size_of::<[libc::c_char; 32]>() as usize)
@@ -184,7 +184,7 @@ impl Instance_Class {
                 [(i) as usize] = (0 as libc::c_char);
         }
         if !(name2).is_null() {
-            let mut i: u64 = 0_u64;
+            let mut i: u32 = 0_u32;
             'loop_: while ((*name2.offset((i) as isize)) != 0)
                 && ((i as usize)
                     < ((::std::mem::size_of::<[libc::c_char; 32]>() as usize)
@@ -278,7 +278,7 @@ pub unsafe fn CNC_CCDDE_TD_Disconnect_Result_Set_15(mut result: i32) {
 pub unsafe fn CNC_CCDDE_TD_Uninit_Result_Set_16(mut result: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_8)).UninitResult = result;
 }
-pub unsafe fn CNC_CCDDE_TD_Timer_Ticks_Set_17(mut ticks: i64) {
+pub unsafe fn CNC_CCDDE_TD_Timer_Ticks_Set_17(mut ticks: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_8)).TimerTicks = ticks;
 }
 pub unsafe fn CNC_CCDDE_TD_GameTimerInUse_Set_18(mut in_use: i32) {
@@ -290,7 +290,7 @@ pub unsafe fn CCDebugString_19(mut string: *mut libc::c_char) {
         .DebugCalls
         .postfix_inc();
     if ((slot) < (8)) && (!(string).is_null()) {
-        let mut i: u64 = 0_u64;
+        let mut i: u32 = 0_u32;
         'loop_: while ((*string.offset((i) as isize)) != 0)
             && ((i as usize)
                 < ((::std::mem::size_of::<[libc::c_char; 128]>() as usize).wrapping_sub(1_usize)))
@@ -309,7 +309,7 @@ pub unsafe fn ntohl_20(mut value: u32) -> u32 {
 pub unsafe fn htonl_22(mut value: u32) -> u32 {
     return (unsafe { __builtin_bswap32_21(value) });
 }
-pub unsafe fn DdeUninitialize_23(mut idInst: u64) -> i32 {
+pub unsafe fn DdeUninitialize_23(mut idInst: u32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_8))
         .UninitCalls
         .postfix_inc();
@@ -317,7 +317,7 @@ pub unsafe fn DdeUninitialize_23(mut idInst: u64) -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_8)).UninitResult;
 }
 pub unsafe fn DdeConnect_24(
-    mut idInst: u64,
+    mut idInst: u32,
     mut hszService: *mut ::libc::c_void,
     mut hszTopic: *mut ::libc::c_void,
     mut pcc: *mut ::libc::c_void,
@@ -340,15 +340,15 @@ pub unsafe fn DdeDisconnect_25(mut hConv: *mut ::libc::c_void) -> i32 {
 }
 pub unsafe fn DdeClientTransaction_26(
     mut pData: *mut u8,
-    mut cbDataSize: u64,
+    mut cbDataSize: u32,
     mut hConv: *mut ::libc::c_void,
     mut hszItem: *mut ::libc::c_void,
     mut wFmt: u32,
     mut wType: u32,
-    mut dwTimeout: u64,
-    mut pdwResult: *mut u64,
+    mut dwTimeout: u32,
+    mut pdwResult: *mut u32,
 ) -> *mut ::libc::c_void {
-    let mut n: u64 = cbDataSize;
+    let mut n: u32 = cbDataSize;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_8))
         .TransactCalls
         .postfix_inc();
@@ -391,38 +391,38 @@ pub unsafe fn DdeClientTransaction_26(
 }
 impl TimerClass {}
 impl TimerClass {
-    unsafe fn Get_Ticks(this: *mut Self) -> i64 {
+    unsafe fn Get_Ticks(this: *mut Self) -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_8)).TimerTicks;
     }
 }
 impl TimerClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { TimerClass::Get_Ticks(this) });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { TimerClass::Get_Ticks(this) });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
         return (*this).Accumulated;
     }
 }
 impl TimerClass {
-    pub unsafe fn Stop(this: *mut Self) -> i64 {
-        let mut time: i64 = (unsafe { TimerClass::Time(this) });
-        (*this).Started = 0_i64;
+    pub unsafe fn Stop(this: *mut Self) -> i32 {
+        let mut time: i32 = (unsafe { TimerClass::Time(this) });
+        (*this).Started = 0;
         return time;
     }
 }
 impl TimerClass {
-    pub unsafe fn Start(this: *mut Self) -> i64 {
+    pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1_i64));
+            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1));
         }
         return (unsafe { TimerClass::Time(this) });
     }
 }
 impl TimerClass {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
-        (*this).Started = 0_i64;
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
+        (*this).Started = 0;
         (*this).Accumulated = value;
         if (start != 0) {
             return (unsafe { TimerClass::Start(this) });
@@ -430,7 +430,7 @@ impl TimerClass {
         return (unsafe { TimerClass::Time(this) });
     }
 }
-pub static mut id_inst_5: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut id_inst_5: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut process_pokes_6: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut ascii_name_7: std::cell::LazyCell<[libc::c_char; 32]> =
@@ -500,7 +500,7 @@ impl Instance_Class {
     pub unsafe fn Poke_Server(
         this: *mut Self,
         mut poke_data: *mut u8,
-        mut poke_length: u64,
+        mut poke_length: u32,
     ) -> i32 {
         if (unsafe {
             let _hConv: *mut ::libc::c_void = (*this).conv_handle;
@@ -512,7 +512,7 @@ impl Instance_Class {
                 _hszItem,
                 1_u32,
                 400_u32,
-                (((60) * (1000)) as u64),
+                (((60) * (1000)) as u32),
                 std::ptr::null_mut(),
             )
         })
@@ -582,7 +582,7 @@ pub static mut DDE_Class_27: std::cell::LazyCell<*mut Instance_Class> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut CC95AlreadyRunning_28: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn DDE_Callback_29(mut data: *mut u8, mut length: i64) -> i32 {
+pub unsafe fn DDE_Callback_29(mut data: *mut u8, mut length: i32) -> i32 {
     return (unsafe {
         DDEServerClass::Callback(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DDEServer_10)),
@@ -630,11 +630,11 @@ impl DestructibleUnsafe for DDEServerClass {
     }
 }
 impl DDEServerClass {
-    pub unsafe fn Callback(this: *mut Self, mut data: *mut u8, mut length: i64) -> i32 {
-        if ((length) < (0_i64)) {
+    pub unsafe fn Callback(this: *mut Self, mut data: *mut u8, mut length: i32) -> i32 {
+        if ((length) < (0)) {
             'switch: {
                 match { length } {
-                    __v if __v == (-1_i32 as i64) => {
+                    __v if __v == -1_i32 => {
                         (unsafe {
                             CCDebugString_19(
                                 (c"C&C95 - DDE advisory: client connect detected.".as_ptr())
@@ -643,7 +643,7 @@ impl DDEServerClass {
                         });
                         return 1;
                     }
-                    __v if __v == (-2_i32 as i64) => {
+                    __v if __v == -2_i32 => {
                         (unsafe {
                             CCDebugString_19(
                                 (c"C&C95 - DDE advisory: client disconnect detected.".as_ptr())
@@ -682,7 +682,7 @@ impl DDEServerClass {
             );
             length = ((length as usize).wrapping_sub(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
-            )) as i64;
+            )) as i32;
             actual_length = ((actual_length as usize).wrapping_sub(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
             )) as i32;
@@ -730,13 +730,13 @@ impl DDEServerClass {
                             )
                         });
                         if (*std::cell::LazyCell::force_mut(&mut *&raw mut GameTimerInUse_3)) {
-                            (*this).LastHeartbeat = ((unsafe {
+                            (*this).LastHeartbeat = (unsafe {
                                 TimerClass::Time(
                                     &raw mut (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut GameTimer_2,
                                     )),
                                 )
-                            }) as i32);
+                            });
                         } else {
                             (*this).LastHeartbeat = 0;
                         }
@@ -780,9 +780,9 @@ impl DDEServerClass {
 }
 impl DDEServerClass {
     pub unsafe fn Time_Since_Heartbeat(this: *mut Self) -> i32 {
-        return (((unsafe {
+        return ((unsafe {
             TimerClass::Time(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GameTimer_2)))
-        }) - ((*this).LastHeartbeat as i64)) as i32);
+        }) - ((*this).LastHeartbeat));
     }
 }
 pub unsafe fn Send_Data_To_DDE_Server_30(
@@ -832,7 +832,7 @@ pub unsafe fn Send_Data_To_DDE_Server_30(
         Instance_Class::Poke_Server(
             &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut DDE_Class_27))),
             (poke_data as *mut u8),
-            ((unsafe { ntohl_20(((*poke_data_int) as u32)) }) as u64),
+            (unsafe { ntohl_20(((*poke_data_int) as u32)) }),
         )
     }) == (0))
     {

@@ -31,6 +31,19 @@
 //! `tools/patch_xpipe_output.py` publishes the fields and methods,
 //! spells the buffer's `delete[]` with its allocation length,
 //! re-emits `Pipe::End`, and routes the `libc` spellings onto the shim.
+//!
+//! **Win32 width adaptations.** The shipped `long` is 32-bit; on this
+//! host it is 64-bit, so every `long`-origin width is pinned to `i32`:
+//! `Buffer::Size`, its constructors and `Get_Size` (`BUFF.H:60-63,73,86`)
+//! -- `tools/prepare_xpipe.py` pins the extracted `buff.*` to
+//! `int32_t`, and `tools/patch_xpipe_output.py` maps
+//! `::libc::c_long`/`c_ulong` to `i32`/`u32` (including `xstub.h`'s
+//! `32000L` clamp). `BufferPipe::Index`, the pipe `Put` lengths and
+//! `FileClass`'s `cnc_long` members (`xstub.h` spells `cnc_long` as
+//! `int32_t`) were already `i32`. Kept 64-bit: only the host stdio
+//! boundary inside `FileClass::Seek`/`Size` -- `cnc_fseek`/`cnc_ftell`
+//! take/return the host `long` (`i64`), truncated to `i32` at the
+//! Win32 return. Values above 2^31 are out of range, as shipped.
 
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
@@ -86,7 +99,7 @@ fn init() {
 // --- Buffer (the closure's in-memory block) --------------------------------
 
 /// `Buffer(void *buffer, long size)` over caller storage.
-pub fn buffer_create(ptr: *mut c_void, size: i64) -> *mut Buffer {
+pub fn buffer_create(ptr: *mut c_void, size: i32) -> *mut Buffer {
     init();
     let mut boxed: Box<Buffer> = unsafe { Box::new(std::mem::zeroed()) };
     unsafe { Buffer::construct_3(&mut *boxed, ptr, size) };
@@ -94,7 +107,7 @@ pub fn buffer_create(ptr: *mut c_void, size: i64) -> *mut Buffer {
 }
 
 /// `Buffer(long size)`: allocates `size` bytes.
-pub fn buffer_create_alloc(size: i64) -> *mut Buffer {
+pub fn buffer_create_alloc(size: i32) -> *mut Buffer {
     init();
     let mut boxed: Box<Buffer> = unsafe { Box::new(std::mem::zeroed()) };
     unsafe { Buffer::construct_1(&mut *boxed, size) };
@@ -118,7 +131,7 @@ pub fn buffer_is_valid(buffer: *const Buffer) -> bool {
 }
 
 /// `Buffer::Get_Size`.
-pub fn buffer_get_size(buffer: *const Buffer) -> i64 {
+pub fn buffer_get_size(buffer: *const Buffer) -> i32 {
     unsafe { Buffer::Get_Size(buffer) }
 }
 
@@ -165,11 +178,17 @@ pub fn buffer_pipe_is_valid(pipe: *mut BufferPipe) -> bool {
 
 /// `BufferPipe::Put` (`XPIPE.CPP:67-88`).
 pub fn buffer_pipe_put(pipe: *mut BufferPipe, source: *const c_void, slen: i32) -> i32 {
+    if pipe.is_null() {
+        return 0;
+    }
     unsafe { BufferPipe::Put(&mut *pipe, source, slen) }
 }
 
 /// `BufferPipe::Index` (private in shipped; published for the harness).
 pub fn buffer_pipe_index(pipe: *const BufferPipe) -> i32 {
+    if pipe.is_null() {
+        return 0;
+    }
     unsafe { (*pipe).Index }
 }
 
@@ -243,28 +262,37 @@ pub fn file_pipe_valid_file(pipe: *mut FilePipe) -> bool {
 
 /// `FilePipe::HasOpened` (private in shipped; published for the harness).
 pub fn file_pipe_has_opened(pipe: *const FilePipe) -> bool {
+    if pipe.is_null() {
+        return false;
+    }
     unsafe { (*pipe).HasOpened }
 }
 
 /// `FilePipe::Put` (`XPIPE.CPP:152-163`).
 pub fn file_pipe_put(pipe: *mut FilePipe, source: *const c_void, slen: i32) -> i32 {
+    if pipe.is_null() {
+        return 0;
+    }
     unsafe { FilePipe::Put(&mut *pipe, source, slen) }
 }
 
 /// `FilePipe::End` (`XPIPE.CPP:124-132`).
 pub fn file_pipe_end(pipe: *mut FilePipe) -> i32 {
+    if pipe.is_null() {
+        return 0;
+    }
     unsafe { FilePipe::End(&mut *pipe) }
 }
 
 // --- C ABI for the differential harness --------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xpipe_buffer_create(ptr: *mut c_void, size: i64) -> *mut Buffer {
+pub unsafe extern "C" fn cnc_xpipe_buffer_create(ptr: *mut c_void, size: i32) -> *mut Buffer {
     buffer_create(ptr, size)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xpipe_buffer_create_alloc(size: i64) -> *mut Buffer {
+pub unsafe extern "C" fn cnc_xpipe_buffer_create_alloc(size: i32) -> *mut Buffer {
     buffer_create_alloc(size)
 }
 
@@ -279,7 +307,7 @@ pub unsafe extern "C" fn cnc_xpipe_buffer_is_valid(buffer: *const Buffer) -> i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_xpipe_buffer_get_size(buffer: *const Buffer) -> i64 {
+pub unsafe extern "C" fn cnc_xpipe_buffer_get_size(buffer: *const Buffer) -> i32 {
     buffer_get_size(buffer)
 }
 

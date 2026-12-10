@@ -12,6 +12,8 @@
 //     `Poke_Server` passes;
 //   * `TRUE`/`FALSE` (1/0), which the real <windows.h> provides and the
 //     repo shim does not.
+// Win32 DWORD is 32-bit; the shim typedefs it to unsigned long (64-bit
+// on Linux), so every DWORD here is pinned to uint32_t.
 //
 // The entry points are defined in `ddestub.cpp` as recorders: they store
 // every argument and return a handle/result the harness sets through the
@@ -23,6 +25,7 @@
 #ifndef DDESTUB_TD_H
 #define DDESTUB_TD_H
 
+#include <stdint.h>
 #include <windows.h>
 
 #ifndef TRUE
@@ -37,25 +40,25 @@ typedef void *HCONV;
 typedef void *HDDEDATA;
 typedef void *PCONVCONTEXT;
 typedef unsigned char *LPBYTE;
-typedef DWORD *LPDWORD;
+typedef uint32_t *LPDWORD;
 
 #define CF_TEXT 1
 #define XTYP_POKE 0x0190
 
-BOOL DdeUninitialize(DWORD idInst);
-HCONV DdeConnect(DWORD idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc);
+BOOL DdeUninitialize(uint32_t idInst);
+HCONV DdeConnect(uint32_t idInst, HSZ hszService, HSZ hszTopic, PCONVCONTEXT pcc);
 BOOL DdeDisconnect(HCONV hConv);
-HDDEDATA DdeClientTransaction(LPBYTE pData, DWORD cbDataSize, HCONV hConv,
-	HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult);
+HDDEDATA DdeClientTransaction(LPBYTE pData, uint32_t cbDataSize, HCONV hConv,
+	HSZ hszItem, UINT wFmt, UINT wType, uint32_t dwTimeout, LPDWORD pdwResult);
 
 /* The recorder the stub TU and the harness share (one definition per TU,
 ** identical tokens). */
 struct CNC_DDE_TD_Record {
 	int UninitCalls;
-	unsigned long UninitId;
+	uint32_t UninitId;
 	int UninitResult;
 	int ConnectCalls;
-	unsigned long ConnectId;
+	uint32_t ConnectId;
 	void *ConnectName;
 	void *ConnectTopic;
 	void *ConnectContext;
@@ -64,12 +67,12 @@ struct CNC_DDE_TD_Record {
 	void *DisconnectHandle;
 	int DisconnectResult;
 	int TransactCalls;
-	unsigned long TransactLen;
+	uint32_t TransactLen;
 	void *TransactConv;
 	void *TransactTopic;
 	unsigned TransactFormat;
 	unsigned TransactType;
-	unsigned long TransactTimeout;
+	uint32_t TransactTimeout;
 	void *TransactResult;
 	unsigned char TransactData[64];
 	int TransactDataLen;

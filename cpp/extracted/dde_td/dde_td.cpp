@@ -49,7 +49,7 @@
  * These are static members of Instance_Class
  *=========================================================================*/
 
-DWORD	Instance_Class::id_inst;			// instance identifier set by DdeInitialize
+uint32_t	Instance_Class::id_inst;			// instance identifier set by DdeInitialize
 BOOL		Instance_Class::process_pokes;	// controls response to pokes
 char 	Instance_Class::ascii_name[32];	// name of server
 
@@ -94,7 +94,7 @@ Instance_Class::Instance_Class( LPSTR name1, LPSTR name2 )
 	lstrcpy( ascii_name, name1 );	// keep a record of ASCII name
 
 	if	( DdeInitialize(
-		(LPDWORD) &id_inst,			// instance identifier
+		(uint32_t *) &id_inst,			// instance identifier
 		dde_callback,
 		APPCLASS_STANDARD | 			// filter server messages
 		CBF_FAIL_SELFCONNECTIONS,	// prevent from connecting with self
@@ -177,7 +177,7 @@ BOOL	Instance_Class::Enable_Callback( BOOL flag )		// enable or disable callback
  * Instance_Class::Register_Server -- registers a local DDE DNS service    *
  *                                                                         *
  * INPUT:                                                                  *
- *    BOOL CALLBACK ( *callback_fnc) ( LPBYTE, DWORD) = user poke callbacl *
+ *    BOOL CALLBACK ( *callback_fnc) ( LPBYTE, uint32_t) = user poke callbacl *
  *                                                                         *
  * OUTPUT:                                                                 *
  *		TRUE == success																		*
@@ -314,7 +314,7 @@ BOOL	Instance_Class::Close_Poke_Connection( void )
 
 #define	POKE_TIMEOUT	60*1000	      // 60 sec timeout
 
-BOOL	Instance_Class::Poke_Server( LPBYTE poke_data, DWORD poke_length )
+BOOL	Instance_Class::Poke_Server( LPBYTE poke_data, uint32_t poke_length )
 {
 
 	if( DdeClientTransaction(
@@ -326,7 +326,7 @@ BOOL	Instance_Class::Poke_Server( LPBYTE poke_data, DWORD poke_length )
 		CF_TEXT,						// no special clipboard data format
 		XTYP_POKE,					// transaction type
 		POKE_TIMEOUT,							// time-out duration (millisecs)
-		(LPDWORD) NULL		 		// address of transaction result (don't check)
+		(uint32_t *) NULL		 		// address of transaction result (don't check)
 	   ) == 0) {
 
 		return( FALSE);
@@ -366,8 +366,8 @@ HDDEDATA CALLBACK Instance_Class::dde_callback(
 	HSZ  hsz1,			// handle of a string
 	HSZ  hsz2,			// handle of a string
 	HDDEDATA  hdata,	// handle of a global memory object
-	DWORD  			,	// transaction-specific data
-	DWORD  			 	// transaction-specific data
+	uint32_t  			,	// transaction-specific data
+	uint32_t  			 	// transaction-specific data
 	)
 {
 
@@ -439,7 +439,7 @@ HDDEDATA CALLBACK Instance_Class::dde_callback(
 
 					BOOL processed;
 					BYTE FAR *pdata;
-					DWORD dw_length;
+					uint32_t dw_length;
 
 					if ( (pdata = DdeAccessData( hdata, &dw_length)) == NULL ) {
 						return (HDDEDATA) DDE_FNOTPROCESSED;

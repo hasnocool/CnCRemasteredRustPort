@@ -18,10 +18,10 @@ use std::rc::Rc;
 )]
 pub struct CNC_DDE_TD_Record {
     pub UninitCalls: i32,
-    pub UninitId: u64,
+    pub UninitId: u32,
     pub UninitResult: i32,
     pub ConnectCalls: i32,
-    pub ConnectId: u64,
+    pub ConnectId: u32,
     pub ConnectName: *mut ::libc::c_void,
     pub ConnectTopic: *mut ::libc::c_void,
     pub ConnectContext: *mut ::libc::c_void,
@@ -30,12 +30,12 @@ pub struct CNC_DDE_TD_Record {
     pub DisconnectHandle: *mut ::libc::c_void,
     pub DisconnectResult: i32,
     pub TransactCalls: i32,
-    pub TransactLen: u64,
+    pub TransactLen: u32,
     pub TransactConv: *mut ::libc::c_void,
     pub TransactTopic: *mut ::libc::c_void,
     pub TransactFormat: u32,
     pub TransactType: u32,
-    pub TransactTimeout: u64,
+    pub TransactTimeout: u32,
     pub TransactResult: *mut ::libc::c_void,
     pub TransactData: [u8; 64],
     pub TransactDataLen: i32,
@@ -45,10 +45,10 @@ impl Default for CNC_DDE_TD_Record {
         unsafe {
             CNC_DDE_TD_Record {
                 UninitCalls: 0_i32,
-                UninitId: 0_u64,
+                UninitId: 0_u32,
                 UninitResult: 0_i32,
                 ConnectCalls: 0_i32,
-                ConnectId: 0_u64,
+                ConnectId: 0_u32,
                 ConnectName: std::ptr::null_mut(),
                 ConnectTopic: std::ptr::null_mut(),
                 ConnectContext: std::ptr::null_mut(),
@@ -57,12 +57,12 @@ impl Default for CNC_DDE_TD_Record {
                 DisconnectHandle: std::ptr::null_mut(),
                 DisconnectResult: 0_i32,
                 TransactCalls: 0_i32,
-                TransactLen: 0_u64,
+                TransactLen: 0_u32,
                 TransactConv: std::ptr::null_mut(),
                 TransactTopic: std::ptr::null_mut(),
                 TransactFormat: 0_u32,
                 TransactType: 0_u32,
-                TransactTimeout: 0_u64,
+                TransactTimeout: 0_u32,
                 TransactResult: std::ptr::null_mut(),
                 TransactData: [0_u8; 64],
                 TransactDataLen: 0_i32,
@@ -123,7 +123,7 @@ pub unsafe fn CNC_DDE_TD_Disconnect_Result_Set_9(mut result: i32) {
 pub unsafe fn CNC_DDE_TD_Uninit_Result_Set_10(mut result: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).UninitResult = result;
 }
-pub unsafe fn DdeUninitialize_11(mut idInst: u64) -> i32 {
+pub unsafe fn DdeUninitialize_11(mut idInst: u32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4))
         .UninitCalls
         .postfix_inc();
@@ -131,7 +131,7 @@ pub unsafe fn DdeUninitialize_11(mut idInst: u64) -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).UninitResult;
 }
 pub unsafe fn DdeConnect_12(
-    mut idInst: u64,
+    mut idInst: u32,
     mut hszService: *mut ::libc::c_void,
     mut hszTopic: *mut ::libc::c_void,
     mut pcc: *mut ::libc::c_void,
@@ -154,15 +154,15 @@ pub unsafe fn DdeDisconnect_13(mut hConv: *mut ::libc::c_void) -> i32 {
 }
 pub unsafe fn DdeClientTransaction_14(
     mut pData: *mut u8,
-    mut cbDataSize: u64,
+    mut cbDataSize: u32,
     mut hConv: *mut ::libc::c_void,
     mut hszItem: *mut ::libc::c_void,
     mut wFmt: u32,
     mut wType: u32,
-    mut dwTimeout: u64,
-    mut pdwResult: *mut u64,
+    mut dwTimeout: u32,
+    mut pdwResult: *mut u32,
 ) -> *mut ::libc::c_void {
-    let mut n: u64 = cbDataSize;
+    let mut n: u32 = cbDataSize;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4))
         .TransactCalls
         .postfix_inc();
@@ -223,7 +223,7 @@ impl Instance_Class {
         return;
     }
 }
-pub static mut id_inst_1: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut id_inst_1: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut process_pokes_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut ascii_name_3: std::cell::LazyCell<[libc::c_char; 32]> =
@@ -289,7 +289,7 @@ impl Instance_Class {
     pub unsafe fn Poke_Server(
         this: *mut Self,
         mut poke_data: *mut u8,
-        mut poke_length: u64,
+        mut poke_length: u32,
     ) -> i32 {
         if (unsafe {
             let _hConv: *mut ::libc::c_void = (*this).conv_handle;
@@ -301,7 +301,7 @@ impl Instance_Class {
                 _hszItem,
                 1_u32,
                 400_u32,
-                (((60) * (1000)) as u64),
+                (((60) * (1000)) as u32),
                 std::ptr::null_mut(),
             )
         })
@@ -322,8 +322,8 @@ impl Instance_Class {
         mut hsz1: *mut ::libc::c_void,
         mut hsz2: *mut ::libc::c_void,
         mut hdata: *mut ::libc::c_void,
-        mut _a6: u64,
-        mut _a7: u64,
+        mut _a6: u32,
+        mut _a7: u32,
     ) -> *mut ::libc::c_void {
         dde_event;
         uFmt;

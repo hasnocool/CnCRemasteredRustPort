@@ -37,11 +37,11 @@
 #undef protected
 
 extern "C" {
-void *cnc_xpipe_buffer_create(void *ptr, long size);
-void *cnc_xpipe_buffer_create_alloc(long size);
+void *cnc_xpipe_buffer_create(void *ptr, int32_t size);
+void *cnc_xpipe_buffer_create_alloc(int32_t size);
 void cnc_xpipe_buffer_destroy(void *buffer);
 int cnc_xpipe_buffer_is_valid(const void *buffer);
-long cnc_xpipe_buffer_get_size(const void *buffer);
+int32_t cnc_xpipe_buffer_get_size(const void *buffer);
 void *cnc_xpipe_buffer_pipe_create(void *ptr, int length);
 void *cnc_xpipe_buffer_pipe_create_buffer(const void *buffer);
 void cnc_xpipe_buffer_pipe_destroy(void *pipe);
@@ -161,7 +161,7 @@ int main()
 			"buffer valid");
 		CHECK(cpp_buffer.Get_Size() == cnc_xpipe_buffer_get_size(rs_buffer) &&
 				cpp_buffer.Get_Size() == 8,
-			"buffer size cpp=%ld", cpp_buffer.Get_Size());
+			"buffer size cpp=%ld", (long)cpp_buffer.Get_Size());
 
 		BufferPipe cpp_pipe(cpp_buffer);
 		void *rs_pipe = cnc_xpipe_buffer_pipe_create_buffer(rs_buffer);

@@ -32,6 +32,11 @@ small:
    constants qualified with `libc`, which this crate does not link, and its own
    `fread_unsafe`/`fwrite_unsafe`/`free_unsafe`/`strdup_unsafe` intrinsics; the
    shim spells all of them.
+4. **Win32 `long` pinned to 32 bits.** cpp2rust spells the host's 64-bit
+   `long` `::libc::c_long`; that (and `c_ulong`) maps to `i32`/`u32`, as
+   does `xstub.h`'s `32000L` clamp literal. The host stdio boundary stays
+   `i64` -- `cnc_fseek`/`cnc_ftell` take/return the host `long` -- and
+   truncates to `i32` at the Win32 return.
 
 Usage: patch_xpipe_output.py IN.rs OUT.rs
 """
@@ -186,7 +191,25 @@ def route_libc(text: str) -> str:
         raise SystemExit("patch_xpipe_output: an un-dereferenced errno access survived")
     for name in ("fopen", "fclose", "fflush", "fseek", "ftell"):
         text = text.replace("libc::%s(" % name, "cnc_%s(" % name)
-    text = text.replace("::libc::c_long", "i64")
+    # Win32 `long` is 32 bits. The two `fseek` casts are the shape
+    # exception: their inner cast already widened the Win32 value to
+    # the host `long` the `cnc_fseek` shim takes, so the outer cast
+    # (to the pinned `i32`) drops away instead of narrowing it back.
+    if text.count("(pos as i64) as ::libc::c_long") != 1:
+        raise SystemExit("patch_xpipe_output: the Seek fseek cast shape changed")
+    if text.count("0_i64 as ::libc::c_long") != 1:
+        raise SystemExit("patch_xpipe_output: the Size fseek cast shape changed")
+    text = text.replace("(pos as i64) as ::libc::c_long", "(pos as i64)")
+    text = text.replace("0_i64 as ::libc::c_long", "0_i64")
+    text = text.replace("::libc::c_long", "i32")
+    text = text.replace("::libc::c_ulong", "u32")
+    text = text.replace("libc::c_long", "i32")
+    text = text.replace("libc::c_ulong", "u32")
+    # `32000L` in xstub.h's Read/Write clamp: a Win32 `long` literal.
+    if text.count("32000_i64") != 4 or text.count("(size as i64)") != 4:
+        raise SystemExit("patch_xpipe_output: the 32000L clamp shape changed")
+    text = text.replace("32000_i64", "32000_i32")
+    text = text.replace("(size as i64)", "(size as i32)")
     text = text.replace("::libc::FILE", "c_void")
     for name, value in CONSTANTS:
         text = text.replace("::libc::%s" % name, value)

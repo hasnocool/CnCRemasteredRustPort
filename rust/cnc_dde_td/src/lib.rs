@@ -33,6 +33,18 @@
 //! with the module so the Rust side owns the same recorder state the
 //! C++ harness reads. Objects are constructed over zeroed storage on
 //! both sides (the shipped constructor writes no field).
+//!
+//! **Win32 width adaptations**: Win32 `DWORD` is 32-bit, but the
+//! repo shim typedefs it to `unsigned long` (64-bit on Linux), so
+//! every `DWORD`-origin value is pinned to `u32`/`uint32_t`:
+//! `id_inst` (`DDE.H:155`), `Poke_Server`'s length (`DDE.H:85`),
+//! `dde_callback`'s `dwData1`/`dwData2` (`DDE.H:145-146`), the DDEML
+//! `idInst`/`cbDataSize`/`dwTimeout` parameters, the recorder fields
+//! mirroring them, and `POKE_TIMEOUT` (the `60*1000` macro at
+//! `DDE.CPP:315`, passed as the `DWORD` `dwTimeout`). Values above
+//! `u32::MAX` therefore truncate as they would on Win32; the harness
+//! exercises only small values. No Win32-origin 64-bit type remains
+//! (the generated recorder reset's `isize` offset is Rust-internal).
 
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
@@ -86,7 +98,7 @@ pub const CF_TEXT: u32 = 1;
 /// `XTYP_POKE`, the transaction type `Poke_Server` passes.
 pub const XTYP_POKE: u32 = 0x0190;
 /// `POKE_TIMEOUT` (`DDE.CPP:309`): 60 seconds, in milliseconds.
-pub const POKE_TIMEOUT: u64 = 60 * 1000;
+pub const POKE_TIMEOUT: u32 = 60 * 1000;
 
 fn init() {
     unsafe { generated::__cpp2rust_init_globals() };
@@ -117,26 +129,41 @@ pub fn destroy(instance: *mut Instance_Class) {
 
 /// `Instance_Class::Enable_Callback` (`DDE.CPP:170-174`).
 pub fn enable_callback(instance: *mut Instance_Class, flag: i32) -> i32 {
+    if instance.is_null() {
+        return 0;
+    }
     unsafe { Instance_Class::Enable_Callback(instance, flag) }
 }
 
 /// `Instance_Class::Test_Server_Running` (`DDE.CPP:225-234`).
 pub fn test_server_running(instance: *mut Instance_Class, name: *mut c_void) -> i32 {
+    if instance.is_null() {
+        return 0;
+    }
     unsafe { Instance_Class::Test_Server_Running(instance, name) }
 }
 
 /// `Instance_Class::Open_Poke_Connection` (`DDE.CPP:254-268`).
 pub fn open_poke_connection(instance: *mut Instance_Class, name: *mut c_void) -> i32 {
+    if instance.is_null() {
+        return 0;
+    }
     unsafe { Instance_Class::Open_Poke_Connection(instance, name) }
 }
 
 /// `Instance_Class::Close_Poke_Connection` (`DDE.CPP:286-296`).
 pub fn close_poke_connection(instance: *mut Instance_Class) -> i32 {
+    if instance.is_null() {
+        return 0;
+    }
     unsafe { Instance_Class::Close_Poke_Connection(instance) }
 }
 
 /// `Instance_Class::Poke_Server` (`DDE.CPP:310-330`).
-pub fn poke_server(instance: *mut Instance_Class, data: *mut u8, length: u64) -> i32 {
+pub fn poke_server(instance: *mut Instance_Class, data: *mut u8, length: u32) -> i32 {
+    if instance.is_null() {
+        return 0;
+    }
     unsafe { Instance_Class::Poke_Server(instance, data, length) }
 }
 
@@ -149,8 +176,8 @@ pub fn dde_callback(
     hsz1: *mut c_void,
     hsz2: *mut c_void,
     hdata: *mut c_void,
-    data1: u64,
-    data2: u64,
+    data1: u32,
+    data2: u32,
 ) -> *mut c_void {
     unsafe {
         Instance_Class::dde_callback(dde_event, u_fmt, hconv, hsz1, hsz2, hdata, data1, data2)
@@ -160,13 +187,13 @@ pub fn dde_callback(
 // --- static members ---------------------------------------------------------
 
 /// `Instance_Class::id_inst` (`DDE.CPP:52`).
-pub fn id_inst_get() -> u64 {
+pub fn id_inst_get() -> u32 {
     init();
     unsafe { *id_inst_1_get() }
 }
 
 /// Set `Instance_Class::id_inst`.
-pub fn id_inst_set(value: u64) {
+pub fn id_inst_set(value: u32) {
     init();
     unsafe { *id_inst_1_get_mut() = value };
 }
@@ -271,7 +298,7 @@ pub unsafe extern "C" fn cnc_dde_td_close_poke_connection(instance: *mut Instanc
 pub unsafe extern "C" fn cnc_dde_td_poke_server(
     instance: *mut Instance_Class,
     data: *mut u8,
-    length: u64,
+    length: u32,
 ) -> i32 {
     poke_server(instance, data, length)
 }
@@ -284,19 +311,19 @@ pub unsafe extern "C" fn cnc_dde_td_dde_callback(
     hsz1: *mut c_void,
     hsz2: *mut c_void,
     hdata: *mut c_void,
-    data1: u64,
-    data2: u64,
+    data1: u32,
+    data2: u32,
 ) -> *mut c_void {
     dde_callback(dde_event, u_fmt, hconv, hsz1, hsz2, hdata, data1, data2)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dde_td_id_inst_get() -> u64 {
+pub unsafe extern "C" fn cnc_dde_td_id_inst_get() -> u32 {
     id_inst_get()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_dde_td_id_inst_set(value: u64) {
+pub unsafe extern "C" fn cnc_dde_td_id_inst_set(value: u32) {
     id_inst_set(value)
 }
 
