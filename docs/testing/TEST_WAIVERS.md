@@ -27,6 +27,15 @@ when a real translation (`src/generated.rs` with live code) lands.
 | cnc_nullconn_td | TIBERIANDAWN/NULLCONN.CPP | `#if (0)` at NULLCONN.CPP:46 | lib.rs 20 lines, 0 pub fn, no generated.rs |
 | cnc_nullmgr | REDALERT/NULLMGR.CPP | `#if (0)` at NULLMGR.CPP:49 | lib.rs 15 lines, 0 pub fn, no generated.rs |
 | cnc_nullmgr_td | TIBERIANDAWN/NULLMGR.CPP | `#if (0)` at NULLMGR.CPP:57 | lib.rs 11 lines, 0 pub fn, no generated.rs |
+| cnc_rawolapi | (no C++ TU) | Empty scaffold, compiled-out convention (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_rotbmp | REDALERT/ROTBMP.CPP | `#if (0)` ROTBMP.CPP:35-413 (lib.rs doc) | lib.rs 14 lines, 0 pub fn, no generated.rs |
+| cnc_seditdlg | REDALERT/SEDITDLG.CPP | `#ifdef WOLAPI_INTEGRATION` SEDITDLG.CPP:16-383, absent from shipped defines (lib.rs doc) | lib.rs 15 lines, 0 pub fn, no generated.rs |
+| cnc_sendfile | REDALERT/SENDFILE.CPP | `#if (0)` SENDFILE.CPP (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_seqconn | REDALERT/SEQCONN.CPP | `#if (0)` SEQCONN.CPP:42-560 (lib.rs doc) | lib.rs 15 lines, 0 pub fn, no generated.rs |
+| cnc_seqconn_td | TIBERIANDAWN/SEQCONN.CPP | `#if (0)` SEQCONN.CPP:46-561 (lib.rs doc) | lib.rs 21 lines, 0 pub fn, no generated.rs |
+| cnc_surface | REDALERT/SURFACE.CPP | `#if (0)` SURFACE.CPP:34-160 (lib.rs doc) | lib.rs 15 lines, 0 pub fn, no generated.rs |
+| cnc_tooltip | REDALERT/TOOLTIP.CPP | `#if (0)` TOOLTIP.CPP:17-294 (lib.rs doc) | lib.rs 13 lines, 0 pub fn, no generated.rs |
+| cnc_version | (no C++ TU) | Empty scaffold, compiled-out convention (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
 
-Verification for the 18 crates above: `cargo test --tests` and clippy pass
+Verification for the 27 crates above: `cargo test --tests` and clippy pass
 with 0 tests (nothing to run). Waivers recorded wave-3 (fix/1to1-blockers-wave3).
