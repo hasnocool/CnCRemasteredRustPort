@@ -178,7 +178,7 @@ solves.
 **(3) The nine unclaimed no-class units** — each gated by its own measurement todo that can reject it:
 `2KEYFRAM` (RA), `KEYFRAME` (TD), `CONST`, `PROFILE` (TD), `WOL_GSUP`, `WOLSTRNG`, `ADPCM`, and both `IPX` copies (`WSPPIPX.CPP` / `WSPIPX.CPP` and `WSPUDP.CPP` / `WSPUDP.CPP` — the two shipped IPX transports).
 
-**(4) The object-model boundary** — 277 units reach `function.h` (159 Red Alert + 118 Tiberian Dawn); the ones that reach a `*Class` need the vendor headers' behaviour, not just their spellings.
+**(4) The object-model boundary** — 322 units reach `function.h` (177 Red Alert + 145 Tiberian Dawn); the ones that reach a `*Class` need the vendor headers' behaviour, not just their spellings.
 
 > **Historical queue (superseded by todo 6's measured reorder).** The previous queue led with `turret` and `stats` (both band 3), mis-stated `rand` as item 3, and placed `lzwotraw` and `getcpu` at items 4–5 without the measured context above. It is preserved here for audit trail:
 > 1. `turret` — `DriveClass` 2,338-line closure, `calcx`/`calcy` wall closed
@@ -197,7 +197,7 @@ These units are **not in the queue above**. Their measurements establish the bou
 |---|---|---|
 | `turret` (Tiberian Dawn) | 10 live statements; 3,541-line umbrella-stripped closure (3,549 under shipped defines); one base constructor (`DriveClass(classid, house)`); two undefined `virtual`s; `FOOT.H` 38 `virtual` declarations | The `calcx`/`calcy` wall is closed, but what remains is transcribing `DriveClass`'s 2,338-line `FootClass`-derived movement — the whole `function.h` closure, not a migratable module |
 | `stats` (Red Alert) | 30 own live lines (shipped defines); reaches `Winsock`/`CPUType`; `FTIMER.H` defect same as `door` (19→0) | On the wrong side of the `WIN32` question — live only under shipped defines; reaches Windows APIs the tree does not have |
-| `tracker` (Red Alert) | 55 live lines walking global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` (provisional) | Every line walks the object model — the 277-file `function.h` blocker itself |
+| `tracker` (Red Alert) | 55 live lines walking global collections `Houses`, `Teams`, `TeamTypes`, `Units`, `Vessels`, `Aircraft`, `Buildings`, `Bullets`, `Infantry`, `Animations` (provisional) | Every line walks the object model — the 322-file `function.h` blocker itself |
 | `ABSTRACT.CPP` (Red Alert) | 27 live lines (30 own + 5 with umbrella); hand-manipulates vtable pointer in `Delete_This` | Direct vtable manipulation — impossible to translate faithfully |
 | `FootClass` / `TechnoClass` core | The base hierarchy behind `turret`, `stats`, `tracker`, and 200+ other units | Concrete bases with data and inline virtuals; the whole `function.h` umbrella |
 
@@ -205,7 +205,7 @@ These units are **not in the queue above**. Their measurements establish the bou
 
 * **44 compiled-out units** — every line is inside a build symbol this build never defines. `tools/categorize_modules.py` finds these with the preprocessor, and its verdicts agree with the compiler on every file both could answer.
 * **`stub.cpp`, `_wsproto.cpp`, `int.cpp`** — no code to migrate, measured.
-* **The object model itself** — 277 units reach `function.h`, and the ones that reach a *class* are a different and much larger job than the closures above: they need the vendor headers' behaviour, not just their spellings. They are the bulk of the -5 that remain, and this file does not pretend otherwise.
+* **The object model itself** — 322 units reach `function.h`, and the ones that reach a *class* are a different and much larger job than the closures above: they need the vendor headers' behaviour, not just their spellings. They are the bulk of the -5 that remain, and this file does not pretend otherwise.
 * **`goto` units** — 9 units / 26 live statements (24 at statement position and 2 as an `if` body, at `CDFILE.CPP:289` and `INIT.CPP:3505`; 39 including the compiled-out `DIBFILE.CPP`'s thirteen statement gotos, two of the 26 sitting inside `#ifdef NEVER` at `INIT.CPP:3467-3507`; 22 the Red-Alert-only subset — six of the nine are inside the `function.h` set). `DRIVE.CPP` carries 21 member-function definitions plus 16 static tables, and `Track13` is defined twice (`:2167` and `:2210`) — a duplicate-symbol defect.
 
 > The denominator, defined once (todo 5), rendered here from the census: **433

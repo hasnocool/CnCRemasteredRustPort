@@ -2,9 +2,9 @@
 """Classify every translation unit in the CnC source tree by migratability.
 
 The hybrid route only works for modules that cpp2rust can translate: no
-inheritance (concrete or pure-virtual bases with data/non-virtual methods), no
-virtuals, no bitfields, and a header closure that does not drag in the whole
-object model through `function.h`.
+bitfields, and a header closure that does not drag in the whole object
+model through `function.h`. Inheritance and virtuals are not blockers --
+the pipeline flattens them (see classify).
 
 This prints a table so the migration can be planned and its limits stated
 honestly.
@@ -20,12 +20,52 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "CnC_Remastered_Collection"
 GAMES = ["TIBERIANDAWN", "REDALERT"]
 
-UMBRELLA = re.compile(r'^\s*#\s*include\s*"function\.h"', re.M)
 WELL_KNOWN_UMBRELLA = {
     "function.h": "the whole object model",
     "vortex.h": "vortex + headers",
     "hsv.h": "hsv + headers",
 }
+
+def strip_literals(code: str) -> str:
+    """Blank string/char literal contents, escape-aware.
+
+    A keyword inside a literal ("virtual memory") is not code. The
+    alternation scans left to right, so an apostrophe inside a string is
+    consumed by the string match, and escaped quotes inside char literals
+    stay single literals instead of opening a runaway match.
+    """
+    return re.sub(r'"(?:\\[^\n]|[^"\\\n])*"|\'(?:\\[^\n]|[^\'\\\n])*\'', '""', code)
+
+
+def mask_if0_regions(code: str) -> str:
+    """Blank lines inside literal `#if (0)` / `#if 0` regions.
+
+    Same dead-counter nesting as is_compiled_out: nested conditionals
+    inside a dead region increment it, `#endif` decrements. Other
+    conditionals (`#ifdef NEVER`, build symbols) are NOT masked -- the
+    preprocessor path decides those; this only removes text that is dead
+    under every configuration.
+    """
+    out = []
+    dead = 0
+    for line in code.split("\n"):
+        stripped = line.strip()
+        directive = re.match(r"#\s*(ifdef|ifndef|if)\b\s*(.*)$", stripped)
+        if directive:
+            kind, condition = directive.group(1), directive.group(2).strip()
+            if kind == "if" and re.match(r"^\(\s*0\s*\)|^0\b", condition):
+                dead += 1
+            elif dead:
+                dead += 1
+            out.append(line)
+            continue
+        if re.match(r"#\s*endif", stripped):
+            if dead:
+                dead -= 1
+            out.append(line)
+            continue
+        out.append("" if dead else line)
+    return "\n".join(out)
 
 
 def classify(path: Path) -> dict:
@@ -37,28 +77,38 @@ def classify(path: Path) -> dict:
 
     includes = re.findall(r'#\s*include\s*["<]([^">]+)[">]', code)
     own_header = path.stem.lower() + ".h"
+    lower_includes = {inc.lower() for inc in includes}
 
-    base_classes = re.findall(r"class\s+\w+\s*:\s*(?:public|private|protected)\s+\w+", code)
-    has_virtual = bool(re.search(r"\bvirtual\b", code))
-    bitfields = re.findall(r":\s*\d+\s*;", code)
+    # Structural probes run on live code only: literals blanked (a keyword
+    # in a string is not code) and literal `#if (0)` regions masked (dead
+    # under every configuration). Includes are read above, before literal
+    # stripping, because their filenames are literals.
+    probe = mask_if0_regions(strip_literals(code))
+
+    # Declaration-anchored: type + name before the colon. The old pattern
+    # matched every ternary ending in a number. Validated against all
+    # *.CPP in both games: this matches only BASE64.CPP's `unsigned O1:6;`
+    # declarations (9 hits), no ternary false positives.
+    bitfields = re.findall(r"\b\w+\s+\w+\s*:\s*\d+\s*;", probe)
     # A struct/class definition with data members but no methods is the plain
-    # case cpp2rust supports; method classes are fine too as long as there is no
-    # inheritance or virtual.
-    defines_class = bool(re.search(r"\bclass\s+\w+|\bstruct\s+\w+", code))
+    # case cpp2rust supports; method classes are fine too.
+    defines_class = bool(re.search(r"\bclass\s+\w+|\bstruct\s+\w+", probe))
 
+    # Inheritance/virtuals deliberately not probed: the pipeline flattens
+    # them (normalize_cpp2rust.py strip_inheritance_markers /
+    # hoist_base_fields, plus per-module stub/patch). Every module the old
+    # probes counted (RA/TD EXPAND, SOUNDDLG, RA SPECIAL) already migrated
+    # that way and stays blocked via function.h; probing only .CPP-local
+    # inheritance/virtual (never headers) made the bucket arbitrary.
     reasons = []
-    if base_classes:
-        reasons.append(f"inheritance({len(base_classes)})")
-    if has_virtual:
-        reasons.append("virtual")
     if bitfields:
         reasons.append(f"bitfields({len(bitfields)})")
     for inc in includes:
-        if inc in WELL_KNOWN_UMBRELLA:
-            reasons.append(f"includes {inc}")
-    if re.search(r"\bgoto\b", code):
+        if inc.lower() in WELL_KNOWN_UMBRELLA:
+            reasons.append(f"includes {inc.lower()}")
+    if re.search(r"\bgoto\b", probe):
         reasons.append("goto")
-    if re.search(r"\bdynamic_cast\b|\bconst_cast\b|\breinterpret_cast\b", code):
+    if re.search(r"\bdynamic_cast\b|\bconst_cast\b|\breinterpret_cast\b", probe):
         reasons.append("C++ casts")
 
     # The shipped source compiles whole units out: everything after the last
@@ -87,14 +137,14 @@ def classify(path: Path) -> dict:
         "name": path.name,
         "lines": text.count("\n") + 1,
         "own_header_only": (
-            set(includes) - {own_header}
-            <= {i for i in includes if not i.endswith(".h")}
-            or set(includes) <= {own_header}
+            (lower_includes - {own_header}).issubset(
+                {i for i in lower_includes if not i.endswith(".h")}
+            )
+            or lower_includes.issubset({own_header})
         ),
         "includes": includes,
         "reasons": reasons,
         "defines_class": defines_class,
-        "inheritance": bool(base_classes),
         "compiled_out": compiled_out,
         "compiled_out_guard": compiled_out_guard,
     }
