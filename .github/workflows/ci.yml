@@ -1,15 +1,11 @@
 name: CI
 
-# Remote CI runs the exact same gate as local development:
-# scripts/ci-local.sh. Parity by construction -- change checks in the
-# script, never only here. See docs/development/CI_WORKFLOW.md and
-# docs/development/LOCAL_CI.md (AGENTS.md section 4).
-
 "on":
   push:
     branches: [master, main]
   pull_request:
     branches: [master, main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,22 +17,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Install stable Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Cache Cargo registry and build artifacts
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            rust/target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('rust/Cargo.toml') }}
-          restore-keys: |
-            ${{ runner.os }}-cargo-
 
       - name: Run local CI gate
         run: bash scripts/ci-local.sh
