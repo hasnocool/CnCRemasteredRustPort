@@ -567,6 +567,10 @@ pub unsafe extern "C" fn cnc_trigger_as_target(pointer: *const TriggerClass) -> 
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_detach(pointer: *mut TriggerClass, target: i32, all: i32) {
+    if pointer.is_null() {
+        // C++ TriggerClass::Detach has no null-check on 'this'; guard before deref.
+        return;
+    }
     detach(pointer, target, all != 0)
 }
 

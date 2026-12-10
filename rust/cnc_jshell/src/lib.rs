@@ -362,6 +362,11 @@ pub unsafe extern "C" fn cnc_jshell_load_uncompress(
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_jshell_load_alloc_data(file: *mut FileClass) -> *mut c_void {
+    if file.is_null() {
+        // C++ FileClass methods have no null-check; guard before deref.
+        return std::ptr::null_mut();
+    }
+    // SAFETY: caller must ensure file pointer is valid.
     generated::Load_Alloc_Data_19(file)
 }
 
