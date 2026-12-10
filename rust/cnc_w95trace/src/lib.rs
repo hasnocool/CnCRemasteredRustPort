@@ -1,9 +1,78 @@
-//! Scaffold crate for the C&C Remastered `w95trace` module.
+//! `OutputDebugStringW95` -- `REDALERT/W95TRACE.CPP`, translated.
 //!
-//! **Compiled out -- deliberately not translated.**
+//! Measured with `tools/measure_units.py --defines shipped`: **3 own
+//! live lines**. The whole implementation sits under `#if 0`
+//! (`W95TRACE.CPP:29-125` -- the DBWIN shared-memory trace), so the
+//! only live code is the empty variadic signature
+//! (`W95TRACE.CPP:28-30,126`). The translation keeps that shape: the
+//! generated body is empty and touches nothing, whatever the format
+//! string or variadic arguments are.
 //!
-//! This crate is an empty scaffold: `src/lib.rs` held only a skeleton
-//! doc comment, with no translated logic and no `src/generated.rs`.
-//! Per the compiled-out scaffold convention in `tools/gen_todo.py`,
-//! no differential harness is produced for this module until/unless
-//! a translation lands.
+//! **The closure** (`cpp/extracted/w95trace/w95tracestub.h`) is just
+//! `LPCTSTR` (the repo windows.h shim does not spell it); `<process.h>`
+//! resolves to the empty stub in `cpp/measure_stubs/`. The pre-pass
+//! never lifts the `#if 0` guard.
+//!
+//! cpp2rust lowers the C variadic tail to a boxed `VaArg` slice the
+//! empty body ignores; the C ABI entry below takes the format pointer
+//! only, which is ABI-compatible for the extra arguments on the
+//! harness platform (they are passed and ignored, as the shipped
+//! empty body ignores them).
+
+#![allow(non_camel_case_types)]
+#![allow(non_snake_case)]
+#![allow(dead_code)]
+#![allow(clippy::all)]
+
+pub use cnc_support::libcshim;
+pub use cnc_support::postfix;
+
+#[allow(
+    unused_parens,
+    unused_mut,
+    unused_unsafe,
+    unused_labels,
+    unused_variables,
+    unused_assignments,
+    unused_must_use,
+    redundant_semicolons,
+    unreachable_code,
+    non_upper_case_globals,
+    non_snake_case,
+    non_camel_case_types,
+    dead_code,
+    private_interfaces,
+    while_true,
+    unused_imports,
+    unreachable_patterns,
+    static_mut_refs,
+    path_statements,
+    unconditional_recursion,
+    repeated_reprs,
+    clippy::all
+)]
+mod generated {
+    use crate::libcshim::*;
+    use crate::postfix::*;
+    include!("generated.rs");
+}
+
+use std::ffi::c_char;
+
+fn init() {
+    unsafe { generated::__cpp2rust_init_globals() };
+}
+
+/// `OutputDebugStringW95` (`W95TRACE.CPP:28-30`): the shipped body is
+/// `#if 0`, so this is a no-op for every argument list.
+pub fn output_debug_string_w95(fmt: *const c_char) {
+    init();
+    unsafe { generated::OutputDebugStringW95_0(fmt, Box::new([])) }
+}
+
+// --- C ABI for the differential harness ------------------------------------
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_w95trace_output_debug_string_w95(fmt: *const c_char) {
+    output_debug_string_w95(fmt)
+}
