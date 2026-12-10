@@ -419,6 +419,9 @@ int main(void)
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
 		long cr_move = (long)c.Mission_Move();
 		CHECK_EQ("move.ret", cnc_foot_mission_move(r), cr_move);
+		// Stub MissionControl table is zeroed, so Normal_Delay==0 and the
+		// illegal-target early path returns 1 (both sides agree, see .ret).
+		CHECK_EQ("move.ret_val", cr_move, 1);
 		cnc_foot_destroy(r);
 		TeardownHouses();
 	}
@@ -434,6 +437,7 @@ int main(void)
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
 		long cr_capture = (long)c.Mission_Capture();
 		CHECK_EQ("capture.ret", cnc_foot_mission_capture(r), cr_capture);
+		CHECK_EQ("capture.ret_val", cr_capture, 0);
 		cnc_foot_destroy(r);
 		TeardownHouses();
 	}
@@ -446,8 +450,11 @@ int main(void)
 		c.IsActive = 1; cnc_foot_set_is_active(r,1);
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
+		// Stub TechnoClass ctor leaves TarCom uninitialized; pin both sides.
+		c.TarCom = 0; cnc_foot_set_tarcom(r,0);
 		long cr_attack = (long)c.Mission_Attack();
 		CHECK_EQ("attack.ret", cnc_foot_mission_attack(r), cr_attack);
+		CHECK_EQ("attack.ret_val", cr_attack, 0);
 		cnc_foot_destroy(r);
 		TeardownHouses();
 	}
@@ -463,6 +470,7 @@ int main(void)
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
 		long cr_guard = (long)c.Mission_Guard();
 		CHECK_EQ("guard.ret", cnc_foot_mission_guard(r), cr_guard);
+		CHECK_EQ("guard.ret_val", cr_guard, 0);
 		cnc_foot_destroy(r);
 		TeardownHouses();
 	}
@@ -477,6 +485,7 @@ int main(void)
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
 		long cr_hunt = (long)c.Mission_Hunt();
 		CHECK_EQ("hunt.ret", cnc_foot_mission_hunt(r), cr_hunt);
+		CHECK_EQ("hunt.ret_val", cr_hunt, 0);
 		cnc_foot_destroy(r);
 		TeardownHouses();
 	}
@@ -492,6 +501,7 @@ int main(void)
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
 		long cr_enter = (long)c.Mission_Enter();
 		CHECK_EQ("enter.ret", cnc_foot_mission_enter(r), cr_enter);
+		CHECK_EQ("enter.ret_val", cr_enter, 0);
 		CHECK_EQ("enter.archive", cnc_foot_get_archive_target(r), (long)c.ArchiveTarget);
 		cnc_foot_destroy(r);
 		TeardownHouses();
@@ -507,8 +517,10 @@ int main(void)
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
 		c.Coord = XY_Coord(100,200); cnc_foot_set_coord(r,XY_Coord(100,200));
 		c.Mission = MISSION_MOVE; cnc_foot_set_mission_value(r,MISSION_MOVE);
+		c.TarCom = 0; cnc_foot_set_tarcom(r,0);
 		long cr_guardarea = (long)c.Mission_Guard_Area();
 		CHECK_EQ("guardarea.ret", cnc_foot_mission_guard_area(r), cr_guardarea);
+		CHECK_EQ("guardarea.ret_val", cr_guardarea, 1);
 		CHECK_EQ("guardarea.archive", cnc_foot_get_archive_target(r), (long)c.ArchiveTarget);
 		CHECK_EQ("guardarea.coord", cnc_foot_get_coord(r), (long)c.Coord);
 		cnc_foot_destroy(r);

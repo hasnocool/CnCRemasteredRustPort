@@ -345,6 +345,11 @@ macro_rules! cnc_queue_td_impl {
                     (*this).Tail = ((*this).Tail + 1) & ($N - 1);
                     (*this).Count += 1;
                     1
+                } else {
+                    // TIBERIANDAWN/QUEUE.H:187 Add() Mono_Printf on full.
+                    Mono_Printf_113(c"Queue Add failed Count %d size %d tail %d head %d \n".as_ptr(), Box::new([(*this).Count.into(), ($N).into(), (*this).Tail.into(), (*this).Head.into()]));
+                    0
+                }
             }
             pub unsafe fn First(this: *mut Self) -> *mut EventClass {
                 &raw mut (*this).Array[(*this).Head as usize]

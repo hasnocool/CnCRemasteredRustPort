@@ -185,6 +185,7 @@ fn cnc_session_init() -> SessionClass {
         s
     }
 }
+fn cnc_event_length_init() -> [u8; 33] {
     [
         0,
         ::std::mem::size_of::<anon_37>() as u8,
@@ -215,8 +216,10 @@ fn cnc_session_init() -> SessionClass {
         ::std::mem::size_of::<u64>() as u8,
         ::std::mem::size_of::<anon_48>() as u8,
         ::std::mem::size_of::<anon_49>() as u8,
+        0, 0,
     ]
 }
+fn cnc_event_names_init() -> [*mut c_char; 33] {
     [
         c"EMPTY".as_ptr() as *mut c_char, c"ALLY".as_ptr() as *mut c_char,
         c"MEGAMISSION".as_ptr() as *mut c_char, c"MEGAMISSION_F".as_ptr() as *mut c_char,
@@ -233,6 +236,8 @@ fn cnc_session_init() -> SessionClass {
         c"RESPONSE_TIME".as_ptr() as *mut c_char, c"FRAMEINFO".as_ptr() as *mut c_char,
         c"SAVEGAME".as_ptr() as *mut c_char, c"ARCHIVE".as_ptr() as *mut c_char,
         c"ADDPLAYER".as_ptr() as *mut c_char, c"TIMING".as_ptr() as *mut c_char,
+        c"PROCESS_TIME".as_ptr() as *mut c_char, c"PROPOSE_DRAW".as_ptr() as *mut c_char,
+        c"RETRACT_DRAW".as_ptr() as *mut c_char,
     ]
 }
 pub static mut PlayerPtr_11: std::cell::LazyCell<*mut HouseClass> = std::cell::LazyCell::new(|| unsafe {
@@ -271,7 +276,9 @@ pub static mut ScenarioCRC_27: std::cell::LazyCell<u64> = std::cell::LazyCell::n
 pub static mut Debug_Print_Events_28: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| false);
 pub static mut SpecialDialog_29: std::cell::LazyCell<SpecialDialogType> =
     std::cell::LazyCell::new(|| SpecialDialogType_SDLG_NONE);
+pub static mut EventLength_30: std::cell::LazyCell<[u8; 33]> =
     std::cell::LazyCell::new(|| cnc_event_length_init());
+pub static mut EventNames_31: std::cell::LazyCell<[*mut c_char; 33]> =
     std::cell::LazyCell::new(|| cnc_event_names_init());
 pub static mut OutList_50: std::cell::LazyCell<QueueClass_EventClass__256_> =
     std::cell::LazyCell::new(|| QueueClass_EventClass__256_::default());
@@ -546,6 +553,16 @@ def main():
     text = Path(src).read_text()
     for n in ["pub struct EventClass", "OutList_50", "QueueClass_EventClass__256_", "Mono_Printf_84"]:
         if n not in text: fail(f"missing marker {n}")
+    # FIXIT_VERSION_3 (DEFINES.H) adds PROPOSE_DRAW=31/RETRACT_DRAW=32 before
+    # LAST_EVENT=33 (EVENT.H). Translator emits them from queue.h; enforce
+    # here too so regen from a header missing them still yields 33.
+    if "EventClass_EventType_PROPOSE_DRAW" not in text:
+        old_last = "pub const EventClass_EventType_LAST_EVENT: EventClass_EventType = 31;"
+        if old_last not in text: fail("LAST_EVENT=31 marker missing")
+        text = text.replace(old_last,
+            "pub const EventClass_EventType_PROPOSE_DRAW: EventClass_EventType = 31;\n"
+            "pub const EventClass_EventType_RETRACT_DRAW: EventClass_EventType = 32;\n"
+            "pub const EventClass_EventType_LAST_EVENT: EventClass_EventType = 33;")
     # Hoist xTargetClass.Target into TargetClass.
     if "pub struct TargetClass {}" not in text: fail("TargetClass empty struct missing")
     text = text.replace("pub struct TargetClass {}",

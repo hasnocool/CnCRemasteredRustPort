@@ -504,6 +504,9 @@ TechnoClass::TechnoClass(RTTIType rtti, int id, HousesType house) : RadioClass(r
 	ArchiveTarget = TARGET_NONE;
 	TarCom = TARGET_NONE;
 	SuspendedTarCom = TARGET_NONE;
+	/* NavCom/SuspendedNavCom are FootClass members (FOOT.H), initialized by
+	** the FootClass constructor in foot.cpp; TechnoClass has no such fields
+	** (TECHNO.H declares only TarCom/SuspendedTarCom here). */
 }
 void HouseClass::Refund_Money(unsigned money)
 {
@@ -771,16 +774,25 @@ def assert_shipped(root: Path) -> None:
     header = strip_comments((root / "foot.h").read_text())
     for needle in ("class FootClass :\tpublic TechnoClass",
                    "SpeedBias;",
+                   "PathThreshhold;",
+                   "TARGET NavCom;",
+                   "TARGET SuspendedNavCom;"):
         if needle not in header:
             raise SystemExit("prepare_foot: the header lost `%s`" % needle)
     theader = strip_comments((root / "techno.h").read_text())
     if "class TechnoClass :\tpublic RadioClass\n" not in theader:
         raise SystemExit("prepare_foot: techno.h lost the single-base routing")
+    for needle in ("TARGET NavCom;", "TARGET SuspendedNavCom;"):
+        if needle in theader:
+            raise SystemExit("prepare_foot: techno.h gained `%s`; NavCom is a FootClass member (FOOT.H), not TechnoClass (TECHNO.H)" % needle)
     stub_h = (root / "footstub.h").read_text()
     stub_cpp = (root / "footstub.cpp").read_text()
     for needle in STUB_NEEDLES:
         if needle not in stub_h and needle not in stub_cpp:
             raise SystemExit("prepare_foot: the stub lost `%s`" % needle)
+    for needle in ("NavCom = TARGET_NONE;", "SuspendedNavCom = TARGET_NONE;"):
+        if needle in stub_cpp:
+            raise SystemExit("prepare_foot: footstub.cpp assigns `%s` in TechnoClass; NavCom belongs to FootClass (see FOOT.H)" % needle)
     if 'function.h' in strip_comments((root / "foot.cpp").read_text()):
         raise SystemExit("prepare_foot: the umbrella is still included")
 
