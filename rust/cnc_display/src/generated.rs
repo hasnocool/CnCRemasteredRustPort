@@ -1540,8 +1540,8 @@ impl DynamicVectorClass_ObjectClass_ptr_ {
                     if ((*(*this).Data.offset((i) as isize)) == (*object)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1)) < ((*this).ActiveCount)) {
-                                'for_body: {
+                            'loop__2: while (((j) + (1)) < ((*this).ActiveCount)) {
+                                'for_body_2: {
                                     (*(*this).Data.offset((j) as isize)) =
                                         (*(*this).Data.offset(((j) + (1)) as isize));
                                 }
@@ -2773,8 +2773,8 @@ pub unsafe fn Delete(this: *mut Self, mut object: *mut ObjectClass) -> i32 {
                     if (((*this).Items[(i) as usize]) == (object)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while (((j) + (1)) < ((*this).ActiveCount)) {
-                                'for_body: {
+                            'loop__3: while (((j) + (1)) < ((*this).ActiveCount)) {
+                                'for_body_3: {
                                     (*this).Items[(j) as usize] =
                                         (*this).Items[((j) + (1)) as usize];
                                 }
@@ -2840,7 +2840,7 @@ pub unsafe fn Sort(this: *mut Self) {
                 'for_body: {
                     let mut key: *mut ObjectClass = (*this).Items[(i) as usize];
                     let mut j: i32 = ((i) - (1));
-                    'loop_: while ((j) >= (0)) {
+                    'loop__4: while ((j) >= (0)) {
                         let mut a: u32 = (unsafe {
                             ObjectClass::Center_Coord(
                                 &raw const (*((*this).Items[(j) as usize]).cast_const()),
@@ -4420,8 +4420,8 @@ pub unsafe fn Text_Overlap_List(
                             'for_body: {
                                 {
                                     let mut xx: i32 = (unsafe { Cell_X_27(ul) });
-                                    'loop_: while ((xx) <= (unsafe { Cell_X_27(lr) })) {
-                                        'for_body: {
+                                    'loop__5: while ((xx) <= (unsafe { Cell_X_27(lr) })) {
+                                        'for_body_4: {
                                             (*ptr.postfix_inc()) =
                                                 ((((unsafe { XY_Cell_29(xx, yy) }) as i32)
                                                     - ((unsafe {
@@ -4431,7 +4431,7 @@ pub unsafe fn Text_Overlap_List(
                                                     as i16);
                                             count.postfix_dec();
                                             if ((count) < (2)) {
-                                                break 'loop_;
+                                                break 'loop__5;
                                             }
                                         }
                                         xx.postfix_inc();
@@ -4622,7 +4622,7 @@ pub unsafe fn Passes_Proximity_Check(
                 }
                 {
                     let mut facing: FacingType = FacingType_FACING_FIRST;
-                    'loop_: while ((facing as i32) < (FacingType_FACING_COUNT as i32)) {
+                    'loop__6: while ((facing as i32) < (FacingType_FACING_COUNT as i32)) {
                         'for_body: {
                             let mut newcell: i16 = (unsafe { Adjacent_Cell_49(cell, facing) });
                             if !(unsafe { MapClass::In_Radar(this as *mut MapClass, newcell) }) {
@@ -4660,7 +4660,7 @@ pub unsafe fn Passes_Proximity_Check(
                                     == (house as i32))
                                 {
                                     retval = (true as i32);
-                                    break 'loop_;
+                                    break 'loop__6;
                                 }
                             }
                             if ((!((base).is_null()))
@@ -4668,16 +4668,16 @@ pub unsafe fn Passes_Proximity_Check(
                                 && ((*(*base).Class).IsBase)
                             {
                                 retval = (true as i32);
-                                break 'loop_;
+                                break 'loop__6;
                             }
                             if ((retval) != (-1_i32)) {
-                                break 'loop_;
+                                break 'loop__6;
                             }
                             {
                                 let mut newface: FacingType = FacingType_FACING_N;
-                                'loop_: while ((newface as i32) < (FacingType_FACING_COUNT as i32))
+                                'loop__7: while ((newface as i32) < (FacingType_FACING_COUNT as i32))
                                 {
-                                    'for_body: {
+                                    'for_body_5: {
                                         let mut newercell: i16 =
                                             (unsafe { Adjacent_Cell_49(newcell, newface) });
                                         if ((*building).IsWall)
@@ -4711,7 +4711,7 @@ pub unsafe fn Passes_Proximity_Check(
                                                 == (house as i32))
                                             {
                                                 retval = (true as i32);
-                                                break 'loop_;
+                                                break 'loop__7;
                                             }
                                         }
                                         let mut newbase: *mut TechnoClass = (unsafe {
@@ -4735,7 +4735,7 @@ pub unsafe fn Passes_Proximity_Check(
                                                 .IsBase)
                                         {
                                             retval = (true as i32);
-                                            break 'loop_;
+                                            break 'loop__7;
                                         }
                                     }
                                     (unsafe {
@@ -4745,7 +4745,7 @@ pub unsafe fn Passes_Proximity_Check(
                                 }
                             }
                             if ((retval) != (-1_i32)) {
-                                break 'loop_;
+                                break 'loop__6;
                             }
                         }
                         (unsafe {
@@ -5883,12 +5883,12 @@ pub unsafe fn Draw_It(this: *mut Self, mut forced: bool) {
                             'loop_: while ((y) <= ((starty) + ((24) * (extra_y)))) {
                                 'for_body: {
                                     x = startx;
-                                    'loop_: while ((x)
+                                    'loop__8: while ((x)
                                         <= ((unsafe {
                                             Lepton_To_Pixel_44((*this).TacLeptonWidth)
                                         }) + ((24) * (2))))
                                     {
-                                        'for_body: {
+                                        'for_body_6: {
                                             let mut c: i16 = (unsafe {
                                                 let _x: i32 = ((unsafe {
                                                     Bound_222(
@@ -5946,12 +5946,12 @@ pub unsafe fn Draw_It(this: *mut Self, mut forced: bool) {
                             {
                                 'for_body: {
                                     x = startx;
-                                    'loop_: while ((x)
+                                    'loop__9: while ((x)
                                         <= ((unsafe {
                                             Lepton_To_Pixel_44((*this).TacLeptonWidth)
                                         }) + ((24) * (2))))
                                     {
-                                        'for_body: {
+                                        'for_body_7: {
                                             let mut c: i16 = (unsafe {
                                                 let _x: i32 = ((unsafe {
                                                     Bound_222(
@@ -6005,12 +6005,12 @@ pub unsafe fn Draw_It(this: *mut Self, mut forced: bool) {
                             'loop_: while ((x) <= ((startx) + ((24) * (extra_x)))) {
                                 'for_body: {
                                     y = starty;
-                                    'loop_: while ((y)
+                                    'loop__10: while ((y)
                                         <= ((unsafe {
                                             Lepton_To_Pixel_44((*this).TacLeptonHeight)
                                         }) + ((24) * (2))))
                                     {
-                                        'for_body: {
+                                        'for_body_8: {
                                             let mut c: i16 = (unsafe {
                                                 let _x: i32 = ((unsafe {
                                                     Bound_222(
@@ -6068,12 +6068,12 @@ pub unsafe fn Draw_It(this: *mut Self, mut forced: bool) {
                             {
                                 'for_body: {
                                     y = starty;
-                                    'loop_: while ((y)
+                                    'loop__11: while ((y)
                                         <= ((unsafe {
                                             Lepton_To_Pixel_44((*this).TacLeptonHeight)
                                         }) + ((24) * (2))))
                                     {
-                                        'for_body: {
+                                        'for_body_9: {
                                             let mut c: i16 = (unsafe {
                                                 let _x: i32 = ((unsafe {
                                                     Bound_222(
@@ -6142,11 +6142,11 @@ pub unsafe fn Draw_It(this: *mut Self, mut forced: bool) {
                         {
                             'for_body: {
                                 x = startx;
-                                'loop_: while ((x)
+                                'loop__12: while ((x)
                                     <= ((unsafe { Lepton_To_Pixel_44((*this).TacLeptonWidth) })
                                         + ((24) * (2))))
                                 {
-                                    'for_body: {
+                                    'for_body_10: {
                                         if ((((x) <= (oldx)) || ((x) >= ((oldx) + (oldw))))
                                             || ((y) <= (oldy)))
                                             || ((y) >= ((oldy) + (oldh)))
@@ -6247,14 +6247,14 @@ pub unsafe fn Draw_It(this: *mut Self, mut forced: bool) {
                         'for_body: {
                             {
                                 let mut index: i32 = 0;
-                                'loop_: while ((index)
+                                'loop__13: while ((index)
                                     < (unsafe {
                                         LayerClass::Count(
                                             &raw const (*Layer_104_get_mut())[(layer) as usize],
                                         )
                                     }))
                                 {
-                                    'for_body: {
+                                    'for_body_11: {
                                         let mut ptr: *mut ObjectClass = (unsafe {
                                             LayerClass::operator_index(
                                                 &raw const (*Layer_104_get_mut())
@@ -6317,8 +6317,8 @@ pub unsafe fn Redraw_Icons(this: *mut Self) {
                 'for_body: {
                     {
                         let mut x: i32 = -(unsafe { Coord_XLepton_40((*this).TacticalCoord) });
-                        'loop_: while ((x) <= ((*this).TacLeptonWidth as i32)) {
-                            'for_body: {
+                        'loop__14: while ((x) <= ((*this).TacLeptonWidth as i32)) {
+                            'for_body_12: {
                                 let mut coord: u32 = (unsafe {
                                     Coord_Add_35(
                                         (*this).TacticalCoord,
@@ -6388,8 +6388,8 @@ pub unsafe fn Redraw_Shadow(this: *mut Self) {
                     'for_body: {
                         {
                             let mut x: i32 = -(unsafe { Coord_XLepton_40((*this).TacticalCoord) });
-                            'loop_: while ((x) <= ((*this).TacLeptonWidth as i32)) {
-                                'for_body: {
+                            'loop__15: while ((x) <= ((*this).TacLeptonWidth as i32)) {
+                                'for_body_13: {
                                     let mut coord: u32 = (unsafe {
                                         Coord_Add_35(
                                             (*this).TacticalCoord,
@@ -6425,7 +6425,7 @@ pub unsafe fn Redraw_Shadow(this: *mut Self) {
                                                     (*PlayerPtr_56_get_mut()),
                                                 )
                                             }) {
-                                                break 'for_body;
+                                                break 'for_body_13;
                                             }
                                             let mut shadow: i32 = -2_i32;
                                             if (unsafe {
@@ -12189,8 +12189,8 @@ pub unsafe fn Build_Translucent_Impl_198(
             'for_body: {
                 {
                     let mut i: i32 = 0;
-                    'loop_: while ((i) < (256)) {
-                        'for_body: {
+                    'loop__16: while ((i) < (256)) {
+                        'for_body_14: {
                             let mut v: i32 = ((((((*palette).Data[(i) as usize] as i32)
                                 + (((*cols.offset((e) as isize)).Source) * (2)))
                                 + ((*cols.offset((e) as isize)).Dest))
@@ -12964,7 +12964,7 @@ pub unsafe fn Clear(this: *mut Self, mut section: *const c_char) {
             {
                 {
                     let mut j: i32 = i;
-                    'loop_: while (((j) + (1))
+                    'loop__17: while (((j) + (1))
                         < (*INICount_210_get_mut()))
                     {
                         'for_body: {
@@ -14059,8 +14059,8 @@ pub unsafe fn Stub_INI_Snapshot_221(mut out: *mut i64, mut len: i32) -> i32 {
                             [(i) as usize]
                             .as_mut_ptr())
                         .cast_const();
-                    'loop_: while ((*p) != 0) {
-                        'for_body: {
+                    'loop__18: while ((*p) != 0) {
+                        'for_body_15: {
                             h1 = (((h1) * (31_i64)) + (((*p) as u8) as i64));
                         }
                         p.postfix_inc();
@@ -14072,8 +14072,8 @@ pub unsafe fn Stub_INI_Snapshot_221(mut out: *mut i64, mut len: i32) -> i32 {
                             [(i) as usize]
                             .as_mut_ptr())
                         .cast_const();
-                    'loop_: while ((*p) != 0) {
-                        'for_body: {
+                    'loop__19: while ((*p) != 0) {
+                        'for_body_16: {
                             h2 = (((h2) * (31_i64)) + (((*p) as u8) as i64));
                         }
                         p.postfix_inc();

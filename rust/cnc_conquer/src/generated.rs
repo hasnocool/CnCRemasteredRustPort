@@ -1468,8 +1468,8 @@ impl ObjectVector {
                     if (((*this).P[(i) as usize]) == (o)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while ((j) < (((*this).N) - (1))) {
-                                'for_body: {
+                            'loop__2: while ((j) < (((*this).N) - (1))) {
+                                'for_body_2: {
                                     (*this).P[(j) as usize] = (*this).P[((j) + (1)) as usize];
                                 }
                                 j.postfix_inc();
@@ -2557,7 +2557,7 @@ pub unsafe fn Main_Game_145(mut argc: i32, mut argv: *mut *mut c_char) {
                 )
             });
         }
-        'loop_: while true {
+        'loop__3: while true {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut TimeQuake_110)) = false;
             if (unsafe { Main_Loop_152() }) {
                 break;
@@ -4576,8 +4576,8 @@ pub unsafe fn Rebuild_Interpolated_Palette_194(mut interpal: *mut u8) {
             'for_body: {
                 {
                     let mut x: i32 = ((y) + (1));
-                    'loop_: while ((x) < (256)) {
-                        'for_body: {
+                    'loop__4: while ((x) < (256)) {
+                        'for_body_3: {
                             (*(interpal.offset((((y) * (256)) + (x)) as isize))) =
                                 (*(interpal.offset((((x) * (256)) + (y)) as isize)));
                         }
@@ -4760,8 +4760,8 @@ pub unsafe fn Load_Interpolated_Palettes_198(
                 };
                 {
                     let mut y: i32 = 0;
-                    'loop_: while ((y) < (256)) {
-                        'for_body: {
+                    'loop__5: while ((y) < (256)) {
+                        'for_body_4: {
                             (unsafe {
                                 let _arg0: *mut c_void = ((*InterpolatedPalettes_195_get_mut())[((i) + (start_palette)) as usize]
                                     .offset(((y) * (256)) as isize)
@@ -5074,20 +5074,20 @@ pub unsafe fn Get_Radar_Icon_207(
                 ptr = (unsafe { Get_Shape_Header_Data_214(ptr) });
                 {
                     let mut icony: i32 = 0;
-                    'loop_: while ((icony) < (icon_height)) {
-                        'for_body: {
+                    'loop__6: while ((icony) < (icon_height)) {
+                        'for_body_5: {
                             {
                                 let mut iconx: i32 = 0;
-                                'loop_: while ((iconx) < (icon_width)) {
-                                    'for_body: {
+                                'loop__7: while ((iconx) < (icon_width)) {
+                                    'for_body_6: {
                                         {
                                             let mut y: i32 = 0;
-                                            'loop_: while ((y) < (zoomfactor)) {
-                                                'for_body: {
+                                            'loop__8: while ((y) < (zoomfactor)) {
+                                                'for_body_7: {
                                                     {
                                                         let mut x: i32 = 0;
-                                                        'loop_: while ((x) < (zoomfactor)) {
-                                                            'for_body: {
+                                                        'loop__9: while ((x) < (zoomfactor)) {
+                                                            'for_body_8: {
                                                                 let mut getx: i32 = ((((iconx)
                                                                     * (24))
                                                                     + ((x) * (val)))
@@ -5100,8 +5100,8 @@ pub unsafe fn Get_Radar_Icon_207(
                                                                     && ((gety) < (pixel_height))
                                                                 {
                                                                     lp = 0;
-                                                                    'loop_: while ((lp) < (9)) {
-                                                                        'for_body: {
+                                                                    'loop__10: while ((lp) < (9)) {
+                                                                        'for_body_9: {
                                                                             pixel = ( * ( ( ptr as *mut c_char ) . offset ( ( ( ( ( ( ( ( gety ) - ( (*_offy_209_get_mut()) [ ( lp ) as usize ] ) ) ) ) * ( pixel_width ) ) ) ) as isize ) . offset ( ( getx ) as isize ) . offset ( - ( ( (*_offx_208_get_mut()) [ ( lp ) as usize ] ) as isize ) ) ) ) ;
                                                                             if ((pixel as i32)
                                                                                 == (4))
@@ -5109,7 +5109,7 @@ pub unsafe fn Get_Radar_Icon_207(
                                                                                 pixel = (0 as c_char) ;
                                                                             }
                                                                             if (pixel != 0) {
-                                                                                break 'loop_;
+                                                                                break 'loop__10;
                                                                             }
                                                                         }
                                                                         lp.postfix_inc();
@@ -5601,13 +5601,13 @@ pub unsafe fn Shape_Dimensions_226(
             'for_body: {
                 {
                     let mut x: i32 = 0;
-                    'loop_: while ((x) <= (xlimit)) {
-                        'for_body: {
+                    'loop__11: while ((x) <= (xlimit)) {
+                        'for_body_10: {
                             if (((*shape.offset((((y) * (width)) + (x)) as isize)) as i32) != (0)) {
                                 rect.Y = y;
                                 rect.X = x;
                                 y = ((ylimit) + (1));
-                                break 'loop_;
+                                break 'loop__11;
                             }
                         }
                         x.postfix_inc();
@@ -5623,13 +5623,13 @@ pub unsafe fn Shape_Dimensions_226(
             'for_body: {
                 {
                     let mut x: i32 = xlimit;
-                    'loop_: while ((x) >= (0)) {
-                        'for_body: {
+                    'loop__12: while ((x) >= (0)) {
+                        'for_body_11: {
                             if (((*shape.offset((((y) * (width)) + (x)) as isize)) as i32) != (0)) {
                                 rect.Height = (((y) - (rect.Y)) + (1));
                                 xlimit = x;
                                 y = ((rect.Y) - (1));
-                                break 'loop_;
+                                break 'loop__12;
                             }
                         }
                         x.postfix_dec();
@@ -5645,12 +5645,12 @@ pub unsafe fn Shape_Dimensions_226(
             'for_body: {
                 {
                     let mut y: i32 = rect.Y;
-                    'loop_: while ((y) < ((rect.Y) + (rect.Height))) {
-                        'for_body: {
+                    'loop__13: while ((y) < ((rect.Y) + (rect.Height))) {
+                        'for_body_12: {
                             if (((*shape.offset((((y) * (width)) + (x)) as isize)) as i32) != (0)) {
                                 rect.X = x;
                                 x = rect.X;
-                                break 'loop_;
+                                break 'loop__13;
                             }
                         }
                         y.postfix_inc();
@@ -5666,12 +5666,12 @@ pub unsafe fn Shape_Dimensions_226(
             'for_body: {
                 {
                     let mut y: i32 = rect.Y;
-                    'loop_: while ((y) < ((rect.Y) + (rect.Height))) {
-                        'for_body: {
+                    'loop__14: while ((y) < ((rect.Y) + (rect.Height))) {
+                        'for_body_13: {
                             if (((*shape.offset((((y) * (width)) + (x)) as isize)) as i32) != (0)) {
                                 rect.Width = (((x) - (rect.X)) + (1));
                                 x = ((xlimit) - (1));
-                                break 'loop_;
+                                break 'loop__14;
                             }
                         }
                         y.postfix_inc();
@@ -6551,7 +6551,7 @@ pub unsafe fn Get_CD_Index_232(mut cd_drive: i32, mut timeout: i32) -> i32 {
                 (unsafe { CloseHandle_235(handle) });
                 {
                     let mut i: i32 = 0;
-                    'loop_: while ((i)
+                    'loop__15: while ((i)
                         < (*_Num_Volumes_231_get_mut()))
                     {
                         'for_body: {

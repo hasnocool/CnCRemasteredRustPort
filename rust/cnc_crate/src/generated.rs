@@ -379,8 +379,8 @@ impl MapClass {
                     let mut cellptr: *const CellClass = std::ptr::null();
                     {
                         let mut x: i32 = ((xx) - (radius));
-                        'loop_: while ((x) <= ((xx) + (radius))) {
-                            'for_body: {
+                        'loop__2: while ((x) <= ((xx) + (radius))) {
+                            'for_body_2: {
                                 if ((x) >= (left)) && ((x) <= (right)) {
                                     let mut y: i32 = ((yy) - (radius));
                                     if ((y) >= (top)) {
@@ -408,7 +408,7 @@ impl MapClass {
                                         }
                                     }
                                     if ((count) == (10)) {
-                                        break 'loop_;
+                                        break 'loop__2;
                                     }
                                     y = ((yy) + (radius));
                                     if ((y) <= (bottom)) {
@@ -436,7 +436,7 @@ impl MapClass {
                                         }
                                     }
                                     if ((count) == (10)) {
-                                        break 'loop_;
+                                        break 'loop__2;
                                     }
                                 }
                             }
@@ -448,8 +448,8 @@ impl MapClass {
                     }
                     {
                         let mut y: i32 = ((yy) - (radius));
-                        'loop_: while ((y) <= ((yy) + (radius))) {
-                            'for_body: {
+                        'loop__3: while ((y) <= ((yy) + (radius))) {
+                            'for_body_3: {
                                 if ((y) >= (top)) && ((y) <= (bottom)) {
                                     let mut x: i32 = ((xx) - (radius));
                                     if ((x) >= (left)) {
@@ -477,7 +477,7 @@ impl MapClass {
                                         }
                                     }
                                     if ((count) == (10)) {
-                                        break 'loop_;
+                                        break 'loop__3;
                                     }
                                     x = ((xx) + (radius));
                                     if ((x) <= (right)) {
@@ -505,7 +505,7 @@ impl MapClass {
                                         }
                                     }
                                     if ((count) == (10)) {
-                                        break 'loop_;
+                                        break 'loop__3;
                                     }
                                 }
                             }

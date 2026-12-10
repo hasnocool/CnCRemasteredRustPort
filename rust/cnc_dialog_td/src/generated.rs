@@ -493,14 +493,14 @@ pub unsafe fn Format_Window_String_46(
         (*height) += (((*crate::font_height()) as i32)
             + (*crate::font_y_spacing()));
         lines.postfix_inc();
-        'loop_: while (((linelen) < (maxlinelen))
+        'loop__2: while (((linelen) < (maxlinelen))
             && (((*string) as i32) != (('\r' as c_char) as i32)))
             && (((*string) as i32) != (('\0' as c_char) as i32))
         {
             linelen += (unsafe { Char_Pixel_Width_39((*string.postfix_inc())) });
         }
         if ((linelen) >= (maxlinelen)) {
-            'loop_: while ((((*string) as i32) != ((' ' as c_char) as i32))
+            'loop__3: while ((((*string) as i32) != ((' ' as c_char) as i32))
                 && (((*string) as i32) != (('\r' as c_char) as i32)))
                 && (((*string) as i32) != (('\0' as c_char) as i32))
             {
@@ -1187,7 +1187,7 @@ pub unsafe fn Conquer_Clip_Text_Print_58(
                 let mut w: i32 = 0;
                 let mut bptr: *mut c_char = source;
                 let mut __do_while = true;
-                'loop_: while __do_while
+                'loop__4: while __do_while
                     || (((*bptr) != 0) && (((offset).wrapping_add((w as u32))) < (width)))
                 {
                     __do_while = false;
@@ -1213,7 +1213,7 @@ pub unsafe fn Conquer_Clip_Text_Print_58(
             }
             if !(ptr).is_null() {
                 if !(tabs).is_null() {
-                    'loop_: while ((offset) > ((*tabs) as u32)) {
+                    'loop__5: while ((offset) > ((*tabs) as u32)) {
                         tabs.postfix_inc();
                     }
                     offset = ((*tabs) as u32);

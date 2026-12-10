@@ -2003,7 +2003,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut Straw) -> bool {
                 (unsafe { INIClass::Clear(this, std::ptr::null(), std::ptr::null()) });
                 return (false);
             }
-            'loop_: while !(end_of_file) {
+            'loop__2: while !(end_of_file) {
                 let mut len: i32 = (unsafe {
                     let _buffer: *mut c_char = buffer.as_mut_ptr();
                     let _len: i32 = (::std::mem::size_of::<[c_char; 128]>() as i32);
@@ -2022,21 +2022,21 @@ pub unsafe fn Load(this: *mut Self, file: *mut Straw) -> bool {
                     || ((buffer[(0) as usize] as i32) == ((';' as c_char) as i32)))
                     || ((buffer[(0) as usize] as i32) == (('=' as c_char) as i32))
                 {
-                    continue 'loop_;
+                    continue 'loop__2;
                 }
                 let mut divider: *mut c_char =
                     (unsafe { cnc_strchr(buffer.as_mut_ptr(), (('=' as c_char) as i32)) });
                 if !(!(divider).is_null()) {
-                    continue 'loop_;
+                    continue 'loop__2;
                 }
                 (*divider.postfix_inc()) = ('\0' as c_char);
                 (unsafe { strtrim(buffer.as_mut_ptr()) });
                 if !(cnc_strlen((buffer.as_mut_ptr()).cast_const()) != 0) {
-                    continue 'loop_;
+                    continue 'loop__2;
                 }
                 (unsafe { strtrim(divider) });
                 if !(cnc_strlen((divider).cast_const()) != 0) {
-                    continue 'loop_;
+                    continue 'loop__2;
                 }
                 let mut entryptr: *mut INIClass_INIEntry = {
                     let mut __p: *mut INIClass_INIEntry =
@@ -2119,7 +2119,7 @@ pub unsafe fn Save(this: *const Self, pipe: *mut Pipe) -> i32 {
             });
             let mut entryptr: *mut INIClass_INIEntry =
                 (unsafe { List_INIClass_INIEntry_::First(&raw const (*secptr).EntryList) });
-            'loop_: while (!(entryptr).is_null())
+            'loop__3: while (!(entryptr).is_null())
                 && (unsafe { Node_INIClass_INIEntry_::Is_Valid(&raw const (*entryptr) as *const INIClass_INIEntry as *const Node_INIClass_INIEntry_) })
             {
                 total += (unsafe {
@@ -2353,7 +2353,7 @@ pub unsafe fn Put_TextBlock(
             let mut count: i32 = ((cnc_strlen((buffer.as_mut_ptr()).cast_const())) as i32);
             if ((count) > (0)) {
                 if ((count) >= (75)) {
-                    'loop_: while (count != 0) {
+                    'loop__4: while (count != 0) {
                         let mut c: c_char = buffer[(count) as usize];
                         if ((unsafe { cnc_isspace((c as i32)) }) != 0) {
                             break;
@@ -3591,7 +3591,7 @@ pub unsafe fn Base64_Decode_60(
         let mut packet: PacketType = <PacketType>::default();
         packet.Raw = 0_u32;
         let mut pcount: i32 = 0;
-        'loop_: while ((pcount) < (*PacketChars_64_get_mut()))
+        'loop__5: while ((pcount) < (*PacketChars_64_get_mut()))
             && ((slen) > (0))
         {
             let mut c: u8 = (*sptr.postfix_inc());
@@ -3599,7 +3599,7 @@ pub unsafe fn Base64_Decode_60(
             let mut code: u8 =
                 (*_decoder_63_get_mut())[(c) as usize];
             if ((code as i32) == (254)) {
-                continue 'loop_;
+                continue 'loop__5;
             }
             if ((code as i32) == (255)) {
                 slen = 0;
@@ -5711,8 +5711,8 @@ pub unsafe fn XMP_Rabin_Miller_Test_124(
                 }
                 let mut j: i32 = 0_i32;
                 j = 1;
-                'loop_: while ((j) < (a as i32)) {
-                    'for_body: {
+                'loop__6: while ((j) < (a as i32)) {
+                    'for_body_2: {
                         let mut t2: [u32; 64] = [0_u32; 64];
                         (unsafe {
                             xmp_exponent_mod_67(
@@ -5731,7 +5731,7 @@ pub unsafe fn XMP_Rabin_Miller_Test_124(
                             )
                         }) == (0))
                         {
-                            break 'loop_;
+                            break 'loop__6;
                         }
                         if (unsafe {
                             XMP_Test_Eq_Int_5((z.as_mut_ptr()).cast_const(), 1, precision)

@@ -1168,12 +1168,12 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
                                             let mut distance: i32 = 2147483647;
                                             {
                                                 let mut index: i32 = 0;
-                                                'loop_: while ((index)
+                                                'loop__2: while ((index)
                                                     < (unsafe {
                                                         BuildingHeapClass :: Count ( &raw const (*buildings_mut()) , )
                                                     }))
                                                 {
-                                                    'for_body: {
+                                                    'for_body_2: {
                                                         let mut building: *mut BuildingClass = (unsafe {
                                                             BuildingHeapClass :: Ptr ( &raw mut (*buildings_mut()) , index , )
                                                         });
@@ -1265,14 +1265,14 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
                                     let mut distance: i32 = 2147483647;
                                     {
                                         let mut index: i32 = 0;
-                                        'loop_: while ((index)
+                                        'loop__3: while ((index)
                                             < (unsafe {
                                                 BuildingHeapClass::Count(
                                                     &raw const (*buildings_mut()),
                                                 )
                                             }))
                                         {
-                                            'for_body: {
+                                            'for_body_3: {
                                                 let mut building: *mut BuildingClass = (unsafe {
                                                     BuildingHeapClass::Ptr(
                                                         &raw mut (*buildings_mut()),

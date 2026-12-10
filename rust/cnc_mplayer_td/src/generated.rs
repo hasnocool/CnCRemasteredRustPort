@@ -1554,8 +1554,8 @@ pub unsafe fn Remove_Item(this: *mut Self, mut item: *mut c_void) {
                 if (((*this).Items[(i) as usize]) == (item)) {
                     let mut j: i32 = 0_i32;
                     j = i;
-                    'loop_: while (((j) + (1)) < ((*this).ItemCount)) {
-                        'for_body: {
+                    'loop__2: while (((j) + (1)) < ((*this).ItemCount)) {
+                        'for_body_2: {
                             (*this).Items[(j) as usize] = (*this).Items[((j) + (1)) as usize];
                         }
                         j.postfix_inc();
@@ -2458,7 +2458,7 @@ pub unsafe fn WWGetPrivateProfileString_61(
             }
             {
                 let mut s: *mut c_char = line;
-                'loop_: while ((((*s) as i32) == ((' ' as c_char) as i32))
+                'loop__3: while ((((*s) as i32) == ((' ' as c_char) as i32))
                     || (((*s) as i32) == (('\t' as c_char) as i32)))
                     || (((*s) as i32) == (('\r' as c_char) as i32))
                 {
@@ -2497,7 +2497,7 @@ pub unsafe fn WWGetPrivateProfileString_61(
                         let mut klen: usize = ((((eq as usize - s as usize)
                             / ::std::mem::size_of::<c_char>())
                             as i64) as usize);
-                        'loop_: while ((klen) > (0_usize))
+                        'loop__4: while ((klen) > (0_usize))
                             && ((((*s.offset(((klen).wrapping_sub(1_usize)) as isize)) as i32)
                                 == ((' ' as c_char) as i32))
                                 || (((*s.offset(((klen).wrapping_sub(1_usize)) as isize)) as i32)
@@ -2520,14 +2520,14 @@ pub unsafe fn WWGetPrivateProfileString_61(
                         key[(klen)] = (0 as c_char);
                         if ((cnc_strcmp((key.as_mut_ptr()).cast_const(), entry)) == (0)) {
                             let mut v: *mut c_char = eq.offset((1) as isize);
-                            'loop_: while (((*v) as i32) == ((' ' as c_char) as i32))
+                            'loop__5: while (((*v) as i32) == ((' ' as c_char) as i32))
                                 || (((*v) as i32) == (('\t' as c_char) as i32))
                             {
                                 v.postfix_inc();
                             }
                             let mut e2: *mut c_char =
                                 v.offset((cnc_strlen((v).cast_const())) as isize);
-                            'loop_: while ((e2) > (v))
+                            'loop__6: while ((e2) > (v))
                                 && (((((*e2.offset((-1_i32) as isize)) as i32)
                                     == ((' ' as c_char) as i32))
                                     || (((*e2.offset((-1_i32) as isize)) as i32)

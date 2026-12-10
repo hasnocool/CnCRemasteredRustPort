@@ -671,8 +671,8 @@ pub unsafe fn Conquer_Build_Fading_Table_24(
                         let mut bvalue: i32 = 0;
                         {
                             let mut id: i32 = ((anon_1_COLOR_COUNT as i32) - (16));
-                            'loop_: while ((id) < ((anon_1_COLOR_COUNT as i32) - (1))) {
-                                'for_body: {
+                            'loop__2: while ((id) < ((anon_1_COLOR_COUNT as i32) - (1))) {
+                                'for_body_2: {
                                     let mut diff: i32 = (unsafe {
                                         RGBClass::Difference(
                                             &raw const (*(unsafe {

@@ -252,8 +252,8 @@ pub unsafe fn Free(this: *mut Self, mut pointer: *mut SmudgeTypeClass) -> i32 {
                                 if (((*this).ActivePointers[(slot) as usize]) == (pointer)) {
                                     {
                                         let mut shift: i32 = slot;
-                                        'loop_: while ((shift) < ((*this).ActiveCount)) {
-                                            'for_body: {
+                                        'loop__2: while ((shift) < ((*this).ActiveCount)) {
+                                            'for_body_2: {
                                                 (*this).ActivePointers[(shift) as usize] = (*this)
                                                     .ActivePointers
                                                     [((shift) + (1)) as usize];
@@ -603,8 +603,8 @@ pub unsafe fn Occupy_List(this: *const Self, mut _a0: bool) -> *const i16 {
                 'for_body: {
                     {
                         let mut y: i32 = 0;
-                        'loop_: while ((y) < ((*this).Height)) {
-                            'for_body: {
+                        'loop__3: while ((y) < ((*this).Height)) {
+                            'for_body_3: {
                                 (*ptr.postfix_inc()) = (((x) + ((y) * (128))) as i16);
                             }
                             y.postfix_inc();

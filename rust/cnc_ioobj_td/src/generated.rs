@@ -2727,8 +2727,8 @@ pub unsafe fn CNC_IOObj_ResetRegistry_59() {
                     .Count = 0;
                 {
                     let mut j: i32 = 0;
-                    'loop_: while ((j) < (64)) {
-                        'for_body: {
+                    'loop__2: while ((j) < (64)) {
+                        'for_body_2: {
                             (*HouseTriggers_1_get_mut())
                                 [(i) as usize]
                                 .Items[(j) as usize] = std::ptr::null_mut();

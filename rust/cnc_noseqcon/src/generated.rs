@@ -738,7 +738,7 @@ pub unsafe fn Receive_Packet(
                         __do_while = false;
                         found = 0;
                         i = 0;
-                        'loop_: while ((i)
+                        'loop__2: while ((i)
                             < (unsafe { CommBufferClass::Num_Receive(&raw mut (*(*this).Queue)) }))
                         {
                             'for_body: {
@@ -754,7 +754,7 @@ pub unsafe fn Receive_Packet(
                                     {
                                         (*this).LastSeqID = (*entry_data).PacketID;
                                         found = 1;
-                                        break 'loop_;
+                                        break 'loop__2;
                                     }
                                 }
                             }

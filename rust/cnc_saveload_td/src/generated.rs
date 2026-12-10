@@ -1666,8 +1666,8 @@ pub unsafe fn Save_Misc_Values_57(file: *mut FileClass) -> bool {
                 return (false);
             }
             j = 0;
-            'loop_: while ((j) < (count)) {
-                'for_body: {
+            'loop__2: while ((j) < (count)) {
+                'for_body_2: {
                     ptr = (*(unsafe {
                         DynamicVectorClass_ObjectClass_ptr_::operator_index_3(
                             &raw mut (*selection),
@@ -1852,8 +1852,8 @@ pub unsafe fn Load_Misc_Values_64(file: *mut FileClass) -> bool {
                 return (false);
             }
             j = 0;
-            'loop_: while ((j) < (count)) {
-                'for_body: {
+            'loop__3: while ((j) < (count)) {
+                'for_body_3: {
                     if (((unsafe {
                         let _buf: *mut c_void =
                             ((&mut ptr as *mut *mut ObjectClass) as *mut c_void);
@@ -2067,10 +2067,10 @@ pub unsafe fn Code_All_Pointers_53() {
                 )
             });
             j = 0;
-            'loop_: while ((j)
+            'loop__4: while ((j)
                 < (unsafe { DynamicVectorClass_ObjectClass_ptr_::Count(&raw const (*selection)) }))
             {
-                'for_body: {
+                'for_body_4: {
                     (*(unsafe {
                         DynamicVectorClass_ObjectClass_ptr_::operator_index_3(
                             &raw mut (*selection),
@@ -2272,10 +2272,10 @@ pub unsafe fn Decode_All_Pointers_54() {
                 )
             });
             j = 0;
-            'loop_: while ((j)
+            'loop__5: while ((j)
                 < (unsafe { DynamicVectorClass_ObjectClass_ptr_::Count(&raw const (*selection)) }))
             {
-                'for_body: {
+                'for_body_5: {
                     let mut target_as_object_ptr: u64 = ((*(unsafe {
                         DynamicVectorClass_ObjectClass_ptr_::operator_index_3(
                             &raw mut (*selection),

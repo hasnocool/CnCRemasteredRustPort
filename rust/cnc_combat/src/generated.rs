@@ -1085,7 +1085,7 @@ pub unsafe fn Explosion_Damage_29(
                 }
                 object =
                     (unsafe { CellClass::Cell_Occupier(&raw const (*(cellptr).cast_const())) });
-                'loop_: while !(object).is_null() {
+                'loop__2: while !(object).is_null() {
                     if (!((*object).IsToDamage != 0)) && ((object as *mut TechnoClass) != (source)) {
                         (*object).IsToDamage = (true as u32);
                         objects[(count.postfix_inc()) as usize] = object;
@@ -1499,15 +1499,15 @@ pub unsafe fn Wide_Area_Damage_35(
             'for_body: {
                 {
                     let mut y: i32 = -cell_radius;
-                    'loop_: while ((y) <= (cell_radius)) {
-                        'for_body: {
+                    'loop__3: while ((y) <= (cell_radius)) {
+                        'for_body_2: {
                             let mut xpos: i32 = ((unsafe { Cell_X_10(cell) }) + (x));
                             let mut ypos: i32 = ((unsafe { Cell_Y_11(cell) }) + (y));
                             if ((xpos as u32) > (128_u32)) {
-                                break 'for_body;
+                                break 'for_body_2;
                             }
                             if ((ypos as u32) > (128_u32)) {
-                                break 'for_body;
+                                break 'for_body_2;
                             }
                             let mut tcell: i16 = (unsafe { XY_Cell_12(xpos, ypos) });
                             if !(unsafe {
@@ -1518,7 +1518,7 @@ pub unsafe fn Wide_Area_Damage_35(
                                     tcell,
                                 )
                             }) {
-                                break 'for_body;
+                                break 'for_body_2;
                             }
                             let mut dist_from_center: i32 = (unsafe {
                                 let _coord1: u32 = (unsafe {

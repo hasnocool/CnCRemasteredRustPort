@@ -4130,7 +4130,7 @@ pub unsafe fn Read_Scenario_Descriptions(this: *mut Self) {
                     (unsafe { INIClass::Entry_Count(&raw const ini, c"Missions".as_ptr()) });
                 {
                     let mut index: i32 = 0;
-                    'loop_: while ((index) < (count)) {
+                    'loop__2: while ((index) < (count)) {
                         'for_body: {
                             let mut fname: *const c_char = (unsafe {
                                 INIClass::Get_Entry(&raw const ini, c"Missions".as_ptr(), index)

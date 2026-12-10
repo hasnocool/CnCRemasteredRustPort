@@ -3352,7 +3352,7 @@ pub unsafe fn Map_Selection_27() {
         if ((unsafe { KeyboardClass::Check() }) != 0) {
             if (((unsafe { KeyboardClass::Get() }) & (4351)) == (4097)) {
                 selection = 0;
-                'loop_: while ((selection)
+                'loop__2: while ((selection)
                     < ((*CountryArray_24_get_mut())
                         [(scenario) as usize]
                         .Choices
@@ -3393,7 +3393,7 @@ pub unsafe fn Map_Selection_27() {
                                 )
                             });
                             done = 1;
-                            break 'loop_;
+                            break 'loop__2;
                         } else {
                             (unsafe {
                                 Play_Sample_42(
@@ -4449,7 +4449,7 @@ pub unsafe fn Print_Statistics_65(mut country: i32, mut xpos: i32, mut ypos: i32
         done = 1;
         {
             let mut x: i32 = 0;
-            'loop_: while ((x) < (8)) {
+            'loop__3: while ((x) < (8)) {
                 'for_body: {
                     if !((*ScoreObjs_6_get_mut())
                         [(x) as usize])
@@ -4778,7 +4778,7 @@ pub unsafe fn Cycle_Call_Back_Delay_57(mut time: i32, mut pal: *mut u8) {
             g = (*pal.offset((((249) * (3)) + (1)) as isize));
             b = (*pal.offset((((249) * (3)) + (2)) as isize));
             i = 249;
-            'loop_: while ((i) < (254)) {
+            'loop__4: while ((i) < (254)) {
                 'for_body: {
                     (*pal.offset((((i) * (3)) + (0)) as isize)) =
                         (*pal.offset(((((i) + (1)) * (3)) + (0)) as isize));
@@ -4904,7 +4904,7 @@ pub unsafe fn Bit_It_In_Scale_40(
             if (((j) & (1)) != 0) {
                 i = delay;
                 let mut __do_while = true;
-                'loop_: while __do_while || (i.postfix_dec() != 0) {
+                'loop__5: while __do_while || (i.postfix_dec() != 0) {
                     __do_while = false;
                     (unsafe { Call_Back_Delay_46(if (i != 0) { 1 } else { 0 }) });
                 }
@@ -4915,8 +4915,8 @@ pub unsafe fn Bit_It_In_Scale_40(
                 && ((unsafe { GraphicViewPortClass::Lock((&raw mut (*dest) as *mut GraphicBufferClass as *mut GraphicViewPortClass)) }) != 0)
             {
                 i = 0;
-                'loop_: while ((i) < (w)) {
-                    'for_body: {
+                'loop__6: while ((i) < (w)) {
+                    'for_body_2: {
                         k = ((x) + ((*xindex.offset((i) as isize)) as i32));
                         m = ((y) + ((*yindex.offset((j1) as isize)) as i32));
                         j1.postfix_inc();
@@ -4935,8 +4935,8 @@ pub unsafe fn Bit_It_In_Scale_40(
                 if (dagger != 0) {
                     {
                         let mut q: i32 = j;
-                        'loop_: while ((q) >= (0)) {
-                            'for_body: {
+                        'loop__7: while ((q) >= (0)) {
+                            'for_body_3: {
                                 (unsafe {
                                     let _x: i32 = ((160) - ((j) - (q)));
                                     let _y: i32 = q;
@@ -5082,8 +5082,8 @@ pub unsafe fn Fill_Rect(
         'loop_: while ((y) <= (y2)) {
             'for_body: {
                 x = x1;
-                'loop_: while ((x) <= (x2)) {
-                    'for_body: {
+                'loop__8: while ((x) <= (x2)) {
+                    'for_body_4: {
                         (*(*this)
                             .Pixels
                             .offset((((y) * ((*this).Width)) + (x)) as isize)) = (color as u8);
@@ -5142,14 +5142,14 @@ pub unsafe fn Blit_9(
                     break 'for_body;
                 }
                 x = 0;
-                'loop_: while ((x) < (w)) {
-                    'for_body: {
+                'loop__9: while ((x) < (w)) {
+                    'for_body_5: {
                         let mut xx: i32 = ((sx) + (x));
                         let mut dx2: i32 = ((dx) + (x));
                         if ((((xx) < (0)) || ((dx2) < (0))) || ((xx) >= ((*this).Width)))
                             || ((dx2) >= ((*dest).Width))
                         {
-                            break 'for_body;
+                            break 'for_body_5;
                         }
                         (*(*dest)
                             .Pixels

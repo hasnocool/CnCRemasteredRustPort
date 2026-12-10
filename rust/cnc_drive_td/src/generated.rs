@@ -3166,13 +3166,13 @@ pub unsafe fn Exit_Map(this: *mut Self) {
                                     }),
                                 )
                             }) + (1));
-                            'loop_: while ((y)
+                            'loop__2: while ((y)
                                 < (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_54))
                                     .MapCellY)
                                     + ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_54))
                                         .MapCellHeight)))
                             {
-                                'for_body: {
+                                'for_body_2: {
                                     cell = (unsafe { XY_Cell_137(x, y) });
                                     if !(unsafe {
                                         CellClass::Cell_Techno(

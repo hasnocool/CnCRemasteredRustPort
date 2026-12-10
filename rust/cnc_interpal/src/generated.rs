@@ -297,8 +297,8 @@ pub unsafe fn Create_Palette_Interpolation_Table_7() {
             second_palette_ptr =
                 (*InterpolationPalette_4_get_mut());
             j = 0;
-            'loop_: while ((j) < (256)) {
-                'for_body: {
+            'loop__2: while ((j) < (256)) {
+                'for_body_2: {
                     second_r = ((*second_palette_ptr) as i32);
                     second_palette_ptr.postfix_inc();
                     second_g = ((*second_palette_ptr) as i32);
@@ -313,8 +313,8 @@ pub unsafe fn Create_Palette_Interpolation_Table_7() {
                     match_pal_ptr =
                         (*InterpolationPalette_4_get_mut());
                     p = 0;
-                    'loop_: while ((p) < (256)) {
-                        'for_body: {
+                    'loop__3: while ((p) < (256)) {
+                        'for_body_3: {
                             diff_r = (((*match_pal_ptr) as i32) - (dest_r));
                             match_pal_ptr.postfix_inc();
                             diff_g = (((*match_pal_ptr) as i32) - (dest_g));

@@ -280,15 +280,15 @@ pub unsafe fn Dip_Text(mut source: *const c_char, mut dest: *mut c_char) -> i32 
             length.postfix_inc();
         } else {
             common = 0;
-            'loop_: while ((common) < (16)) {
+            'loop__2: while ((common) < (16)) {
                 'for_body: {
                     if (((*Common_0_get_mut())
                         [(common) as usize] as i32)
                         == (first as i32))
                     {
                         dipthong = 0;
-                        'loop_: while ((dipthong) < (8)) {
-                            'for_body: {
+                        'loop__3: while ((dipthong) < (8)) {
+                            'for_body_2: {
                                 if (((*Dipthong_1_get_mut())
                                     [(common) as usize][(dipthong) as usize]
                                     as i32)

@@ -609,8 +609,8 @@ impl WeaponHeap {
                                 if (((*this).ActivePointers[(slot) as usize]) == (pointer)) {
                                     {
                                         let mut shift: i32 = slot;
-                                        'loop_: while ((shift) < ((*this).ActiveCount)) {
-                                            'for_body: {
+                                        'loop__2: while ((shift) < ((*this).ActiveCount)) {
+                                            'for_body_2: {
                                                 (*this).ActivePointers[(shift) as usize] = (*this)
                                                     .ActivePointers
                                                     [((shift) + (1)) as usize];

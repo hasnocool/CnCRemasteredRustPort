@@ -450,7 +450,7 @@ pub unsafe fn Mem_Cleanup(mut poolptr: *mut c_void) {
     (*pool).FreeChain = std::ptr::null_mut();
     cur = (*pool).UsedChain;
     'loop_: while true {
-        'loop_: while ((cur) < (free)) && (!(cur).is_null()) {
+        'loop__2: while ((cur) < (free)) && (!(cur).is_null()) {
             cur = (*cur).Next;
         }
         if !(!(cur).is_null()) {
@@ -468,7 +468,7 @@ pub unsafe fn Mem_Cleanup(mut poolptr: *mut c_void) {
                 Add_Long_To_Pointer(_ptr, _size)
             }) as *mut MemChain);
             cur = (*cur).Next;
-            'loop_: while ((free) == (cur)) {
+            'loop__3: while ((free) == (cur)) {
                 free = ((unsafe {
                     let _ptr: *const c_void = (cur as *const c_void);
                     let _size: i32 = ((((*cur).Size) << (4)) as i32);

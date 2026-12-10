@@ -6700,7 +6700,7 @@ impl BuildingClass {
                     {
                         return (RadioMessageType_RADIO_NEGATIVE);
                     }
-                    'switch: {
+                    'switch_2: {
                         match {
                             ((*(unsafe {
                                 CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
@@ -6718,7 +6718,7 @@ impl BuildingClass {
                                 {
                                     return (RadioMessageType_RADIO_ROGER);
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (StructType_STRUCT_HELIPAD as i32) => {
                                 if (((unsafe {
@@ -6732,7 +6732,7 @@ impl BuildingClass {
                                 {
                                     return (RadioMessageType_RADIO_ROGER);
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (StructType_STRUCT_REPAIR as i32) => {
                                 if (((unsafe {
@@ -6795,10 +6795,10 @@ impl BuildingClass {
                                         RadioMessageType_RADIO_NEGATIVE
                                     });
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                             _ => {
-                                break 'switch;
+                                break 'switch_2;
                             }
                         }
                     };
@@ -6808,7 +6808,7 @@ impl BuildingClass {
                     if ((self.Mission as i32) == (MissionType_MISSION_DECONSTRUCTION as i32)) {
                         return (RadioMessageType_RADIO_NEGATIVE);
                     }
-                    'switch: {
+                    'switch_3: {
                         match {
                             ((*(unsafe {
                                 CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
@@ -6859,7 +6859,7 @@ impl BuildingClass {
                                 return (RadioMessageType_RADIO_ROGER);
                             }
                             _ => {
-                                break 'switch;
+                                break 'switch_3;
                             }
                         }
                     };
@@ -6952,7 +6952,7 @@ impl BuildingClass {
                     }) as i32)
                         == (RadioMessageType_RADIO_ROGER as i32))
                     {
-                        'switch: {
+                        'switch_4: {
                             match {
                                 ((*(unsafe {
                                     CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
@@ -6965,7 +6965,7 @@ impl BuildingClass {
                                             ((self as *mut BuildingClass) as *mut ObjectClass),
                                         )
                                     }) as i64);
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 __v if __v == (StructType_STRUCT_HELIPAD as i32) => {
                                     (*param) = ((unsafe {
@@ -6973,7 +6973,7 @@ impl BuildingClass {
                                             ((self as *mut BuildingClass) as *mut ObjectClass),
                                         )
                                     }) as i64);
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 __v if __v == (StructType_STRUCT_REPAIR as i32) => {
                                     (unsafe {
@@ -6989,7 +6989,7 @@ impl BuildingClass {
                                             }),
                                         )
                                     }) as i64);
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 __v if __v == (StructType_STRUCT_REFINERY as i32) => {
                                     (*param) = ((unsafe {
@@ -7006,7 +7006,7 @@ impl BuildingClass {
                                             }),
                                         )
                                     }) as i64);
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 _ => {}
                             }
@@ -7926,7 +7926,7 @@ impl BuildingClass {
                         .IsWall
                             != 0)
                         {
-                            'switch: {
+                            'switch_5: {
                                 match {
                                     ((*(unsafe {
                                         CCPtr_BuildingTypeClass_::operator_arrow(
@@ -7952,7 +7952,7 @@ impl BuildingClass {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_5;
                                     }
                                     __v if __v == (StructType_STRUCT_BARBWIRE_WALL as i32) => {
                                         {
@@ -7971,7 +7971,7 @@ impl BuildingClass {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_5;
                                     }
                                     __v if __v == (StructType_STRUCT_SANDBAG_WALL as i32) => {
                                         {
@@ -7990,7 +7990,7 @@ impl BuildingClass {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_5;
                                     }
                                     __v if __v == (StructType_STRUCT_WOOD_WALL as i32) => {
                                         {
@@ -8009,7 +8009,7 @@ impl BuildingClass {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_5;
                                     }
                                     __v if __v == (StructType_STRUCT_CYCLONE_WALL as i32) => {
                                         {
@@ -8028,7 +8028,7 @@ impl BuildingClass {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_5;
                                     }
                                     __v if __v == (StructType_STRUCT_FENCE as i32) => {
                                         {
@@ -8047,10 +8047,10 @@ impl BuildingClass {
                                             );
                                             __p
                                         };
-                                        break 'switch;
+                                        break 'switch_5;
                                     }
                                     _ => {
-                                        break 'switch;
+                                        break 'switch_5;
                                     }
                                 }
                             };
@@ -9924,7 +9924,7 @@ impl BuildingClass {
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_VESSEL as i32) => {
-                    'switch: {
+                    'switch_6: {
                         match {
                             ((*(unsafe {
                                 CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
@@ -9967,10 +9967,10 @@ impl BuildingClass {
                                 }
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_60))
                                     .postfix_dec();
-                                break 'switch;
+                                break 'switch_6;
                             }
                             _ => {
-                                break 'switch;
+                                break 'switch_6;
                             }
                         }
                     };
@@ -9979,7 +9979,7 @@ impl BuildingClass {
                 __v if __v == (RTTIType_RTTI_INFANTRY as i32)
                     || __v == (RTTIType_RTTI_UNIT as i32) =>
                 {
-                    'switch: {
+                    'switch_7: {
                         match {
                             ((*(unsafe {
                                 CCPtr_BuildingTypeClass_::operator_arrow(&raw const self.Class)
@@ -10040,7 +10040,7 @@ impl BuildingClass {
                                 } else {
                                     (unsafe { (*base).Scatter(0_u32, true, false) });
                                 }
-                                break 'switch;
+                                break 'switch_7;
                             }
                             __v if __v == (StructType_STRUCT_WEAP as i32) => {
                                 if ((self.Mission as i32) == (MissionType_MISSION_UNLOAD as i32)) {
@@ -10176,7 +10176,7 @@ impl BuildingClass {
                                 }
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_60))
                                     .postfix_dec();
-                                break 'switch;
+                                break 'switch_7;
                             }
                             __v if __v == (StructType_STRUCT_BARRACKS as i32)
                                 || __v == (StructType_STRUCT_TENT as i32)
@@ -10266,7 +10266,7 @@ impl BuildingClass {
                                     ))
                                     .postfix_dec();
                                 }
-                                break 'switch;
+                                break 'switch_7;
                             }
                             _ => {
                                 cell = (unsafe { self.Find_Exit_Cell((base).cast_const()) });
@@ -10336,7 +10336,7 @@ impl BuildingClass {
                                     ))
                                     .postfix_dec();
                                 }
-                                break 'switch;
+                                break 'switch_7;
                             }
                         }
                     };
@@ -12763,7 +12763,7 @@ impl BuildingClass {
                             let mut engine: bool = false;
                             'loop_: while (count != 0) {
                                 let mut typ: InfantryType = (unsafe { self.Crew_Type() });
-                                'loop_: while ((typ as i32)
+                                'loop__2: while ((typ as i32)
                                     == (InfantryType_INFANTRY_RENOVATOR as i32))
                                     && (engine)
                                 {
@@ -13666,7 +13666,7 @@ impl BuildingClass {
                                 == (RadioMessageType_RADIO_ROGER as i32))
                         {
                             self.IsReadyToCommence = (false as u32);
-                            'switch: {
+                            'switch_8: {
                                 match {
                                     ((unsafe {
                                         RadioClass::Transmit_Message_7(
@@ -13676,7 +13676,7 @@ impl BuildingClass {
                                     }) as i32)
                                 } {
                                     __v if __v == (RadioMessageType_RADIO_ROGER as i32) => {
-                                        break 'switch;
+                                        break 'switch_8;
                                     }
                                     __v if __v == (((251) as RadioMessageType) as i32) => {
                                         if (self.IsOwnedByPlayer != 0) {
@@ -13689,7 +13689,7 @@ impl BuildingClass {
                                             )
                                         });
                                         self.Status = ((*IDLE_6_180_get_mut()) as c_char);
-                                        break 'switch;
+                                        break 'switch_8;
                                     }
                                     __v if __v == (((250) as RadioMessageType) as i32) => {
                                         if (self.IsOwnedByPlayer != 0) {
@@ -13702,7 +13702,7 @@ impl BuildingClass {
                                             )
                                         });
                                         self.Status = ((*IDLE_6_180_get_mut()) as c_char);
-                                        break 'switch;
+                                        break 'switch_8;
                                     }
                                     _ => {
                                         (unsafe {
@@ -13712,7 +13712,7 @@ impl BuildingClass {
                                             )
                                         });
                                         self.Status = ((*IDLE_6_180_get_mut()) as c_char);
-                                        break 'switch;
+                                        break 'switch_8;
                                     }
                                 }
                             };
@@ -15427,7 +15427,7 @@ impl BuildingClass {
                         break 'switch;
                     }
                     __v if __v == 2 => {
-                        'switch: {
+                        'switch_9: {
                             match {
                                 ((unsafe {
                                     AbstractClass::What_Am_I(
@@ -15439,19 +15439,19 @@ impl BuildingClass {
                                     (*(*this).House).JustBuiltVessel =
                                         (*(*(product as *mut VesselClass)).Class).Type;
                                     (*(*this).House).IsBuiltSomething = (true as u32);
-                                    break 'switch;
+                                    break 'switch_9;
                                 }
                                 __v if __v == (RTTIType_RTTI_UNIT as i32) => {
                                     (*(*this).House).JustBuiltUnit =
                                         (*(*(product as *mut UnitClass)).Class).Type;
                                     (*(*this).House).IsBuiltSomething = (true as u32);
-                                    break 'switch;
+                                    break 'switch_9;
                                 }
                                 __v if __v == (RTTIType_RTTI_INFANTRY as i32) => {
                                     (*(*this).House).JustBuiltInfantry =
                                         (*(*(product as *mut InfantryClass)).Class).Type;
                                     (*(*this).House).IsBuiltSomething = (true as u32);
-                                    break 'switch;
+                                    break 'switch_9;
                                 }
                                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
                                     (*(*this).House).JustBuiltStructure = (*(unsafe {
@@ -15461,16 +15461,16 @@ impl BuildingClass {
                                     }))
                                     .Type;
                                     (*(*this).House).IsBuiltSomething = (true as u32);
-                                    break 'switch;
+                                    break 'switch_9;
                                 }
                                 __v if __v == (RTTIType_RTTI_AIRCRAFT as i32) => {
                                     (*(*this).House).JustBuiltAircraft =
                                         (*(*(product as *mut AircraftClass)).Class).Type;
                                     (*(*this).House).IsBuiltSomething = (true as u32);
-                                    break 'switch;
+                                    break 'switch_9;
                                 }
                                 _ => {
-                                    break 'switch;
+                                    break 'switch_9;
                                 }
                             }
                         };

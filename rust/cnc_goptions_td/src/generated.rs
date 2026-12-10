@@ -1314,7 +1314,7 @@ pub unsafe fn Process(this: *mut Self) {
                             if ((*crate::game_to_play())
                                 == (anon_0_GAME_NORMAL as i32))
                             {
-                                'switch: {
+                                'switch_2: {
                                     match {
                                         (unsafe {
                                             crate::message_box_process(
@@ -1328,17 +1328,17 @@ pub unsafe fn Process(this: *mut Self) {
                                     } {
                                         __v if __v == 2 => {
                                             display = true;
-                                            break 'switch;
+                                            break 'switch_2;
                                         }
                                         __v if __v == 0 => {
                                             process = false;
                                             (unsafe { crate::queue_exit() });
-                                            break 'switch;
+                                            break 'switch_2;
                                         }
                                         __v if __v == 1 => {
                                             (*crate::player_restarts()) = true;
                                             process = false;
-                                            break 'switch;
+                                            break 'switch_2;
                                         }
                                         _ => {}
                                     }

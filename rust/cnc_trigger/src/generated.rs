@@ -505,8 +505,8 @@ impl TriggerHeap {
                     if (((*this).Pointers[(i) as usize] as *mut c_void) == (pointer)) {
                         {
                             let mut j: i32 = i;
-                            'loop_: while ((j) < (((*this).ActiveCount) - (1))) {
-                                'for_body: {
+                            'loop__2: while ((j) < (((*this).ActiveCount) - (1))) {
+                                'for_body_2: {
                                     (*this).Pointers[(j) as usize] =
                                         (*this).Pointers[((j) + (1)) as usize];
                                 }

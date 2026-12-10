@@ -596,8 +596,8 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
             let mut tclass: *const TechnoTypeClass = (*teamtype).Class[(index) as usize];
             {
                 let mut sub: i32 = 0;
-                'loop_: while ((sub) < ((*teamtype).DesiredNum[(index) as usize])) {
-                    'for_body: {
+                'loop__2: while ((sub) < ((*teamtype).DesiredNum[(index) as usize])) {
+                    'for_body_2: {
                         crate::scenario_init_inc();
                         let mut temp: *mut FootClass = ((unsafe {
                             TechnoTypeClass::Create_One_Of(
@@ -802,7 +802,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                             ok = true;
                             let mut adj: FacingType = (0 as c_char);
                             adj = FacingType_FACING_N;
-                            'loop_: while ((adj as i32) < (FacingType_FACING_COUNT as i32)) {
+                            'loop__3: while ((adj as i32) < (FacingType_FACING_COUNT as i32)) {
                                 'for_body: {
                                     let mut trycell: i16 =
                                         (unsafe { Adjacent_Cell_14(newcell, adj) });
@@ -820,7 +820,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                                         == (MoveType_MOVE_OK as i32))
                                     {
                                         newcell = trycell;
-                                        break 'loop_;
+                                        break 'loop__3;
                                     }
                                 }
                                 (unsafe {

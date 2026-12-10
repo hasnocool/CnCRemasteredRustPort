@@ -3404,8 +3404,8 @@ pub unsafe fn PNBubble_Sort(mut arr: *mut CCPtr_TriggerTypeClass_, mut count: i3
             'for_body: {
                 {
                     let mut j: i32 = 0;
-                    'loop_: while (((j) + (1)) < ((count) - (i))) {
-                        'for_body: {
+                    'loop__2: while (((j) + (1)) < ((count) - (i))) {
+                        'for_body_2: {
                             let mut a: *const c_char =
                                 if !((*arr.offset((j) as isize)).Ptr).is_null() {
                                     ((*(*arr.offset((j) as isize)).Ptr).IniName.as_mut_ptr())
@@ -4977,27 +4977,27 @@ pub unsafe fn Pick_Scenario(
                         (unsafe { GadgetClass::Turn_Off(&raw mut varbbtn as *mut GadgetClass) });
                         (unsafe { GadgetClass::Turn_Off(&raw mut varcbtn as *mut GadgetClass) });
                         (unsafe { GadgetClass::Turn_Off(&raw mut vardbtn as *mut GadgetClass) });
-                        'switch: {
+                        'switch_2: {
                             match { input } {
                                 __v if __v == ((anon_118_BUTTON_VAR_A as i32) | (32768)) => {
                                     (*varp) = ScenarioVarType_SCEN_VAR_A;
                                     (unsafe { GadgetClass::Turn_On(&raw mut varabtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == ((anon_118_BUTTON_VAR_B as i32) | (32768)) => {
                                     (*varp) = ScenarioVarType_SCEN_VAR_B;
                                     (unsafe { GadgetClass::Turn_On(&raw mut varbbtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == ((anon_118_BUTTON_VAR_C as i32) | (32768)) => {
                                     (*varp) = ScenarioVarType_SCEN_VAR_C;
                                     (unsafe { GadgetClass::Turn_On(&raw mut varcbtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 __v if __v == ((anon_118_BUTTON_VAR_D as i32) | (32768)) => {
                                     (*varp) = ScenarioVarType_SCEN_VAR_D;
                                     (unsafe { GadgetClass::Turn_On(&raw mut vardbtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_2;
                                 }
                                 _ => {}
                             }
@@ -5009,17 +5009,17 @@ pub unsafe fn Pick_Scenario(
                     {
                         (unsafe { GadgetClass::Turn_Off(&raw mut westbtn as *mut GadgetClass) });
                         (unsafe { GadgetClass::Turn_Off(&raw mut eastbtn as *mut GadgetClass) });
-                        'switch: {
+                        'switch_3: {
                             match { input } {
                                 __v if __v == ((anon_118_BUTTON_EAST as i32) | (32768)) => {
                                     (*dirp) = ScenarioDirType_SCEN_DIR_EAST;
                                     (unsafe { GadgetClass::Turn_On(&raw mut eastbtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_3;
                                 }
                                 __v if __v == ((anon_118_BUTTON_WEST as i32) | (32768)) => {
                                     (*dirp) = ScenarioDirType_SCEN_DIR_WEST;
                                     (unsafe { GadgetClass::Turn_On(&raw mut westbtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_3;
                                 }
                                 _ => {}
                             }
@@ -5035,27 +5035,27 @@ pub unsafe fn Pick_Scenario(
                         (unsafe { GadgetClass::Turn_Off(&raw mut nodbtn as *mut GadgetClass) });
                         (unsafe { GadgetClass::Turn_Off(&raw mut neubtn as *mut GadgetClass) });
                         (unsafe { GadgetClass::Turn_Off(&raw mut playermbtn as *mut GadgetClass) });
-                        'switch: {
+                        'switch_4: {
                             match { input } {
                                 __v if __v == ((anon_118_BUTTON_GDI as i32) | (32768)) => {
                                     (*playerp) = ScenarioPlayerType_SCEN_PLAYER_SPAIN;
                                     (unsafe { GadgetClass::Turn_On(&raw mut gdibtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 __v if __v == ((anon_118_BUTTON_NOD as i32) | (32768)) => {
                                     (*playerp) = ScenarioPlayerType_SCEN_PLAYER_GREECE;
                                     (unsafe { GadgetClass::Turn_On(&raw mut nodbtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 __v if __v == ((anon_118_BUTTON_NEUTRAL as i32) | (32768)) => {
                                     (*playerp) = ScenarioPlayerType_SCEN_PLAYER_USSR;
                                     (unsafe { GadgetClass::Turn_On(&raw mut neubtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 __v if __v == ((anon_118_BUTTON_MPLAYER as i32) | (32768)) => {
                                     (*playerp) = ScenarioPlayerType_SCEN_PLAYER_MPLAYER;
                                     (unsafe { GadgetClass::Turn_On(&raw mut playermbtn as *mut GadgetClass) });
-                                    break 'switch;
+                                    break 'switch_4;
                                 }
                                 _ => {}
                             }
@@ -5381,7 +5381,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
                             )
                         });
                         cell = 0;
-                        'loop_: while ((cell) < (256)) {
+                        'loop__3: while ((cell) < (256)) {
                             'for_body: {
                                 occupier = (unsafe {
                                     CellClass::Cell_Occupier(
@@ -5571,7 +5571,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
                             }
                         };
                         cell = 0;
-                        'loop_: while ((cell) < (256)) {
+                        'loop__4: while ((cell) < (256)) {
                             'for_body: {
                                 occupier = (unsafe {
                                     CellClass::Cell_Occupier(
@@ -6821,7 +6821,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 });
                 (*h_39_get_mut()) =
                     (anon_10_HOUSE_FIRST as i32);
-                'loop_: while ((*h_39_get_mut())
+                'loop__5: while ((*h_39_get_mut())
                     < (anon_10_HOUSE_COUNT as i32))
                 {
                     'for_body: {
@@ -7364,7 +7364,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (*hstatic).IQ = (unsafe { SliderClass::Get_Value(&raw mut smarties) });
                 (*h_39_get_mut()) =
                     (anon_10_HOUSE_FIRST as i32);
-                'loop_: while ((*h_39_get_mut())
+                'loop__6: while ((*h_39_get_mut())
                     < (anon_10_HOUSE_COUNT as i32))
                 {
                     'for_body: {

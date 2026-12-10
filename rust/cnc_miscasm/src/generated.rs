@@ -334,7 +334,7 @@ pub unsafe fn First_True_Bit_14(mut array: *const c_void) -> i32 {
             let mut ft_word: u32 = (*ft_words.offset((ft_index) as isize));
             if ((ft_word) != (0_u32)) {
                 let mut ft_bit: i32 = 0;
-                'loop_: while ((((ft_word) >> (ft_bit)) & (1_u32)) == (0_u32)) {
+                'loop__2: while ((((ft_word) >> (ft_bit)) & (1_u32)) == (0_u32)) {
                     ft_bit.postfix_inc();
                 }
                 return (((ft_index) * (32)) + (ft_bit));
@@ -352,7 +352,7 @@ pub unsafe fn First_False_Bit_15(mut array: *const c_void) -> i32 {
             let mut ff_word: u32 = !(*ff_words.offset((ff_index) as isize));
             if ((ff_word) != (0_u32)) {
                 let mut ff_bit: i32 = 0;
-                'loop_: while ((((ff_word) >> (ff_bit)) & (1_u32)) == (0_u32)) {
+                'loop__3: while ((((ff_word) >> (ff_bit)) & (1_u32)) == (0_u32)) {
                     ff_bit.postfix_inc();
                 }
                 return (((ff_index) * (32)) + (ff_bit));
@@ -452,8 +452,8 @@ pub unsafe fn Conquer_Build_Fading_Table_18(
                 let mut ft_matchcolor: i32 = color;
                 let mut ft_id: i32 = 0_i32;
                 ft_id = 240;
-                'loop_: while ((ft_id) < (256)) {
-                    'for_body: {
+                'loop__4: while ((ft_id) < (256)) {
+                    'for_body_2: {
                         let mut ft_dr: i32 =
                             (((((*ft_pal.offset((((ft_id) * (3)) + (0)) as isize)) as i32)
                                 - (ft_idealr)) as i8) as i32);
@@ -468,7 +468,7 @@ pub unsafe fn Conquer_Build_Fading_Table_18(
                             as u32);
                         if ((ft_diff) == (0_u32)) {
                             ft_matchcolor = ft_id;
-                            break 'loop_;
+                            break 'loop__4;
                         }
                         if ((ft_diff) < (ft_matchvalue)) {
                             ft_matchvalue = ft_diff;
@@ -584,8 +584,8 @@ pub unsafe fn Fat_Put_Pixel_23(
             'for_body: {
                 let mut fp_i: i32 = 0_i32;
                 fp_i = 0;
-                'loop_: while ((fp_i) < (siz)) {
-                    'for_body: {
+                'loop__5: while ((fp_i) < (siz)) {
+                    'for_body_3: {
                         (*fp_row.offset((fp_i) as isize)) = fp_color;
                     }
                     fp_i.postfix_inc();

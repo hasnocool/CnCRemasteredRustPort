@@ -169,13 +169,13 @@ pub unsafe fn WWGetPrivateProfileString_14(
         if (((*ptr) as i32) == (('[' as c_char) as i32)) {
             let mut name: *mut c_char = ptr.offset((1) as isize);
             let mut close: *mut c_char = name;
-            'loop_: while ((*close) != 0) && (((*close) as i32) != ((']' as c_char) as i32)) {
+            'loop__2: while ((*close) != 0) && (((*close) as i32) != ((']' as c_char) as i32)) {
                 close.postfix_inc();
             }
             let mut match_: i32 = ((((*close) as i32) == ((']' as c_char) as i32)) as i32);
             if (match_ != 0) {
                 let mut i: i32 = 0;
-                'loop_: while ((*section.offset((i) as isize)) != 0) {
+                'loop__3: while ((*section.offset((i) as isize)) != 0) {
                     let mut a: c_char = (*name.offset((i) as isize));
                     let mut b: c_char = (*section.offset((i) as isize));
                     if ((a as i32) >= (('A' as c_char) as i32))
@@ -204,7 +204,7 @@ pub unsafe fn WWGetPrivateProfileString_14(
             }
             if (match_ != 0) {
                 let mut line: *mut c_char = close.offset((1) as isize);
-                'loop_: while ((*line) != 0)
+                'loop__4: while ((*line) != 0)
                     && (((*line) as i32) != (('\n' as c_char) as i32))
                 {
                     line.postfix_inc();
@@ -212,12 +212,12 @@ pub unsafe fn WWGetPrivateProfileString_14(
                 if (((*line) as i32) == (('\n' as c_char) as i32)) {
                     line.postfix_inc();
                 }
-                'loop_: while ((*line) != 0) && (((*line) as i32) != (('[' as c_char) as i32))
+                'loop__5: while ((*line) != 0) && (((*line) as i32) != (('[' as c_char) as i32))
                 {
                     let mut value: *mut c_char = line;
                     let mut i: i32 = 0;
                     let mut same: i32 = 1;
-                    'loop_: while ((*entry.offset((i) as isize)) != 0) {
+                    'loop__6: while ((*entry.offset((i) as isize)) != 0) {
                         let mut a: c_char = (*line.offset((i) as isize));
                         let mut b: c_char = (*entry.offset((i) as isize));
                         if ((a as i32) >= (('A' as c_char) as i32))
@@ -245,7 +245,7 @@ pub unsafe fn WWGetPrivateProfileString_14(
                     {
                         value = line.offset((i) as isize).offset((1) as isize);
                         let mut out: i32 = 0;
-                        'loop_: while (((*value) != 0)
+                        'loop__7: while (((*value) != 0)
                             && (((*value) as i32) != (('\r' as c_char) as i32)))
                             && (((*value) as i32) != (('\n' as c_char) as i32))
                         {
@@ -257,7 +257,7 @@ pub unsafe fn WWGetPrivateProfileString_14(
                         (*retbuffer.offset((out) as isize)) = ('\0' as c_char);
                         return (retbuffer);
                     }
-                    'loop_: while ((*line) != 0)
+                    'loop__8: while ((*line) != 0)
                         && (((*line) as i32) != (('\n' as c_char) as i32))
                     {
                         line.postfix_inc();
@@ -269,7 +269,7 @@ pub unsafe fn WWGetPrivateProfileString_14(
                 break;
             }
         }
-        'loop_: while ((*ptr) != 0) && (((*ptr) as i32) != (('\n' as c_char) as i32)) {
+        'loop__9: while ((*ptr) != 0) && (((*ptr) as i32) != (('\n' as c_char) as i32)) {
             ptr.postfix_inc();
         }
         if (((*ptr) as i32) == (('\n' as c_char) as i32)) {

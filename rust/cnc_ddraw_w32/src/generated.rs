@@ -144,8 +144,8 @@ pub unsafe fn Blit(
                             .offset((dx) as isize);
                         {
                             let mut col: i32 = 0;
-                            'loop_: while ((col) < (w)) {
-                                'for_body: {
+                            'loop__2: while ((col) < (w)) {
+                                'for_body_2: {
                                     (*drow.offset((col) as isize)) = (*srow.offset((col) as isize));
                                 }
                                 col.postfix_inc();

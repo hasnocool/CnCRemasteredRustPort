@@ -7265,7 +7265,7 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                         let _facing: DirType = (unsafe { Direction_150((self.TarCom as i16)) });
                         FacingClass::Set_Desired(&raw mut self.SecondaryFacing, _facing)
                     });
-                    'switch: {
+                    'switch_2: {
                         match {
                             ((unsafe {
                                 let _target: u16 = self.TarCom;
@@ -7274,7 +7274,7 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                         } {
                             __v if __v == (FireErrorType_FIRE_CLOAKED as i32) => {
                                 (unsafe { TechnoClass::Do_Uncloak((self as *mut AircraftClass as *mut TechnoClass)) });
-                                break 'switch;
+                                break 'switch_2;
                             }
                             __v if __v == (FireErrorType_FIRE_OK as i32) => {
                                 (unsafe {
@@ -7297,7 +7297,7 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                                     )
                                 });
                                 self.Status = ((*FIRE_AT_TARGET2_147_get_mut()) as c_char);
-                                break 'switch;
+                                break 'switch_2;
                             }
                             _ => {
                                 if !(self.Ammo != 0) {
@@ -7307,7 +7307,7 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                                     self.Status = ((*FIRE_AT_TARGET2_147_get_mut())
                                         as c_char);
                                 }
-                                break 'switch;
+                                break 'switch_2;
                             }
                         }
                     };
@@ -7330,7 +7330,7 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                         let _facing: DirType = (unsafe { Direction_150((self.TarCom as i16)) });
                         FacingClass::Set_Desired(&raw mut self.SecondaryFacing, _facing)
                     });
-                    'switch: {
+                    'switch_3: {
                         match {
                             ((unsafe {
                                 let _target: u16 = self.TarCom;
@@ -7339,10 +7339,10 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                         } {
                             __v if __v == (FireErrorType_FIRE_CLOAKED as i32) => {
                                 (unsafe { TechnoClass::Do_Uncloak((self as *mut AircraftClass as *mut TechnoClass)) });
-                                break 'switch;
+                                break 'switch_3;
                             }
                             __v if __v == (FireErrorType_FIRE_REARM as i32) => {
-                                break 'switch;
+                                break 'switch_3;
                             }
                             __v if __v == (FireErrorType_FIRE_OK as i32) => {
                                 (unsafe {
@@ -7371,7 +7371,7 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                                     self.Status = ((*RETURN_TO_BASE_148_get_mut())
                                         as c_char);
                                 }
-                                break 'switch;
+                                break 'switch_3;
                             }
                             _ => {
                                 if !(self.Ammo != 0) {
@@ -7381,7 +7381,7 @@ pub unsafe fn Mission_Attack(&mut self) -> i32 {
                                     self.Status = ((*PICK_ATTACK_LOCATION_143_get_mut())
                                         as c_char);
                                 }
-                                break 'switch;
+                                break 'switch_3;
                             }
                         }
                     };
@@ -7422,8 +7422,8 @@ pub unsafe fn New_LZ(this: *const Self, mut oldlz: u16, mut stable: bool) -> u16
                         let mut lastcell: i16 = (-1_i32 as i16);
                         {
                             let mut facing: FacingType = FacingType_FACING_N;
-                            'loop_: while ((facing as i32) < (FacingType_FACING_COUNT as i32)) {
-                                'for_body: {
+                            'loop__2: while ((facing as i32) < (FacingType_FACING_COUNT as i32)) {
+                                'for_body_2: {
                                     let mut newcell: i16 = (unsafe {
                                         Coord_Cell_121(
                                             (unsafe {
@@ -7916,8 +7916,8 @@ pub unsafe fn Good_Fire_Location(this: *const Self, mut target: u16) -> u16 {
                     'for_body: {
                         {
                             let mut face: i32 = 0;
-                            'loop_: while ((face) < (255)) {
-                                'for_body: {
+                            'loop__3: while ((face) < (255)) {
+                                'for_body_3: {
                                     let mut newcoord: u32 = (unsafe {
                                         Coord_Move_122(tcoord, (((face) as DirType) as i32), r)
                                     });

@@ -1093,8 +1093,8 @@ pub unsafe fn Render_Terrain(
         'loop_: while ((lp) < ((listidx) - (1))) {
             'for_body: {
                 lp2 = ((lp) + (1));
-                'loop_: while ((lp2) < (listidx)) {
-                    'for_body: {
+                'loop__2: while ((lp2) < (listidx)) {
+                    'for_body_2: {
                         if ((unsafe { TerrainClass::Sort_Y(&raw mut (*list[(lp) as usize])) })
                             > (unsafe { TerrainClass::Sort_Y(&raw mut (*list[(lp2) as usize])) }))
                         {
@@ -2213,8 +2213,8 @@ pub unsafe fn Set_Radar_Position(this: *mut Self, mut cell: i32) {
                                 'for_body: {
                                     {
                                         let mut y: u32 = 0_u32;
-                                        'loop_: while ((y) < ((*this).RadarCellHeight)) {
-                                            'for_body: {
+                                        'loop__3: while ((y) < ((*this).RadarCellHeight)) {
+                                            'for_body_3: {
                                                 (unsafe {
                                                     RadarClass::Radar_Pixel(
                                                         this,
@@ -2252,8 +2252,8 @@ pub unsafe fn Set_Radar_Position(this: *mut Self, mut cell: i32) {
                                 'for_body: {
                                     {
                                         let mut x: u32 = 0_u32;
-                                        'loop_: while ((x) < ((*this).RadarCellWidth)) {
-                                            'for_body: {
+                                        'loop__4: while ((x) < ((*this).RadarCellWidth)) {
+                                            'for_body_4: {
                                                 (unsafe {
                                                     RadarClass::Radar_Pixel(
                                                         this,
@@ -2443,10 +2443,10 @@ pub unsafe fn Draw_Names(this: *mut Self) {
                 } else {
                     id = (unsafe { Build_MPlayerID_59(c_idx, (*ptr).ActLike) });
                     i = 0;
-                    'loop_: while ((i)
+                    'loop__5: while ((i)
                         < (*MPlayerCount_20_get_mut()))
                     {
-                        'for_body: {
+                        'for_body_5: {
                             if ((id as i32)
                                 == ((*MPlayerID_21_get_mut())
                                     [(i) as usize] as i32))
@@ -2458,7 +2458,7 @@ pub unsafe fn Draw_Names(this: *mut Self) {
                                         Box::new([CrtArg::Str(((*MPlayerNames_22_get_mut())[(i) as usize].as_mut_ptr()) as *const c_char)]),
                                     )
                                 });
-                                break 'loop_;
+                                break 'loop__5;
                             }
                         }
                         i.postfix_inc();
@@ -2481,8 +2481,8 @@ pub unsafe fn Draw_Names(this: *mut Self) {
                     });
                     kills = 0;
                     h = 0;
-                    'loop_: while ((h) < (7)) {
-                        'for_body: {
+                    'loop__6: while ((h) < (7)) {
+                        'for_body_6: {
                             kills += (*ptr).UnitsKilled[(h) as usize];
                             kills += (*ptr).BuildingsKilled[(h) as usize];
                         }
@@ -2955,8 +2955,8 @@ pub unsafe fn Fill_Rect(
         'loop_: while ((y) <= (y2)) {
             'for_body: {
                 x = x1;
-                'loop_: while ((x) <= (x2)) {
-                    'for_body: {
+                'loop__7: while ((x) <= (x2)) {
+                    'for_body_7: {
                         (unsafe { CNC_PutRaw_72(this, x, y, color) });
                     }
                     x.postfix_inc();
@@ -3068,8 +3068,8 @@ pub unsafe fn Clear(this: *mut Self) {
             'loop_: while ((y) < ((*this).Height)) {
                 'for_body: {
                     x = 0;
-                    'loop_: while ((x) < ((*this).Width)) {
-                        'for_body: {
+                    'loop__8: while ((x) < ((*this).Width)) {
+                        'for_body_8: {
                             (unsafe { CNC_PutRaw_72(this, x, y, 0) });
                         }
                         x.postfix_inc();
@@ -3119,14 +3119,14 @@ pub unsafe fn Blit_15(
                     break 'for_body;
                 }
                 x = 0;
-                'loop_: while ((x) < (w)) {
-                    'for_body: {
+                'loop__9: while ((x) < (w)) {
+                    'for_body_9: {
                         let mut xx: i32 = ((sx) + (x));
                         let mut dx2: i32 = ((dx) + (x));
                         if ((((xx) < (0)) || ((dx2) < (0))) || ((xx) >= ((*this).Width)))
                             || ((dx2) >= ((*dest).Width))
                         {
-                            break 'for_body;
+                            break 'for_body_9;
                         }
                         (*(*dest)
                             .Pixels
@@ -4010,8 +4010,8 @@ pub unsafe fn CNC_ScaleImpl_74(
     'loop_: while ((oy) < ((h) * (scaley))) {
         'for_body: {
             ox = 0;
-            'loop_: while ((ox) < ((w) * (scalex))) {
-                'for_body: {
+            'loop__10: while ((ox) < ((w) * (scalex))) {
+                'for_body_10: {
                     let mut xx: i32 = ((sx) + ((ox) / (scalex)));
                     let mut yy: i32 = ((sy) + ((oy) / (scaley)));
                     let mut dx2: i32 = ((dx) + (ox));
@@ -4020,12 +4020,12 @@ pub unsafe fn CNC_ScaleImpl_74(
                     if ((((xx) < (0)) || ((yy) < (0))) || ((xx) >= ((*page).Width)))
                         || ((yy) >= ((*page).Height))
                     {
-                        break 'for_body;
+                        break 'for_body_10;
                     }
                     if ((((dx2) < (0)) || ((dy2) < (0))) || ((dx2) >= ((*dest).Width)))
                         || ((dy2) >= ((*dest).Height))
                     {
-                        break 'for_body;
+                        break 'for_body_10;
                     }
                     value = (*(*page)
                         .Pixels
@@ -4244,8 +4244,8 @@ pub unsafe fn Buffer_To_Page_45(
     'loop_: while ((y) < (h)) {
         'for_body: {
             x = 0;
-            'loop_: while ((x) < (w)) {
-                'for_body: {
+            'loop__11: while ((x) < (w)) {
+                'for_body_11: {
                     let mut value: u8 = (if !(src).is_null() {
                         ((*src.offset((((y) * (w)) + (x)) as isize)) as i32)
                     } else {
@@ -5435,8 +5435,8 @@ pub unsafe fn Fat_Put_Pixel_48(
                 'for_body: {
                     {
                         let mut dx: i32 = 0;
-                        'loop_: while ((dx) < (size)) {
-                            'for_body: {
+                        'loop__12: while ((dx) < (size)) {
+                            'for_body_12: {
                                 let mut px: i32 = ((x) + (dx));
                                 let mut py: i32 = ((y) + (dy));
                                 if ((((px) >= (0)) && ((py) >= (0))) && ((px) < ((*page).Width)))
@@ -6103,8 +6103,8 @@ pub unsafe fn CNC_FillIcons_105() {
     'loop_: while ((id) < (8)) {
         'for_body: {
             i = 0;
-            'loop_: while ((i) < (256)) {
-                'for_body: {
+            'loop__13: while ((i) < (256)) {
+                'for_body_13: {
                     (*CNC_Icons_84_get_mut())[(id) as usize]
                         [(i) as usize] = ((((((id) * (37)) + ((i) * (3))) + (1)) & (255)) as u8);
                 }
@@ -6117,8 +6117,8 @@ pub unsafe fn CNC_FillIcons_105() {
     'loop_: while ((id) < (4)) {
         'for_body: {
             i = 0;
-            'loop_: while ((i) < ((256) * (576))) {
-                'for_body: {
+            'loop__14: while ((i) < ((256) * (576))) {
+                'for_body_14: {
                     (*CNC_TileIcons_85_get_mut())
                         [(id) as usize][(i) as usize] = (((((id) * (13)) + (i)) & (255)) as u8);
                 }

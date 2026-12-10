@@ -1773,7 +1773,7 @@ pub unsafe fn Wait_For_Players_94(
             }
         }
         messages_this_loop = 0;
-        'loop_: while ((messages_this_loop.postfix_inc()) < (5))
+        'loop__2: while ((messages_this_loop.postfix_inc()) < (5))
             && ((unsafe {
                 ConnManClass::Get_Private_Message(
                     &raw mut (*net),
@@ -1814,7 +1814,7 @@ pub unsafe fn Wait_For_Players_94(
                             (true as i32),
                         )
                     });
-                    continue 'loop_;
+                    continue 'loop__2;
                 } else if ((rc as i32) == (RetcodeEnum_RC_PLAYER_LEFT as i32)) {
                     if (first_time != 0) {
                         num_ready.postfix_inc();
@@ -3173,7 +3173,7 @@ pub unsafe fn Extract_Compressed_Events_126(mut buf: *mut c_void, mut bufsize: i
                                 )),
                             )) as i32;
                             datasize = (::std::mem::size_of::<u16>() as i32);
-                            'loop_: while (numunits != 0) {
+                            'loop__3: while (numunits != 0) {
                                 if !((unsafe {
                                     QueueClass_EventClass__2048_::Add(
                                         &raw mut (*std::cell::LazyCell::force_mut(
@@ -3415,10 +3415,10 @@ pub unsafe fn Execute_DoList_84(
                 break 'for_body;
             }
             j = 0;
-            'loop_: while ((j)
+            'loop__4: while ((j)
                 < ((*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)).Count))
             {
-                'for_body: {
+                'for_body_2: {
                     if !(net).is_null() {
                         (unsafe { Update_Queue_Mono_92(net, 6) });
                     }
@@ -3539,12 +3539,12 @@ pub unsafe fn Execute_DoList_84(
                                     CCDebugString_111(c"C&C95 -  Received EXIT packet\n".as_ptr())
                                 });
                                 wibble = 0;
-                                'loop_: while ((wibble)
+                                'loop__5: while ((wibble)
                                     < (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut MPlayerCount_33,
                                     )))
                                 {
-                                    'for_body: {
+                                    'for_body_3: {
                                         if (((*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut MPlayerID_35,
                                         ))[(wibble) as usize]
@@ -3565,7 +3565,7 @@ pub unsafe fn Execute_DoList_84(
                                             ))[(wibble) as usize];
                                             housep = (unsafe { HouseClass::As_Pointer(house) });
                                             (*housep).IGaveUp = true;
-                                            break 'loop_;
+                                            break 'loop__5;
                                         }
                                     }
                                     wibble.postfix_inc();
@@ -3663,14 +3663,14 @@ pub unsafe fn Execute_DoList_84(
                                     });
                                     if ((index) != (-1_i32)) {
                                         k = index;
-                                        'loop_: while ((k)
+                                        'loop__6: while ((k)
                                             < ((unsafe {
                                                 ConnManClass::Num_Connections(
                                                     &raw const (*(net).cast_const()),
                                                 )
                                             }) - (1)))
                                         {
-                                            'for_body: {
+                                            'for_body_4: {
                                                 (*their_frame.offset((k) as isize)) =
                                                     (*their_frame.offset(((k) + (1)) as isize));
                                                 (*their_sent.offset((k) as isize)) =
@@ -3828,7 +3828,7 @@ pub unsafe fn Execute_DoList_84(
                                             (unsafe {
                                                 CCDebugString_111 ( c"C&C95 = Destroying connections due to bad frame info packet\n" .as_ptr() , )
                                             });
-                                            'loop_: while ((unsafe {
+                                            'loop__7: while ((unsafe {
                                                 ConnManClass::Num_Connections(
                                                     &raw const (*(net).cast_const()),
                                                 )

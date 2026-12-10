@@ -9113,11 +9113,11 @@ pub unsafe fn Draw_It(this: *mut Self, mut complete: bool) {
                                                 isbusy = (((*(*PlayerPtr_19_get_mut()))
                                                 .UnitFactory)
                                                     != (-1_i32));
-                                                'switch: {
+                                                'switch_2: {
                                                     match { ( * this ) . Buildables [ ( index ) as usize ] . BuildableID  } { __v if __v == (*UNIT_MCV_3_get_mut()) || __v == (*UNIT_HARVESTER_2_get_mut())  => { remapper = ( ( unsafe { HouseClass :: Remap_Table ( &raw mut ( * (*PlayerPtr_19_get_mut()) ) , false , ( false as i32 ) , ) } ) ) .cast_const() ;
-break 'switch ;
+break 'switch_2 ;
 }, _ => { remapper = ( ( unsafe { HouseClass :: Remap_Table ( &raw mut ( * (*PlayerPtr_19_get_mut()) ) , false , ( true as i32 ) , ) } ) ) .cast_const() ;
-break 'switch ;
+break 'switch_2 ;
 }, }
                                                 };
                                                 break 'switch;

@@ -223,7 +223,7 @@ pub unsafe fn template_strcat_12(
     mut src: *const c_char,
 ) -> *mut c_char {
     let mut p: *mut c_char = dst;
-    'loop_: while ((*p) != 0) {
+    'loop__2: while ((*p) != 0) {
         p.postfix_inc();
     }
     'loop_: while (((match ({ (*src.postfix_inc()) }, &mut (*p.postfix_inc())) {
@@ -245,10 +245,10 @@ pub unsafe fn template_strcspn_13(
         'for_body: {
             {
                 let mut i: i32 = 0;
-                'loop_: while (((*reject.offset((i) as isize)) as i32)
+                'loop__3: while (((*reject.offset((i) as isize)) as i32)
                     != (('\0' as c_char) as i32))
                 {
-                    'for_body: {
+                    'for_body_2: {
                         if (((*s.offset((count) as isize)) as i32)
                             == ((*reject.offset((i) as isize)) as i32))
                         {
@@ -1087,8 +1087,8 @@ pub unsafe fn Mark(&mut self, mark: MarkType) -> bool {
                     'for_body: {
                         {
                             let mut x: i32 = 0;
-                            'loop_: while ((x) < ((*self.Class).Width as i32)) {
-                                'for_body: {
+                            'loop__4: while ((x) < ((*self.Class).Width as i32)) {
+                                'for_body_3: {
                                     let mut cell: i16 =
                                         (((((unsafe { Coord_Cell_6(self.Coord) }) as i32)
                                             + ((y) * (128)))
@@ -1387,7 +1387,7 @@ pub unsafe fn WWGetPrivateProfileString_26(
             && ((c as i32) == (('\n' as c_char) as i32))
         {
             workptr = (workptr).wrapping_add(len as usize);
-            'loop_: while ((unsafe { stub_isspace_32((*workptr)) }) != 0) {
+            'loop__5: while ((unsafe { stub_isspace_32((*workptr)) }) != 0) {
                 workptr.postfix_inc();
             }
             if ((((workptr as usize - profile as usize) / ::std::mem::size_of::<c_char>())
@@ -1403,7 +1403,7 @@ pub unsafe fn WWGetPrivateProfileString_26(
                 }
             }
             next = (unsafe { cnc_strchr(workptr, (('[' as c_char) as i32)) });
-            'loop_: while true {
+            'loop__6: while true {
                 if !(next).is_null() {
                     c = (*(next.offset(-((1) as isize))));
                     if ((c as i32) == (('\n' as c_char) as i32)) {
@@ -1429,7 +1429,7 @@ pub unsafe fn WWGetPrivateProfileString_26(
             if !(entry).is_null() {
                 retval = workptr;
                 entrylen = ((cnc_strlen(entry)) as i32);
-                'loop_: while true {
+                'loop__7: while true {
                     workptr = (unsafe { cnc_strchr(workptr, ((*entry) as i32)) });
                     if (!(!(workptr).is_null())) || ((workptr) >= (next)) {
                         return std::ptr::null_mut();
@@ -1453,7 +1453,7 @@ pub unsafe fn WWGetPrivateProfileString_26(
                             return (retval);
                         }
                         workptr.postfix_inc();
-                        'loop_: while ((unsafe { stub_isspace_32((*workptr)) }) != 0) {
+                        'loop__8: while ((unsafe { stub_isspace_32((*workptr)) }) != 0) {
                             if ((workptr) >= (altworkptr)) {
                                 return (retval);
                             }
@@ -1485,7 +1485,7 @@ pub unsafe fn WWGetPrivateProfileString_26(
             } else {
                 retval = workptr;
                 if !(retbuffer).is_null() {
-                    'loop_: while (!(workptr).is_null()) && ((workptr) < (next)) {
+                    'loop__9: while (!(workptr).is_null()) && ((workptr) < (next)) {
                         altworkptr =
                             (unsafe { cnc_strchr(workptr, (('=' as c_char) as i32)) });
                         if (!(altworkptr).is_null()) && ((altworkptr) < (next)) {

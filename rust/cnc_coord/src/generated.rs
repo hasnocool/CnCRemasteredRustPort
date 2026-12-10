@@ -743,8 +743,8 @@ pub unsafe fn Coord_Spillage_List_31(
             'for_body: {
                 {
                     let mut xx: i32 = cellx;
-                    'loop_: while ((xx) <= (cellx2)) {
-                        'for_body: {
+                    'loop__2: while ((xx) <= (cellx2)) {
+                        'for_body_2: {
                             let mut offset: i16 = ((((unsafe { XY_Cell_14(xx, yy) }) as i32)
                                 - (coordcell as i32))
                                 as i16);
@@ -755,7 +755,7 @@ pub unsafe fn Coord_Spillage_List_31(
                                     >= ((::std::mem::size_of::<[i16; 128]>() as usize)
                                         .wrapping_div((::std::mem::size_of::<i16>() as usize))))
                                 {
-                                    break 'loop_;
+                                    break 'loop__2;
                                 }
                             }
                         }
