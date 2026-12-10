@@ -467,9 +467,9 @@ pub fn reset_record() {
     unsafe { generated::msglist_record_reset() }
 }
 
-/// Clear the gadget focus global. `Add_Edit` sets focus to the edit
-/// label, and freeing that label (remove/drop) never clears it, so the
-/// next `Set_Focus` dereferences a dangling pointer.
+/// Clear the gadget focus global. The generated label frees clear focus
+/// before dropping a focused label, so this is test isolation only: it
+/// also drops focus a test may have set on a label it still owns.
 pub fn reset_focus() {
     unsafe { *generated::Focused_5_get_mut() = std::ptr::null_mut() }
 }

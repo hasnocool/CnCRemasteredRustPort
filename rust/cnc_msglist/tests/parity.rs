@@ -16,8 +16,8 @@ fn serial() -> std::sync::MutexGuard<'static, ()> {
 
 fn fresh() -> MsgRecord {
     reset_record();
-    // Focus too: freeing an edit label never clears the focus global,
-    // so the next Add_Edit would dereference a dangling pointer.
+    // Focus too: the generated frees clear focus on drop, and this also
+    // clears any focus a previous test left set on a live label.
     reset_focus();
     set_tick(0);
     set_logic_page(true);

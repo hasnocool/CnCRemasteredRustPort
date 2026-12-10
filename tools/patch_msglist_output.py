@@ -49,6 +49,16 @@ What the translation still needs:
    It is rebound to ``ptr::copy``. The preceding ``memcpy(dest, src, i)``
    keeps the non-overlapping form: every caller passes a distinct or
    null ``dest``.
+8. **Clearing focus before a label is freed.** The shipped
+   ``Remove_Edit``/``Init``/``Reset`` delete the edit label (and ``Init``/
+   ``Reset``/``Manage``/``Add_Edit`` delete message labels) without clearing
+   ``GadgetClass::Focused`` (``MSGLIST.CPP:189-192,287-290,841-843``), so the
+   global dangles. The next ``Set_Focus`` then dereferences the freed label
+   (``Flag_To_Redraw``/``Clear_Focus`` writes). Each translated label drop is
+   preceded by ``GadgetClass::Clear_Focus`` on the label being freed, which
+   is a no-op unless it holds focus. This is unobservable against the
+   shipped body: ``Has_Edit_Focus`` gates on ``IsEdit``, and the only write
+   the dangling dereference would make is the dead label's redraw flag.
 
 Usage: patch_msglist_output.py IN.rs OUT.rs
 """
@@ -209,6 +219,12 @@ def assert_shape(text: str) -> None:
              "the two focus queries"),
             ("GadgetClass::Draw_All(&raw mut (*(*this).MessageList), true)", 1,
              "the list draw"),
+            ("let mut __p = txtlabel;", 4,
+             "the four message-label frees"),
+            ("let mut __p = (*this).EditLabel;", 3,
+             "the three edit-label frees"),
+            ("::std::mem::drop(Box::from_raw(__p))", 7,
+             "the seven label drops"),
             ("self.Draw_Me(forced)", 1, "the recursive base call"),
             ("pub static Record_17:", 1, "the display record"),
             ("pub static TickCount_2:", 1, "the tick"),
@@ -383,6 +399,39 @@ def main() -> int:
             text, fn, "gadg = (*this).MessageList;",
             "gadg = ((*this).MessageList) as *mut GadgetClass;",
             "the list-head assignment")
+
+    # 8. Clear focus before a label drop, so GadgetClass::Focused never
+    # dangles into freed heap for the next Set_Focus to dereference.
+    text = replace_n(
+        text,
+        "                let mut __p = txtlabel;\n"
+        "                if !__p.is_null() {\n"
+        "                    ::std::mem::drop(Box::from_raw(__p))",
+        "                let mut __p = txtlabel;\n"
+        "                if !__p.is_null() {\n"
+        "                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });\n"
+        "                    ::std::mem::drop(Box::from_raw(__p))",
+        3, "the three shallow message-label frees")
+    text = replace_n(
+        text,
+        "                    let mut __p = txtlabel;\n"
+        "                    if !__p.is_null() {\n"
+        "                        ::std::mem::drop(Box::from_raw(__p))",
+        "                    let mut __p = txtlabel;\n"
+        "                    if !__p.is_null() {\n"
+        "                        (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });\n"
+        "                        ::std::mem::drop(Box::from_raw(__p))",
+        1, "the deep message-label free in Manage")
+    text = replace_n(
+        text,
+        "                let mut __p = (*this).EditLabel;\n"
+        "                if !__p.is_null() {\n"
+        "                    ::std::mem::drop(Box::from_raw(__p))",
+        "                let mut __p = (*this).EditLabel;\n"
+        "                if !__p.is_null() {\n"
+        "                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });\n"
+        "                    ::std::mem::drop(Box::from_raw(__p))",
+        3, "the three edit-label frees")
 
     # 6. Published state.
     text = make_fields_pub(text, "MessageListClass")

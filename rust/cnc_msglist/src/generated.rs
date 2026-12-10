@@ -386,6 +386,7 @@ pub unsafe fn Init(
             {
                 let mut __p = txtlabel;
                 if !__p.is_null() {
+                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -402,6 +403,7 @@ pub unsafe fn Init(
             {
                 let mut __p = (*this).EditLabel;
                 if !__p.is_null() {
+                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -453,6 +455,7 @@ pub unsafe fn Reset(this: *mut Self) {
             {
                 let mut __p = txtlabel;
                 if !__p.is_null() {
+                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -471,6 +474,7 @@ pub unsafe fn Reset(this: *mut Self) {
             {
                 let mut __p = (*this).EditLabel;
                 if !__p.is_null() {
+                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -716,6 +720,7 @@ pub unsafe fn Add_Edit(
             {
                 let mut __p = txtlabel;
                 if !__p.is_null() {
+                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -770,6 +775,7 @@ pub unsafe fn Remove_Edit(this: *mut Self) {
             {
                 let mut __p = (*this).EditLabel;
                 if !__p.is_null() {
+                    (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -821,6 +827,7 @@ pub unsafe fn Manage(this: *mut Self) -> i32 {
                 {
                     let mut __p = txtlabel;
                     if !__p.is_null() {
+                        (unsafe { GadgetClass::Clear_Focus(__p as *mut GadgetClass) });
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
