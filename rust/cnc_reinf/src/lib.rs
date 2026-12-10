@@ -807,6 +807,9 @@ pub extern "C" fn cnc_reinf_object_ptr(id: i32) -> *mut c_void {
 
 #[no_mangle]
 pub extern "C" fn cnc_reinf_obj_id_of(ptr: *const c_void) -> i32 {
+    if ptr.is_null() {
+        return 0;
+    }
     obj_id_of_ptr(ptr)
 }
 

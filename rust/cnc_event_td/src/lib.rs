@@ -546,6 +546,9 @@ pub extern "C" fn cnc_event_td_event_size() -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_event_td_get(pointer: *const EventClass, field: i32) -> i64 {
+    if pointer.is_null() {
+        return 0;
+    }
     match field {
         0 => (*pointer).Type as i64,
         1 => (*pointer).Frame as i64,
@@ -557,6 +560,9 @@ pub unsafe extern "C" fn cnc_event_td_get(pointer: *const EventClass, field: i32
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_event_td_set(pointer: *mut EventClass, field: i32, value: i64) {
+    if pointer.is_null() {
+        return;
+    }
     match field {
         0 => (*pointer).Type = value as EventClass_EventType,
         1 => (*pointer).Frame = value as u32,

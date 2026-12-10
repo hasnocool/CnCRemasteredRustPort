@@ -501,6 +501,9 @@ pub extern "C" fn cnc_trigger_td_ptr(index: i32) -> *mut TriggerClass {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_get(pointer: *const TriggerClass, field: i32) -> i64 {
+    if pointer.is_null() {
+        return 0;
+    }
     match field {
         0 => (*pointer).IsActive as i64,
         1 => (*pointer).IsPersistant as i64,
@@ -515,6 +518,9 @@ pub unsafe extern "C" fn cnc_trigger_td_get(pointer: *const TriggerClass, field:
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_set(pointer: *mut TriggerClass, field: i32, value: i64) {
+    if pointer.is_null() {
+        return;
+    }
     match field {
         0 => (*pointer).IsActive = value as u32,
         1 => (*pointer).IsPersistant = value as TriggerClass_PersistantType,
@@ -529,10 +535,16 @@ pub unsafe extern "C" fn cnc_trigger_td_set(pointer: *mut TriggerClass, field: i
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_name(pointer: *const TriggerClass) -> *const c_char {
+    if pointer.is_null() {
+        return std::ptr::null();
+    }
     TriggerClass::Get_Name(pointer)
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_set_name(pointer: *mut TriggerClass, name: *const c_char) {
+    if pointer.is_null() {
+        return;
+    }
     TriggerClass::Set_Name(pointer, name)
 }
 #[no_mangle]
@@ -573,10 +585,16 @@ pub unsafe extern "C" fn cnc_trigger_td_spring_house(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_remove(pointer: *mut TriggerClass) -> i32 {
+    if pointer.is_null() {
+        return 0;
+    }
     remove(pointer) as i32
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_as_target(pointer: *const TriggerClass) -> i32 {
+    if pointer.is_null() {
+        return 0;
+    }
     as_target(pointer) as i32
 }
 #[no_mangle]
@@ -597,6 +615,9 @@ pub unsafe extern "C" fn cnc_trigger_td_fill_in(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_write_ini(buffer: *mut c_char, refresh: i32) {
+    if buffer.is_null() {
+        return;
+    }
     TriggerClass::Write_INI(buffer, refresh != 0)
 }
 #[no_mangle]
