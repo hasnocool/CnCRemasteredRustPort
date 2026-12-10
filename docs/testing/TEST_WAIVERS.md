@@ -18,6 +18,15 @@ when a real translation (`src/generated.rs` with live code) lands.
 | cnc_dibutil | REDALERT/DIBUTIL.CPP | `#if (0)` at DIBUTIL.CPP:57 | lib.rs 9 lines, 0 pub fn, no generated.rs |
 | cnc_dpmi | REDALERT/DPMI.CPP | `#if (0)` at DPMI.CPP:34 | lib.rs 16 lines, 0 pub fn, no generated.rs |
 | cnc_dpmi_td | TIBERIANDAWN/DPMI.CPP | `#if (0)` at DPMI.CPP:36 | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_dynavec | REDALERT/DYNAVEC.CPP | `#if (0)` at DYNAVEC.CPP:40 | lib.rs 15 lines, 0 pub fn, no generated.rs |
+| cnc_egos | REDALERT/EGOS.CPP | `#if(0)` at EGOS.CPP:39 | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_iconlist | REDALERT/ICONLIST.CPP | Whole TU under `#ifdef WOLAPI_INTEGRATION` (ICONLIST.CPP:16-907), absent from shipped defines (lib.rs doc) | lib.rs 21 lines, 0 pub fn, no generated.rs |
+| cnc_inibin | REDALERT/INIBIN.CPP | Empty scaffold, compiled-out convention (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_mpmgrw | REDALERT/MPMGRW.CPP | `#if (0)` at MPMGRW.CPP:16 | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_mpu | REDALERT/MPU.CPP | Empty scaffold, compiled-out convention (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_nullconn_td | TIBERIANDAWN/NULLCONN.CPP | `#if (0)` at NULLCONN.CPP:46 | lib.rs 20 lines, 0 pub fn, no generated.rs |
+| cnc_nullmgr | REDALERT/NULLMGR.CPP | `#if (0)` at NULLMGR.CPP:49 | lib.rs 15 lines, 0 pub fn, no generated.rs |
+| cnc_nullmgr_td | TIBERIANDAWN/NULLMGR.CPP | `#if (0)` at NULLMGR.CPP:57 | lib.rs 11 lines, 0 pub fn, no generated.rs |
 
-Verification for the 9 crates above: `cargo test --tests` and clippy pass
+Verification for the 18 crates above: `cargo test --tests` and clippy pass
 with 0 tests (nothing to run). Waivers recorded wave-3 (fix/1to1-blockers-wave3).
