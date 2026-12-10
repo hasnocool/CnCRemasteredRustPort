@@ -1,0 +1,11139 @@
+use std::ffi::{c_char, c_void};
+
+pub unsafe fn swap_0(value1: *mut *mut ObjectClass, value2: *mut *mut ObjectClass) {
+    let mut temp: *mut ObjectClass = (*value1);
+    (*value1) = (*value2);
+    (*value2) = temp;
+}
+pub type KindType = u8;
+pub const KindType_KIND_NONE: KindType = 0;
+pub const KindType_KIND_CELL: KindType = 1;
+pub const KindType_KIND_UNIT: KindType = 2;
+pub const KindType_KIND_INFANTRY: KindType = 3;
+pub const KindType_KIND_BUILDING: KindType = 4;
+pub const KindType_KIND_TERRAIN: KindType = 5;
+pub const KindType_KIND_AIRCRAFT: KindType = 6;
+pub const KindType_KIND_TEMPLATE: KindType = 7;
+pub const KindType_KIND_BULLET: KindType = 8;
+pub const KindType_KIND_ANIMATION: KindType = 9;
+pub const KindType_KIND_TRIGGER: KindType = 10;
+pub const KindType_KIND_TEAM: KindType = 11;
+pub const KindType_KIND_TEAMTYPE: KindType = 12;
+pub unsafe fn Target_Kind_1(mut a: u16) -> KindType {
+    return (((a as u32) >> (12)) as KindType);
+}
+pub unsafe fn Build_Target_2(mut kind: KindType, mut value: i32) -> u16 {
+    return ((((kind as u32) << (12)) | (value as u32)) as u16);
+}
+pub type RTTIType = u8;
+pub const RTTIType_RTTI_NONE: RTTIType = 0;
+pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
+pub const RTTIType_RTTI_AIRCRAFTTYPE: RTTIType = 2;
+pub const RTTIType_RTTI_ANIM: RTTIType = 3;
+pub const RTTIType_RTTI_ANIMTYPE: RTTIType = 4;
+pub const RTTIType_RTTI_BUILDING: RTTIType = 5;
+pub const RTTIType_RTTI_BUILDINGTYPE: RTTIType = 6;
+pub const RTTIType_RTTI_BULLET: RTTIType = 7;
+pub const RTTIType_RTTI_BULLETTYPE: RTTIType = 8;
+pub const RTTIType_RTTI_CELL: RTTIType = 9;
+pub const RTTIType_RTTI_FACTORY: RTTIType = 10;
+pub const RTTIType_RTTI_HOUSE: RTTIType = 11;
+pub const RTTIType_RTTI_HOUSETYPE: RTTIType = 12;
+pub const RTTIType_RTTI_INFANTRY: RTTIType = 13;
+pub const RTTIType_RTTI_INFANTRYTYPE: RTTIType = 14;
+pub const RTTIType_RTTI_OVERLAY: RTTIType = 15;
+pub const RTTIType_RTTI_OVERLAYTYPE: RTTIType = 16;
+pub const RTTIType_RTTI_SMUDGE: RTTIType = 17;
+pub const RTTIType_RTTI_SMUDGETYPE: RTTIType = 18;
+pub const RTTIType_RTTI_SPECIAL: RTTIType = 19;
+pub const RTTIType_RTTI_TEAM: RTTIType = 20;
+pub const RTTIType_RTTI_TEAMTYPE: RTTIType = 21;
+pub const RTTIType_RTTI_TEMPLATE: RTTIType = 22;
+pub const RTTIType_RTTI_TEMPLATETYPE: RTTIType = 23;
+pub const RTTIType_RTTI_TERRAIN: RTTIType = 24;
+pub const RTTIType_RTTI_TERRAINTYPE: RTTIType = 25;
+pub const RTTIType_RTTI_TRIGGER: RTTIType = 26;
+pub const RTTIType_RTTI_TRIGGERTYPE: RTTIType = 27;
+pub const RTTIType_RTTI_UNIT: RTTIType = 28;
+pub const RTTIType_RTTI_UNITTYPE: RTTIType = 29;
+pub const RTTIType_RTTI_VESSEL: RTTIType = 30;
+pub const RTTIType_RTTI_VESSELTYPE: RTTIType = 31;
+pub const RTTIType_RTTI_COUNT: RTTIType = 32;
+pub type DiffType = u8;
+pub const DiffType_DIFF_EASY: DiffType = 0;
+pub const DiffType_DIFF_NORMAL: DiffType = 1;
+pub const DiffType_DIFF_HARD: DiffType = 2;
+pub const DiffType_DIFF_COUNT: DiffType = 3;
+pub const DiffType_DIFF_FIRST: DiffType = 0;
+pub type ProdFailType = u8;
+pub const ProdFailType_PROD_OK: ProdFailType = 0;
+pub const ProdFailType_PROD_LIMIT: ProdFailType = 1;
+pub const ProdFailType_PROD_ILLEGAL: ProdFailType = 2;
+pub const ProdFailType_PROD_CANT: ProdFailType = 3;
+pub type SpecialWeaponType = c_char;
+pub const SpecialWeaponType_SPC_NONE: SpecialWeaponType = -1;
+pub const SpecialWeaponType_SPC_SONAR_PULSE: SpecialWeaponType = 0;
+pub const SpecialWeaponType_SPC_NUCLEAR_BOMB: SpecialWeaponType = 1;
+pub const SpecialWeaponType_SPC_CHRONOSPHERE: SpecialWeaponType = 2;
+pub const SpecialWeaponType_SPC_PARA_BOMB: SpecialWeaponType = 3;
+pub const SpecialWeaponType_SPC_PARA_INFANTRY: SpecialWeaponType = 4;
+pub const SpecialWeaponType_SPC_SPY_MISSION: SpecialWeaponType = 5;
+pub const SpecialWeaponType_SPC_IRON_CURTAIN: SpecialWeaponType = 6;
+pub const SpecialWeaponType_SPC_GPS: SpecialWeaponType = 7;
+pub const SpecialWeaponType_SPC_COUNT: SpecialWeaponType = 8;
+pub const SpecialWeaponType_SPC_FIRST: SpecialWeaponType = 0;
+pub const SpecialWeaponType_SPC_ANY: SpecialWeaponType = 1;
+pub type MissionType = c_char;
+pub const MissionType_MISSION_NONE: MissionType = -1;
+pub const MissionType_MISSION_SLEEP: MissionType = 0;
+pub const MissionType_MISSION_ATTACK: MissionType = 1;
+pub const MissionType_MISSION_MOVE: MissionType = 2;
+pub const MissionType_MISSION_QMOVE: MissionType = 3;
+pub const MissionType_MISSION_RETREAT: MissionType = 4;
+pub const MissionType_MISSION_GUARD: MissionType = 5;
+pub const MissionType_MISSION_STICKY: MissionType = 6;
+pub const MissionType_MISSION_ENTER: MissionType = 7;
+pub const MissionType_MISSION_CAPTURE: MissionType = 8;
+pub const MissionType_MISSION_HARVEST: MissionType = 9;
+pub const MissionType_MISSION_GUARD_AREA: MissionType = 10;
+pub const MissionType_MISSION_RETURN: MissionType = 11;
+pub const MissionType_MISSION_STOP: MissionType = 12;
+pub const MissionType_MISSION_AMBUSH: MissionType = 13;
+pub const MissionType_MISSION_HUNT: MissionType = 14;
+pub const MissionType_MISSION_UNLOAD: MissionType = 15;
+pub const MissionType_MISSION_SABOTAGE: MissionType = 16;
+pub const MissionType_MISSION_CONSTRUCTION: MissionType = 17;
+pub const MissionType_MISSION_DECONSTRUCTION: MissionType = 18;
+pub const MissionType_MISSION_REPAIR: MissionType = 19;
+pub const MissionType_MISSION_RESCUE: MissionType = 20;
+pub const MissionType_MISSION_MISSILE: MissionType = 21;
+pub const MissionType_MISSION_HARMLESS: MissionType = 22;
+pub const MissionType_MISSION_COUNT: MissionType = 23;
+pub const MissionType_MISSION_FIRST: MissionType = 0;
+pub type HousesType = c_char;
+pub const HousesType_HOUSE_NONE: HousesType = -1;
+pub const HousesType_HOUSE_SPAIN: HousesType = 0;
+pub const HousesType_HOUSE_GREECE: HousesType = 1;
+pub const HousesType_HOUSE_USSR: HousesType = 2;
+pub const HousesType_HOUSE_ENGLAND: HousesType = 3;
+pub const HousesType_HOUSE_UKRAINE: HousesType = 4;
+pub const HousesType_HOUSE_GERMANY: HousesType = 5;
+pub const HousesType_HOUSE_FRANCE: HousesType = 6;
+pub const HousesType_HOUSE_TURKEY: HousesType = 7;
+pub const HousesType_HOUSE_GOOD: HousesType = 8;
+pub const HousesType_HOUSE_BAD: HousesType = 9;
+pub const HousesType_HOUSE_NEUTRAL: HousesType = 10;
+pub const HousesType_HOUSE_JP: HousesType = 11;
+pub const HousesType_HOUSE_MULTI1: HousesType = 12;
+pub const HousesType_HOUSE_MULTI2: HousesType = 13;
+pub const HousesType_HOUSE_MULTI3: HousesType = 14;
+pub const HousesType_HOUSE_MULTI4: HousesType = 15;
+pub const HousesType_HOUSE_MULTI5: HousesType = 16;
+pub const HousesType_HOUSE_MULTI6: HousesType = 17;
+pub const HousesType_HOUSE_MULTI7: HousesType = 18;
+pub const HousesType_HOUSE_MULTI8: HousesType = 19;
+pub const HousesType_HOUSE_COUNT: HousesType = 20;
+pub const HousesType_HOUSE_FIRST: HousesType = 0;
+pub type PlayerColorType = c_char;
+pub const PlayerColorType_PCOLOR_NONE: PlayerColorType = -1;
+pub const PlayerColorType_PCOLOR_GOLD: PlayerColorType = 0;
+pub const PlayerColorType_PCOLOR_LTBLUE: PlayerColorType = 1;
+pub const PlayerColorType_PCOLOR_RED: PlayerColorType = 2;
+pub const PlayerColorType_PCOLOR_GREEN: PlayerColorType = 3;
+pub const PlayerColorType_PCOLOR_ORANGE: PlayerColorType = 4;
+pub const PlayerColorType_PCOLOR_BLUE: PlayerColorType = 5;
+pub const PlayerColorType_PCOLOR_GREY: PlayerColorType = 6;
+pub const PlayerColorType_PCOLOR_BROWN: PlayerColorType = 7;
+pub const PlayerColorType_PCOLOR_TYPE: PlayerColorType = 8;
+pub const PlayerColorType_PCOLOR_REALLY_BLUE: PlayerColorType = 9;
+pub const PlayerColorType_PCOLOR_DIALOG_BLUE: PlayerColorType = 10;
+pub const PlayerColorType_PCOLOR_COUNT: PlayerColorType = 11;
+pub const PlayerColorType_PCOLOR_FIRST: PlayerColorType = 0;
+pub const PlayerColorType_PCOLOR_LAST: PlayerColorType = 10;
+pub type StructType = c_char;
+pub const StructType_STRUCT_NONE: StructType = -1;
+pub const StructType_STRUCT_ADVANCED_TECH: StructType = 0;
+pub const StructType_STRUCT_IRON_CURTAIN: StructType = 1;
+pub const StructType_STRUCT_WEAP: StructType = 2;
+pub const StructType_STRUCT_CHRONOSPHERE: StructType = 3;
+pub const StructType_STRUCT_PILLBOX: StructType = 4;
+pub const StructType_STRUCT_CAMOPILLBOX: StructType = 5;
+pub const StructType_STRUCT_RADAR: StructType = 6;
+pub const StructType_STRUCT_GAP: StructType = 7;
+pub const StructType_STRUCT_TURRET: StructType = 8;
+pub const StructType_STRUCT_AAGUN: StructType = 9;
+pub const StructType_STRUCT_FLAME_TURRET: StructType = 10;
+pub const StructType_STRUCT_CONST: StructType = 11;
+pub const StructType_STRUCT_REFINERY: StructType = 12;
+pub const StructType_STRUCT_STORAGE: StructType = 13;
+pub const StructType_STRUCT_HELIPAD: StructType = 14;
+pub const StructType_STRUCT_SAM: StructType = 15;
+pub const StructType_STRUCT_AIRSTRIP: StructType = 16;
+pub const StructType_STRUCT_POWER: StructType = 17;
+pub const StructType_STRUCT_ADVANCED_POWER: StructType = 18;
+pub const StructType_STRUCT_SOVIET_TECH: StructType = 19;
+pub const StructType_STRUCT_HOSPITAL: StructType = 20;
+pub const StructType_STRUCT_BARRACKS: StructType = 21;
+pub const StructType_STRUCT_TENT: StructType = 22;
+pub const StructType_STRUCT_KENNEL: StructType = 23;
+pub const StructType_STRUCT_REPAIR: StructType = 24;
+pub const StructType_STRUCT_BIO_LAB: StructType = 25;
+pub const StructType_STRUCT_MISSION: StructType = 26;
+pub const StructType_STRUCT_SHIP_YARD: StructType = 27;
+pub const StructType_STRUCT_SUB_PEN: StructType = 28;
+pub const StructType_STRUCT_MSLO: StructType = 29;
+pub const StructType_STRUCT_FORWARD_COM: StructType = 30;
+pub const StructType_STRUCT_TESLA: StructType = 31;
+pub const StructType_STRUCT_FAKEWEAP: StructType = 32;
+pub const StructType_STRUCT_FAKECONST: StructType = 33;
+pub const StructType_STRUCT_FAKE_YARD: StructType = 34;
+pub const StructType_STRUCT_FAKE_PEN: StructType = 35;
+pub const StructType_STRUCT_FAKE_RADAR: StructType = 36;
+pub const StructType_STRUCT_SANDBAG_WALL: StructType = 37;
+pub const StructType_STRUCT_CYCLONE_WALL: StructType = 38;
+pub const StructType_STRUCT_BRICK_WALL: StructType = 39;
+pub const StructType_STRUCT_BARBWIRE_WALL: StructType = 40;
+pub const StructType_STRUCT_WOOD_WALL: StructType = 41;
+pub const StructType_STRUCT_FENCE: StructType = 42;
+pub const StructType_STRUCT_AVMINE: StructType = 43;
+pub const StructType_STRUCT_APMINE: StructType = 44;
+pub const StructType_STRUCT_V01: StructType = 45;
+pub const StructType_STRUCT_V02: StructType = 46;
+pub const StructType_STRUCT_V03: StructType = 47;
+pub const StructType_STRUCT_V04: StructType = 48;
+pub const StructType_STRUCT_V05: StructType = 49;
+pub const StructType_STRUCT_V06: StructType = 50;
+pub const StructType_STRUCT_V07: StructType = 51;
+pub const StructType_STRUCT_V08: StructType = 52;
+pub const StructType_STRUCT_V09: StructType = 53;
+pub const StructType_STRUCT_V10: StructType = 54;
+pub const StructType_STRUCT_V11: StructType = 55;
+pub const StructType_STRUCT_V12: StructType = 56;
+pub const StructType_STRUCT_V13: StructType = 57;
+pub const StructType_STRUCT_V14: StructType = 58;
+pub const StructType_STRUCT_V15: StructType = 59;
+pub const StructType_STRUCT_V16: StructType = 60;
+pub const StructType_STRUCT_V17: StructType = 61;
+pub const StructType_STRUCT_V18: StructType = 62;
+pub const StructType_STRUCT_PUMP: StructType = 63;
+pub const StructType_STRUCT_V20: StructType = 64;
+pub const StructType_STRUCT_V21: StructType = 65;
+pub const StructType_STRUCT_V22: StructType = 66;
+pub const StructType_STRUCT_V23: StructType = 67;
+pub const StructType_STRUCT_V24: StructType = 68;
+pub const StructType_STRUCT_V25: StructType = 69;
+pub const StructType_STRUCT_V26: StructType = 70;
+pub const StructType_STRUCT_V27: StructType = 71;
+pub const StructType_STRUCT_V28: StructType = 72;
+pub const StructType_STRUCT_V29: StructType = 73;
+pub const StructType_STRUCT_V30: StructType = 74;
+pub const StructType_STRUCT_V31: StructType = 75;
+pub const StructType_STRUCT_V32: StructType = 76;
+pub const StructType_STRUCT_V33: StructType = 77;
+pub const StructType_STRUCT_V34: StructType = 78;
+pub const StructType_STRUCT_V35: StructType = 79;
+pub const StructType_STRUCT_V36: StructType = 80;
+pub const StructType_STRUCT_V37: StructType = 81;
+pub const StructType_STRUCT_BARREL: StructType = 82;
+pub const StructType_STRUCT_BARREL3: StructType = 83;
+pub const StructType_STRUCT_QUEEN: StructType = 84;
+pub const StructType_STRUCT_LARVA1: StructType = 85;
+pub const StructType_STRUCT_LARVA2: StructType = 86;
+pub const StructType_STRUCT_COUNT: StructType = 87;
+pub const StructType_STRUCT_FIRST: StructType = 0;
+pub type OverlayType = c_char;
+pub const OverlayType_OVERLAY_NONE: OverlayType = -1;
+pub const OverlayType_OVERLAY_SANDBAG_WALL: OverlayType = 0;
+pub const OverlayType_OVERLAY_CYCLONE_WALL: OverlayType = 1;
+pub const OverlayType_OVERLAY_BRICK_WALL: OverlayType = 2;
+pub const OverlayType_OVERLAY_BARBWIRE_WALL: OverlayType = 3;
+pub const OverlayType_OVERLAY_WOOD_WALL: OverlayType = 4;
+pub const OverlayType_OVERLAY_GOLD1: OverlayType = 5;
+pub const OverlayType_OVERLAY_GOLD2: OverlayType = 6;
+pub const OverlayType_OVERLAY_GOLD3: OverlayType = 7;
+pub const OverlayType_OVERLAY_GOLD4: OverlayType = 8;
+pub const OverlayType_OVERLAY_GEMS1: OverlayType = 9;
+pub const OverlayType_OVERLAY_GEMS2: OverlayType = 10;
+pub const OverlayType_OVERLAY_GEMS3: OverlayType = 11;
+pub const OverlayType_OVERLAY_GEMS4: OverlayType = 12;
+pub const OverlayType_OVERLAY_V12: OverlayType = 13;
+pub const OverlayType_OVERLAY_V13: OverlayType = 14;
+pub const OverlayType_OVERLAY_V14: OverlayType = 15;
+pub const OverlayType_OVERLAY_V15: OverlayType = 16;
+pub const OverlayType_OVERLAY_V16: OverlayType = 17;
+pub const OverlayType_OVERLAY_V17: OverlayType = 18;
+pub const OverlayType_OVERLAY_V18: OverlayType = 19;
+pub const OverlayType_OVERLAY_FLAG_SPOT: OverlayType = 20;
+pub const OverlayType_OVERLAY_WOOD_CRATE: OverlayType = 21;
+pub const OverlayType_OVERLAY_STEEL_CRATE: OverlayType = 22;
+pub const OverlayType_OVERLAY_FENCE: OverlayType = 23;
+pub const OverlayType_OVERLAY_WATER_CRATE: OverlayType = 24;
+pub const OverlayType_OVERLAY_COUNT: OverlayType = 25;
+pub const OverlayType_OVERLAY_FIRST: OverlayType = 0;
+pub type InfantryType = c_char;
+pub const InfantryType_INFANTRY_NONE: InfantryType = -1;
+pub const InfantryType_INFANTRY_E1: InfantryType = 0;
+pub const InfantryType_INFANTRY_E2: InfantryType = 1;
+pub const InfantryType_INFANTRY_E3: InfantryType = 2;
+pub const InfantryType_INFANTRY_E4: InfantryType = 3;
+pub const InfantryType_INFANTRY_RENOVATOR: InfantryType = 4;
+pub const InfantryType_INFANTRY_TANYA: InfantryType = 5;
+pub const InfantryType_INFANTRY_SPY: InfantryType = 6;
+pub const InfantryType_INFANTRY_THIEF: InfantryType = 7;
+pub const InfantryType_INFANTRY_MEDIC: InfantryType = 8;
+pub const InfantryType_INFANTRY_GENERAL: InfantryType = 9;
+pub const InfantryType_INFANTRY_DOG: InfantryType = 10;
+pub const InfantryType_INFANTRY_C1: InfantryType = 11;
+pub const InfantryType_INFANTRY_C2: InfantryType = 12;
+pub const InfantryType_INFANTRY_C3: InfantryType = 13;
+pub const InfantryType_INFANTRY_C4: InfantryType = 14;
+pub const InfantryType_INFANTRY_C5: InfantryType = 15;
+pub const InfantryType_INFANTRY_C6: InfantryType = 16;
+pub const InfantryType_INFANTRY_C7: InfantryType = 17;
+pub const InfantryType_INFANTRY_C8: InfantryType = 18;
+pub const InfantryType_INFANTRY_C9: InfantryType = 19;
+pub const InfantryType_INFANTRY_C10: InfantryType = 20;
+pub const InfantryType_INFANTRY_EINSTEIN: InfantryType = 21;
+pub const InfantryType_INFANTRY_DELPHI: InfantryType = 22;
+pub const InfantryType_INFANTRY_CHAN: InfantryType = 23;
+pub const InfantryType_INFANTRY_SHOCK: InfantryType = 24;
+pub const InfantryType_INFANTRY_MECHANIC: InfantryType = 25;
+pub const InfantryType_INFANTRY_COUNT: InfantryType = 26;
+pub const InfantryType_INFANTRY_FIRST: InfantryType = 0;
+pub const InfantryType_INFANTRY_RA_COUNT: InfantryType = 24;
+pub type UnitType = c_char;
+pub const UnitType_UNIT_NONE: UnitType = -1;
+pub const UnitType_UNIT_HTANK: UnitType = 0;
+pub const UnitType_UNIT_MTANK: UnitType = 1;
+pub const UnitType_UNIT_MTANK2: UnitType = 2;
+pub const UnitType_UNIT_LTANK: UnitType = 3;
+pub const UnitType_UNIT_APC: UnitType = 4;
+pub const UnitType_UNIT_MINELAYER: UnitType = 5;
+pub const UnitType_UNIT_JEEP: UnitType = 6;
+pub const UnitType_UNIT_HARVESTER: UnitType = 7;
+pub const UnitType_UNIT_ARTY: UnitType = 8;
+pub const UnitType_UNIT_MRJ: UnitType = 9;
+pub const UnitType_UNIT_MGG: UnitType = 10;
+pub const UnitType_UNIT_MCV: UnitType = 11;
+pub const UnitType_UNIT_V2_LAUNCHER: UnitType = 12;
+pub const UnitType_UNIT_TRUCK: UnitType = 13;
+pub const UnitType_UNIT_ANT1: UnitType = 14;
+pub const UnitType_UNIT_ANT2: UnitType = 15;
+pub const UnitType_UNIT_ANT3: UnitType = 16;
+pub const UnitType_UNIT_CHRONOTANK: UnitType = 17;
+pub const UnitType_UNIT_TESLATANK: UnitType = 18;
+pub const UnitType_UNIT_MAD: UnitType = 19;
+pub const UnitType_UNIT_DEMOTRUCK: UnitType = 20;
+pub const UnitType_UNIT_COUNT: UnitType = 21;
+pub const UnitType_UNIT_FIRST: UnitType = 0;
+pub const UnitType_UNIT_RA_COUNT: UnitType = 17;
+pub type VesselType = c_char;
+pub const VesselType_VESSEL_NONE: VesselType = -1;
+pub const VesselType_VESSEL_SS: VesselType = 0;
+pub const VesselType_VESSEL_DD: VesselType = 1;
+pub const VesselType_VESSEL_CA: VesselType = 2;
+pub const VesselType_VESSEL_TRANSPORT: VesselType = 3;
+pub const VesselType_VESSEL_PT: VesselType = 4;
+pub const VesselType_VESSEL_MISSILESUB: VesselType = 5;
+pub const VesselType_VESSEL_COUNT: VesselType = 6;
+pub const VesselType_VESSEL_FIRST: VesselType = 0;
+pub const VesselType_VESSEL_RA_COUNT: VesselType = 5;
+pub type AircraftType = c_char;
+pub const AircraftType_AIRCRAFT_TRANSPORT: AircraftType = 0;
+pub const AircraftType_AIRCRAFT_BADGER: AircraftType = 1;
+pub const AircraftType_AIRCRAFT_U2: AircraftType = 2;
+pub const AircraftType_AIRCRAFT_MIG: AircraftType = 3;
+pub const AircraftType_AIRCRAFT_YAK: AircraftType = 4;
+pub const AircraftType_AIRCRAFT_LONGBOW: AircraftType = 5;
+pub const AircraftType_AIRCRAFT_HIND: AircraftType = 6;
+pub const AircraftType_AIRCRAFT_COUNT: AircraftType = 7;
+pub const AircraftType_AIRCRAFT_NONE: AircraftType = -1;
+pub const AircraftType_AIRCRAFT_FIRST: AircraftType = 0;
+pub type RadarEnum = u8;
+pub const RadarEnum_RADAR_NONE: RadarEnum = 0;
+pub const RadarEnum_RADAR_OFF: RadarEnum = 1;
+pub const RadarEnum_RADAR_ON: RadarEnum = 2;
+pub type ArmorType = u8;
+pub const ArmorType_ARMOR_NONE: ArmorType = 0;
+pub const ArmorType_ARMOR_WOOD: ArmorType = 1;
+pub const ArmorType_ARMOR_ALUMINUM: ArmorType = 2;
+pub const ArmorType_ARMOR_STEEL: ArmorType = 3;
+pub const ArmorType_ARMOR_CONCRETE: ArmorType = 4;
+pub const ArmorType_ARMOR_COUNT: ArmorType = 5;
+pub type VoxType = c_char;
+pub const VoxType_VOX_NONE: VoxType = -1;
+pub const VoxType_VOX_ACCOMPLISHED: VoxType = 0;
+pub const VoxType_VOX_FAIL: VoxType = 1;
+pub const VoxType_VOX_NO_FACTORY: VoxType = 2;
+pub const VoxType_VOX_CONSTRUCTION: VoxType = 3;
+pub const VoxType_VOX_UNIT_READY: VoxType = 4;
+pub const VoxType_VOX_NEW_CONSTRUCT: VoxType = 5;
+pub const VoxType_VOX_DEPLOY: VoxType = 6;
+pub const VoxType_VOX_STRUCTURE_DESTROYED: VoxType = 7;
+pub const VoxType_VOX_INSUFFICIENT_POWER: VoxType = 8;
+pub const VoxType_VOX_NO_CASH: VoxType = 9;
+pub const VoxType_VOX_CONTROL_EXIT: VoxType = 10;
+pub const VoxType_VOX_REINFORCEMENTS: VoxType = 11;
+pub const VoxType_VOX_CANCELED: VoxType = 12;
+pub const VoxType_VOX_BUILDING: VoxType = 13;
+pub const VoxType_VOX_LOW_POWER: VoxType = 14;
+pub const VoxType_VOX_NEED_MO_MONEY: VoxType = 15;
+pub const VoxType_VOX_BASE_UNDER_ATTACK: VoxType = 16;
+pub const VoxType_VOX_UNABLE_TO_BUILD: VoxType = 17;
+pub const VoxType_VOX_PRIMARY_SELECTED: VoxType = 18;
+pub const VoxType_VOX_none3: VoxType = 19;
+pub const VoxType_VOX_none4: VoxType = 20;
+pub const VoxType_VOX_UNIT_LOST: VoxType = 21;
+pub const VoxType_VOX_SELECT_TARGET: VoxType = 22;
+pub const VoxType_VOX_PREPARE: VoxType = 23;
+pub const VoxType_VOX_NEED_MO_CAPACITY: VoxType = 24;
+pub const VoxType_VOX_SUSPENDED: VoxType = 25;
+pub const VoxType_VOX_REPAIRING: VoxType = 26;
+pub const VoxType_VOX_none5: VoxType = 27;
+pub const VoxType_VOX_none6: VoxType = 28;
+pub const VoxType_VOX_AIRCRAFT_LOST: VoxType = 29;
+pub const VoxType_VOX_none7: VoxType = 30;
+pub const VoxType_VOX_ALLIED_FORCES_APPROACHING: VoxType = 31;
+pub const VoxType_VOX_ALLIED_APPROACHING: VoxType = 32;
+pub const VoxType_VOX_none8: VoxType = 33;
+pub const VoxType_VOX_none9: VoxType = 34;
+pub const VoxType_VOX_BUILDING_INFILTRATED: VoxType = 35;
+pub const VoxType_VOX_CHRONO_CHARGING: VoxType = 36;
+pub const VoxType_VOX_CHRONO_READY: VoxType = 37;
+pub const VoxType_VOX_CHRONO_TEST: VoxType = 38;
+pub const VoxType_VOX_HQ_UNDER_ATTACK: VoxType = 39;
+pub const VoxType_VOX_CENTER_DEACTIVATED: VoxType = 40;
+pub const VoxType_VOX_CONVOY_APPROACHING: VoxType = 41;
+pub const VoxType_VOX_CONVOY_UNIT_LOST: VoxType = 42;
+pub const VoxType_VOX_EXPLOSIVE_PLACED: VoxType = 43;
+pub const VoxType_VOX_MONEY_STOLEN: VoxType = 44;
+pub const VoxType_VOX_SHIP_LOST: VoxType = 45;
+pub const VoxType_VOX_SATALITE_LAUNCHED: VoxType = 46;
+pub const VoxType_VOX_SONAR_AVAILABLE: VoxType = 47;
+pub const VoxType_VOX_none10: VoxType = 48;
+pub const VoxType_VOX_SOVIET_FORCES_APPROACHING: VoxType = 49;
+pub const VoxType_VOX_SOVIET_REINFORCEMENTS: VoxType = 50;
+pub const VoxType_VOX_TRAINING: VoxType = 51;
+pub const VoxType_VOX_ABOMB_READY: VoxType = 52;
+pub const VoxType_VOX_ABOMB_LAUNCH: VoxType = 53;
+pub const VoxType_VOX_ALLIES_N: VoxType = 54;
+pub const VoxType_VOX_ALLIES_S: VoxType = 55;
+pub const VoxType_VOX_ALLIES_E: VoxType = 56;
+pub const VoxType_VOX_ALLIES_W: VoxType = 57;
+pub const VoxType_VOX_OBJECTIVE1: VoxType = 58;
+pub const VoxType_VOX_OBJECTIVE2: VoxType = 59;
+pub const VoxType_VOX_OBJECTIVE3: VoxType = 60;
+pub const VoxType_VOX_IRON_CHARGING: VoxType = 61;
+pub const VoxType_VOX_IRON_READY: VoxType = 62;
+pub const VoxType_VOX_RESCUED: VoxType = 63;
+pub const VoxType_VOX_OBJECTIVE_NOT: VoxType = 64;
+pub const VoxType_VOX_SIGNAL_N: VoxType = 65;
+pub const VoxType_VOX_SIGNAL_S: VoxType = 66;
+pub const VoxType_VOX_SIGNAL_E: VoxType = 67;
+pub const VoxType_VOX_SIGNAL_W: VoxType = 68;
+pub const VoxType_VOX_SPY_PLANE: VoxType = 69;
+pub const VoxType_VOX_FREED: VoxType = 70;
+pub const VoxType_VOX_UPGRADE_ARMOR: VoxType = 71;
+pub const VoxType_VOX_UPGRADE_FIREPOWER: VoxType = 72;
+pub const VoxType_VOX_UPGRADE_SPEED: VoxType = 73;
+pub const VoxType_VOX_MISSION_TIMER: VoxType = 74;
+pub const VoxType_VOX_UNIT_FULL: VoxType = 75;
+pub const VoxType_VOX_UNIT_REPAIRED: VoxType = 76;
+pub const VoxType_VOX_TIME_40: VoxType = 77;
+pub const VoxType_VOX_TIME_30: VoxType = 78;
+pub const VoxType_VOX_TIME_20: VoxType = 79;
+pub const VoxType_VOX_TIME_10: VoxType = 80;
+pub const VoxType_VOX_TIME_5: VoxType = 81;
+pub const VoxType_VOX_TIME_4: VoxType = 82;
+pub const VoxType_VOX_TIME_3: VoxType = 83;
+pub const VoxType_VOX_TIME_2: VoxType = 84;
+pub const VoxType_VOX_TIME_1: VoxType = 85;
+pub const VoxType_VOX_TIME_STOP: VoxType = 86;
+pub const VoxType_VOX_UNIT_SOLD: VoxType = 87;
+pub const VoxType_VOX_TIMER_STARTED: VoxType = 88;
+pub const VoxType_VOX_TARGET_RESCUED: VoxType = 89;
+pub const VoxType_VOX_TARGET_FREED: VoxType = 90;
+pub const VoxType_VOX_TANYA_RESCUED: VoxType = 91;
+pub const VoxType_VOX_STRUCTURE_SOLD: VoxType = 92;
+pub const VoxType_VOX_SOVIET_FORCES_FALLEN: VoxType = 93;
+pub const VoxType_VOX_SOVIET_SELECTED: VoxType = 94;
+pub const VoxType_VOX_SOVIET_EMPIRE_FALLEN: VoxType = 95;
+pub const VoxType_VOX_OPERATION_TERMINATED: VoxType = 96;
+pub const VoxType_VOX_OBJECTIVE_REACHED: VoxType = 97;
+pub const VoxType_VOX_OBJECTIVE_NOT_REACHED: VoxType = 98;
+pub const VoxType_VOX_OBJECTIVE_MET: VoxType = 99;
+pub const VoxType_VOX_MERCENARY_RESCUED: VoxType = 100;
+pub const VoxType_VOX_MERCENARY_FREED: VoxType = 101;
+pub const VoxType_VOX_KOSOYGEN_FREED: VoxType = 102;
+pub const VoxType_VOX_FLARE_DETECTED: VoxType = 103;
+pub const VoxType_VOX_COMMANDO_RESCUED: VoxType = 104;
+pub const VoxType_VOX_COMMANDO_FREED: VoxType = 105;
+pub const VoxType_VOX_BUILDING_IN_PROGRESS: VoxType = 106;
+pub const VoxType_VOX_ATOM_PREPPING: VoxType = 107;
+pub const VoxType_VOX_ALLIED_SELECTED: VoxType = 108;
+pub const VoxType_VOX_ABOMB_PREPPING: VoxType = 109;
+pub const VoxType_VOX_ATOM_LAUNCHED: VoxType = 110;
+pub const VoxType_VOX_ALLIED_FORCES_FALLEN: VoxType = 111;
+pub const VoxType_VOX_ABOMB_AVAILABLE: VoxType = 112;
+pub const VoxType_VOX_ALLIED_REINFORCEMENTS: VoxType = 113;
+pub const VoxType_VOX_SAVE1: VoxType = 114;
+pub const VoxType_VOX_LOAD1: VoxType = 115;
+pub const VoxType_VOX_COUNT: VoxType = 116;
+pub const VoxType_VOX_FIRST: VoxType = 0;
+pub type SourceType = c_char;
+pub const SourceType_SOURCE_NONE: SourceType = -1;
+pub const SourceType_SOURCE_FIRST: SourceType = 0;
+pub const SourceType_SOURCE_NORTH: SourceType = 0;
+pub const SourceType_SOURCE_EAST: SourceType = 1;
+pub const SourceType_SOURCE_SOUTH: SourceType = 2;
+pub const SourceType_SOURCE_WEST: SourceType = 3;
+pub const SourceType_SOURCE_SHIPPING: SourceType = 4;
+pub const SourceType_SOURCE_BEACH: SourceType = 5;
+pub const SourceType_SOURCE_AIR: SourceType = 6;
+pub const SourceType_SOURCE_VISIBLE: SourceType = 7;
+pub const SourceType_SOURCE_ENEMYBASE: SourceType = 8;
+pub const SourceType_SOURCE_HOMEBASE: SourceType = 9;
+pub const SourceType_SOURCE_OCEAN: SourceType = 10;
+pub const SourceType_SOURCE_COUNT: SourceType = 11;
+pub type ZoneType = c_char;
+pub const ZoneType_ZONE_CORE: ZoneType = 0;
+pub const ZoneType_ZONE_NORTH: ZoneType = 1;
+pub const ZoneType_ZONE_EAST: ZoneType = 2;
+pub const ZoneType_ZONE_SOUTH: ZoneType = 3;
+pub const ZoneType_ZONE_WEST: ZoneType = 4;
+pub const ZoneType_ZONE_COUNT: ZoneType = 5;
+pub const ZoneType_ZONE_FIRST: ZoneType = 0;
+pub const ZoneType_ZONE_NONE: ZoneType = -1;
+pub type StateType = u8;
+pub const StateType_STATE_BUILDUP: StateType = 0;
+pub const StateType_STATE_BROKE: StateType = 1;
+pub const StateType_STATE_THREATENED: StateType = 2;
+pub const StateType_STATE_ATTACKED: StateType = 3;
+pub const StateType_STATE_ENDGAME: StateType = 4;
+pub type UrgencyType = u8;
+pub const UrgencyType_URGENCY_NONE: UrgencyType = 0;
+pub const UrgencyType_URGENCY_LOW: UrgencyType = 1;
+pub const UrgencyType_URGENCY_MEDIUM: UrgencyType = 2;
+pub const UrgencyType_URGENCY_HIGH: UrgencyType = 3;
+pub const UrgencyType_URGENCY_CRITICAL: UrgencyType = 4;
+pub const UrgencyType_URGENCY_COUNT: UrgencyType = 5;
+pub const UrgencyType_URGENCY_FIRST: UrgencyType = 4;
+pub type FireErrorType = u8;
+pub const FireErrorType_FIRE_OK: FireErrorType = 0;
+pub const FireErrorType_FIRE_AMMO: FireErrorType = 1;
+pub const FireErrorType_FIRE_FACING: FireErrorType = 2;
+pub const FireErrorType_FIRE_REARM: FireErrorType = 3;
+pub const FireErrorType_FIRE_ROTATING: FireErrorType = 4;
+pub const FireErrorType_FIRE_ILLEGAL: FireErrorType = 5;
+pub const FireErrorType_FIRE_CANT: FireErrorType = 6;
+pub const FireErrorType_FIRE_MOVING: FireErrorType = 7;
+pub const FireErrorType_FIRE_RANGE: FireErrorType = 8;
+pub const FireErrorType_FIRE_CLOAKED: FireErrorType = 9;
+pub const FireErrorType_FIRE_BUSY: FireErrorType = 10;
+pub type MoveType = u8;
+pub const MoveType_MOVE_OK: MoveType = 0;
+pub const MoveType_MOVE_CLOAK: MoveType = 1;
+pub const MoveType_MOVE_MOVING_BLOCK: MoveType = 2;
+pub const MoveType_MOVE_DESTROYABLE: MoveType = 3;
+pub const MoveType_MOVE_TEMP: MoveType = 4;
+pub const MoveType_MOVE_NO: MoveType = 5;
+pub const MoveType_MOVE_COUNT: MoveType = 6;
+pub type LandType = c_char;
+pub const LandType_LAND_CLEAR: LandType = 0;
+pub const LandType_LAND_ROAD: LandType = 1;
+pub const LandType_LAND_WATER: LandType = 2;
+pub const LandType_LAND_ROCK: LandType = 3;
+pub const LandType_LAND_WALL: LandType = 4;
+pub const LandType_LAND_TIBERIUM: LandType = 5;
+pub const LandType_LAND_BEACH: LandType = 6;
+pub const LandType_LAND_ROUGH: LandType = 7;
+pub const LandType_LAND_RIVER: LandType = 8;
+pub const LandType_LAND_COUNT: LandType = 9;
+pub const LandType_LAND_NONE: LandType = -1;
+pub const LandType_LAND_FIRST: LandType = 0;
+pub type TheaterType = c_char;
+pub const TheaterType_THEATER_NONE: TheaterType = -1;
+pub const TheaterType_THEATER_TEMPERATE: TheaterType = 0;
+pub const TheaterType_THEATER_SNOW: TheaterType = 1;
+pub const TheaterType_THEATER_INTERIOR: TheaterType = 2;
+pub const TheaterType_THEATER_COUNT: TheaterType = 3;
+pub const TheaterType_THEATER_FIRST: TheaterType = 0;
+pub type BSizeType = c_char;
+pub const BSizeType_BSIZE_NONE: BSizeType = -1;
+pub const BSizeType_BSIZE_11: BSizeType = 0;
+pub const BSizeType_BSIZE_21: BSizeType = 1;
+pub const BSizeType_BSIZE_12: BSizeType = 2;
+pub const BSizeType_BSIZE_22: BSizeType = 3;
+pub const BSizeType_BSIZE_23: BSizeType = 4;
+pub const BSizeType_BSIZE_32: BSizeType = 5;
+pub const BSizeType_BSIZE_33: BSizeType = 6;
+pub const BSizeType_BSIZE_42: BSizeType = 7;
+pub const BSizeType_BSIZE_55: BSizeType = 8;
+pub const BSizeType_BSIZE_COUNT: BSizeType = 9;
+pub type MarkType = u8;
+pub const MarkType_MARK_UP: MarkType = 0;
+pub const MarkType_MARK_DOWN: MarkType = 1;
+pub const MarkType_MARK_CHANGE: MarkType = 2;
+pub const MarkType_MARK_CHANGE_REDRAW: MarkType = 3;
+pub const MarkType_MARK_OVERLAP_DOWN: MarkType = 4;
+pub const MarkType_MARK_OVERLAP_UP: MarkType = 5;
+pub type FacingType = c_char;
+pub const FacingType_FACING_NONE: FacingType = -1;
+pub const FacingType_FACING_N: FacingType = 0;
+pub const FacingType_FACING_NE: FacingType = 1;
+pub const FacingType_FACING_E: FacingType = 2;
+pub const FacingType_FACING_SE: FacingType = 3;
+pub const FacingType_FACING_S: FacingType = 4;
+pub const FacingType_FACING_SW: FacingType = 5;
+pub const FacingType_FACING_W: FacingType = 6;
+pub const FacingType_FACING_NW: FacingType = 7;
+pub const FacingType_FACING_COUNT: FacingType = 8;
+pub const FacingType_FACING_FIRST: FacingType = 0;
+pub type SpeedType = c_char;
+pub const SpeedType_SPEED_NONE: SpeedType = -1;
+pub const SpeedType_SPEED_FOOT: SpeedType = 0;
+pub const SpeedType_SPEED_TRACK: SpeedType = 1;
+pub const SpeedType_SPEED_HARVESTER: SpeedType = 2;
+pub const SpeedType_SPEED_WHEEL: SpeedType = 3;
+pub const SpeedType_SPEED_WINGED: SpeedType = 4;
+pub const SpeedType_SPEED_HOVER: SpeedType = 5;
+pub const SpeedType_SPEED_FLOAT: SpeedType = 6;
+pub const SpeedType_SPEED_COUNT: SpeedType = 7;
+pub const SpeedType_SPEED_FIRST: SpeedType = 0;
+pub type AnimType = c_char;
+pub const AnimType_ANIM_NONE: AnimType = -1;
+pub const AnimType_ANIM_FBALL1: AnimType = 0;
+pub const AnimType_ANIM_FBALL_FADE: AnimType = 1;
+pub const AnimType_ANIM_FRAG1: AnimType = 2;
+pub const AnimType_ANIM_VEH_HIT1: AnimType = 3;
+pub const AnimType_ANIM_VEH_HIT2: AnimType = 4;
+pub const AnimType_ANIM_VEH_HIT3: AnimType = 5;
+pub const AnimType_ANIM_ART_EXP1: AnimType = 6;
+pub const AnimType_ANIM_NAPALM1: AnimType = 7;
+pub const AnimType_ANIM_NAPALM2: AnimType = 8;
+pub const AnimType_ANIM_NAPALM3: AnimType = 9;
+pub const AnimType_ANIM_SMOKE_PUFF: AnimType = 10;
+pub const AnimType_ANIM_PIFF: AnimType = 11;
+pub const AnimType_ANIM_PIFFPIFF: AnimType = 12;
+pub const AnimType_ANIM_FIRE_SMALL: AnimType = 13;
+pub const AnimType_ANIM_FIRE_MED: AnimType = 14;
+pub const AnimType_ANIM_FIRE_MED2: AnimType = 15;
+pub const AnimType_ANIM_FIRE_TINY: AnimType = 16;
+pub const AnimType_ANIM_MUZZLE_FLASH: AnimType = 17;
+pub const AnimType_ANIM_SMOKE_M: AnimType = 18;
+pub const AnimType_ANIM_BURN_SMALL: AnimType = 19;
+pub const AnimType_ANIM_BURN_MED: AnimType = 20;
+pub const AnimType_ANIM_BURN_BIG: AnimType = 21;
+pub const AnimType_ANIM_ON_FIRE_SMALL: AnimType = 22;
+pub const AnimType_ANIM_ON_FIRE_MED: AnimType = 23;
+pub const AnimType_ANIM_ON_FIRE_BIG: AnimType = 24;
+pub const AnimType_ANIM_SAM_N: AnimType = 25;
+pub const AnimType_ANIM_SAM_NE: AnimType = 26;
+pub const AnimType_ANIM_SAM_E: AnimType = 27;
+pub const AnimType_ANIM_SAM_SE: AnimType = 28;
+pub const AnimType_ANIM_SAM_S: AnimType = 29;
+pub const AnimType_ANIM_SAM_SW: AnimType = 30;
+pub const AnimType_ANIM_SAM_W: AnimType = 31;
+pub const AnimType_ANIM_SAM_NW: AnimType = 32;
+pub const AnimType_ANIM_GUN_N: AnimType = 33;
+pub const AnimType_ANIM_GUN_NE: AnimType = 34;
+pub const AnimType_ANIM_GUN_E: AnimType = 35;
+pub const AnimType_ANIM_GUN_SE: AnimType = 36;
+pub const AnimType_ANIM_GUN_S: AnimType = 37;
+pub const AnimType_ANIM_GUN_SW: AnimType = 38;
+pub const AnimType_ANIM_GUN_W: AnimType = 39;
+pub const AnimType_ANIM_GUN_NW: AnimType = 40;
+pub const AnimType_ANIM_LZ_SMOKE: AnimType = 41;
+pub const AnimType_ANIM_CRATE_DEVIATOR: AnimType = 42;
+pub const AnimType_ANIM_CRATE_DOLLAR: AnimType = 43;
+pub const AnimType_ANIM_CRATE_EARTH: AnimType = 44;
+pub const AnimType_ANIM_CRATE_EMPULSE: AnimType = 45;
+pub const AnimType_ANIM_CRATE_INVUN: AnimType = 46;
+pub const AnimType_ANIM_CRATE_MINE: AnimType = 47;
+pub const AnimType_ANIM_CRATE_RAPID: AnimType = 48;
+pub const AnimType_ANIM_CRATE_STEALTH: AnimType = 49;
+pub const AnimType_ANIM_CRATE_MISSILE: AnimType = 50;
+pub const AnimType_ANIM_MOVE_FLASH: AnimType = 51;
+pub const AnimType_ANIM_OILFIELD_BURN: AnimType = 52;
+pub const AnimType_ANIM_ELECT_DIE: AnimType = 53;
+pub const AnimType_ANIM_PARACHUTE: AnimType = 54;
+pub const AnimType_ANIM_DOG_ELECT_DIE: AnimType = 55;
+pub const AnimType_ANIM_CORPSE1: AnimType = 56;
+pub const AnimType_ANIM_CORPSE2: AnimType = 57;
+pub const AnimType_ANIM_CORPSE3: AnimType = 58;
+pub const AnimType_ANIM_SPUTDOOR: AnimType = 59;
+pub const AnimType_ANIM_ATOM_BLAST: AnimType = 60;
+pub const AnimType_ANIM_CHRONO_BOX: AnimType = 61;
+pub const AnimType_ANIM_GPS_BOX: AnimType = 62;
+pub const AnimType_ANIM_INVUL_BOX: AnimType = 63;
+pub const AnimType_ANIM_PARA_BOX: AnimType = 64;
+pub const AnimType_ANIM_SONAR_BOX: AnimType = 65;
+pub const AnimType_ANIM_TWINKLE1: AnimType = 66;
+pub const AnimType_ANIM_TWINKLE2: AnimType = 67;
+pub const AnimType_ANIM_TWINKLE3: AnimType = 68;
+pub const AnimType_ANIM_FLAK: AnimType = 69;
+pub const AnimType_ANIM_WATER_EXP1: AnimType = 70;
+pub const AnimType_ANIM_WATER_EXP2: AnimType = 71;
+pub const AnimType_ANIM_WATER_EXP3: AnimType = 72;
+pub const AnimType_ANIM_CRATE_ARMOR: AnimType = 73;
+pub const AnimType_ANIM_CRATE_SPEED: AnimType = 74;
+pub const AnimType_ANIM_CRATE_FPOWER: AnimType = 75;
+pub const AnimType_ANIM_CRATE_TQUAKE: AnimType = 76;
+pub const AnimType_ANIM_PARA_BOMB: AnimType = 77;
+pub const AnimType_ANIM_MINE_EXP1: AnimType = 78;
+pub const AnimType_ANIM_FLAG: AnimType = 79;
+pub const AnimType_ANIM_BEACON: AnimType = 80;
+pub const AnimType_ANIM_ANT1_DEATH: AnimType = 81;
+pub const AnimType_ANIM_ANT2_DEATH: AnimType = 82;
+pub const AnimType_ANIM_ANT3_DEATH: AnimType = 83;
+pub const AnimType_ANIM_FIRE_SMALL_VIRTUAL: AnimType = 84;
+pub const AnimType_ANIM_FIRE_MED_VIRTUAL: AnimType = 85;
+pub const AnimType_ANIM_FIRE_MED2_VIRTUAL: AnimType = 86;
+pub const AnimType_ANIM_FIRE_TINY_VIRTUAL: AnimType = 87;
+pub const AnimType_ANIM_BEACON_VIRTUAL: AnimType = 88;
+pub const AnimType_ANIM_COUNT: AnimType = 89;
+pub const AnimType_ANIM_FIRST: AnimType = 0;
+pub type BulletType = c_char;
+pub const BulletType_BULLET_NONE: BulletType = -1;
+pub const BulletType_BULLET_INVISIBLE: BulletType = 0;
+pub const BulletType_BULLET_CANNON: BulletType = 1;
+pub const BulletType_BULLET_ACK: BulletType = 2;
+pub const BulletType_BULLET_TORPEDO: BulletType = 3;
+pub const BulletType_BULLET_FROG: BulletType = 4;
+pub const BulletType_BULLET_HEAT_SEEKER: BulletType = 5;
+pub const BulletType_BULLET_LASER_GUIDED: BulletType = 6;
+pub const BulletType_BULLET_LOBBED: BulletType = 7;
+pub const BulletType_BULLET_BOMBLET: BulletType = 8;
+pub const BulletType_BULLET_BALLISTIC: BulletType = 9;
+pub const BulletType_BULLET_PARACHUTE: BulletType = 10;
+pub const BulletType_BULLET_FIREBALL: BulletType = 11;
+pub const BulletType_BULLET_DOG: BulletType = 12;
+pub const BulletType_BULLET_CATAPULT: BulletType = 13;
+pub const BulletType_BULLET_AAMISSILE: BulletType = 14;
+pub const BulletType_BULLET_GPS_SATELLITE: BulletType = 15;
+pub const BulletType_BULLET_NUKE_UP: BulletType = 16;
+pub const BulletType_BULLET_NUKE_DOWN: BulletType = 17;
+pub const BulletType_BULLET_COUNT: BulletType = 18;
+pub const BulletType_BULLET_FIRST: BulletType = 0;
+pub type TerrainType = c_char;
+pub const TerrainType_TERRAIN_NONE: TerrainType = -1;
+pub const TerrainType_TERRAIN_TREE1: TerrainType = 0;
+pub const TerrainType_TERRAIN_TREE2: TerrainType = 1;
+pub const TerrainType_TERRAIN_TREE3: TerrainType = 2;
+pub const TerrainType_TERRAIN_TREE4: TerrainType = 3;
+pub const TerrainType_TERRAIN_TREE5: TerrainType = 4;
+pub const TerrainType_TERRAIN_TREE6: TerrainType = 5;
+pub const TerrainType_TERRAIN_TREE7: TerrainType = 6;
+pub const TerrainType_TERRAIN_TREE8: TerrainType = 7;
+pub const TerrainType_TERRAIN_TREE9: TerrainType = 8;
+pub const TerrainType_TERRAIN_TREE10: TerrainType = 9;
+pub const TerrainType_TERRAIN_TREE11: TerrainType = 10;
+pub const TerrainType_TERRAIN_TREE12: TerrainType = 11;
+pub const TerrainType_TERRAIN_TREE13: TerrainType = 12;
+pub const TerrainType_TERRAIN_TREE14: TerrainType = 13;
+pub const TerrainType_TERRAIN_TREE15: TerrainType = 14;
+pub const TerrainType_TERRAIN_TREE16: TerrainType = 15;
+pub const TerrainType_TERRAIN_TREE17: TerrainType = 16;
+pub const TerrainType_TERRAIN_TREE18: TerrainType = 17;
+pub const TerrainType_TERRAIN_BLOSSOMTREE1: TerrainType = 18;
+pub const TerrainType_TERRAIN_BLOSSOMTREE2: TerrainType = 19;
+pub const TerrainType_TERRAIN_CLUMP1: TerrainType = 20;
+pub const TerrainType_TERRAIN_CLUMP2: TerrainType = 21;
+pub const TerrainType_TERRAIN_CLUMP3: TerrainType = 22;
+pub const TerrainType_TERRAIN_CLUMP4: TerrainType = 23;
+pub const TerrainType_TERRAIN_CLUMP5: TerrainType = 24;
+pub const TerrainType_TERRAIN_ROCK1: TerrainType = 25;
+pub const TerrainType_TERRAIN_ROCK2: TerrainType = 26;
+pub const TerrainType_TERRAIN_ROCK3: TerrainType = 27;
+pub const TerrainType_TERRAIN_ROCK4: TerrainType = 28;
+pub const TerrainType_TERRAIN_ROCK5: TerrainType = 29;
+pub const TerrainType_TERRAIN_ROCK6: TerrainType = 30;
+pub const TerrainType_TERRAIN_ROCK7: TerrainType = 31;
+pub const TerrainType_TERRAIN_COUNT: TerrainType = 32;
+pub const TerrainType_TERRAIN_FIRST: TerrainType = 0;
+pub type SmudgeType = c_char;
+pub const SmudgeType_SMUDGE_NONE: SmudgeType = -1;
+pub const SmudgeType_SMUDGE_CRATER1: SmudgeType = 0;
+pub const SmudgeType_SMUDGE_CRATER2: SmudgeType = 1;
+pub const SmudgeType_SMUDGE_CRATER3: SmudgeType = 2;
+pub const SmudgeType_SMUDGE_CRATER4: SmudgeType = 3;
+pub const SmudgeType_SMUDGE_CRATER5: SmudgeType = 4;
+pub const SmudgeType_SMUDGE_CRATER6: SmudgeType = 5;
+pub const SmudgeType_SMUDGE_SCORCH1: SmudgeType = 6;
+pub const SmudgeType_SMUDGE_SCORCH2: SmudgeType = 7;
+pub const SmudgeType_SMUDGE_SCORCH3: SmudgeType = 8;
+pub const SmudgeType_SMUDGE_SCORCH4: SmudgeType = 9;
+pub const SmudgeType_SMUDGE_SCORCH5: SmudgeType = 10;
+pub const SmudgeType_SMUDGE_SCORCH6: SmudgeType = 11;
+pub const SmudgeType_SMUDGE_BIB1: SmudgeType = 12;
+pub const SmudgeType_SMUDGE_BIB2: SmudgeType = 13;
+pub const SmudgeType_SMUDGE_BIB3: SmudgeType = 14;
+pub const SmudgeType_SMUDGE_COUNT: SmudgeType = 15;
+pub const SmudgeType_SMUDGE_FIRST: SmudgeType = 0;
+pub type TemplateType = u16;
+pub const TemplateType_TEMPLATE_CLEAR1: TemplateType = 0;
+pub const TemplateType_TEMPLATE_WATER: TemplateType = 1;
+pub const TemplateType_TEMPLATE_WATER2: TemplateType = 2;
+pub const TemplateType_TEMPLATE_SHORE01: TemplateType = 3;
+pub const TemplateType_TEMPLATE_SHORE02: TemplateType = 4;
+pub const TemplateType_TEMPLATE_SHORE03: TemplateType = 5;
+pub const TemplateType_TEMPLATE_SHORE04: TemplateType = 6;
+pub const TemplateType_TEMPLATE_SHORE05: TemplateType = 7;
+pub const TemplateType_TEMPLATE_SHORE06: TemplateType = 8;
+pub const TemplateType_TEMPLATE_SHORE07: TemplateType = 9;
+pub const TemplateType_TEMPLATE_SHORE08: TemplateType = 10;
+pub const TemplateType_TEMPLATE_SHORE09: TemplateType = 11;
+pub const TemplateType_TEMPLATE_SHORE10: TemplateType = 12;
+pub const TemplateType_TEMPLATE_SHORE11: TemplateType = 13;
+pub const TemplateType_TEMPLATE_SHORE12: TemplateType = 14;
+pub const TemplateType_TEMPLATE_SHORE13: TemplateType = 15;
+pub const TemplateType_TEMPLATE_SHORE14: TemplateType = 16;
+pub const TemplateType_TEMPLATE_SHORE15: TemplateType = 17;
+pub const TemplateType_TEMPLATE_SHORE16: TemplateType = 18;
+pub const TemplateType_TEMPLATE_SHORE17: TemplateType = 19;
+pub const TemplateType_TEMPLATE_SHORE18: TemplateType = 20;
+pub const TemplateType_TEMPLATE_SHORE19: TemplateType = 21;
+pub const TemplateType_TEMPLATE_SHORE20: TemplateType = 22;
+pub const TemplateType_TEMPLATE_SHORE21: TemplateType = 23;
+pub const TemplateType_TEMPLATE_SHORE22: TemplateType = 24;
+pub const TemplateType_TEMPLATE_SHORE23: TemplateType = 25;
+pub const TemplateType_TEMPLATE_SHORE24: TemplateType = 26;
+pub const TemplateType_TEMPLATE_SHORE25: TemplateType = 27;
+pub const TemplateType_TEMPLATE_SHORE26: TemplateType = 28;
+pub const TemplateType_TEMPLATE_SHORE27: TemplateType = 29;
+pub const TemplateType_TEMPLATE_SHORE28: TemplateType = 30;
+pub const TemplateType_TEMPLATE_SHORE29: TemplateType = 31;
+pub const TemplateType_TEMPLATE_SHORE30: TemplateType = 32;
+pub const TemplateType_TEMPLATE_SHORE31: TemplateType = 33;
+pub const TemplateType_TEMPLATE_SHORE32: TemplateType = 34;
+pub const TemplateType_TEMPLATE_SHORE33: TemplateType = 35;
+pub const TemplateType_TEMPLATE_SHORE34: TemplateType = 36;
+pub const TemplateType_TEMPLATE_SHORE35: TemplateType = 37;
+pub const TemplateType_TEMPLATE_SHORE36: TemplateType = 38;
+pub const TemplateType_TEMPLATE_SHORE37: TemplateType = 39;
+pub const TemplateType_TEMPLATE_SHORE38: TemplateType = 40;
+pub const TemplateType_TEMPLATE_SHORE39: TemplateType = 41;
+pub const TemplateType_TEMPLATE_SHORE40: TemplateType = 42;
+pub const TemplateType_TEMPLATE_SHORE41: TemplateType = 43;
+pub const TemplateType_TEMPLATE_SHORE42: TemplateType = 44;
+pub const TemplateType_TEMPLATE_SHORE43: TemplateType = 45;
+pub const TemplateType_TEMPLATE_SHORE44: TemplateType = 46;
+pub const TemplateType_TEMPLATE_SHORE45: TemplateType = 47;
+pub const TemplateType_TEMPLATE_SHORE46: TemplateType = 48;
+pub const TemplateType_TEMPLATE_SHORE47: TemplateType = 49;
+pub const TemplateType_TEMPLATE_SHORE48: TemplateType = 50;
+pub const TemplateType_TEMPLATE_SHORE49: TemplateType = 51;
+pub const TemplateType_TEMPLATE_SHORE50: TemplateType = 52;
+pub const TemplateType_TEMPLATE_SHORE51: TemplateType = 53;
+pub const TemplateType_TEMPLATE_SHORE52: TemplateType = 54;
+pub const TemplateType_TEMPLATE_SHORE53: TemplateType = 55;
+pub const TemplateType_TEMPLATE_SHORE54: TemplateType = 56;
+pub const TemplateType_TEMPLATE_SHORE55: TemplateType = 57;
+pub const TemplateType_TEMPLATE_SHORE56: TemplateType = 58;
+pub const TemplateType_TEMPLATE_SHORECLIFF01: TemplateType = 59;
+pub const TemplateType_TEMPLATE_SHORECLIFF02: TemplateType = 60;
+pub const TemplateType_TEMPLATE_SHORECLIFF03: TemplateType = 61;
+pub const TemplateType_TEMPLATE_SHORECLIFF04: TemplateType = 62;
+pub const TemplateType_TEMPLATE_SHORECLIFF05: TemplateType = 63;
+pub const TemplateType_TEMPLATE_SHORECLIFF06: TemplateType = 64;
+pub const TemplateType_TEMPLATE_SHORECLIFF07: TemplateType = 65;
+pub const TemplateType_TEMPLATE_SHORECLIFF08: TemplateType = 66;
+pub const TemplateType_TEMPLATE_SHORECLIFF09: TemplateType = 67;
+pub const TemplateType_TEMPLATE_SHORECLIFF10: TemplateType = 68;
+pub const TemplateType_TEMPLATE_SHORECLIFF11: TemplateType = 69;
+pub const TemplateType_TEMPLATE_SHORECLIFF12: TemplateType = 70;
+pub const TemplateType_TEMPLATE_SHORECLIFF13: TemplateType = 71;
+pub const TemplateType_TEMPLATE_SHORECLIFF14: TemplateType = 72;
+pub const TemplateType_TEMPLATE_SHORECLIFF15: TemplateType = 73;
+pub const TemplateType_TEMPLATE_SHORECLIFF16: TemplateType = 74;
+pub const TemplateType_TEMPLATE_SHORECLIFF17: TemplateType = 75;
+pub const TemplateType_TEMPLATE_SHORECLIFF18: TemplateType = 76;
+pub const TemplateType_TEMPLATE_SHORECLIFF19: TemplateType = 77;
+pub const TemplateType_TEMPLATE_SHORECLIFF20: TemplateType = 78;
+pub const TemplateType_TEMPLATE_SHORECLIFF21: TemplateType = 79;
+pub const TemplateType_TEMPLATE_SHORECLIFF22: TemplateType = 80;
+pub const TemplateType_TEMPLATE_SHORECLIFF23: TemplateType = 81;
+pub const TemplateType_TEMPLATE_SHORECLIFF24: TemplateType = 82;
+pub const TemplateType_TEMPLATE_SHORECLIFF25: TemplateType = 83;
+pub const TemplateType_TEMPLATE_SHORECLIFF26: TemplateType = 84;
+pub const TemplateType_TEMPLATE_SHORECLIFF27: TemplateType = 85;
+pub const TemplateType_TEMPLATE_SHORECLIFF28: TemplateType = 86;
+pub const TemplateType_TEMPLATE_SHORECLIFF29: TemplateType = 87;
+pub const TemplateType_TEMPLATE_SHORECLIFF30: TemplateType = 88;
+pub const TemplateType_TEMPLATE_SHORECLIFF31: TemplateType = 89;
+pub const TemplateType_TEMPLATE_SHORECLIFF32: TemplateType = 90;
+pub const TemplateType_TEMPLATE_SHORECLIFF33: TemplateType = 91;
+pub const TemplateType_TEMPLATE_SHORECLIFF34: TemplateType = 92;
+pub const TemplateType_TEMPLATE_SHORECLIFF35: TemplateType = 93;
+pub const TemplateType_TEMPLATE_SHORECLIFF36: TemplateType = 94;
+pub const TemplateType_TEMPLATE_SHORECLIFF37: TemplateType = 95;
+pub const TemplateType_TEMPLATE_SHORECLIFF38: TemplateType = 96;
+pub const TemplateType_TEMPLATE_BOULDER1: TemplateType = 97;
+pub const TemplateType_TEMPLATE_BOULDER2: TemplateType = 98;
+pub const TemplateType_TEMPLATE_BOULDER3: TemplateType = 99;
+pub const TemplateType_TEMPLATE_BOULDER4: TemplateType = 100;
+pub const TemplateType_TEMPLATE_BOULDER5: TemplateType = 101;
+pub const TemplateType_TEMPLATE_BOULDER6: TemplateType = 102;
+pub const TemplateType_TEMPLATE_PATCH01: TemplateType = 103;
+pub const TemplateType_TEMPLATE_PATCH02: TemplateType = 104;
+pub const TemplateType_TEMPLATE_PATCH03: TemplateType = 105;
+pub const TemplateType_TEMPLATE_PATCH04: TemplateType = 106;
+pub const TemplateType_TEMPLATE_PATCH07: TemplateType = 107;
+pub const TemplateType_TEMPLATE_PATCH08: TemplateType = 108;
+pub const TemplateType_TEMPLATE_PATCH13: TemplateType = 109;
+pub const TemplateType_TEMPLATE_PATCH14: TemplateType = 110;
+pub const TemplateType_TEMPLATE_PATCH15: TemplateType = 111;
+pub const TemplateType_TEMPLATE_RIVER01: TemplateType = 112;
+pub const TemplateType_TEMPLATE_RIVER02: TemplateType = 113;
+pub const TemplateType_TEMPLATE_RIVER03: TemplateType = 114;
+pub const TemplateType_TEMPLATE_RIVER04: TemplateType = 115;
+pub const TemplateType_TEMPLATE_RIVER05: TemplateType = 116;
+pub const TemplateType_TEMPLATE_RIVER06: TemplateType = 117;
+pub const TemplateType_TEMPLATE_RIVER07: TemplateType = 118;
+pub const TemplateType_TEMPLATE_RIVER08: TemplateType = 119;
+pub const TemplateType_TEMPLATE_RIVER09: TemplateType = 120;
+pub const TemplateType_TEMPLATE_RIVER10: TemplateType = 121;
+pub const TemplateType_TEMPLATE_RIVER11: TemplateType = 122;
+pub const TemplateType_TEMPLATE_RIVER12: TemplateType = 123;
+pub const TemplateType_TEMPLATE_RIVER13: TemplateType = 124;
+pub const TemplateType_TEMPLATE_FALLS1: TemplateType = 125;
+pub const TemplateType_TEMPLATE_FALLS1A: TemplateType = 126;
+pub const TemplateType_TEMPLATE_FALLS2: TemplateType = 127;
+pub const TemplateType_TEMPLATE_FALLS2A: TemplateType = 128;
+pub const TemplateType_TEMPLATE_FORD1: TemplateType = 129;
+pub const TemplateType_TEMPLATE_FORD2: TemplateType = 130;
+pub const TemplateType_TEMPLATE_BRIDGE1: TemplateType = 131;
+pub const TemplateType_TEMPLATE_BRIDGE1D: TemplateType = 132;
+pub const TemplateType_TEMPLATE_BRIDGE2: TemplateType = 133;
+pub const TemplateType_TEMPLATE_BRIDGE2D: TemplateType = 134;
+pub const TemplateType_TEMPLATE_SLOPE01: TemplateType = 135;
+pub const TemplateType_TEMPLATE_SLOPE02: TemplateType = 136;
+pub const TemplateType_TEMPLATE_SLOPE03: TemplateType = 137;
+pub const TemplateType_TEMPLATE_SLOPE04: TemplateType = 138;
+pub const TemplateType_TEMPLATE_SLOPE05: TemplateType = 139;
+pub const TemplateType_TEMPLATE_SLOPE06: TemplateType = 140;
+pub const TemplateType_TEMPLATE_SLOPE07: TemplateType = 141;
+pub const TemplateType_TEMPLATE_SLOPE08: TemplateType = 142;
+pub const TemplateType_TEMPLATE_SLOPE09: TemplateType = 143;
+pub const TemplateType_TEMPLATE_SLOPE10: TemplateType = 144;
+pub const TemplateType_TEMPLATE_SLOPE11: TemplateType = 145;
+pub const TemplateType_TEMPLATE_SLOPE12: TemplateType = 146;
+pub const TemplateType_TEMPLATE_SLOPE13: TemplateType = 147;
+pub const TemplateType_TEMPLATE_SLOPE14: TemplateType = 148;
+pub const TemplateType_TEMPLATE_SLOPE15: TemplateType = 149;
+pub const TemplateType_TEMPLATE_SLOPE16: TemplateType = 150;
+pub const TemplateType_TEMPLATE_SLOPE17: TemplateType = 151;
+pub const TemplateType_TEMPLATE_SLOPE18: TemplateType = 152;
+pub const TemplateType_TEMPLATE_SLOPE19: TemplateType = 153;
+pub const TemplateType_TEMPLATE_SLOPE20: TemplateType = 154;
+pub const TemplateType_TEMPLATE_SLOPE21: TemplateType = 155;
+pub const TemplateType_TEMPLATE_SLOPE22: TemplateType = 156;
+pub const TemplateType_TEMPLATE_SLOPE23: TemplateType = 157;
+pub const TemplateType_TEMPLATE_SLOPE24: TemplateType = 158;
+pub const TemplateType_TEMPLATE_SLOPE25: TemplateType = 159;
+pub const TemplateType_TEMPLATE_SLOPE26: TemplateType = 160;
+pub const TemplateType_TEMPLATE_SLOPE27: TemplateType = 161;
+pub const TemplateType_TEMPLATE_SLOPE28: TemplateType = 162;
+pub const TemplateType_TEMPLATE_SLOPE29: TemplateType = 163;
+pub const TemplateType_TEMPLATE_SLOPE30: TemplateType = 164;
+pub const TemplateType_TEMPLATE_SLOPE31: TemplateType = 165;
+pub const TemplateType_TEMPLATE_SLOPE32: TemplateType = 166;
+pub const TemplateType_TEMPLATE_SLOPE33: TemplateType = 167;
+pub const TemplateType_TEMPLATE_SLOPE34: TemplateType = 168;
+pub const TemplateType_TEMPLATE_SLOPE35: TemplateType = 169;
+pub const TemplateType_TEMPLATE_SLOPE36: TemplateType = 170;
+pub const TemplateType_TEMPLATE_SLOPE37: TemplateType = 171;
+pub const TemplateType_TEMPLATE_SLOPE38: TemplateType = 172;
+pub const TemplateType_TEMPLATE_ROAD01: TemplateType = 173;
+pub const TemplateType_TEMPLATE_ROAD02: TemplateType = 174;
+pub const TemplateType_TEMPLATE_ROAD03: TemplateType = 175;
+pub const TemplateType_TEMPLATE_ROAD04: TemplateType = 176;
+pub const TemplateType_TEMPLATE_ROAD05: TemplateType = 177;
+pub const TemplateType_TEMPLATE_ROAD06: TemplateType = 178;
+pub const TemplateType_TEMPLATE_ROAD07: TemplateType = 179;
+pub const TemplateType_TEMPLATE_ROAD08: TemplateType = 180;
+pub const TemplateType_TEMPLATE_ROAD09: TemplateType = 181;
+pub const TemplateType_TEMPLATE_ROAD10: TemplateType = 182;
+pub const TemplateType_TEMPLATE_ROAD11: TemplateType = 183;
+pub const TemplateType_TEMPLATE_ROAD12: TemplateType = 184;
+pub const TemplateType_TEMPLATE_ROAD13: TemplateType = 185;
+pub const TemplateType_TEMPLATE_ROAD14: TemplateType = 186;
+pub const TemplateType_TEMPLATE_ROAD15: TemplateType = 187;
+pub const TemplateType_TEMPLATE_ROAD16: TemplateType = 188;
+pub const TemplateType_TEMPLATE_ROAD17: TemplateType = 189;
+pub const TemplateType_TEMPLATE_ROAD18: TemplateType = 190;
+pub const TemplateType_TEMPLATE_ROAD19: TemplateType = 191;
+pub const TemplateType_TEMPLATE_ROAD20: TemplateType = 192;
+pub const TemplateType_TEMPLATE_ROAD21: TemplateType = 193;
+pub const TemplateType_TEMPLATE_ROAD22: TemplateType = 194;
+pub const TemplateType_TEMPLATE_ROAD23: TemplateType = 195;
+pub const TemplateType_TEMPLATE_ROAD24: TemplateType = 196;
+pub const TemplateType_TEMPLATE_ROAD25: TemplateType = 197;
+pub const TemplateType_TEMPLATE_ROAD26: TemplateType = 198;
+pub const TemplateType_TEMPLATE_ROAD27: TemplateType = 199;
+pub const TemplateType_TEMPLATE_ROAD28: TemplateType = 200;
+pub const TemplateType_TEMPLATE_ROAD29: TemplateType = 201;
+pub const TemplateType_TEMPLATE_ROAD30: TemplateType = 202;
+pub const TemplateType_TEMPLATE_ROAD31: TemplateType = 203;
+pub const TemplateType_TEMPLATE_ROAD32: TemplateType = 204;
+pub const TemplateType_TEMPLATE_ROAD33: TemplateType = 205;
+pub const TemplateType_TEMPLATE_ROAD34: TemplateType = 206;
+pub const TemplateType_TEMPLATE_ROAD35: TemplateType = 207;
+pub const TemplateType_TEMPLATE_ROAD36: TemplateType = 208;
+pub const TemplateType_TEMPLATE_ROAD37: TemplateType = 209;
+pub const TemplateType_TEMPLATE_ROAD38: TemplateType = 210;
+pub const TemplateType_TEMPLATE_ROAD39: TemplateType = 211;
+pub const TemplateType_TEMPLATE_ROAD40: TemplateType = 212;
+pub const TemplateType_TEMPLATE_ROAD41: TemplateType = 213;
+pub const TemplateType_TEMPLATE_ROAD42: TemplateType = 214;
+pub const TemplateType_TEMPLATE_ROAD43: TemplateType = 215;
+pub const TemplateType_TEMPLATE_ROUGH01: TemplateType = 216;
+pub const TemplateType_TEMPLATE_ROUGH02: TemplateType = 217;
+pub const TemplateType_TEMPLATE_ROUGH03: TemplateType = 218;
+pub const TemplateType_TEMPLATE_ROUGH04: TemplateType = 219;
+pub const TemplateType_TEMPLATE_ROUGH05: TemplateType = 220;
+pub const TemplateType_TEMPLATE_ROUGH06: TemplateType = 221;
+pub const TemplateType_TEMPLATE_ROUGH07: TemplateType = 222;
+pub const TemplateType_TEMPLATE_ROUGH08: TemplateType = 223;
+pub const TemplateType_TEMPLATE_ROUGH09: TemplateType = 224;
+pub const TemplateType_TEMPLATE_ROUGH10: TemplateType = 225;
+pub const TemplateType_TEMPLATE_ROUGH11: TemplateType = 226;
+pub const TemplateType_TEMPLATE_ROAD44: TemplateType = 227;
+pub const TemplateType_TEMPLATE_ROAD45: TemplateType = 228;
+pub const TemplateType_TEMPLATE_RIVER14: TemplateType = 229;
+pub const TemplateType_TEMPLATE_RIVER15: TemplateType = 230;
+pub const TemplateType_TEMPLATE_RIVERCLIFF01: TemplateType = 231;
+pub const TemplateType_TEMPLATE_RIVERCLIFF02: TemplateType = 232;
+pub const TemplateType_TEMPLATE_RIVERCLIFF03: TemplateType = 233;
+pub const TemplateType_TEMPLATE_RIVERCLIFF04: TemplateType = 234;
+pub const TemplateType_TEMPLATE_BRIDGE_1A: TemplateType = 235;
+pub const TemplateType_TEMPLATE_BRIDGE_1B: TemplateType = 236;
+pub const TemplateType_TEMPLATE_BRIDGE_1C: TemplateType = 237;
+pub const TemplateType_TEMPLATE_BRIDGE_2A: TemplateType = 238;
+pub const TemplateType_TEMPLATE_BRIDGE_2B: TemplateType = 239;
+pub const TemplateType_TEMPLATE_BRIDGE_2C: TemplateType = 240;
+pub const TemplateType_TEMPLATE_BRIDGE_3A: TemplateType = 241;
+pub const TemplateType_TEMPLATE_BRIDGE_3B: TemplateType = 242;
+pub const TemplateType_TEMPLATE_BRIDGE_3C: TemplateType = 243;
+pub const TemplateType_TEMPLATE_BRIDGE_3D: TemplateType = 244;
+pub const TemplateType_TEMPLATE_BRIDGE_3E: TemplateType = 245;
+pub const TemplateType_TEMPLATE_BRIDGE_3F: TemplateType = 246;
+pub const TemplateType_TEMPLATE_F01: TemplateType = 247;
+pub const TemplateType_TEMPLATE_F02: TemplateType = 248;
+pub const TemplateType_TEMPLATE_F03: TemplateType = 249;
+pub const TemplateType_TEMPLATE_F04: TemplateType = 250;
+pub const TemplateType_TEMPLATE_F05: TemplateType = 251;
+pub const TemplateType_TEMPLATE_F06: TemplateType = 252;
+pub const TemplateType_TEMPLATE_ARRO0001: TemplateType = 253;
+pub const TemplateType_TEMPLATE_ARRO0002: TemplateType = 254;
+pub const TemplateType_TEMPLATE_ARRO0003: TemplateType = 255;
+pub const TemplateType_TEMPLATE_ARRO0004: TemplateType = 256;
+pub const TemplateType_TEMPLATE_ARRO0005: TemplateType = 257;
+pub const TemplateType_TEMPLATE_ARRO0006: TemplateType = 258;
+pub const TemplateType_TEMPLATE_ARRO0007: TemplateType = 259;
+pub const TemplateType_TEMPLATE_ARRO0008: TemplateType = 260;
+pub const TemplateType_TEMPLATE_ARRO0009: TemplateType = 261;
+pub const TemplateType_TEMPLATE_ARRO0010: TemplateType = 262;
+pub const TemplateType_TEMPLATE_ARRO0011: TemplateType = 263;
+pub const TemplateType_TEMPLATE_ARRO0012: TemplateType = 264;
+pub const TemplateType_TEMPLATE_ARRO0013: TemplateType = 265;
+pub const TemplateType_TEMPLATE_ARRO0014: TemplateType = 266;
+pub const TemplateType_TEMPLATE_ARRO0015: TemplateType = 267;
+pub const TemplateType_TEMPLATE_FLOR0001: TemplateType = 268;
+pub const TemplateType_TEMPLATE_FLOR0002: TemplateType = 269;
+pub const TemplateType_TEMPLATE_FLOR0003: TemplateType = 270;
+pub const TemplateType_TEMPLATE_FLOR0004: TemplateType = 271;
+pub const TemplateType_TEMPLATE_FLOR0005: TemplateType = 272;
+pub const TemplateType_TEMPLATE_FLOR0006: TemplateType = 273;
+pub const TemplateType_TEMPLATE_FLOR0007: TemplateType = 274;
+pub const TemplateType_TEMPLATE_GFLR0001: TemplateType = 275;
+pub const TemplateType_TEMPLATE_GFLR0002: TemplateType = 276;
+pub const TemplateType_TEMPLATE_GFLR0003: TemplateType = 277;
+pub const TemplateType_TEMPLATE_GFLR0004: TemplateType = 278;
+pub const TemplateType_TEMPLATE_GFLR0005: TemplateType = 279;
+pub const TemplateType_TEMPLATE_GSTR0001: TemplateType = 280;
+pub const TemplateType_TEMPLATE_GSTR0002: TemplateType = 281;
+pub const TemplateType_TEMPLATE_GSTR0003: TemplateType = 282;
+pub const TemplateType_TEMPLATE_GSTR0004: TemplateType = 283;
+pub const TemplateType_TEMPLATE_GSTR0005: TemplateType = 284;
+pub const TemplateType_TEMPLATE_GSTR0006: TemplateType = 285;
+pub const TemplateType_TEMPLATE_GSTR0007: TemplateType = 286;
+pub const TemplateType_TEMPLATE_GSTR0008: TemplateType = 287;
+pub const TemplateType_TEMPLATE_GSTR0009: TemplateType = 288;
+pub const TemplateType_TEMPLATE_GSTR0010: TemplateType = 289;
+pub const TemplateType_TEMPLATE_GSTR0011: TemplateType = 290;
+pub const TemplateType_TEMPLATE_LWAL0001: TemplateType = 291;
+pub const TemplateType_TEMPLATE_LWAL0002: TemplateType = 292;
+pub const TemplateType_TEMPLATE_LWAL0003: TemplateType = 293;
+pub const TemplateType_TEMPLATE_LWAL0004: TemplateType = 294;
+pub const TemplateType_TEMPLATE_LWAL0005: TemplateType = 295;
+pub const TemplateType_TEMPLATE_LWAL0006: TemplateType = 296;
+pub const TemplateType_TEMPLATE_LWAL0007: TemplateType = 297;
+pub const TemplateType_TEMPLATE_LWAL0008: TemplateType = 298;
+pub const TemplateType_TEMPLATE_LWAL0009: TemplateType = 299;
+pub const TemplateType_TEMPLATE_LWAL0010: TemplateType = 300;
+pub const TemplateType_TEMPLATE_LWAL0011: TemplateType = 301;
+pub const TemplateType_TEMPLATE_LWAL0012: TemplateType = 302;
+pub const TemplateType_TEMPLATE_LWAL0013: TemplateType = 303;
+pub const TemplateType_TEMPLATE_LWAL0014: TemplateType = 304;
+pub const TemplateType_TEMPLATE_LWAL0015: TemplateType = 305;
+pub const TemplateType_TEMPLATE_LWAL0016: TemplateType = 306;
+pub const TemplateType_TEMPLATE_LWAL0017: TemplateType = 307;
+pub const TemplateType_TEMPLATE_LWAL0018: TemplateType = 308;
+pub const TemplateType_TEMPLATE_LWAL0019: TemplateType = 309;
+pub const TemplateType_TEMPLATE_LWAL0020: TemplateType = 310;
+pub const TemplateType_TEMPLATE_LWAL0021: TemplateType = 311;
+pub const TemplateType_TEMPLATE_LWAL0022: TemplateType = 312;
+pub const TemplateType_TEMPLATE_LWAL0023: TemplateType = 313;
+pub const TemplateType_TEMPLATE_LWAL0024: TemplateType = 314;
+pub const TemplateType_TEMPLATE_LWAL0025: TemplateType = 315;
+pub const TemplateType_TEMPLATE_LWAL0026: TemplateType = 316;
+pub const TemplateType_TEMPLATE_LWAL0027: TemplateType = 317;
+pub const TemplateType_TEMPLATE_STRP0001: TemplateType = 318;
+pub const TemplateType_TEMPLATE_STRP0002: TemplateType = 319;
+pub const TemplateType_TEMPLATE_STRP0003: TemplateType = 320;
+pub const TemplateType_TEMPLATE_STRP0004: TemplateType = 321;
+pub const TemplateType_TEMPLATE_STRP0005: TemplateType = 322;
+pub const TemplateType_TEMPLATE_STRP0006: TemplateType = 323;
+pub const TemplateType_TEMPLATE_STRP0007: TemplateType = 324;
+pub const TemplateType_TEMPLATE_STRP0008: TemplateType = 325;
+pub const TemplateType_TEMPLATE_STRP0009: TemplateType = 326;
+pub const TemplateType_TEMPLATE_STRP0010: TemplateType = 327;
+pub const TemplateType_TEMPLATE_STRP0011: TemplateType = 328;
+pub const TemplateType_TEMPLATE_WALL0001: TemplateType = 329;
+pub const TemplateType_TEMPLATE_WALL0002: TemplateType = 330;
+pub const TemplateType_TEMPLATE_WALL0003: TemplateType = 331;
+pub const TemplateType_TEMPLATE_WALL0004: TemplateType = 332;
+pub const TemplateType_TEMPLATE_WALL0005: TemplateType = 333;
+pub const TemplateType_TEMPLATE_WALL0006: TemplateType = 334;
+pub const TemplateType_TEMPLATE_WALL0007: TemplateType = 335;
+pub const TemplateType_TEMPLATE_WALL0008: TemplateType = 336;
+pub const TemplateType_TEMPLATE_WALL0009: TemplateType = 337;
+pub const TemplateType_TEMPLATE_WALL0010: TemplateType = 338;
+pub const TemplateType_TEMPLATE_WALL0011: TemplateType = 339;
+pub const TemplateType_TEMPLATE_WALL0012: TemplateType = 340;
+pub const TemplateType_TEMPLATE_WALL0013: TemplateType = 341;
+pub const TemplateType_TEMPLATE_WALL0014: TemplateType = 342;
+pub const TemplateType_TEMPLATE_WALL0015: TemplateType = 343;
+pub const TemplateType_TEMPLATE_WALL0016: TemplateType = 344;
+pub const TemplateType_TEMPLATE_WALL0017: TemplateType = 345;
+pub const TemplateType_TEMPLATE_WALL0018: TemplateType = 346;
+pub const TemplateType_TEMPLATE_WALL0019: TemplateType = 347;
+pub const TemplateType_TEMPLATE_WALL0020: TemplateType = 348;
+pub const TemplateType_TEMPLATE_WALL0021: TemplateType = 349;
+pub const TemplateType_TEMPLATE_WALL0022: TemplateType = 350;
+pub const TemplateType_TEMPLATE_WALL0023: TemplateType = 351;
+pub const TemplateType_TEMPLATE_WALL0024: TemplateType = 352;
+pub const TemplateType_TEMPLATE_WALL0025: TemplateType = 353;
+pub const TemplateType_TEMPLATE_WALL0026: TemplateType = 354;
+pub const TemplateType_TEMPLATE_WALL0027: TemplateType = 355;
+pub const TemplateType_TEMPLATE_WALL0028: TemplateType = 356;
+pub const TemplateType_TEMPLATE_WALL0029: TemplateType = 357;
+pub const TemplateType_TEMPLATE_WALL0030: TemplateType = 358;
+pub const TemplateType_TEMPLATE_WALL0031: TemplateType = 359;
+pub const TemplateType_TEMPLATE_WALL0032: TemplateType = 360;
+pub const TemplateType_TEMPLATE_WALL0033: TemplateType = 361;
+pub const TemplateType_TEMPLATE_WALL0034: TemplateType = 362;
+pub const TemplateType_TEMPLATE_WALL0035: TemplateType = 363;
+pub const TemplateType_TEMPLATE_WALL0036: TemplateType = 364;
+pub const TemplateType_TEMPLATE_WALL0037: TemplateType = 365;
+pub const TemplateType_TEMPLATE_WALL0038: TemplateType = 366;
+pub const TemplateType_TEMPLATE_WALL0039: TemplateType = 367;
+pub const TemplateType_TEMPLATE_WALL0040: TemplateType = 368;
+pub const TemplateType_TEMPLATE_WALL0041: TemplateType = 369;
+pub const TemplateType_TEMPLATE_WALL0042: TemplateType = 370;
+pub const TemplateType_TEMPLATE_WALL0043: TemplateType = 371;
+pub const TemplateType_TEMPLATE_WALL0044: TemplateType = 372;
+pub const TemplateType_TEMPLATE_WALL0045: TemplateType = 373;
+pub const TemplateType_TEMPLATE_WALL0046: TemplateType = 374;
+pub const TemplateType_TEMPLATE_WALL0047: TemplateType = 375;
+pub const TemplateType_TEMPLATE_WALL0048: TemplateType = 376;
+pub const TemplateType_TEMPLATE_WALL0049: TemplateType = 377;
+pub const TemplateType_TEMPLATE_BRIDGE1H: TemplateType = 378;
+pub const TemplateType_TEMPLATE_BRIDGE2H: TemplateType = 379;
+pub const TemplateType_TEMPLATE_BRIDGE_1AX: TemplateType = 380;
+pub const TemplateType_TEMPLATE_BRIDGE_2AX: TemplateType = 381;
+pub const TemplateType_TEMPLATE_BRIDGE1X: TemplateType = 382;
+pub const TemplateType_TEMPLATE_BRIDGE2X: TemplateType = 383;
+pub const TemplateType_TEMPLATE_XTRA0001: TemplateType = 384;
+pub const TemplateType_TEMPLATE_XTRA0002: TemplateType = 385;
+pub const TemplateType_TEMPLATE_XTRA0003: TemplateType = 386;
+pub const TemplateType_TEMPLATE_XTRA0004: TemplateType = 387;
+pub const TemplateType_TEMPLATE_XTRA0005: TemplateType = 388;
+pub const TemplateType_TEMPLATE_XTRA0006: TemplateType = 389;
+pub const TemplateType_TEMPLATE_XTRA0007: TemplateType = 390;
+pub const TemplateType_TEMPLATE_XTRA0008: TemplateType = 391;
+pub const TemplateType_TEMPLATE_XTRA0009: TemplateType = 392;
+pub const TemplateType_TEMPLATE_XTRA0010: TemplateType = 393;
+pub const TemplateType_TEMPLATE_XTRA0011: TemplateType = 394;
+pub const TemplateType_TEMPLATE_XTRA0012: TemplateType = 395;
+pub const TemplateType_TEMPLATE_XTRA0013: TemplateType = 396;
+pub const TemplateType_TEMPLATE_XTRA0014: TemplateType = 397;
+pub const TemplateType_TEMPLATE_XTRA0015: TemplateType = 398;
+pub const TemplateType_TEMPLATE_XTRA0016: TemplateType = 399;
+pub const TemplateType_TEMPLATE_HILL01: TemplateType = 400;
+pub const TemplateType_TEMPLATE_COUNT: TemplateType = 401;
+pub const TemplateType_TEMPLATE_NONE: TemplateType = 65535;
+pub const TemplateType_TEMPLATE_FIRST: TemplateType = 0;
+pub type WarheadType = c_char;
+pub const WarheadType_WARHEAD_NONE: WarheadType = -1;
+pub const WarheadType_WARHEAD_SA: WarheadType = 0;
+pub const WarheadType_WARHEAD_HE: WarheadType = 1;
+pub const WarheadType_WARHEAD_AP: WarheadType = 2;
+pub const WarheadType_WARHEAD_FIRE: WarheadType = 3;
+pub const WarheadType_WARHEAD_HOLLOW_POINT: WarheadType = 4;
+pub const WarheadType_WARHEAD_TESLA: WarheadType = 5;
+pub const WarheadType_WARHEAD_DOG: WarheadType = 6;
+pub const WarheadType_WARHEAD_NUKE: WarheadType = 7;
+pub const WarheadType_WARHEAD_MECHANICAL: WarheadType = 8;
+pub const WarheadType_WARHEAD_COUNT: WarheadType = 9;
+pub const WarheadType_WARHEAD_FIRST: WarheadType = 0;
+pub type WeaponType = c_char;
+pub const WeaponType_WEAPON_NONE: WeaponType = -1;
+pub const WeaponType_WEAPON_COLT45: WeaponType = 0;
+pub const WeaponType_WEAPON_ACK_ACK: WeaponType = 1;
+pub const WeaponType_WEAPON_VULCAN: WeaponType = 2;
+pub const WeaponType_WEAPON_MAVERICK: WeaponType = 3;
+pub const WeaponType_WEAPON_CAMERA: WeaponType = 4;
+pub const WeaponType_WEAPON_FIREBALL: WeaponType = 5;
+pub const WeaponType_WEAPON_RIFLE: WeaponType = 6;
+pub const WeaponType_WEAPON_CHAIN_GUN: WeaponType = 7;
+pub const WeaponType_WEAPON_PISTOL: WeaponType = 8;
+pub const WeaponType_WEAPON_M16: WeaponType = 9;
+pub const WeaponType_WEAPON_DRAGON: WeaponType = 10;
+pub const WeaponType_WEAPON_HELLFIRE: WeaponType = 11;
+pub const WeaponType_WEAPON_GRENADE: WeaponType = 12;
+pub const WeaponType_WEAPON_75MM: WeaponType = 13;
+pub const WeaponType_WEAPON_90MM: WeaponType = 14;
+pub const WeaponType_WEAPON_105MM: WeaponType = 15;
+pub const WeaponType_WEAPON_120MM: WeaponType = 16;
+pub const WeaponType_WEAPON_TURRET_GUN: WeaponType = 17;
+pub const WeaponType_WEAPON_MAMMOTH_TUSK: WeaponType = 18;
+pub const WeaponType_WEAPON_155MM: WeaponType = 19;
+pub const WeaponType_WEAPON_M60MG: WeaponType = 20;
+pub const WeaponType_WEAPON_NAPALM: WeaponType = 21;
+pub const WeaponType_WEAPON_TESLA_ZAP: WeaponType = 22;
+pub const WeaponType_WEAPON_NIKE: WeaponType = 23;
+pub const WeaponType_WEAPON_8INCH: WeaponType = 24;
+pub const WeaponType_WEAPON_STINGER: WeaponType = 25;
+pub const WeaponType_WEAPON_TORPEDO: WeaponType = 26;
+pub const WeaponType_WEAPON_2INCH: WeaponType = 27;
+pub const WeaponType_WEAPON_DEPTH_CHARGE: WeaponType = 28;
+pub const WeaponType_WEAPON_PARA_BOMB: WeaponType = 29;
+pub const WeaponType_WEAPON_DOGJAW: WeaponType = 30;
+pub const WeaponType_WEAPON_HEAL: WeaponType = 31;
+pub const WeaponType_WEAPON_SCUD: WeaponType = 32;
+pub const WeaponType_WEAPON_FLAMER: WeaponType = 33;
+pub const WeaponType_WEAPON_REDEYE: WeaponType = 34;
+pub const WeaponType_WEAPON_MANDIBLE: WeaponType = 35;
+pub const WeaponType_WEAPON_PORTATESLA: WeaponType = 36;
+pub const WeaponType_WEAPON_GOODWRENCH: WeaponType = 37;
+pub const WeaponType_WEAPON_SUBSCUD: WeaponType = 38;
+pub const WeaponType_WEAPON_TTANKZAP: WeaponType = 39;
+pub const WeaponType_WEAPON_APTUSK: WeaponType = 40;
+pub const WeaponType_WEAPON_DEMOCHARGE: WeaponType = 41;
+pub const WeaponType_WEAPON_COUNT: WeaponType = 42;
+pub const WeaponType_WEAPON_FIRST: WeaponType = 0;
+pub type VisualType = u8;
+pub const VisualType_VISUAL_NORMAL: VisualType = 0;
+pub const VisualType_VISUAL_INDISTINCT: VisualType = 1;
+pub const VisualType_VISUAL_DARKEN: VisualType = 2;
+pub const VisualType_VISUAL_SHADOWY: VisualType = 3;
+pub const VisualType_VISUAL_RIPPLE: VisualType = 4;
+pub const VisualType_VISUAL_HIDDEN: VisualType = 5;
+pub type CloakType = u8;
+pub const CloakType_UNCLOAKED: CloakType = 0;
+pub const CloakType_CLOAKING: CloakType = 1;
+pub const CloakType_CLOAKED: CloakType = 2;
+pub const CloakType_UNCLOAKING: CloakType = 3;
+pub type DirType = u8;
+pub const DirType_DIR_MIN: DirType = 0;
+pub const DirType_DIR_N: DirType = 0;
+pub const DirType_DIR_NE: DirType = 32;
+pub const DirType_DIR_E: DirType = 64;
+pub const DirType_DIR_SE: DirType = 96;
+pub const DirType_DIR_S: DirType = 128;
+pub const DirType_DIR_SW: DirType = 160;
+pub const DirType_DIR_SW_X1: DirType = 152;
+pub const DirType_DIR_SW_X2: DirType = 144;
+pub const DirType_DIR_W: DirType = 192;
+pub const DirType_DIR_NW: DirType = 224;
+pub const DirType_DIR_MAX: DirType = 254;
+pub type MPHType = u8;
+pub const MPHType_MPH_IMMOBILE: MPHType = 0;
+pub const MPHType_MPH_VERY_SLOW: MPHType = 5;
+pub const MPHType_MPH_KINDA_SLOW: MPHType = 6;
+pub const MPHType_MPH_SLOW: MPHType = 8;
+pub const MPHType_MPH_SLOW_ISH: MPHType = 10;
+pub const MPHType_MPH_MEDIUM_SLOW: MPHType = 12;
+pub const MPHType_MPH_MEDIUM: MPHType = 18;
+pub const MPHType_MPH_MEDIUM_FAST: MPHType = 30;
+pub const MPHType_MPH_MEDIUM_FASTER: MPHType = 35;
+pub const MPHType_MPH_FAST: MPHType = 40;
+pub const MPHType_MPH_ROCKET: MPHType = 60;
+pub const MPHType_MPH_VERY_FAST: MPHType = 100;
+pub const MPHType_MPH_LIGHT_SPEED: MPHType = 255;
+pub type MZoneType = u8;
+pub const MZoneType_MZONE_NORMAL: MZoneType = 0;
+pub const MZoneType_MZONE_CRUSHER: MZoneType = 1;
+pub const MZoneType_MZONE_DESTROYER: MZoneType = 2;
+pub const MZoneType_MZONE_WATER: MZoneType = 3;
+pub const MZoneType_MZONE_COUNT: MZoneType = 4;
+pub const MZoneType_MZONE_FIRST: MZoneType = 0;
+pub type RemapType = u8;
+pub const RemapType_REMAP_NONE: RemapType = 0;
+pub const RemapType_REMAP_NORMAL: RemapType = 1;
+pub const RemapType_REMAP_ALTERNATE: RemapType = 2;
+pub type ActionType = u8;
+pub const ActionType_ACTION_NONE: ActionType = 0;
+pub const ActionType_ACTION_MOVE: ActionType = 1;
+pub const ActionType_ACTION_NOMOVE: ActionType = 2;
+pub const ActionType_ACTION_ENTER: ActionType = 3;
+pub const ActionType_ACTION_SELF: ActionType = 4;
+pub const ActionType_ACTION_ATTACK: ActionType = 5;
+pub const ActionType_ACTION_HARVEST: ActionType = 6;
+pub const ActionType_ACTION_SELECT: ActionType = 7;
+pub const ActionType_ACTION_TOGGLE_SELECT: ActionType = 8;
+pub const ActionType_ACTION_CAPTURE: ActionType = 9;
+pub const ActionType_ACTION_REPAIR: ActionType = 10;
+pub const ActionType_ACTION_SELL: ActionType = 11;
+pub const ActionType_ACTION_SELL_UNIT: ActionType = 12;
+pub const ActionType_ACTION_NO_SELL: ActionType = 13;
+pub const ActionType_ACTION_NO_REPAIR: ActionType = 14;
+pub const ActionType_ACTION_SABOTAGE: ActionType = 15;
+pub const ActionType_ACTION_PARA_BOMB: ActionType = 16;
+pub const ActionType_ACTION_PARA_INFANTRY: ActionType = 17;
+pub const ActionType_ACTION_PARA_SABOTEUR: ActionType = 18;
+pub const ActionType_ACTION_NUKE_BOMB: ActionType = 19;
+pub const ActionType_ACTION_AIR_STRIKE: ActionType = 20;
+pub const ActionType_ACTION_CHRONOSPHERE: ActionType = 21;
+pub const ActionType_ACTION_CHRONO2: ActionType = 22;
+pub const ActionType_ACTION_IRON_CURTAIN: ActionType = 23;
+pub const ActionType_ACTION_SPY_MISSION: ActionType = 24;
+pub const ActionType_ACTION_GUARD_AREA: ActionType = 25;
+pub const ActionType_ACTION_HEAL: ActionType = 26;
+pub const ActionType_ACTION_DAMAGE: ActionType = 27;
+pub const ActionType_ACTION_GREPAIR: ActionType = 28;
+pub const ActionType_ACTION_NO_DEPLOY: ActionType = 29;
+pub const ActionType_ACTION_NO_ENTER: ActionType = 30;
+pub const ActionType_ACTION_NO_GREPAIR: ActionType = 31;
+pub const ActionType_ACTION_TOGGLE_PRIMARY: ActionType = 32;
+pub const ActionType_ACTION_COUNT: ActionType = 33;
+pub type ThreatType = u16;
+pub const ThreatType_THREAT_NORMAL: ThreatType = 0;
+pub const ThreatType_THREAT_RANGE: ThreatType = 1;
+pub const ThreatType_THREAT_AREA: ThreatType = 2;
+pub const ThreatType_THREAT_AIR: ThreatType = 4;
+pub const ThreatType_THREAT_INFANTRY: ThreatType = 8;
+pub const ThreatType_THREAT_VEHICLES: ThreatType = 16;
+pub const ThreatType_THREAT_BUILDINGS: ThreatType = 32;
+pub const ThreatType_THREAT_TIBERIUM: ThreatType = 64;
+pub const ThreatType_THREAT_BOATS: ThreatType = 128;
+pub const ThreatType_THREAT_CIVILIANS: ThreatType = 256;
+pub const ThreatType_THREAT_CAPTURE: ThreatType = 512;
+pub const ThreatType_THREAT_FAKES: ThreatType = 1024;
+pub const ThreatType_THREAT_POWER: ThreatType = 2048;
+pub const ThreatType_THREAT_FACTORIES: ThreatType = 4096;
+pub const ThreatType_THREAT_BASE_DEFENSE: ThreatType = 8192;
+pub unsafe fn operator_bitor_4(mut a: ThreatType, mut b: ThreatType) -> ThreatType {
+    return (((a as i32) | (b as i32)) as ThreatType);
+}
+pub unsafe fn operator_bitand_5(mut a: ThreatType, mut b: ThreatType) -> ThreatType {
+    return (((a as i32) & (b as i32)) as ThreatType);
+}
+pub unsafe fn operator_bitand_6(mut a: ThreatType, mut b: i32) -> ThreatType {
+    return (((a as i32) & (b)) as ThreatType);
+}
+pub unsafe fn operator_bitor_7(mut a: ThreatType, mut b: i32) -> ThreatType {
+    return (((a as i32) | (b)) as ThreatType);
+}
+pub type ResultType = u8;
+pub const ResultType_RESULT_NONE: ResultType = 0;
+pub const ResultType_RESULT_LIGHT: ResultType = 1;
+pub const ResultType_RESULT_HALF: ResultType = 2;
+pub const ResultType_RESULT_MAJOR: ResultType = 3;
+pub const ResultType_RESULT_DESTROYED: ResultType = 4;
+pub type PCPType = u8;
+pub const PCPType_PCP_ROTATION: PCPType = 0;
+pub const PCPType_PCP_DURING: PCPType = 1;
+pub const PCPType_PCP_END: PCPType = 2;
+pub type WindowNumberType = u8;
+pub const WindowNumberType_WINDOW_MAIN: WindowNumberType = 0;
+pub const WindowNumberType_WINDOW_ERROR: WindowNumberType = 1;
+pub const WindowNumberType_WINDOW_TACTICAL: WindowNumberType = 2;
+pub const WindowNumberType_WINDOW_MENU: WindowNumberType = 3;
+pub const WindowNumberType_WINDOW_SIDEBAR: WindowNumberType = 4;
+pub const WindowNumberType_WINDOW_EDITOR: WindowNumberType = 5;
+pub const WindowNumberType_WINDOW_PARTIAL: WindowNumberType = 6;
+pub const WindowNumberType_WINDOW_CUSTOM: WindowNumberType = 7;
+pub const WindowNumberType_WINDOW_VIRTUAL: WindowNumberType = 8;
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct FireDataType {
+    pub Center: u32,
+    pub Distance: i32,
+}
+pub type TEventType = u8;
+pub const TEventType_TEVENT_NONE: TEventType = 0;
+pub const TEventType_TEVENT_PLAYER_ENTERED: TEventType = 1;
+pub const TEventType_TEVENT_SPIED: TEventType = 2;
+pub const TEventType_TEVENT_THIEVED: TEventType = 3;
+pub const TEventType_TEVENT_DISCOVERED: TEventType = 4;
+pub const TEventType_TEVENT_HOUSE_DISCOVERED: TEventType = 5;
+pub const TEventType_TEVENT_ATTACKED: TEventType = 6;
+pub const TEventType_TEVENT_DESTROYED: TEventType = 7;
+pub const TEventType_TEVENT_ANY: TEventType = 8;
+pub const TEventType_TEVENT_UNITS_DESTROYED: TEventType = 9;
+pub const TEventType_TEVENT_BUILDINGS_DESTROYED: TEventType = 10;
+pub const TEventType_TEVENT_ALL_DESTROYED: TEventType = 11;
+pub const TEventType_TEVENT_CREDITS: TEventType = 12;
+pub const TEventType_TEVENT_TIME: TEventType = 13;
+pub const TEventType_TEVENT_MISSION_TIMER_EXPIRED: TEventType = 14;
+pub const TEventType_TEVENT_NBUILDINGS_DESTROYED: TEventType = 15;
+pub const TEventType_TEVENT_NUNITS_DESTROYED: TEventType = 16;
+pub const TEventType_TEVENT_NOFACTORIES: TEventType = 17;
+pub const TEventType_TEVENT_EVAC_CIVILIAN: TEventType = 18;
+pub const TEventType_TEVENT_BUILD: TEventType = 19;
+pub const TEventType_TEVENT_BUILD_UNIT: TEventType = 20;
+pub const TEventType_TEVENT_BUILD_INFANTRY: TEventType = 21;
+pub const TEventType_TEVENT_BUILD_AIRCRAFT: TEventType = 22;
+pub const TEventType_TEVENT_LEAVES_MAP: TEventType = 23;
+pub const TEventType_TEVENT_ENTERS_ZONE: TEventType = 24;
+pub const TEventType_TEVENT_CROSS_HORIZONTAL: TEventType = 25;
+pub const TEventType_TEVENT_CROSS_VERTICAL: TEventType = 26;
+pub const TEventType_TEVENT_GLOBAL_SET: TEventType = 27;
+pub const TEventType_TEVENT_GLOBAL_CLEAR: TEventType = 28;
+pub const TEventType_TEVENT_FAKES_DESTROYED: TEventType = 29;
+pub const TEventType_TEVENT_LOW_POWER: TEventType = 30;
+pub const TEventType_TEVENT_ALL_BRIDGES_DESTROYED: TEventType = 31;
+pub const TEventType_TEVENT_BUILDING_EXISTS: TEventType = 32;
+pub const TEventType_TEVENT_COUNT: TEventType = 33;
+pub const TEventType_TEVENT_FIRST: TEventType = 0;
+pub type RadioMessageType = u8;
+pub const RadioMessageType_RADIO_STATIC: RadioMessageType = 0;
+pub const RadioMessageType_RADIO_ROGER: RadioMessageType = 1;
+pub const RadioMessageType_RADIO_HELLO: RadioMessageType = 2;
+pub const RadioMessageType_RADIO_OVER_OUT: RadioMessageType = 3;
+pub const RadioMessageType_RADIO_PICK_UP: RadioMessageType = 4;
+pub const RadioMessageType_RADIO_ATTACH: RadioMessageType = 5;
+pub const RadioMessageType_RADIO_DELIVERY: RadioMessageType = 6;
+pub const RadioMessageType_RADIO_HOLD_STILL: RadioMessageType = 7;
+pub const RadioMessageType_RADIO_UNLOADED: RadioMessageType = 8;
+pub const RadioMessageType_RADIO_UNLOAD: RadioMessageType = 9;
+pub const RadioMessageType_RADIO_NEGATIVE: RadioMessageType = 10;
+pub const RadioMessageType_RADIO_BUILDING: RadioMessageType = 11;
+pub const RadioMessageType_RADIO_COMPLETE: RadioMessageType = 12;
+pub const RadioMessageType_RADIO_REDRAW: RadioMessageType = 13;
+pub const RadioMessageType_RADIO_DOCKING: RadioMessageType = 14;
+pub const RadioMessageType_RADIO_CAN_LOAD: RadioMessageType = 15;
+pub const RadioMessageType_RADIO_ARE_REFINERY: RadioMessageType = 16;
+pub const RadioMessageType_RADIO_TRYING_TO_LOAD: RadioMessageType = 17;
+pub const RadioMessageType_RADIO_MOVE_HERE: RadioMessageType = 18;
+pub const RadioMessageType_RADIO_NEED_TO_MOVE: RadioMessageType = 19;
+pub const RadioMessageType_RADIO_YEA_NOW_WHAT: RadioMessageType = 20;
+pub const RadioMessageType_RADIO_IM_IN: RadioMessageType = 21;
+pub const RadioMessageType_RADIO_BACKUP_NOW: RadioMessageType = 22;
+pub const RadioMessageType_RADIO_RUN_AWAY: RadioMessageType = 23;
+pub const RadioMessageType_RADIO_TETHER: RadioMessageType = 24;
+pub const RadioMessageType_RADIO_UNTETHER: RadioMessageType = 25;
+pub const RadioMessageType_RADIO_REPAIR: RadioMessageType = 26;
+pub const RadioMessageType_RADIO_PREPARED: RadioMessageType = 27;
+pub const RadioMessageType_RADIO_ATTACK_THIS: RadioMessageType = 28;
+pub const RadioMessageType_RADIO_RELOAD: RadioMessageType = 29;
+pub const RadioMessageType_RADIO_CANT: RadioMessageType = 30;
+pub const RadioMessageType_RADIO_ALL_DONE: RadioMessageType = 31;
+pub const RadioMessageType_RADIO_NEED_REPAIR: RadioMessageType = 32;
+pub const RadioMessageType_RADIO_ON_DEPOT: RadioMessageType = 33;
+pub const RadioMessageType_RADIO_COUNT: RadioMessageType = 34;
+pub type DoType = c_char;
+pub const DoType_DO_NOTHING: DoType = -1;
+pub const DoType_DO_STAND_READY: DoType = 0;
+pub const DoType_DO_STAND_GUARD: DoType = 1;
+pub const DoType_DO_PRONE: DoType = 2;
+pub const DoType_DO_WALK: DoType = 3;
+pub const DoType_DO_FIRE_WEAPON: DoType = 4;
+pub const DoType_DO_LIE_DOWN: DoType = 5;
+pub const DoType_DO_CRAWL: DoType = 6;
+pub const DoType_DO_GET_UP: DoType = 7;
+pub const DoType_DO_FIRE_PRONE: DoType = 8;
+pub const DoType_DO_IDLE1: DoType = 9;
+pub const DoType_DO_IDLE2: DoType = 10;
+pub const DoType_DO_GUN_DEATH: DoType = 11;
+pub const DoType_DO_EXPLOSION_DEATH: DoType = 12;
+pub const DoType_DO_EXPLOSION2_DEATH: DoType = 13;
+pub const DoType_DO_GRENADE_DEATH: DoType = 14;
+pub const DoType_DO_FIRE_DEATH: DoType = 15;
+pub const DoType_DO_GESTURE1: DoType = 16;
+pub const DoType_DO_SALUTE1: DoType = 17;
+pub const DoType_DO_GESTURE2: DoType = 18;
+pub const DoType_DO_SALUTE2: DoType = 19;
+pub const DoType_DO_DOG_MAUL: DoType = 20;
+pub const DoType_DO_COUNT: DoType = 21;
+pub const DoType_DO_FIRST: DoType = 0;
+pub type FearType = u8;
+pub const FearType_FEAR_NONE: FearType = 0;
+pub const FearType_FEAR_ANXIOUS: FearType = 10;
+pub const FearType_FEAR_SCARED: FearType = 100;
+pub const FearType_FEAR_PANIC: FearType = 200;
+pub const FearType_FEAR_MAXIMUM: FearType = 255;
+pub unsafe fn operator_post_dec_8(mut value: *mut FearType, mut _a1: i32) -> *mut FearType {
+    (*value) = ((((*value) as i32) - (1)) as FearType);
+    return &mut (*value);
+}
+pub type BStateType = c_char;
+pub const BStateType_BSTATE_NONE: BStateType = -1;
+pub const BStateType_BSTATE_CONSTRUCTION: BStateType = 0;
+pub const BStateType_BSTATE_IDLE: BStateType = 1;
+pub const BStateType_BSTATE_ACTIVE: BStateType = 2;
+pub const BStateType_BSTATE_FULL: BStateType = 3;
+pub const BStateType_BSTATE_AUX1: BStateType = 4;
+pub const BStateType_BSTATE_AUX2: BStateType = 5;
+pub const BStateType_BSTATE_COUNT: BStateType = 6;
+pub type GameEnum = u8;
+pub const GameEnum_GAME_NORMAL: GameEnum = 0;
+pub const GameEnum_GAME_MODEM: GameEnum = 1;
+pub const GameEnum_GAME_NULL_MODEM: GameEnum = 2;
+pub const GameEnum_GAME_IPX: GameEnum = 3;
+pub const GameEnum_GAME_INTERNET: GameEnum = 4;
+pub const GameEnum_GAME_GLYPHX_MULTIPLAYER: GameEnum = 5;
+pub type VocType = i16;
+pub const VocType_VOC_NONE: VocType = -1;
+pub const VocType_VOC_GIRL_OKAY: VocType = 0;
+pub const VocType_VOC_GIRL_YEAH: VocType = 1;
+pub const VocType_VOC_GUY_OKAY: VocType = 2;
+pub const VocType_VOC_GUY_YEAH: VocType = 3;
+pub const VocType_VOC_MINELAY1: VocType = 4;
+pub const VocType_VOC_ACKNOWL: VocType = 5;
+pub const VocType_VOC_AFFIRM: VocType = 6;
+pub const VocType_VOC_AWAIT: VocType = 7;
+pub const VocType_VOC_ENG_AFFIRM: VocType = 8;
+pub const VocType_VOC_ENG_ENG: VocType = 9;
+pub const VocType_VOC_NO_PROB: VocType = 10;
+pub const VocType_VOC_READY: VocType = 11;
+pub const VocType_VOC_REPORT: VocType = 12;
+pub const VocType_VOC_RIGHT_AWAY: VocType = 13;
+pub const VocType_VOC_ROGER: VocType = 14;
+pub const VocType_VOC_UGOTIT: VocType = 15;
+pub const VocType_VOC_VEHIC: VocType = 16;
+pub const VocType_VOC_YESSIR: VocType = 17;
+pub const VocType_VOC_SCREAM1: VocType = 18;
+pub const VocType_VOC_SCREAM3: VocType = 19;
+pub const VocType_VOC_SCREAM4: VocType = 20;
+pub const VocType_VOC_SCREAM5: VocType = 21;
+pub const VocType_VOC_SCREAM6: VocType = 22;
+pub const VocType_VOC_SCREAM7: VocType = 23;
+pub const VocType_VOC_SCREAM10: VocType = 24;
+pub const VocType_VOC_SCREAM11: VocType = 25;
+pub const VocType_VOC_YELL1: VocType = 26;
+pub const VocType_VOC_CHRONO: VocType = 27;
+pub const VocType_VOC_CANNON1: VocType = 28;
+pub const VocType_VOC_CANNON2: VocType = 29;
+pub const VocType_VOC_IRON1: VocType = 30;
+pub const VocType_VOC_ENG_MOVEOUT: VocType = 31;
+pub const VocType_VOC_SONAR: VocType = 32;
+pub const VocType_VOC_SANDBAG: VocType = 33;
+pub const VocType_VOC_MINEBLOW: VocType = 34;
+pub const VocType_VOC_CHUTE1: VocType = 35;
+pub const VocType_VOC_DOG_BARK: VocType = 36;
+pub const VocType_VOC_DOG_WHINE: VocType = 37;
+pub const VocType_VOC_DOG_GROWL2: VocType = 38;
+pub const VocType_VOC_FIRE_LAUNCH: VocType = 39;
+pub const VocType_VOC_FIRE_EXPLODE: VocType = 40;
+pub const VocType_VOC_GRENADE_TOSS: VocType = 41;
+pub const VocType_VOC_GUN_5: VocType = 42;
+pub const VocType_VOC_GUN_7: VocType = 43;
+pub const VocType_VOC_ENG_YES: VocType = 44;
+pub const VocType_VOC_GUN_RIFLE: VocType = 45;
+pub const VocType_VOC_HEAL: VocType = 46;
+pub const VocType_VOC_DOOR: VocType = 47;
+pub const VocType_VOC_INVULNERABLE: VocType = 48;
+pub const VocType_VOC_KABOOM1: VocType = 49;
+pub const VocType_VOC_KABOOM12: VocType = 50;
+pub const VocType_VOC_KABOOM15: VocType = 51;
+pub const VocType_VOC_SPLASH: VocType = 52;
+pub const VocType_VOC_KABOOM22: VocType = 53;
+pub const VocType_VOC_AACANON3: VocType = 54;
+pub const VocType_VOC_TANYA_DIE: VocType = 55;
+pub const VocType_VOC_GUN_5F: VocType = 56;
+pub const VocType_VOC_MISSILE_1: VocType = 57;
+pub const VocType_VOC_MISSILE_2: VocType = 58;
+pub const VocType_VOC_MISSILE_3: VocType = 59;
+pub const VocType_VOC_x6: VocType = 60;
+pub const VocType_VOC_GUN_5R: VocType = 61;
+pub const VocType_VOC_BEEP: VocType = 62;
+pub const VocType_VOC_CLICK: VocType = 63;
+pub const VocType_VOC_SILENCER: VocType = 64;
+pub const VocType_VOC_CANNON6: VocType = 65;
+pub const VocType_VOC_CANNON7: VocType = 66;
+pub const VocType_VOC_TORPEDO: VocType = 67;
+pub const VocType_VOC_CANNON8: VocType = 68;
+pub const VocType_VOC_TESLA_POWER_UP: VocType = 69;
+pub const VocType_VOC_TESLA_ZAP: VocType = 70;
+pub const VocType_VOC_SQUISH: VocType = 71;
+pub const VocType_VOC_SCOLD: VocType = 72;
+pub const VocType_VOC_RADAR_ON: VocType = 73;
+pub const VocType_VOC_RADAR_OFF: VocType = 74;
+pub const VocType_VOC_PLACE_BUILDING_DOWN: VocType = 75;
+pub const VocType_VOC_KABOOM30: VocType = 76;
+pub const VocType_VOC_KABOOM25: VocType = 77;
+pub const VocType_VOC_x7: VocType = 78;
+pub const VocType_VOC_DOG_HURT: VocType = 79;
+pub const VocType_VOC_DOG_YES: VocType = 80;
+pub const VocType_VOC_CRUMBLE: VocType = 81;
+pub const VocType_VOC_MONEY_UP: VocType = 82;
+pub const VocType_VOC_MONEY_DOWN: VocType = 83;
+pub const VocType_VOC_CONSTRUCTION: VocType = 84;
+pub const VocType_VOC_GAME_CLOSED: VocType = 85;
+pub const VocType_VOC_INCOMING_MESSAGE: VocType = 86;
+pub const VocType_VOC_SYS_ERROR: VocType = 87;
+pub const VocType_VOC_OPTIONS_CHANGED: VocType = 88;
+pub const VocType_VOC_GAME_FORMING: VocType = 89;
+pub const VocType_VOC_PLAYER_LEFT: VocType = 90;
+pub const VocType_VOC_PLAYER_JOINED: VocType = 91;
+pub const VocType_VOC_DEPTH_CHARGE: VocType = 92;
+pub const VocType_VOC_CASHTURN: VocType = 93;
+pub const VocType_VOC_TANYA_CHEW: VocType = 94;
+pub const VocType_VOC_TANYA_ROCK: VocType = 95;
+pub const VocType_VOC_TANYA_LAUGH: VocType = 96;
+pub const VocType_VOC_TANYA_SHAKE: VocType = 97;
+pub const VocType_VOC_TANYA_CHING: VocType = 98;
+pub const VocType_VOC_TANYA_GOT: VocType = 99;
+pub const VocType_VOC_TANYA_KISS: VocType = 100;
+pub const VocType_VOC_TANYA_THERE: VocType = 101;
+pub const VocType_VOC_TANYA_GIVE: VocType = 102;
+pub const VocType_VOC_TANYA_YEA: VocType = 103;
+pub const VocType_VOC_TANYA_YES: VocType = 104;
+pub const VocType_VOC_TANYA_WHATS: VocType = 105;
+pub const VocType_VOC_WALLKILL2: VocType = 106;
+pub const VocType_VOC_x8: VocType = 107;
+pub const VocType_VOC_TRIPLE_SHOT: VocType = 108;
+pub const VocType_VOC_SUBSHOW: VocType = 109;
+pub const VocType_VOC_E_AH: VocType = 110;
+pub const VocType_VOC_E_OK: VocType = 111;
+pub const VocType_VOC_E_YES: VocType = 112;
+pub const VocType_VOC_TRIP_MINE: VocType = 113;
+pub const VocType_VOC_SPY_COMMANDER: VocType = 114;
+pub const VocType_VOC_SPY_YESSIR: VocType = 115;
+pub const VocType_VOC_SPY_INDEED: VocType = 116;
+pub const VocType_VOC_SPY_ONWAY: VocType = 117;
+pub const VocType_VOC_SPY_KING: VocType = 118;
+pub const VocType_VOC_MED_REPORTING: VocType = 119;
+pub const VocType_VOC_MED_YESSIR: VocType = 120;
+pub const VocType_VOC_MED_AFFIRM: VocType = 121;
+pub const VocType_VOC_MED_MOVEOUT: VocType = 122;
+pub const VocType_VOC_BEEP_SELECT: VocType = 123;
+pub const VocType_VOC_THIEF_YEA: VocType = 124;
+pub const VocType_VOC_ANTDIE: VocType = 125;
+pub const VocType_VOC_ANTBITE: VocType = 126;
+pub const VocType_VOC_THIEF_MOVEOUT: VocType = 127;
+pub const VocType_VOC_THIEF_OKAY: VocType = 128;
+pub const VocType_VOC_x11: VocType = 129;
+pub const VocType_VOC_THIEF_WHAT: VocType = 130;
+pub const VocType_VOC_THIEF_AFFIRM: VocType = 131;
+pub const VocType_VOC_STAVCMDR: VocType = 132;
+pub const VocType_VOC_STAVCRSE: VocType = 133;
+pub const VocType_VOC_STAVYES: VocType = 134;
+pub const VocType_VOC_STAVMOV: VocType = 135;
+pub const VocType_VOC_BUZZY1: VocType = 136;
+pub const VocType_VOC_RAMBO1: VocType = 137;
+pub const VocType_VOC_RAMBO2: VocType = 138;
+pub const VocType_VOC_RAMBO3: VocType = 139;
+pub const VocType_VOC_MECHYES1: VocType = 140;
+pub const VocType_VOC_MECHHOWDY1: VocType = 141;
+pub const VocType_VOC_MECHRISE1: VocType = 142;
+pub const VocType_VOC_MECHHUH1: VocType = 143;
+pub const VocType_VOC_MECHHEAR1: VocType = 144;
+pub const VocType_VOC_MECHLAFF1: VocType = 145;
+pub const VocType_VOC_MECHBOSS1: VocType = 146;
+pub const VocType_VOC_MECHYEEHAW1: VocType = 147;
+pub const VocType_VOC_MECHHOTDIG1: VocType = 148;
+pub const VocType_VOC_MECHWRENCH1: VocType = 149;
+pub const VocType_VOC_STBURN1: VocType = 150;
+pub const VocType_VOC_STCHRGE1: VocType = 151;
+pub const VocType_VOC_STCRISP1: VocType = 152;
+pub const VocType_VOC_STDANCE1: VocType = 153;
+pub const VocType_VOC_STJUICE1: VocType = 154;
+pub const VocType_VOC_STJUMP1: VocType = 155;
+pub const VocType_VOC_STLIGHT1: VocType = 156;
+pub const VocType_VOC_STPOWER1: VocType = 157;
+pub const VocType_VOC_STSHOCK1: VocType = 158;
+pub const VocType_VOC_STYES1: VocType = 159;
+pub const VocType_VOC_CHRONOTANK1: VocType = 160;
+pub const VocType_VOC_MECH_FIXIT1: VocType = 161;
+pub const VocType_VOC_MAD_CHARGE: VocType = 162;
+pub const VocType_VOC_MAD_EXPLODE: VocType = 163;
+pub const VocType_VOC_SHOCK_TROOP1: VocType = 164;
+pub const VocType_VOC_BEACON: VocType = 165;
+pub const VocType_VOC_COUNT: VocType = 166;
+pub const VocType_VOC_FIRST: VocType = 0;
+pub type TextPrintType = u16;
+pub const TextPrintType_TPF_LASTPOINT: TextPrintType = 0;
+pub const TextPrintType_TPF_6POINT: TextPrintType = 1;
+pub const TextPrintType_TPF_8POINT: TextPrintType = 2;
+pub const TextPrintType_TPF_3POINT: TextPrintType = 3;
+pub const TextPrintType_TPF_LED: TextPrintType = 4;
+pub const TextPrintType_TPF_VCR: TextPrintType = 5;
+pub const TextPrintType_TPF_6PT_GRAD: TextPrintType = 6;
+pub const TextPrintType_TPF_MAP: TextPrintType = 7;
+pub const TextPrintType_TPF_GREEN12: TextPrintType = 8;
+pub const TextPrintType_TPF_GREEN12_GRAD: TextPrintType = 9;
+pub const TextPrintType_TPF_METAL12: TextPrintType = 8;
+pub const TextPrintType_TPF_EFNT: TextPrintType = 9;
+pub const TextPrintType_TPF_TYPE: TextPrintType = 10;
+pub const TextPrintType_TPF_SCORE: TextPrintType = 11;
+pub const TextPrintType_TPF_LASTSHADOW: TextPrintType = 0;
+pub const TextPrintType_TPF_NOSHADOW: TextPrintType = 16;
+pub const TextPrintType_TPF_DROPSHADOW: TextPrintType = 32;
+pub const TextPrintType_TPF_FULLSHADOW: TextPrintType = 64;
+pub const TextPrintType_TPF_LIGHTSHADOW: TextPrintType = 128;
+pub const TextPrintType_TPF_CENTER: TextPrintType = 256;
+pub const TextPrintType_TPF_RIGHT: TextPrintType = 512;
+pub const TextPrintType_TPF_MEDIUM_COLOR: TextPrintType = 4096;
+pub const TextPrintType_TPF_BRIGHT_COLOR: TextPrintType = 8192;
+pub const TextPrintType_TPF_USE_GRAD_PAL: TextPrintType = 16384;
+pub unsafe fn operator_bitor_9(mut a: TextPrintType, mut b: TextPrintType) -> TextPrintType {
+    return ((((a as u16) as i32) | ((b as u16) as i32)) as TextPrintType);
+}
+pub unsafe fn operator_bitand_10(mut a: TextPrintType, mut b: TextPrintType) -> TextPrintType {
+    return ((((a as u16) as i32) & ((b as u16) as i32)) as TextPrintType);
+}
+pub type StrategyType = u8;
+pub const StrategyType_STRATEGY_BUILD_POWER: StrategyType = 0;
+pub const StrategyType_STRATEGY_BUILD_DEFENSE: StrategyType = 1;
+pub const StrategyType_STRATEGY_BUILD_INCOME: StrategyType = 2;
+pub const StrategyType_STRATEGY_FIRE_SALE: StrategyType = 3;
+pub const StrategyType_STRATEGY_BUILD_ENGINEER: StrategyType = 4;
+pub const StrategyType_STRATEGY_BUILD_OFFENSE: StrategyType = 5;
+pub const StrategyType_STRATEGY_RAISE_MONEY: StrategyType = 6;
+pub const StrategyType_STRATEGY_RAISE_POWER: StrategyType = 7;
+pub const StrategyType_STRATEGY_LOWER_POWER: StrategyType = 8;
+pub const StrategyType_STRATEGY_ATTACK: StrategyType = 9;
+pub const StrategyType_STRATEGY_COUNT: StrategyType = 10;
+pub const StrategyType_STRATEGY_FIRST: StrategyType = 0;
+pub type EventType = c_char;
+pub const EventType_EVENT_NONE: EventType = -1;
+pub const EventType_EVENT_PLAYER_ENTERED: EventType = 0;
+pub const EventType_EVENT_CELLFIRST: EventType = 0;
+pub const EventType_EVENT_DISCOVERED: EventType = 1;
+pub const EventType_EVENT_OBJECTFIRST: EventType = 1;
+pub const EventType_EVENT_ATTACKED: EventType = 2;
+pub const EventType_EVENT_DESTROYED: EventType = 3;
+pub const EventType_EVENT_ANY: EventType = 4;
+pub const EventType_EVENT_HOUSE_DISCOVERED: EventType = 5;
+pub const EventType_EVENT_HOUSEFIRST: EventType = 5;
+pub const EventType_EVENT_UNITS_DESTROYED: EventType = 6;
+pub const EventType_EVENT_BUILDINGS_DESTROYED: EventType = 7;
+pub const EventType_EVENT_ALL_DESTROYED: EventType = 8;
+pub const EventType_EVENT_CREDITS: EventType = 9;
+pub const EventType_EVENT_TIME: EventType = 10;
+pub const EventType_EVENT_NBUILDINGS_DESTROYED: EventType = 11;
+pub const EventType_EVENT_NUNITS_DESTROYED: EventType = 12;
+pub const EventType_EVENT_NOFACTORIES: EventType = 13;
+pub const EventType_EVENT_EVAC_CIVILIAN: EventType = 14;
+pub const EventType_EVENT_BUILD: EventType = 15;
+pub const EventType_EVENT_COUNT: EventType = 16;
+pub const EventType_EVENT_FIRST: EventType = 0;
+pub unsafe fn operator_post_inc_11(mut value: *mut HousesType, mut _a1: i32) -> *mut HousesType {
+    (*value) = ((((*value) as i32) + (1)) as HousesType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_12(mut value: *mut StructType, mut _a1: i32) -> *mut StructType {
+    (*value) = ((((*value) as i32) + (1)) as StructType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_13(mut value: *mut UnitType, mut _a1: i32) -> *mut UnitType {
+    (*value) = ((((*value) as i32) + (1)) as UnitType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_14(mut value: *mut InfantryType, mut _a1: i32) -> *mut InfantryType {
+    (*value) = ((((*value) as i32) + (1)) as InfantryType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_15(mut value: *mut AircraftType, mut _a1: i32) -> *mut AircraftType {
+    (*value) = ((((*value) as i32) + (1)) as AircraftType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_16(mut value: *mut ZoneType, mut _a1: i32) -> *mut ZoneType {
+    (*value) = ((((*value) as i32) + (1)) as ZoneType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_17(mut value: *mut UrgencyType, mut _a1: i32) -> *mut UrgencyType {
+    (*value) = ((((*value) as i32) + (1)) as UrgencyType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_18(mut value: *mut FacingType, mut _a1: i32) -> *mut FacingType {
+    (*value) = ((((*value) as i32) + (1)) as FacingType);
+    return &mut (*value);
+}
+pub unsafe fn operator_add_19(mut a: FacingType, mut b: FacingType) -> FacingType {
+    return (((a as i32) + (b as i32)) as FacingType);
+}
+pub unsafe fn operator_add_20(mut a: FacingType, mut b: i32) -> FacingType {
+    return (((a as i32) + (b)) as FacingType);
+}
+pub unsafe fn operator_post_dec_21(mut value: *mut FacingType, mut _a1: i32) -> *mut FacingType {
+    (*value) = ((((*value) as i32) - (1)) as FacingType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_dec_22(mut value: *mut UrgencyType, mut _a1: i32) -> *mut UrgencyType {
+    (*value) = ((((*value) as i32) - (1)) as UrgencyType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_23(mut value: *mut StrategyType, mut _a1: i32) -> *mut StrategyType {
+    (*value) = ((((*value) as i32) + (1)) as StrategyType);
+    return &mut (*value);
+}
+pub unsafe fn operator_post_inc_24(mut value: *mut DiffType, mut _a1: i32) -> *mut DiffType {
+    (*value) = ((((*value) as i32) + (1)) as DiffType);
+    return &mut (*value);
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct NoInitClass {}
+impl NoInitClass {
+    pub unsafe fn operator_call(this: *const Self) {}
+}
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct PRECISION_25_SyncCell<T>(T);
+impl<T> std::ops::Deref for PRECISION_25_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for PRECISION_25_SyncCell<T> {}
+unsafe impl<T> Send for PRECISION_25_SyncCell<T> {}
+
+unsafe fn __static_init_PRECISION_25() -> PRECISION_25_SyncCell<u32> {
+    PRECISION_25_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    })
+}
+
+/// The static, initialised exactly once.
+pub static PRECISION_25: std::sync::OnceLock<PRECISION_25_SyncCell<u32>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn PRECISION_25_get() -> &'static u32 {
+    &PRECISION_25.get_or_init(|| unsafe { __static_init_PRECISION_25() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn PRECISION_25_get_mut() -> &'static mut u32 {
+    let cell = PRECISION_25.get_or_init(|| unsafe { __static_init_PRECISION_25() });
+    &mut (*(cell as *const PRECISION_25_SyncCell<u32> as *mut PRECISION_25_SyncCell<u32>)).0
+}
+pub unsafe fn operator_mul_26(mut lvalue: i32, rvalue: *const fixed) -> i32 {
+    return {
+        let mut __tmp_1: fixed = std::mem::zeroed();
+        let mut __tmp_0: fixed = std::mem::zeroed();
+        ((unsafe {
+            fixed::to_u32(
+                &(*{
+                    (unsafe {
+                        fixed::operator_mul_15(
+                            &(*{
+                                fixed::construct_1(&raw mut __tmp_1, lvalue);
+                                &mut __tmp_1
+                            }),
+                            &raw mut __tmp_0,
+                            rvalue,
+                        )
+                    });
+                    &mut __tmp_0
+                }),
+            )
+        }) as i32)
+    };
+}
+pub unsafe fn operator_div_27(mut lvalue: i32, rvalue: *const fixed) -> i32 {
+    return {
+        let mut __tmp_3: fixed = std::mem::zeroed();
+        let mut __tmp_2: fixed = std::mem::zeroed();
+        ((unsafe {
+            fixed::to_u32(
+                &(*{
+                    (unsafe {
+                        fixed::operator_div_17(
+                            &(*{
+                                fixed::construct_1(&raw mut __tmp_3, lvalue);
+                                &mut __tmp_3
+                            }),
+                            &raw mut __tmp_2,
+                            rvalue,
+                        )
+                    });
+                    &mut __tmp_2
+                }),
+            )
+        }) as i32)
+    };
+}
+pub unsafe fn operator_add_28(mut lvalue: i32, rvalue: *const fixed) -> i32 {
+    return {
+        let mut __tmp_5: fixed = std::mem::zeroed();
+        let mut __tmp_4: fixed = std::mem::zeroed();
+        ((unsafe {
+            fixed::to_u32(
+                &(*{
+                    (unsafe {
+                        fixed::operator_add_19(
+                            &(*{
+                                fixed::construct_1(&raw mut __tmp_5, lvalue);
+                                &mut __tmp_5
+                            }),
+                            &raw mut __tmp_4,
+                            rvalue,
+                        )
+                    });
+                    &mut __tmp_4
+                }),
+            )
+        }) as i32)
+    };
+}
+pub unsafe fn operator_sub_29(mut lvalue: i32, rvalue: *const fixed) -> i32 {
+    return {
+        let mut __tmp_7: fixed = std::mem::zeroed();
+        let mut __tmp_6: fixed = std::mem::zeroed();
+        ((unsafe {
+            fixed::to_u32(
+                &(*{
+                    (unsafe {
+                        fixed::operator_sub_21(
+                            &(*{
+                                fixed::construct_1(&raw mut __tmp_7, lvalue);
+                                &mut __tmp_7
+                            }),
+                            &raw mut __tmp_6,
+                            rvalue,
+                        )
+                    });
+                    &mut __tmp_6
+                }),
+            )
+        }) as i32)
+    };
+}
+pub unsafe fn operator_lt_30(mut lvalue: u32, rvalue: *const fixed) -> bool {
+    return {
+        let mut __tmp_8: fixed = std::mem::zeroed();
+        (unsafe {
+            ((*{
+                    fixed::construct_2(&raw mut __tmp_8, lvalue);
+                    &mut __tmp_8
+                })) < ((*(rvalue)))
+        })
+    };
+}
+pub unsafe fn operator_gt_31(mut lvalue: u32, rvalue: *const fixed) -> bool {
+    return {
+        let mut __tmp_9: fixed = std::mem::zeroed();
+        (unsafe {
+            ((*{
+                    fixed::construct_2(&raw mut __tmp_9, lvalue);
+                    &mut __tmp_9
+                })) > ((*(rvalue)))
+        })
+    };
+}
+pub unsafe fn operator_le_32(mut lvalue: u32, rvalue: *const fixed) -> bool {
+    return {
+        let mut __tmp_10: fixed = std::mem::zeroed();
+        (unsafe {
+            ((*{
+                    fixed::construct_2(&raw mut __tmp_10, lvalue);
+                    &mut __tmp_10
+                })) <= ((*(rvalue)))
+        })
+    };
+}
+pub unsafe fn operator_ge_33(mut lvalue: u32, rvalue: *const fixed) -> bool {
+    return {
+        let mut __tmp_11: fixed = std::mem::zeroed();
+        (unsafe {
+            ((*{
+                    fixed::construct_2(&raw mut __tmp_11, lvalue);
+                    &mut __tmp_11
+                })) >= ((*(rvalue)))
+        })
+    };
+}
+pub unsafe fn operator_eq_34(mut lvalue: u32, rvalue: *const fixed) -> bool {
+    return {
+        let mut __tmp_12: fixed = std::mem::zeroed();
+        (unsafe {
+            ((*{
+                    fixed::construct_2(&raw mut __tmp_12, lvalue);
+                    &mut __tmp_12
+                })) == ((*(rvalue)))
+        })
+    };
+}
+pub unsafe fn operator_ne_35(mut lvalue: u32, rvalue: *const fixed) -> bool {
+    return {
+        let mut __tmp_13: fixed = std::mem::zeroed();
+        (unsafe {
+            ((*{
+                    fixed::construct_2(&raw mut __tmp_13, lvalue);
+                    &mut __tmp_13
+                })) != ((*(rvalue)))
+        })
+    };
+}
+pub unsafe fn operator_mul_assign_36(lvalue: *mut i32, rvalue: *const fixed) -> i32 {
+    (*lvalue) = (unsafe {
+        let _lvalue: i32 = (*lvalue);
+        operator_mul_26(_lvalue, rvalue)
+    });
+    return (*lvalue);
+}
+pub unsafe fn operator_div_assign_37(lvalue: *mut i32, rvalue: *const fixed) -> i32 {
+    (*lvalue) = (unsafe {
+        let _lvalue: i32 = (*lvalue);
+        operator_div_27(_lvalue, rvalue)
+    });
+    return (*lvalue);
+}
+pub unsafe fn operator_add_assign_38(lvalue: *mut i32, rvalue: *const fixed) -> i32 {
+    (*lvalue) = (unsafe {
+        let _lvalue: i32 = (*lvalue);
+        operator_add_28(_lvalue, rvalue)
+    });
+    return (*lvalue);
+}
+pub unsafe fn operator_sub_assign_39(lvalue: *mut i32, rvalue: *const fixed) -> i32 {
+    (*lvalue) = (unsafe {
+        let _lvalue: i32 = (*lvalue);
+        operator_sub_29(_lvalue, rvalue)
+    });
+    return (*lvalue);
+}
+pub unsafe fn Round_Up_40(__return: *mut fixed, mut value: *const fixed) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Round_Up(&raw mut temp) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+pub unsafe fn Round_Down_41(__return: *mut fixed, mut value: *const fixed) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Round_Down(&raw mut temp) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+pub unsafe fn Round_42(__return: *mut fixed, mut value: *const fixed) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Round(&raw mut temp) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+pub unsafe fn Saturate_43(__return: *mut fixed, mut value: *const fixed, mut capvalue: u32) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Saturate_43(&raw mut temp, capvalue) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+pub unsafe fn Saturate_44(__return: *mut fixed, mut value: *const fixed, capvalue: *const fixed) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Saturate_44(&raw mut temp, capvalue) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+pub unsafe fn Sub_Saturate_45(__return: *mut fixed, mut value: *const fixed, mut capvalue: u32) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Sub_Saturate_45(&raw mut temp, capvalue) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+pub unsafe fn Sub_Saturate_46(__return: *mut fixed, mut value: *const fixed, capvalue: *const fixed) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Sub_Saturate_46(&raw mut temp, capvalue) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+pub unsafe fn Inverse_47(__return: *mut fixed, mut value: *const fixed) {
+    let mut temp: fixed = unsafe { std::ptr::read(value) };
+    (unsafe { fixed::Inverse(&raw mut temp) });
+    std::ptr::write(__return, temp);;
+    return;
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct anon_54 {
+    pub Whole: u16,
+    pub Fraction: u16,
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub union anon_53 {
+    pub Composite: anon_54,
+    pub Raw: u32,
+}
+impl Default for anon_53 {
+    fn default() -> Self {
+        unsafe { std::mem::zeroed() }
+    }
+}
+#[repr(C)]
+
+#[derive(Copy, Clone)]
+pub struct fixed {
+    Data: anon_53,
+}
+impl fixed {
+    pub unsafe fn construct_1(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).Data).write(<anon_53>::default());
+        (*this).Data.Composite.Fraction = 0_u16;
+        (*this).Data.Composite.Whole = (value as u16);
+    }
+    pub unsafe fn construct_2(this: *mut Self, mut value: u32) {
+        (&raw mut (*this).Data).write(<anon_53>::default());
+        (*this).Data.Composite.Fraction = 0_u16;
+        (*this).Data.Composite.Whole = (value as u16);
+    }
+    pub unsafe fn construct_3(this: *mut Self, mut value: f32) {
+        (&raw mut (*this).Data).write(<anon_53>::default());
+        value += ((1_f32)
+            / (((*PRECISION_25_get_mut()) << (1)) as f32));
+        (*this).Data.Composite.Fraction = ((((value) - (((value as u16) as i32) as f32))
+            * ((*PRECISION_25_get_mut()) as f32))
+            as u16);
+        (*this).Data.Composite.Whole = (value as u16);
+    }
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        return (((((*this).Data.Raw as u64).wrapping_add(
+            (((*PRECISION_25_get_mut()) >> (1)) as u64),
+        ))
+        .wrapping_div(((*PRECISION_25_get_mut()) as u64)))
+            as u32);
+    }
+    pub unsafe fn operator_mul_assign_9(this: *mut Self, rvalue: *const fixed) -> *mut fixed {
+        (*this).Data.Raw = (((((*this).Data.Raw as u64).wrapping_mul(((*rvalue).Data.Raw as u64)))
+            .wrapping_div(((*PRECISION_25_get_mut()) as u64)))
+            as u32);
+        return &mut (*this);
+    }
+    pub unsafe fn operator_mul_assign_10(this: *mut Self, mut rvalue: i32) -> *mut fixed {
+        (*this).Data.Raw = ((*this).Data.Raw).wrapping_mul((rvalue as u32));
+        return &mut (*this);
+    }
+    pub unsafe fn operator_div_assign_11(this: *mut Self, rvalue: *const fixed) -> *mut fixed {
+        if (((*rvalue).Data.Raw) != (0_u32))
+            && (((*rvalue).Data.Raw)
+                != (*PRECISION_25_get_mut()))
+        {
+            (*this).Data.Raw = ((((((*this).Data.Raw as u64).wrapping_mul(
+                ((*PRECISION_25_get_mut()) as u64),
+            ))
+            .wrapping_add(
+                (((*PRECISION_25_get_mut()) >> (1)) as u64),
+            ))
+            .wrapping_div(((*rvalue).Data.Raw as u64))) as u32);
+        }
+        return &mut (*this);
+    }
+    pub unsafe fn operator_div_assign_12(this: *mut Self, mut rvalue: i32) -> *mut fixed {
+        if (rvalue != 0) {
+            (*this).Data.Raw = ((*this).Data.Raw).wrapping_div((rvalue as u32));
+        }
+        return &mut (*this);
+    }
+    pub unsafe fn operator_add_assign(this: *mut Self, rvalue: *const fixed) -> *mut fixed {
+        (*this).Data.Raw = ((*this).Data.Raw).wrapping_add((*rvalue).Data.Raw);
+        return &mut (*this);
+    }
+    pub unsafe fn operator_sub_assign(this: *mut Self, rvalue: *const fixed) -> *mut fixed {
+        (*this).Data.Raw = ((*this).Data.Raw).wrapping_sub((*rvalue).Data.Raw);
+        return &mut (*this);
+    }
+    pub unsafe fn operator_mul_15(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
+        {
+            let mut __tmp_14: fixed = std::mem::zeroed();
+            std::ptr::write(__return, *(unsafe {
+                    fixed::operator_mul_assign_9(
+                        &mut (*{
+                            std::ptr::copy(this, &raw mut __tmp_14, 1);;
+                            &mut __tmp_14
+                        }),
+                        rvalue,
+                    )
+                }));
+        };
+        return;
+    }
+    pub unsafe fn operator_mul_16(this: *const Self, mut rvalue: i32) -> i32 {
+        return {
+            let mut __tmp_15: fixed = std::mem::zeroed();
+            ((unsafe {
+                fixed::to_u32(
+                    &raw const (*(unsafe {
+                        fixed::operator_mul_assign_10(
+                            &mut (*{
+                                std::ptr::copy(this, &raw mut __tmp_15, 1);;
+                                &mut __tmp_15
+                            }),
+                            rvalue,
+                        )
+                    })),
+                )
+            }) as i32)
+        };
+    }
+    pub unsafe fn operator_div_17(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
+        {
+            let mut __tmp_16: fixed = std::mem::zeroed();
+            std::ptr::write(__return, *(unsafe {
+                    fixed::operator_div_assign_11(
+                        &mut (*{
+                            std::ptr::copy(this, &raw mut __tmp_16, 1);;
+                            &mut __tmp_16
+                        }),
+                        rvalue,
+                    )
+                }));
+        };
+        return;
+    }
+    pub unsafe fn operator_div_18(this: *const Self, mut rvalue: i32) -> i32 {
+        return {
+            let mut __tmp_17: fixed = std::mem::zeroed();
+            ((unsafe {
+                fixed::to_u32(
+                    &raw const (*(unsafe {
+                        fixed::operator_div_assign_12(
+                            &mut (*{
+                                std::ptr::copy(this, &raw mut __tmp_17, 1);;
+                                &mut __tmp_17
+                            }),
+                            rvalue,
+                        )
+                    })),
+                )
+            }) as i32)
+        };
+    }
+    pub unsafe fn operator_add_19(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
+        {
+            let mut __tmp_18: fixed = std::mem::zeroed();
+            std::ptr::write(__return, *(unsafe {
+                    fixed::operator_add_assign(
+                        &mut (*{
+                            std::ptr::copy(this, &raw mut __tmp_18, 1);;
+                            &mut __tmp_18
+                        }),
+                        rvalue,
+                    )
+                }));
+        };
+        return;
+    }
+    pub unsafe fn operator_add_20(this: *const Self, mut rvalue: i32) -> i32 {
+        return {
+            let mut __tmp_19: fixed = std::mem::zeroed();
+            ((unsafe {
+                fixed::to_u32(
+                    &raw const (*(unsafe {
+                        let mut _rvalue: fixed = std::mem::zeroed();
+                        fixed::construct_1(&raw mut _rvalue, rvalue);
+                        fixed::operator_add_assign(
+                            &mut (*{
+                                std::ptr::copy(this, &raw mut __tmp_19, 1);;
+                                &mut __tmp_19
+                            }),
+                            &mut _rvalue,
+                        )
+                    })),
+                )
+            }) as i32)
+        };
+    }
+    pub unsafe fn operator_sub_21(this: *const Self, __return: *mut fixed, rvalue: *const fixed) {
+        {
+            let mut __tmp_20: fixed = std::mem::zeroed();
+            std::ptr::write(__return, *(unsafe {
+                    fixed::operator_sub_assign(
+                        &mut (*{
+                            std::ptr::copy(this, &raw mut __tmp_20, 1);;
+                            &mut __tmp_20
+                        }),
+                        rvalue,
+                    )
+                }));
+        };
+        return;
+    }
+    pub unsafe fn operator_sub_22(this: *const Self, mut rvalue: i32) -> i32 {
+        return {
+            let mut __tmp_21: fixed = std::mem::zeroed();
+            ((unsafe {
+                fixed::to_u32(
+                    &raw const (*(unsafe {
+                        let mut _rvalue: fixed = std::mem::zeroed();
+                        fixed::construct_1(&raw mut _rvalue, rvalue);
+                        fixed::operator_sub_assign(
+                            &mut (*{
+                                std::ptr::copy(this, &raw mut __tmp_21, 1);;
+                                &mut __tmp_21
+                            }),
+                            &mut _rvalue,
+                        )
+                    })),
+                )
+            }) as i32)
+        };
+    }
+    pub unsafe fn operator_shr_assign(this: *mut Self, mut rvalue: u32) -> *mut fixed {
+        (*this).Data.Raw >>= rvalue;
+        return &mut (*this);
+    }
+    pub unsafe fn operator_shl_assign(this: *mut Self, mut rvalue: u32) -> *mut fixed {
+        (*this).Data.Raw <<= rvalue;
+        return &mut (*this);
+    }
+    pub unsafe fn operator_shr(this: *const Self, __return: *mut fixed, mut rvalue: u32) {
+        {
+            let mut __tmp_22: fixed = std::mem::zeroed();
+            std::ptr::write(__return, *(unsafe {
+                    fixed::operator_shr_assign(
+                        &mut (*{
+                            std::ptr::copy(this, &raw mut __tmp_22, 1);;
+                            &mut __tmp_22
+                        }),
+                        rvalue,
+                    )
+                }));
+        };
+        return;
+    }
+    pub unsafe fn operator_shl(this: *const Self, __return: *mut fixed, mut rvalue: u32) {
+        {
+            let mut __tmp_23: fixed = std::mem::zeroed();
+            std::ptr::write(__return, *(unsafe {
+                    fixed::operator_shl_assign(
+                        &mut (*{
+                            std::ptr::copy(this, &raw mut __tmp_23, 1);;
+                            &mut __tmp_23
+                        }),
+                        rvalue,
+                    )
+                }));
+        };
+        return;
+    }
+    pub unsafe fn operator_not(this: *const Self) -> bool {
+        return (((*this).Data.Raw) == (0_u32));
+    }
+    pub unsafe fn operator_lt_34(this: *const Self, mut rvalue: i32) -> bool {
+        return (((*this).Data.Raw)
+            < ((rvalue as u32)
+                .wrapping_mul((*PRECISION_25_get_mut()))));
+    }
+    pub unsafe fn operator_gt_35(this: *const Self, mut rvalue: i32) -> bool {
+        return (((*this).Data.Raw)
+            > ((rvalue as u32)
+                .wrapping_mul((*PRECISION_25_get_mut()))));
+    }
+    pub unsafe fn operator_le_36(this: *const Self, mut rvalue: i32) -> bool {
+        return (((*this).Data.Raw)
+            <= ((rvalue as u32)
+                .wrapping_mul((*PRECISION_25_get_mut()))));
+    }
+    pub unsafe fn operator_ge_37(this: *const Self, mut rvalue: i32) -> bool {
+        return (((*this).Data.Raw)
+            >= ((rvalue as u32)
+                .wrapping_mul((*PRECISION_25_get_mut()))));
+    }
+    pub unsafe fn operator_eq_38(this: *const Self, mut rvalue: i32) -> bool {
+        return (((*this).Data.Raw)
+            == ((rvalue as u32)
+                .wrapping_mul((*PRECISION_25_get_mut()))));
+    }
+    pub unsafe fn operator_ne_39(this: *const Self, mut rvalue: i32) -> bool {
+        return (((*this).Data.Raw)
+            != ((rvalue as u32)
+                .wrapping_mul((*PRECISION_25_get_mut()))));
+    }
+    pub unsafe fn Round_Up(this: *mut Self) {
+        (*this).Data.Raw = ((*this).Data.Raw).wrapping_add(
+            (((*PRECISION_25_get_mut())
+                .wrapping_sub((1_u32 as u32))) as u32),
+        );
+        (*this).Data.Composite.Fraction = 0_u16;
+    }
+    pub unsafe fn Round_Down(this: *mut Self) {
+        (*this).Data.Composite.Fraction = 0_u16;
+    }
+    pub unsafe fn Round(this: *mut Self) {
+        if (((*this).Data.Composite.Fraction as u32)
+            >= ((*PRECISION_25_get_mut()) >> (1)))
+        {
+            (unsafe { fixed::Round_Up(this) });
+        }
+        (unsafe { fixed::Round_Down(this) });
+    }
+    pub unsafe fn Saturate_43(this: *mut Self, mut capvalue: u32) {
+        if (((*this).Data.Raw)
+            > ((capvalue)
+                .wrapping_mul((*PRECISION_25_get_mut()))))
+        {
+            (*this).Data.Raw = (capvalue)
+                .wrapping_mul((*PRECISION_25_get_mut()));
+        }
+    }
+    pub unsafe fn Saturate_44(this: *mut Self, capvalue: *const fixed) {
+        if (unsafe { ((*this)) > ((*(capvalue))) }) {
+            (*this) = (*capvalue);
+        }
+    }
+    pub unsafe fn Sub_Saturate_45(this: *mut Self, mut capvalue: u32) {
+        if (((*this).Data.Raw)
+            >= ((capvalue)
+                .wrapping_mul((*PRECISION_25_get_mut()))))
+        {
+            (*this).Data.Raw = ((capvalue)
+                .wrapping_mul((*PRECISION_25_get_mut())))
+            .wrapping_sub((1_u32 as u32));
+        }
+    }
+    pub unsafe fn Sub_Saturate_46(this: *mut Self, capvalue: *const fixed) {
+        if (unsafe { ((*this)) >= ((*(capvalue))) }) {
+            (*this).Data.Raw = ((*capvalue).Data.Raw).wrapping_sub((1_u32 as u32));
+        }
+    }
+    pub unsafe fn Inverse(this: *mut Self) {
+        {
+            let mut __tmp_24: fixed = std::mem::zeroed();
+            (unsafe {
+                let mut _arg0: fixed = std::mem::zeroed();
+                (unsafe {
+                    fixed::operator_div_17(
+                        &(*{
+                            fixed::construct_1(&raw mut __tmp_24, 1);
+                            &mut __tmp_24
+                        }),
+                        &raw mut _arg0,
+                        &(*this),
+                    )
+                });
+                (*this) = _arg0;
+            })
+        };
+    }
+}
+impl Default for fixed {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: fixed = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub unsafe fn Coord_Move_55(mut coord: u32, mut dir: DirType, mut distance: i32) -> u32 {
+    return (coord);
+}
+pub unsafe fn Lepton_To_Cell_56(mut lepton: i32) -> i32 {
+    return ((lepton) >> (8));
+}
+pub unsafe fn Distance_57(mut x1: i32, mut y1: i32, mut x2: i32, mut y2: i32) -> i32 {
+    let mut dx: i32 = ((x1) - (x2));
+    let mut dy: i32 = ((y1) - (y2));
+    return (((dx) * (dx)) + ((dy) * (dy)));
+}
+pub unsafe fn Sim_Random_Pick_58(mut low: i32, mut high: i32) -> i32 {
+    return (low);
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct TCountDownTimerClass {
+    pub Started: i64,
+    pub DelayTime: i64,
+}
+impl TCountDownTimerClass {
+    pub unsafe fn construct(this: *mut Self, mut set: i64) {
+        (&raw mut (*this).Started).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0_i64);
+        (unsafe { TCountDownTimerClass::Set(this, set) });
+    }
+    pub unsafe fn to_i64(this: *const Self) -> i64 {
+        return (unsafe { TCountDownTimerClass::Time(this) });
+    }
+    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+        (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_69));
+        (*this).DelayTime = set;
+    }
+    pub unsafe fn Clear(this: *mut Self) {
+        (*this).Started = (-1_i32 as i64);
+        (*this).DelayTime = 0_i64;
+    }
+    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+        return ((*this).Started);
+    }
+    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+        return ((*this).DelayTime);
+    }
+    pub unsafe fn Active(this: *const Self) -> bool {
+        return (((*this).Started) != (-1_i32 as i64));
+    }
+    pub unsafe fn Expired(this: *const Self) -> i32 {
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+    }
+    pub unsafe fn Time(this: *const Self) -> i64 {
+        let mut remain: i64 = (((*this).DelayTime)
+            - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_69)) - ((*this).Started)));
+        if ((remain) < (0_i64)) {
+            remain = 0_i64;
+        }
+        return (remain);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct FrameTimerClass {}
+impl FrameTimerClass {
+    pub unsafe fn operator_call(this: *const Self) -> u64 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_69)) as u64);
+    }
+    pub unsafe fn to_u64(this: *const Self) -> u64 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_69)) as u64);
+    }
+}
+impl Default for FrameTimerClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: FrameTimerClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct CDTimerClass_FrameTimerClass_ {
+    pub DelayTime: u64,
+    pub Started: u64,
+    pub WasStarted: bool,
+}
+impl CDTimerClass_FrameTimerClass_ {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+        (&raw mut (*this).DelayTime).write(set);
+        (&raw mut (*this).Started)
+            .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_69)) as u64));
+        (&raw mut (*this).WasStarted).write(false);
+    }
+    pub unsafe fn construct_2(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).DelayTime).write(0_u64);
+        (&raw mut (*this).Started).write(0_u64);
+        (&raw mut (*this).WasStarted).write(false);
+    }
+    pub unsafe fn Value(this: *const Self) -> u64 {
+        let mut remain: u64 = (*this).DelayTime;
+        if (((*this).Started) != (4294967295_u64)) {
+            let mut value: u64 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_69))
+                as u64)
+                .wrapping_sub((*this).Started);
+            if ((value) < (remain)) {
+                return ((remain).wrapping_sub(value));
+            }
+            return ((0) as u64);
+        }
+        return (remain);
+    }
+    pub unsafe fn to_u64(this: *const Self) -> u64 {
+        return (unsafe { CDTimerClass_FrameTimerClass_::Value(this) });
+    }
+    pub unsafe fn operator_assign_6(
+        this: *mut Self,
+        mut set: u64,
+    ) -> *mut CDTimerClass_FrameTimerClass_ {
+        (*this).DelayTime = set;
+        (*this).Started = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_69)) as u64);
+        (*this).WasStarted = true;
+        return &mut (*this);
+    }
+}
+impl Default for CDTimerClass_FrameTimerClass_ {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: CDTimerClass_FrameTimerClass_ =
+                    std::mem::zeroed();
+                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, 0_u64);
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct CCPtr_TriggerClass_ {
+    pub Ptr: *mut TriggerClass,
+}
+impl CCPtr_TriggerClass_ {
+    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).Ptr).write(std::ptr::null_mut());
+    }
+    pub unsafe fn construct_2(this: *mut Self, mut ptr: *mut TriggerClass) {
+        (&raw mut (*this).Ptr).write(ptr);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct CCPtr_HouseClass_ {
+    pub Ptr: *mut HouseClass,
+}
+impl CCPtr_HouseClass_ {
+    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).Ptr).write(std::ptr::null_mut());
+    }
+    pub unsafe fn construct_2(this: *mut Self, mut ptr: *mut HouseClass) {
+        (&raw mut (*this).Ptr).write(ptr);
+    }
+    pub unsafe fn to_pmutHouseClass(this: *const Self) -> *mut HouseClass {
+        return ((*this).Ptr);
+    }
+    pub unsafe fn operator_arrow(this: *const Self) -> *mut HouseClass {
+        return ((*this).Ptr);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct CCPtr_TeamClass_ {
+    pub Ptr: *mut TeamClass,
+}
+impl CCPtr_TeamClass_ {
+    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).Ptr).write(std::ptr::null_mut());
+    }
+    pub unsafe fn construct_2(this: *mut Self, mut ptr: *mut TeamClass) {
+        (&raw mut (*this).Ptr).write(ptr);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct CCPtr_UnitTypeClass_ {
+    pub Ptr: *mut UnitTypeClass,
+}
+impl CCPtr_UnitTypeClass_ {
+    pub unsafe fn construct_1(this: *mut Self, mut ptr: *mut UnitTypeClass) {
+        (&raw mut (*this).Ptr).write(ptr);
+    }
+    pub unsafe fn operator_arrow(this: *const Self) -> *mut UnitTypeClass {
+        return ((*this).Ptr);
+    }
+}
+pub type anon_70 = u32;
+pub const anon_70_ANIMATION_STAGES: anon_70 = 102;
+#[repr(C)]
+#[derive(Clone)]
+pub struct SuperClass {
+    pub IsPresent: u32,
+    pub IsOneTime: u32,
+    pub IsReady: u32,
+    pub IsSuspended: u32,
+    pub Control: TCountDownTimerClass,
+    pub OldStage: i32,
+    pub SuspendTime: i32,
+    pub VoxRecharge: VoxType,
+    pub VoxCharging: VoxType,
+    pub VoxImpatient: VoxType,
+    pub VoxSuspend: VoxType,
+    pub RechargeTime: i32,
+}
+impl SuperClass {
+    pub unsafe fn Is_Ready(this: *const Self) -> bool {
+        return (((*this).IsReady) != 0);
+    }
+    pub unsafe fn Is_Present(this: *const Self) -> bool {
+        return (((*this).IsPresent) != 0);
+    }
+    pub unsafe fn Is_One_Time(this: *const Self) -> bool {
+        return (((*this).IsOneTime != 0) && ((*this).IsPresent != 0));
+    }
+    pub unsafe fn Get_Recharge_Time(this: *const Self) -> i32 {
+        return ((*this).RechargeTime);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct CreditClass {
+    pub Credits: i64,
+    pub Current: i64,
+    pub IsToRedraw: u32,
+    pub IsUp: u32,
+    pub IsAudible: u32,
+    Countdown: i32,
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct RegionClass {
+    pub Threat: i64,
+}
+impl RegionClass {
+    pub unsafe fn Clear(this: *mut Self) {
+        (*this).Threat = 0_i64;
+    }
+}
+impl Default for RegionClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: RegionClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct FileClass {
+    pub Data: *mut u8,
+    pub DataSize: i32,
+    pub Length: i32,
+    pub Position: i32,
+}
+impl FileClass {
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i32 {
+        let mut avail: i32 = (((*this).Length) - ((*this).Position));
+        if ((avail) < (0)) {
+            avail = 0;
+        }
+        if ((size) > (avail)) {
+            size = avail;
+        }
+        if ((size) > (0)) && (!((*this).Data).is_null()) {
+            {
+                let mut __tmp_25 =
+                    { ((*this).Data.offset(((*this).Position) as isize) as *const c_void) };
+                let mut __tmp_26 = { (size as usize) };
+                if __tmp_26 != 0 {
+                    ::std::ptr::copy_nonoverlapping(__tmp_25, buffer, __tmp_26)
+                }
+                buffer
+            };
+        }
+        (*this).Position += size;
+        return (size);
+    }
+    pub unsafe fn Write(this: *mut Self, mut buffer: *const c_void, mut size: i32) -> i32 {
+        if ((!(!((*this).Data).is_null())) || ((size) < (0))) || (((*this).Position) < (0)) {
+            return (0);
+        }
+        if ((((*this).Position) + (size)) > ((*this).DataSize)) {
+            return (0);
+        }
+        if ((size) > (0)) {
+            {
+                let mut __tmp_27 =
+                    { ((*this).Data.offset(((*this).Position) as isize) as *mut c_void) };
+                let mut __tmp_28 = { (size as usize) };
+                if __tmp_28 != 0 {
+                    ::std::ptr::copy_nonoverlapping(buffer, __tmp_27, __tmp_28)
+                }
+                __tmp_27
+            };
+        }
+        (*this).Position += size;
+        if (((*this).Position) > ((*this).Length)) {
+            (*this).Length = (*this).Position;
+        }
+        return (size);
+    }
+}
+impl Default for FileClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: FileClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct CCINIClass {}
+pub type MonoClass_MonoAttribs = u32;
+pub const MonoClass_MonoAttribs_NORMAL: MonoClass_MonoAttribs = 0;
+pub const MonoClass_MonoAttribs_INVERSE: MonoClass_MonoAttribs = 1;
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct MonoClass {}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct FacingClass {
+    pub CurrentFacing: DirType,
+    pub DesiredFacing: DirType,
+}
+impl FacingClass {
+    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).CurrentFacing).write(((0) as DirType));
+        (&raw mut (*this).DesiredFacing).write(((0) as DirType));
+    }
+    pub unsafe fn construct_2(this: *mut Self, mut dir: DirType) {
+        (&raw mut (*this).CurrentFacing).write(0_u8);
+        (&raw mut (*this).DesiredFacing).write(0_u8);
+        (*this).CurrentFacing = {
+            (*this).DesiredFacing = dir;
+            (*this).DesiredFacing
+        };
+    }
+    pub unsafe fn to_DirType(this: *const Self) -> DirType {
+        return (*this).CurrentFacing;
+    }
+    pub unsafe fn Current(this: *const Self) -> DirType {
+        return (*this).CurrentFacing;
+    }
+    pub unsafe fn Desired(this: *const Self) -> DirType {
+        return (*this).DesiredFacing;
+    }
+    pub unsafe fn Set_Desired(this: *mut Self, mut facing: DirType) -> i32 {
+        (*this).DesiredFacing = facing;
+        return (0);
+    }
+    pub unsafe fn Set_Current(this: *mut Self, mut facing: DirType) -> i32 {
+        (*this).CurrentFacing = facing;
+        return (0);
+    }
+    pub unsafe fn Set(this: *mut Self, mut facing: DirType) {
+        (unsafe { FacingClass::Set_Current(this, facing) });
+        (unsafe { FacingClass::Set_Desired(this, facing) });
+    }
+    pub unsafe fn Get(this: *const Self) -> DirType {
+        return (*this).CurrentFacing;
+    }
+    pub unsafe fn Is_Rotating(this: *const Self) -> i32 {
+        return ((((*this).DesiredFacing as i32) != ((*this).CurrentFacing as i32)) as i32);
+    }
+    pub unsafe fn Difference_12(this: *const Self) -> i32 {
+        return (((((*((&(*this).DesiredFacing as *const DirType) as *mut u8)) as i32)
+            - ((*((&(*this).CurrentFacing as *const DirType) as *mut u8)) as i32))
+            as i8) as i32);
+    }
+    pub unsafe fn Difference_13(this: *const Self, mut facing: DirType) -> i32 {
+        return (((((*((&mut facing as *mut DirType) as *mut i8)) as i32)
+            - ((*((&(*this).CurrentFacing as *const DirType) as *mut i8)) as i32))
+            as i8) as i32);
+    }
+}
+impl Default for FacingClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: FacingClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct CrewClass {
+    pub Kills: u16,
+}
+impl CrewClass {
+    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).Kills).write(0_u16);
+    }
+    pub unsafe fn Made_A_Kill(this: *mut Self) -> i32 {
+        (*this).Kills.postfix_inc();
+        return (((*this).Kills) as i32);
+    }
+}
+impl Default for CrewClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: CrewClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct DoInfoStruct {
+    pub Frame: i32,
+    pub Count: u8,
+    pub Jump: u8,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct DoStruct {
+    pub Interrupt: u32,
+    pub IsMobile: u32,
+    pub RandomStart: u32,
+    pub Rate: u8,
+}
+pub type AnimControlType = c_char;
+pub const AnimControlType_ANIMCONTROL_NONE: AnimControlType = -1;
+pub const AnimControlType_ANIMCONTROL_FIRST: AnimControlType = 0;
+pub const AnimControlType_ANIMCONTROL_COUNT: AnimControlType = 1;
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct TeamMissionStruct {
+    pub Mission: MissionType,
+    pub Param1: i32,
+    pub Param2: i32,
+    pub Param3: i32,
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct AbstractClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+}
+impl AbstractClass {
+    pub unsafe fn Set_Active(this: *mut Self) {
+        (*this).IsActive = 1_u32;
+        (*this).IsRecentlyCreated = 1_u32;
+    }
+    pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
+        (&raw mut (*this).ID).write(id);
+        (&raw mut (*this).Coord).write(0_u32);
+        (&raw mut (*this).IsActive).write(0_u32);
+        (&raw mut (*this).IsRecentlyCreated).write(0_u32);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 8]);
+        (&raw mut (*this).RTTI).write(rtti);
+        (&raw mut (*this).Id).write(id);
+    }
+    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).ID).write(0);
+        (&raw mut (*this).Coord).write(0_u32);
+        (&raw mut (*this).IsActive).write(0_u32);
+        (&raw mut (*this).IsRecentlyCreated).write(0_u32);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 8]);
+        (&raw mut (*this).RTTI).write(RTTIType_RTTI_NONE);
+        (&raw mut (*this).Id).write(0);
+    }
+    pub unsafe fn What_Am_I(this: *const Self) -> RTTIType {
+        return ((*this).RTTI);
+    }
+}
+impl Default for AbstractClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: AbstractClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub type LayerType = u8;
+pub const LayerType_LAYER_GROUND: LayerType = 0;
+pub const LayerType_LAYER_AIR: LayerType = 1;
+pub const LayerType_LAYER_COUNT: LayerType = 2;
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct ObjectClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding: [u8; 16],
+}
+impl ObjectClass {
+    pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
+        (&raw mut (*this).StoredType).write(std::ptr::null());
+        (&raw mut (*this).IsDown).write(0_u32);
+        (&raw mut (*this).IsToDamage).write(0_u32);
+        (&raw mut (*this).IsToDisplay).write(0_u32);
+        (&raw mut (*this).IsInLimbo).write(0_u32);
+        (&raw mut (*this).IsSelected).write(0_u32);
+        (&raw mut (*this).IsSelectedMask).write(0_u32);
+        (&raw mut (*this).IsFalling).write(0_u32);
+        (&raw mut (*this).Riser).write(0_i32);
+        (&raw mut (*this).Height).write(0_i32);
+        (&raw mut (*this).IsAnimAttached).write(0_u32);
+        (&raw mut (*this).Next).write(std::ptr::null_mut());
+        CCPtr_TriggerClass_::construct_2(&raw mut (*this).Trigger, std::ptr::null_mut());
+        (&raw mut (*this).Strength).write(0_i16);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
+    }
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).StoredType).write(std::ptr::null());
+        (&raw mut (*this).IsDown).write(0_u32);
+        (&raw mut (*this).IsToDamage).write(0_u32);
+        (&raw mut (*this).IsToDisplay).write(0_u32);
+        (&raw mut (*this).IsInLimbo).write(0_u32);
+        (&raw mut (*this).IsSelected).write(0_u32);
+        (&raw mut (*this).IsSelectedMask).write(0_u32);
+        (&raw mut (*this).IsFalling).write(0_u32);
+        (&raw mut (*this).Riser).write(0_i32);
+        (&raw mut (*this).Height).write(0_i32);
+        (&raw mut (*this).IsAnimAttached).write(0_u32);
+        (&raw mut (*this).Next).write(std::ptr::null_mut());
+        CCPtr_TriggerClass_::construct_2(&raw mut (*this).Trigger, std::ptr::null_mut());
+        (&raw mut (*this).Strength).write(0_i16);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
+    }
+    pub unsafe fn Is_Infantry(this: *const Self) -> bool {
+        return (((*this).RTTI as i32) == (RTTIType_RTTI_INFANTRY as i32));
+    }
+    pub unsafe fn Is_Foot(this: *const Self) -> bool {
+        return ((((((*this).RTTI as i32) == (RTTIType_RTTI_INFANTRY as i32))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_UNIT as i32)))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_VESSEL as i32)))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_AIRCRAFT as i32)));
+    }
+    pub unsafe fn Is_Techno(this: *const Self) -> bool {
+        return (((((((*this).RTTI as i32) == (RTTIType_RTTI_BUILDING as i32))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_UNIT as i32)))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_INFANTRY as i32)))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_VESSEL as i32)))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_AIRCRAFT as i32)));
+    }
+    pub unsafe fn IsInLimboFlag(this: *const Self) -> bool {
+        return (((*this).IsInLimbo) != 0);
+    }
+}
+impl Default for ObjectClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: ObjectClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct StageClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+}
+impl StageClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).Stage).write(0_u32);
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).Timer, x);
+        (&raw mut (*this).Rate).write(0_i32);
+    }
+    pub unsafe fn Fetch_Stage(this: *const Self) -> i32 {
+        return ((*this).Stage as i32);
+    }
+    pub unsafe fn Fetch_Rate(this: *const Self) -> i32 {
+        return ((*this).Rate);
+    }
+    pub unsafe fn Set_Stage(this: *mut Self, mut stage: i32) {
+        (*this).Stage = (stage as u32);
+    }
+    pub unsafe fn Set_Rate(this: *mut Self, mut rate: i32) {
+        (unsafe {
+            CDTimerClass_FrameTimerClass_::operator_assign_6(&raw mut (*this).Timer, (rate as u64))
+        });
+        (*this).Rate = rate;
+    }
+    pub unsafe fn AI(this: *mut Self) {}
+    pub unsafe fn About_To_Change(this: *const Self) -> bool {
+        return (((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).Timer) })
+            == (0_u64))
+            && (((*this).Rate) != (0)));
+    }
+    pub unsafe fn Graphic_Logic(this: *mut Self) -> bool {
+        if (unsafe { StageClass::About_To_Change((this).cast_const()) }) {
+            (*this).Stage.postfix_inc();
+            (unsafe {
+                let _set: u64 = ((*this).Rate as u64);
+                CDTimerClass_FrameTimerClass_::operator_assign_6(&raw mut (*this).Timer, _set)
+            });
+            return (true);
+        }
+        return (false);
+    }
+    pub unsafe fn to_u64(this: *const Self) -> u64 {
+        return ((*this).Stage as u64);
+    }
+}
+impl Default for StageClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: StageClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct MissionClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer_StageClass: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+}
+impl MissionClass {
+    pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
+        (&raw mut (*this).Mission).write(MissionType_MISSION_NONE);
+        (&raw mut (*this).SuspendedMission).write(MissionType_MISSION_NONE);
+        (&raw mut (*this).MissionQueue).write(MissionType_MISSION_NONE);
+        (&raw mut (*this).Status).write((0 as c_char));
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u64);
+    }
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).Mission).write((0 as c_char));
+        (&raw mut (*this).SuspendedMission).write((0 as c_char));
+        (&raw mut (*this).MissionQueue).write((0 as c_char));
+        (&raw mut (*this).Status).write((0 as c_char));
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u64);
+    }
+    pub unsafe fn Shorten_Mission_Timer(this: *mut Self) {
+        (unsafe {
+            CDTimerClass_FrameTimerClass_::operator_assign_6(&raw mut (*this).Timer, 0_u64)
+        });
+    }
+}
+impl Default for MissionClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: MissionClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct CargoClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+}
+impl CargoClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).Quantity).write(0_u8);
+        (&raw mut (*this).CargoHold).write(std::ptr::null_mut());
+    }
+    pub unsafe fn AI(this: *mut Self) {}
+    pub unsafe fn How_Many(this: *const Self) -> i32 {
+        return ((*this).Quantity as i32);
+    }
+    pub unsafe fn Is_Something_Attached(this: *const Self) -> bool {
+        return (!(((*this).CargoHold).is_null()));
+    }
+}
+impl Default for CargoClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: CargoClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct FlasherClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+}
+impl FlasherClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).FlashCount).write(0_u32);
+        (&raw mut (*this).IsBlushing).write(0_u32);
+        (&raw mut (*this).FlashCountPerPlayer).write([0_u32; 20]);
+    }
+}
+impl Default for FlasherClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: FlasherClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub type anon_71 = u32;
+pub const anon_71_IS_CLOSED: anon_71 = 0;
+pub const anon_71_IS_OPENING: anon_71 = 1;
+pub const anon_71_IS_OPEN: anon_71 = 2;
+pub const anon_71_IS_CLOSING: anon_71 = 3;
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct DoorClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+}
+impl DoorClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        StageClass::construct_1(&raw mut (*this).Control, x);
+        (&raw mut (*this).Stages).write(0_u8);
+        (&raw mut (*this).State).write(0_u32);
+        (&raw mut (*this).IsToRedraw).write(0_u32);
+    }
+    pub unsafe fn Time_To_Redraw(this: *mut Self) -> bool {
+        return (((*this).IsToRedraw as i32) != (0));
+    }
+    pub unsafe fn Clear_Redraw_Flag(this: *mut Self) {
+        (*this).IsToRedraw = 0_u32;
+    }
+    pub unsafe fn Is_Door_Open(this: *const Self) -> bool {
+        return (((*this).State as i32) == (anon_71_IS_OPEN as i32));
+    }
+    pub unsafe fn Is_Door_Closed(this: *const Self) -> bool {
+        return (((*this).State as i32) == (anon_71_IS_CLOSED as i32));
+    }
+    pub unsafe fn Is_Door_Opening(this: *const Self) -> bool {
+        return (((*this).State as i32) == (anon_71_IS_OPENING as i32));
+    }
+    pub unsafe fn Is_Door_Closing(this: *const Self) -> bool {
+        return (((*this).State as i32) == (anon_71_IS_CLOSING as i32));
+    }
+}
+impl Default for DoorClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: DoorClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct RadioClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+}
+impl RadioClass {
+    pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
+        (&raw mut (*this).LastMessage).write(((0) as RadioMessageType));
+        (&raw mut (*this).Radio).write(std::ptr::null_mut());
+    }
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).LastMessage).write(0_u8);
+        (&raw mut (*this).Radio).write(std::ptr::null_mut());
+    }
+    pub unsafe fn In_Radio_Contact(this: *const Self) -> bool {
+        return (!(((*this).Radio).is_null()));
+    }
+    pub unsafe fn Radio_Off(this: *mut Self) {
+        (*this).Radio = std::ptr::null_mut();
+    }
+    pub unsafe fn Contact_With_Whom(this: *const Self) -> *mut TechnoClass {
+        return ((*this).Radio as *mut TechnoClass);
+    }
+}
+impl Default for RadioClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: RadioClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct Straw {}
+impl Straw {
+    pub unsafe fn Get(this: *mut Self, mut ptr: *mut c_void, mut size: i32) {}
+    pub unsafe fn Read(this: *mut Self, mut ptr: *mut c_void, mut size: i32) -> i32 {
+        return (size);
+    }
+}
+impl Default for Straw {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: Straw = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct Pipe {}
+impl Pipe {
+    pub unsafe fn Put(this: *mut Self, mut ptr: *const c_void, mut size: i32) {}
+    pub unsafe fn Write(this: *mut Self, mut ptr: *const c_void, mut size: i32) -> i32 {
+        return (size);
+    }
+}
+impl Default for Pipe {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: Pipe = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct PathType {
+    pub Coord: u32,
+    pub Data: i32,
+}
+impl Default for PathType {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: PathType = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+
+pub struct TechnoClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage_RadioClass: RadioMessageType,
+    pub Radio_RadioClass: *mut RadioClass,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+    pub Crew: CrewClass,
+    pub IsUseless: u32,
+    pub IsTickedOff: u32,
+    pub IsCloakable: u32,
+    pub IsLeader: u32,
+    pub IsALoaner: u32,
+    pub IsLocked: u32,
+    pub IsInRecoilState: u32,
+    pub IsTethered: u32,
+    pub IsOwnedByPlayer: u32,
+    pub IsDiscoveredByPlayer: u32,
+    pub IsDiscoveredByComputer: u32,
+    pub IsALemon: u32,
+    pub IsSecondShot: u32,
+    pub ArmorBias: fixed,
+    pub FirepowerBias: fixed,
+    pub IdleTimer: CDTimerClass_FrameTimerClass_,
+    pub IronCurtainCountDown: CDTimerClass_FrameTimerClass_,
+    pub SpiedBy: u32,
+    pub ArchiveTarget: u16,
+    pub House: CCPtr_HouseClass_,
+    pub Cloak: CloakType,
+    pub CloakingDevice: StageClass,
+    pub CloakDelay: CDTimerClass_FrameTimerClass_,
+    pub TarCom: u16,
+    pub SuspendedTarCom: u16,
+    pub PrimaryFacing: FacingClass,
+    pub Arm: CDTimerClass_FrameTimerClass_,
+    pub Ammo: i32,
+    pub ElectricZapDelay: i32,
+    pub ElectricZapTarget: u32,
+    pub ElectricZapWhich: i32,
+    pub PurchasePrice: i32,
+    pub IsDiscoveredByPlayerMask: u32,
+    pub SaveLoadPadding: [u8; 16],
+}
+impl TechnoClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        CrewClass::construct_1(&raw mut (*this).Crew, x);
+        (&raw mut (*this).IsUseless).write(0_u32);
+        (&raw mut (*this).IsTickedOff).write(0_u32);
+        (&raw mut (*this).IsCloakable).write(0_u32);
+        (&raw mut (*this).IsLeader).write(0_u32);
+        (&raw mut (*this).IsALoaner).write(0_u32);
+        (&raw mut (*this).IsLocked).write(0_u32);
+        (&raw mut (*this).IsInRecoilState).write(0_u32);
+        (&raw mut (*this).IsTethered).write(0_u32);
+        (&raw mut (*this).IsOwnedByPlayer).write(0_u32);
+        (&raw mut (*this).IsDiscoveredByPlayer).write(0_u32);
+        (&raw mut (*this).IsDiscoveredByComputer).write(0_u32);
+        (&raw mut (*this).IsALemon).write(0_u32);
+        (&raw mut (*this).IsSecondShot).write(0_u32);
+        
+        
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).IdleTimer, x);
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).IronCurtainCountDown, x);
+        (&raw mut (*this).SpiedBy).write(0_u32);
+        (&raw mut (*this).ArchiveTarget).write(0_u16);
+        CCPtr_HouseClass_::construct_1(&raw mut (*this).House, x);
+        (&raw mut (*this).Cloak).write(0_u8);
+        
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).CloakDelay, x);
+        (&raw mut (*this).TarCom).write(0_u16);
+        (&raw mut (*this).SuspendedTarCom).write(0_u16);
+        FacingClass::construct_1(&raw mut (*this).PrimaryFacing, x);
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).Arm, x);
+        (&raw mut (*this).Ammo).write(0_i32);
+        (&raw mut (*this).ElectricZapDelay).write(0_i32);
+        (&raw mut (*this).ElectricZapTarget).write(0_u32);
+        (&raw mut (*this).ElectricZapWhich).write(0_i32);
+        (&raw mut (*this).PurchasePrice).write(0_i32);
+        (&raw mut (*this).IsDiscoveredByPlayerMask).write(0_u32);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
+    }
+    pub unsafe fn Turret_Facing(this: *const Self) -> DirType {
+        return (unsafe { FacingClass::Current(&raw const (*this).PrimaryFacing) });
+    }
+    pub unsafe fn Made_A_Kill(this: *mut Self) -> i32 {
+        return (unsafe { CrewClass::Made_A_Kill(&raw mut (*this).Crew) });
+    }
+    pub unsafe fn Random_Animate(this: *mut Self) -> bool {
+        return (false);
+    }
+    pub unsafe fn As_Techno_111(this: *const Self) -> *mut TechnoClass {
+        return (this as *mut TechnoClass);
+    }
+}
+impl Default for TechnoClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: TechnoClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub type anon_73 = u32;
+pub const anon_73_PATH_RETRY: anon_73 = 10;
+#[repr(C)]
+
+pub struct FootClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+    pub LastMessage_TechnoClass: RadioMessageType,
+    pub Radio_TechnoClass: *mut RadioClass,
+    pub Crew: CrewClass,
+    pub IsUseless: u32,
+    pub IsTickedOff: u32,
+    pub IsCloakable: u32,
+    pub IsLeader: u32,
+    pub IsALoaner: u32,
+    pub IsLocked: u32,
+    pub IsInRecoilState: u32,
+    pub IsTethered: u32,
+    pub IsOwnedByPlayer: u32,
+    pub IsDiscoveredByPlayer: u32,
+    pub IsDiscoveredByComputer: u32,
+    pub IsALemon: u32,
+    pub IsSecondShot: u32,
+    pub ArmorBias: fixed,
+    pub FirepowerBias: fixed,
+    pub IdleTimer: CDTimerClass_FrameTimerClass_,
+    pub IronCurtainCountDown: CDTimerClass_FrameTimerClass_,
+    pub SpiedBy: u32,
+    pub ArchiveTarget: u16,
+    pub House: CCPtr_HouseClass_,
+    pub Cloak: CloakType,
+    pub CloakingDevice: StageClass,
+    pub CloakDelay: CDTimerClass_FrameTimerClass_,
+    pub TarCom: u16,
+    pub SuspendedTarCom: u16,
+    pub PrimaryFacing: FacingClass,
+    pub Arm: CDTimerClass_FrameTimerClass_,
+    pub Ammo: i32,
+    pub ElectricZapDelay: i32,
+    pub ElectricZapTarget: u32,
+    pub ElectricZapWhich: i32,
+    pub PurchasePrice: i32,
+    pub IsDiscoveredByPlayerMask: u32,
+    pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub IsScanLimited: u32,
+    pub IsInitiated: u32,
+    pub IsNewNavCom: u32,
+    pub IsPlanningToLook: u32,
+    pub IsDeploying: u32,
+    pub IsFiring: u32,
+    pub IsRotating: u32,
+    pub IsDriving: u32,
+    pub IsUnloading: u32,
+    pub IsFormationMove: u32,
+    pub IsNavQueueLoop: u32,
+    pub IsScattering: u32,
+    pub IsMovingOntoBridge: u32,
+    pub Speed: i32,
+    pub SpeedBias: fixed,
+    pub XFormOffset: i32,
+    pub YFormOffset: i32,
+    pub NavCom: u16,
+    pub SuspendedNavCom: u16,
+    pub NavQueue: [u16; 10],
+    pub Team: CCPtr_TeamClass_,
+    pub Group: u8,
+    pub Member: *mut FootClass,
+    pub Path: [FacingType; 9],
+    pub PathThreshhold: MoveType,
+    pub PathDelay: CDTimerClass_FrameTimerClass_,
+    pub TryTryAgain: i32,
+    pub BaseAttackTimer: CDTimerClass_FrameTimerClass_,
+    pub FormationSpeed: SpeedType,
+    pub FormationMaxSpeed: MPHType,
+    pub HeadToCoord: u32,
+    pub SaveLoadPadding: [u8; 16],
+}
+impl FootClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).IsScanLimited).write(0_u32);
+        (&raw mut (*this).IsInitiated).write(0_u32);
+        (&raw mut (*this).IsNewNavCom).write(0_u32);
+        (&raw mut (*this).IsPlanningToLook).write(0_u32);
+        (&raw mut (*this).IsDeploying).write(0_u32);
+        (&raw mut (*this).IsFiring).write(0_u32);
+        (&raw mut (*this).IsRotating).write(0_u32);
+        (&raw mut (*this).IsDriving).write(0_u32);
+        (&raw mut (*this).IsUnloading).write(0_u32);
+        (&raw mut (*this).IsFormationMove).write(0_u32);
+        (&raw mut (*this).IsNavQueueLoop).write(0_u32);
+        (&raw mut (*this).IsScattering).write(0_u32);
+        (&raw mut (*this).IsMovingOntoBridge).write(0_u32);
+        (&raw mut (*this).Speed).write(0_i32);
+        
+        (&raw mut (*this).XFormOffset).write(0_i32);
+        (&raw mut (*this).YFormOffset).write(0_i32);
+        (&raw mut (*this).NavCom).write(0_u16);
+        (&raw mut (*this).SuspendedNavCom).write(0_u16);
+        (&raw mut (*this).NavQueue).write([0_u16; 10]);
+        CCPtr_TeamClass_::construct_1(&raw mut (*this).Team, x);
+        (&raw mut (*this).Group).write(0_u8);
+        (&raw mut (*this).Member).write(std::ptr::null_mut());
+        (&raw mut (*this).Path).write([(0 as c_char); 9]);
+        (&raw mut (*this).PathThreshhold).write(0_u8);
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).PathDelay, x);
+        (&raw mut (*this).TryTryAgain).write(0_i32);
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).BaseAttackTimer, x);
+        (&raw mut (*this).FormationSpeed).write((0 as c_char));
+        (&raw mut (*this).FormationMaxSpeed).write(0_u8);
+        (&raw mut (*this).HeadToCoord).write(0_u32);
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
+    }
+    pub unsafe fn Head_To_Coord(this: *const Self) -> u32 {
+        return ((*this).HeadToCoord);
+    }
+    pub unsafe fn Fixup_Path(this: *mut Self, mut path: *mut PathType) {}
+}
+impl Default for FootClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: FootClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub type DriveClass_DriveClassEnum = u32;
+pub const DriveClass_DriveClassEnum_BACKUP_INTO_REFINERY: DriveClass_DriveClassEnum = 64;
+pub const DriveClass_DriveClassEnum_OUT_OF_REFINERY: DriveClass_DriveClassEnum = 65;
+pub const DriveClass_DriveClassEnum_OUT_OF_WEAPON_FACTORY: DriveClass_DriveClassEnum = 66;
+#[repr(C)]
+
+pub struct DriveClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+    pub LastMessage_TechnoClass: RadioMessageType,
+    pub Radio_TechnoClass: *mut RadioClass,
+    pub Crew: CrewClass,
+    pub IsUseless: u32,
+    pub IsTickedOff: u32,
+    pub IsCloakable: u32,
+    pub IsLeader: u32,
+    pub IsALoaner: u32,
+    pub IsLocked: u32,
+    pub IsInRecoilState: u32,
+    pub IsTethered: u32,
+    pub IsOwnedByPlayer: u32,
+    pub IsDiscoveredByPlayer: u32,
+    pub IsDiscoveredByComputer: u32,
+    pub IsALemon: u32,
+    pub IsSecondShot: u32,
+    pub ArmorBias: fixed,
+    pub FirepowerBias: fixed,
+    pub IdleTimer: CDTimerClass_FrameTimerClass_,
+    pub IronCurtainCountDown: CDTimerClass_FrameTimerClass_,
+    pub SpiedBy: u32,
+    pub ArchiveTarget: u16,
+    pub House: CCPtr_HouseClass_,
+    pub Cloak: CloakType,
+    pub CloakingDevice: StageClass,
+    pub CloakDelay: CDTimerClass_FrameTimerClass_,
+    pub TarCom: u16,
+    pub SuspendedTarCom: u16,
+    pub PrimaryFacing: FacingClass,
+    pub Arm: CDTimerClass_FrameTimerClass_,
+    pub Ammo: i32,
+    pub ElectricZapDelay: i32,
+    pub ElectricZapTarget: u32,
+    pub ElectricZapWhich: i32,
+    pub PurchasePrice: i32,
+    pub IsDiscoveredByPlayerMask: u32,
+    pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub IsScanLimited: u32,
+    pub IsInitiated: u32,
+    pub IsNewNavCom: u32,
+    pub IsPlanningToLook: u32,
+    pub IsDeploying: u32,
+    pub IsFiring: u32,
+    pub IsRotating: u32,
+    pub IsDriving: u32,
+    pub IsUnloading: u32,
+    pub IsFormationMove: u32,
+    pub IsNavQueueLoop: u32,
+    pub IsScattering: u32,
+    pub IsMovingOntoBridge: u32,
+    pub Speed: i32,
+    pub SpeedBias: fixed,
+    pub XFormOffset: i32,
+    pub YFormOffset: i32,
+    pub NavCom: u16,
+    pub SuspendedNavCom: u16,
+    pub NavQueue: [u16; 10],
+    pub Team: CCPtr_TeamClass_,
+    pub Group: u8,
+    pub Member: *mut FootClass,
+    pub Path: [FacingType; 9],
+    pub PathThreshhold: MoveType,
+    pub PathDelay: CDTimerClass_FrameTimerClass_,
+    pub TryTryAgain: i32,
+    pub BaseAttackTimer: CDTimerClass_FrameTimerClass_,
+    pub FormationSpeed: SpeedType,
+    pub FormationMaxSpeed: MPHType,
+    pub HeadToCoord: u32,
+    pub SaveLoadPadding_FootClass: [u8; 16],
+    pub IsHarvesting: u32,
+    pub IsMoebius: u32,
+    pub MoebiusCountDown: CDTimerClass_FrameTimerClass_,
+    pub MoebiusCell: i16,
+    pub IsTurretLockedDown: u32,
+    pub IsOnShortTrack: u32,
+    pub SpeedAccum: i32,
+    pub TrackNumber: i32,
+    pub TrackIndex: i32,
+}
+impl DriveClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).IsHarvesting).write(0_u32);
+        (&raw mut (*this).IsMoebius).write(0_u32);
+        CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).MoebiusCountDown, x);
+        (&raw mut (*this).MoebiusCell).write(0_i16);
+        (&raw mut (*this).IsTurretLockedDown).write(0_u32);
+        (&raw mut (*this).IsOnShortTrack).write(0_u32);
+        (&raw mut (*this).SpeedAccum).write(0_i32);
+        (&raw mut (*this).TrackNumber).write(0_i32);
+        (&raw mut (*this).TrackIndex).write(0_i32);
+    }
+    pub unsafe fn Overrun_Square(this: *mut Self, mut cell: i16, mut threaten: bool) {}
+}
+impl Default for DriveClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: DriveClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+
+pub struct UnitClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+    pub LastMessage_TechnoClass: RadioMessageType,
+    pub Radio_TechnoClass: *mut RadioClass,
+    pub Crew: CrewClass,
+    pub IsUseless: u32,
+    pub IsTickedOff: u32,
+    pub IsCloakable: u32,
+    pub IsLeader: u32,
+    pub IsALoaner: u32,
+    pub IsLocked: u32,
+    pub IsInRecoilState: u32,
+    pub IsTethered: u32,
+    pub IsOwnedByPlayer: u32,
+    pub IsDiscoveredByPlayer: u32,
+    pub IsDiscoveredByComputer: u32,
+    pub IsALemon: u32,
+    pub IsSecondShot: u32,
+    pub ArmorBias: fixed,
+    pub FirepowerBias: fixed,
+    pub IdleTimer: CDTimerClass_FrameTimerClass_,
+    pub IronCurtainCountDown: CDTimerClass_FrameTimerClass_,
+    pub SpiedBy: u32,
+    pub ArchiveTarget: u16,
+    pub House: CCPtr_HouseClass_,
+    pub Cloak: CloakType,
+    pub CloakingDevice: StageClass,
+    pub CloakDelay: CDTimerClass_FrameTimerClass_,
+    pub TarCom: u16,
+    pub SuspendedTarCom: u16,
+    pub PrimaryFacing: FacingClass,
+    pub Arm: CDTimerClass_FrameTimerClass_,
+    pub Ammo: i32,
+    pub ElectricZapDelay: i32,
+    pub ElectricZapTarget: u32,
+    pub ElectricZapWhich: i32,
+    pub PurchasePrice: i32,
+    pub IsDiscoveredByPlayerMask: u32,
+    pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub IsScanLimited: u32,
+    pub IsInitiated: u32,
+    pub IsNewNavCom: u32,
+    pub IsPlanningToLook: u32,
+    pub IsDeploying: u32,
+    pub IsFiring: u32,
+    pub IsRotating: u32,
+    pub IsDriving: u32,
+    pub IsUnloading: u32,
+    pub IsFormationMove: u32,
+    pub IsNavQueueLoop: u32,
+    pub IsScattering: u32,
+    pub IsMovingOntoBridge: u32,
+    pub Speed: i32,
+    pub SpeedBias: fixed,
+    pub XFormOffset: i32,
+    pub YFormOffset: i32,
+    pub NavCom: u16,
+    pub SuspendedNavCom: u16,
+    pub NavQueue: [u16; 10],
+    pub Team: CCPtr_TeamClass_,
+    pub Group: u8,
+    pub Member: *mut FootClass,
+    pub Path: [FacingType; 9],
+    pub PathThreshhold: MoveType,
+    pub PathDelay: CDTimerClass_FrameTimerClass_,
+    pub TryTryAgain: i32,
+    pub BaseAttackTimer: CDTimerClass_FrameTimerClass_,
+    pub FormationSpeed: SpeedType,
+    pub FormationMaxSpeed: MPHType,
+    pub HeadToCoord: u32,
+    pub SaveLoadPadding_FootClass: [u8; 16],
+    pub IsHarvesting: u32,
+    pub IsMoebius: u32,
+    pub MoebiusCountDown: CDTimerClass_FrameTimerClass_,
+    pub MoebiusCell: i16,
+    pub IsTurretLockedDown: u32,
+    pub IsOnShortTrack: u32,
+    pub SpeedAccum: i32,
+    pub TrackNumber: i32,
+    pub TrackIndex: i32,
+    pub Class: CCPtr_UnitTypeClass_,
+    pub Flagged: HousesType,
+    pub SaveLoadPadding: [u8; 16],
+}
+impl Default for UnitClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: UnitClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+
+pub struct BuildingClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+    pub LastMessage_TechnoClass: RadioMessageType,
+    pub Radio_TechnoClass: *mut RadioClass,
+    pub Crew: CrewClass,
+    pub IsUseless: u32,
+    pub IsTickedOff: u32,
+    pub IsCloakable: u32,
+    pub IsLeader: u32,
+    pub IsALoaner: u32,
+    pub IsLocked: u32,
+    pub IsInRecoilState: u32,
+    pub IsTethered: u32,
+    pub IsOwnedByPlayer: u32,
+    pub IsDiscoveredByPlayer: u32,
+    pub IsDiscoveredByComputer: u32,
+    pub IsALemon: u32,
+    pub IsSecondShot: u32,
+    pub ArmorBias: fixed,
+    pub FirepowerBias: fixed,
+    pub IdleTimer: CDTimerClass_FrameTimerClass_,
+    pub IronCurtainCountDown: CDTimerClass_FrameTimerClass_,
+    pub SpiedBy: u32,
+    pub ArchiveTarget: u16,
+    pub House: CCPtr_HouseClass_,
+    pub Cloak: CloakType,
+    pub CloakingDevice: StageClass,
+    pub CloakDelay: CDTimerClass_FrameTimerClass_,
+    pub TarCom: u16,
+    pub SuspendedTarCom: u16,
+    pub PrimaryFacing: FacingClass,
+    pub Arm: CDTimerClass_FrameTimerClass_,
+    pub Ammo: i32,
+    pub ElectricZapDelay: i32,
+    pub ElectricZapTarget: u32,
+    pub ElectricZapWhich: i32,
+    pub PurchasePrice: i32,
+    pub IsDiscoveredByPlayerMask: u32,
+    pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub IsToRebuild: u32,
+    pub IsToRepair: u32,
+    pub Class: *const BuildingTypeClass,
+    pub Factory: *mut FactoryClass,
+    pub ActLike: HousesType,
+    pub IsReadyToCommence: u32,
+    pub IsRepairing: u32,
+    pub IsWrenchVisible: u32,
+    pub IsGoingToBlow: u32,
+    pub IsSurvivorless: u32,
+    pub IsCharging: u32,
+    pub IsCharged: u32,
+    pub IsCaptured: u32,
+    pub CountDown: CDTimerClass_FrameTimerClass_,
+    pub BState: i32,
+    pub QueueBState: i32,
+    pub WhoLastHurtMe: HousesType,
+    pub WhomToRepay: u16,
+    pub LastStrength: i32,
+    pub PlacementDelay: CDTimerClass_FrameTimerClass_,
+    pub SaveLoadPadding: [u8; 32],
+}
+impl BuildingClass {
+    pub unsafe fn Is_Building(this: *const Self) -> bool {
+        return (true);
+    }
+}
+impl Default for BuildingClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: BuildingClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct OverlayClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Type: OverlayType,
+}
+impl OverlayClass {
+    pub unsafe fn construct_1(
+        this: *mut Self,
+        mut type_: OverlayType,
+        mut cell: i16,
+        mut house: HousesType,
+    ) {
+        (&raw mut (*this).Type).write(type_);
+    }
+    pub unsafe fn construct_2(this: *mut Self, mut type_: OverlayType, mut cell: i16) {
+        (&raw mut (*this).Type).write(type_);
+    }
+}
+impl Default for OverlayClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: OverlayClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct AnimClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Object: *mut ObjectClass,
+    pub SortTarget: u16,
+    pub OwnerHouse: HousesType,
+    pub Loops: c_char,
+    pub IsToDelete: u32,
+    pub IsBrandNew: u32,
+    pub IsAlternate: u32,
+    pub IsInvisible: u32,
+    pub VisibleFlags: u32,
+    pub Class: *const AnimTypeClass,
+    pub Delay: u8,
+    pub Accum: u8,
+    pub VirtualAnim: *mut AnimClass,
+    pub KillTime: u64,
+    pub SaveLoadPadding: [u8; 24],
+}
+impl Default for AnimClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: AnimClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct BulletClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser_ObjectClass: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Class: *const BulletTypeClass,
+    pub Payback: *mut TechnoClass,
+    pub PrimaryFacing: FacingClass,
+    pub IsInaccurate: u32,
+    pub IsToAnimate: u32,
+    pub Altitude: i32,
+    pub Riser: i8,
+    pub TarCom: u16,
+    pub IsLocked: u32,
+    pub SaveLoadPadding: [u8; 32],
+}
+impl Default for BulletClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: BulletClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct FactoryClass {
+    pub IsActive: u32,
+    pub IsSuspended: u32,
+    pub IsDifferent: u32,
+    pub IsBlocked: u32,
+    pub Balance: i32,
+    pub OriginalBalance: i32,
+    pub Object: *mut TechnoClass,
+    pub SpecialItem: i32,
+    pub House: *mut HouseClass,
+    pub Stage: u16,
+    pub StageTimer: u8,
+    pub Rate: u8,
+    pub SaveLoadPadding: [u8; 32],
+}
+impl FactoryClass {
+    pub unsafe fn Is_Building(this: *const Self) -> bool {
+        return (false);
+    }
+    pub unsafe fn Is_Blocked(this: *mut Self) -> bool {
+        return ((*this).IsBlocked != 0);
+    }
+    pub unsafe fn Set_Is_Blocked(this: *mut Self, mut set: bool) {
+        (*this).IsBlocked = (set as u32);
+    }
+}
+impl Default for FactoryClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: FactoryClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Clone)]
+pub struct TeamClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub IsLeaveMap: u32,
+    pub Class: *const TeamTypeClass,
+    pub House: *mut HouseClass,
+    pub IsForcedActive: u32,
+    pub IsHasBeen: u32,
+    pub IsFullStrength: u32,
+    pub IsUnderStrength: u32,
+    pub IsReforming: u32,
+    pub IsLagging: u32,
+    pub IsAltered: u32,
+    pub IsMoving: u32,
+    pub IsNextMission: u32,
+    pub Suspended: u32,
+    pub Center: i16,
+    pub ObjectiveCenter: i16,
+    pub MissionTarget: u16,
+    pub Target: u16,
+    pub Total: i32,
+    pub Risk: i32,
+    pub SuspendTimer: TCountDownTimerClass,
+    pub CurrentMission: i32,
+    pub TimeOut: TCountDownTimerClass,
+    pub Member: *mut FootClass,
+    pub SaveLoadPadding: [u8; 32],
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct TriggerClass {
+    pub IniName: [c_char; 24],
+    pub AttachCount: i32,
+    pub Class: *const TriggerTypeClass,
+    pub House: HousesType,
+    pub Event: EventType,
+    pub Action: c_char,
+    pub Name: [c_char; 20],
+}
+impl Default for TriggerClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: TriggerClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct AbstractTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+}
+impl AbstractTypeClass {
+    pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
+        (&raw mut (*this).RTTI).write(RTTIType_RTTI_NONE);
+        (&raw mut (*this).ID).write(0);
+        (&raw mut (*this).IniName).write([(0 as c_char); 24]);
+        (&raw mut (*this).FullName).write(0);
+    }
+    pub unsafe fn What_Am_I(this: *const Self) -> RTTIType {
+        return ((*this).RTTI);
+    }
+    pub unsafe fn Name(this: *const Self) -> *const c_char {
+        return ((*this).IniName).as_ptr();
+    }
+    pub unsafe fn Set_Name(this: *const Self, mut buf: *const c_char) {
+        (unsafe {
+            let ___dest: *mut c_char = ((*this).IniName.as_ptr() as *mut c_char);
+            let ___n: usize = ::std::mem::size_of::<[c_char; 24]>();
+            cnc_strncpy(___dest, buf, ___n)
+        });
+        (*(&raw const (*this).IniName
+            [((::std::mem::size_of::<[c_char; 24]>() as usize).wrapping_sub(1_usize))])
+            .cast_mut()) = ('\0' as c_char);
+    }
+}
+impl Default for AbstractTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: AbstractTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct ObjectTypeClass {
+    pub RTTI_AbstractTypeClass: RTTIType,
+    pub ID_AbstractTypeClass: i32,
+    pub IniName_AbstractTypeClass: [c_char; 24],
+    pub FullName_AbstractTypeClass: i32,
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+}
+impl ObjectTypeClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).IsCrushable).write(0_u32);
+        (&raw mut (*this).IsStealthy).write(0_u32);
+        (&raw mut (*this).IsSelectable).write(0_u32);
+        (&raw mut (*this).IsLegalTarget).write(0_u32);
+        (&raw mut (*this).IsInsignificant).write(0_u32);
+        (&raw mut (*this).IsImmune).write(0_u32);
+        (&raw mut (*this).IsFlammable).write(0_u32);
+        (&raw mut (*this).IsSentient).write(0_u32);
+        (&raw mut (*this).IsFootprint).write(0_u32);
+        (&raw mut (*this).GraphicName).write([(0 as c_char); 16]);
+        (&raw mut (*this).Armor).write(0_u8);
+        (&raw mut (*this).MaxStrength).write(0_u16);
+        (&raw mut (*this).ImageData).write(std::ptr::null());
+        (&raw mut (*this).DimensionData).write(std::ptr::null_mut());
+        (&raw mut (*this).RadarIcon).write(std::ptr::null());
+    }
+    pub unsafe fn Is_Foot(this: *const Self) -> bool {
+        return ((((((*this).RTTI as i32) == (RTTIType_RTTI_INFANTRYTYPE as i32))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_UNITTYPE as i32)))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_VESSELTYPE as i32)))
+            || (((*this).RTTI as i32) == (RTTIType_RTTI_AIRCRAFTTYPE as i32)));
+    }
+    pub unsafe fn Graphic_Name(this: *const Self) -> *const c_char {
+        if (((*this).GraphicName[(0) as usize] as i32) != (('\0' as c_char) as i32)) {
+            return ((*this).GraphicName).as_ptr();
+        }
+        return (unsafe { AbstractTypeClass::Name(this) });
+    }
+}
+impl Default for ObjectTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: ObjectTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct TechnoTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Remap: RemapType,
+    pub IsDoubleOwned: u32,
+    pub IsInvisible: u32,
+    pub IsLeader: u32,
+    pub IsScanner: u32,
+    pub IsNominal: u32,
+    pub IsTheater: u32,
+    pub IsTurretEquipped: u32,
+    pub IsRepairable: u32,
+    pub IsCrew: u32,
+    pub IsRemappable: u32,
+    pub IsCloakable: u32,
+    pub IsSelfHealing: u32,
+    pub IsExploding: u32,
+    pub IsTwoShooter: u32,
+    pub IsBuildable: u32,
+    pub IsTransporter: u32,
+    pub MZone: MZoneType,
+    pub ThreatRange: u16,
+    pub MaxPassengers: i32,
+    pub SightRange: i32,
+    pub Cost: i32,
+    pub Level: u32,
+    pub Prerequisite: i64,
+    pub Risk: i32,
+    pub Reward: i32,
+    pub MaxSpeed: MPHType,
+    pub Speed: SpeedType,
+    pub MaxAmmo: i32,
+    pub Ownable: i64,
+    pub CameoData: *const c_void,
+    pub Rotation: i32,
+    pub ROT: i32,
+    pub PrimaryWeapon: *const WeaponTypeClass,
+    pub SecondaryWeapon: *const WeaponTypeClass,
+    pub HorizontalOffset: i32,
+    pub VerticalOffset: i32,
+    pub PrimaryOffset: i32,
+    pub PrimaryLateral: i32,
+    pub SecondaryOffset: i32,
+    pub SecondaryLateral: i32,
+    pub Points: i32,
+    pub Scenario: u8,
+}
+impl TechnoTypeClass {
+    pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).Remap).write(0_u8);
+        (&raw mut (*this).IsDoubleOwned).write(0_u32);
+        (&raw mut (*this).IsInvisible).write(0_u32);
+        (&raw mut (*this).IsLeader).write(0_u32);
+        (&raw mut (*this).IsScanner).write(0_u32);
+        (&raw mut (*this).IsNominal).write(0_u32);
+        (&raw mut (*this).IsTheater).write(0_u32);
+        (&raw mut (*this).IsTurretEquipped).write(0_u32);
+        (&raw mut (*this).IsRepairable).write(0_u32);
+        (&raw mut (*this).IsCrew).write(0_u32);
+        (&raw mut (*this).IsRemappable).write(0_u32);
+        (&raw mut (*this).IsCloakable).write(0_u32);
+        (&raw mut (*this).IsSelfHealing).write(0_u32);
+        (&raw mut (*this).IsExploding).write(0_u32);
+        (&raw mut (*this).IsTwoShooter).write(0_u32);
+        (&raw mut (*this).IsBuildable).write(0_u32);
+        (&raw mut (*this).IsTransporter).write(0_u32);
+        (&raw mut (*this).MZone).write(0_u8);
+        (&raw mut (*this).ThreatRange).write(0_u16);
+        (&raw mut (*this).MaxPassengers).write(0_i32);
+        (&raw mut (*this).SightRange).write(0_i32);
+        (&raw mut (*this).Cost).write(0_i32);
+        (&raw mut (*this).Level).write(0_u32);
+        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Risk).write(0_i32);
+        (&raw mut (*this).Reward).write(0_i32);
+        (&raw mut (*this).MaxSpeed).write(0_u8);
+        (&raw mut (*this).Speed).write((0 as c_char));
+        (&raw mut (*this).MaxAmmo).write(0_i32);
+        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).CameoData).write(std::ptr::null());
+        (&raw mut (*this).Rotation).write(0_i32);
+        (&raw mut (*this).ROT).write(0_i32);
+        (&raw mut (*this).PrimaryWeapon).write(std::ptr::null());
+        (&raw mut (*this).SecondaryWeapon).write(std::ptr::null());
+        (&raw mut (*this).HorizontalOffset).write(0_i32);
+        (&raw mut (*this).VerticalOffset).write(0_i32);
+        (&raw mut (*this).PrimaryOffset).write(0_i32);
+        (&raw mut (*this).PrimaryLateral).write(0_i32);
+        (&raw mut (*this).SecondaryOffset).write(0_i32);
+        (&raw mut (*this).SecondaryLateral).write(0_i32);
+        (&raw mut (*this).Points).write(0_i32);
+        (&raw mut (*this).Scenario).write(0_u8);
+    }
+    pub unsafe fn Max_Passengers(this: *const Self) -> i32 {
+        return ((*this).MaxPassengers);
+    }
+}
+impl Default for TechnoTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: TechnoTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct BuildingTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Remap: RemapType,
+    pub IsDoubleOwned: u32,
+    pub IsInvisible: u32,
+    pub IsLeader: u32,
+    pub IsScanner: u32,
+    pub IsNominal: u32,
+    pub IsTheater: u32,
+    pub IsTurretEquipped: u32,
+    pub IsRepairable: u32,
+    pub IsCrew: u32,
+    pub IsRemappable: u32,
+    pub IsCloakable: u32,
+    pub IsSelfHealing: u32,
+    pub IsExploding: u32,
+    pub IsTwoShooter: u32,
+    pub IsBuildable: u32,
+    pub IsTransporter: u32,
+    pub MZone: MZoneType,
+    pub ThreatRange: u16,
+    pub MaxPassengers: i32,
+    pub SightRange: i32,
+    pub Cost: i32,
+    pub Level: u32,
+    pub Prerequisite: i64,
+    pub Risk: i32,
+    pub Reward: i32,
+    pub MaxSpeed: MPHType,
+    pub Speed: SpeedType,
+    pub MaxAmmo: i32,
+    pub Ownable: i64,
+    pub CameoData: *const c_void,
+    pub Rotation: i32,
+    pub ROT: i32,
+    pub PrimaryWeapon: *const WeaponTypeClass,
+    pub SecondaryWeapon: *const WeaponTypeClass,
+    pub HorizontalOffset: i32,
+    pub VerticalOffset: i32,
+    pub PrimaryOffset: i32,
+    pub PrimaryLateral: i32,
+    pub SecondaryOffset: i32,
+    pub SecondaryLateral: i32,
+    pub Points: i32,
+    pub Scenario: u8,
+    pub IsBibbed: u32,
+    pub IsFake: u32,
+    pub IsWall: u32,
+    pub IsFactory: u32,
+    pub IsSimpleDamage: u32,
+    pub IsSturdy: u32,
+    pub IsCaptureable: u32,
+    pub IsRegulated: u32,
+    pub IsUnsellable: u32,
+    pub ToBuild: RTTIType,
+    pub ExitPoint: u32,
+    pub ExitList: *const i16,
+    pub Type: StructType,
+    pub CanEnter: u64,
+    pub StartFace: DirType,
+    pub Capacity: u32,
+    pub Power: i32,
+    pub Drain: i32,
+    pub Size: BSizeType,
+    pub Anims: [AnimControlType; 6],
+    pub OccupyList: *const i16,
+    pub OverlapList: *const i16,
+    pub BuildupData: *const c_void,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct UnitTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Remap: RemapType,
+    pub IsDoubleOwned: u32,
+    pub IsInvisible: u32,
+    pub IsLeader: u32,
+    pub IsScanner: u32,
+    pub IsNominal: u32,
+    pub IsTheater: u32,
+    pub IsTurretEquipped: u32,
+    pub IsRepairable: u32,
+    pub IsCrew: u32,
+    pub IsRemappable: u32,
+    pub IsCloakable_TechnoTypeClass: u32,
+    pub IsSelfHealing: u32,
+    pub IsExploding: u32,
+    pub IsTwoShooter: u32,
+    pub IsBuildable: u32,
+    pub IsTransporter: u32,
+    pub MZone: MZoneType,
+    pub ThreatRange: u16,
+    pub MaxPassengers: i32,
+    pub SightRange: i32,
+    pub Cost: i32,
+    pub Level: u32,
+    pub Prerequisite: i64,
+    pub Risk: i32,
+    pub Reward: i32,
+    pub MaxSpeed: MPHType,
+    pub Speed_TechnoTypeClass: SpeedType,
+    pub MaxAmmo: i32,
+    pub Ownable: i64,
+    pub CameoData: *const c_void,
+    pub Rotation: i32,
+    pub ROT_TechnoTypeClass: i32,
+    pub PrimaryWeapon: *const WeaponTypeClass,
+    pub SecondaryWeapon: *const WeaponTypeClass,
+    pub HorizontalOffset: i32,
+    pub VerticalOffset: i32,
+    pub PrimaryOffset: i32,
+    pub PrimaryLateral: i32,
+    pub SecondaryOffset: i32,
+    pub SecondaryLateral: i32,
+    pub Points: i32,
+    pub Scenario: u8,
+    pub IsGapper: u32,
+    pub IsNoFireWhileMoving: u32,
+    pub IsCrateGoodie: u32,
+    pub IsPieceOfEight: u32,
+    pub IsCrusher: u32,
+    pub IsToHarvest: u32,
+    pub IsChunkyShape: u32,
+    pub IsRadarEquipped: u32,
+    pub IsFireAnim: u32,
+    pub IsLockTurret: u32,
+    pub IsTracked: u32,
+    pub IsGigundo: u32,
+    pub IsCloakable: u32,
+    pub IsAnimating: u32,
+    pub Type: UnitType,
+    pub Speed: SpeedType,
+    pub ROT: u8,
+    pub TurretOffset: i8,
+    pub Mission: MissionType,
+    pub Explosion: AnimType,
+    pub MaxSize: i32,
+}
+pub type PipEnum = u8;
+pub const PipEnum_PIP_EMPTY: PipEnum = 0;
+pub const PipEnum_PIP_FULL: PipEnum = 1;
+pub const PipEnum_PIP_COMMANDO: PipEnum = 2;
+pub const PipEnum_PIP_ENGINEER: PipEnum = 3;
+pub const PipEnum_PIP_MEDIC: PipEnum = 4;
+pub const PipEnum_PIP_PRIMARY: PipEnum = 5;
+pub const PipEnum_PIP_PRI: PipEnum = 6;
+pub const PipEnum_PIP_NUMBERS: PipEnum = 7;
+pub const PipEnum_PIP_LETTERF: PipEnum = 8;
+pub const PipEnum_PIP_DECOY: PipEnum = 9;
+pub const PipEnum_PIP_COUNT: PipEnum = 10;
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct InfantryTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Remap: RemapType,
+    pub IsDoubleOwned: u32,
+    pub IsInvisible: u32,
+    pub IsLeader: u32,
+    pub IsScanner: u32,
+    pub IsNominal: u32,
+    pub IsTheater: u32,
+    pub IsTurretEquipped: u32,
+    pub IsRepairable: u32,
+    pub IsCrew: u32,
+    pub IsRemappable: u32,
+    pub IsCloakable: u32,
+    pub IsSelfHealing: u32,
+    pub IsExploding: u32,
+    pub IsTwoShooter: u32,
+    pub IsBuildable: u32,
+    pub IsTransporter: u32,
+    pub MZone: MZoneType,
+    pub ThreatRange: u16,
+    pub MaxPassengers: i32,
+    pub SightRange: i32,
+    pub Cost: i32,
+    pub Level: u32,
+    pub Prerequisite: i64,
+    pub Risk: i32,
+    pub Reward: i32,
+    pub MaxSpeed: MPHType,
+    pub Speed: SpeedType,
+    pub MaxAmmo: i32,
+    pub Ownable: i64,
+    pub CameoData: *const c_void,
+    pub Rotation: i32,
+    pub ROT: i32,
+    pub PrimaryWeapon: *const WeaponTypeClass,
+    pub SecondaryWeapon: *const WeaponTypeClass,
+    pub HorizontalOffset: i32,
+    pub VerticalOffset: i32,
+    pub PrimaryOffset: i32,
+    pub PrimaryLateral: i32,
+    pub SecondaryOffset: i32,
+    pub SecondaryLateral: i32,
+    pub Points: i32,
+    pub Scenario: u8,
+    pub IsFemale: u32,
+    pub IsCrawling: u32,
+    pub IsCapture: u32,
+    pub IsFraidyCat: u32,
+    pub IsCivilian: u32,
+    pub IsAvoidingTiberium: u32,
+    pub IsDog: u32,
+    pub IsBomber: u32,
+    pub IsRemapOverride: u32,
+    pub OverrideRemap: *const c_void,
+    pub Pip: PipEnum,
+    pub IsEngineer: u32,
+    pub Type: InfantryType,
+    pub DoControls: [DoInfoStruct; 21],
+    pub DoControlsVirtual: [DoInfoStruct; 21],
+    pub FireLaunch: c_char,
+    pub ProneLaunch: c_char,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct AircraftTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Remap: RemapType,
+    pub IsDoubleOwned: u32,
+    pub IsInvisible: u32,
+    pub IsLeader: u32,
+    pub IsScanner: u32,
+    pub IsNominal: u32,
+    pub IsTheater: u32,
+    pub IsTurretEquipped: u32,
+    pub IsRepairable: u32,
+    pub IsCrew: u32,
+    pub IsRemappable: u32,
+    pub IsCloakable: u32,
+    pub IsSelfHealing: u32,
+    pub IsExploding: u32,
+    pub IsTwoShooter: u32,
+    pub IsBuildable: u32,
+    pub IsTransporter: u32,
+    pub MZone: MZoneType,
+    pub ThreatRange: u16,
+    pub MaxPassengers: i32,
+    pub SightRange: i32,
+    pub Cost: i32,
+    pub Level: u32,
+    pub Prerequisite: i64,
+    pub Risk: i32,
+    pub Reward: i32,
+    pub MaxSpeed: MPHType,
+    pub Speed: SpeedType,
+    pub MaxAmmo: i32,
+    pub Ownable: i64,
+    pub CameoData: *const c_void,
+    pub Rotation: i32,
+    pub ROT_TechnoTypeClass: i32,
+    pub PrimaryWeapon: *const WeaponTypeClass,
+    pub SecondaryWeapon: *const WeaponTypeClass,
+    pub HorizontalOffset: i32,
+    pub VerticalOffset: i32,
+    pub PrimaryOffset: i32,
+    pub PrimaryLateral: i32,
+    pub SecondaryOffset: i32,
+    pub SecondaryLateral: i32,
+    pub Points: i32,
+    pub Scenario: u8,
+    pub IsFixedWing: u32,
+    pub IsLandable: u32,
+    pub IsRotorEquipped: u32,
+    pub IsRotorCustom: u32,
+    pub Type: AircraftType,
+    pub ROT: u8,
+    pub Mission: MissionType,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct VesselTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Remap: RemapType,
+    pub IsDoubleOwned: u32,
+    pub IsInvisible: u32,
+    pub IsLeader: u32,
+    pub IsScanner: u32,
+    pub IsNominal: u32,
+    pub IsTheater: u32,
+    pub IsTurretEquipped: u32,
+    pub IsRepairable: u32,
+    pub IsCrew: u32,
+    pub IsRemappable: u32,
+    pub IsCloakable: u32,
+    pub IsSelfHealing: u32,
+    pub IsExploding: u32,
+    pub IsTwoShooter: u32,
+    pub IsBuildable: u32,
+    pub IsTransporter: u32,
+    pub MZone: MZoneType,
+    pub ThreatRange: u16,
+    pub MaxPassengers: i32,
+    pub SightRange: i32,
+    pub Cost: i32,
+    pub Level: u32,
+    pub Prerequisite: i64,
+    pub Risk: i32,
+    pub Reward: i32,
+    pub MaxSpeed: MPHType,
+    pub Speed: SpeedType,
+    pub MaxAmmo: i32,
+    pub Ownable: i64,
+    pub CameoData: *const c_void,
+    pub Rotation: i32,
+    pub ROT: i32,
+    pub PrimaryWeapon: *const WeaponTypeClass,
+    pub SecondaryWeapon: *const WeaponTypeClass,
+    pub HorizontalOffset: i32,
+    pub VerticalOffset: i32,
+    pub PrimaryOffset: i32,
+    pub PrimaryLateral: i32,
+    pub SecondaryOffset: i32,
+    pub SecondaryLateral: i32,
+    pub Points: i32,
+    pub Scenario: u8,
+    pub Type: VesselType,
+    pub IsSub: u32,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct AnimTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Type: AnimType,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct BulletTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Type: BulletType,
+    pub IsAntiGround: u32,
+    pub IsAntiAircraft: u32,
+    pub IsDropping: u32,
+    pub IsSubSurface: u32,
+    pub IsInaccurate: u32,
+    pub ROT: i32,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct OverlayTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName: [c_char; 24],
+    pub FullName_AbstractTypeClass: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub IsTheater: u32,
+    pub IsCrate: u32,
+    pub IsWall: u32,
+    pub IsWooden: u32,
+    pub Type: OverlayType,
+    pub FullName: i32,
+    pub Land: LandType,
+    pub DamageLevels: i32,
+    pub DamagePoints: i32,
+}
+impl OverlayTypeClass {
+pub unsafe fn Get_Image_Data(this: *const Self) -> *const c_void {
+        return ((*this).ImageData);
+    }
+pub unsafe fn As_Reference(mut type_: OverlayType) -> *const OverlayTypeClass {
+        return &((*std::cell::LazyCell::force_mut(&mut *&raw mut OverlayTypes_215))
+            [(type_ as i32) as usize]);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct HouseTypeClass {
+    pub House: HousesType,
+    pub IniName: *const c_char,
+    pub FullName: i32,
+    pub Suffix: [c_char; 4],
+    pub Lemon: u32,
+    pub Color: u8,
+    pub BrightColor: u8,
+    pub RemapTable: *const u8,
+    pub RemapColor: PlayerColorType,
+    pub Prefix: c_char,
+    pub FirepowerBias: f32,
+    pub GroundspeedBias: f32,
+    pub AirspeedBias: f32,
+    pub ArmorBias: f32,
+    pub ROFBias: f32,
+    pub CostBias: f32,
+    pub BuildSpeedBias: f32,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct TeamTypeClass {
+    pub IsActive: u32,
+    pub IsRoundAbout: u32,
+    pub IsLearning: u32,
+    pub IsSuicide: u32,
+    pub IsAutocreate: u32,
+    pub IsMercenary: u32,
+    pub IsPrebuilt: u32,
+    pub IsReinforcable: u32,
+    pub IsTransient: u32,
+    pub RecruitPriority: i32,
+    pub InitNum: u8,
+    pub MaxAllowed: u8,
+    pub Fear: u8,
+    pub House: HousesType,
+    pub MissionCount: i32,
+    pub MissionList: [TeamMissionStruct; 20],
+    pub ClassCount: u8,
+    pub Class: [*const TechnoTypeClass; 5],
+    pub DesiredNum: [u8; 5],
+    pub SaveLoadPadding: [u8; 32],
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct UnitTrackerClass {
+    pub UnitTotals: *mut i64,
+    pub UnitCount: i32,
+    pub InNetworkFormat: i32,
+}
+impl UnitTrackerClass {
+    pub unsafe fn construct_1(this: *mut Self, mut count: i32) {
+        (&raw mut (*this).UnitTotals).write(std::ptr::null_mut());
+        (&raw mut (*this).UnitCount).write(count);
+        (&raw mut (*this).InNetworkFormat).write(0);
+    }
+}
+impl Default for UnitTrackerClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: UnitTrackerClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_ {
+    Items: [*mut SessionClass_SessionPlayerRecorder; 1024],
+    ActiveCount: i32,
+}
+impl DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_ {
+    pub unsafe fn Count(this: *const Self) -> i32 {
+        return ((*this).ActiveCount);
+    }
+    pub unsafe fn operator_index_16(
+        this: *mut Self,
+        mut index: i32,
+    ) -> *mut *mut SessionClass_SessionPlayerRecorder {
+        return &mut ((*this).Items[(index) as usize]);
+    }
+}
+impl Default for DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_ {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_ =
+                    std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct DynamicVectorClass_ObjectClass_ptr_ {
+    Items: [*mut ObjectClass; 1024],
+    ActiveCount: i32,
+}
+impl DynamicVectorClass_ObjectClass_ptr_ {
+    pub unsafe fn construct_1(this: *mut Self, mut count: i32) {
+        (&raw mut (*this).Items).write([std::ptr::null_mut(); 1024]);
+        (&raw mut (*this).ActiveCount).write(0);
+    }
+    pub unsafe fn Delete_All(this: *mut Self) {
+        (*this).ActiveCount = 0;
+    }
+    pub unsafe fn Add(this: *mut Self, mut object: *const *mut ObjectClass) -> i32 {
+        if (((*this).ActiveCount) >= (1024)) {
+            return (-1_i32);
+        }
+        (*this).Items[((*this).ActiveCount) as usize] = (*object);
+        return ((*this).ActiveCount.postfix_inc());
+    }
+    pub unsafe fn Count(this: *const Self) -> i32 {
+        return ((*this).ActiveCount);
+    }
+    pub unsafe fn operator_index_16(this: *mut Self, mut index: i32) -> *mut *mut ObjectClass {
+        return &mut ((*this).Items[(index) as usize]);
+    }
+}
+impl Default for DynamicVectorClass_ObjectClass_ptr_ {
+    fn default() -> Self {
+        unsafe {
+            DynamicVectorClass_ObjectClass_ptr_ {
+                Items: [std::ptr::null_mut(); 1024],
+                ActiveCount: 0_i32,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct DynamicVectorClass_HouseClass_ptr_ {
+    Items: [*mut HouseClass; 1024],
+    ActiveCount: i32,
+}
+impl DynamicVectorClass_HouseClass_ptr_ {
+    pub unsafe fn Ptr_8(this: *mut Self, mut index: i32) -> *mut *mut HouseClass {
+        return &mut ((*this).Items[(index) as usize]);
+    }
+}
+impl Default for DynamicVectorClass_HouseClass_ptr_ {
+    fn default() -> Self {
+        unsafe {
+            DynamicVectorClass_HouseClass_ptr_ {
+                Items: [std::ptr::null_mut(); 1024],
+                ActiveCount: 0_i32,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct DynamicVectorClass_AnimClass_ptr_ {
+    Items: [*mut AnimClass; 1024],
+    ActiveCount: i32,
+}
+impl DynamicVectorClass_AnimClass_ptr_ {
+    pub unsafe fn Count(this: *const Self) -> i32 {
+        return ((*this).ActiveCount);
+    }
+    pub unsafe fn Ptr_8(this: *mut Self, mut index: i32) -> *mut *mut AnimClass {
+        return &mut ((*this).Items[(index) as usize]);
+    }
+}
+impl Default for DynamicVectorClass_AnimClass_ptr_ {
+    fn default() -> Self {
+        unsafe {
+            DynamicVectorClass_AnimClass_ptr_ {
+                Items: [std::ptr::null_mut(); 1024],
+                ActiveCount: 0_i32,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct TFixedIHeapClass_UnitTypeClass_ {
+    Storage: [u8; 32768],
+    ActiveCount: i32,
+}
+impl TFixedIHeapClass_UnitTypeClass_ {
+    pub unsafe fn operator_index_8(this: *mut Self, mut index: i32) -> *mut UnitTypeClass {
+        return &mut (*(((*this).Storage.as_mut_ptr().offset(
+            ((index as usize).wrapping_mul((::std::mem::size_of::<UnitTypeClass>() as usize)))
+                as isize,
+        )) as *mut UnitTypeClass));
+    }
+}
+impl Default for TFixedIHeapClass_UnitTypeClass_ {
+    fn default() -> Self {
+        unsafe {
+            TFixedIHeapClass_UnitTypeClass_ {
+                Storage: [0_u8; 32768],
+                ActiveCount: 0_i32,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct TFixedIHeapClass_InfantryTypeClass_ {
+    Storage: [u8; 32768],
+    ActiveCount: i32,
+}
+impl TFixedIHeapClass_InfantryTypeClass_ {
+    pub unsafe fn operator_index_8(this: *mut Self, mut index: i32) -> *mut InfantryTypeClass {
+        return &mut (*(((*this).Storage.as_mut_ptr().offset(
+            ((index as usize).wrapping_mul((::std::mem::size_of::<InfantryTypeClass>() as usize)))
+                as isize,
+        )) as *mut InfantryTypeClass));
+    }
+}
+impl Default for TFixedIHeapClass_InfantryTypeClass_ {
+    fn default() -> Self {
+        unsafe {
+            TFixedIHeapClass_InfantryTypeClass_ {
+                Storage: [0_u8; 32768],
+                ActiveCount: 0_i32,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct SidebarClass_SidebarColumn {
+    pub IsToRedraw: u32,
+}
+impl SidebarClass_SidebarColumn {
+    pub unsafe fn Flag_To_Redraw(this: *mut Self) {
+        (*this).IsToRedraw = 1_u32;
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct SidebarClass {
+    pub SideX: i32,
+    pub SideY: i32,
+    pub SideBarWidth: i32,
+    pub SideWidth: i32,
+    pub SideHeight: i32,
+    pub TopHeight: i32,
+    pub MaxVisible: i32,
+    pub ButtonOneWidth: i32,
+    pub ButtonTwoWidth: i32,
+    pub ButtonThreeWidth: i32,
+    pub ButtonHeight: i32,
+    pub Column: [SidebarClass_SidebarColumn; 2],
+    pub IsSidebarActive: u32,
+    pub IsToRedraw: u32,
+    pub IsRepairActive: u32,
+    pub IsUpgradeActive: u32,
+    pub IsDemolishActive: u32,
+}
+impl Default for SidebarClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SidebarClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct RadarClass {
+    pub SideX: i32,
+    pub SideY: i32,
+    pub SideBarWidth: i32,
+    pub SideWidth: i32,
+    pub SideHeight: i32,
+    pub TopHeight: i32,
+    pub MaxVisible: i32,
+    pub ButtonOneWidth: i32,
+    pub ButtonTwoWidth: i32,
+    pub ButtonThreeWidth: i32,
+    pub ButtonHeight: i32,
+    pub Column: [SidebarClass_SidebarColumn; 2],
+    pub IsSidebarActive: u32,
+    pub IsToRedraw: u32,
+    pub IsRepairActive: u32,
+    pub IsUpgradeActive: u32,
+    pub IsDemolishActive: u32,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct MapClass_LayerList {}
+impl MapClass_LayerList {
+    pub unsafe fn Count(this: *const Self) -> i32 {
+        return (0);
+    }
+    pub unsafe fn operator_index(this: *const Self, mut index: i32) -> *const ObjectClass {
+        return std::ptr::null();
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct MapClass {
+    pub SideX: i32,
+    pub SideY: i32,
+    pub SideBarWidth: i32,
+    pub SideWidth: i32,
+    pub SideHeight: i32,
+    pub TopHeight: i32,
+    pub MaxVisible: i32,
+    pub ButtonOneWidth: i32,
+    pub ButtonTwoWidth: i32,
+    pub ButtonThreeWidth: i32,
+    pub ButtonHeight: i32,
+    pub Column_SidebarClass: [SidebarClass_SidebarColumn; 2],
+    pub IsSidebarActive: u32,
+    pub IsToRedraw: u32,
+    pub IsRepairActive: u32,
+    pub IsUpgradeActive: u32,
+    pub IsDemolishActive: u32,
+    pub UnitShadow: *const c_void,
+    pub UnitShadowAir: *const c_void,
+    pub TacPixelX: i32,
+    pub ProximityCheck: bool,
+    pub TacPixelY: i32,
+    pub MapCellX: i32,
+    pub MapCellY: i32,
+    pub MapCellWidth: i32,
+    pub MapCellHeight: i32,
+    pub TotalValue: i64,
+    pub XSize: i32,
+    pub YSize: i32,
+    pub Size: i32,
+    pub TiberiumGrowth: [i16; 50],
+    pub TiberiumGrowthCount: i32,
+    pub TiberiumSpread: [i16; 50],
+    pub TiberiumSpreadCount: i32,
+    pub TiberiumScan: i16,
+    pub IsForwardScan: u32,
+    pub PendingObjectPtr: *mut TechnoClass,
+    pub PendingObject: *const TechnoTypeClass,
+    pub PendingHouse: HousesType,
+    pub IsTargettingMode: u32,
+    pub IsSellMode: u32,
+    pub FadingLight: [u8; 256],
+    pub FadingShade: u8,
+    pub Layer: [MapClass_LayerList; 8],
+    pub Cells: *mut CellClass,
+    pub ZoneCell: i16,
+    pub ZoneOffset: i32,
+    pub Column: [RadarClass; 2],
+    pub SaveLoadPadding: [u8; 1024],
+}
+impl Default for MapClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: MapClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct DifficultyClass {
+    pub FirepowerBias: f32,
+    pub GroundspeedBias: f32,
+    pub AirspeedBias: f32,
+    pub ArmorBias: f32,
+    pub ROFBias: f32,
+    pub CostBias: f32,
+    pub BuildSpeedBias: f32,
+    pub RepairDelay: f32,
+    pub BuildDelay: f32,
+    pub IsBuildSlowdown: u32,
+    pub IsWallDestroyer: u32,
+    pub IsWoodDestroyer: u32,
+    pub IsContentScan: u32,
+}
+impl Default for DifficultyClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: DifficultyClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct WarheadTypeClass {
+    pub ID: i32,
+    pub Modifier: [i32; 16],
+    pub SpreadFactor: i32,
+    pub IsWallDestroyer: u32,
+    pub IsWoodDestroyer: u32,
+    pub IsHE: u32,
+    pub Damage: i32,
+    pub InfantryDeath: i32,
+    pub IsOrganic: u32,
+}
+impl Default for WarheadTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: WarheadTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct WeaponTypeClass {
+    pub ID: i32,
+    pub Attack: i32,
+    pub Range: i32,
+    pub ROF: i32,
+    pub Bullet: *const BulletTypeClass,
+    pub WarheadPtr: *const WarheadTypeClass,
+    pub IsSupressed: u32,
+    pub IsTurboBoosted: u32,
+    pub IsElectric: u32,
+    pub MaxSpeed: i32,
+    pub Anim: AnimType,
+    pub Sound: i32,
+    pub Burst: i32,
+}
+impl Default for WeaponTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: WeaponTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct HouseClass_HouseControl {
+    pub TechLevel: i32,
+}
+#[repr(C)]
+
+pub struct HouseClass {
+    pub ActiveBScan: u64,
+    pub ActiveUScan: u64,
+    pub UScan: u64,
+    pub Capacity: i64,
+    pub Tiberium: i64,
+    pub FlagHome: i16,
+    pub IsStarted: u32,
+    pub IsTiberiumShort: u32,
+    pub IsBaseBuilding: u32,
+    pub HarvestedCredits: u32,
+    pub IsDefeated: u32,
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub ActLike: HousesType,
+    pub Enemy: HousesType,
+    pub IsHuman: u32,
+    pub IsPlayerControl: u32,
+    pub IsDiscovered: u32,
+    pub IsActive: u32,
+    pub IsQueuedMovementToggle: u32,
+    pub FirepowerBias: fixed,
+    pub GroundspeedBias: fixed,
+    pub AirspeedBias: fixed,
+    pub ArmorBias: fixed,
+    pub ROFBias: fixed,
+    pub CostBias: fixed,
+    pub BuildSpeedBias: fixed,
+    pub IQ: i32,
+    pub Difficulty: DiffType,
+    pub Class: *mut HouseTypeClass,
+    pub PointTotal: i32,
+    pub UnitsLost: i32,
+    pub BuildingsLost: i32,
+    pub UnitsKilled: [i32; 20],
+    pub BuildingsKilled: [i32; 20],
+    pub DestroyedBuildings: *mut UnitTrackerClass,
+    pub DestroyedUnits: *mut UnitTrackerClass,
+    pub DestroyedInfantry: *mut UnitTrackerClass,
+    pub DestroyedAircraft: *mut UnitTrackerClass,
+    pub UnitToTeleport: u16,
+    pub WhoLastHurtMe: HousesType,
+    pub BScan: i32,
+    pub IsThieved: u32,
+    pub RadarSpied: i32,
+    pub IScan: u64,
+    pub ActiveIScan: u64,
+    pub ToCapture: u16,
+    pub SuperWeapon: [SuperClass; 8],
+    pub Power: i64,
+    pub Drain: i64,
+    pub IsVisionary: u32,
+    pub IsGPSActive: u32,
+    pub CurUnits: u32,
+    pub CurBuildings: u32,
+    pub CurInfantry: u32,
+    pub CurAircraft: u32,
+    pub TotalCrates: *mut UnitTrackerClass,
+    pub RemapColor: PlayerColorType,
+    pub Control: HouseClass_HouseControl,
+}
+pub type CrateType = c_char;
+pub const CrateType_CRATE_MONEY: CrateType = 0;
+pub const CrateType_CRATE_UNIT: CrateType = 1;
+pub const CrateType_CRATE_PARA_BOMB: CrateType = 2;
+pub const CrateType_CRATE_HEAL_BASE: CrateType = 3;
+pub const CrateType_CRATE_CLOAK: CrateType = 4;
+pub const CrateType_CRATE_EXPLOSION: CrateType = 5;
+pub const CrateType_CRATE_NAPALM: CrateType = 6;
+pub const CrateType_CRATE_SQUAD: CrateType = 7;
+pub const CrateType_CRATE_DARKNESS: CrateType = 8;
+pub const CrateType_CRATE_REVEAL: CrateType = 9;
+pub const CrateType_CRATE_SONAR: CrateType = 10;
+pub const CrateType_CRATE_ARMOR: CrateType = 11;
+pub const CrateType_CRATE_SPEED: CrateType = 12;
+pub const CrateType_CRATE_FIREPOWER: CrateType = 13;
+pub const CrateType_CRATE_ICBM: CrateType = 14;
+pub const CrateType_CRATE_TIMEQUAKE: CrateType = 15;
+pub const CrateType_CRATE_INVULN: CrateType = 16;
+pub const CrateType_CRATE_VORTEX: CrateType = 17;
+pub const CrateType_CRATE_COUNT: CrateType = 18;
+pub const CrateType_CRATE_FIRST: CrateType = 0;
+pub type RulesClass_eHealthBarDisplayMode = u32;
+pub const RulesClass_eHealthBarDisplayMode_HB_DAMAGED: RulesClass_eHealthBarDisplayMode = 0;
+pub const RulesClass_eHealthBarDisplayMode_HB_ALWAYS: RulesClass_eHealthBarDisplayMode = 1;
+pub const RulesClass_eHealthBarDisplayMode_HB_SELECTED: RulesClass_eHealthBarDisplayMode = 2;
+pub type RulesClass_eResourceBarDisplayMode = u32;
+pub const RulesClass_eResourceBarDisplayMode_RB_SELECTED: RulesClass_eResourceBarDisplayMode = 0;
+pub const RulesClass_eResourceBarDisplayMode_RB_ALWAYS: RulesClass_eResourceBarDisplayMode = 1;
+#[repr(C)]
+
+pub struct RulesClass {
+    pub AVMineDamage: i32,
+    pub APMineDamage: i32,
+    pub BridgeStrength: i32,
+    pub CloseEnoughDistance: i32,
+    pub ProneDamageBias: fixed,
+    pub C4Delay: fixed,
+    pub RandomAnimateTime: fixed,
+    pub Incoming: MPHType,
+    pub IsScatter: u32,
+    pub CrushDistance: i32,
+    pub GemValue: i32,
+    pub GoldValue: i32,
+    pub IQCrush: i32,
+    pub IQGuardArea: i32,
+    pub OreDumpRate: i32,
+    pub TiberiumLongScan: i32,
+    pub TiberiumShortScan: i32,
+    pub IsAutoCrush: u32,
+    pub IsExplosiveHarvester: u32,
+    pub IsMineAware: u32,
+    pub BaseSizeAdd: i32,
+    pub PowerSurplus: i32,
+    pub AttackInterval: i32,
+    pub PowerEmergencyFraction: u16,
+    pub RefineryLimit: i32,
+    pub RefineryRatio: u16,
+    pub BarracksLimit: i32,
+    pub BarracksRatio: u16,
+    pub WarLimit: i32,
+    pub WarRatio: u16,
+    pub DefenseLimit: i32,
+    pub DefenseRatio: u16,
+    pub AALimit: i32,
+    pub AARatio: u16,
+    pub TeslaLimit: i32,
+    pub TeslaRatio: u16,
+    pub HelipadLimit: i32,
+    pub HelipadRatio: u16,
+    pub AirstripLimit: i32,
+    pub AirstripRatio: u16,
+    pub MaxIQ: i32,
+    pub IQProduction: i32,
+    pub IQAircraft: i32,
+    pub IQHarvester: i32,
+    pub InfantryReserve: i32,
+    pub InfantryBaseMult: i32,
+    pub IsComputerParanoid: bool,
+    pub AllowSuperWeapons: bool,
+    pub CloakDelay: i32,
+    pub BailCount: i32,
+    pub ConditionGreen: fixed,
+    pub ConditionYellow: fixed,
+    pub ConditionRed: fixed,
+    pub RepairRate: i32,
+    pub BaseDefenseDelay: i32,
+    pub IsTreeTarget: bool,
+    pub IsSmartDefense: bool,
+    pub IQContentScan: i32,
+    pub SupressRadius: i32,
+    pub NervousBias: fixed,
+    pub TurboBoost: i32,
+    pub ExplosionSpread: i32,
+    pub SuspendPriority: i32,
+    pub RefundPercent: i32,
+    pub URepairStep: i32,
+    pub URepairPercent: i32,
+    pub RepairStep: i32,
+    pub RepairPercent: i32,
+    pub HealthBarDisplayMode: RulesClass_eHealthBarDisplayMode,
+    pub ResourceBarDisplayMode: RulesClass_eResourceBarDisplayMode,
+    pub BuildSpeedBias: fixed,
+    pub CrateRadius: i32,
+    pub IQScatter: i32,
+    pub SoloCrateMoney: i32,
+    pub UnitCrateType: UnitType,
+    pub SilverCrate: CrateType,
+    pub WoodCrate: CrateType,
+    pub WaterCrate: CrateType,
+    pub IsMPCrates: u32,
+    pub IsTGrowth: u32,
+    pub IsTSpread: u32,
+    pub Diff: [DifficultyClass; 3],
+}
+impl Default for RulesClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: RulesClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct SessionClass_SessionPlayerRecorder_Inner {
+    pub ID: HousesType,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct SessionClass_SessionPlayerRecorder {
+    pub Player: SessionClass_SessionPlayerRecorder_Inner,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct SessionClass_GameOptionsRecorder {
+    pub ScenarioIndex: i32,
+    pub Bases: i32,
+    pub Credits: i32,
+    pub Tiberium: i32,
+    pub Goodies: i32,
+    pub Ghosts: i32,
+    pub UnitCount: i32,
+    pub AIPlayers: i32,
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct SessionClass {
+    pub Players: DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_,
+    pub Options: SessionClass_GameOptionsRecorder,
+    pub Type: GameEnum,
+}
+impl Default for SessionClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SessionClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub type WaypointEnum = u8;
+pub const WaypointEnum_WAYPT_HOME: WaypointEnum = 98;
+pub const WaypointEnum_WAYPT_REINF: WaypointEnum = 99;
+pub const WaypointEnum_WAYPT_SPECIAL: WaypointEnum = 100;
+pub const WaypointEnum_WAYPT_COUNT: WaypointEnum = 101;
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct ScenarioClass {
+    pub IsTruckCrate: u32,
+    pub Scenario: i64,
+    pub Waypoint: [i32; 101],
+    pub FadeTimer: i32,
+    pub IsFadingColor: bool,
+    pub IsFadingBW: bool,
+}
+impl Default for ScenarioClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: ScenarioClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct GraphicViewPortClass {}
+impl GraphicViewPortClass {
+    pub unsafe fn construct(
+        this: *mut Self,
+        mut buffer: *const c_void,
+        mut x: i32,
+        mut y: i32,
+        mut width: i32,
+        mut height: i32,
+    ) {
+    }
+    pub unsafe fn Remap(
+        this: *mut Self,
+        mut x: i32,
+        mut y: i32,
+        mut width: i32,
+        mut height: i32,
+        mut shade: u8,
+    ) {
+    }
+    pub unsafe fn Draw_Rect(
+        this: *mut Self,
+        mut x1: i32,
+        mut y1: i32,
+        mut x2: i32,
+        mut y2: i32,
+        mut color: i32,
+    ) {
+    }
+    pub unsafe fn Draw_Line(
+        this: *mut Self,
+        mut x1: i32,
+        mut y1: i32,
+        mut x2: i32,
+        mut y2: i32,
+        mut color: i32,
+    ) {
+    }
+    pub unsafe fn Get_Graphic_Buffer(this: *const Self) -> *const c_void {
+        return std::ptr::null();
+    }
+    pub unsafe fn Get_XPos(this: *const Self) -> i32 {
+        return (0);
+    }
+    pub unsafe fn Get_YPos(this: *const Self) -> i32 {
+        return (0);
+    }
+    pub unsafe fn Fill_Rect(
+        this: *mut Self,
+        mut x1: i32,
+        mut y1: i32,
+        mut x2: i32,
+        mut y2: i32,
+        mut color: i32,
+    ) {
+    }
+}
+pub unsafe fn BStart_86(mut bench: i32) {}
+pub unsafe fn BEnd_87(mut bench: i32) {}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct MissionControlEntry {
+    pub IsNoThreat: u32,
+    pub IsZombie: u32,
+    pub IsRecruitable: u32,
+    pub IsRetaliate: u32,
+    pub IsParalyzed: u32,
+    pub IsScatter: u32,
+    pub Rate: i32,
+}
+impl MissionControlEntry {
+    pub unsafe fn Normal_Delay(this: *const Self) -> i32 {
+        return (((15) * (60)) * ((*this).Rate));
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct TeamFormDataStruct {
+    pub TeamSpeed: [SpeedType; 8],
+    pub TeamMaxSpeed: [MPHType; 8],
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct DisplayClass_LayerRecorder {}
+impl DisplayClass_LayerRecorder {
+    pub unsafe fn Count(this: *const Self) -> i32 {
+        return (0);
+    }
+    pub unsafe fn operator_index(this: *const Self, mut index: i32) -> *mut ObjectClass {
+        return std::ptr::null_mut();
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct DisplayClass {}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct RemapControlType {
+    pub BrightColor: u8,
+    pub Color: u8,
+    pub RemapTable: [u8; 256],
+    pub FontRemap: [u8; 16],
+    pub Shadow: u8,
+    pub Background: u8,
+    pub Corners: u8,
+    pub Highlight: u8,
+    pub Box: u8,
+    pub Bright: u8,
+    pub Underline: u8,
+    pub Bar: u8,
+}
+impl Default for RemapControlType {
+    fn default() -> Self {
+        unsafe {
+            RemapControlType {
+                BrightColor: 0_u8,
+                Color: 0_u8,
+                RemapTable: [0_u8; 256],
+                FontRemap: [0_u8; 16],
+                Shadow: 0_u8,
+                Background: 0_u8,
+                Corners: 0_u8,
+                Highlight: 0_u8,
+                Box: 0_u8,
+                Bright: 0_u8,
+                Underline: 0_u8,
+                Bar: 0_u8,
+            }
+        }
+    }
+}
+pub unsafe fn Lepton_To_Pixel_103(mut lepton: i32) -> i32 {
+    return (lepton);
+}
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct Facing32__107_SyncCell<T>(T);
+impl<T> std::ops::Deref for Facing32__107_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for Facing32__107_SyncCell<T> {}
+unsafe impl<T> Send for Facing32__107_SyncCell<T> {}
+
+unsafe fn __static_init_Facing32__107() -> Facing32__107_SyncCell<[u8; 256]> {
+    Facing32__107_SyncCell(unsafe { 
+        [
+            0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
+            2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
+            3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 4_u8, 4_u8, 4_u8, 4_u8, 4_u8, 4_u8, 5_u8, 5_u8, 5_u8,
+            5_u8, 5_u8, 5_u8, 5_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 7_u8, 7_u8, 7_u8,
+            7_u8, 7_u8, 7_u8, 7_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8, 9_u8, 9_u8, 9_u8,
+            9_u8, 9_u8, 9_u8, 9_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 11_u8, 11_u8,
+            11_u8, 11_u8, 11_u8, 11_u8, 11_u8, 12_u8, 12_u8, 12_u8, 12_u8, 12_u8, 12_u8, 12_u8,
+            12_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8, 14_u8, 14_u8, 14_u8,
+            14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8,
+            15_u8, 15_u8, 15_u8, 16_u8, 16_u8, 16_u8, 16_u8, 16_u8, 16_u8, 16_u8, 16_u8, 16_u8,
+            16_u8, 16_u8, 17_u8, 17_u8, 17_u8, 17_u8, 17_u8, 17_u8, 17_u8, 17_u8, 17_u8, 18_u8,
+            18_u8, 18_u8, 18_u8, 18_u8, 18_u8, 18_u8, 18_u8, 18_u8, 19_u8, 19_u8, 19_u8, 19_u8,
+            19_u8, 19_u8, 19_u8, 19_u8, 19_u8, 19_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8,
+            21_u8, 21_u8, 21_u8, 21_u8, 21_u8, 21_u8, 21_u8, 22_u8, 22_u8, 22_u8, 22_u8, 22_u8,
+            22_u8, 22_u8, 23_u8, 23_u8, 23_u8, 23_u8, 23_u8, 23_u8, 23_u8, 24_u8, 24_u8, 24_u8,
+            24_u8, 24_u8, 24_u8, 24_u8, 25_u8, 25_u8, 25_u8, 25_u8, 25_u8, 25_u8, 25_u8, 26_u8,
+            26_u8, 26_u8, 26_u8, 26_u8, 26_u8, 26_u8, 27_u8, 27_u8, 27_u8, 27_u8, 27_u8, 27_u8,
+            27_u8, 28_u8, 28_u8, 28_u8, 28_u8, 28_u8, 28_u8, 28_u8, 28_u8, 29_u8, 29_u8, 29_u8,
+            29_u8, 29_u8, 29_u8, 29_u8, 29_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8,
+            30_u8, 30_u8, 31_u8, 31_u8, 31_u8, 31_u8, 31_u8, 31_u8, 31_u8, 31_u8, 31_u8, 0_u8,
+            0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
+        ]
+    
+    })
+}
+
+/// The static, initialised exactly once.
+pub static Facing32__107: std::sync::OnceLock<Facing32__107_SyncCell<[u8; 256]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn Facing32__107_get() -> &'static [u8; 256] {
+    &Facing32__107.get_or_init(|| unsafe { __static_init_Facing32__107() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn Facing32__107_get_mut() -> &'static mut [u8; 256] {
+    let cell = Facing32__107.get_or_init(|| unsafe { __static_init_Facing32__107() });
+    &mut (*(cell as *const Facing32__107_SyncCell<[u8; 256]> as *mut Facing32__107_SyncCell<[u8; 256]>)).0
+}
+pub unsafe fn Dir_To_32_108(mut facing: DirType) -> i32 {
+    return ((*Facing32__107_get_mut())[(facing as u8) as usize]
+        as i32);
+}
+pub unsafe fn Pixel_To_Lepton_109(mut pixel: i32) -> u16 {
+    return ((((((pixel) * (256)) + ((256) / (2)))
+        - (if ((pixel) < (0)) { ((256) - (1)) } else { 0 }))
+        / (256)) as u16);
+}
+pub unsafe fn Coord_Add_110(mut coord1: u32, mut coord2: u32) -> u32 {
+    let mut x: i32 = ((((((coord1) >> (16)) & (65535_u32)) as i16) as i32)
+        + (((((coord2) >> (16)) & (65535_u32)) as i16) as i32));
+    let mut y: i32 =
+        (((((coord1) & (65535_u32)) as i16) as i32) + ((((coord2) & (65535_u32)) as i16) as i32));
+    return (((((x as u16) as i32) << (16)) | ((y as u16) as i32)) as u32);
+}
+pub unsafe fn Coord_Snap_111(mut coord: u32) -> u32 {
+    return (((coord) & (4278255360_u32)) | (8388736_u32));
+}
+pub unsafe fn Coord_Whole_112(mut coord: u32) -> u32 {
+    return ((coord) & (4278255360_u32));
+}
+pub unsafe fn Coord_Fraction_113(mut coord: u32) -> u32 {
+    return ((coord) & (16711935_u32));
+}
+pub unsafe fn XYP_Coord_115(mut x: i32, mut y: i32) -> u32 {
+    return (unsafe {
+        let _x: i32 = ((unsafe { Pixel_To_Lepton_109(x) }) as i32);
+        let _y: i32 = ((unsafe { Pixel_To_Lepton_109(y) }) as i32);
+        XY_Coord_116(_x, _y)
+    });
+}
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct AdjacentCoord__117_SyncCell<T>(T);
+impl<T> std::ops::Deref for AdjacentCoord__117_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for AdjacentCoord__117_SyncCell<T> {}
+unsafe impl<T> Send for AdjacentCoord__117_SyncCell<T> {}
+
+unsafe fn __static_init_AdjacentCoord__117() -> AdjacentCoord__117_SyncCell<[u32; 8]> {
+    AdjacentCoord__117_SyncCell(unsafe { 
+        [
+            4278190080_u32,
+            4278190336_u32,
+            256_u32,
+            16777472_u32,
+            16777216_u32,
+            16842496_u32,
+            65280_u32,
+            4278255360_u32,
+        ]
+    
+    })
+}
+
+/// The static, initialised exactly once.
+pub static AdjacentCoord__117: std::sync::OnceLock<AdjacentCoord__117_SyncCell<[u32; 8]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn AdjacentCoord__117_get() -> &'static [u32; 8] {
+    &AdjacentCoord__117.get_or_init(|| unsafe { __static_init_AdjacentCoord__117() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn AdjacentCoord__117_get_mut() -> &'static mut [u32; 8] {
+    let cell = AdjacentCoord__117.get_or_init(|| unsafe { __static_init_AdjacentCoord__117() });
+    &mut (*(cell as *const AdjacentCoord__117_SyncCell<[u32; 8]> as *mut AdjacentCoord__117_SyncCell<[u32; 8]>)).0
+}
+pub unsafe fn Adjacent_Cell_118(mut coord: u32, mut dir: FacingType) -> u32 {
+    return (unsafe {
+        Coord_Snap_111(
+            (unsafe {
+                Coord_Add_110(
+                    (*AdjacentCoord__117_get_mut())
+                        [((dir as i32) & (7)) as usize],
+                    coord,
+                )
+            }),
+        )
+    });
+}
+pub unsafe fn Direction256_119(mut coord1: u32, mut coord2: u32) -> DirType {
+    let mut dx: i32 = ((unsafe { Coord_X_120(coord2) }) - (unsafe { Coord_X_120(coord1) }));
+    let mut dy: i32 = ((unsafe { Coord_Y_121(coord2) }) - (unsafe { Coord_Y_121(coord1) }));
+    if ((dx) == (0)) && ((dy) == (0)) {
+        return ((0) as DirType);
+    }
+    if ((dx) >= (0)) && ((dy) >= (0)) {
+        return ((if ((dx) >= (dy)) { 64 } else { 32 }) as DirType);
+    }
+    if ((dx) < (0)) && ((dy) >= (0)) {
+        return ((if ((dx) <= (-dy)) { 96 } else { 32 }) as DirType);
+    }
+    if ((dx) < (0)) && ((dy) < (0)) {
+        return ((if ((dx) <= (dy)) { 96 } else { 160 }) as DirType);
+    }
+    return ((if ((dx) >= (-dy)) { 64 } else { 160 }) as DirType);
+}
+pub unsafe fn Direction_122(mut coord1: u32, mut coord2: u32) -> DirType {
+    return (unsafe { Direction256_119(coord1, coord2) });
+}
+pub unsafe fn Direction8_123(mut coord1: u32, mut coord2: u32) -> DirType {
+    return (unsafe {
+        let _x1: i32 = (unsafe { Coord_X_120(coord1) });
+        let _y1: i32 = (unsafe { Coord_Y_121(coord1) });
+        let _x2: i32 = (unsafe { Coord_X_120(coord2) });
+        let _y2: i32 = (unsafe { Coord_Y_121(coord2) });
+        Desired_Facing8_124(_x1, _y1, _x2, _y2)
+    });
+}
+pub unsafe fn Direction_125(mut cell1: i16, mut cell2: i16) -> DirType {
+    return (unsafe {
+        let _coord1: u32 = (unsafe { Coord_Cell_126(cell1) });
+        let _coord2: u32 = (unsafe { Coord_Cell_126(cell2) });
+        Direction256_119(_coord1, _coord2)
+    });
+}
+pub unsafe fn Direction_127(mut target: u16) -> DirType {
+    let mut t: *mut TechnoClass = (unsafe { As_Techno_128(target) });
+    return if !(t).is_null() {
+        (unsafe { Direction256_119(0_u32, (*t).Coord) })
+    } else {
+        ((0) as DirType)
+    };
+}
+pub unsafe fn Direction_129(mut object: *const ObjectClass) -> DirType {
+    return if !(object).is_null() {
+        (unsafe { Direction256_119(0_u32, (*object).Coord) })
+    } else {
+        ((0) as DirType)
+    };
+}
+pub unsafe fn Adjacent_Cell_130(mut cell: i16, mut dir: DirType) -> i16 {
+    return (unsafe {
+        Coord_Cell_131(
+            (unsafe {
+                Adjacent_Cell_118(
+                    (unsafe { Coord_Cell_126(cell) }),
+                    ((((dir as i32) >> (5)) & (7)) as FacingType),
+                )
+            }),
+        )
+    });
+}
+pub unsafe fn Fixed_To_Cardinal_132(mut base: u32, mut fixed: u32) -> u32 {
+    return ((0) as u32);
+}
+pub unsafe fn operator_add_133(mut a: DirType, mut b: DirType) -> DirType {
+    return ((((a as i32) + (b as i32)) & (255)) as DirType);
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct Rect {
+    pub X: i32,
+    pub Y: i32,
+    pub W: i32,
+    pub H: i32,
+}
+impl Rect {
+    pub unsafe fn construct_1(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut h: i32) {
+        (&raw mut (*this).X).write(x);
+        (&raw mut (*this).Y).write(y);
+        (&raw mut (*this).W).write(w);
+        (&raw mut (*this).H).write(h);
+    }
+    pub unsafe fn Is_Valid(this: *const Self) -> bool {
+        return ((((*this).W) != (0)) || (((*this).H) != (0)));
+    }
+}
+impl Default for Rect {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: Rect = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+
+pub struct GroundTypeRecorder_GroundEntry {
+    pub Cost: [fixed; 16],
+    pub Build: bool,
+}
+impl Default for GroundTypeRecorder_GroundEntry {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: GroundTypeRecorder_GroundEntry =
+                    std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Default)]
+pub struct GroundTypeRecorder {
+    pub Entries: [GroundTypeRecorder_GroundEntry; 16],
+}
+impl GroundTypeRecorder {
+    pub unsafe fn operator_index_1(
+        this: *mut Self,
+        mut index: i32,
+    ) -> *mut GroundTypeRecorder_GroundEntry {
+        return &mut ((*this).Entries[(index) as usize]);
+    }
+    pub unsafe fn operator_index_2(
+        this: *const Self,
+        mut index: i32,
+    ) -> *const GroundTypeRecorder_GroundEntry {
+        return &((*this).Entries[(index) as usize]);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct MFCD {}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct TriggerTypeClass {
+    pub Type: i32,
+    pub IniName: [c_char; 24],
+}
+impl Default for TriggerTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: TriggerTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct SmudgeTypeClass {
+    pub Type: i32,
+    pub IsBib: u32,
+}
+impl Default for SmudgeTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SmudgeTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct TemplateTypeClass {
+    pub RTTI: RTTIType,
+    pub ID: i32,
+    pub IniName_AbstractTypeClass: [c_char; 24],
+    pub FullName: i32,
+    pub RTTI_ObjectTypeClass: RTTIType,
+    pub ID_ObjectTypeClass: i32,
+    pub IniName_ObjectTypeClass: [c_char; 24],
+    pub FullName_ObjectTypeClass: i32,
+    pub IsCrushable: u32,
+    pub IsStealthy: u32,
+    pub IsSelectable: u32,
+    pub IsLegalTarget: u32,
+    pub IsInsignificant: u32,
+    pub IsImmune: u32,
+    pub IsFlammable: u32,
+    pub IsSentient: u32,
+    pub IsFootprint: u32,
+    pub GraphicName: [c_char; 16],
+    pub Armor: ArmorType,
+    pub MaxStrength: u16,
+    pub ImageData: *const c_void,
+    pub DimensionData: *mut c_void,
+    pub RadarIcon: *const c_void,
+    pub Type: TemplateType,
+    pub Theater: u8,
+    pub Width: u8,
+    pub Height: u8,
+    pub IniName: *const c_char,
+    pub Land: LandType,
+}
+impl TemplateTypeClass {
+    pub unsafe fn Get_Image_Data(this: *const Self) -> *const c_void {
+        return ((*this).ImageData);
+    }
+}
+#[repr(C)]
+
+pub struct VesselClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+    pub LastMessage_TechnoClass: RadioMessageType,
+    pub Radio_TechnoClass: *mut RadioClass,
+    pub Crew: CrewClass,
+    pub IsUseless: u32,
+    pub IsTickedOff: u32,
+    pub IsCloakable: u32,
+    pub IsLeader: u32,
+    pub IsALoaner: u32,
+    pub IsLocked: u32,
+    pub IsInRecoilState: u32,
+    pub IsTethered: u32,
+    pub IsOwnedByPlayer: u32,
+    pub IsDiscoveredByPlayer: u32,
+    pub IsDiscoveredByComputer: u32,
+    pub IsALemon: u32,
+    pub IsSecondShot: u32,
+    pub ArmorBias: fixed,
+    pub FirepowerBias: fixed,
+    pub IdleTimer: CDTimerClass_FrameTimerClass_,
+    pub IronCurtainCountDown: CDTimerClass_FrameTimerClass_,
+    pub SpiedBy: u32,
+    pub ArchiveTarget: u16,
+    pub House: CCPtr_HouseClass_,
+    pub Cloak: CloakType,
+    pub CloakingDevice: StageClass,
+    pub CloakDelay: CDTimerClass_FrameTimerClass_,
+    pub TarCom: u16,
+    pub SuspendedTarCom: u16,
+    pub PrimaryFacing: FacingClass,
+    pub Arm: CDTimerClass_FrameTimerClass_,
+    pub Ammo: i32,
+    pub ElectricZapDelay: i32,
+    pub ElectricZapTarget: u32,
+    pub ElectricZapWhich: i32,
+    pub PurchasePrice: i32,
+    pub IsDiscoveredByPlayerMask: u32,
+    pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub IsScanLimited: u32,
+    pub IsInitiated: u32,
+    pub IsNewNavCom: u32,
+    pub IsPlanningToLook: u32,
+    pub IsDeploying: u32,
+    pub IsFiring: u32,
+    pub IsRotating: u32,
+    pub IsDriving: u32,
+    pub IsUnloading: u32,
+    pub IsFormationMove: u32,
+    pub IsNavQueueLoop: u32,
+    pub IsScattering: u32,
+    pub IsMovingOntoBridge: u32,
+    pub Speed: i32,
+    pub SpeedBias: fixed,
+    pub XFormOffset: i32,
+    pub YFormOffset: i32,
+    pub NavCom: u16,
+    pub SuspendedNavCom: u16,
+    pub NavQueue: [u16; 10],
+    pub Team: CCPtr_TeamClass_,
+    pub Group: u8,
+    pub Member: *mut FootClass,
+    pub Path: [FacingType; 9],
+    pub PathThreshhold: MoveType,
+    pub PathDelay: CDTimerClass_FrameTimerClass_,
+    pub TryTryAgain: i32,
+    pub BaseAttackTimer: CDTimerClass_FrameTimerClass_,
+    pub FormationSpeed: SpeedType,
+    pub FormationMaxSpeed: MPHType,
+    pub HeadToCoord: u32,
+    pub SaveLoadPadding_FootClass: [u8; 16],
+    pub IsHarvesting: u32,
+    pub IsMoebius: u32,
+    pub MoebiusCountDown: CDTimerClass_FrameTimerClass_,
+    pub MoebiusCell: i16,
+    pub IsTurretLockedDown: u32,
+    pub IsOnShortTrack: u32,
+    pub SpeedAccum: i32,
+    pub TrackNumber: i32,
+    pub TrackIndex: i32,
+    pub Class: *const VesselTypeClass,
+}
+impl Default for VesselClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: VesselClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct TerrainTypeClass {
+    pub IsFlammable: u32,
+}
+impl Default for TerrainTypeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: TerrainTypeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct TerrainClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Class: *const TerrainTypeClass,
+}
+impl Default for TerrainClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: TerrainClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+
+pub struct InfantryClass {
+    pub ID: i32,
+    pub Coord: u32,
+    pub IsActive: u32,
+    pub IsRecentlyCreated: u32,
+    pub SaveLoadPadding_AbstractClass: [u8; 8],
+    pub RTTI: RTTIType,
+    pub Id: i32,
+    pub StoredType: *const ObjectTypeClass,
+    pub IsDown: u32,
+    pub IsToDamage: u32,
+    pub IsToDisplay: u32,
+    pub IsInLimbo: u32,
+    pub IsSelected: u32,
+    pub IsSelectedMask: u32,
+    pub IsFalling: u32,
+    pub Riser: i32,
+    pub Height: i32,
+    pub IsAnimAttached: u32,
+    pub Next: *mut ObjectClass,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub Strength: i16,
+    pub SaveLoadPadding_ObjectClass: [u8; 16],
+    pub Stage: u32,
+    pub Timer: CDTimerClass_FrameTimerClass_,
+    pub Rate: i32,
+    pub Mission: MissionType,
+    pub SuspendedMission: MissionType,
+    pub MissionQueue: MissionType,
+    pub Status: c_char,
+    pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
+    pub Quantity: u8,
+    pub CargoHold: *mut FootClass,
+    pub FlashCount: u32,
+    pub IsBlushing: u32,
+    pub FlashCountPerPlayer: [u32; 20],
+    pub Control: StageClass,
+    pub Stages: u8,
+    pub State: anon_71,
+    pub IsToRedraw: u32,
+    pub LastMessage: RadioMessageType,
+    pub Radio: *mut RadioClass,
+    pub LastMessage_TechnoClass: RadioMessageType,
+    pub Radio_TechnoClass: *mut RadioClass,
+    pub Crew: CrewClass,
+    pub IsUseless: u32,
+    pub IsTickedOff: u32,
+    pub IsCloakable: u32,
+    pub IsLeader: u32,
+    pub IsALoaner: u32,
+    pub IsLocked: u32,
+    pub IsInRecoilState: u32,
+    pub IsTethered: u32,
+    pub IsOwnedByPlayer: u32,
+    pub IsDiscoveredByPlayer: u32,
+    pub IsDiscoveredByComputer: u32,
+    pub IsALemon: u32,
+    pub IsSecondShot: u32,
+    pub ArmorBias: fixed,
+    pub FirepowerBias: fixed,
+    pub IdleTimer: CDTimerClass_FrameTimerClass_,
+    pub IronCurtainCountDown: CDTimerClass_FrameTimerClass_,
+    pub SpiedBy: u32,
+    pub ArchiveTarget: u16,
+    pub House: CCPtr_HouseClass_,
+    pub Cloak: CloakType,
+    pub CloakingDevice: StageClass,
+    pub CloakDelay: CDTimerClass_FrameTimerClass_,
+    pub TarCom: u16,
+    pub SuspendedTarCom: u16,
+    pub PrimaryFacing: FacingClass,
+    pub Arm: CDTimerClass_FrameTimerClass_,
+    pub Ammo: i32,
+    pub ElectricZapDelay: i32,
+    pub ElectricZapTarget: u32,
+    pub ElectricZapWhich: i32,
+    pub PurchasePrice: i32,
+    pub IsDiscoveredByPlayerMask: u32,
+    pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub IsScanLimited: u32,
+    pub IsInitiated: u32,
+    pub IsNewNavCom: u32,
+    pub IsPlanningToLook: u32,
+    pub IsDeploying: u32,
+    pub IsFiring: u32,
+    pub IsRotating: u32,
+    pub IsDriving: u32,
+    pub IsUnloading: u32,
+    pub IsFormationMove: u32,
+    pub IsNavQueueLoop: u32,
+    pub IsScattering: u32,
+    pub IsMovingOntoBridge: u32,
+    pub Speed: i32,
+    pub SpeedBias: fixed,
+    pub XFormOffset: i32,
+    pub YFormOffset: i32,
+    pub NavCom: u16,
+    pub SuspendedNavCom: u16,
+    pub NavQueue: [u16; 10],
+    pub Team: CCPtr_TeamClass_,
+    pub Group: u8,
+    pub Member: *mut FootClass,
+    pub Path: [FacingType; 9],
+    pub PathThreshhold: MoveType,
+    pub PathDelay: CDTimerClass_FrameTimerClass_,
+    pub TryTryAgain: i32,
+    pub BaseAttackTimer: CDTimerClass_FrameTimerClass_,
+    pub FormationSpeed: SpeedType,
+    pub FormationMaxSpeed: MPHType,
+    pub HeadToCoord: u32,
+    pub SaveLoadPadding_FootClass: [u8; 16],
+    pub Class: *const InfantryTypeClass,
+    pub SaveLoadPadding: [u8; 32],
+}
+impl Default for InfantryClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: InfantryClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct ChronalVortexClass {
+    pub Active: bool,
+    pub Position: u32,
+    pub Range: i32,
+    pub Speed: i32,
+    pub Damage: i32,
+}
+impl ChronalVortexClass {
+    pub unsafe fn Is_Active(this: *const Self) -> bool {
+        return ((*this).Active);
+    }
+}
+impl Default for ChronalVortexClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: ChronalVortexClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub unsafe fn Coord_Mid_152(mut coord1: u32, mut coord2: u32) -> u32 {
+    return (unsafe {
+        let _x: i32 =
+            (((unsafe { Coord_X_120(coord1) }) + (unsafe { Coord_X_120(coord2) })) >> (1));
+        let _y: i32 =
+            (((unsafe { Coord_Y_121(coord1) }) + (unsafe { Coord_Y_121(coord2) })) >> (1));
+        XY_Coord_116(_x, _y)
+    });
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct ScoreClass {
+    pub ElapsedTime: u64,
+}
+impl Default for ScoreClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: ScoreClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+pub unsafe fn operator_inc_154(n: *mut CrateType) -> *mut CrateType {
+    (*n) = ((((*n) as i32) + (1)) as CrateType);
+    return &mut (*n);
+}
+pub unsafe fn operator_post_inc_155(n: *mut CrateType, mut _a1: i32) -> CrateType {
+    let mut old: CrateType = (*n);
+    (*n) = ((((*n) as i32) + (1)) as CrateType);
+    return (old);
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct MPlayerScoreType {
+    pub Name: [c_char; 12],
+    pub Wins: i32,
+    pub Kills: [i32; 4],
+    pub Color: i32,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct KeyboardClass {}
+impl KeyboardClass {
+    pub unsafe fn Down(this: *const Self, mut key: u16) -> bool {
+        return (false);
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct GameOptionsClass {
+    pub KeyForceMove1: i32,
+    pub KeyForceMove2: i32,
+}
+impl Default for GameOptionsClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: GameOptionsClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct SpecialClass {
+    pub IsJurassic: u32,
+    pub IsCaptureTheFlag: u32,
+    pub IsVisceroids: u32,
+    pub IsEarlyWin: u32,
+}
+impl Default for SpecialClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SpecialClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct IPXManagerClass {}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct GraphicBufferClass {}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct BaseNodeClass {
+    pub Type: StructType,
+    pub Coord: u32,
+}
+impl Default for BaseNodeClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: BaseNodeClass = std::mem::zeroed();
+                
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct BaseClass {}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct MessagesClass {}
+pub unsafe fn Coord_X_120(mut coord: u32) -> i32 {
+    return ((((coord) >> (16)) & (65535_u32)) as i32);
+}
+pub unsafe fn Coord_Y_121(mut coord: u32) -> i32 {
+    return ((((coord) >> (0)) & (65535_u32)) as i32);
+}
+pub unsafe fn Cell_X_216(mut cell: i16) -> i32 {
+    return (((cell as u16) as i32) & (63));
+}
+pub unsafe fn Cell_Y_217(mut cell: i16) -> i32 {
+    return ((((cell as u16) as i32) >> (6)) & (63));
+}
+pub unsafe fn XY_Cell_218(mut x: i32, mut y: i32) -> i16 {
+    return (((((y) & (63)) << (6)) | ((x) & (63))) as i16);
+}
+pub unsafe fn XY_Coord_116(mut x: i32, mut y: i32) -> u32 {
+    return (((((x) & (65535)) as u32) << (16)) | (((y) & (65535)) as u32));
+}
+pub unsafe fn Cell_Coord_219(mut cell: i16) -> u32 {
+    return (unsafe {
+        let _x: i32 = (unsafe { Cell_X_216(cell) });
+        let _y: i32 = (unsafe { Cell_Y_217(cell) });
+        XY_Coord_116(_x, _y)
+    });
+}
+pub unsafe fn Coord_Cell_131(mut coord: u32) -> i16 {
+    let mut value: u32 = coord;
+    return (((((value) >> (8)) & (255_u32)) | (((value) >> (26)) & (63_u32))) as i16);
+}
+pub unsafe fn Coord_Move_220(mut coord: u32, mut x: i32, mut y: i32) -> u32 {
+    return (unsafe {
+        let _x: i32 = ((unsafe { Coord_X_120(coord) }) + (x));
+        let _y: i32 = ((unsafe { Coord_Y_121(coord) }) + (y));
+        XY_Coord_116(_x, _y)
+    });
+}
+pub unsafe fn Cell_To_Lepton_221(mut cell: i16) -> i32 {
+    return (cell as i32);
+}
+pub unsafe fn Random_Pick_222(mut low: OverlayType, mut high: OverlayType) -> OverlayType {
+    return (low);
+}
+pub unsafe fn Random_Pick_223(mut low: UnitType, mut high: UnitType) -> UnitType {
+    return (low);
+}
+pub unsafe fn Random_Pick_224(mut low: FacingType, mut high: FacingType) -> FacingType {
+    return (low);
+}
+pub unsafe fn Random_Pick_225(mut low: i32, mut high: i32) -> i32 {
+    return (low);
+}
+pub unsafe fn Sound_Effect_226(
+    mut voc: VocType,
+    volume: *mut fixed,
+    mut variation: i32,
+    mut panvalue: i16,
+    mut house: HousesType,
+) -> i32 {
+    return (0);
+}
+pub unsafe fn Sound_Effect_227(
+    mut voc: VocType,
+    mut coord: u32,
+    mut variation: i32,
+    mut house: HousesType,
+) {
+}
+impl BuildingTypeClass {
+    pub unsafe fn As_Reference(mut type_: StructType) -> *const BuildingTypeClass {
+        return &((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_210))
+            [(type_ as i32) as usize]);
+    }
+}
+impl UnitTypeClass {
+    pub unsafe fn As_Reference(mut type_: UnitType) -> *const UnitTypeClass {
+        return &(*(unsafe {
+            TFixedIHeapClass_UnitTypeClass_::operator_index_8(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_211)),
+                (type_ as i32),
+            )
+        }));
+    }
+}
+impl InfantryTypeClass {
+    pub unsafe fn As_Reference(mut type_: InfantryType) -> *const InfantryTypeClass {
+        return &(*(unsafe {
+            TFixedIHeapClass_InfantryTypeClass_::operator_index_8(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_212)),
+                (type_ as i32),
+            )
+        }));
+    }
+}
+impl AircraftTypeClass {
+    pub unsafe fn As_Reference(mut type_: AircraftType) -> *const AircraftTypeClass {
+        return &((*std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTypes_213))
+            [(type_ as i32) as usize]);
+    }
+}
+impl HouseTypeClass {
+    pub unsafe fn As_Reference(mut house: HousesType) -> *const HouseTypeClass {
+        return &((*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_209))
+            [(house as i32) as usize]);
+    }
+}
+
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct anon_229 {
+    pub Center: u32,
+    pub NW: u32,
+    pub NE: u32,
+    pub SW: u32,
+    pub SE: u32,
+    pub Vehicle: u32,
+    pub Monolith: u32,
+    pub Building: u32,
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub union anon_228 {
+    pub Occupy: anon_229,
+    pub Composite: u8,
+}
+impl Default for anon_228 {
+    fn default() -> Self {
+        unsafe { std::mem::zeroed() }
+    }
+}
+#[repr(C)]
+
+pub struct CellClass {
+    pub ID: i16,
+    pub IsPlot: u32,
+    pub IsCursorHere: u32,
+    pub IsMapped: u32,
+    pub IsVisible: u32,
+    pub IsWaypoint: u32,
+    pub IsRadarCursor: u32,
+    pub IsFlagged: u32,
+    pub IsToShroud: u32,
+    pub Zones: [u8; 4],
+    pub Jammed: u16,
+    pub Trigger: CCPtr_TriggerClass_,
+    pub TType: TemplateType,
+    pub TIcon: u8,
+    pub Overlay: OverlayType,
+    pub OverlayData: u8,
+    pub Smudge: SmudgeType,
+    pub SmudgeData: u8,
+    pub Owner: HousesType,
+    pub InfType: HousesType,
+    pub OccupierPtr: *mut ObjectClass,
+    pub Overlapper: [*mut ObjectClass; 10],
+    pub IsMappedByPlayerMask: u32,
+    pub IsVisibleByPlayerMask: u32,
+    pub Flag: anon_228,
+    pub Land: LandType,
+    pub OverrideLand: LandType,
+    pub CTFFlag: *mut AnimClass,
+    pub SaveLoadPadding: [u8; 28],
+}
+impl CellClass {
+pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
+        (&raw mut (*this).ID).write(0_i16);
+        (&raw mut (*this).IsPlot).write(0_u32);
+        (&raw mut (*this).IsCursorHere).write(0_u32);
+        (&raw mut (*this).IsMapped).write(0_u32);
+        (&raw mut (*this).IsVisible).write(0_u32);
+        (&raw mut (*this).IsWaypoint).write(0_u32);
+        (&raw mut (*this).IsRadarCursor).write(0_u32);
+        (&raw mut (*this).IsFlagged).write(0_u32);
+        (&raw mut (*this).IsToShroud).write(0_u32);
+        (&raw mut (*this).Zones).write([0_u8; 4]);
+        (&raw mut (*this).Jammed).write(0_u16);
+        CCPtr_TriggerClass_::construct_1(&raw mut (*this).Trigger, x);
+        (&raw mut (*this).TType).write(0_u16);
+        (&raw mut (*this).TIcon).write(0_u8);
+        (&raw mut (*this).Overlay).write((0 as c_char));
+        (&raw mut (*this).OverlayData).write(0_u8);
+        (&raw mut (*this).Smudge).write((0 as c_char));
+        (&raw mut (*this).SmudgeData).write(0_u8);
+        (&raw mut (*this).Owner).write((0 as c_char));
+        (&raw mut (*this).InfType).write((0 as c_char));
+        (&raw mut (*this).OccupierPtr).write(std::ptr::null_mut());
+        (&raw mut (*this).Overlapper).write([std::ptr::null_mut(); 10]);
+        (&raw mut (*this).IsMappedByPlayerMask).write(0_u32);
+        (&raw mut (*this).IsVisibleByPlayerMask).write(0_u32);
+        (&raw mut (*this).Flag).write(<anon_228>::default());
+        (&raw mut (*this).Land).write((0 as c_char));
+        (&raw mut (*this).OverrideLand).write((0 as c_char));
+        (&raw mut (*this).CTFFlag).write(std::ptr::null_mut());
+        (&raw mut (*this).SaveLoadPadding).write([0_u8; 28]);
+    }
+pub unsafe fn operator_eq(this: *const Self, cell: *const CellClass) -> i32 {
+        return (((cell) == (this)) as i32);
+    }
+pub unsafe fn What_Am_I(this: *const Self) -> RTTIType {
+        return (RTTIType_RTTI_CELL);
+    }
+pub unsafe fn Cell_Number(this: *const Self) -> i16 {
+        return ((*this).ID);
+    }
+pub unsafe fn Free_Spot(this: *const Self) -> u32 {
+        return (unsafe {
+            let _coord: u32 = (unsafe { CellClass::Cell_Coord(this) });
+            CellClass::Closest_Free_Spot(this, _coord, false)
+        });
+    }
+pub unsafe fn Adjacent_Cell_15(this: *mut Self, mut face: FacingType) -> *mut CellClass {
+        return ((unsafe {
+            CellClass::Adjacent_Cell_16(&raw const (*(this as *const CellClass)), face)
+        }) as *mut CellClass);
+    }
+pub unsafe fn Land_Type(this: *const Self) -> LandType {
+        return (if (((*this).OverrideLand as i32) != (LandType_LAND_NONE as i32)) {
+            (*this).OverrideLand
+        } else {
+            (*this).Land
+        });
+    }
+pub unsafe fn Cell_Occupier(this: *const Self) -> *mut ObjectClass {
+        return ((*this).OccupierPtr);
+    }
+pub unsafe fn As_Target(this: *const Self) -> u16 {
+        return (unsafe { As_Target_230((unsafe { CellClass::Cell_Number(this) })) });
+    }
+pub unsafe fn Is_Spot_Free(this: *const Self, mut spot_index: i32) -> bool {
+        return (!((((*this).Flag.Composite as i32) & ((1) << (spot_index))) != 0));
+    }
+pub unsafe fn operator_ne(this: *const Self, _a0: *const CellClass) -> i32 {
+        return 0;
+    }
+pub unsafe fn Cell_Color(this: *const Self, mut override_: bool) -> i32 {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut object: *mut BuildingClass = (unsafe { CellClass::Cell_Building(this) });
+        if (!(object).is_null()) && (!((*(*object).Class).IsInvisible != 0)) {
+            return (((*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_100))[((*(unsafe {
+                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+            }))
+            .RemapColor)
+                as usize]
+                .Bar) as i32);
+        }
+        if override_ {
+            return (0);
+        }
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut LastTheater_3)) as i32)
+            == (TheaterType_THEATER_SNOW as i32))
+        {
+            return ((*std::cell::LazyCell::force_mut(&mut *&raw mut SnowColor_148))
+                [(unsafe { CellClass::Land_Type(this) }) as usize]);
+        } else {
+            return ((*std::cell::LazyCell::force_mut(&mut *&raw mut GroundColor_147))
+                [(unsafe { CellClass::Land_Type(this) }) as usize]);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+pub unsafe fn Cell_Techno(this: *const Self, mut x: i32, mut y: i32) -> *mut TechnoClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut object: *mut ObjectClass = std::ptr::null_mut();
+        let mut click: u32 = 0_u32;
+        let mut close: *mut TechnoClass = std::ptr::null_mut();
+        let mut distance: i64 = 0_i64;
+        click = (unsafe {
+            let _x: i32 = ((unsafe { Pixel_To_Lepton_109(x) }) as i32);
+            let _y: i32 = ((unsafe { Pixel_To_Lepton_109(y) }) as i32);
+            XY_Coord_116(_x, _y)
+        });
+        if !(unsafe { CellClass::Cell_Occupier(this) }).is_null() {
+            object = (unsafe { CellClass::Cell_Occupier(this) });
+            'loop_: while (!(object).is_null()) && ((*object).IsActive != 0) {
+                if (unsafe { ObjectClass::Is_Techno(&raw const (*(object).cast_const())) }) {
+                    let mut coord: u32 = (unsafe {
+                        Coord_Fraction_113(
+                            (unsafe {
+                                ObjectClass::Center_Coord(&raw const (*(object).cast_const()))
+                            }),
+                        )
+                    });
+                    let mut dist: i64 = ((unsafe { Distance_231(coord, click) }) as i64);
+                    if (!(!(close).is_null())) || ((dist) < (distance)) {
+                        close = (object as *mut TechnoClass);
+                        distance = dist;
+                    }
+                }
+                object = (*object).Next;
+            }
+        }
+        return (close);
+    }
+pub unsafe fn Cell_Find_Object(this: *const Self, mut rtti: RTTIType) -> *mut ObjectClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        assert!(((rtti as i32) != (RTTIType_RTTI_NONE as i32)));
+        let mut object: *mut ObjectClass = (unsafe { CellClass::Cell_Occupier(this) });
+        'loop_: while (!((object).is_null())) && ((*object).IsActive != 0) {
+            if (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32)
+                == (rtti as i32))
+            {
+                return (object);
+            }
+            object = (*object).Next;
+        }
+        return std::ptr::null_mut();
+    }
+pub unsafe fn Cell_Building(this: *const Self) -> *mut BuildingClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        return ((unsafe { CellClass::Cell_Find_Object(this, RTTIType_RTTI_BUILDING) })
+            as *mut BuildingClass);
+    }
+pub unsafe fn Cell_Terrain(this: *const Self) -> *mut TerrainClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        return ((unsafe { CellClass::Cell_Find_Object(this, RTTIType_RTTI_TERRAIN) })
+            as *mut TerrainClass);
+    }
+pub unsafe fn Cell_Object(this: *const Self, mut x: i32, mut y: i32) -> *mut ObjectClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut ptr: *mut ObjectClass = std::ptr::null_mut();
+        ptr = (unsafe { CellClass::Cell_Find_Object(this, RTTIType_RTTI_AIRCRAFT) });
+        if !(ptr).is_null() {
+            return (ptr);
+        }
+        ptr = (unsafe { CellClass::Cell_Techno(this, x, y) });
+        if !(ptr).is_null() {
+            return (ptr);
+        }
+        ptr = (unsafe { CellClass::Cell_Terrain(this) });
+        if !(ptr).is_null() {
+            return (ptr);
+        }
+        return (ptr);
+    }
+pub unsafe fn Redraw_Objects(this: *mut Self, mut forced: bool) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut cell: i16 = (unsafe { CellClass::Cell_Number((this).cast_const()) });
+        if (unsafe {
+            MapClass::In_View(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                cell,
+            )
+        }) && ((forced)
+            || (!(unsafe {
+                MapClass::Is_Cell_Flagged(
+                    &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                    cell,
+                )
+            })))
+        {
+            (unsafe {
+                MapClass::Flag_Cell(
+                    &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                    cell,
+                )
+            });
+            if !((unsafe { CellClass::Cell_Occupier((this).cast_const()) }).is_null()) {
+                let mut optr: *mut ObjectClass =
+                    (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
+                'loop_: while (!((optr).is_null())) && ((*optr).IsActive != 0) {
+                    if (unsafe { ObjectClass::Is_Techno(&raw const (*(optr).cast_const())) })
+                        && (((unsafe {
+                            TechnoClass::Visual_Character(
+                                &raw const (*(optr as *mut TechnoClass).cast_const()),
+                                false,
+                            )
+                        }) as i32)
+                            != (VisualType_VISUAL_NORMAL as i32))
+                    {
+                        (unsafe { ObjectClass::Mark(&raw mut (*optr), MarkType_MARK_CHANGE) });
+                    }
+                    if (!(((*optr).Next).is_null())) && (!((*(*optr).Next).IsActive != 0)) {
+                        (*optr).Next = std::ptr::null_mut();
+                    }
+                    optr = (*optr).Next;
+                }
+            }
+            {
+                let mut index: i32 = 0;
+                'loop_: while ((index as usize)
+                    < ((::std::mem::size_of::<[*mut ObjectClass; 10]>() as usize)
+                        .wrapping_div((::std::mem::size_of::<*mut ObjectClass>() as usize))))
+                {
+                    'for_body: {
+                        if !((*this).Overlapper[(index) as usize]).is_null() {
+                            assert!(((*(*this).Overlapper[(index) as usize]).IsActive != 0));
+                            if (unsafe {
+                                ObjectClass::Is_Techno(
+                                    &raw const (*((*this).Overlapper[(index) as usize])
+                                        .cast_const()),
+                                )
+                            }) && (((unsafe {
+                                TechnoClass::Visual_Character(
+                                    &raw const (*((*this).Overlapper[(index) as usize]
+                                        as *mut TechnoClass)
+                                        .cast_const()),
+                                    false,
+                                )
+                            }) as i32)
+                                != (VisualType_VISUAL_NORMAL as i32))
+                            {
+                                (unsafe {
+                                    ObjectClass::Mark(
+                                        &raw mut (*(*this).Overlapper[(index) as usize]),
+                                        MarkType_MARK_CHANGE,
+                                    )
+                                });
+                            }
+                        }
+                    }
+                    index.postfix_inc();
+                }
+            }
+        }
+    }
+pub unsafe fn Is_Clear_To_Build(this: *const Self, mut loco: SpeedType) -> bool {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_160)) != 0) {
+            return (true);
+        }
+        if !((unsafe { CellClass::Cell_Object(this, 0, 0) }).is_null()) {
+            return (false);
+        }
+        if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32))
+            && (((((*this).Overlay as i32) == (OverlayType_OVERLAY_FLAG_SPOT as i32))
+                || (!(*std::cell::LazyCell::force_mut(&mut *&raw mut Debug_Map_60))))
+                || ((*(unsafe { OverlayTypeClass::As_Reference((*this).Overlay) })).IsWall != 0))
+        {
+            return (false);
+        }
+        if (((*this).Smudge as i32) != (SmudgeType_SMUDGE_NONE as i32))
+            && ((*(unsafe { SmudgeTypeClass::As_Reference((*this).Smudge) })).IsBib != 0)
+        {
+            return (false);
+        }
+        if ((loco as i32) == (SpeedType_SPEED_NONE as i32)) {
+            if (unsafe { CellClass::Is_Bridge_Here(this) }) {
+                return (false);
+            }
+            return ((*(unsafe {
+                GroundTypeRecorder::operator_index_1(
+                    &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ground_134)),
+                    ((unsafe { CellClass::Land_Type(this) }) as i32),
+                )
+            }))
+            .Build);
+        } else {
+            if (unsafe {
+                let mut _rvalue: fixed = std::mem::zeroed();
+                fixed::construct_1(&raw mut _rvalue, 0);
+                ((*(unsafe {
+                        GroundTypeRecorder::operator_index_1(
+                            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ground_134)),
+                            ((unsafe { CellClass::Land_Type(this) }) as i32),
+                        )
+                    }))
+                    .Cost[(loco) as usize)) == ((*(mut _rvalue)))
+            }) {
+                return (false);
+            }
+            return (true);
+        }
+        panic!("ub: non-void function does not return a value")
+    }
+pub unsafe fn Recalc_Attributes(this: *mut Self) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut LastTheater_3)) as i32)
+            == (TheaterType_THEATER_INTERIOR as i32))
+        {
+            if (((*this).TType as i32) == (TemplateType_TEMPLATE_NONE as i32))
+                || (((*this).TType as i32) == (TemplateType_TEMPLATE_CLEAR1 as i32))
+            {
+                (*this).Land = LandType_LAND_ROCK;
+                return;
+            }
+        }
+        if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
+            (*this).Land = (*(unsafe { OverlayTypeClass::As_Reference((*this).Overlay) })).Land;
+            if (((*this).Land as i32) != (LandType_LAND_CLEAR as i32)) {
+                return;
+            }
+        }
+        if (((*this).TType as i32) != (TemplateType_TEMPLATE_NONE as i32))
+            && (((*this).TType as i32) != (255))
+        {
+            let mut ttype: *const TemplateTypeClass =
+                (unsafe { TemplateTypeClass::As_Reference((*this).TType) });
+            (*this).Land = (unsafe {
+                TemplateTypeClass::Land_Type(&raw const (*ttype), ((*this).TIcon as i32))
+            });
+            return;
+        }
+        (*this).Land = LandType_LAND_CLEAR;
+    }
+pub unsafe fn Occupy_Down(this: *mut Self, mut object: *mut ObjectClass) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        assert!((!((object).is_null())) && ((*object).IsActive != 0));
+        let mut optr: *mut ObjectClass = std::ptr::null_mut();
+        if (object).is_null() {
+            return;
+        }
+        if (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32)
+            == (RTTIType_RTTI_BUILDING as i32))
+            && (!(unsafe { CellClass::Cell_Occupier((this).cast_const()) }).is_null())
+        {
+            optr = (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
+            'loop_: while !(((*optr).Next).is_null()) {
+                assert!(((optr) != (object)));
+                assert!(
+                    (((unsafe { AbstractClass::What_Am_I(&raw const (*optr),) }) as i32)
+                        != (RTTIType_RTTI_BUILDING as i32))
+                );
+                optr = (*optr).Next;
+            }
+            (*optr).Next = object;
+            (*object).Next = std::ptr::null_mut();
+        } else {
+            (*object).Next = (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
+            (*this).OccupierPtr = object;
+        }
+        (unsafe {
+            MapClass::Radar_Pixel(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                (unsafe { CellClass::Cell_Number((this).cast_const()) }),
+            )
+        });
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+            != (GameEnum_GAME_GLYPHX_MULTIPLAYER as i32))
+        {
+            if ((*this).IsMapped != 0)
+                || (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+                    != (GameEnum_GAME_NORMAL as i32))
+            {
+                (unsafe {
+                    ObjectClass::Revealed(
+                        &raw mut (*object),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_158)),
+                    )
+                });
+            }
+        } else {
+            {
+                let mut i: i32 = 0;
+                'loop_: while ((i)
+                    < (unsafe {
+                        DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_::Count(
+                            &raw const (*std::cell::LazyCell::force_mut(
+                                &mut *&raw mut Session_162,
+                            ))
+                            .Players,
+                        )
+                    }))
+                {
+                    'for_body: {
+                        let mut house_type : HousesType = ( * ( * ( unsafe { DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_ :: operator_index_16 ( &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)) . Players , i , ) } ) ) ) . Player . ID ;
+                        if (unsafe { CellClass::Is_Visible_70((this).cast_const(), house_type) }) {
+                            let mut house: *mut HouseClass =
+                                (unsafe { HouseClass::As_Pointer(house_type) });
+                            (unsafe { ObjectClass::Revealed(&raw mut (*object), house) });
+                        }
+                    }
+                    i.postfix_inc();
+                }
+            }
+        }
+        'switch: {
+            match { ((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32) } {
+                __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
+                    (*this).Flag.Occupy.Building = (true as u32);
+                    break 'switch;
+                }
+                __v if __v == (RTTIType_RTTI_VESSEL as i32)
+                    || __v == (RTTIType_RTTI_AIRCRAFT as i32)
+                    || __v == (RTTIType_RTTI_UNIT as i32) =>
+                {
+                    (*this).Flag.Occupy.Vehicle = (true as u32);
+                    break 'switch;
+                }
+                __v if __v == (RTTIType_RTTI_TERRAIN as i32) => {
+                    (*this).Flag.Occupy.Monolith = (true as u32);
+                    break 'switch;
+                }
+                _ => {
+                    break 'switch;
+                }
+            }
+        };
+    }
+pub unsafe fn Occupy_Up(this: *mut Self, mut object: *mut ObjectClass) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        assert!((!((object).is_null())) && ((*object).IsActive != 0));
+        if (object).is_null() {
+            return;
+        }
+        let mut optr: *mut ObjectClass = (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
+        if ((optr) == (object)) {
+            (*this).OccupierPtr = (*object).Next;
+            (*object).Next = std::ptr::null_mut();
+        } else {
+            let mut found: bool = false;
+            'loop_: while !((optr).is_null()) {
+                if (((*optr).Next) == (object)) {
+                    (*optr).Next = (*object).Next;
+                    (*object).Next = std::ptr::null_mut();
+                    found = true;
+                    break;
+                }
+                optr = (*optr).Next;
+            }
+        }
+        (unsafe {
+            MapClass::Radar_Pixel(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                (unsafe { CellClass::Cell_Number((this).cast_const()) }),
+            )
+        });
+        'switch: {
+            match { ((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32) } {
+                __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
+                    (*this).Flag.Occupy.Building = (false as u32);
+                    break 'switch;
+                }
+                __v if __v == (RTTIType_RTTI_VESSEL as i32)
+                    || __v == (RTTIType_RTTI_AIRCRAFT as i32)
+                    || __v == (RTTIType_RTTI_UNIT as i32) =>
+                {
+                    (*this).Flag.Occupy.Vehicle = (false as u32);
+                    break 'switch;
+                }
+                __v if __v == (RTTIType_RTTI_TERRAIN as i32) => {
+                    (*this).Flag.Occupy.Monolith = (false as u32);
+                    break 'switch;
+                }
+                _ => {
+                    break 'switch;
+                }
+            }
+        };
+    }
+pub unsafe fn Overlap_Down(this: *mut Self, mut object: *mut ObjectClass) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        assert!((!((object).is_null())) && ((*object).IsActive != 0));
+        let mut ptr: *mut *mut ObjectClass = std::ptr::null_mut();
+        if !(!(object).is_null()) {
+            return;
+        }
+        let mut index: i32 = 0_i32;
+        index = 0;
+        'loop_: while ((index as usize)
+            < ((::std::mem::size_of::<[*mut ObjectClass; 10]>() as usize)
+                .wrapping_div((::std::mem::size_of::<*mut ObjectClass>() as usize))))
+        {
+            'for_body: {
+                if (((*this).Overlapper[(index) as usize]) == (object)) {
+                    return;
+                }
+                if !(!((*this).Overlapper[(index) as usize]).is_null()) {
+                    ptr = (&mut (*this).Overlapper[(index) as usize] as *mut *mut ObjectClass);
+                }
+            }
+            index.postfix_inc();
+        }
+        if (!(!(ptr).is_null()))
+            && (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) }) as i32)
+                == (RTTIType_RTTI_BUILDING as i32))
+        {
+            index = 0;
+            'loop_: while ((index as usize)
+                < ((::std::mem::size_of::<[*mut ObjectClass; 10]>() as usize)
+                    .wrapping_div((::std::mem::size_of::<*mut ObjectClass>() as usize))))
+            {
+                'for_body: {
+                    'switch: {
+                        match {
+                            ((unsafe {
+                                AbstractClass::What_Am_I(
+                                    &raw const (*(*this).Overlapper[(index) as usize]),
+                                )
+                            }) as i32)
+                        } {
+                            __v if __v == (RTTIType_RTTI_BUILDING as i32)
+                                || __v == (RTTIType_RTTI_TERRAIN as i32) =>
+                            {
+                                break 'switch;
+                            }
+                            _ => {
+                                (*this).Overlapper[(index) as usize] = object;
+                                index = (((::std::mem::size_of::<[*mut ObjectClass; 10]>()
+                                    as usize)
+                                    .wrapping_div(
+                                        (::std::mem::size_of::<*mut ObjectClass>() as usize),
+                                    )) as i32);
+                                break 'switch;
+                            }
+                        }
+                    };
+                }
+                index.postfix_inc();
+            }
+        }
+        if !(ptr).is_null() {
+            (*ptr) = object;
+        }
+        if ((*this).IsMapped != 0) {
+            (unsafe {
+                ObjectClass::Revealed(
+                    &raw mut (*object),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_158)),
+                )
+            });
+        }
+    }
+pub unsafe fn Overlap_Up(this: *mut Self, mut object: *mut ObjectClass) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        assert!((!((object).is_null())) && ((*object).IsActive != 0));
+        {
+            let mut index: i32 = 0;
+            'loop_: while ((index as usize)
+                < ((::std::mem::size_of::<[*mut ObjectClass; 10]>() as usize)
+                    .wrapping_div((::std::mem::size_of::<*mut ObjectClass>() as usize))))
+            {
+                'for_body: {
+                    if (((*this).Overlapper[(index) as usize]) == (object)) {
+                        (*this).Overlapper[(index) as usize] = std::ptr::null_mut();
+                        break 'loop_;
+                    }
+                }
+                index.postfix_inc();
+            }
+        }
+    }
+pub unsafe fn Cell_Unit(this: *const Self) -> *mut UnitClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        return ((unsafe { CellClass::Cell_Find_Object(this, RTTIType_RTTI_UNIT) })
+            as *mut UnitClass);
+    }
+pub unsafe fn Cell_Vessel(this: *const Self) -> *mut VesselClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        return ((unsafe { CellClass::Cell_Find_Object(this, RTTIType_RTTI_VESSEL) })
+            as *mut VesselClass);
+    }
+pub unsafe fn Cell_Infantry(this: *const Self) -> *mut InfantryClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        return ((unsafe { CellClass::Cell_Find_Object(this, RTTIType_RTTI_INFANTRY) })
+            as *mut InfantryClass);
+    }
+pub unsafe fn Get_Template_Info(
+        this: *mut Self,
+        mut template_name: *mut c_char,
+        mut icon: *mut i32,
+        image_data: *mut *mut c_void,
+    ) -> bool {
+        let mut ttype: *const TemplateTypeClass = std::ptr::null();
+        if ((((*this).TType as i32) != (TemplateType_TEMPLATE_NONE as i32))
+            && (((*this).TType as i32) != (TemplateType_TEMPLATE_CLEAR1 as i32)))
+            && (((*this).TType as i32) != (255))
+        {
+            ttype = (unsafe { TemplateTypeClass::As_Reference((*this).TType) });
+            (*icon) = ((*this).TIcon as i32);
+        } else {
+            ttype = (unsafe { TemplateTypeClass::As_Reference(TemplateType_TEMPLATE_CLEAR1) });
+            (*icon) = (unsafe { CellClass::Clear_Icon((this).cast_const()) });
+        }
+        if !(ttype).is_null() {
+            (unsafe { cnc_strcpy(template_name, (*ttype).IniName) });
+            (*image_data) = ((*ttype).ImageData as *mut c_void);
+            return true;
+        }
+        return false;
+    }
+pub unsafe fn Draw_It(this: *const Self, mut x: i32, mut y: i32, mut objects: bool) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if !(objects) {
+            (unsafe { BStart_86(10) });
+            let mut ttype: *const TemplateTypeClass = std::ptr::null();
+            let mut icon: i32 = 0_i32;
+            let mut cell: i16 = (unsafe { CellClass::Cell_Number(this) });
+            let mut remap: *mut c_void = std::ptr::null_mut();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut CellCount_66)).postfix_inc();
+            if ((((*this).TType as i32) != (TemplateType_TEMPLATE_NONE as i32))
+                && (((*this).TType as i32) != (TemplateType_TEMPLATE_CLEAR1 as i32)))
+                && (((*this).TType as i32) != (255))
+            {
+                ttype = (unsafe { TemplateTypeClass::As_Reference((*this).TType) });
+                icon = ((*this).TIcon as i32);
+            } else {
+                ttype = (unsafe { TemplateTypeClass::As_Reference(TemplateType_TEMPLATE_CLEAR1) });
+                icon = (unsafe { CellClass::Clear_Icon(this) });
+            }
+            if (*std::cell::LazyCell::force_mut(&mut *&raw mut Debug_Icon_61)) {
+                (unsafe {
+                    let _x1: i32 = (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156))
+                        .TacPixelX)
+                        + (x));
+                    let _y1: i32 = (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156))
+                        .TacPixelY)
+                        + (y));
+                    let _x2: i32 =
+                        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)).TacPixelX)
+                            + (x))
+                            + (256))
+                            - (1));
+                    let _y2: i32 =
+                        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)).TacPixelY)
+                            + (y))
+                            + (256))
+                            - (1));
+                    GraphicBufferClass::Fill_Rect(
+                        &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_84))),
+                        _x1,
+                        _y1,
+                        _x2,
+                        _y2,
+                        (unsafe { Sim_Random_Pick_58(1, 254) }),
+                    )
+                });
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_64)) -= 2;
+                (unsafe {
+                    let _x: u32 = (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156))
+                        .TacPixelX)
+                        + (x))
+                        + ((256) >> (1))) as u32);
+                    let _y: u32 = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156))
+                        .TacPixelY)
+                        + (y)) as u32);
+                    Fancy_Text_Print_235(
+                        c"%02X%02X\r%d%d%d\r%d %d".as_ptr(),
+                        _x,
+                        _y,
+                        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GreyScheme_101))
+                            as *mut RemapControlType),
+                        0_u32,
+                        (unsafe {
+                            let _a: TextPrintType = (unsafe {
+                                let _a: TextPrintType = (unsafe {
+                                    operator_bitor_9(
+                                        TextPrintType_TPF_EFNT,
+                                        TextPrintType_TPF_CENTER,
+                                    )
+                                });
+                                operator_bitor_9(_a, TextPrintType_TPF_BRIGHT_COLOR)
+                            });
+                            operator_bitor_9(_a, TextPrintType_TPF_FULLSHADOW)
+                        }),
+                        Box::new([
+                            (unsafe { Cell_Y_217(cell) }).into(),
+                            (unsafe { Cell_X_216(cell) }).into(),
+                            ((*this).Zones[(MZoneType_MZONE_NORMAL) as usize] as i32).into(),
+                            ((*this).Zones[(MZoneType_MZONE_CRUSHER) as usize] as i32).into(),
+                            ((*this).Zones[(MZoneType_MZONE_DESTROYER) as usize] as i32).into(),
+                            ((*this).Overlay as i32).into(),
+                            ((*this).OverlayData as i32).into(),
+                        ]),
+                    )
+                });
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_64)) += 2;
+            } else {
+                if !(unsafe { TemplateTypeClass::Get_Image_Data(&raw const (*ttype)) }).is_null() {
+                    (unsafe {
+                        GraphicBufferClass::Draw_Stamp(
+                            &raw mut (*(*std::cell::LazyCell::force_mut(
+                                &mut *&raw mut LogicPage_84,
+                            ))),
+                            (unsafe { TemplateTypeClass::Get_Image_Data(&raw const (*ttype)) }),
+                            icon,
+                            x,
+                            y,
+                            std::ptr::null(),
+                            WindowNumberType_WINDOW_TACTICAL,
+                        )
+                    });
+                    if !(remap).is_null() {
+                        (unsafe {
+                            let _x1: i32 = ((x)
+                                + ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156))
+                                    .TacPixelX));
+                            let _y1: i32 = ((y)
+                                + ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156))
+                                    .TacPixelY));
+                            GraphicBufferClass::Remap(
+                                &raw mut (*(*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut LogicPage_84,
+                                ))),
+                                _x1,
+                                _y1,
+                                256,
+                                256,
+                                (remap).cast_const(),
+                            )
+                        });
+                    }
+                }
+                if (((*this).Smudge as i32) != (SmudgeType_SMUDGE_NONE as i32)) {
+                    (unsafe {
+                        let _frame: i32 = ((*this).SmudgeData as i32);
+                        SmudgeTypeClass::Draw_It(
+                            &raw const (*(unsafe {
+                                SmudgeTypeClass::As_Reference((*this).Smudge)
+                            })),
+                            x,
+                            y,
+                            _frame,
+                        )
+                    });
+                }
+                if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
+                    let otype: *const OverlayTypeClass =
+                        (unsafe { OverlayTypeClass::As_Reference((*this).Overlay) });
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut IsTheaterShape_65)) =
+                        ((*otype).IsTheater != 0);
+                    (unsafe {
+                        CC_Draw_Shape_236(
+                            (unsafe { OverlayTypeClass::Get_Image_Data(&raw const (*otype)) }),
+                            ((*this).OverlayData as i32),
+                            ((x) + ((24) >> (1))),
+                            ((y) + ((24) >> (1))),
+                            WindowNumberType_WINDOW_TACTICAL,
+                            (((2) | (4)) | (16)),
+                            std::ptr::null(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut UnitShadow_96)),
+                        )
+                    });
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut IsTheaterShape_65)) = false;
+                }
+                if ((*this).IsCursorHere != 0) {
+                    let mut loco: SpeedType = SpeedType_SPEED_NONE;
+                    if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)).PendingObjectPtr)
+                        .is_null()
+                    {
+                        if (((unsafe {
+                            AbstractClass::What_Am_I(
+                                &raw const (*(*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut Map_156,
+                                ))
+                                .PendingObjectPtr),
+                            )
+                        }) as i32)
+                            == (RTTIType_RTTI_BUILDING as i32))
+                        {
+                            let mut obj: *mut BuildingClass =
+                                (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156))
+                                    .PendingObjectPtr)
+                                    as *mut BuildingClass);
+                            loco = (*(*obj).Class).Speed;
+                        }
+                    }
+                    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)).ProximityCheck)
+                        && (unsafe { CellClass::Is_Clear_To_Build(this, loco) })
+                    {
+                        (unsafe {
+                            GraphicBufferClass::Draw_Stamp(
+                                &raw mut (*(*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut LogicPage_84,
+                                ))),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut TransIconset_97)),
+                                0,
+                                x,
+                                y,
+                                std::ptr::null(),
+                                WindowNumberType_WINDOW_TACTICAL,
+                            )
+                        });
+                    } else {
+                        (unsafe {
+                            GraphicBufferClass::Draw_Stamp(
+                                &raw mut (*(*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut LogicPage_84,
+                                ))),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut TransIconset_97)),
+                                2,
+                                x,
+                                y,
+                                std::ptr::null(),
+                                WindowNumberType_WINDOW_TACTICAL,
+                            )
+                        });
+                    }
+                }
+            }
+            (unsafe { BEnd_87(10) });
+        }
+        if objects {
+            (unsafe { BStart_86(11) });
+            (unsafe {
+                DynamicVectorClass_ObjectClass_ptr_::Delete_All(
+                    &raw mut (*optr_237_get_mut()),
+                )
+            });
+            let mut object: *mut ObjectClass = (unsafe { CellClass::Cell_Occupier(this) });
+            'loop_: while !((object).is_null()) {
+                if !((*object).IsActive != 0) {
+                    break;
+                }
+                (unsafe {
+                    DynamicVectorClass_ObjectClass_ptr_::Add(
+                        &raw mut (*optr_237_get_mut()),
+                        &object,
+                    )
+                });
+                (*object).IsToDisplay = (true as u32);
+                object = (*object).Next;
+            }
+            {
+                let mut index: i32 = 0;
+                'loop_: while ((index as usize)
+                    < ((::std::mem::size_of::<[*mut ObjectClass; 10]>() as usize)
+                        .wrapping_div((::std::mem::size_of::<*mut ObjectClass>() as usize))))
+                {
+                    'for_body: {
+                        object = (*this).Overlapper[(index) as usize];
+                        if (!((object).is_null())) && ((*object).IsActive != 0) {
+                            (*object).IsToDisplay = (true as u32);
+                            (unsafe {
+                                DynamicVectorClass_ObjectClass_ptr_::Add(
+                                    &raw mut (*optr_237_get_mut()),
+                                    &object,
+                                )
+                            });
+                        }
+                    }
+                    index.postfix_inc();
+                }
+            }
+            'switch: {
+                match {
+                    (unsafe {
+                        DynamicVectorClass_ObjectClass_ptr_::Count(
+                            &raw const (*optr_237_get_mut()),
+                        )
+                    })
+                } {
+                    __v if __v == 0 || __v == 1 => {
+                        break 'switch;
+                    }
+                    __v if __v == 2 => {
+                        if ((unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        0,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        }) > (unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        1,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        })) {
+                            (unsafe {
+                                let _value1: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        0,
+                                    )
+                                }));
+                                let _value2: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        1,
+                                    )
+                                }));
+                                swap_0(_value1, _value2)
+                            });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == 3 => {
+                        if ((unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        0,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        }) > (unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        2,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        })) {
+                            (unsafe {
+                                let _value1: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        0,
+                                    )
+                                }));
+                                let _value2: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        2,
+                                    )
+                                }));
+                                swap_0(_value1, _value2)
+                            });
+                        }
+                        if ((unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        0,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        }) > (unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        1,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        })) {
+                            (unsafe {
+                                let _value1: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        0,
+                                    )
+                                }));
+                                let _value2: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        1,
+                                    )
+                                }));
+                                swap_0(_value1, _value2)
+                            });
+                        }
+                        if ((unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        1,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        }) > (unsafe {
+                            ObjectClass::Sort_Y(
+                                &raw const (*(*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        2,
+                                    )
+                                }))
+                                .cast_const()),
+                            )
+                        })) {
+                            (unsafe {
+                                let _value1: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        1,
+                                    )
+                                }));
+                                let _value2: *mut *mut ObjectClass = &mut (*(unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                        &raw mut (*optr_237_get_mut()),
+                                        2,
+                                    )
+                                }));
+                                swap_0(_value1, _value2)
+                            });
+                        }
+                        break 'switch;
+                    }
+                    _ => {
+                        cnc_qsort(
+                            ((&mut (*(unsafe {
+                                DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                    &raw mut (*optr_237_get_mut()),
+                                    0,
+                                )
+                            })) as *mut *mut ObjectClass)
+                                as *mut c_void),
+                            ((unsafe {
+                                DynamicVectorClass_ObjectClass_ptr_::Count(
+                                    &raw const (*optr_237_get_mut()),
+                                )
+                            }) as usize),
+                            ::std::mem::size_of::<*mut ObjectClass>(),
+                            Some(std::mem::transmute::<
+                                *const (),
+                                unsafe extern "C" fn(
+                                    *const c_void,
+                                    *const c_void,
+                                ) -> i32,
+                            >(
+                                (_ocompare_233
+                                    as unsafe fn(
+                                        *const c_void,
+                                        *const c_void,
+                                    ) -> i32) as *const (),
+                            )),
+                        );
+                        break 'switch;
+                    }
+                }
+            };
+            {
+                let mut index: i32 = 0;
+                'loop_: while ((index)
+                    < (unsafe {
+                        DynamicVectorClass_ObjectClass_ptr_::Count(
+                            &raw const (*optr_237_get_mut()),
+                        )
+                    }))
+                {
+                    'for_body: {
+                        object = (*(unsafe {
+                            DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                &raw mut (*optr_237_get_mut()),
+                                index,
+                            )
+                        }));
+                        let mut xx: i32 = 0_i32;
+                        let mut yy: i32 = 0_i32;
+                        if (((*object).IsToDisplay != 0)
+                            && ((!(unsafe {
+                                ObjectClass::Is_Techno(&raw const (*(object).cast_const()))
+                            })) || (((unsafe {
+                                TechnoClass::Visual_Character(
+                                    &raw const (*(object as *mut TechnoClass).cast_const()),
+                                    false,
+                                )
+                            }) as i32)
+                                == (VisualType_VISUAL_NORMAL as i32))))
+                            && (unsafe {
+                                MapClass::Coord_To_Pixel(
+                                    &raw const (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut Map_156,
+                                    )),
+                                    (unsafe {
+                                        ObjectClass::Render_Coord(
+                                            &raw const (*(object).cast_const()),
+                                        )
+                                    }),
+                                    &mut xx,
+                                    &mut yy,
+                                )
+                            })
+                        {
+                            if (unsafe { _Calc_Partial_Window_232(x, y, &mut xx, &mut yy) }) {
+                                (unsafe {
+                                    ObjectClass::Draw_It(
+                                        &raw mut (*object),
+                                        xx,
+                                        yy,
+                                        WindowNumberType_WINDOW_PARTIAL,
+                                    )
+                                });
+                                if (*std::cell::LazyCell::force_mut(&mut *&raw mut Debug_Map_60)) {
+                                    (*object).IsToDisplay = (true as u32);
+                                } else {
+                                    (*object).IsToDisplay = (false as u32);
+                                }
+                            }
+                            (*object).IsToDisplay = (false as u32);
+                        }
+                    }
+                    index.postfix_inc();
+                }
+            }
+            (unsafe { BEnd_87(11) });
+        }
+    }
+pub unsafe fn Concrete_Calc(this: *mut Self) {}
+pub unsafe fn Wall_Update(this: *mut Self) {
+        if (((*this).Overlay as i32) == (OverlayType_OVERLAY_NONE as i32)) {
+            return;
+        }
+        let wall: *const OverlayTypeClass =
+            (unsafe { OverlayTypeClass::As_Reference((*this).Overlay) });
+        if !((*wall).IsWall != 0) {
+            return;
+        }
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        {
+            let mut index: u32 = 0_u32;
+            'loop_: while ((index as usize)
+                < ((::std::mem::size_of::<[FacingType; 5]>() as usize)
+                    .wrapping_div((::std::mem::size_of::<FacingType>() as usize))))
+            {
+                'for_body: {
+                    let mut newcell: *mut CellClass = (unsafe {
+                        CellClass::Adjacent_Cell_15(
+                            this,
+                            (*_offsets_238_get_mut())
+                                [(index) as usize],
+                        )
+                    });
+                    if ((!(newcell).is_null())
+                        && (((*newcell).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)))
+                        && ((*(unsafe { OverlayTypeClass::As_Reference((*newcell).Overlay) }))
+                            .IsWall
+                            != 0)
+                    {
+                        let mut icon: i32 = 0;
+                        {
+                            let mut i: u32 = 0_u32;
+                            'loop_: while ((i) < (4_u32)) {
+                                'for_body: {
+                                    let mut adjcell: *mut CellClass = (unsafe {
+                                        CellClass::Adjacent_Cell_15(
+                                            &raw mut (*newcell),
+                                            (*_offsets_238_get_mut())[(i) as usize],
+                                        )
+                                    });
+                                    if (!(adjcell).is_null())
+                                        && (((*adjcell).Overlay as i32)
+                                            == ((*newcell).Overlay as i32))
+                                    {
+                                        icon |= ((1) << (i));
+                                    }
+                                }
+                                i.postfix_inc();
+                            }
+                        }
+                        (*newcell).OverlayData =
+                            (((((*newcell).OverlayData as i32) & (65520)) | (icon)) as u8);
+                        if (((*newcell).Overlay as i32) == (OverlayType_OVERLAY_BRICK_WALL as i32))
+                            && (((*newcell).OverlayData as i32) == (48))
+                        {
+                            (*newcell).Overlay = OverlayType_OVERLAY_NONE;
+                            (*newcell).OverlayData = 0_u8;
+                            (unsafe {
+                                Detach_This_From_All_239(
+                                    (unsafe {
+                                        As_Target_230(
+                                            (unsafe {
+                                                CellClass::Cell_Number(
+                                                    &raw const (*(newcell).cast_const()),
+                                                )
+                                            }),
+                                        )
+                                    }),
+                                    true,
+                                )
+                            });
+                        }
+                        if (((*newcell).Overlay as i32)
+                            == (OverlayType_OVERLAY_SANDBAG_WALL as i32))
+                            && (((*newcell).OverlayData as i32) == (16))
+                        {
+                            (*newcell).Overlay = OverlayType_OVERLAY_NONE;
+                            (*newcell).OverlayData = 0_u8;
+                            (unsafe {
+                                Detach_This_From_All_239(
+                                    (unsafe {
+                                        As_Target_230(
+                                            (unsafe {
+                                                CellClass::Cell_Number(
+                                                    &raw const (*(newcell).cast_const()),
+                                                )
+                                            }),
+                                        )
+                                    }),
+                                    true,
+                                )
+                            });
+                        }
+                        if (((*newcell).Overlay as i32)
+                            == (OverlayType_OVERLAY_CYCLONE_WALL as i32))
+                            && (((*newcell).OverlayData as i32) == (32))
+                        {
+                            (*newcell).Overlay = OverlayType_OVERLAY_NONE;
+                            (*newcell).OverlayData = 0_u8;
+                            (unsafe {
+                                Detach_This_From_All_239(
+                                    (unsafe {
+                                        As_Target_230(
+                                            (unsafe {
+                                                CellClass::Cell_Number(
+                                                    &raw const (*(newcell).cast_const()),
+                                                )
+                                            }),
+                                        )
+                                    }),
+                                    true,
+                                )
+                            });
+                        }
+                        if (((*newcell).Overlay as i32) == (OverlayType_OVERLAY_FENCE as i32))
+                            && ((((*newcell).OverlayData as i32) == (16))
+                                || (((*newcell).OverlayData as i32) == (32)))
+                        {
+                            (*newcell).Overlay = OverlayType_OVERLAY_NONE;
+                            (*newcell).OverlayData = 0_u8;
+                            (unsafe {
+                                Detach_This_From_All_239(
+                                    (unsafe {
+                                        As_Target_230(
+                                            (unsafe {
+                                                CellClass::Cell_Number(
+                                                    &raw const (*(newcell).cast_const()),
+                                                )
+                                            }),
+                                        )
+                                    }),
+                                    true,
+                                )
+                            });
+                        }
+                        if (((*newcell).Overlay as i32)
+                            == (OverlayType_OVERLAY_BARBWIRE_WALL as i32))
+                            && (((*newcell).OverlayData as i32) == (16))
+                        {
+                            (*newcell).Overlay = OverlayType_OVERLAY_NONE;
+                            (*newcell).OverlayData = 0_u8;
+                            (unsafe {
+                                Detach_This_From_All_239(
+                                    (unsafe {
+                                        As_Target_230(
+                                            (unsafe {
+                                                CellClass::Cell_Number(
+                                                    &raw const (*(newcell).cast_const()),
+                                                )
+                                            }),
+                                        )
+                                    }),
+                                    true,
+                                )
+                            });
+                        }
+                        (unsafe { CellClass::Recalc_Attributes(&raw mut (*newcell)) });
+                        (unsafe { CellClass::Redraw_Objects(&raw mut (*newcell), false) });
+                    }
+                }
+                index.postfix_inc();
+            }
+        }
+    }
+pub unsafe fn Cell_Coord(this: *const Self) -> u32 {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        return (unsafe { Cell_Coord_219((unsafe { CellClass::Cell_Number(this) })) });
+    }
+pub unsafe fn Reduce_Tiberium(this: *mut Self, mut levels: i32) -> i32 {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut reducer: i32 = 0;
+        if ((levels) > (0)) && (((*this).Land as i32) == (LandType_LAND_TIBERIUM as i32)) {
+            if ((((*this).OverlayData as i32) + (1)) > (levels)) {
+                (*this).OverlayData = (((*this).OverlayData as i32) - levels) as u8;
+                reducer = levels;
+            } else {
+                (*this).Overlay = OverlayType_OVERLAY_NONE;
+                reducer = ((*this).OverlayData as i32);
+                (*this).OverlayData = 0_u8;
+                (unsafe { CellClass::Recalc_Attributes(this) });
+            }
+        }
+        return (reducer);
+    }
+pub unsafe fn Reduce_Wall(this: *mut Self, mut damage: i32) -> i32 {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
+            let mut destroyed: bool = false;
+            let wall: *const OverlayTypeClass =
+                (unsafe { OverlayTypeClass::As_Reference((*this).Overlay) });
+            if ((*wall).IsWall != 0) {
+                if ((damage) == (-1_i32)) || ((damage) >= ((*wall).DamagePoints)) {
+                    destroyed = true;
+                } else {
+                    destroyed = ((unsafe { Random_Pick_225(0, (*wall).DamagePoints) }) < (damage));
+                }
+                if destroyed {
+                    (*this).OverlayData = (((*this).OverlayData as i32) + 16) as u8;
+                    if (((damage) == (-1_i32))
+                        || ((((*this).OverlayData as i32) >> (4)) >= ((*wall).DamageLevels)))
+                        || (((((*this).OverlayData as i32) >> (4))
+                            == (((*wall).DamageLevels) - (1)))
+                            && ((((*this).OverlayData as i32) & (15)) == (0)))
+                    {
+                        (*this).Owner = HousesType_HOUSE_NONE;
+                        (*this).Overlay = OverlayType_OVERLAY_NONE;
+                        (*this).OverlayData = 0_u8;
+                        (unsafe { CellClass::Recalc_Attributes(this) });
+                        (unsafe { CellClass::Redraw_Objects(this, false) });
+                        let mut ncell: *mut CellClass =
+                            (unsafe { CellClass::Adjacent_Cell_15(this, FacingType_FACING_N) });
+                        if !(ncell).is_null() {
+                            (unsafe { CellClass::Wall_Update(&raw mut (*ncell)) });
+                        }
+                        let mut wcell: *mut CellClass =
+                            (unsafe { CellClass::Adjacent_Cell_15(this, FacingType_FACING_W) });
+                        if !(wcell).is_null() {
+                            (unsafe { CellClass::Wall_Update(&raw mut (*wcell)) });
+                        }
+                        let mut scell: *mut CellClass =
+                            (unsafe { CellClass::Adjacent_Cell_15(this, FacingType_FACING_S) });
+                        if !(scell).is_null() {
+                            (unsafe { CellClass::Wall_Update(&raw mut (*scell)) });
+                        }
+                        let mut ecell: *mut CellClass =
+                            (unsafe { CellClass::Adjacent_Cell_15(this, FacingType_FACING_E) });
+                        if !(ecell).is_null() {
+                            (unsafe { CellClass::Wall_Update(&raw mut (*ecell)) });
+                        }
+                        (unsafe {
+                            Detach_This_From_All_239(
+                                (unsafe { CellClass::As_Target((this).cast_const()) }),
+                                false,
+                            )
+                        });
+                        if ((*wall).IsCrushable != 0) {
+                            (unsafe {
+                                MapClass::Zone_Reset(
+                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut Map_156,
+                                    )),
+                                    ((1) << (MZoneType_MZONE_NORMAL as i32)),
+                                )
+                            });
+                        } else {
+                            (unsafe {
+                                MapClass::Zone_Reset(
+                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut Map_156,
+                                    )),
+                                    (((1) << (MZoneType_MZONE_CRUSHER as i32))
+                                        | ((1) << (MZoneType_MZONE_NORMAL as i32))),
+                                )
+                            });
+                        }
+                        return ((true) as i32);
+                    }
+                }
+            }
+        }
+        return ((false) as i32);
+    }
+pub unsafe fn Spot_Index(mut coord: u32) -> i32 {
+        let mut rel: u32 = (unsafe { Coord_Fraction_113(coord) });
+        if ((unsafe { Distance_231(rel, 8388736_u32) }) < (60)) {
+            return (0);
+        }
+        let mut index: i32 = 0;
+        if ((unsafe { Coord_X_120(rel) }) > (128)) {
+            index |= 1;
+        }
+        if ((unsafe { Coord_Y_121(rel) }) > (128)) {
+            index |= 2;
+        }
+        return ((index) + (1));
+    }
+pub unsafe fn Closest_Free_Spot(this: *const Self, mut coord: u32, mut any: bool) -> u32 {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut spot_index: i32 = (unsafe { CellClass::Spot_Index(coord) });
+        coord = (unsafe { Coord_Whole_112(coord) });
+        if (!(any)) && (((*this).Flag.Occupy.Vehicle != 0) || ((*this).Flag.Occupy.Monolith != 0)) {
+            return ((Default::default()) as u32);
+        }
+        if (any) || (unsafe { CellClass::Is_Spot_Free(this, spot_index) }) {
+            return (unsafe {
+                Coord_Add_110(
+                    coord,
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut StoppingCoordAbs_114))
+                        [(spot_index) as usize],
+                )
+            });
+        }
+        let mut sequence: *mut u8 = std::ptr::null_mut();
+        if ((spot_index) == (0)) {
+            sequence = (&mut (*_alternate_241_get_mut())
+                [(unsafe { Random_Pick_225(0, 3) }) as usize][(0) as usize]
+                as *mut u8);
+        } else {
+            sequence = (&mut (*_sequence_240_get_mut())
+                [(spot_index) as usize][(0) as usize] as *mut u8);
+        }
+        {
+            let mut index: i32 = 0;
+            'loop_: while ((index) < (4)) {
+                'for_body: {
+                    let mut pos: i32 = ((*sequence.postfix_inc()) as i32);
+                    if (unsafe { CellClass::Is_Spot_Free(this, pos) }) {
+                        return (unsafe {
+                            Coord_Add_110(
+                                coord,
+                                (*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut StoppingCoordAbs_114,
+                                ))[(pos) as usize],
+                            )
+                        });
+                    }
+                }
+                index.postfix_inc();
+            }
+        }
+        return ((0_i64) as u32);
+    }
+pub unsafe fn Clear_Icon(this: *const Self) -> i32 {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut cell: i16 = (unsafe { CellClass::Cell_Number(this) });
+        return (((unsafe { Cell_X_216(cell) }) & (3))
+            | (((unsafe { Cell_Y_217(cell) }) & (3)) << (2)));
+    }
+pub unsafe fn Incoming(
+        this: *mut Self,
+        mut threat: u32,
+        mut forced: bool,
+        mut nokidding: bool,
+    ) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut object: *mut ObjectClass = std::ptr::null_mut();
+        object = (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
+        'loop_: while !((object).is_null()) {
+            if ((nokidding)
+                || ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).IsScatter != 0))
+                || ((unsafe { ObjectClass::Is_Techno(&raw const (*(object).cast_const())) })
+                    && (((*(unsafe {
+                        CCPtr_HouseClass_::operator_arrow(
+                            &raw const (*(object as *mut TechnoClass)).House,
+                        )
+                    }))
+                    .IQ) >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161))
+                        .IQScatter)))
+            {
+                (unsafe { ObjectClass::Scatter_33(&raw mut (*object), threat, forced, nokidding) });
+            }
+            object = (*object).Next;
+        }
+    }
+pub unsafe fn Adjacent_Cell_16(this: *const Self, mut face: FacingType) -> *const CellClass {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if ((face as i32) == (FacingType_FACING_NONE as i32)) {
+            return (this);
+        }
+        if ((face as u32) >= (FacingType_FACING_COUNT as u32)) {
+            return std::ptr::null();
+        }
+        let mut newcell: i16 =
+            (unsafe { Adjacent_Cell_242((unsafe { CellClass::Cell_Number(this) }), face) });
+        if ((newcell as u32) >= ((((1) << (6)) * ((1) << (6))) as u32)) {
+            return std::ptr::null();
+        }
+        return (&mut (*(unsafe {
+            MapClass::operator_index_7(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                newcell,
+            )
+        })) as *mut CellClass)
+            .cast_const();
+    }
+pub unsafe fn Adjust_Threat(this: *mut Self, mut house: HousesType, mut threat_value: i32) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut region: i32 = (unsafe {
+            MapClass::Cell_Region(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                (unsafe { CellClass::Cell_Number((this).cast_const()) }),
+            )
+        });
+        {
+            let mut lp: HousesType = HousesType_HOUSE_FIRST;
+            'loop_: while ((lp as i32) < (HousesType_HOUSE_COUNT as i32)) {
+                'for_body: {
+                    if ((lp as i32) == (house as i32)) {
+                        break 'for_body;
+                    }
+                    let mut house_ptr: *mut HouseClass = (unsafe { HouseClass::As_Pointer(lp) });
+                    if (!(house_ptr).is_null())
+                        && ((!((*house_ptr).IsHuman != 0))
+                            || (!(unsafe {
+                                HouseClass::Is_Ally_13(
+                                    &raw const (*(house_ptr).cast_const()),
+                                    house,
+                                )
+                            })))
+                    {
+                        (unsafe {
+                            HouseClass::Adjust_Threat(&raw mut (*house_ptr), region, threat_value)
+                        });
+                    }
+                }
+                (unsafe {
+                    let mut _value: *mut HousesType = &mut lp;
+                    operator_post_inc_11(_value, 0)
+                });
+            }
+        }
+        if (*std::cell::LazyCell::force_mut(&mut *&raw mut Debug_Threat_62)) {
+            (unsafe {
+                MapClass::Flag_To_Redraw(
+                    &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                    true,
+                )
+            });
+        }
+    }
+pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i64 {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
+            if (((*(unsafe { OverlayTypeClass::As_Reference((*this).Overlay) })).Land as i32)
+                == (LandType_LAND_TIBERIUM as i32))
+            {
+                let mut count: i32 = 0;
+                let mut gems: bool = false;
+                let mut value: i32 = 0;
+                if pregame {
+                    'switch: {
+                        match { ((*this).Overlay as i32) } {
+                            __v if __v == (OverlayType_OVERLAY_GOLD1 as i32)
+                                || __v == (OverlayType_OVERLAY_GOLD2 as i32)
+                                || __v == (OverlayType_OVERLAY_GOLD3 as i32)
+                                || __v == (OverlayType_OVERLAY_GOLD4 as i32) =>
+                            {
+                                value = (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161))
+                                    .GoldValue;
+                                (*this).Overlay = (unsafe {
+                                    Random_Pick_222(
+                                        OverlayType_OVERLAY_GOLD1,
+                                        OverlayType_OVERLAY_GOLD4,
+                                    )
+                                });
+                                break 'switch;
+                            }
+                            __v if __v == (OverlayType_OVERLAY_GEMS1 as i32)
+                                || __v == (OverlayType_OVERLAY_GEMS2 as i32)
+                                || __v == (OverlayType_OVERLAY_GEMS3 as i32)
+                                || __v == (OverlayType_OVERLAY_GEMS4 as i32) =>
+                            {
+                                gems = true;
+                                value =
+                                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161))
+                                        .GemValue)
+                                        * (4));
+                                (*this).Overlay = (unsafe {
+                                    Random_Pick_222(
+                                        OverlayType_OVERLAY_GEMS1,
+                                        OverlayType_OVERLAY_GEMS4,
+                                    )
+                                });
+                                break 'switch;
+                            }
+                            _ => {
+                                break 'switch;
+                            }
+                        }
+                    };
+                }
+                {
+                    let mut face: FacingType = FacingType_FACING_FIRST;
+                    'loop_: while ((face as i32) < (FacingType_FACING_COUNT as i32)) {
+                        'for_body: {
+                            if (((unsafe {
+                                Adjacent_Cell_242(
+                                    (unsafe { CellClass::Cell_Number((this).cast_const()) }),
+                                    face,
+                                )
+                            }) as u32)
+                                >= ((((1) << (6)) * ((1) << (6))) as u32))
+                            {
+                                break 'for_body;
+                            }
+                            let mut adj: *mut CellClass =
+                                (unsafe { CellClass::Adjacent_Cell_15(this, face) });
+                            if ((!(adj).is_null())
+                                && (((*adj).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)))
+                                && (((*(unsafe { OverlayTypeClass::As_Reference((*adj).Overlay) }))
+                                    .Land as i32)
+                                    == (LandType_LAND_TIBERIUM as i32))
+                            {
+                                count.postfix_inc();
+                            }
+                        }
+                        (unsafe {
+                            let mut _value: *mut FacingType = &mut face;
+                            operator_post_inc_18(_value, 0)
+                        });
+                    }
+                }
+                if gems {
+                    (*this).OverlayData =
+                        ((*_adjgem_244_get_mut())
+                            [(count) as usize] as u8);
+                    (*this).OverlayData = ((if ((((*this).OverlayData) as i32) < (2)) {
+                        (((*this).OverlayData) as i32)
+                    } else {
+                        (2)
+                    }) as u8);
+                } else {
+                    (*this).OverlayData =
+                        ((*_adj_243_get_mut())
+                            [(count) as usize] as u8);
+                }
+                return (((((*this).OverlayData as i32) + (1)) * (value)) as i64);
+            }
+        }
+        return ((0) as i64);
+    }
+pub unsafe fn Goodie_Check(this: *mut Self, mut object: *mut FootClass) -> bool {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if ((!((object).is_null()))
+            && (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)))
+            && ((*(unsafe { OverlayTypeClass::As_Reference((*this).Overlay) })).IsCrate != 0)
+        {
+            let mut force_mcv: bool = false;
+            let mut force_money: i32 = 0;
+            let mut damage: i32 = 0_i32;
+            let mut coord: u32 = 0_u32;
+            let mut total_shares: i32 = 0;
+            {
+                let mut index: i32 = (CrateType_CRATE_FIRST as i32);
+                'loop_: while ((index) < (CrateType_CRATE_COUNT as i32)) {
+                    'for_body: {
+                        total_shares +=
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateShares_142))
+                                [(index) as usize];
+                    }
+                    index.postfix_inc();
+                }
+            }
+            let mut powerup: CrateType = (0 as c_char);
+            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+                == (GameEnum_GAME_NORMAL as i32))
+            {
+                force_money =
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).SoloCrateMoney;
+                if (((*this).Overlay as i32) == (OverlayType_OVERLAY_STEEL_CRATE as i32)) {
+                    powerup =
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).SilverCrate;
+                }
+                if (((*this).Overlay as i32) == (OverlayType_OVERLAY_WOOD_CRATE as i32)) {
+                    powerup = (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).WoodCrate;
+                }
+                if (((*this).Overlay as i32) == (OverlayType_OVERLAY_WATER_CRATE as i32)) {
+                    powerup = (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).WaterCrate;
+                }
+            } else {
+                let mut pick: i32 = (unsafe { Random_Pick_225(1, total_shares) });
+                let mut share_count: i32 = 0;
+                powerup = CrateType_CRATE_FIRST;
+                'loop_: while ((powerup as i32) < (CrateType_CRATE_COUNT as i32)) {
+                    'for_body: {
+                        share_count +=
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateShares_142))
+                                [(powerup) as usize];
+                        if ((pick) <= (share_count)) {
+                            break 'loop_;
+                        }
+                    }
+                    (unsafe {
+                        let _n: *mut CrateType = &mut powerup;
+                        operator_post_inc_155(_n, 0)
+                    });
+                }
+                assert!(((powerup as i32) != (CrateType_CRATE_COUNT as i32)));
+                'switch: {
+                    match { (powerup as i32) } {
+                        __v if __v == (CrateType_CRATE_UNIT as i32) => {
+                            if (((*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            }))
+                            .CurUnits)
+                                > (50_u32))
+                            {
+                                powerup = CrateType_CRATE_MONEY;
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_SQUAD as i32) => {
+                            if (((*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            }))
+                            .CurInfantry)
+                                > (100_u32))
+                            {
+                                powerup = CrateType_CRATE_MONEY;
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_DARKNESS as i32) => {
+                            if ((*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            }))
+                            .IsGPSActive
+                                != 0)
+                            {
+                                powerup = CrateType_CRATE_MONEY;
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_ARMOR as i32) => {
+                            if (unsafe { fixed::operator_ne_39(&raw const (*object).ArmorBias, 1) })
+                            {
+                                powerup = CrateType_CRATE_MONEY;
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_SPEED as i32) => {
+                            if (unsafe { fixed::operator_ne_39(&raw const (*object).SpeedBias, 1) })
+                                || (((unsafe { AbstractClass::What_Am_I(&raw const (*object)) })
+                                    as i32)
+                                    == (RTTIType_RTTI_AIRCRAFT as i32))
+                            {
+                                powerup = CrateType_CRATE_MONEY;
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_FIREPOWER as i32) => {
+                            if (unsafe {
+                                fixed::operator_ne_39(&raw const (*object).FirepowerBias, 1)
+                            }) || (!(unsafe {
+                                TechnoClass::Is_Weapon_Equipped(&raw const (*object))
+                            })) {
+                                powerup = CrateType_CRATE_MONEY;
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_REVEAL as i32) => {
+                            if ((*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            }))
+                            .IsVisionary
+                                != 0)
+                            {
+                                if ((*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .IsGPSActive
+                                    != 0)
+                                {
+                                    powerup = CrateType_CRATE_MONEY;
+                                } else {
+                                    powerup = CrateType_CRATE_DARKNESS;
+                                }
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_CLOAK as i32) => {
+                            if ((*object).IsCloakable != 0) {
+                                powerup = CrateType_CRATE_MONEY;
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_MONEY as i32) => {
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_ICBM as i32)
+                            || __v == (CrateType_CRATE_PARA_BOMB as i32)
+                            || __v == (CrateType_CRATE_SONAR as i32) =>
+                        {
+                            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type
+                                as i32)
+                                != (GameEnum_GAME_NORMAL as i32))
+                            {
+                                if (*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut MPSuperWeaponDisable_137,
+                                )) {
+                                    powerup = CrateType_CRATE_MONEY;
+                                }
+                            }
+                            break 'switch;
+                        }
+                        __v if __v == (CrateType_CRATE_TIMEQUAKE as i32) => {
+                            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type
+                                as i32)
+                                != (GameEnum_GAME_NORMAL as i32))
+                            {
+                                let mut i: i32 = 0_i32;
+                                let mut ucount: i32 = 0_i32;
+                                let mut minunits: i32 = 1000;
+                                let mut found: bool = false;
+                                let mut minutes: u64 =
+                                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut Score_153))
+                                        .ElapsedTime)
+                                        .wrapping_div((((60) * (60)) as u64)));
+                                if ((minutes) > (100_u64)) {
+                                    minutes = 100_u64;
+                                }
+                                if ((unsafe { Random_Pick_225(0, ((100) - (minutes as i32))) })
+                                    == (0))
+                                {
+                                    i = 0;
+                                    'loop_: while ((i)
+                                        < ((unsafe {
+                                            DynamicVectorClass_SessionClass_SessionPlayerRecorder_ptr_ :: Count ( &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)) . Players , )
+                                        }) + ((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Session_162,
+                                        ))
+                                        .Options
+                                        .AIPlayers)))
+                                    {
+                                        'for_body: {
+                                            ucount = 0;
+                                            let mut hptr: *mut HouseClass = (*(unsafe {
+                                                DynamicVectorClass_HouseClass_ptr_::Ptr_8(
+                                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                                        &mut *&raw mut Houses_157,
+                                                    )),
+                                                    ((i) + (HousesType_HOUSE_MULTI1 as i32)),
+                                                )
+                                            }));
+                                            if (!((hptr).is_null())) && (!((*hptr).IsDefeated != 0))
+                                            {
+                                                let mut j: i32 = 0_i32;
+                                                j = 0;
+                                                'loop_: while ((j) < (UnitType_UNIT_COUNT as i32)) {
+                                                    'for_body: {
+                                                        ucount += (unsafe {
+                                                            HouseClass::QuantityU(
+                                                                &raw const (*(hptr).cast_const()),
+                                                                j,
+                                                            )
+                                                        });
+                                                    }
+                                                    j.postfix_inc();
+                                                }
+                                                j = 0;
+                                                'loop_: while ((j)
+                                                    < (InfantryType_INFANTRY_COUNT as i32))
+                                                {
+                                                    'for_body: {
+                                                        ucount += (unsafe {
+                                                            HouseClass::QuantityI(
+                                                                &raw const (*(hptr).cast_const()),
+                                                                j,
+                                                            )
+                                                        });
+                                                    }
+                                                    j.postfix_inc();
+                                                }
+                                                j = 0;
+                                                'loop_: while ((j)
+                                                    < (AircraftType_AIRCRAFT_COUNT as i32))
+                                                {
+                                                    'for_body: {
+                                                        ucount += (unsafe {
+                                                            HouseClass::QuantityA(
+                                                                &raw const (*(hptr).cast_const()),
+                                                                j,
+                                                            )
+                                                        });
+                                                    }
+                                                    j.postfix_inc();
+                                                }
+                                                j = 0;
+                                                'loop_: while ((j)
+                                                    < (VesselType_VESSEL_COUNT as i32))
+                                                {
+                                                    'for_body: {
+                                                        ucount += (unsafe {
+                                                            HouseClass::QuantityV(
+                                                                &raw const (*(hptr).cast_const()),
+                                                                j,
+                                                            )
+                                                        });
+                                                    }
+                                                    j.postfix_inc();
+                                                }
+                                                let mut bcount: i32 = 0;
+                                                j = 0;
+                                                'loop_: while ((j)
+                                                    < (StructType_STRUCT_COUNT as i32))
+                                                {
+                                                    'for_body: {
+                                                        bcount += (unsafe {
+                                                            HouseClass::QuantityB(
+                                                                &raw const (*(hptr).cast_const()),
+                                                                j,
+                                                            )
+                                                        });
+                                                    }
+                                                    j.postfix_inc();
+                                                }
+                                                ucount += ((bcount) / (2));
+                                                minunits = (if ((minunits) < (ucount)) {
+                                                    (minunits)
+                                                } else {
+                                                    (ucount)
+                                                });
+                                            }
+                                        }
+                                        i.postfix_inc();
+                                    }
+                                    if ((unsafe { Random_Pick_225(0, minunits) }) == (minunits)) {
+                                        found = true;
+                                    }
+                                }
+                                if !(found) {
+                                    powerup = CrateType_CRATE_MONEY;
+                                }
+                            }
+                            break 'switch;
+                        }
+                        _ => {}
+                    }
+                };
+                if (((((*(unsafe {
+                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                }))
+                .BScan)
+                    == (0))
+                    && ((unsafe {
+                        HouseClass::Available_Money(
+                            &raw const (*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            })
+                            .cast_const()),
+                        )
+                    }) > ((unsafe {
+                        let _lvalue: i32 = (((*(unsafe {
+                            BuildingTypeClass::As_Reference(StructType_STRUCT_REFINERY)
+                        }))
+                        .Cost)
+                            + ((*(unsafe {
+                                BuildingTypeClass::As_Reference(StructType_STRUCT_POWER)
+                            }))
+                            .Cost));
+                        operator_mul_26(
+                            _lvalue,
+                            &(*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            }))
+                            .CostBias,
+                        )
+                    }) as i64)))
+                    && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162))
+                        .Options
+                        .Bases
+                        != 0))
+                    && (!((((*(unsafe {
+                        CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                    }))
+                    .UScan)
+                        & (((1_i64) << (UnitType_UNIT_MCV as i32)) as u64))
+                        != 0))
+                {
+                    powerup = CrateType_CRATE_UNIT;
+                    force_mcv = true;
+                }
+                if (((powerup as i32) == (CrateType_CRATE_MONEY as i32))
+                    && ((((*(unsafe {
+                        CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                    }))
+                    .BScan as i64)
+                        & (((1_i64) << (StructType_STRUCT_CONST as i32))
+                            | ((1_i64) << (StructType_STRUCT_REFINERY as i32))))
+                        == ((1_i64) << (StructType_STRUCT_CONST as i32))))
+                    && ((unsafe {
+                        HouseClass::Available_Money(
+                            &raw const (*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            })
+                            .cast_const()),
+                        )
+                    }) < ((unsafe {
+                        let _lvalue: i32 = (*(unsafe {
+                            BuildingTypeClass::As_Reference(StructType_STRUCT_REFINERY)
+                        }))
+                        .Cost;
+                        operator_mul_26(
+                            _lvalue,
+                            &(*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            }))
+                            .CostBias,
+                        )
+                    }) as i64))
+                {
+                    force_money = (unsafe {
+                        let _lvalue: i32 = (*(unsafe {
+                            BuildingTypeClass::As_Reference(StructType_STRUCT_REFINERY)
+                        }))
+                        .Cost;
+                        operator_mul_26(
+                            _lvalue,
+                            &(*(unsafe {
+                                CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                            }))
+                            .CostBias,
+                        )
+                    });
+                }
+                if (((*this).Overlay as i32) == (OverlayType_OVERLAY_WATER_CRATE as i32)) {
+                    'switch: {
+                        match { (powerup as i32) } {
+                            __v if __v == (CrateType_CRATE_UNIT as i32)
+                                || __v == (CrateType_CRATE_SQUAD as i32) =>
+                            {
+                                powerup = CrateType_CRATE_MONEY;
+                                break 'switch;
+                            }
+                            _ => {
+                                break 'switch;
+                            }
+                        }
+                    };
+                }
+            }
+            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+                == (GameEnum_GAME_INTERNET as i32))
+            {
+                (unsafe {
+                    UnitTrackerClass::Increment_Unit_Total_4(
+                        &raw mut (*(*(unsafe {
+                            CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                        }))
+                        .TotalCrates),
+                        (powerup as i32),
+                    )
+                });
+            }
+            (unsafe {
+                MapClass::Remove_Crate(
+                    &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                    (unsafe { CellClass::Cell_Number((this).cast_const()) }),
+                )
+            });
+            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+                != (GameEnum_GAME_NORMAL as i32))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).IsMPCrates != 0)
+            {
+                (unsafe {
+                    MapClass::Place_Random_Crate(
+                        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                    )
+                });
+            }
+            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut CrateAnims_144))
+                [(powerup) as usize] as i32)
+                != (AnimType_ANIM_NONE as i32))
+            {
+                {
+                    let mut __p: *mut AnimClass = Box::leak(Box::new(std::mem::zeroed()));
+                    AnimClass::construct_1(
+                        __p,
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateAnims_144))
+                            [(powerup) as usize],
+                        (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
+                    );
+                    __p
+                };
+            }
+            let mut tospeak: bool = false;
+            'switch: {
+                match { (powerup as i32) } {
+                    __v if __v == (CrateType_CRATE_TIMEQUAKE as i32) => {
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut TimeQuake_63)) = true;
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_MONEY as i32) => {
+                        if ((force_money) > (0)) {
+                            (unsafe {
+                                HouseClass::Refund_Money(
+                                    &raw mut (*(unsafe {
+                                        CCPtr_HouseClass_::operator_arrow(
+                                            &raw const (*object).House,
+                                        )
+                                    })),
+                                    (force_money as u32),
+                                )
+                            });
+                        } else {
+                            (unsafe {
+                                HouseClass::Refund_Money(
+                                    &raw mut (*(unsafe {
+                                        CCPtr_HouseClass_::operator_arrow(
+                                            &raw const (*object).House,
+                                        )
+                                    })),
+                                    ((unsafe {
+                                        let _low: i32 = (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut CrateData_143,
+                                        ))[(powerup) as usize];
+                                        let _high: i32 = (((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut CrateData_143,
+                                        ))[(powerup) as usize])
+                                            + (900));
+                                        Random_Pick_225(_low, _high)
+                                    }) as u32),
+                                )
+                            });
+                        };
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_DARKNESS as i32) => {
+                        if ((*(unsafe {
+                            CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                        }))
+                        .IsHuman
+                            != 0)
+                        {
+                            (unsafe {
+                                MapClass::Shroud_The_Map(
+                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut Map_156,
+                                    )),
+                                    (unsafe {
+                                        CCPtr_HouseClass_::to_pmutHouseClass(
+                                            &raw const (*object).House,
+                                        )
+                                    }),
+                                )
+                            });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_REVEAL as i32) => {
+                        (*(unsafe {
+                            CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                        }))
+                        .IsVisionary = (true as u32);
+                        if ((*(unsafe {
+                            CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                        }))
+                        .IsHuman
+                            != 0)
+                        {
+                            {
+                                let mut cell: i16 = 0_i16;
+                                'loop_: while ((cell as i32) < (((1) << (6)) * ((1) << (6)))) {
+                                    'for_body: {
+                                        (unsafe {
+                                            MapClass::Map_Cell(
+                                                &raw mut (*std::cell::LazyCell::force_mut(
+                                                    &mut *&raw mut Map_156,
+                                                )),
+                                                cell,
+                                                (unsafe {
+                                                    CCPtr_HouseClass_::to_pmutHouseClass(
+                                                        &raw const (*object).House,
+                                                    )
+                                                }),
+                                            )
+                                        });
+                                    }
+                                    cell.postfix_inc();
+                                }
+                            }
+                            (unsafe {
+                                MapClass::Flag_To_Redraw(
+                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut Map_156,
+                                    )),
+                                    true,
+                                )
+                            });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_UNIT as i32) => {
+                        {
+                            let mut utp: *const UnitTypeClass = std::ptr::null();
+                            if force_mcv {
+                                utp = (unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_MCV) });
+                            }
+                            if (((utp).is_null())
+                                && ((((*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .BScan as i64)
+                                    & ((1_i64) << (StructType_STRUCT_REFINERY as i32)))
+                                    != 0))
+                                && (!((((*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .UScan)
+                                    & (((1_i64) << (UnitType_UNIT_HARVESTER as i32)) as u64))
+                                    != 0))
+                            {
+                                utp = (unsafe {
+                                    UnitTypeClass::As_Reference(UnitType_UNIT_HARVESTER)
+                                });
+                            }
+                            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161))
+                                .UnitCrateType as i32)
+                                != (UnitType_UNIT_NONE as i32))
+                            {
+                                utp = (unsafe {
+                                    UnitTypeClass::As_Reference(
+                                        (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161))
+                                            .UnitCrateType,
+                                    )
+                                });
+                            }
+                            'loop_: while (utp).is_null() {
+                                let mut utype: UnitType = (unsafe {
+                                    Random_Pick_223(
+                                        UnitType_UNIT_FIRST,
+                                        ((((UnitType_UNIT_RA_COUNT as i32) - (1)) - (3))
+                                            as UnitType),
+                                    )
+                                });
+                                if ((utype as i32) != (UnitType_UNIT_MCV as i32))
+                                    || ((*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut Session_162,
+                                    ))
+                                    .Options
+                                    .Bases
+                                        != 0)
+                                {
+                                    utp = (unsafe { UnitTypeClass::As_Reference(utype) });
+                                    if ((*utp).IsCrateGoodie != 0)
+                                        && ((((*utp).Ownable)
+                                            & (((1)
+                                                << ((*(unsafe {
+                                                    HouseClass::As_Pointer(
+                                                        (unsafe { (*object).Owner() }),
+                                                    )
+                                                }))
+                                                .ActLike
+                                                    as i32))
+                                                as i64))
+                                            != 0)
+                                    {
+                                        break;
+                                    }
+                                    utp = std::ptr::null();
+                                }
+                            }
+                            if !((utp).is_null()) {
+                                let mut goodie_unit: *mut UnitClass = ((unsafe {
+                                    UnitTypeClass::Create_One_Of(
+                                        &raw const (*utp),
+                                        (unsafe {
+                                            CCPtr_HouseClass_::to_pmutHouseClass(
+                                                &raw const (*object).House,
+                                            )
+                                        }),
+                                    )
+                                })
+                                    as *mut UnitClass);
+                                if !((goodie_unit).is_null()) {
+                                    if (unsafe {
+                                        FootClass::Unlimbo(
+                                            &raw mut (*goodie_unit),
+                                            (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
+                                            DirType_DIR_N,
+                                        )
+                                    }) {
+                                        return (false);
+                                    }
+                                    let mut cell: i16 = (unsafe {
+                                        MapClass::Nearby_Location_42(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Map_156,
+                                            )),
+                                            (unsafe {
+                                                CellClass::Cell_Number((this).cast_const())
+                                            }),
+                                            (*(unsafe {
+                                                CCPtr_UnitTypeClass_::operator_arrow(
+                                                    &raw const (*goodie_unit).Class,
+                                                )
+                                            }))
+                                            .Speed,
+                                        )
+                                    });
+                                    if (unsafe {
+                                        FootClass::Unlimbo(
+                                            &raw mut (*goodie_unit),
+                                            (unsafe { Cell_Coord_219(cell) }),
+                                            DirType_DIR_N,
+                                        )
+                                    }) {
+                                        return (false);
+                                    }
+                                    {
+                                        let mut __p = goodie_unit;
+                                        if !__p.is_null() {
+                                            ::std::mem::drop(Box::from_raw(__p))
+                                        }
+                                    };
+                                    crate::goto!('crate_money);
+                                }
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_SQUAD as i32) => {
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index) < (5)) {
+                                'for_body: {
+                                    if !(unsafe {
+                                        InfantryTypeClass::Create_And_Place(
+                                            &raw const (*(unsafe {
+                                                InfantryTypeClass::As_Reference(
+                                                    (*_inf_245_get_mut())
+                                                        [(unsafe {
+                                                            Random_Pick_225(
+                                                                0,
+                                                                (((((::std::mem::size_of::<
+                                                                    [InfantryType; 9],
+                                                                >(
+                                                                )
+                                                                    as usize)
+                                                                    .wrapping_div(
+                                                                        (::std::mem::size_of::<
+                                                                            InfantryType,
+                                                                        >(
+                                                                        )
+                                                                            as usize),
+                                                                    ))
+                                                                    as usize)
+                                                                    .wrapping_sub(1_usize))
+                                                                    as i32),
+                                                            )
+                                                        })
+                                                            as usize],
+                                                )
+                                            })),
+                                            (unsafe {
+                                                CellClass::Cell_Number((this).cast_const())
+                                            }),
+                                            (unsafe { (*object).Owner() }),
+                                        )
+                                    }) {
+                                        if ((index) == (0)) {
+                                            crate::goto!('crate_money);
+                                        }
+                                    }
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        return (false);
+                    }
+                    __v if __v == (CrateType_CRATE_PARA_BOMB as i32) => {
+                        if (unsafe {
+                            SuperClass::Enable(
+                                &raw mut (*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .SuperWeapon
+                                    [(SpecialWeaponType_SPC_PARA_BOMB) as usize],
+                                true,
+                                false,
+                                false,
+                            )
+                        }) {
+                            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type
+                                as i32)
+                                == (GameEnum_GAME_GLYPHX_MULTIPLAYER as i32))
+                            {
+                                if ((*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .IsHuman
+                                    != 0)
+                                {
+                                    (unsafe {
+                                        Sidebar_Glyphx_Add_246(
+                                            RTTIType_RTTI_SPECIAL,
+                                            (SpecialWeaponType_SPC_PARA_BOMB as i32),
+                                            (unsafe {
+                                                CCPtr_HouseClass_::to_pmutHouseClass(
+                                                    &raw const (*object).House,
+                                                )
+                                            }),
+                                        )
+                                    });
+                                }
+                            } else {
+                                if ((*object).IsOwnedByPlayer != 0) {
+                                    (unsafe {
+                                        MapClass::Add_27(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Map_156,
+                                            )),
+                                            RTTIType_RTTI_SPECIAL,
+                                            (SpecialWeaponType_SPC_PARA_BOMB as i32),
+                                        )
+                                    });
+                                    (unsafe {
+                                        RadarClass::Flag_To_Redraw(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Map_156,
+                                            ))
+                                            .Column[(1) as usize],
+                                            true,
+                                        )
+                                    });
+                                }
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_SONAR as i32) => {
+                        if (unsafe {
+                            SuperClass::Enable(
+                                &raw mut (*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .SuperWeapon
+                                    [(SpecialWeaponType_SPC_SONAR_PULSE) as usize],
+                                true,
+                                false,
+                                false,
+                            )
+                        }) {
+                            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type
+                                as i32)
+                                == (GameEnum_GAME_GLYPHX_MULTIPLAYER as i32))
+                            {
+                                if ((*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .IsHuman
+                                    != 0)
+                                {
+                                    (unsafe {
+                                        Sidebar_Glyphx_Add_246(
+                                            RTTIType_RTTI_SPECIAL,
+                                            (SpecialWeaponType_SPC_SONAR_PULSE as i32),
+                                            (unsafe {
+                                                CCPtr_HouseClass_::to_pmutHouseClass(
+                                                    &raw const (*object).House,
+                                                )
+                                            }),
+                                        )
+                                    });
+                                }
+                            } else {
+                                if ((*object).IsOwnedByPlayer != 0) {
+                                    (unsafe {
+                                        MapClass::Add_27(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Map_156,
+                                            )),
+                                            RTTIType_RTTI_SPECIAL,
+                                            (SpecialWeaponType_SPC_SONAR_PULSE as i32),
+                                        )
+                                    });
+                                    (unsafe {
+                                        RadarClass::Flag_To_Redraw(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Map_156,
+                                            ))
+                                            .Column[(1) as usize],
+                                            true,
+                                        )
+                                    });
+                                }
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_EXPLOSION as i32) => {
+                        if !((object).is_null()) {
+                            let mut d: i32 =
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateData_143))
+                                    [(powerup) as usize];
+                            (unsafe {
+                                FootClass::Take_Damage(
+                                    &raw mut (*object),
+                                    &mut d,
+                                    0,
+                                    WarheadType_WARHEAD_HE,
+                                    std::ptr::null_mut(),
+                                    true,
+                                )
+                            });
+                        }
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index) < (5)) {
+                                'for_body: {
+                                    let mut frag_coord: u32 = (unsafe {
+                                        Coord_Scatter_247(
+                                            (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
+                                            (unsafe { Random_Pick_225(0, 512) }),
+                                        )
+                                    });
+                                    {
+                                        let mut __p: *mut AnimClass =
+                                            Box::leak(Box::new(std::mem::zeroed()));
+                                        AnimClass::construct_1(
+                                            __p,
+                                            AnimType_ANIM_FBALL1,
+                                            frag_coord,
+                                        );
+                                        __p
+                                    };
+                                    damage = (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut CrateData_143,
+                                    ))[(powerup) as usize];
+                                    (unsafe {
+                                        Explosion_Damage_248(
+                                            frag_coord,
+                                            damage,
+                                            std::ptr::null_mut(),
+                                            WarheadType_WARHEAD_HE,
+                                        )
+                                    });
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_NAPALM as i32) => {
+                        coord = (unsafe {
+                            Coord_Mid_152(
+                                (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
+                                (unsafe { ObjectClass::Center_Coord(&raw const (*object)) }),
+                            )
+                        });
+                        {
+                            let mut __p: *mut AnimClass = Box::leak(Box::new(std::mem::zeroed()));
+                            AnimClass::construct_1(__p, AnimType_ANIM_NAPALM3, coord);
+                            __p
+                        };
+                        if !((object).is_null()) {
+                            let mut d: i32 =
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateData_143))
+                                    [(powerup) as usize];
+                            (unsafe {
+                                FootClass::Take_Damage(
+                                    &raw mut (*object),
+                                    &mut d,
+                                    0,
+                                    WarheadType_WARHEAD_FIRE,
+                                    std::ptr::null_mut(),
+                                    true,
+                                )
+                            });
+                        }
+                        damage = (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateData_143))
+                            [(powerup) as usize];
+                        (unsafe {
+                            Explosion_Damage_248(
+                                coord,
+                                damage,
+                                std::ptr::null_mut(),
+                                WarheadType_WARHEAD_FIRE,
+                            )
+                        });
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_CLOAK as i32) => {
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index)
+                                < (unsafe {
+                                    DisplayClass_LayerRecorder::Count(
+                                        &raw const (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Layer_98,
+                                        ))
+                                            [(LayerType_LAYER_GROUND) as usize],
+                                    )
+                                }))
+                            {
+                                'for_body: {
+                                    let mut obj: *mut ObjectClass = (unsafe {
+                                        DisplayClass_LayerRecorder::operator_index(
+                                            &raw const (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Layer_98,
+                                            ))
+                                                [(LayerType_LAYER_GROUND) as usize],
+                                            index,
+                                        )
+                                    });
+                                    if ((!(obj).is_null())
+                                        && (unsafe {
+                                            ObjectClass::Is_Techno(&raw const (*(obj).cast_const()))
+                                        }))
+                                        && ((unsafe {
+                                            Distance_231(
+                                                (unsafe {
+                                                    CellClass::Cell_Coord((this).cast_const())
+                                                }),
+                                                (unsafe {
+                                                    ObjectClass::Center_Coord(
+                                                        &raw const (*(obj).cast_const()),
+                                                    )
+                                                }),
+                                            )
+                                        }) < ((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Rule_161,
+                                        ))
+                                        .CrateRadius))
+                                    {
+                                        (*(obj as *mut TechnoClass)).IsCloakable = (true as u32);
+                                    }
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_HEAL_BASE as i32) => {
+                        if ((*object).IsOwnedByPlayer != 0) {
+                            (unsafe {
+                                Sound_Effect_227(
+                                    VocType_VOC_HEAL,
+                                    (unsafe { ObjectClass::Center_Coord(&raw const (*object)) }),
+                                    1,
+                                    HousesType_HOUSE_NONE,
+                                )
+                            });
+                        }
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index)
+                                < (unsafe {
+                                    DynamicVectorClass_ObjectClass_ptr_::Count(
+                                        &raw const (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Logic_192,
+                                        )),
+                                    )
+                                }))
+                            {
+                                'for_body: {
+                                    let mut obj: *mut ObjectClass = (*(unsafe {
+                                        DynamicVectorClass_ObjectClass_ptr_::operator_index_16(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Logic_192,
+                                            )),
+                                            index,
+                                        )
+                                    }));
+                                    if ((!(obj).is_null())
+                                        && (unsafe {
+                                            ObjectClass::Is_Techno(&raw const (*object))
+                                        }))
+                                        && (((*(*(unsafe {
+                                            CCPtr_HouseClass_::operator_arrow(
+                                                &raw const (*object).House,
+                                            )
+                                        }))
+                                        .Class)
+                                            .House
+                                            as i32)
+                                            == ((unsafe { (*obj).Owner() }) as i32))
+                                    {
+                                        (*obj).Strength = ((*(unsafe {
+                                            ObjectClass::Class_Of(&raw const (*(obj).cast_const()))
+                                        }))
+                                        .MaxStrength
+                                            as i16);
+                                    }
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_ICBM as i32) => {
+                        if (unsafe {
+                            SuperClass::Enable(
+                                &raw mut (*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .SuperWeapon
+                                    [(SpecialWeaponType_SPC_NUCLEAR_BOMB) as usize],
+                                true,
+                                false,
+                                false,
+                            )
+                        }) {
+                            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type
+                                as i32)
+                                == (GameEnum_GAME_GLYPHX_MULTIPLAYER as i32))
+                            {
+                                if ((*(unsafe {
+                                    CCPtr_HouseClass_::operator_arrow(&raw const (*object).House)
+                                }))
+                                .IsHuman
+                                    != 0)
+                                {
+                                    (unsafe {
+                                        Sidebar_Glyphx_Add_246(
+                                            RTTIType_RTTI_SPECIAL,
+                                            (SpecialWeaponType_SPC_NUCLEAR_BOMB as i32),
+                                            (unsafe {
+                                                CCPtr_HouseClass_::to_pmutHouseClass(
+                                                    &raw const (*object).House,
+                                                )
+                                            }),
+                                        )
+                                    });
+                                }
+                            } else {
+                                if ((*object).IsOwnedByPlayer != 0) {
+                                    (unsafe {
+                                        MapClass::Add_27(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Map_156,
+                                            )),
+                                            RTTIType_RTTI_SPECIAL,
+                                            (SpecialWeaponType_SPC_NUCLEAR_BOMB as i32),
+                                        )
+                                    });
+                                    (unsafe {
+                                        RadarClass::Flag_To_Redraw(
+                                            &raw mut (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Map_156,
+                                            ))
+                                            .Column[(1) as usize],
+                                            true,
+                                        )
+                                    });
+                                }
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_ARMOR as i32) => {
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index)
+                                < (unsafe {
+                                    DisplayClass_LayerRecorder::Count(
+                                        &raw const (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Layer_98,
+                                        ))
+                                            [(LayerType_LAYER_GROUND) as usize],
+                                    )
+                                }))
+                            {
+                                'for_body: {
+                                    let mut obj: *mut ObjectClass = (unsafe {
+                                        DisplayClass_LayerRecorder::operator_index(
+                                            &raw const (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Layer_98,
+                                            ))
+                                                [(LayerType_LAYER_GROUND) as usize],
+                                            index,
+                                        )
+                                    });
+                                    if (((!((obj).is_null()))
+                                        && (unsafe {
+                                            ObjectClass::Is_Techno(&raw const (*(obj).cast_const()))
+                                        }))
+                                        && ((unsafe {
+                                            Distance_231(
+                                                (unsafe {
+                                                    CellClass::Cell_Coord((this).cast_const())
+                                                }),
+                                                (unsafe {
+                                                    ObjectClass::Center_Coord(
+                                                        &raw const (*(obj).cast_const()),
+                                                    )
+                                                }),
+                                            )
+                                        }) < ((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Rule_161,
+                                        ))
+                                        .CrateRadius)))
+                                        && (unsafe {
+                                            fixed::operator_eq_38(
+                                                &raw const (*(obj as *mut TechnoClass)).ArmorBias,
+                                                1,
+                                            )
+                                        })
+                                    {
+                                        let mut val: fixed = {
+                                            let mut __v: fixed = std::mem::zeroed();
+                                            (unsafe {
+                                                let mut _rvalue: fixed = std::mem::zeroed();
+                                                (unsafe {
+                                                    let mut _value: fixed = std::mem::zeroed();
+                                                    fixed::construct_4(
+                                                        &raw mut _value,
+                                                        (*std::cell::LazyCell::force_mut(
+                                                            &mut *&raw mut CrateData_143,
+                                                        ))
+                                                            [(powerup) as usize],
+                                                        256,
+                                                    );
+                                                    Inverse_47(&raw mut _rvalue, &mut _value)
+                                                });
+                                                fixed::operator_mul_15(
+                                                    &raw const (*(obj as *mut TechnoClass))
+                                                        .ArmorBias,
+                                                    &raw mut __v,
+                                                    &mut _rvalue,
+                                                )
+                                            });
+                                            __v
+                                        };
+                                        
+                                            (*(obj as *mut TechnoClass)).ArmorBias = val
+                                        ;
+                                        if (((unsafe { (*obj).Owner() }) as i32)
+                                            == ((*(*(*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut PlayerPtr_158,
+                                            )))
+                                            .Class)
+                                                .House
+                                                as i32))
+                                        {
+                                            tospeak = true;
+                                        }
+                                    }
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        if tospeak {
+                            (unsafe { Speak_249(VoxType_VOX_UPGRADE_ARMOR) });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_SPEED as i32) => {
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index)
+                                < (unsafe {
+                                    DisplayClass_LayerRecorder::Count(
+                                        &raw const (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Layer_98,
+                                        ))
+                                            [(LayerType_LAYER_GROUND) as usize],
+                                    )
+                                }))
+                            {
+                                'for_body: {
+                                    let mut obj: *mut ObjectClass = (unsafe {
+                                        DisplayClass_LayerRecorder::operator_index(
+                                            &raw const (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Layer_98,
+                                            ))
+                                                [(LayerType_LAYER_GROUND) as usize],
+                                            index,
+                                        )
+                                    });
+                                    if ((((!(obj).is_null())
+                                        && (unsafe {
+                                            ObjectClass::Is_Foot(&raw const (*(obj).cast_const()))
+                                        }))
+                                        && ((unsafe {
+                                            Distance_231(
+                                                (unsafe {
+                                                    CellClass::Cell_Coord((this).cast_const())
+                                                }),
+                                                (unsafe {
+                                                    ObjectClass::Center_Coord(
+                                                        &raw const (*(obj).cast_const()),
+                                                    )
+                                                }),
+                                            )
+                                        }) < ((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Rule_161,
+                                        ))
+                                        .CrateRadius)))
+                                        && (unsafe {
+                                            fixed::operator_eq_38(
+                                                &raw const (*(obj as *mut FootClass)).SpeedBias,
+                                                1,
+                                            )
+                                        }))
+                                        && (((unsafe {
+                                            AbstractClass::What_Am_I(&raw const (*obj))
+                                        }) as i32)
+                                            != (RTTIType_RTTI_AIRCRAFT as i32))
+                                    {
+                                        let mut foot: *mut FootClass = (obj as *mut FootClass);
+                                        let mut val: fixed = {
+                                            let mut __v: fixed = std::mem::zeroed();
+                                            (unsafe {
+                                                let mut _rvalue: fixed = std::mem::zeroed();
+                                                fixed::construct_4(
+                                                    &raw mut _rvalue,
+                                                    (*std::cell::LazyCell::force_mut(
+                                                        &mut *&raw mut CrateData_143,
+                                                    ))
+                                                        [(powerup) as usize],
+                                                    256,
+                                                );
+                                                fixed::operator_mul_15(
+                                                    &raw const (*foot).SpeedBias,
+                                                    &raw mut __v,
+                                                    &mut _rvalue,
+                                                )
+                                            });
+                                            __v
+                                        };
+                                        (*foot).SpeedBias = val;
+                                        if ((*foot).IsOwnedByPlayer != 0) {
+                                            tospeak = true;
+                                        }
+                                    }
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        if tospeak {
+                            (unsafe { Speak_249(VoxType_VOX_UPGRADE_SPEED) });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_FIREPOWER as i32) => {
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index)
+                                < (unsafe {
+                                    DisplayClass_LayerRecorder::Count(
+                                        &raw const (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Layer_98,
+                                        ))
+                                            [(LayerType_LAYER_GROUND) as usize],
+                                    )
+                                }))
+                            {
+                                'for_body: {
+                                    let mut obj: *mut ObjectClass = (unsafe {
+                                        DisplayClass_LayerRecorder::operator_index(
+                                            &raw const (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Layer_98,
+                                            ))
+                                                [(LayerType_LAYER_GROUND) as usize],
+                                            index,
+                                        )
+                                    });
+                                    if (((!(obj).is_null())
+                                        && (unsafe {
+                                            ObjectClass::Is_Techno(&raw const (*(obj).cast_const()))
+                                        }))
+                                        && ((unsafe {
+                                            Distance_231(
+                                                (unsafe {
+                                                    CellClass::Cell_Coord((this).cast_const())
+                                                }),
+                                                (unsafe {
+                                                    ObjectClass::Center_Coord(
+                                                        &raw const (*(obj).cast_const()),
+                                                    )
+                                                }),
+                                            )
+                                        }) < ((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Rule_161,
+                                        ))
+                                        .CrateRadius)))
+                                        && (unsafe {
+                                            fixed::operator_eq_38(
+                                                &raw const (*(obj as *mut TechnoClass))
+                                                    .FirepowerBias,
+                                                1,
+                                            )
+                                        })
+                                    {
+                                        let mut val: fixed = {
+                                            let mut __v: fixed = std::mem::zeroed();
+                                            (unsafe {
+                                                let mut _rvalue: fixed = std::mem::zeroed();
+                                                fixed::construct_4(
+                                                    &raw mut _rvalue,
+                                                    (*std::cell::LazyCell::force_mut(
+                                                        &mut *&raw mut CrateData_143,
+                                                    ))
+                                                        [(powerup) as usize],
+                                                    256,
+                                                );
+                                                fixed::operator_mul_15(
+                                                    &raw const (*(obj as *mut TechnoClass))
+                                                        .FirepowerBias,
+                                                    &raw mut __v,
+                                                    &mut _rvalue,
+                                                )
+                                            });
+                                            __v
+                                        };
+                                        
+                                            (*(obj as *mut TechnoClass)).FirepowerBias = val
+                                        ;
+                                        if (((unsafe { (*obj).Owner() }) as i32)
+                                            == ((*(*(*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut PlayerPtr_158,
+                                            )))
+                                            .Class)
+                                                .House
+                                                as i32))
+                                        {
+                                            tospeak = true;
+                                        }
+                                    }
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        if tospeak {
+                            (unsafe { Speak_249(VoxType_VOX_UPGRADE_FIREPOWER) });
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_INVULN as i32) => {
+                        {
+                            let mut index: i32 = 0;
+                            'loop_: while ((index)
+                                < (unsafe {
+                                    DisplayClass_LayerRecorder::Count(
+                                        &raw const (*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Layer_98,
+                                        ))
+                                            [(LayerType_LAYER_GROUND) as usize],
+                                    )
+                                }))
+                            {
+                                'for_body: {
+                                    let mut obj: *mut ObjectClass = (unsafe {
+                                        DisplayClass_LayerRecorder::operator_index(
+                                            &raw const (*std::cell::LazyCell::force_mut(
+                                                &mut *&raw mut Layer_98,
+                                            ))
+                                                [(LayerType_LAYER_GROUND) as usize],
+                                            index,
+                                        )
+                                    });
+                                    if ((!(obj).is_null())
+                                        && (unsafe {
+                                            ObjectClass::Is_Techno(&raw const (*(obj).cast_const()))
+                                        }))
+                                        && ((unsafe {
+                                            Distance_231(
+                                                (unsafe {
+                                                    CellClass::Cell_Coord((this).cast_const())
+                                                }),
+                                                (unsafe {
+                                                    ObjectClass::Center_Coord(
+                                                        &raw const (*(obj).cast_const()),
+                                                    )
+                                                }),
+                                            )
+                                        }) < ((*std::cell::LazyCell::force_mut(
+                                            &mut *&raw mut Rule_161,
+                                        ))
+                                        .CrateRadius))
+                                    {
+                                        (unsafe {
+                                            CDTimerClass_FrameTimerClass_::operator_assign_6(
+                                                &raw mut (*(obj as *mut TechnoClass))
+                                                    .IronCurtainCountDown,
+                                                ((unsafe {
+                                                    let mut _rvalue: fixed = std::mem::zeroed();
+                                                    fixed::construct_4(
+                                                        &raw mut _rvalue,
+                                                        (*std::cell::LazyCell::force_mut(
+                                                            &mut *&raw mut CrateData_143,
+                                                        ))
+                                                            [(powerup) as usize],
+                                                        256,
+                                                    );
+                                                    operator_mul_26(((15) * (60)), &mut _rvalue)
+                                                })
+                                                    as u64),
+                                            )
+                                        });
+                                        (unsafe {
+                                            ObjectClass::Mark(&raw mut (*obj), MarkType_MARK_CHANGE)
+                                        });
+                                    }
+                                }
+                                index.postfix_inc();
+                            }
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (CrateType_CRATE_VORTEX as i32) => {
+                        if !(unsafe {
+                            ChronalVortexClass::Is_Active(
+                                &raw const (*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut ChronalVortex_146,
+                                )),
+                            )
+                        }) {
+                            (unsafe {
+                                ChronalVortexClass::Appear(
+                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut ChronalVortex_146,
+                                    )),
+                                    (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
+                                )
+                            });
+                            (unsafe {
+                                ChronalVortexClass::Set_Target(
+                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut ChronalVortex_146,
+                                    )),
+                                    object,
+                                )
+                            });
+                            (unsafe {
+                                Sound_Effect_227(
+                                    VocType_VOC_TESLA_ZAP,
+                                    (unsafe { ObjectClass::Center_Coord(&raw const (*object)) }),
+                                    1,
+                                    HousesType_HOUSE_NONE,
+                                )
+                            });
+                        }
+                        break 'switch;
+                    }
+                    _ => {
+                        break 'switch;
+                    }
+                }
+            };
+        }
+        return (true);
+    }
+pub unsafe fn Flag_Place(this: *mut Self, mut house: HousesType) -> bool {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if (!((*this).IsFlagged != 0))
+            && (unsafe {
+                CellClass::Is_Clear_To_Move(
+                    (this).cast_const(),
+                    SpeedType_SPEED_TRACK,
+                    false,
+                    false,
+                    -1_i32,
+                    MZoneType_MZONE_NORMAL,
+                )
+            })
+        {
+            (*this).IsFlagged = (true as u32);
+            (*this).Owner = house;
+            (unsafe { CellClass::Flag_Update(this) });
+            (unsafe { CellClass::Redraw_Objects(this, false) });
+            return (true);
+        }
+        return (false);
+    }
+pub unsafe fn Flag_Remove(this: *mut Self) -> bool {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if ((*this).IsFlagged != 0) {
+            (*this).IsFlagged = (false as u32);
+            (*this).Owner = HousesType_HOUSE_NONE;
+            (unsafe { CellClass::Flag_Update(this) });
+            (unsafe { CellClass::Redraw_Objects(this, false) });
+            return (true);
+        }
+        return (false);
+    }
+pub unsafe fn Flag_Update(this: *mut Self) {
+        if ((*this).IsFlagged != 0) && (!(!((*this).CTFFlag).is_null())) {
+            (unsafe { CellClass::Flag_Create(this) });
+        } else if (!((*this).IsFlagged != 0)) && (!((*this).CTFFlag).is_null()) {
+            (unsafe { CellClass::Flag_Destroy(this) });
+        }
+    }
+pub unsafe fn Flag_Create(this: *mut Self) {
+        if !(!((*this).CTFFlag).is_null()) {
+            (*this).CTFFlag = {
+                let mut __p: *mut AnimClass = Box::leak(Box::new(std::mem::zeroed()));
+                AnimClass::construct_1(
+                    __p,
+                    AnimType_ANIM_FLAG,
+                    (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
+                );
+                __p
+            };
+            if ((*this).CTFFlag).is_null() {
+                {
+                    let mut i: i32 = 0;
+                    'loop_: while ((i)
+                        < (unsafe {
+                            DynamicVectorClass_AnimClass_ptr_::Count(
+                                &raw const (*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut Anims_207,
+                                )),
+                            )
+                        }))
+                    {
+                        'for_body: {
+                            let mut anim: *mut AnimClass = (*(unsafe {
+                                DynamicVectorClass_AnimClass_ptr_::Ptr_8(
+                                    &raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut Anims_207,
+                                    )),
+                                    i,
+                                )
+                            }));
+                            if (((unsafe { AnimClass::to_AnimType(&raw const (*anim)) }) as i32)
+                                != (AnimType_ANIM_FLAG as i32))
+                            {
+                                {
+                                    let mut __p = anim;
+                                    if !__p.is_null() {
+                                        ::std::mem::drop(Box::from_raw(__p))
+                                    }
+                                };
+                                break 'loop_;
+                            }
+                        }
+                        i.prefix_inc();
+                    }
+                }
+                (*this).CTFFlag = {
+                    let mut __p: *mut AnimClass = Box::leak(Box::new(std::mem::zeroed()));
+                    AnimClass::construct_1(
+                        __p,
+                        AnimType_ANIM_FLAG,
+                        (unsafe { CellClass::Cell_Coord((this).cast_const()) }),
+                    );
+                    __p
+                };
+            }
+            assert!(!(((*this).CTFFlag).is_null()));
+            (unsafe {
+                let _house: HousesType = (*this).Owner;
+                AnimClass::Set_Owner(&raw mut (*(*this).CTFFlag), _house)
+            });
+        }
+    }
+pub unsafe fn Flag_Destroy(this: *mut Self) {
+        {
+            let mut __p = (*this).CTFFlag;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(__p))
+            }
+        };
+        (*this).CTFFlag = std::ptr::null_mut();
+    }
+pub unsafe fn Shimmer(this: *mut Self) {
+        assert!(
+            (((unsafe { CellClass::Cell_Number((this).cast_const(),) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        let mut object: *mut ObjectClass =
+            (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
+        'loop_: while !(object).is_null() {
+            (unsafe { ObjectClass::Do_Shimmer(&raw mut (*object)) });
+            object = (*object).Next;
+        }
+    }
+pub unsafe fn Is_Clear_To_Move(
+        this: *const Self,
+        mut loco: SpeedType,
+        mut ignoreinfantry: bool,
+        mut ignorevehicles: bool,
+        mut zone: i32,
+        mut check: MZoneType,
+    ) -> bool {
+        assert!(
+            (((unsafe { CellClass::Cell_Number(this,) }) as u32)
+                <= ((((1) << (6)) * ((1) << (6))) as u32))
+        );
+        if ((loco as i32) == (SpeedType_SPEED_WINGED as i32)) {
+            return (true);
+        }
+        if ((zone) != (-1_i32)) {
+            if ((zone) != ((*this).Zones[(check) as usize] as i32)) {
+                return (false);
+            }
+        }
+        let mut composite: i32 = ((*this).Flag.Composite as i32);
+        if ignoreinfantry {
+            composite &= 224;
+        }
+        if ignorevehicles {
+            composite &= 95;
+        }
+        if ((composite) != (0)) {
+            return (false);
+        }
+        let mut land: LandType = (unsafe { CellClass::Land_Type(this) });
+        let mut overlay: *const OverlayTypeClass = std::ptr::null();
+        if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
+            overlay = (unsafe { OverlayTypeClass::As_Reference((*this).Overlay) });
+        }
+        if (!((overlay).is_null())) && ((*overlay).IsWall != 0) {
+            if ((check as i32) != (MZoneType_MZONE_DESTROYER as i32))
+                && (((check as i32) != (MZoneType_MZONE_CRUSHER as i32))
+                    || (!((*overlay).IsCrushable != 0)))
+            {
+                return (false);
+            }
+            land = LandType_LAND_CLEAR;
+        }
+        if (unsafe {
+            fixed::operator_eq_38(
+                &raw const (*(unsafe {
+                    GroundTypeRecorder::operator_index_1(
+                        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ground_134)),
+                        (land as i32),
+                    )
+                }))
+                .Cost[(loco) as usize],
+                0,
+            )
+        }) {
+            return (false);
+        }
+        return (true);
+    }
+pub unsafe fn Is_Bridge_Here(this: *const Self) -> bool {
+        'switch: {
+            match { ((*this).TType as i32) } {
+                __v if __v == (TemplateType_TEMPLATE_BRIDGE1 as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE1H as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE1D as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE2 as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE2H as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE2D as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_1A as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_1B as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_2A as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_2B as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_3A as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_3B as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_3C as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_3D as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_3E as i32)
+                    || __v == (TemplateType_TEMPLATE_BRIDGE_3F as i32) =>
+                {
+                    return (true);
+                }
+                _ => {}
+            }
+        };
+        return (false);
+    }
+pub unsafe fn Can_Tiberium_Grow(this: *const Self) -> bool {
+        if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).IsTGrowth != 0) {
+            return (false);
+        }
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+            != (GameEnum_GAME_NORMAL as i32))
+        {
+            if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162))
+                .Options
+                .Tiberium
+                != 0)
+            {
+                return (false);
+            }
+        }
+        if (((unsafe { CellClass::Land_Type(this) }) as i32) != (LandType_LAND_TIBERIUM as i32)) {
+            return (false);
+        }
+        if (((*this).OverlayData as i32) >= (11)) {
+            return (false);
+        }
+        if (((((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD1 as i32))
+            && (((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD2 as i32)))
+            && (((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD3 as i32)))
+            && (((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD4 as i32))
+        {
+            return (false);
+        }
+        return (true);
+    }
+pub unsafe fn Can_Tiberium_Spread(this: *const Self) -> bool {
+        if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).IsTSpread != 0) {
+            return (false);
+        }
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+            != (GameEnum_GAME_NORMAL as i32))
+        {
+            if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162))
+                .Options
+                .Tiberium
+                != 0)
+            {
+                return (false);
+            }
+        }
+        if (((unsafe { CellClass::Land_Type(this) }) as i32) != (LandType_LAND_TIBERIUM as i32)) {
+            return (false);
+        }
+        if (((*this).OverlayData as i32) <= (6)) {
+            return (false);
+        }
+        if (((((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD1 as i32))
+            && (((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD2 as i32)))
+            && (((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD3 as i32)))
+            && (((*this).Overlay as i32) != (OverlayType_OVERLAY_GOLD4 as i32))
+        {
+            return (false);
+        }
+        return (true);
+    }
+pub unsafe fn Grow_Tiberium(this: *mut Self) -> bool {
+        if (unsafe { CellClass::Can_Tiberium_Grow((this).cast_const()) }) {
+            (*this).OverlayData.postfix_inc();
+            (unsafe { CellClass::Redraw_Objects(this, false) });
+            return (true);
+        }
+        return (false);
+    }
+pub unsafe fn Spread_Tiberium(this: *mut Self, mut forced: bool) -> bool {
+        if !(forced) {
+            if !(unsafe { CellClass::Can_Tiberium_Spread((this).cast_const()) }) {
+                return (false);
+            }
+        }
+        let mut offset: FacingType =
+            (unsafe { Random_Pick_224(FacingType_FACING_N, FacingType_FACING_NW) });
+        {
+            let mut index: FacingType = FacingType_FACING_N;
+            'loop_: while ((index as i32) < (FacingType_FACING_COUNT as i32)) {
+                'for_body: {
+                    let mut newcell: *mut CellClass = (unsafe {
+                        CellClass::Adjacent_Cell_15(
+                            this,
+                            (unsafe {
+                                let _a: FacingType = index;
+                                operator_add_19(_a, offset)
+                            }),
+                        )
+                    });
+                    if (!((newcell).is_null()))
+                        && (unsafe {
+                            CellClass::Can_Tiberium_Germinate(&raw const (*(newcell).cast_const()))
+                        })
+                    {
+                        {
+                            let mut __p: *mut OverlayClass =
+                                Box::leak(Box::new(std::mem::zeroed()));
+                            OverlayClass::construct_2(
+                                __p,
+                                (unsafe {
+                                    Random_Pick_222(
+                                        OverlayType_OVERLAY_GOLD1,
+                                        OverlayType_OVERLAY_GOLD4,
+                                    )
+                                }),
+                                (unsafe {
+                                    CellClass::Cell_Number(&raw const (*(newcell).cast_const()))
+                                }),
+                            );
+                            __p
+                        };
+                        (*newcell).OverlayData = 0_u8;
+                        return (true);
+                    }
+                }
+                (unsafe {
+                    let mut _value: *mut FacingType = &mut index;
+                    operator_post_inc_18(_value, 0)
+                });
+            }
+        }
+        return (false);
+    }
+pub unsafe fn Can_Tiberium_Germinate(this: *const Self) -> bool {
+        if !(unsafe {
+            MapClass::In_Radar_22(
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_156)),
+                (unsafe { CellClass::Cell_Number(this) }),
+            )
+        }) {
+            return (false);
+        }
+        if (unsafe { CellClass::Is_Bridge_Here(this) }) {
+            return (false);
+        }
+        let mut building: *const BuildingClass =
+            (unsafe { CellClass::Cell_Building(this) }).cast_const();
+        if (!((building).is_null())) && (!((*(*building).Class).IsInvisible != 0)) {
+            return (false);
+        }
+        if !((*(unsafe {
+            GroundTypeRecorder::operator_index_1(
+                &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ground_134)),
+                ((unsafe { CellClass::Land_Type(this) }) as i32),
+            )
+        }))
+        .Build)
+        {
+            return (false);
+        }
+        if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
+            return (false);
+        }
+        return (true);
+    }
+pub unsafe fn Set_Mapped_64(this: *mut Self, mut house: HousesType, mut set: bool) {
+        let mut shift: i32 = (house as i32);
+        if set {
+            (*this).IsMappedByPlayerMask |= (((1) << (shift)) as u32);
+        } else {
+            (*this).IsMappedByPlayerMask &= (!((1) << (shift)) as u32);
+        }
+    }
+pub unsafe fn Set_Mapped_65(this: *mut Self, mut player: *mut HouseClass, mut set: bool) {
+        if (!(player).is_null()) && (!((*player).Class).is_null()) {
+            (unsafe { CellClass::Set_Mapped_64(this, (*(*player).Class).House, set) });
+            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+                == (GameEnum_GAME_NORMAL as i32))
+                && ((*player).IsHuman != 0)
+            {
+                (*this).IsMapped = (set as u32);
+            }
+        }
+    }
+pub unsafe fn Is_Mapped_66(this: *const Self, mut house: HousesType) -> bool {
+        let mut shift: i32 = (house as i32);
+        return if ((((*this).IsMappedByPlayerMask) & (((1) << (shift)) as u32)) != 0) {
+            true
+        } else {
+            false
+        };
+    }
+pub unsafe fn Is_Mapped_67(this: *const Self, mut player: *mut HouseClass) -> bool {
+        if (!(player).is_null()) && (!((*player).Class).is_null()) {
+            return (unsafe { CellClass::Is_Mapped_66(this, (*(*player).Class).House) });
+        }
+        return false;
+    }
+pub unsafe fn Set_Visible_68(this: *mut Self, mut house: HousesType, mut set: bool) {
+        let mut shift: i32 = (house as i32);
+        if set {
+            (*this).IsVisibleByPlayerMask |= (((1) << (shift)) as u32);
+        } else {
+            (*this).IsVisibleByPlayerMask &= (!((1) << (shift)) as u32);
+        }
+    }
+pub unsafe fn Set_Visible_69(this: *mut Self, mut player: *mut HouseClass, mut set: bool) {
+        if (!(player).is_null()) && (!((*player).Class).is_null()) {
+            (unsafe { CellClass::Set_Visible_68(this, (*(*player).Class).House, set) });
+            if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type as i32)
+                == (GameEnum_GAME_NORMAL as i32))
+                && ((*player).IsHuman != 0)
+            {
+                (*this).IsVisible = (set as u32);
+            }
+        }
+    }
+pub unsafe fn Is_Visible_70(this: *const Self, mut house: HousesType) -> bool {
+        let mut shift: i32 = (house as i32);
+        return if ((((*this).IsVisibleByPlayerMask) & (((1) << (shift)) as u32)) != 0) {
+            true
+        } else {
+            false
+        };
+    }
+pub unsafe fn Is_Visible_71(this: *const Self, mut player: *mut HouseClass) -> bool {
+        if (!(player).is_null()) && (!((*player).Class).is_null()) {
+            return (unsafe { CellClass::Is_Visible_70(this, (*(*player).Class).House) });
+        }
+        return false;
+    }
+pub unsafe fn Is_Jamming_72(this: *const Self, mut house: HousesType) -> bool {
+        let mut shift: i32 = (house as i32);
+        return if ((((*this).Jammed as i32) & ((1) << (shift))) != 0) {
+            true
+        } else {
+            false
+        };
+    }
+pub unsafe fn Is_Jamming_73(this: *const Self, mut player: *mut HouseClass) -> bool {
+        if (!(player).is_null()) && (!((*player).Class).is_null()) {
+            return (unsafe { CellClass::Is_Jamming_72(this, (*(*player).Class).House) });
+        }
+        return false;
+    }
+pub unsafe fn Override_Land_Type(this: *mut Self, mut type_: LandType) {
+        (*this).OverrideLand = type_;
+    }
+}
+
+pub unsafe fn _Calc_Partial_Window_232(
+    mut cellx: i32,
+    mut celly: i32,
+    drawx: *mut i32,
+    drawy: *mut i32,
+) -> bool {
+    let px: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_PARTIAL) as usize][(0) as usize];
+    let py: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_PARTIAL) as usize][(1) as usize];
+    let pw: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_PARTIAL) as usize][(2) as usize];
+    let ph: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_PARTIAL) as usize][(3) as usize];
+    let tx: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_TACTICAL) as usize][(0) as usize];
+    let ty: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_TACTICAL) as usize][(1) as usize];
+    let tw: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_TACTICAL) as usize][(2) as usize];
+    let th: *mut i32 = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_85))
+        [(WindowNumberType_WINDOW_TACTICAL) as usize][(3) as usize];
+    (*px) = ((cellx) + (*tx));
+    (*py) = ((celly) + (*ty));
+    (*pw) = 24;
+    (*ph) = 24;
+    if ((*px) < (*tx)) {
+        (*pw) -= ((*tx) - (*px));
+        (*px) = (*tx);
+    }
+    if ((*pw) < (1)) {
+        return (false);
+    }
+    if ((*py) < (*ty)) {
+        (*ph) -= ((*ty) - (*py));
+        (*py) = (*ty);
+    }
+    if ((*ph) < (1)) {
+        return (false);
+    }
+    if (((*px) + (*pw)) > ((*tx) + (*tw))) {
+        (*pw) -= (((*px) + (*pw)) - ((*tx) + (*tw)));
+    }
+    if ((*pw) < (1)) {
+        return (false);
+    }
+    if (((*py) + (*ph)) > ((*ty) + (*th))) {
+        (*ph) -= (((*py) + (*ph)) - ((*ty) + (*th)));
+    }
+    if ((*ph) < (1)) {
+        return (false);
+    }
+    (*drawx) = ((*drawx) - ((*px) - (*tx)));
+    (*drawy) = ((*drawy) - ((*py) - (*ty)));
+    return (true);
+}
+pub unsafe fn _ocompare_233(
+    mut left: *const c_void,
+    mut right: *const c_void,
+) -> i32 {
+    let mut lcoord: u32 = (unsafe {
+        ObjectClass::Sort_Y(&raw const (*(*(left as *mut *mut ObjectClass)).cast_const()))
+    });
+    let mut rcoord: u32 = (unsafe {
+        ObjectClass::Sort_Y(&raw const (*(*(right as *mut *mut ObjectClass)).cast_const()))
+    });
+    if ((lcoord) < (rcoord)) {
+        return (-1_i32);
+    }
+    if ((lcoord) > (rcoord)) {
+        return (1);
+    }
+    return (0);
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct optr_237_SyncCell<T>(T);
+impl<T> std::ops::Deref for optr_237_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for optr_237_SyncCell<T> {}
+unsafe impl<T> Send for optr_237_SyncCell<T> {}
+
+unsafe fn __static_init_optr_237() -> optr_237_SyncCell<DynamicVectorClass_ObjectClass_ptr_> {
+    optr_237_SyncCell(unsafe { 
+        {
+            let mut __v: DynamicVectorClass_ObjectClass_ptr_ =
+                std::mem::zeroed();
+            DynamicVectorClass_ObjectClass_ptr_::construct_1(
+                &raw mut __v,
+                (((20_usize).wrapping_add(
+                    (((::std::mem::size_of::<[*mut ObjectClass; 10]>() as usize)
+                        .wrapping_div((::std::mem::size_of::<*mut ObjectClass>() as usize)))
+                        as usize),
+                )) as i32),
+            );
+            __v
+        }
+    
+    })
+}
+
+/// The static, initialised exactly once.
+pub static optr_237: std::sync::OnceLock<optr_237_SyncCell<DynamicVectorClass_ObjectClass_ptr_>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn optr_237_get() -> &'static DynamicVectorClass_ObjectClass_ptr_ {
+    &optr_237.get_or_init(|| unsafe { __static_init_optr_237() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn optr_237_get_mut() -> &'static mut DynamicVectorClass_ObjectClass_ptr_ {
+    let cell = optr_237.get_or_init(|| unsafe { __static_init_optr_237() });
+    &mut (*(cell as *const optr_237_SyncCell<DynamicVectorClass_ObjectClass_ptr_> as *mut optr_237_SyncCell<DynamicVectorClass_ObjectClass_ptr_>)).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct _offsets_238_SyncCell<T>(T);
+impl<T> std::ops::Deref for _offsets_238_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for _offsets_238_SyncCell<T> {}
+unsafe impl<T> Send for _offsets_238_SyncCell<T> {}
+
+unsafe fn __static_init__offsets_238() -> _offsets_238_SyncCell<[FacingType; 5]> {
+    _offsets_238_SyncCell(unsafe { 
+        [
+            FacingType_FACING_N,
+            FacingType_FACING_E,
+            FacingType_FACING_S,
+            FacingType_FACING_W,
+            FacingType_FACING_NONE,
+        ]
+    
+    })
+}
+
+/// The static, initialised exactly once.
+pub static _offsets_238: std::sync::OnceLock<_offsets_238_SyncCell<[FacingType; 5]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn _offsets_238_get() -> &'static [FacingType; 5] {
+    &_offsets_238.get_or_init(|| unsafe { __static_init__offsets_238() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn _offsets_238_get_mut() -> &'static mut [FacingType; 5] {
+    let cell = _offsets_238.get_or_init(|| unsafe { __static_init__offsets_238() });
+    &mut (*(cell as *const _offsets_238_SyncCell<[FacingType; 5]> as *mut _offsets_238_SyncCell<[FacingType; 5]>)).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct _sequence_240_SyncCell<T>(T);
+impl<T> std::ops::Deref for _sequence_240_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for _sequence_240_SyncCell<T> {}
+unsafe impl<T> Send for _sequence_240_SyncCell<T> {}
+
+unsafe fn __static_init__sequence_240() -> _sequence_240_SyncCell<[[u8; 4]; 5]> {
+    _sequence_240_SyncCell(unsafe { 
+    [
+        [1_u8, 2_u8, 3_u8, 4_u8],
+        [0_u8, 2_u8, 3_u8, 4_u8],
+        [0_u8, 1_u8, 4_u8, 3_u8],
+        [0_u8, 1_u8, 4_u8, 2_u8],
+        [0_u8, 2_u8, 3_u8, 1_u8],
+    ]
+
+    })
+}
+
+/// The static, initialised exactly once.
+pub static _sequence_240: std::sync::OnceLock<_sequence_240_SyncCell<[[u8; 4]; 5]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn _sequence_240_get() -> &'static [[u8; 4]; 5] {
+    &_sequence_240.get_or_init(|| unsafe { __static_init__sequence_240() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn _sequence_240_get_mut() -> &'static mut [[u8; 4]; 5] {
+    let cell = _sequence_240.get_or_init(|| unsafe { __static_init__sequence_240() });
+    &mut (*(cell as *const _sequence_240_SyncCell<[[u8; 4]; 5]> as *mut _sequence_240_SyncCell<[[u8; 4]; 5]>)).0
+}
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct _alternate_241_SyncCell<T>(T);
+impl<T> std::ops::Deref for _alternate_241_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for _alternate_241_SyncCell<T> {}
+unsafe impl<T> Send for _alternate_241_SyncCell<T> {}
+
+unsafe fn __static_init__alternate_241() -> _alternate_241_SyncCell<[[u8; 4]; 4]> {
+    _alternate_241_SyncCell(unsafe { 
+        [
+            [1_u8, 2_u8, 3_u8, 4_u8],
+            [2_u8, 3_u8, 4_u8, 1_u8],
+            [3_u8, 4_u8, 1_u8, 2_u8],
+            [4_u8, 1_u8, 2_u8, 3_u8],
+        ]
+    
+    })
+}
+
+/// The static, initialised exactly once.
+pub static _alternate_241: std::sync::OnceLock<_alternate_241_SyncCell<[[u8; 4]; 4]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn _alternate_241_get() -> &'static [[u8; 4]; 4] {
+    &_alternate_241.get_or_init(|| unsafe { __static_init__alternate_241() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn _alternate_241_get_mut() -> &'static mut [[u8; 4]; 4] {
+    let cell = _alternate_241.get_or_init(|| unsafe { __static_init__alternate_241() });
+    &mut (*(cell as *const _alternate_241_SyncCell<[[u8; 4]; 4]> as *mut _alternate_241_SyncCell<[[u8; 4]; 4]>)).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct _adj_243_SyncCell<T>(T);
+impl<T> std::ops::Deref for _adj_243_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for _adj_243_SyncCell<T> {}
+unsafe impl<T> Send for _adj_243_SyncCell<T> {}
+
+unsafe fn __static_init__adj_243() -> _adj_243_SyncCell<[i32; 9]> {
+    _adj_243_SyncCell(unsafe {  [0, 1, 3, 4, 6, 7, 8, 10, 11] 
+    })
+}
+
+/// The static, initialised exactly once.
+pub static _adj_243: std::sync::OnceLock<_adj_243_SyncCell<[i32; 9]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn _adj_243_get() -> &'static [i32; 9] {
+    &_adj_243.get_or_init(|| unsafe { __static_init__adj_243() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn _adj_243_get_mut() -> &'static mut [i32; 9] {
+    let cell = _adj_243.get_or_init(|| unsafe { __static_init__adj_243() });
+    &mut (*(cell as *const _adj_243_SyncCell<[i32; 9]> as *mut _adj_243_SyncCell<[i32; 9]>)).0
+}
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct _adjgem_244_SyncCell<T>(T);
+impl<T> std::ops::Deref for _adjgem_244_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for _adjgem_244_SyncCell<T> {}
+unsafe impl<T> Send for _adjgem_244_SyncCell<T> {}
+
+unsafe fn __static_init__adjgem_244() -> _adjgem_244_SyncCell<[i32; 9]> {
+    _adjgem_244_SyncCell(unsafe {  [0, 0, 0, 1, 1, 1, 2, 2, 2] 
+    })
+}
+
+/// The static, initialised exactly once.
+pub static _adjgem_244: std::sync::OnceLock<_adjgem_244_SyncCell<[i32; 9]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn _adjgem_244_get() -> &'static [i32; 9] {
+    &_adjgem_244.get_or_init(|| unsafe { __static_init__adjgem_244() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn _adjgem_244_get_mut() -> &'static mut [i32; 9] {
+    let cell = _adjgem_244.get_or_init(|| unsafe { __static_init__adjgem_244() });
+    &mut (*(cell as *const _adjgem_244_SyncCell<[i32; 9]> as *mut _adjgem_244_SyncCell<[i32; 9]>)).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct _inf_245_SyncCell<T>(T);
+impl<T> std::ops::Deref for _inf_245_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for _inf_245_SyncCell<T> {}
+unsafe impl<T> Send for _inf_245_SyncCell<T> {}
+
+unsafe fn __static_init__inf_245() -> _inf_245_SyncCell<[InfantryType; 9]> {
+    _inf_245_SyncCell(unsafe { 
+    [
+        InfantryType_INFANTRY_E1,
+        InfantryType_INFANTRY_E1,
+        InfantryType_INFANTRY_E1,
+        InfantryType_INFANTRY_E1,
+        InfantryType_INFANTRY_E1,
+        InfantryType_INFANTRY_E1,
+        InfantryType_INFANTRY_E2,
+        InfantryType_INFANTRY_E3,
+        InfantryType_INFANTRY_RENOVATOR,
+    ]
+
+    })
+}
+
+/// The static, initialised exactly once.
+pub static _inf_245: std::sync::OnceLock<_inf_245_SyncCell<[InfantryType; 9]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn _inf_245_get() -> &'static [InfantryType; 9] {
+    &_inf_245.get_or_init(|| unsafe { __static_init__inf_245() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn _inf_245_get_mut() -> &'static mut [InfantryType; 9] {
+    let cell = _inf_245.get_or_init(|| unsafe { __static_init__inf_245() });
+    &mut (*(cell as *const _inf_245_SyncCell<[InfantryType; 9]> as *mut _inf_245_SyncCell<[InfantryType; 9]>)).0
+}
+
+pub unsafe fn __cpp2rust_init_globals() {
+    *PRECISION_25_get();
+    *Facing32__107_get();
+    *AdjacentCoord__117_get();
+}

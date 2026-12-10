@@ -1,0 +1,13 @@
+[package]
+name = "cnc_tevent"
+version = "0.1.0"
+description = "cnc_tevent (bulk skeleton; worker replaces)"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+cnc_support = { path = "../cnc_support" }
