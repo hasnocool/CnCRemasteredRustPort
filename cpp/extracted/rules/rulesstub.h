@@ -40,6 +40,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+/* fixed.h switches its Composite member order on BIG_ENDIAN, which
+** glibc leaks in through the system headers above. The shipped layout
+** is the little-endian one (Fraction below Whole); undefining the leak
+** keeps every translation unit on the shipped layout. */
+#ifdef BIG_ENDIAN
+#undef BIG_ENDIAN
+#endif
 
 #include "fixed.h"
 

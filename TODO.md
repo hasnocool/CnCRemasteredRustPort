@@ -44,7 +44,7 @@ subset, every time, and no contract has been made green by narrowing one.
 > snapshots every `rust/cnc_*/src/generated.rs` before each script and compares
 > all of them after, then fails if any checked-in translation was not covered.
 
-## Done: 58 units
+## Done: 84 units
 
 | # | Unit | Crate |
 |---|---|---|
@@ -68,6 +68,32 @@ subset, every time, and no contract has been made green by narrowing one.
 | 56 | `door` | `cnc_door` |
 | 57 | `coord` | `cnc_coord` |
 | 58 | `fly` | `cnc_fly` |
+| 59 | `profile` (RA) | `cnc_profile` |
+| 60 | `stats` (RA) | `cnc_stats` |
+| 61 | `msglist` | `cnc_msglist` |
+| 62 | `rules` | `cnc_rules` |
+| 63 | `lzw` | `cnc_lzw` |
+| 64 | `surface` | `cnc_surface` |
+| 65 | `dynavec` | `cnc_dynavec` |
+| 66 | `seqconn` | `cnc_seqconn` |
+| 67 | `event` | `cnc_event` |
+| 68 | `debug` (TD) | `cnc_debug_td` |
+| 69 | `vector` (TD) | `cnc_vector_td` |
+| 70 | `trigger` (TD) | `cnc_trigger_td` |
+| 71 | `event` (TD) | `cnc_event_td` |
+| 72 | `monoc` | `cnc_monoc` |
+| 73 | `target` | `cnc_target` |
+| 74 | `goptions` | `cnc_goptions` |
+| 75 | `goptions` (TD) | `cnc_goptions_td` |
+| 76 | `list` | `cnc_list` |
+| 77 | `list` (TD) | `cnc_list_td` |
+| 78 | `rawfile` | `cnc_rawfile` |
+| 79 | `special` | `cnc_special` |
+| 80 | `special` (TD) | `cnc_special_td` |
+| 81 | `expand` | `cnc_expand` |
+| 82 | `expand` (TD) | `cnc_expand_td` |
+| 83 | `globals` | `cnc_globals` |
+| 84 | `globals` (TD) | `cnc_globals_td` |
 
 (The 1–39 and 40–55 rows are summarised here deliberately: their per-unit
 evidence is in `docs/hybrid-migration.md`'s disposition table, which is the source

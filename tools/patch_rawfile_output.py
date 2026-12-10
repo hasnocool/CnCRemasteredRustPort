@@ -102,6 +102,12 @@ def route_libc(text: str) -> str:
     text = text.replace("libcc2rs::fwrite_unsafe(", "cnc_fwrite(")
     text = text.replace("libcc2rs::free_unsafe(", "cnc_free(")
     text = text.replace("libcc2rs::strdup_unsafe(", "cnc_strdup(")
+    # The normaliser strips the `libcc2rs::` qualifier, leaving the bare
+    # intrinsic names; route those too.
+    text = text.replace("fread_unsafe(", "cnc_fread(")
+    text = text.replace("fwrite_unsafe(", "cnc_fwrite(")
+    text = text.replace("free_unsafe(", "cnc_free(")
+    text = text.replace("strdup_unsafe(", "cnc_strdup(")
     text = re.sub(r"\bremove_\d+\(", "cnc_remove(", text)
     text = re.sub(r"\bcnc_dos_getftime_\d+\(", "cnc_dos_getftime(", text)
     text = re.sub(r"\bcnc_dos_setftime_\d+\(", "cnc_dos_setftime(", text)
@@ -121,6 +127,8 @@ def route_libc(text: str) -> str:
         raise SystemExit("patch_rawfile_output: a libc-qualified name survived")
     if "libcc2rs" in text:
         raise SystemExit("patch_rawfile_output: a libcc2rs call survived")
+    if "_unsafe(" in text:
+        raise SystemExit("patch_rawfile_output: a bare cpp2rust intrinsic survived")
     return text
 
 

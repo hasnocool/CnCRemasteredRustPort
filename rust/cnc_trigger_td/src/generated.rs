@@ -2039,7 +2039,7 @@ pub unsafe fn Write_INI(mut buffer: *mut c_char, mut refresh: bool) {
                 (unsafe {
                     cnc_sprintf(
                         buf.as_mut_ptr(),
-                        c"%s,%s,%ld,%s,%s,%d".as_ptr(),
+                        c"%s,%s,%d,%s,%s,%d".as_ptr(),
                         Box::new([
                             CrtArg::Str(unsafe { TriggerClass::Name_From_Event((*trigger).Event) }),
                             CrtArg::Str(unsafe { TriggerClass::Name_From_Action((*trigger).Action) }),

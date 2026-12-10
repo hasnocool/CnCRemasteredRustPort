@@ -2,7 +2,7 @@
 name = "cnc_surface"
 version = "0.1.0"
 edition = "2021"
-description = "Scaffold for the C&C Remastered surface module"
+description = "The Surface rectangle/copy helper from the C&C Remastered Red Alert source"
 license = "GPL-3.0-or-later"
 
 [lib]

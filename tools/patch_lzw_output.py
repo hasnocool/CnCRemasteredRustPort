@@ -5,12 +5,24 @@ points.
 ``REDALERT/LZW.CPP`` is the LZW engine: the ``LZWEngine`` class and the two free
 functions ``LZW_Compress`` / ``LZW_Uncompress``. cpp2rust translates the whole
 closure (the engine plus ``Buffer`` / ``Straw`` / ``Pipe`` and their buffer
-terminators) with no rewrite needed; the only residual is the numeric suffix it
-assigns to the free functions, which shifts whenever the closure changes.
+terminators) with no rewrite needed; the only residuals are the numeric suffix
+it assigns to the free functions, which shifts whenever the closure changes,
+and the dictionary reset the normalizer drops (below).
 
 The assertions are the shipped shape: the 5021-entry dictionary, the 5021-byte
 decode stack, the code-class fields, the five engine constants, and every entry
 point.
+
+Reset restoration: the shipped ``LZWEngine`` constructor calls ``Reset()``,
+which marks every dictionary entry unused (``CodeValue = -1``). cpp2rust puts
+that call in the default constructor, and ``tools/normalize_cpp2rust.py``
+strips default-constructor calls on the theory that zeroed storage is
+equivalent -- true for plain data, false here: a zeroed entry has
+``CodeValue == 0``, so no slot ever reads as unused, ``Find_Child_Node``
+probes the whole table and returns -1 for every lookup, and compression never
+creates a dictionary entry. The ``cnc_lzwstraw`` translation of the same
+engine kept the call; this patch restores it in the two free functions, which
+is exactly where the shipped constructor runs.
 
 Usage: patch_lzw_output.py IN.rs OUT.rs
 """
@@ -68,6 +80,21 @@ def main() -> int:
         if re.search(r"\b%s_\d+\b" % re.escape(base), text):
             raise SystemExit(
                 "patch_lzw_output: a `%s` suffix survived" % base)
+
+    # Restore the dictionary reset the normalizer stripped with the default
+    # constructor (see the module docstring): without it every dictionary
+    # slot reads as used-but-zero and no entry is ever created.
+    for base in FREE:
+        needle = (
+            "pub unsafe fn %s(inbuff: *const Buffer, outbuff: *const Buffer) "
+            "-> i32 {\n    let mut lzw: LZWEngine = std::mem::zeroed();\n" % base
+        )
+        if text.count(needle) != 1:
+            raise SystemExit(
+                "patch_lzw_output: `%s` body is not the zeroed-engine shape"
+                % base)
+        text = text.replace(
+            needle, needle + "    LZWEngine::Reset(&raw mut lzw);\n")
 
     if text.count("{") != text.count("}"):
         raise SystemExit("patch_lzw_output: braces are unbalanced")

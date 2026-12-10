@@ -546,10 +546,12 @@ unsafe fn Decode_String(this: *mut Self, mut ptr: *mut c_char, mut code: i16) ->
 
 pub unsafe fn LZW_Uncompress(inbuff: *const Buffer, outbuff: *const Buffer) -> i32 {
     let mut lzw: LZWEngine = std::mem::zeroed();
+    LZWEngine::Reset(&raw mut lzw);
     return (unsafe { LZWEngine::Uncompress(&raw mut lzw, inbuff, outbuff) });
 }
 pub unsafe fn LZW_Compress(inbuff: *const Buffer, outbuff: *const Buffer) -> i32 {
     let mut lzw: LZWEngine = std::mem::zeroed();
+    LZWEngine::Reset(&raw mut lzw);
     return (unsafe { LZWEngine::Compress(&raw mut lzw, inbuff, outbuff) });
 }
 

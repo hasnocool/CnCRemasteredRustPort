@@ -79,57 +79,59 @@ SOURCE_BODIES = (
 )
 
 STUB_NAMES = (
-    "typedef enum TextPrintType",
-    "TPF_6PT_GRAD     = 0x0006",
-    "TPF_NOSHADOW     = 0x0010",
-    "TPF_DROPSHADOW   = 0x0020",
-    "TPF_CENTER       = 0x0100",
-    "TPF_RIGHT        = 0x0200",
+    "typedef unsigned short TextPrintType;",
+    "TPF_6PT_GRAD = 0x0006",
+    "TPF_NOSHADOW = 0x0010",
+    "TPF_DROPSHADOW = 0x0020",
+    "TPF_CENTER = 0x0100",
+    "TPF_RIGHT = 0x0200",
+    "TPF_MEDIUM_COLOR = 0x1000",
     "TPF_BRIGHT_COLOR = 0x2000",
     "TPF_USE_GRAD_PAL = 0x4000",
-    "TBLACK = 0",
-    "BLACK = 12",
-    "DKGREY = 13",
-    "#define CC_GREEN 3",
+    "#define TBLACK 0",
     "PCOLOR_GREY",
     "PCOLOR_DIALOG_BLUE",
-    "#define TXT_CANCEL      19",
-    "#define TXT_OK          23",
-    "#define TXT_EASY        469",
-    "#define TXT_HARD        470",
-    "#define TXT_NORMAL      471",
-    "#define TXT_DIFFICULTY  472",
-    "#define KN_ESC      0x101B",
-    "#define KN_RETURN   0x100D",
+    "#define TXT_CANCEL               27",
+    "#define TXT_OK                   37",
+    "#define TXT_EASY                 469",
+    "#define TXT_HARD                 470",
+    "#define TXT_NORMAL               471",
+    "#define TXT_DIFFICULTY           472",
+    "#define KN_ESC    0x1B",
+    "#define KN_RETURN 0x0D",
     "#define BUTTON_FLAG 0x8000",
-    "#define RESFACTOR 1",
+    "#define RESFACTOR 2",
+    "CNC_Special_Push(CNC_EV_GADGET, 3,",
+    "CNC_Special_Push(CNC_EV_GADGET, 6,",
     "class GadgetClass",
-    "GadgetClass & Add(GadgetClass & list);",
+    "GadgetClass & Add(GadgetClass & object);",
     "void Draw_All(bool forced=true);",
     "class ControlClass : public GadgetClass",
-    "class TextButtonClass : public ControlClass",
+    "class ToggleClass : public ControlClass",
+    "class TextButtonClass : public ToggleClass",
     "class EditClass : public ControlClass",
-    "class SliderClass : public GadgetClass",
+    "class GaugeClass : public ControlClass",
+    "class SliderClass : public GaugeClass",
     "extern RuleClass Rule;",
     "extern RemapControlType ColorRemaps[PCOLOR_COUNT];",
 )
 
 STUB_DEFINES = (
-    "GraphicViewPortClass SeenBuff = {320, 200};",
+    "GraphicViewPortClass SeenBuff = {640, 400};",
     "SurfaceMonitorClass AllSurfaces;",
     "RemapControlType ColorRemaps[PCOLOR_COUNT];",
-    "void const * FontPtr = 0;",
-    "void const * GradFont6Ptr = 0;",
+    "void const *FontPtr;",
+    "void const *GradFont6Ptr;",
     "int FontHeight = 8;",
     "int FontYSpacing = 2;",
-    "int FontXSpacing = 6;",
+    "int FontXSpacing = 1;",
     "RuleClass Rule;",
-    "int String_Pixel_Width(char const * text)",
+    "int String_Pixel_Width(char const *text)",
     "char const * Text_String(int text)",
-    "void Format_Window_String(char * text, int maxwidth, int & width,",
-    "CNC_Record_Format(maxwidth, width, height);",
+    "void Format_Window_String(char *string, int maxlinelen, int &width, int &height)",
+    "CNC_Special_Push(CNC_EV_FORMAT, maxlinelen, width, height, lines,",
     "KeyNumType CNC_Next_Input(void)",
-    "void CNC_Record_PWEdit(int id, int max_len, int x, int y, int w, int h)",
+    "CNC_Special_Push(CNC_EV_INIT, out[0], out[1], out[2], out[3], out[4],",
 )
 
 
@@ -190,7 +192,7 @@ def assert_closure(root: Path) -> None:
         raise SystemExit("prepare_special: the umbrella is still included")
 
     class_end = header.index("unsigned char SaveLoadPadding[128];")
-    stub_include = header.index('#include "specialstub.h"')
+    stub_include = header.rindex('#include "specialstub.h"')
     if not (class_end < stub_include):
         raise SystemExit(
             "prepare_special: specialstub.h is not after SpecialClass")
@@ -199,7 +201,6 @@ def assert_closure(root: Path) -> None:
         if body not in source:
             raise SystemExit(
                 "prepare_special: the shipped body `%s` is missing" % body)
-
     text = preprocess(root)
     for name in CLOSURE:
         if name not in text:

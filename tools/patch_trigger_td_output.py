@@ -325,6 +325,13 @@ def fix_new_and_delete(text: str) -> str:
                 "patch_trigger_td_output: the sprintf argument moved: " + old)
         text = text.replace(old, new, 1)
 
+    # The support `cnc_sprintf` has no `%ld` conversion (it renders the
+    # literal); the shipped `long` is the 32-bit Win32 long, widened to i64
+    # on this host, so `%d` over the same Signed argument is the value.
+    if text.count('c"%s,%s,%ld,%s,%s,%d"') != 1:
+        raise SystemExit("patch_trigger_td_output: the Write_INI format moved")
+    text = text.replace('c"%s,%s,%ld,%s,%s,%d"', 'c"%s,%s,%d,%s,%s,%d"', 1)
+
     # `delete trig` must run the destructor then the pool's `operator delete`.
     pattern = re.compile(
         r"\n(\s*)\{\n\s*let mut __p = trig;\n\s*if !__p\.is_null\(\) \{\n"

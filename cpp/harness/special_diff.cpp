@@ -3,34 +3,37 @@
 // `Fetch_Password`, `Fetch_Difficulty`).
 //
 // The C++ side is the shipped code over the closure stub in
-// `cpp/extracted/special`; the Rust side is `rust/cnc_special`. Both are driven
-// with the same flags, fonts, game mode, fine-difficulty setting and scripted
+// `cpp/extracted/special`; the Rust side is `rust/cnc_special`. Both are
+// driven with the same font metrics, fine-difficulty setting and scripted
 // keys, and both record every gadget construction, list insertion, redraw
-// visit, slider transition, window call, text paint and return value. The
-// harness checks the two records word for word, then pins the shipped
-// arithmetic on the C++ side:
+// visit, slider construction, window call and text paint into the event
+// stream declared in `specialstub.h`. The harness compares the two streams
+// event by event, then pins the shipped arithmetic on the C++ side:
 //
-//   Init sets the shipped defaults: growth/spread true, every other flag
-//   false (13 flags).
-//   The password dialog at 320x200: button height 12, width max(20,30) = 30,
-//   message width 295 (255 + 40) and height 95 (10 + 85), origin (12, 52);
-//   OK button id 1 at (144, 130) 30x12; edit id 2, max length 45, at
-//   (38, 112) 244x10; one Add after the OK button; one forced Draw_All with
-//   two visits; `Set_Focus` on the edit; `KN_ESC`, `KN_RETURN`, `1|BUTTON_FLAG`
-//   and `2|BUTTON_FLAG` all end the loop.
-//   The difficulty dialog: 250x80 at (35, 60); OK button id 1 at (235, 122)
-//   30x12; slider id 2 at (55, 111) 210x8; the slider's constructor records
-//   max 255, then the fine/normal maximum (5 or 3) and value (2 or 1); the
-//   labels are printed at 265/55/160 with flags 550/38/294; `KN_RETURN` and
-//   `1|BUTTON_FLAG` end the loop; the return is `Get_Value() * (fine ? 1 : 2)`.
+//   Init sets the shipped defaults: growth/spread true, the other ten
+//   flags false (12 flags).
+//   The password dialog at 640x400 with RESFACTOR 2: button height
+//   8+2+4 = 14, width max(12+16, 60) = 60; the 26-character message wraps
+//   to 156x10, so the dialog is 236x180 at (202, 110); OK button id 1 at
+//   (290, 266) 60x12; edit id 2, max length 44, at (254, 220) 132x20; one
+//   Add; one forced Draw_All with two visits (the edit visit paints its
+//   box and the obscured text); KN_ESC, KN_RETURN, `1|BUTTON_FLAG` and
+//   `2|BUTTON_FLAG` all end the loop.
+//   The difficulty dialog: 500x160 at (70, 120); OK button id 1 at
+//   (470, 244) 60x12; slider id 2 at (110, 222) 420x16; the labels are
+//   printed at 530/110/320 with flags 550/38/294; KN_RETURN and
+//   `1|BUTTON_FLAG` end the loop; the return is the slider value (1 or 2)
+//   times (fine ? 1 : 2) -- 2 either way.
 //
-// The record layout is repeated verbatim from `specialstub.cpp` and the
-// crate's `#[repr(C)] SpecialRecord`.
+// The record layout is `CNC_Special_Record` from `specialstub.h`, repeated
+// verbatim in the crate's generated types.
 #include "special.h"
 
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <string>
+#include <vector>
 
 // The shipped `PWEditClass` is defined inside `special.cpp`; the harness
 // repeats the definition so it can call the shipped `Draw_Text` symbol.
@@ -47,131 +50,22 @@ class PWEditClass : public EditClass
 char const * Fetch_Password(int caption, int message, int btext);
 int Fetch_Difficulty(void);
 
-// --- the C++ recorder (defined in specialstub.cpp) ------------------------
-
-struct CNC_Special_Record {
-	int InitCalls;
-	int InitFlags[13];
-
-	int ConquerCalls;
-	int ConquerHash[8];
-	int ConquerX[8];
-	int ConquerY[8];
-	int ConquerFore[8];
-	int ConquerBack[8];
-	int ConquerFlag[8];
-	int ConquerWidth[8];
-
-	int TextButtonCalls;
-	int TbID[8];
-	int TbText[8];
-	int TbX[8];
-	int TbY[8];
-	int TbW[8];
-	int TbH[8];
-
-	int PWEditCalls;
-	int PwID[4];
-	int PwMaxLen[4];
-	int PwX[4];
-	int PwY[4];
-	int PwW[4];
-	int PwH[4];
-
-	int SliderCalls;
-	int SliderID[4];
-	int SliderX[4];
-	int SliderY[4];
-	int SliderW[4];
-	int SliderH[4];
-
-	int SliderOpCalls;
-	int SliderOp[16];
-	int SliderValue[16];
-	int SliderCur[16];
-	int SliderMax[16];
-	int SliderThumb[16];
-	int SliderThumbSize[16];
-	int SliderThumbStart[16];
-
-	int AddCalls;
-	int AddThis[16];
-	int AddList[16];
-
-	int FocusCalls;
-	int FocusID[8];
-
-	int InputCalls;
-	int InputKeys[16];
-
-	int DrawAllCalls;
-	int DrawAllForced[8];
-	int DrawAllVisits[8];
-
-	int VisitCalls;
-	int VisitKind[32];
-	int VisitID[32];
-	int VisitX[32];
-	int VisitY[32];
-	int VisitW[32];
-	int VisitH[32];
-	int VisitRedrew[32];
-
-	int LogicPageSets;
-	int CallBacks;
-	int HideMouse;
-	int ShowMouse;
-
-	int DialogCalls;
-	int DialogX;
-	int DialogY;
-	int DialogW;
-	int DialogH;
-
-	int CaptionCalls;
-	int CaptionID;
-	int CaptionX;
-	int CaptionY;
-	int CaptionW;
-
-	int PrintCalls;
-	int PrintText[32];
-	int PrintX[32];
-	int PrintY[32];
-	int PrintFore[32];
-	int PrintBack[32];
-	int PrintFlag[32];
-
-	int FormatCalls;
-	int FormatMaxWidth[8];
-	int FormatWidth[8];
-	int FormatHeight[8];
-
-	int PasswordCalls;
-	int PasswordHash[4];
-
-	int DifficultyCalls;
-	int DifficultyValue[4];
-
-	int FineDifficulty;
-};
-
-extern "C" const CNC_Special_Record *CNC_Special_Record_Get(void);
-extern "C" void CNC_Special_Record_Reset(int fine_difficulty);
-extern "C" void CNC_Special_Push_Input(int key);
-extern "C" void CNC_Special_Set_Fonts(int grad);
-
 // --- the Rust ABI ---------------------------------------------------------
 
 extern "C" {
-void cnc_special_init(void);
-void cnc_special_draw_text(const char * text, int x, int y, int width,
-	int height, int max_len, int focus);
-const char *cnc_special_fetch_password(int caption, int message, int btext);
-int cnc_special_fetch_difficulty(void);
-void cnc_special_record_reset(int fine_difficulty);
-void cnc_special_push_input(int key);
+void cnc_special_reset(void);
+void cnc_special_input_clear(void);
+void cnc_special_input_add(int key);
+void cnc_special_font_metrics_set(int height, int yspacing, int xspacing);
+void cnc_special_grad_font_set(int value);
+void cnc_special_fine_difficulty_set(int value);
+void cnc_special_surfaces_restored_set(int value);
 void cnc_special_set_fonts(int grad);
+void cnc_special_init_result(int *out);
+void cnc_special_draw_text(char const *text, int x, int y, int width,
+	int height, int max_len, int focus);
+char const *cnc_special_fetch_password(int caption, int message, int btext);
+int cnc_special_fetch_difficulty(void);
 const CNC_Special_Record *cnc_special_record(void);
 }
 
@@ -179,73 +73,176 @@ const CNC_Special_Record *cnc_special_record(void);
 
 namespace {
 
-const int BTN = 0x8000;
-const int RESTORE = 0x5EED;
-
 int checks = 0;
 int failures = 0;
 
-void expect_int(char const *what, int index, int actual, int expected)
+void check(bool condition, char const *what, int line)
 {
-	++checks;
-	if (actual != expected) {
-		++failures;
-		std::printf("FAIL %s[%d]: got %d, expected %d\n", what, index,
-			actual, expected);
-	}
-}
-
-void expect_eq(char const *what, int actual, int expected)
-{
-	++checks;
-	if (actual != expected) {
-		++failures;
-		std::printf("FAIL %s: got %d, expected %d\n", what, actual, expected);
-	}
-}
-
-void compare_records(const char *name)
-{
-	const CNC_Special_Record *cpp_record = CNC_Special_Record_Get();
-	const CNC_Special_Record *rust_record = cnc_special_record();
-	const int *cpp_words = reinterpret_cast<const int *>(cpp_record);
-	const int *rust_words = reinterpret_cast<const int *>(rust_record);
-	int words = (int)(sizeof(CNC_Special_Record) / sizeof(int));
-	for (int index = 0; index < words; ++index) {
-		++checks;
-		if (rust_words[index] != cpp_words[index]) {
-			++failures;
-			std::printf("FAIL %s record[%d]: got %d, expected %d\n", name,
-				index, rust_words[index], cpp_words[index]);
+	checks++;
+	if (!condition) {
+		failures++;
+		if (failures <= 20) {
+			std::printf("FAIL (line %d): %s\n", line, what);
 		}
 	}
 }
 
-void run_init(void)
+#define CHECK(cond, what) check((cond), (what), __LINE__)
+
+const int BTN = 0x8000;
+const int RESTORE = 0x5EED;
+
+struct Script {
+	std::vector<int> keys;
+	int fine;
+
+	Script() : fine(0) {}
+};
+
+void configure_cpp(Script const &script)
 {
-	std::printf("==> SpecialClass::Init\n");
-	CNC_Special_Record_Reset(0);
-	SpecialClass cpp_special;
-	std::memset(&cpp_special, 0, sizeof(cpp_special));
-	cpp_special.Init();
-	CNC_Record_Init(cpp_special);
-
-	cnc_special_record_reset(0);
-	cnc_special_init();
-
-	compare_records("init");
+	CNC_Special_Reset();
+	CNC_Input_Clear();
+	for (size_t i = 0; i < script.keys.size(); i++) {
+		CNC_Input_Add(script.keys[i]);
+	}
+	// The shipped `Fetch_Difficulty` reads `Rule.IsFineDifficulty` directly.
+	Rule.IsFineDifficulty = script.fine != 0;
 }
 
-void run_draw_text(const char *name, int grad, int focus, const char *text,
+void configure_rust(Script const &script)
+{
+	cnc_special_reset();
+	cnc_special_input_clear();
+	for (size_t i = 0; i < script.keys.size(); i++) {
+		cnc_special_input_add(script.keys[i]);
+	}
+	cnc_special_fine_difficulty_set(script.fine);
+}
+
+void compare_records(char const *label)
+{
+	CNC_Special_Record const *cpp = CNC_Special_Record_Get();
+	CNC_Special_Record const *rust = cnc_special_record();
+
+	checks++;
+	if (cpp->Count != rust->Count) {
+		failures++;
+		std::printf("FAIL %s: event count %d != %d\n", label, cpp->Count,
+			rust->Count);
+	}
+
+	int count = cpp->Count < rust->Count ? cpp->Count : rust->Count;
+	if (count > 1024) count = 1024;
+	for (int index = 0; index < count; index++) {
+		CNC_Special_Event const &a = cpp->Event[index];
+		CNC_Special_Event const &b = rust->Event[index];
+		CHECK(a.Kind == b.Kind && a.A == b.A && a.B == b.B && a.C == b.C
+				&& a.D == b.D && a.E == b.E && a.F == b.F && a.G == b.G
+				&& a.H == b.H, "an event's arguments agree");
+		CHECK(a.TextLength == b.TextLength, "an event's text length agrees");
+		CHECK(std::memcmp(a.Text, b.Text, sizeof(a.Text)) == 0,
+			"an event's text bytes agree");
+	}
+}
+
+CNC_Special_Event const *find_event(CNC_Special_Record const *record,
+	int kind, int nth = 0)
+{
+	for (int index = 0; index < record->Count && index < 1024; index++) {
+		if (record->Event[index].Kind == kind) {
+			if (nth == 0) return(&record->Event[index]);
+			nth--;
+		}
+	}
+	return(NULL);
+}
+
+CNC_Special_Event const *find_gadget(CNC_Special_Record const *record,
+	int gadgetId)
+{
+	for (int index = 0; index < record->Count && index < 1024; index++) {
+		CNC_Special_Event const &event = record->Event[index];
+		if (event.Kind == CNC_EV_GADGET && event.B == gadgetId) {
+			return(&event);
+		}
+	}
+	return(NULL);
+}
+
+CNC_Special_Event const *find_window(CNC_Special_Record const *record,
+	int subkind, int nth = 0)
+{
+	for (int index = 0; index < record->Count && index < 1024; index++) {
+		CNC_Special_Event const &event = record->Event[index];
+		if (event.Kind == CNC_EV_WINDOW && event.A == subkind) {
+			if (nth == 0) return(&event);
+			nth--;
+		}
+	}
+	return(NULL);
+}
+
+std::string event_text(CNC_Special_Event const &event)
+{
+	int length = event.TextLength;
+	for (int i = 0; i < length; i++) {
+		if (event.Text[i] == 0) {
+			length = i;
+			break;
+		}
+	}
+	return(std::string(event.Text, length));
+}
+
+int count_kind(CNC_Special_Record const *record, int kind)
+{
+	int count = 0;
+	for (int index = 0; index < record->Count && index < 1024; index++) {
+		if (record->Event[index].Kind == kind) count++;
+	}
+	return(count);
+}
+
+void test_init()
+{
+	std::printf("==> SpecialClass::Init\n");
+	int cpp_out[12];
+	int rust_out[12];
+
+	CNC_Special_Reset();
+	CNC_Special_Init_Result(cpp_out);
+
+	cnc_special_reset();
+	cnc_special_init_result(rust_out);
+
+	compare_records("init");
+	int const expected[12] = {0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0};
+	for (int i = 0; i < 12; i++) {
+		CHECK(cpp_out[i] == expected[i], "the shipped Init defaults");
+		CHECK(rust_out[i] == cpp_out[i], "the Rust Init defaults agree");
+	}
+	CNC_Special_Record const *record = CNC_Special_Record_Get();
+	CNC_Special_Event const *init = find_event(record, CNC_EV_INIT);
+	CHECK(init != NULL, "init event");
+	if (init) {
+		CHECK(init->A == 0 && init->B == 0 && init->C == 0 && init->D == 0
+			&& init->E == 0 && init->F == 0 && init->G == 1 && init->H == 1,
+			"the INIT event carries the first eight flags");
+	}
+}
+
+void run_draw_text(char const *label, int grad, int focus, char const *text,
 	int x, int y, int width, int height, int max_len)
 {
-	std::printf("==> %s\n", name);
+	std::printf("==> %s\n", label);
 
-	CNC_Special_Record_Reset(0);
-	CNC_Special_Set_Fonts(grad);
+	CNC_Special_Reset();
+	FontPtr = (void const *)1;
+	GradFont6Ptr = grad ? FontPtr : (void const *)2;
 	char buffer[64];
-	std::strncpy(buffer, text, sizeof(buffer)-1);
-	buffer[sizeof(buffer)-1] = 0;
+	std::strncpy(buffer, text, sizeof(buffer) - 1);
+	buffer[sizeof(buffer) - 1] = 0;
 	PWEditClass cpp_edit(2, buffer, max_len,
 		TPF_6PT_GRAD|TPF_NOSHADOW, x, y, width, height);
 	if (focus) {
@@ -253,100 +250,173 @@ void run_draw_text(const char *name, int grad, int focus, const char *text,
 	}
 	cpp_edit.Draw_Text(buffer);
 
-	cnc_special_record_reset(0);
+	cnc_special_reset();
 	cnc_special_set_fonts(grad);
 	cnc_special_draw_text(text, x, y, width, height, max_len, focus);
 
-	compare_records(name);
+	compare_records(label);
 }
 
-void run_password(const char *name, int caption, int message, int btext,
-	int const *keys, int key_count)
+void test_draw_text()
 {
-	std::printf("==> %s\n", name);
-
-	CNC_Special_Record_Reset(0);
-	for (int i = 0; i < key_count; ++i) {
-		CNC_Special_Push_Input(keys[i]);
-	}
-	const char *cpp_password = Fetch_Password(caption, message, btext);
-	CNC_Record_Password(cpp_password);
-
-	cnc_special_record_reset(0);
-	for (int i = 0; i < key_count; ++i) {
-		cnc_special_push_input(keys[i]);
-	}
-	cnc_special_fetch_password(caption, message, btext);
-
-	compare_records(name);
-}
-
-void run_difficulty(const char *name, int fine, int const *keys, int key_count)
-{
-	std::printf("==> %s\n", name);
-
-	CNC_Special_Record_Reset(fine);
-	for (int i = 0; i < key_count; ++i) {
-		CNC_Special_Push_Input(keys[i]);
-	}
-	int cpp_value = Fetch_Difficulty();
-	CNC_Record_Difficulty(cpp_value);
-
-	cnc_special_record_reset(fine);
-	for (int i = 0; i < key_count; ++i) {
-		cnc_special_push_input(keys[i]);
-	}
-	cnc_special_fetch_difficulty();
-
-	compare_records(name);
-}
-
-} // namespace
-
-int main(void)
-{
-	// The shipped constants, read off the Red Alert headers.
-	expect_eq("TXT_NONE", TXT_NONE, 0);
-	expect_eq("TXT_CANCEL", TXT_CANCEL, 19);
-	expect_eq("TXT_OK", TXT_OK, 23);
-	expect_eq("TXT_EASY", TXT_EASY, 469);
-	expect_eq("TXT_HARD", TXT_HARD, 470);
-	expect_eq("TXT_NORMAL", TXT_NORMAL, 471);
-	expect_eq("TXT_DIFFICULTY", TXT_DIFFICULTY, 472);
-	expect_eq("TPF_6PT_GRAD", (int)TPF_6PT_GRAD, 6);
-	expect_eq("TPF_NOSHADOW", (int)TPF_NOSHADOW, 16);
-	expect_eq("TPF_DROPSHADOW", (int)TPF_DROPSHADOW, 32);
-	expect_eq("TPF_CENTER", (int)TPF_CENTER, 256);
-	expect_eq("TPF_RIGHT", (int)TPF_RIGHT, 512);
-	expect_eq("TPF_BRIGHT_COLOR", (int)TPF_BRIGHT_COLOR, 8192);
-	expect_eq("TPF_USE_GRAD_PAL", (int)TPF_USE_GRAD_PAL, 16384);
-	expect_eq("TBLACK", TBLACK, 0);
-	expect_eq("BLACK", BLACK, 12);
-	expect_eq("DKGREY", DKGREY, 13);
-	expect_eq("CC_GREEN", CC_GREEN, 3);
-	expect_eq("PCOLOR_GREY", (int)PCOLOR_GREY, 6);
-	expect_eq("PCOLOR_DIALOG_BLUE", (int)PCOLOR_DIALOG_BLUE, 10);
-	expect_eq("KN_ESC", KN_ESC, 0x101B);
-	expect_eq("KN_RETURN", KN_RETURN, 0x100D);
-	expect_eq("BUTTON_FLAG", BUTTON_FLAG, 0x8000);
-	expect_eq("RESFACTOR", RESFACTOR, 1);
-	expect_eq("LEFTPRESS", (int)GadgetClass::LEFTPRESS, 1);
-	expect_eq("LEFTHELD", (int)GadgetClass::LEFTHELD, 2);
-	expect_eq("LEFTRELEASE", (int)GadgetClass::LEFTRELEASE, 4);
-
-	run_init();
-
 	run_draw_text("password paint, gradient font", 1, 0, "secret", 40, 112,
 		244, 10, 44);
 	run_draw_text("password paint, focused", 1, 1, "secret", 40, 112, 244,
 		10, 44);
-	run_draw_text("password paint, plain font", 0, 0, "secret", 40, 112, 244,
-		10, 44);
+	run_draw_text("password paint, plain font", 0, 0, "secret", 40, 112,
+		244, 10, 44);
 	run_draw_text("password paint, plain focused", 0, 1, "secret", 40, 112,
 		244, 10, 44);
-	run_draw_text("password paint, full buffer", 1, 1, "0123456789012345678901234567890123456789012",
+	run_draw_text("password paint, full buffer", 1, 1,
+		"0123456789012345678901234567890123456789012",
 		40, 112, 244, 10, 44);
 
+	// Pin the focused gradient paint: obscured text plus the cursor.
+	CNC_Special_Reset();
+	FontPtr = (void const *)1;
+	GradFont6Ptr = FontPtr;
+	char buffer[64];
+	std::strncpy(buffer, "secret", sizeof(buffer) - 1);
+	buffer[sizeof(buffer) - 1] = 0;
+	PWEditClass cpp_edit(2, buffer, 44, TPF_6PT_GRAD|TPF_NOSHADOW,
+		40, 112, 244, 10);
+	cpp_edit.Set_Focus();
+	cpp_edit.Draw_Text(buffer);
+
+	CNC_Special_Record const *record = CNC_Special_Record_Get();
+	CHECK(count_kind(record, CNC_EV_PRINT) == 2,
+		"the focused paint prints the text and the cursor");
+	CNC_Special_Event const *first = find_event(record, CNC_EV_PRINT);
+	CHECK(first != NULL, "first paint");
+	if (first) {
+		CHECK(first->A == 41 && first->B == 113, "the paint starts at X+1, Y+1");
+		CHECK(first->D == 0x2016, "the focused paint is bright");
+		CHECK(first->E == 242, "the paint clips at Width-2");
+		CHECK(event_text(*first) == "******", "the paint obscures the text");
+	}
+	CNC_Special_Event const *cursor = find_event(record, CNC_EV_PRINT, 1);
+	CHECK(cursor != NULL, "cursor paint");
+	if (cursor) {
+		CHECK(cursor->A == 41 + 36 && cursor->B == 113,
+			"the cursor follows the obscured text");
+		CHECK(cursor->E == -1, "the cursor paint is unclipped");
+		CHECK(event_text(*cursor) == "_", "the cursor glyph");
+	}
+}
+
+enum Entry { ENTRY_PASSWORD, ENTRY_DIFFICULTY };
+
+struct Outcome {
+	std::string text;
+	int value;
+};
+
+Outcome run_cpp(Entry entry, Script const &script, int btext)
+{
+	configure_cpp(script);
+	Outcome outcome;
+	outcome.value = 0;
+	if (entry == ENTRY_PASSWORD) {
+		char const *result = Fetch_Password(0, TXT_DIFFICULTY, btext);
+		outcome.text = result ? result : "";
+	} else {
+		outcome.value = Fetch_Difficulty();
+	}
+	return(outcome);
+}
+
+Outcome run_rust(Entry entry, Script const &script, int btext)
+{
+	configure_rust(script);
+	Outcome outcome;
+	outcome.value = 0;
+	if (entry == ENTRY_PASSWORD) {
+		char const *result = cnc_special_fetch_password(0, TXT_DIFFICULTY,
+			btext);
+		outcome.text = result ? result : "";
+	} else {
+		outcome.value = cnc_special_fetch_difficulty();
+	}
+	return(outcome);
+}
+
+void compare_outcomes(char const *label, Outcome const &cpp,
+	Outcome const &rust)
+{
+	CHECK(cpp.text == rust.text, "the returned password text agrees");
+	CHECK(cpp.value == rust.value, "the returned difficulty agrees");
+	if (cpp.text != rust.text || cpp.value != rust.value) {
+		std::printf("FAIL %s: text '%s'/'%s' value %d/%d\n", label,
+			cpp.text.c_str(), rust.text.c_str(), cpp.value, rust.value);
+	}
+}
+
+void pin_password_geometry()
+{
+	CNC_Special_Record const *record = CNC_Special_Record_Get();
+
+	CNC_Special_Event const *ok = find_gadget(record, 1);
+	CNC_Special_Event const *edit = find_gadget(record, 2);
+	CHECK(ok != NULL && edit != NULL, "password gadgets");
+	if (ok && edit) {
+		CHECK(ok->A == 3 && ok->C == 290 && ok->D == 266 && ok->E == 60
+			&& ok->F == 12 && ok->G == TXT_OK, "the OK button geometry");
+		CHECK(edit->A == 6 && edit->C == 254 && edit->D == 220
+			&& edit->E == 132 && edit->F == 20 && edit->G == 22
+			&& edit->H == 44, "the password edit geometry");
+	}
+
+	CNC_Special_Event const *format = find_event(record, CNC_EV_FORMAT);
+	CHECK(format != NULL, "format event");
+	if (format) {
+		CHECK(format->A == 255 && format->B == 156 && format->C == 10
+			&& format->D == 1, "the message wraps to 156x10 on one line");
+		CHECK(event_text(*format) == "Select a difficulty level.",
+			"the formatted message");
+	}
+
+	CNC_Special_Event const *link = find_event(record, CNC_EV_LINK);
+	CHECK(link != NULL, "link event");
+	if (link) {
+		CHECK(link->A == 6 && link->B == 3 && link->C == 254
+			&& link->D == 220, "the edit is added after the OK button");
+	}
+
+	CNC_Special_Event const *dialog = find_window(record, 3);
+	CHECK(dialog != NULL, "dialog window");
+	if (dialog) {
+		CHECK(dialog->B == 202 && dialog->C == 110 && dialog->D == 236
+			&& dialog->E == 180, "the password dialog geometry");
+	}
+	CNC_Special_Event const *caption = find_window(record, 4);
+	CHECK(caption != NULL && caption->B == 0 && caption->C == 202
+		&& caption->D == 110 && caption->E == 236, "the caption geometry");
+
+	CNC_Special_Event const *print = find_event(record, CNC_EV_PRINT);
+	CHECK(print != NULL, "message print");
+	if (print) {
+		CHECK(print->A == 242 && print->B == 160 && print->D == 0x4016,
+			"the message prints at x+40, y+50");
+		CHECK(event_text(*print) == "Select a difficulty level.",
+			"the printed message");
+	}
+
+	CHECK(count_kind(record, CNC_EV_VISIT) == 2, "two redraw visits");
+	CNC_Special_Event const *visit0 = find_event(record, CNC_EV_VISIT);
+	CNC_Special_Event const *visit1 = find_event(record, CNC_EV_VISIT, 1);
+	CHECK(visit0 != NULL && visit0->A == 3 && visit0->C == 290
+		&& visit0->D == 266, "visit 1 is the OK button");
+	CHECK(visit1 != NULL && visit1->A == 6 && visit1->C == 254
+		&& visit1->D == 220, "visit 2 is the password edit");
+
+	CNC_Special_Event const *box = find_window(record, 11);
+	CHECK(box != NULL && box->B == 254 && box->C == 220 && box->D == 132
+		&& box->E == 20 && box->F == BOXSTYLE_BOX && box->G == 1,
+		"the edit background box");
+}
+
+void test_password()
+{
 	int esc[] = {KN_ESC};
 	int ok[] = {1 | BTN};
 	int cancel[] = {2 | BTN};
@@ -355,177 +425,173 @@ int main(void)
 	int restore_esc[] = {RESTORE, KN_ESC};
 	int unknown_esc[] = {0x1234, KN_ESC};
 
-	run_password("password escape", 0, TXT_DIFFICULTY, TXT_OK, esc, 1);
-	run_password("password ok", 0, TXT_DIFFICULTY, TXT_OK, ok, 1);
-	run_password("password cancel", 0, TXT_DIFFICULTY, TXT_OK, cancel, 1);
-	run_password("password return", 0, TXT_DIFFICULTY, TXT_OK, enter, 1);
-	run_password("password default button text", 0, TXT_DIFFICULTY, TXT_NONE,
-		esc, 1);
-	run_password("password KN_NONE continues", 0, TXT_DIFFICULTY, TXT_OK,
-		none_esc, 2);
-	run_password("password surface restore continues", 0, TXT_DIFFICULTY,
-		TXT_OK, restore_esc, 2);
-	run_password("password unknown key continues", 0, TXT_DIFFICULTY, TXT_OK,
-		unknown_esc, 2);
-
-	run_difficulty("difficulty normal escape", 0, enter, 1);
-	run_difficulty("difficulty fine escape", 1, enter, 1);
-	run_difficulty("difficulty normal ok button", 0, ok, 1);
-	run_difficulty("difficulty fine ok button", 1, ok, 1);
-	run_difficulty("difficulty KN_NONE continues", 0, none_esc, 2);
-	run_difficulty("difficulty unknown key continues", 1, unknown_esc, 2);
-
-	// ----- pin the Init defaults ------------------------------------------
-	{
-		CNC_Special_Record_Reset(0);
-		SpecialClass cpp_special;
-		std::memset(&cpp_special, 0, sizeof(cpp_special));
-		cpp_special.Init();
-		CNC_Record_Init(cpp_special);
-		const CNC_Special_Record *record = CNC_Special_Record_Get();
-		int expected[13] = {0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0};
-		expect_eq("InitCalls", record->InitCalls, 1);
-		for (int i = 0; i < 13; ++i) {
-			expect_int("InitFlags", i, record->InitFlags[i], expected[i]);
+	struct Case {
+		char const *label;
+		int const *keys;
+		int count;
+		int btext;
+	};
+	Case cases[] = {
+		{"password escape", esc, 1, TXT_OK},
+		{"password ok", ok, 1, TXT_OK},
+		{"password cancel", cancel, 1, TXT_OK},
+		{"password return", enter, 1, TXT_OK},
+		{"password default button text", esc, 1, TXT_NONE},
+		{"password KN_NONE continues", none_esc, 2, TXT_OK},
+		{"password surface restore continues", restore_esc, 2, TXT_OK},
+		{"password unknown key continues", unknown_esc, 2, TXT_OK},
+	};
+	for (size_t c = 0; c < sizeof(cases) / sizeof(cases[0]); c++) {
+		std::printf("==> %s\n", cases[c].label);
+		Script script;
+		for (int i = 0; i < cases[c].count; i++) {
+			script.keys.push_back(cases[c].keys[i]);
+		}
+		Outcome cpp = run_cpp(ENTRY_PASSWORD, script, cases[c].btext);
+		Outcome rust = run_rust(ENTRY_PASSWORD, script, cases[c].btext);
+		compare_records(cases[c].label);
+		compare_outcomes(cases[c].label, cpp, rust);
+		CHECK(cpp.text.empty(), "the untyped password is empty");
+		if (c == 0) {
+			// Re-run on the C++ side to pin the geometry.
+			configure_cpp(script);
+			Fetch_Password(0, TXT_DIFFICULTY, TXT_OK);
+			pin_password_geometry();
 		}
 	}
+}
 
-	// ----- pin the password geometry -------------------------------------
-	{
-		CNC_Special_Record_Reset(0);
-		CNC_Special_Push_Input(KN_ESC);
-		Fetch_Password(0, TXT_DIFFICULTY, TXT_OK);
-		const CNC_Special_Record *record = CNC_Special_Record_Get();
+void pin_difficulty_geometry(int fine, int expectedValue)
+{
+	CNC_Special_Record const *record = CNC_Special_Record_Get();
 
-		expect_eq("TextButtonCalls", record->TextButtonCalls, 1);
-		expect_eq("ok.id", record->TbID[0], 1);
-		expect_eq("ok.text", record->TbText[0], TXT_OK);
-		expect_eq("ok.x", record->TbX[0], 144);
-		expect_eq("ok.y", record->TbY[0], 130);
-		expect_eq("ok.w", record->TbW[0], 30);
-		expect_eq("ok.h", record->TbH[0], 12);
-
-		expect_eq("PWEditCalls", record->PWEditCalls, 1);
-		expect_eq("edit.id", record->PwID[0], 2);
-		expect_eq("edit.maxlen", record->PwMaxLen[0], 45);
-		expect_eq("edit.x", record->PwX[0], 38);
-		expect_eq("edit.y", record->PwY[0], 112);
-		expect_eq("edit.w", record->PwW[0], 244);
-		expect_eq("edit.h", record->PwH[0], 10);
-
-		expect_eq("FormatCalls", record->FormatCalls, 1);
-		expect_eq("format.maxwidth", record->FormatMaxWidth[0], 255);
-		expect_eq("format.width", record->FormatWidth[0], 255);
-		expect_eq("format.height", record->FormatHeight[0], 10);
-
-		expect_eq("AddCalls", record->AddCalls, 1);
-		expect_eq("add.this", record->AddThis[0], 2);
-		expect_eq("add.list", record->AddList[0], 1);
-
-		expect_eq("DialogCalls", record->DialogCalls, 1);
-		expect_eq("dialog.x", record->DialogX, 12);
-		expect_eq("dialog.y", record->DialogY, 52);
-		expect_eq("dialog.w", record->DialogW, 295);
-		expect_eq("dialog.h", record->DialogH, 95);
-		expect_eq("CaptionCalls", record->CaptionCalls, 1);
-		expect_eq("caption.id", record->CaptionID, 0);
-		expect_eq("caption.x", record->CaptionX, 12);
-		expect_eq("caption.y", record->CaptionY, 52);
-		expect_eq("caption.w", record->CaptionW, 295);
-
-		expect_eq("LogicPageSets", record->LogicPageSets, 1);
-		expect_eq("HideMouse", record->HideMouse, 1);
-		expect_eq("ShowMouse", record->ShowMouse, 1);
-		expect_eq("CallBacks", record->CallBacks, 1);
-		expect_eq("DrawAllCalls", record->DrawAllCalls, 1);
-		expect_eq("DrawAllForced", record->DrawAllForced[0], 1);
-		expect_eq("DrawAllVisits", record->DrawAllVisits[0], 2);
-		expect_eq("VisitCalls", record->VisitCalls, 2);
-		expect_eq("visit0.kind", record->VisitKind[0], 3);
-		expect_eq("visit0.id", record->VisitID[0], 1);
-		expect_eq("visit0.x", record->VisitX[0], 144);
-		expect_eq("visit0.y", record->VisitY[0], 130);
-		expect_eq("visit1.kind", record->VisitKind[1], 4);
-		expect_eq("visit1.id", record->VisitID[1], 2);
-		expect_eq("visit1.x", record->VisitX[1], 38);
-		expect_eq("visit1.y", record->VisitY[1], 112);
-		expect_eq("FocusCalls", record->FocusCalls, 1);
-		expect_eq("focus.id", record->FocusID[0], 2);
-		expect_eq("InputCalls", record->InputCalls, 1);
-		expect_eq("input.key", record->InputKeys[0], KN_ESC);
-		expect_eq("PasswordCalls", record->PasswordCalls, 1);
-		expect_eq("empty password hash",
-			record->PasswordHash[0], (int)2166136261u);
+	CNC_Special_Event const *ok = find_gadget(record, 1);
+	CHECK(ok != NULL, "difficulty OK button");
+	if (ok) {
+		CHECK(ok->C == 470 && ok->D == 244 && ok->E == 60 && ok->F == 12,
+			"the difficulty OK geometry");
 	}
-
-	// ----- pin the difficulty geometry and the slider arithmetic ---------
-	{
-		CNC_Special_Record_Reset(0);
-		CNC_Special_Push_Input(KN_RETURN);
-		int value = Fetch_Difficulty();
-		CNC_Record_Difficulty(value);
-		const CNC_Special_Record *record = CNC_Special_Record_Get();
-
-		expect_eq("return value", record->DifficultyValue[0], 0);
-		expect_eq("SliderCalls", record->SliderCalls, 1);
-		expect_eq("slider.id", record->SliderID[0], 2);
-		expect_eq("slider.x", record->SliderX[0], 55);
-		expect_eq("slider.y", record->SliderY[0], 111);
-		expect_eq("slider.w", record->SliderW[0], 210);
-		expect_eq("slider.h", record->SliderH[0], 8);
-
-		expect_eq("SliderOpCalls", record->SliderOpCalls, 6);
-		expect_eq("ctor.max", record->SliderOp[0], 1);
-		expect_eq("ctor.max.value", record->SliderValue[0], 255);
-		expect_eq("ctor.max.max", record->SliderMax[0], 255);
-		expect_eq("ctor.value", record->SliderOp[1], 3);
-		expect_eq("ctor.thumb", record->SliderOp[2], 2);
-		expect_eq("ctor.thumb.value", record->SliderValue[2], 1);
-		expect_eq("ctor.thumb.size", record->SliderThumbSize[2], 4);
-		expect_eq("normal.max", record->SliderOp[3], 1);
-		expect_eq("normal.max.value", record->SliderValue[3], 3);
-		expect_eq("normal.max.size", record->SliderThumbSize[3], 70);
-		expect_eq("normal.value", record->SliderOp[4], 3);
-		expect_eq("normal.value.value", record->SliderValue[4], -67);
-		expect_eq("normal.value.cur", record->SliderCur[4], 0);
-		expect_eq("normal.value.start", record->SliderThumbStart[4], 0);
-
-		expect_eq("DialogCalls", record->DialogCalls, 1);
-		expect_eq("dialog.x", record->DialogX, 35);
-		expect_eq("dialog.y", record->DialogY, 60);
-		expect_eq("dialog.w", record->DialogW, 250);
-		expect_eq("dialog.h", record->DialogH, 80);
-
-		expect_eq("PrintCalls", record->PrintCalls, 4);
-		expect_eq("label.hard.id", record->PrintText[1], TXT_HARD);
-		expect_eq("label.hard.x", record->PrintX[1], 265);
-		expect_eq("label.hard.y", record->PrintY[1], 102);
-		expect_eq("label.hard.fore", record->PrintFore[1], 5);
-		expect_eq("label.hard.flag", record->PrintFlag[1], 550);
-		expect_eq("label.easy.id", record->PrintText[2], TXT_EASY);
-		expect_eq("label.easy.x", record->PrintX[2], 55);
-		expect_eq("label.easy.flag", record->PrintFlag[2], 38);
-		expect_eq("label.normal.id", record->PrintText[3], TXT_NORMAL);
-		expect_eq("label.normal.x", record->PrintX[3], 160);
-		expect_eq("label.normal.flag", record->PrintFlag[3], 294);
-
-		expect_eq("DrawAllVisits", record->DrawAllVisits[0], 2);
-		expect_eq("visit0.kind", record->VisitKind[0], 3);
-		expect_eq("visit1.kind", record->VisitKind[1], 5);
-		expect_eq("visit1.id", record->VisitID[1], 2);
+	CNC_Special_Event const *slider = find_event(record, CNC_EV_SLIDER);
+	CHECK(slider != NULL, "slider event");
+	if (slider) {
+		CHECK(slider->A == 2 && slider->B == 110 && slider->C == 222
+			&& slider->D == 420 && slider->E == 16, "the slider geometry");
 	}
-	{
-		CNC_Special_Record_Reset(1);
-		CNC_Special_Push_Input(KN_RETURN);
-		int value = Fetch_Difficulty();
-		CNC_Record_Difficulty(value);
-		const CNC_Special_Record *record = CNC_Special_Record_Get();
-		expect_eq("fine.max.value", record->SliderValue[3], 5);
-		expect_eq("fine.max.size", record->SliderThumbSize[3], 42);
-		expect_eq("fine.value.value", record->SliderValue[4], -37);
-		expect_eq("fine return", record->DifficultyValue[0], 0);
-	}
+	CNC_Special_Event const *link = find_event(record, CNC_EV_LINK);
+	CHECK(link != NULL && link->A == 7 && link->B == 3 && link->C == 110
+		&& link->D == 222, "the slider is added after the OK button");
 
+	CNC_Special_Event const *dialog = find_window(record, 3);
+	CHECK(dialog != NULL && dialog->B == 70 && dialog->C == 120
+		&& dialog->D == 500 && dialog->E == 160, "the difficulty dialog");
+
+	CNC_Special_Event const *hard = find_event(record, CNC_EV_PRINT, 1);
+	CNC_Special_Event const *easy = find_event(record, CNC_EV_PRINT, 2);
+	CNC_Special_Event const *normal = find_event(record, CNC_EV_PRINT, 3);
+	CHECK(hard != NULL && hard->A == 530 && hard->B == 204 && hard->D == 550
+		&& hard->E == TXT_HARD, "the HARD label");
+	CHECK(easy != NULL && easy->A == 110 && easy->B == 204 && easy->D == 38
+		&& easy->E == TXT_EASY, "the EASY label");
+	CHECK(normal != NULL && normal->A == 320 && normal->B == 204
+		&& normal->D == 294 && normal->E == TXT_NORMAL, "the NORMAL label");
+
+	CHECK(count_kind(record, CNC_EV_VISIT) == 2, "two difficulty visits");
+	CNC_Special_Event const *visit1 = find_event(record, CNC_EV_VISIT, 1);
+	CHECK(visit1 != NULL && visit1->A == 7 && visit1->C == 110
+		&& visit1->D == 222, "visit 2 is the slider");
+
+	CHECK(expectedValue == 2, "the difficulty return is 2 either way");
+	(void)fine;
+}
+
+void test_difficulty()
+{
+	int enter[] = {KN_RETURN};
+	int ok[] = {1 | BTN};
+	int none_enter[] = {KN_NONE, KN_RETURN};
+	int unknown_enter[] = {0x1234, KN_RETURN};
+
+	struct Case {
+		char const *label;
+		int fine;
+		int const *keys;
+		int count;
+	};
+	Case cases[] = {
+		{"difficulty normal return", 0, enter, 1},
+		{"difficulty fine return", 1, enter, 1},
+		{"difficulty normal ok button", 0, ok, 1},
+		{"difficulty fine ok button", 1, ok, 1},
+		{"difficulty KN_NONE continues", 0, none_enter, 2},
+		{"difficulty unknown key continues", 1, unknown_enter, 2},
+	};
+	for (size_t c = 0; c < sizeof(cases) / sizeof(cases[0]); c++) {
+		std::printf("==> %s\n", cases[c].label);
+		Script script;
+		script.fine = cases[c].fine;
+		for (int i = 0; i < cases[c].count; i++) {
+			script.keys.push_back(cases[c].keys[i]);
+		}
+		Outcome cpp = run_cpp(ENTRY_DIFFICULTY, script, TXT_OK);
+		Outcome rust = run_rust(ENTRY_DIFFICULTY, script, TXT_OK);
+		compare_records(cases[c].label);
+		compare_outcomes(cases[c].label, cpp, rust);
+		CHECK(cpp.value == 2, "the difficulty return is 2");
+		if (c == 0) {
+			configure_cpp(script);
+			Fetch_Difficulty();
+			pin_difficulty_geometry(0, cpp.value);
+		}
+		if (c == 1) {
+			configure_cpp(script);
+			Fetch_Difficulty();
+			pin_difficulty_geometry(1, cpp.value);
+		}
+	}
+}
+
+} // namespace
+
+int main(void)
+{
+	// The shipped constants, read off the Red Alert headers.
+	CHECK(TXT_NONE == 0, "TXT_NONE");
+	CHECK(TXT_CANCEL == 27, "TXT_CANCEL");
+	CHECK(TXT_OK == 37, "TXT_OK");
+	CHECK(TXT_EASY == 469, "TXT_EASY");
+	CHECK(TXT_HARD == 470, "TXT_HARD");
+	CHECK(TXT_NORMAL == 471, "TXT_NORMAL");
+	CHECK(TXT_DIFFICULTY == 472, "TXT_DIFFICULTY");
+	CHECK(TPF_6PT_GRAD == 0x0006, "TPF_6PT_GRAD");
+	CHECK(TPF_NOSHADOW == 0x0010, "TPF_NOSHADOW");
+	CHECK(TPF_DROPSHADOW == 0x0020, "TPF_DROPSHADOW");
+	CHECK(TPF_CENTER == 0x0100, "TPF_CENTER");
+	CHECK(TPF_RIGHT == 0x0200, "TPF_RIGHT");
+	CHECK(TPF_MEDIUM_COLOR == 0x1000, "TPF_MEDIUM_COLOR");
+	CHECK(TPF_BRIGHT_COLOR == 0x2000, "TPF_BRIGHT_COLOR");
+	CHECK(TPF_USE_GRAD_PAL == 0x4000, "TPF_USE_GRAD_PAL");
+	CHECK(TPF_BUTTON == (0x0100|0x0006|0x0010), "TPF_BUTTON");
+	CHECK(TBLACK == 0, "TBLACK");
+	CHECK(PCOLOR_GREY == 6, "PCOLOR_GREY");
+	CHECK(PCOLOR_DIALOG_BLUE == 10, "PCOLOR_DIALOG_BLUE");
+	CHECK(KN_ESC == 0x1B, "KN_ESC");
+	CHECK(KN_RETURN == 0x0D, "KN_RETURN");
+	CHECK(BUTTON_FLAG == 0x8000, "BUTTON_FLAG");
+	CHECK(RESFACTOR == 2, "RESFACTOR");
+	CHECK(LEFTPRESS == 1, "LEFTPRESS");
+	CHECK(LEFTHELD == 2, "LEFTHELD");
+	CHECK(LEFTRELEASE == 4, "LEFTRELEASE");
+	CHECK(BOXSTYLE_BOX == 4, "BOXSTYLE_BOX");
+
+	test_init();
+	test_draw_text();
+	test_password();
+	test_difficulty();
+
+	if (failures == 0) {
+		std::printf("all ok: %d checks, 0 failures\n", checks);
+		return(0);
+	}
 	std::printf("all ok: %d checks, %d failures\n", checks, failures);
-	return failures == 0 ? 0 : 1;
+	return(1);
 }

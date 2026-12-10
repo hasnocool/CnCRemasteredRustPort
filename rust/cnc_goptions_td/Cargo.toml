@@ -2,7 +2,7 @@
 name = "cnc_goptions_td"
 version = "0.1.0"
 edition = "2021"
-description = "Scaffold for the C&C Remastered goptions_td module"
+description = "Game options dialog (Tiberian Dawn)"
 license = "GPL-3.0-or-later"
 
 [lib]

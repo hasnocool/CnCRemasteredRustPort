@@ -2,7 +2,7 @@
 name = "cnc_seqconn"
 version = "0.1.0"
 edition = "2021"
-description = "Scaffold for the C&C Remastered seqconn module"
+description = "The sequenced ACK/retry connection from the C&C Remastered Red Alert source"
 license = "GPL-3.0-or-later"
 
 [lib]

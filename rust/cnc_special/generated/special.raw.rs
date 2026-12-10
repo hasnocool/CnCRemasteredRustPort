@@ -6,6 +6,897 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub type anon_0 = u32;
+pub const anon_0_TPF_6PT_GRAD: anon_0 = 6;
+pub const anon_0_TPF_NOSHADOW: anon_0 = 16;
+pub const anon_0_TPF_DROPSHADOW: anon_0 = 32;
+pub const anon_0_TPF_CENTER: anon_0 = 256;
+pub const anon_0_TPF_RIGHT: anon_0 = 512;
+pub const anon_0_TPF_MEDIUM_COLOR: anon_0 = 4096;
+pub const anon_0_TPF_BRIGHT_COLOR: anon_0 = 8192;
+pub const anon_0_TPF_USE_GRAD_PAL: anon_0 = 16384;
+pub type anon_1 = u32;
+pub const anon_1_LEFTPRESS: anon_1 = 1;
+pub const anon_1_LEFTHELD: anon_1 = 2;
+pub const anon_1_LEFTRELEASE: anon_1 = 4;
+pub const anon_1_RIGHTPRESS: anon_1 = 16;
+pub const anon_1_KEYBOARD: anon_1 = 256;
+pub type BoxStyleEnum = u32;
+pub const BoxStyleEnum_BOXSTYLE_DOWN: BoxStyleEnum = 0;
+pub const BoxStyleEnum_BOXSTYLE_RAISED: BoxStyleEnum = 1;
+pub const BoxStyleEnum_BOXSTYLE_DIS_DOWN: BoxStyleEnum = 2;
+pub const BoxStyleEnum_BOXSTYLE_DIS_RAISED: BoxStyleEnum = 3;
+pub const BoxStyleEnum_BOXSTYLE_BOX: BoxStyleEnum = 4;
+pub const BoxStyleEnum_BOXSTYLE_BORDER: BoxStyleEnum = 5;
+pub const BoxStyleEnum_BOXSTYLE_COUNT: BoxStyleEnum = 6;
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
+pub struct RemapControlType {
+    pub BrightColor: u8,
+    pub Color: u8,
+    pub RemapTable: [u8; 256],
+    pub FontRemap: [u8; 16],
+    pub Shadow: u8,
+    pub Background: u8,
+    pub Corners: u8,
+    pub Highlight: u8,
+    pub Box: u8,
+    pub Bright: u8,
+    pub Underline: u8,
+    pub Bar: u8,
+}
+impl Default for RemapControlType {
+    fn default() -> Self {
+        unsafe {
+            RemapControlType {
+                BrightColor: 0_u8,
+                Color: 0_u8,
+                RemapTable: [0_u8; 256],
+                FontRemap: [0_u8; 16],
+                Shadow: 0_u8,
+                Background: 0_u8,
+                Corners: 0_u8,
+                Highlight: 0_u8,
+                Box: 0_u8,
+                Bright: 0_u8,
+                Underline: 0_u8,
+                Bar: 0_u8,
+            }
+        }
+    }
+}
+pub type PlayerColorType = i32;
+pub const PlayerColorType_PCOLOR_NONE: PlayerColorType = -1;
+pub const PlayerColorType_PCOLOR_GOLD: PlayerColorType = 0;
+pub const PlayerColorType_PCOLOR_LTBLUE: PlayerColorType = 1;
+pub const PlayerColorType_PCOLOR_RED: PlayerColorType = 2;
+pub const PlayerColorType_PCOLOR_GREEN: PlayerColorType = 3;
+pub const PlayerColorType_PCOLOR_ORANGE: PlayerColorType = 4;
+pub const PlayerColorType_PCOLOR_BLUE: PlayerColorType = 5;
+pub const PlayerColorType_PCOLOR_GREY: PlayerColorType = 6;
+pub const PlayerColorType_PCOLOR_BROWN: PlayerColorType = 7;
+pub const PlayerColorType_PCOLOR_TYPE: PlayerColorType = 8;
+pub const PlayerColorType_PCOLOR_REALLY_BLUE: PlayerColorType = 9;
+pub const PlayerColorType_PCOLOR_DIALOG_BLUE: PlayerColorType = 10;
+pub const PlayerColorType_PCOLOR_COUNT: PlayerColorType = 11;
+pub const PlayerColorType_PCOLOR_FIRST: PlayerColorType = 0;
+pub const PlayerColorType_PCOLOR_LAST: PlayerColorType = 10;
+pub type EditStyle = u32;
+pub const EditStyle_ALPHA: EditStyle = 1;
+pub const EditStyle_NUMERIC: EditStyle = 2;
+pub const EditStyle_MISC: EditStyle = 4;
+pub const EditStyle_UPPERCASE: EditStyle = 8;
+pub const EditStyle_ALPHANUMERIC: EditStyle = 7;
+pub unsafe fn operator_bitor_2(mut a: EditStyle, mut b: EditStyle) -> EditStyle {
+    return (((a as i32) | (b as i32)) as EditStyle);
+}
+pub type CNC_Special_EventKind = u32;
+pub const CNC_Special_EventKind_CNC_EV_FILE_QUERY: CNC_Special_EventKind = 1;
+pub const CNC_Special_EventKind_CNC_EV_GADGET: CNC_Special_EventKind = 3;
+pub const CNC_Special_EventKind_CNC_EV_LINK: CNC_Special_EventKind = 4;
+pub const CNC_Special_EventKind_CNC_EV_DRAW_ALL: CNC_Special_EventKind = 6;
+pub const CNC_Special_EventKind_CNC_EV_VISIT: CNC_Special_EventKind = 7;
+pub const CNC_Special_EventKind_CNC_EV_PRINT: CNC_Special_EventKind = 8;
+pub const CNC_Special_EventKind_CNC_EV_WINDOW: CNC_Special_EventKind = 10;
+pub const CNC_Special_EventKind_CNC_EV_INPUT: CNC_Special_EventKind = 11;
+pub const CNC_Special_EventKind_CNC_EV_TEXT_STRING: CNC_Special_EventKind = 12;
+pub const CNC_Special_EventKind_CNC_EV_INIT: CNC_Special_EventKind = 13;
+pub const CNC_Special_EventKind_CNC_EV_FORMAT: CNC_Special_EventKind = 14;
+pub const CNC_Special_EventKind_CNC_EV_SLIDER: CNC_Special_EventKind = 15;
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
+pub struct CNC_Special_Event {
+    pub Kind: i32,
+    pub A: i32,
+    pub B: i32,
+    pub C: i32,
+    pub D: i32,
+    pub E: i32,
+    pub F: i32,
+    pub G: i32,
+    pub H: i32,
+    pub TextLength: i32,
+    pub Text: [libc::c_char; 192],
+}
+impl Default for CNC_Special_Event {
+    fn default() -> Self {
+        unsafe {
+            CNC_Special_Event {
+                Kind: 0_i32,
+                A: 0_i32,
+                B: 0_i32,
+                C: 0_i32,
+                D: 0_i32,
+                E: 0_i32,
+                F: 0_i32,
+                G: 0_i32,
+                H: 0_i32,
+                TextLength: 0_i32,
+                Text: [(0 as libc::c_char); 192],
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
+pub struct CNC_Special_Record {
+    pub Count: i32,
+    pub Event: [CNC_Special_Event; 1024],
+}
+impl Default for CNC_Special_Record {
+    fn default() -> Self {
+        unsafe {
+            CNC_Special_Record {
+                Count: 0_i32,
+                Event: [<CNC_Special_Event>::default(); 1024],
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+)]
+pub struct SurfaceMonitorClass {
+    pub SurfacesRestored: i32,
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+)]
+pub struct GraphicViewPortClass {
+    pub Width: i32,
+    pub Height: i32,
+}
+impl GraphicViewPortClass {
+    pub unsafe fn Get_Width(this: *mut Self) -> i32 {
+        return (*this).Width;
+    }
+    pub unsafe fn Get_Height(this: *mut Self) -> i32 {
+        return (*this).Height;
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+pub struct RuleClass {
+    pub IsFineDifficulty: bool,
+}
+impl DefaultConstructibleUnsafe for RuleClass {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).IsFineDifficulty).write(false);
+    }
+}
+impl Default for RuleClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: RuleClass = <RuleClass>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
+)]
+#[memberwise(copy_assign, move_assign)]
+pub struct GadgetClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub IsFocused: u32,
+    pub Next: *mut GadgetClass,
+    pub Prev: *mut GadgetClass,
+    pub CNC_Kind: u32,
+}
+impl GadgetClass {
+    pub unsafe fn construct_1(
+        this: *mut Self,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut flags: u32,
+        mut sticky: i32,
+    ) {
+        (&raw mut (*this).X).write(0_i32);
+        (&raw mut (*this).Y).write(0_i32);
+        (&raw mut (*this).Width).write(0_i32);
+        (&raw mut (*this).Height).write(0_i32);
+        (&raw mut (*this).Flags).write(0_u32);
+        (&raw mut (*this).IsToRepaint).write(0_u32);
+        (&raw mut (*this).IsSticky).write(0_u32);
+        (&raw mut (*this).IsDisabled).write(0_u32);
+        (&raw mut (*this).IsFocused).write(0_u32);
+        (&raw mut (*this).Next).write(std::ptr::null_mut());
+        (&raw mut (*this).Prev).write(std::ptr::null_mut());
+        (&raw mut (*this).CNC_Kind).write(0_u32);
+        (*this).X = x;
+        (*this).Y = y;
+        (*this).Width = w;
+        (*this).Height = h;
+        (*this).Flags = flags;
+        (*this).IsToRepaint = (false as u32);
+        (*this).IsSticky = (sticky as u32);
+        (*this).IsDisabled = (false as u32);
+        (*this).IsFocused = (false as u32);
+        if ((*this).IsSticky != 0) {
+            (*this).Flags |= (((anon_1_LEFTPRESS as i32) | (anon_1_LEFTRELEASE as i32)) as u32);
+        }
+        (*this).Next = std::ptr::null_mut();
+        (*this).Prev = std::ptr::null_mut();
+        (*this).CNC_Kind = 0_u32;
+    }
+    pub unsafe fn Get_Next(this: *const Self) -> *mut GadgetClass {
+        return (*this).Next;
+    }
+    pub unsafe fn Flag_To_Redraw(this: *mut Self) {
+        (*this).IsToRepaint = (true as u32);
+    }
+    pub unsafe fn Get_Color_Scheme() -> *mut RemapControlType {
+        return (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_ColorScheme_5))
+            as *mut RemapControlType);
+    }
+}
+impl DefaultConstructibleUnsafe for GadgetClass {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).X).write(0_i32);
+        (&raw mut (*this).Y).write(0_i32);
+        (&raw mut (*this).Width).write(0_i32);
+        (&raw mut (*this).Height).write(0_i32);
+        (&raw mut (*this).Flags).write(0_u32);
+        (&raw mut (*this).IsToRepaint).write(0_u32);
+        (&raw mut (*this).IsSticky).write(0_u32);
+        (&raw mut (*this).IsDisabled).write(0_u32);
+        (&raw mut (*this).IsFocused).write(0_u32);
+        (&raw mut (*this).Next).write(std::ptr::null_mut());
+        (&raw mut (*this).Prev).write(std::ptr::null_mut());
+        (&raw mut (*this).CNC_Kind).write(0_u32);
+        (*this).X = 0;
+        (*this).Y = 0;
+        (*this).Width = 0;
+        (*this).Height = 0;
+        (*this).Flags = 0_u32;
+        (*this).IsToRepaint = (false as u32);
+        (*this).IsSticky = (false as u32);
+        (*this).IsDisabled = (false as u32);
+        (*this).IsFocused = (false as u32);
+        (*this).Next = std::ptr::null_mut();
+        (*this).Prev = std::ptr::null_mut();
+        (*this).CNC_Kind = 0_u32;
+    }
+}
+impl Default for GadgetClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: GadgetClass = <GadgetClass>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                __v
+            }
+        }
+    }
+}
+impl GadgetClass {}
+impl GadgetClass {
+    pub unsafe fn Add(this: *mut Self, object: *mut GadgetClass) -> *mut GadgetClass {
+        let mut ptr: *mut GadgetClass = std::ptr::null_mut();
+        ptr = (*object).Next;
+        (*object).Next = this;
+        (*this).Prev = (object);
+        (*this).Next = ptr;
+        if !(ptr).is_null() {
+            (*ptr).Prev = this;
+        }
+        (unsafe {
+            let _a: i32 = ((*this).CNC_Kind as i32);
+            let _b: i32 = ((*object).CNC_Kind as i32);
+            let _c: i32 = (*this).X;
+            let _d: i32 = (*this).Y;
+            let _e: i32 = (*this).Width;
+            let _f: i32 = (*this).Height;
+            CNC_Special_Push_14(
+                (CNC_Special_EventKind_CNC_EV_LINK as i32),
+                _a,
+                _b,
+                _c,
+                _d,
+                _e,
+                _f,
+                0,
+                0,
+                std::ptr::null(),
+                0,
+            )
+        });
+        return &mut (*(unsafe { GadgetClass::Head_Of_List(this) }));
+    }
+}
+impl GadgetClass {
+    pub unsafe fn Head_Of_List(this: *mut Self) -> *mut GadgetClass {
+        let mut link: *mut GadgetClass = this;
+        'loop_: while !((*link).Prev).is_null() {
+            link = (*link).Prev;
+        }
+        return (link);
+    }
+}
+impl GadgetClass {
+    pub unsafe fn Draw_All(this: *mut Self, mut forced: bool) {
+        (unsafe {
+            CNC_Special_Push_14(
+                (CNC_Special_EventKind_CNC_EV_DRAW_ALL as i32),
+                if forced { 1 } else { 0 },
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                std::ptr::null(),
+                0,
+            )
+        });
+        let mut gadget: *mut GadgetClass = this;
+        'loop_: while !((gadget).is_null()) {
+            let mut redrew: i32 = (unsafe { (*gadget).Draw_Me((forced as i32)) });
+            (unsafe {
+                let _a: i32 = ((*gadget).CNC_Kind as i32);
+                let _c: i32 = (*gadget).X;
+                let _d: i32 = (*gadget).Y;
+                let _e: i32 = (*gadget).Width;
+                let _f: i32 = (*gadget).Height;
+                let _h: i32 = ((*gadget).IsToRepaint as i32);
+                CNC_Special_Push_14(
+                    (CNC_Special_EventKind_CNC_EV_VISIT as i32),
+                    _a,
+                    0,
+                    _c,
+                    _d,
+                    _e,
+                    _f,
+                    redrew,
+                    _h,
+                    std::ptr::null(),
+                    0,
+                )
+            });
+            gadget = (unsafe { GadgetClass::Get_Next(&raw const (*(gadget).cast_const())) });
+        }
+    }
+}
+impl GadgetClass {
+    unsafe fn Draw_Me(&mut self, forced: i32) -> i32 {
+        if (forced != 0) || (self.IsToRepaint != 0) {
+            self.IsToRepaint = (false as u32);
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+}
+impl GadgetClass {
+    unsafe fn Input(&mut self) -> i32 {
+        let key: i32 = (unsafe { CNC_Next_Input_15() });
+        (unsafe {
+            CNC_Special_Push_14(
+                (CNC_Special_EventKind_CNC_EV_INPUT as i32),
+                (key as i32),
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                std::ptr::null(),
+                0,
+            )
+        });
+        return (key);
+    }
+}
+impl GadgetClass {
+    unsafe fn Set_Focus(&mut self) {
+        self.Flags |= (anon_1_KEYBOARD as u32);
+        self.IsFocused = (true as u32);
+    }
+}
+impl GadgetClass {
+    unsafe fn Clear_Focus(&mut self) {
+        self.Flags &= (!(anon_1_KEYBOARD as i32) as u32);
+        self.IsFocused = (false as u32);
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
+pub struct ControlClass {
+    pub ID: u32,
+}
+impl ControlClass {
+    pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut flags: u32,
+        mut sticky: i32,
+    ) {
+        (&raw mut (*this).ID).write(0_u32);
+        (*this).X = x;
+        (*this).Y = y;
+        (*this).Width = w;
+        (*this).Height = h;
+        (*this).Flags = flags;
+        (*this).IsToRepaint = (false as u32);
+        (*this).IsSticky = (sticky as u32);
+        (*this).IsDisabled = (false as u32);
+        (*this).IsFocused = (false as u32);
+        if ((*this).IsSticky != 0) {
+            (*this).Flags |= (((anon_1_LEFTPRESS as i32) | (anon_1_LEFTRELEASE as i32)) as u32);
+        }
+        (*this).ID = id;
+        (*this).Next = std::ptr::null_mut();
+        (*this).Prev = std::ptr::null_mut();
+        (*this).CNC_Kind = 1_u32;
+    }
+}
+impl ControlClass {}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
+pub struct ToggleClass {
+    pub IsPressed: u32,
+    pub IsOn: u32,
+    pub IsToggleType: u32,
+}
+impl ToggleClass {
+    pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+    ) {
+        (&raw mut (*this).IsPressed).write((false as u32));
+        (&raw mut (*this).IsOn).write((false as u32));
+        (&raw mut (*this).IsToggleType).write((false as u32));
+    }
+}
+impl ToggleClass {}
+#[repr(C)]
+#[derive(
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+)]
+pub struct TextButtonClass {
+    pub String: *const libc::c_char,
+    pub PrintFlags: u16,
+    pub IsBlackBorder: u32,
+    pub TextID: i32,
+}
+impl TextButtonClass {
+    pub unsafe fn construct_1(
+        this: *mut Self,
+        mut id: u32,
+        mut text: i32,
+        mut style: u16,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut blackborder: i32,
+    ) {
+        (&raw mut (*this).String).write(std::ptr::null());
+        (&raw mut (*this).PrintFlags).write(0_u16);
+        (&raw mut (*this).IsBlackBorder).write((blackborder as u32));
+        (&raw mut (*this).TextID).write(0_i32);
+        (*this).PrintFlags = style;
+        (unsafe { TextButtonClass::Set_Text(this, text, false) });
+        if ((w) == (-1_i32)) || ((h) == (-1_i32)) {
+            if ((w) == (-1_i32)) {
+                (*this).Width = ((unsafe { String_Pixel_Width_16((*this).String) }) + (8));
+            }
+            if ((h) == (-1_i32)) {
+                (*this).Height = (((unsafe { CNC_Special_Font_Height_17() })
+                    + (unsafe { CNC_Special_Font_YSpacing_18() }))
+                    + (2));
+            }
+        }
+        (*this).CNC_Kind = 3_u32;
+        (unsafe {
+            let _b: i32 = ((*this).ID as i32);
+            let _c: i32 = (*this).X;
+            let _d: i32 = (*this).Y;
+            let _e: i32 = (*this).Width;
+            let _f: i32 = (*this).Height;
+            CNC_Special_Push_14(
+                (CNC_Special_EventKind_CNC_EV_GADGET as i32),
+                3,
+                _b,
+                _c,
+                _d,
+                _e,
+                _f,
+                text,
+                0,
+                std::ptr::null(),
+                0,
+            )
+        });
+    }
+}
+impl DefaultConstructibleUnsafe for TextButtonClass {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).String).write(std::ptr::null());
+        (&raw mut (*this).PrintFlags).write(0_u16);
+        (&raw mut (*this).IsBlackBorder).write(0_u32);
+        (&raw mut (*this).TextID).write(0_i32);
+    }
+}
+impl Default for TextButtonClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: TextButtonClass = <TextButtonClass>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                __v
+            }
+        }
+    }
+}
+impl TextButtonClass {}
+impl TextButtonClass {
+    pub unsafe fn Set_Text(this: *mut Self, mut text: i32, mut resize: bool) {
+        if ((text) != (0)) {
+            (*this).TextID = text;
+            (*this).String = (unsafe { Text_String_19(text) });
+            (unsafe { GadgetClass::Flag_To_Redraw(this) });
+            if (resize) && (!((*this).String).is_null()) {
+                (*this).Width = ((unsafe { String_Pixel_Width_16((*this).String) }) + (8));
+                (*this).Height = (((unsafe { CNC_Special_Font_Height_17() })
+                    + (unsafe { CNC_Special_Font_YSpacing_18() }))
+                    + (2));
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
+pub struct EditClass {
+    TextFlags: u16,
+    EditFlags: EditStyle,
+    String: *mut libc::c_char,
+    MaxLength: i32,
+    Length: i32,
+    Color: *mut RemapControlType,
+}
+impl EditClass {
+    pub unsafe fn construct(
+        this: *mut Self,
+        mut id: i32,
+        mut text: *mut libc::c_char,
+        mut max_len: i32,
+        mut flags: u16,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut style: EditStyle,
+    ) {
+        (&raw mut (*this).TextFlags).write(0_u16);
+        (&raw mut (*this).EditFlags).write(0_u32);
+        (&raw mut (*this).String).write(std::ptr::null_mut());
+        (&raw mut (*this).MaxLength).write(0_i32);
+        (&raw mut (*this).Length).write(0_i32);
+        (&raw mut (*this).Color).write(std::ptr::null_mut());
+        (*this).String = text;
+        (*this).TextFlags = (((flags as i32) & (!((anon_0_TPF_CENTER) as i32))) as u16);
+        (*this).EditFlags = style;
+        (unsafe { (*this).Set_Text(text, max_len) });
+        (*this).Color = (unsafe { GadgetClass::Get_Color_Scheme() });
+        if ((w) == (-1_i32)) || ((h) == (-1_i32)) {
+            if ((h) == (-1_i32)) {
+                (*this).Height = ((unsafe { CNC_Special_Font_Height_17() }) + (1));
+            }
+            if ((w) == (-1_i32)) {
+                if ((libc::strlen(((*this).String).cast_const())) > (0_usize)) {
+                    (*this).Width =
+                        ((unsafe { String_Pixel_Width_16(((*this).String).cast_const()) }) + (6));
+                } else {
+                    (*this).Width = ((((unsafe { Char_Pixel_Width_20(('X' as libc::c_char)) })
+                        + (unsafe { CNC_Special_Font_XSpacing_21() }))
+                        * (((*this).MaxLength) + (1)))
+                        + (2));
+                }
+            }
+        }
+        (*this).CNC_Kind = 6_u32;
+        (unsafe {
+            let _b: i32 = ((*this).ID as i32);
+            let _c: i32 = (*this).X;
+            let _d: i32 = (*this).Y;
+            let _e: i32 = (*this).Width;
+            let _f: i32 = (*this).Height;
+            let _g: i32 = ((*this).TextFlags as i32);
+            let _h: i32 = (*this).MaxLength;
+            CNC_Special_Push_14(
+                (CNC_Special_EventKind_CNC_EV_GADGET as i32),
+                6,
+                _b,
+                _c,
+                _d,
+                _e,
+                _f,
+                _g,
+                _h,
+                std::ptr::null(),
+                0,
+            )
+        });
+    }
+    pub unsafe fn Get_Text(this: *mut Self) -> *mut libc::c_char {
+        return (*this).String;
+    }
+    pub unsafe fn Set_Color(this: *mut Self, mut color: *mut RemapControlType) {
+        (*this).Color = color;
+    }
+}
+impl EditClass {}
+impl EditClass {
+    unsafe fn Set_Text(&mut self, text: *mut libc::c_char, max_len: i32) {
+        self.String = text;
+        self.MaxLength = ((max_len) - (1));
+        self.Length = ((libc::strlen((self.String).cast_const())) as i32);
+        (unsafe { GadgetClass::Flag_To_Redraw((self as *mut EditClass)) });
+    }
+}
+impl EditClass {
+    unsafe fn Draw_Background(&mut self) {
+        (unsafe {
+            let _x: i32 = self.X;
+            let _y: i32 = self.Y;
+            let _w: i32 = self.Width;
+            let _h: i32 = self.Height;
+            Draw_Box_24(_x, _y, _w, _h, BoxStyleEnum_BOXSTYLE_BOX, true)
+        });
+    }
+}
+impl EditClass {
+    unsafe fn Draw_Text(&mut self, text: *const libc::c_char) {
+        let flags: u16 = 0_u16;
+        if (unsafe { self.Has_Focus() }) {
+            flags = (anon_0_TPF_BRIGHT_COLOR as u16);
+        } else {
+            flags = 0_u16;
+        }
+        (unsafe {
+            let _x: u32 = (((self.X) + (1)) as u32);
+            let _y: u32 = (((self.Y) + (1)) as u32);
+            let _fore: *mut RemapControlType = self.Color;
+            let _flag: u16 = (((self.TextFlags as i32) | (flags as i32)) as u16);
+            let _width: i32 = ((self.Width) - (2));
+            Conquer_Clip_Text_Print_25(text, _x, _y, _fore, 0_u32, _flag, _width, std::ptr::null())
+        });
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
+pub struct GaugeClass {
+    pub IsColorized: u32,
+    pub HasThumb: u32,
+    pub IsHorizontal: u32,
+    pub MaxValue: i32,
+    pub CurValue: i32,
+}
+impl GaugeClass {
+    pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+    ) {
+        (&raw mut (*this).IsColorized).write(0_u32);
+        (&raw mut (*this).HasThumb).write(0_u32);
+        (&raw mut (*this).IsHorizontal).write(0_u32);
+        (&raw mut (*this).MaxValue).write(0_i32);
+        (&raw mut (*this).CurValue).write(0_i32);
+        (*this).MaxValue = 0;
+        (*this).CurValue = 0;
+        (unsafe { (*this).Set_Maximum(255) });
+        (unsafe { (*this).Set_Value(0) });
+        (*this).HasThumb = (true as u32);
+        (*this).IsHorizontal = (((w) > (h)) as u32);
+        (*this).IsColorized = (true as u32);
+        (*this).CNC_Kind = 7_u32;
+    }
+}
+impl GaugeClass {}
+impl GaugeClass {
+    unsafe fn Set_Maximum(&mut self, value: i32) -> i32 {
+        if ((value) != (self.MaxValue)) {
+            self.MaxValue = value;
+            (unsafe { GadgetClass::Flag_To_Redraw((self as *mut GaugeClass)) });
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+}
+impl GaugeClass {
+    unsafe fn Set_Value(&mut self, value: i32) -> i32 {
+        if ((value) < (0)) {
+            value = 0;
+        }
+        if ((value) > (self.MaxValue)) {
+            value = self.MaxValue;
+        }
+        if ((value) != (self.CurValue)) {
+            self.CurValue = value;
+            (unsafe { GadgetClass::Flag_To_Redraw((self as *mut GaugeClass)) });
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
+pub struct SliderClass {}
+impl SliderClass {
+    pub unsafe fn construct(
+        this: *mut Self,
+        mut id: u32,
+        mut x: i32,
+        mut y: i32,
+        mut w: i32,
+        mut h: i32,
+        mut belong_to_list: i32,
+    ) {
+        (*this).IsColorized = 0_u32;
+        (unsafe {
+            let _a: i32 = ((*this).ID as i32);
+            let _b: i32 = (*this).X;
+            let _c: i32 = (*this).Y;
+            let _d: i32 = (*this).Width;
+            let _e: i32 = (*this).Height;
+            CNC_Special_Push_14(
+                (CNC_Special_EventKind_CNC_EV_SLIDER as i32),
+                _a,
+                _b,
+                _c,
+                _d,
+                _e,
+                0,
+                0,
+                0,
+                std::ptr::null(),
+                0,
+            )
+        });
+    }
+}
+impl SliderClass {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -54,680 +945,6 @@ impl Default for SpecialClass {
         }
     }
 }
-pub type TextPrintType = u16;
-pub const TextPrintType_TPF_6PT_GRAD: TextPrintType = 6;
-pub const TextPrintType_TPF_NOSHADOW: TextPrintType = 16;
-pub const TextPrintType_TPF_DROPSHADOW: TextPrintType = 32;
-pub const TextPrintType_TPF_CENTER: TextPrintType = 256;
-pub const TextPrintType_TPF_RIGHT: TextPrintType = 512;
-pub const TextPrintType_TPF_BRIGHT_COLOR: TextPrintType = 8192;
-pub const TextPrintType_TPF_USE_GRAD_PAL: TextPrintType = 16384;
-pub unsafe fn operator_bitor_0(mut a: TextPrintType, mut b: TextPrintType) -> TextPrintType {
-    return (((a as i32) | (b as i32)) as TextPrintType);
-}
-pub type ColorType = u32;
-pub const ColorType_TBLACK: ColorType = 0;
-pub const ColorType_BLACK: ColorType = 12;
-pub const ColorType_DKGREY: ColorType = 13;
-pub type PlayerColorType = libc::c_char;
-pub const PlayerColorType_PCOLOR_NONE: PlayerColorType = -1;
-pub const PlayerColorType_PCOLOR_GOLD: PlayerColorType = 0;
-pub const PlayerColorType_PCOLOR_LTBLUE: PlayerColorType = 1;
-pub const PlayerColorType_PCOLOR_RED: PlayerColorType = 2;
-pub const PlayerColorType_PCOLOR_GREEN: PlayerColorType = 3;
-pub const PlayerColorType_PCOLOR_ORANGE: PlayerColorType = 4;
-pub const PlayerColorType_PCOLOR_BLUE: PlayerColorType = 5;
-pub const PlayerColorType_PCOLOR_GREY: PlayerColorType = 6;
-pub const PlayerColorType_PCOLOR_BROWN: PlayerColorType = 7;
-pub const PlayerColorType_PCOLOR_TYPE: PlayerColorType = 8;
-pub const PlayerColorType_PCOLOR_REALLY_BLUE: PlayerColorType = 9;
-pub const PlayerColorType_PCOLOR_DIALOG_BLUE: PlayerColorType = 10;
-pub const PlayerColorType_PCOLOR_COUNT: PlayerColorType = 11;
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
-pub struct RemapControlType {
-    pub BrightColor: u8,
-    pub Color: u8,
-    pub RemapTable: [u8; 256],
-    pub FontRemap: [u8; 16],
-    pub Shadow: u8,
-    pub Background: u8,
-    pub Corners: u8,
-    pub Highlight: u8,
-    pub Box: u8,
-    pub Bright: u8,
-    pub Underline: u8,
-    pub Bar: u8,
-}
-impl Default for RemapControlType {
-    fn default() -> Self {
-        unsafe {
-            RemapControlType {
-                BrightColor: 0_u8,
-                Color: 0_u8,
-                RemapTable: [0_u8; 256],
-                FontRemap: [0_u8; 16],
-                Shadow: 0_u8,
-                Background: 0_u8,
-                Corners: 0_u8,
-                Highlight: 0_u8,
-                Box: 0_u8,
-                Bright: 0_u8,
-                Underline: 0_u8,
-                Bar: 0_u8,
-            }
-        }
-    }
-}
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
-pub struct GraphicViewPortClass {
-    pub Width: i32,
-    pub Height: i32,
-}
-impl GraphicViewPortClass {
-    pub unsafe fn Get_Width(this: *mut Self) -> i32 {
-        return (*this).Width;
-    }
-    pub unsafe fn Get_Height(this: *mut Self) -> i32 {
-        return (*this).Height;
-    }
-}
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
-pub struct SurfaceMonitorClass {
-    pub SurfacesRestored: i32,
-}
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
-pub struct RuleClass {
-    pub IsFineDifficulty: u32,
-}
-pub type GadgetClass_FlagEnum = u32;
-pub const GadgetClass_FlagEnum_LEFTPRESS: GadgetClass_FlagEnum = 1;
-pub const GadgetClass_FlagEnum_LEFTHELD: GadgetClass_FlagEnum = 2;
-pub const GadgetClass_FlagEnum_LEFTRELEASE: GadgetClass_FlagEnum = 4;
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
-pub struct GadgetClass {
-    pub X: i32,
-    pub Y: i32,
-    pub Width: i32,
-    pub Height: i32,
-    pub Flags: u32,
-    pub IsToRepaint: u32,
-    pub IsSticky: u32,
-    pub IsDisabled: u32,
-    pub Next: *mut GadgetClass,
-    pub Prev: *mut GadgetClass,
-    pub CNC_Kind: u32,
-    pub CNC_ID: u32,
-}
-impl GadgetClass {
-    pub unsafe fn construct(
-        this: *mut Self,
-        mut x: i32,
-        mut y: i32,
-        mut w: i32,
-        mut h: i32,
-        mut flags: u32,
-        mut sticky: i32,
-    ) {
-        (&raw mut (*this).X).write(0_i32);
-        (&raw mut (*this).Y).write(0_i32);
-        (&raw mut (*this).Width).write(0_i32);
-        (&raw mut (*this).Height).write(0_i32);
-        (&raw mut (*this).Flags).write(0_u32);
-        (&raw mut (*this).IsToRepaint).write(0_u32);
-        (&raw mut (*this).IsSticky).write(0_u32);
-        (&raw mut (*this).IsDisabled).write(0_u32);
-        (&raw mut (*this).Next).write(std::ptr::null_mut());
-        (&raw mut (*this).Prev).write(std::ptr::null_mut());
-        (&raw mut (*this).CNC_Kind).write(0_u32);
-        (&raw mut (*this).CNC_ID).write(0_u32);
-        (*this).X = x;
-        (*this).Y = y;
-        (*this).Width = w;
-        (*this).Height = h;
-        (*this).IsToRepaint = (false as u32);
-        (*this).IsSticky = (sticky as u32);
-        (*this).IsDisabled = (false as u32);
-        (*this).Flags = flags;
-        if ((*this).IsSticky != 0) {
-            (*this).Flags |= (((GadgetClass_FlagEnum_LEFTPRESS as i32)
-                | (GadgetClass_FlagEnum_LEFTRELEASE as i32)) as u32);
-        }
-        (*this).Next = std::ptr::null_mut();
-        (*this).Prev = std::ptr::null_mut();
-        (*this).CNC_Kind = 0_u32;
-        (*this).CNC_ID = 0_u32;
-    }
-    pub unsafe fn Get_Next(this: *const Self) -> *mut GadgetClass {
-        return (*this).Next;
-    }
-    pub unsafe fn Flag_To_Redraw(this: *mut Self) {
-        (*this).IsToRepaint = (true as u32);
-    }
-    pub unsafe fn Has_Focus(this: *const Self) -> bool {
-        return (((*std::cell::LazyCell::force_mut(&mut *&raw mut Focused_10)).cast_const())
-            == (this));
-    }
-    pub unsafe fn Get_Color_Scheme() -> *mut RemapControlType {
-        return (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorScheme_11));
-    }
-}
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
-pub struct ControlClass {
-    pub ID: u32,
-    Peer: *mut GadgetClass,
-}
-impl ControlClass {
-    pub unsafe fn construct(
-        this: *mut Self,
-        mut id: u32,
-        mut x: i32,
-        mut y: i32,
-        mut w: i32,
-        mut h: i32,
-        mut flags: u32,
-        mut sticky: i32,
-    ) {
-        (&raw mut (*this).ID).write(id);
-        (&raw mut (*this).Peer).write(std::ptr::null_mut());
-        (*this).CNC_Kind = 1_u32;
-        (*this).CNC_ID = id;
-    }
-}
-#[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
-pub struct TextButtonClass {
-    IsBlackBorder: u32,
-    String: *const libc::c_char,
-    PrintFlags: TextPrintType,
-}
-impl TextButtonClass {
-    pub unsafe fn construct_1(
-        this: *mut Self,
-        mut id: u32,
-        mut text: i32,
-        mut style: TextPrintType,
-        mut x: i32,
-        mut y: i32,
-        mut w: i32,
-        mut h: i32,
-        mut blackborder: i32,
-    ) {
-        (&raw mut (*this).IsBlackBorder).write((blackborder as u32));
-        (&raw mut (*this).String).write(std::ptr::null());
-        (&raw mut (*this).PrintFlags).write(0_u16);
-        (*this).PrintFlags = style;
-        (unsafe { TextButtonClass::Set_Text_3(this, text, false) });
-        if ((w) == (-1_i32)) || ((h) == (-1_i32)) {
-            if ((w) == (-1_i32)) {
-                (*this).Width = ((unsafe { String_Pixel_Width_12((*this).String) }) + (8));
-            }
-            if ((h) == (-1_i32)) {
-                (*this).Height = (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontHeight_7))
-                    + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontYSpacing_8)))
-                    + (2));
-            }
-        }
-        (*this).CNC_Kind = 3_u32;
-        (unsafe {
-            let _id: i32 = ((*this).CNC_ID as i32);
-            let _x: i32 = (*this).X;
-            let _y: i32 = (*this).Y;
-            let _w: i32 = (*this).Width;
-            let _h: i32 = (*this).Height;
-            CNC_Record_TextButton_13(_id, text, _x, _y, _w, _h)
-        });
-    }
-}
-impl DefaultConstructibleUnsafe for TextButtonClass {
-    unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).IsBlackBorder).write(0_u32);
-        (&raw mut (*this).String).write(std::ptr::null());
-        (&raw mut (*this).PrintFlags).write(((0) as TextPrintType));
-        (*this).CNC_Kind = 3_u32;
-    }
-}
-impl Default for TextButtonClass {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: TextButtonClass = <TextButtonClass>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
-pub type EditClass_EditStyle = u32;
-pub const EditClass_EditStyle_ALPHA: EditClass_EditStyle = 1;
-pub const EditClass_EditStyle_NUMERIC: EditClass_EditStyle = 2;
-pub const EditClass_EditStyle_MISC: EditClass_EditStyle = 4;
-pub const EditClass_EditStyle_UPPERCASE: EditClass_EditStyle = 8;
-pub const EditClass_EditStyle_ALPHANUMERIC: EditClass_EditStyle = 7;
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
-pub struct EditClass {
-    TextFlags: TextPrintType,
-    EditFlags: EditClass_EditStyle,
-    String: *mut libc::c_char,
-    MaxLength: i32,
-    Length: i32,
-    Color: *mut RemapControlType,
-}
-impl EditClass {
-    pub unsafe fn construct(
-        this: *mut Self,
-        mut id: i32,
-        mut text: *mut libc::c_char,
-        mut max_len: i32,
-        mut flags: TextPrintType,
-        mut x: i32,
-        mut y: i32,
-        mut w: i32,
-        mut h: i32,
-        mut style: EditClass_EditStyle,
-    ) {
-        (&raw mut (*this).TextFlags).write(0_u16);
-        (&raw mut (*this).EditFlags).write(0_u32);
-        (&raw mut (*this).String).write(text);
-        (&raw mut (*this).MaxLength).write(0_i32);
-        (&raw mut (*this).Length).write(0_i32);
-        (&raw mut (*this).Color).write(std::ptr::null_mut());
-        (*this).TextFlags =
-            (((flags as i32) & (!((TextPrintType_TPF_CENTER) as i32))) as TextPrintType);
-        (*this).EditFlags = style;
-        (unsafe { EditClass::Set_Text(this, text, max_len) });
-        (*this).Color = (unsafe { GadgetClass::Get_Color_Scheme() });
-        if ((w) == (-1_i32)) || ((h) == (-1_i32)) {
-            if ((h) == (-1_i32)) {
-                (*this).Height =
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut FontHeight_7)) + (1));
-            }
-            if ((w) == (-1_i32)) {
-                if ((libc::strlen(((*this).String).cast_const())) > (0_usize)) {
-                    (*this).Width =
-                        ((unsafe { String_Pixel_Width_12(((*this).String).cast_const()) }) + (6));
-                } else {
-                    (*this).Width = ((((unsafe { Char_Pixel_Width_14(('X' as libc::c_char)) })
-                        + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_9)))
-                        * (((*this).MaxLength) + (1)))
-                        + (2));
-                }
-            }
-        }
-        (*this).CNC_Kind = 4_u32;
-    }
-}
-#[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
-pub struct SliderClass {
-    pub MaxValue: i32,
-    pub CurValue: i32,
-    pub Thumb: i32,
-    pub ThumbSize: i32,
-    pub ThumbStart: i32,
-    pub HasThumb: u32,
-    pub IsHorizontal: u32,
-    pub IsColorized: u32,
-    pub ClickDiff: i32,
-}
-impl SliderClass {
-    pub unsafe fn construct(
-        this: *mut Self,
-        mut id: u32,
-        mut x: i32,
-        mut y: i32,
-        mut w: i32,
-        mut h: i32,
-        mut belong_to_list: i32,
-    ) {
-        (&raw mut (*this).MaxValue).write(0_i32);
-        (&raw mut (*this).CurValue).write(0_i32);
-        (&raw mut (*this).Thumb).write(0_i32);
-        (&raw mut (*this).ThumbSize).write(0_i32);
-        (&raw mut (*this).ThumbStart).write(0_i32);
-        (&raw mut (*this).HasThumb).write(0_u32);
-        (&raw mut (*this).IsHorizontal).write(0_u32);
-        (&raw mut (*this).IsColorized).write(0_u32);
-        (&raw mut (*this).ClickDiff).write(0_i32);
-        (*this).CNC_Kind = 5_u32;
-        (*this).CNC_ID = id;
-        (*this).MaxValue = 0;
-        (*this).CurValue = 0;
-        (unsafe { SliderClass::Set_Maximum(this, 255) });
-        (unsafe { SliderClass::Set_Value(this, 0) });
-        (*this).HasThumb = (true as u32);
-        (*this).IsHorizontal = (((w) > (h)) as u32);
-        (*this).IsColorized = (true as u32);
-        (*this).ClickDiff = 0;
-        (*this).Thumb = 0;
-        (*this).ThumbSize = 0;
-        (*this).ThumbStart = 0;
-        (unsafe { SliderClass::Set_Thumb_Size(this, 1) });
-        (unsafe { SliderClass::Recalc_Thumb(this) });
-        (*this).IsColorized = 0_u32;
-        (unsafe {
-            let _id: i32 = ((*this).CNC_ID as i32);
-            let _x: i32 = (*this).X;
-            let _y: i32 = (*this).Y;
-            let _w: i32 = (*this).Width;
-            let _h: i32 = (*this).Height;
-            CNC_Record_Slider_15(_id, _x, _y, _w, _h)
-        });
-    }
-    pub unsafe fn Get_Value(this: *const Self) -> i32 {
-        return ((*this).CurValue);
-    }
-}
-impl GadgetClass {}
-impl GadgetClass {
-    pub unsafe fn Add(this: *mut Self, list: *mut GadgetClass) -> *mut GadgetClass {
-        (unsafe {
-            let _this_id: i32 = ((*this).CNC_ID as i32);
-            let _list_id: i32 = ((*list).CNC_ID as i32);
-            CNC_Record_Add_16(_this_id, _list_id)
-        });
-        let mut ptr: *mut GadgetClass = (*list).Next;
-        (*list).Next = this;
-        (*this).Prev = (list);
-        (*this).Next = ptr;
-        if !(ptr).is_null() {
-            (*ptr).Prev = this;
-        }
-        let mut link: *mut GadgetClass = this;
-        'loop_: while !((*link).Prev).is_null() {
-            link = (*link).Prev;
-        }
-        return &mut (*link);
-    }
-}
-impl GadgetClass {
-    pub unsafe fn Draw_All(this: *mut Self, mut forced: bool) {
-        (unsafe { CNC_Record_DrawAll_17((forced as i32)) });
-        let mut gadget: *mut GadgetClass = this;
-        'loop_: while !((gadget).is_null()) {
-            let mut redrew: i32 =
-                (unsafe { GadgetClass::Draw_Me(&raw mut (*gadget), (forced as i32)) });
-            (unsafe {
-                let _kind: i32 = ((*gadget).CNC_Kind as i32);
-                let _id: i32 = ((*gadget).CNC_ID as i32);
-                let _x: i32 = (*gadget).X;
-                let _y: i32 = (*gadget).Y;
-                let _w: i32 = (*gadget).Width;
-                let _h: i32 = (*gadget).Height;
-                let _repaint: i32 = ((*gadget).IsToRepaint as i32);
-                CNC_Record_DrawVisit_18(_kind, _id, _x, _y, _w, _h, redrew, _repaint)
-            });
-            gadget = (unsafe { GadgetClass::Get_Next(&raw const (*(gadget).cast_const())) });
-        }
-    }
-}
-impl GadgetClass {
-    pub unsafe fn Draw_Me(this: *mut Self, mut forced: i32) -> i32 {
-        if (forced != 0) || ((*this).IsToRepaint != 0) {
-            (*this).IsToRepaint = (false as u32);
-            return ((true) as i32);
-        }
-        return ((false) as i32);
-    }
-}
-impl GadgetClass {
-    pub unsafe fn Input(this: *mut Self) -> i32 {
-        let mut key: i32 = (unsafe { CNC_Next_Input_19() });
-        (unsafe { CNC_Record_Input_20((key as i32)) });
-        return (key);
-    }
-}
-impl GadgetClass {
-    pub unsafe fn Set_Focus(this: *mut Self) {
-        if !(*std::cell::LazyCell::force_mut(&mut *&raw mut Focused_10)).is_null() {
-            (unsafe {
-                GadgetClass::Flag_To_Redraw(
-                    &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut Focused_10))),
-                )
-            });
-            (unsafe {
-                GadgetClass::Clear_Focus(
-                    &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut Focused_10))),
-                )
-            });
-        }
-        (*this).Flags |= 256_u32;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut Focused_10)) = this;
-        (unsafe { CNC_Record_Focus_21(((*this).CNC_ID as i32)) });
-    }
-}
-impl GadgetClass {
-    pub unsafe fn Clear_Focus(this: *mut Self) {
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Focused_10)) == (this)) {
-            (*this).Flags &= (!256 as u32);
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut Focused_10)) = std::ptr::null_mut();
-        }
-    }
-}
-impl ControlClass {}
-impl TextButtonClass {}
-impl TextButtonClass {
-    pub unsafe fn Set_Text_4(this: *mut Self, mut text: *const libc::c_char, mut resize: bool) {
-        (*this).String = text;
-        (unsafe { GadgetClass::Flag_To_Redraw(this) });
-        if (resize) && (!((*this).String).is_null()) {
-            (*this).Width = ((unsafe { String_Pixel_Width_12((*this).String) }) + (8));
-            (*this).Height = (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontHeight_7))
-                + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontYSpacing_8)))
-                + (2));
-        }
-    }
-}
-impl TextButtonClass {
-    pub unsafe fn Set_Text_3(this: *mut Self, mut text: i32, mut resize: bool) {
-        if ((text) != (0)) {
-            (unsafe {
-                TextButtonClass::Set_Text_4(this, (unsafe { Text_String_22(text) }), resize)
-            });
-        }
-    }
-}
-impl EditClass {}
-impl EditClass {
-    pub unsafe fn Set_Text(this: *mut Self, mut text: *mut libc::c_char, mut max_len: i32) {
-        (*this).String = text;
-        (*this).MaxLength = ((max_len) - (1));
-        (*this).Length = ((libc::strlen(((*this).String).cast_const())) as i32);
-        (unsafe { GadgetClass::Flag_To_Redraw(this) });
-    }
-}
-impl SliderClass {}
-impl SliderClass {
-    pub unsafe fn Set_Maximum(this: *mut Self, mut value: i32) -> i32 {
-        if ((value) != ((*this).MaxValue)) {
-            (*this).MaxValue = value;
-            (unsafe { GadgetClass::Flag_To_Redraw(this) });
-            (unsafe { SliderClass::Recalc_Thumb(this) });
-            (unsafe {
-                let _cur: i32 = (*this).CurValue;
-                let _max: i32 = (*this).MaxValue;
-                let _thumb: i32 = (*this).Thumb;
-                let _thumb_size: i32 = (*this).ThumbSize;
-                let _thumb_start: i32 = (*this).ThumbStart;
-                CNC_Record_SliderOp_23(1, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
-            });
-            return ((true) as i32);
-        }
-        (unsafe {
-            let _cur: i32 = (*this).CurValue;
-            let _max: i32 = (*this).MaxValue;
-            let _thumb: i32 = (*this).Thumb;
-            let _thumb_size: i32 = (*this).ThumbSize;
-            let _thumb_start: i32 = (*this).ThumbStart;
-            CNC_Record_SliderOp_23(1, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
-        });
-        return ((false) as i32);
-    }
-}
-impl SliderClass {
-    pub unsafe fn Set_Thumb_Size(this: *mut Self, mut value: i32) {
-        (*this).Thumb = (if ((value) < ((*this).MaxValue)) {
-            (value)
-        } else {
-            ((*this).MaxValue)
-        });
-        (*this).Thumb = (if (((*this).Thumb) > (1)) {
-            ((*this).Thumb)
-        } else {
-            (1)
-        });
-        (unsafe { GadgetClass::Flag_To_Redraw(this) });
-        (unsafe { SliderClass::Recalc_Thumb(this) });
-        (unsafe {
-            let _cur: i32 = (*this).CurValue;
-            let _max: i32 = (*this).MaxValue;
-            let _thumb: i32 = (*this).Thumb;
-            let _thumb_size: i32 = (*this).ThumbSize;
-            let _thumb_start: i32 = (*this).ThumbStart;
-            CNC_Record_SliderOp_23(2, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
-        });
-    }
-}
-impl SliderClass {
-    pub unsafe fn Set_Value(this: *mut Self, mut value: i32) -> i32 {
-        value = (if ((value) < (((*this).MaxValue) - ((*this).Thumb))) {
-            (value)
-        } else {
-            (((*this).MaxValue) - ((*this).Thumb))
-        });
-        if ((value) != ((*this).CurValue)) {
-            (*this).CurValue = value;
-            (unsafe { GadgetClass::Flag_To_Redraw(this) });
-            (unsafe { SliderClass::Recalc_Thumb(this) });
-            (unsafe {
-                let _cur: i32 = (*this).CurValue;
-                let _max: i32 = (*this).MaxValue;
-                let _thumb: i32 = (*this).Thumb;
-                let _thumb_size: i32 = (*this).ThumbSize;
-                let _thumb_start: i32 = (*this).ThumbStart;
-                CNC_Record_SliderOp_23(3, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
-            });
-            return ((true) as i32);
-        }
-        (unsafe {
-            let _cur: i32 = (*this).CurValue;
-            let _max: i32 = (*this).MaxValue;
-            let _thumb: i32 = (*this).Thumb;
-            let _thumb_size: i32 = (*this).ThumbSize;
-            let _thumb_start: i32 = (*this).ThumbStart;
-            CNC_Record_SliderOp_23(3, value, _cur, _max, _thumb, _thumb_size, _thumb_start)
-        });
-        return ((false) as i32);
-    }
-}
-impl SliderClass {
-    pub unsafe fn Recalc_Thumb(this: *mut Self) {
-        let mut length: i32 = if ((*this).IsHorizontal != 0) {
-            (*this).Width
-        } else {
-            (*this).Height
-        };
-        let mut size: i32 = ((((length as u32).wrapping_mul(
-            (((((*this).Thumb) << (8))
-                / (if ((*this).MaxValue != 0) {
-                    (*this).MaxValue
-                } else {
-                    1
-                })) as u32),
-        )) >> (8)) as i32);
-        (*this).ThumbSize = (if ((size) > (4)) { (size) } else { (4) });
-        let mut start: i32 = ((((length as u32).wrapping_mul(
-            (((((*this).CurValue) << (8))
-                / (if ((*this).MaxValue != 0) {
-                    (*this).MaxValue
-                } else {
-                    1
-                })) as u32),
-        )) >> (8)) as i32);
-        (*this).ThumbStart = (if ((start) < ((length) - ((*this).ThumbSize))) {
-            (start)
-        } else {
-            ((length) - ((*this).ThumbSize))
-        });
-    }
-}
 impl SpecialClass {
     pub unsafe fn Init(this: *mut Self) {
         (*this).IsShadowGrow = (false as u32);
@@ -744,7 +961,7 @@ impl SpecialClass {
         (*this).ModernBalance = (false as u32);
     }
 }
-pub unsafe fn Special_Dialog_24(mut simple: bool) {
+pub unsafe fn Special_Dialog_26(mut simple: bool) {
     simple;
 }
 #[repr(C)]
@@ -765,7 +982,7 @@ impl PWEditClass {
         mut id: i32,
         mut text: *mut libc::c_char,
         mut max_len: i32,
-        mut flags: TextPrintType,
+        mut flags: u16,
         mut x: i32,
         mut y: i32,
         mut w: i32,
@@ -773,131 +990,7 @@ impl PWEditClass {
     ) {
     }
 }
-impl PWEditClass {
-    unsafe fn Draw_Text(&mut self, text: *const libc::c_char) {
-        let buffer: [libc::c_char; 80] = [(0 as libc::c_char); 80];
-        {
-            let mut __tmp_2 = { (buffer.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = __tmp_2 as *mut u8;
-            for offset in 0..::std::mem::size_of::<[libc::c_char; 80]>() {
-                *byte_0.offset(offset as isize) = (('\0' as libc::c_char) as i32) as u8;
-            }
-            __tmp_2
-        };
-        {
-            let mut __tmp_3 = { (buffer.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = __tmp_3 as *mut u8;
-            for offset in 0..libc::strlen(text) {
-                *byte_0.offset(offset as isize) = (('*' as libc::c_char) as i32) as u8;
-            }
-            __tmp_3
-        };
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut FontPtr_5))
-            == (*std::cell::LazyCell::force_mut(&mut *&raw mut GradFont6Ptr_6)))
-        {
-            let flags: TextPrintType = 0_u16;
-            if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) }) {
-                flags = TextPrintType_TPF_BRIGHT_COLOR;
-            } else {
-                flags = ((0) as TextPrintType);
-            }
-            (unsafe {
-                let _x: i32 = ((self.X) + (1));
-                let _y: i32 = ((self.Y) + (1));
-                let _fore: *mut RemapControlType = self.Color;
-                let _flag: TextPrintType = (unsafe {
-                    let _a: TextPrintType = self.TextFlags;
-                    operator_bitor_0(_a, flags)
-                });
-                let _width: i32 = ((self.Width) - (2));
-                Conquer_Clip_Text_Print_25(
-                    (buffer.as_mut_ptr()).cast_const(),
-                    _x,
-                    _y,
-                    _fore,
-                    (ColorType_TBLACK as u32),
-                    _flag,
-                    _width,
-                    std::ptr::null(),
-                )
-            });
-            if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) })
-                && (((libc::strlen((buffer.as_mut_ptr()).cast_const())) as i32) < (self.MaxLength))
-            {
-                (unsafe {
-                    let _x: i32 = (((self.X) + (1))
-                        + (unsafe { String_Pixel_Width_12((buffer.as_mut_ptr()).cast_const()) }));
-                    let _y: i32 = ((self.Y) + (1));
-                    let _fore: *mut RemapControlType = self.Color;
-                    let _flag: TextPrintType = (unsafe {
-                        let _a: TextPrintType = self.TextFlags;
-                        operator_bitor_0(_a, flags)
-                    });
-                    Conquer_Clip_Text_Print_25(
-                        c"_".as_ptr(),
-                        _x,
-                        _y,
-                        _fore,
-                        (ColorType_TBLACK as u32),
-                        _flag,
-                        -1_i32,
-                        std::ptr::null(),
-                    )
-                });
-            }
-        } else {
-            (unsafe {
-                let _x: i32 = ((self.X) + (1));
-                let _y: i32 = ((self.Y) + (1));
-                let _fore: *mut RemapControlType =
-                    if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) }) {
-                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_4))
-                            [(PlayerColorType_PCOLOR_DIALOG_BLUE) as usize]
-                            as *mut RemapControlType)
-                    } else {
-                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_4))
-                            [(PlayerColorType_PCOLOR_GREY) as usize]
-                            as *mut RemapControlType)
-                    };
-                let _flag: TextPrintType = self.TextFlags;
-                let _width: i32 = ((self.Width) - (2));
-                Conquer_Clip_Text_Print_25(
-                    (buffer.as_mut_ptr()).cast_const(),
-                    _x,
-                    _y,
-                    _fore,
-                    (ColorType_TBLACK as u32),
-                    _flag,
-                    _width,
-                    std::ptr::null(),
-                )
-            });
-            if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) })
-                && (((libc::strlen((buffer.as_mut_ptr()).cast_const())) as i32) < (self.MaxLength))
-            {
-                (unsafe {
-                    let _x: i32 = (((self.X) + (1))
-                        + (unsafe { String_Pixel_Width_12((buffer.as_mut_ptr()).cast_const()) }));
-                    let _y: i32 = ((self.Y) + (1));
-                    let _flag: TextPrintType = self.TextFlags;
-                    Conquer_Clip_Text_Print_25(
-                        c"_".as_ptr(),
-                        _x,
-                        _y,
-                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_4))
-                            [(PlayerColorType_PCOLOR_DIALOG_BLUE) as usize]
-                            as *mut RemapControlType),
-                        (ColorType_TBLACK as u32),
-                        _flag,
-                        -1_i32,
-                        std::ptr::null(),
-                    )
-                });
-            }
-        }
-    }
-}
-pub unsafe fn Fetch_Password_26(
+pub unsafe fn Fetch_Password_27(
     mut caption: i32,
     mut message: i32,
     mut btext: i32,
@@ -909,48 +1002,48 @@ pub unsafe fn Fetch_Password_26(
     let mut curbutton: i32 = 0_i32;
     object_unsafe!(ok, TextButtonClass);
     if ((btext) == (0)) {
-        btext = 23;
+        btext = 37;
     }
     let mut bwidth: i32 = 0_i32;
     let mut bheight: i32 = 0_i32;
-    bheight = (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontHeight_7))
-        + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontYSpacing_8)))
-        + ((2) * (1)));
-    bwidth = (if (((unsafe { String_Pixel_Width_12((unsafe { Text_String_22(btext) })) })
-        + ((8) * (1)))
-        > ((30) * (1)))
+    bheight = (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontHeight_9))
+        + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontYSpacing_10)))
+        + ((2) * (2)));
+    bwidth = (if (((unsafe { String_Pixel_Width_16((unsafe { Text_String_19(btext) })) })
+        + ((8) * (2)))
+        > ((30) * (2)))
     {
-        ((unsafe { String_Pixel_Width_12((unsafe { Text_String_22(btext) })) }) + ((8) * (1)))
+        ((unsafe { String_Pixel_Width_16((unsafe { Text_String_19(btext) })) }) + ((8) * (2)))
     } else {
-        ((30) * (1))
+        ((30) * (2))
     });
     buffer[((511) - (1)) as usize] = (0 as libc::c_char);
     (unsafe {
-        strncpy_27(
+        strncpy_28(
             buffer.as_mut_ptr(),
-            (unsafe { Text_String_22(message) }),
+            (unsafe { Text_String_19(message) }),
             (((511) - (1)) as usize),
         )
     });
     let mut width: i32 = 0_i32;
     let mut height: i32 = 0_i32;
-    (unsafe { Format_Window_String_28(buffer.as_mut_ptr(), 255, &mut width, &mut height) });
-    width = (if ((width) > ((50) * (1))) {
+    (unsafe { Format_Window_String_29(buffer.as_mut_ptr(), 255, &mut width, &mut height) });
+    width = (if ((width) > ((50) * (2))) {
         (width)
     } else {
-        ((50) * (1))
+        ((50) * (2))
     });
-    width += ((40) * (1));
-    height += (((60) + (25)) * (1));
+    width += ((40) * (2));
+    height += (((60) + (25)) * (2));
     let mut x: i32 = (((unsafe {
         GraphicViewPortClass::Get_Width(
-            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)),
+            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3)),
         )
     }) - (width))
         / (2));
     let mut y: i32 = (((unsafe {
         GraphicViewPortClass::Get_Height(
-            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)),
+            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3)),
         )
     }) - (height))
         / (2));
@@ -959,32 +1052,28 @@ pub unsafe fn Fetch_Password_26(
         TextButtonClass::construct_2(
             1_u32,
             btext,
-            (unsafe {
-                let _a: TextPrintType = (unsafe {
-                    operator_bitor_0(TextPrintType_TPF_CENTER, TextPrintType_TPF_6PT_GRAD)
-                });
-                operator_bitor_0(_a, TextPrintType_TPF_NOSHADOW)
-            }),
+            ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
+                | (anon_0_TPF_NOSHADOW as i32)) as u16),
             ((x) + (((width) - (bwidth)) >> (1))),
-            (((y) + (height)) - ((bheight) + ((5) * (1)))),
+            (((y) + (height)) - ((bheight) + ((5) * (2)))),
             bwidth,
             -1_i32,
             (false as i32)
         )
     );
     {
-        let byte_0 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_29)).as_mut_ptr()
+        let byte_0 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_30)).as_mut_ptr()
             as *mut ::libc::c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<[libc::c_char; 45]>() {
             *byte_0.offset(offset as isize) = (('\0' as libc::c_char) as i32) as u8;
         }
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_29)).as_mut_ptr()
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_30)).as_mut_ptr()
             as *mut ::libc::c_void)
     };
-    let mut editx: i32 = ((x) + ((26) * (1)));
+    let mut editx: i32 = ((x) + ((26) * (2)));
     let mut editwidth: i32 = ((((unsafe {
         GraphicViewPortClass::Get_Width(
-            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)),
+            &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3)),
         )
     }) / (2))
         - (editx))
@@ -993,53 +1082,50 @@ pub unsafe fn Fetch_Password_26(
         button2,
         PWEditClass(
             2,
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_29))[(0) as usize]
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_30))[(0) as usize]
                 as *mut libc::c_char),
             (::std::mem::size_of::<[libc::c_char; 45]>() as i32),
-            (unsafe { operator_bitor_0(TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_NOSHADOW,) }),
+            (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_NOSHADOW as i32)) as u16),
             editx,
-            (((y) + (height)) - ((35) * (1))),
+            (((y) + (height)) - ((35) * (2))),
             editwidth,
-            ((10) * (1))
+            ((10) * (2))
         )
     );
     let mut buttonlist: *mut TextButtonClass = std::ptr::null_mut();
     curbutton = 0;
     buttonlist = (&mut button1 as *mut TextButtonClass);
     (unsafe { GadgetClass::Add(&raw mut button2, &mut (*buttonlist)) });
-    (unsafe { Hide_Mouse_30() });
+    (unsafe { Hide_Mouse_31() });
     (unsafe {
-        Set_Logic_Page_31(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)))
+        Set_Logic_Page_32(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3)))
     });
-    (unsafe { Dialog_Box_32(x, y, width, height) });
-    (unsafe { Draw_Caption_33(caption, x, y, width) });
+    (unsafe { Dialog_Box_33(x, y, width, height) });
+    (unsafe { Draw_Caption_34(caption, x, y, width) });
     (unsafe {
-        Fancy_Text_Print_34(
+        Fancy_Text_Print_35(
             (buffer.as_mut_ptr()).cast_const(),
-            (((x) + ((20) * (1))) as u32),
-            (((y) + ((25) * (1))) as u32),
+            (((x) + ((20) * (2))) as u32),
+            (((y) + ((25) * (2))) as u32),
             (unsafe { GadgetClass::Get_Color_Scheme() }),
-            (ColorType_TBLACK as u32),
-            (unsafe {
-                let _a: TextPrintType = (unsafe {
-                    operator_bitor_0(TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_USE_GRAD_PAL)
-                });
-                operator_bitor_0(_a, TextPrintType_TPF_NOSHADOW)
-            }),
+            0_u32,
+            ((((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_USE_GRAD_PAL as i32))
+                | (anon_0_TPF_NOSHADOW as i32)) as u16),
+            Box::new([]),
         )
     });
     if !(buttonlist).is_null() {
         (unsafe { GadgetClass::Draw_All(&raw mut (*buttonlist), true) });
     }
-    (unsafe { Show_Mouse_35() });
+    (unsafe { Show_Mouse_36() });
     process = true;
     pressed = false;
     let mut first: bool = true;
     'loop_: while process {
-        (unsafe { Call_Back_36() });
-        input = (unsafe { GadgetClass::Input(&raw mut (*buttonlist)) });
+        (unsafe { Call_Back_37() });
+        input = (unsafe { (*buttonlist).Input() });
         if first {
-            (unsafe { GadgetClass::Set_Focus(&raw mut button2) });
+            (unsafe { button2.Set_Focus() });
             (unsafe { GadgetClass::Flag_To_Redraw(&raw mut button2) });
             first = false;
         }
@@ -1049,11 +1135,11 @@ pub unsafe fn Fetch_Password_26(
                     process = false;
                     break 'switch;
                 }
-                __v if __v == (4123) || __v == ((2) | (32768)) => {
+                __v if __v == (27) || __v == ((2) | (32768)) => {
                     process = false;
                     break 'switch;
                 }
-                __v if __v == (4109) => {
+                __v if __v == (13) => {
                     process = false;
                     break 'switch;
                 }
@@ -1063,32 +1149,32 @@ pub unsafe fn Fetch_Password_26(
             }
         };
     }
-    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_29)).as_mut_ptr())
+    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut pbuffer_30)).as_mut_ptr())
         .cast_const();
 }
-static mut pbuffer_29: std::cell::LazyCell<[libc::c_char; 45]> =
+static mut pbuffer_30: std::cell::LazyCell<[libc::c_char; 45]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 45] });
-pub unsafe fn Fetch_Difficulty_37() -> i32 {
-    let w: i32 = ((250) * (1));
-    let h: i32 = ((80) * (1));
-    let x: i32 = ((((320) * (1)) / (2)) - ((w) / (2)));
-    let y: i32 = ((((200) * (1)) / (2)) - ((h) / (2)));
-    let bwidth: i32 = ((30) * (1));
+pub unsafe fn Fetch_Difficulty_38() -> i32 {
+    let w: i32 = ((250) * (2));
+    let h: i32 = ((80) * (2));
+    let x: i32 = ((((320) * (2)) / (2)) - ((w) / (2)));
+    let y: i32 = ((((200) * (2)) / (2)) - ((h) / (2)));
+    let bwidth: i32 = ((30) * (2));
     let mut buffer: [libc::c_char; 512] = [(0 as libc::c_char); 512];
     (unsafe {
         let ___dest: *mut libc::c_char = buffer.as_mut_ptr();
         let ___n: usize =
             (::std::mem::size_of::<[libc::c_char; 512]>() as usize).wrapping_sub(1_usize);
-        strncpy_27(___dest, (unsafe { Text_String_22(472) }), ___n)
+        strncpy_28(___dest, (unsafe { Text_String_19(472) }), ___n)
     });
     buffer[((::std::mem::size_of::<[libc::c_char; 512]>() as usize).wrapping_sub(1_usize))] =
         ('\0' as libc::c_char);
     let mut width: i32 = 0_i32;
     let mut height: i32 = 0_i32;
     (unsafe {
-        Format_Window_String_28(
+        Format_Window_String_29(
             buffer.as_mut_ptr(),
-            ((w) - ((60) * (1))),
+            ((w) - ((60) * (2))),
             &mut width,
             &mut height,
         )
@@ -1097,15 +1183,11 @@ pub unsafe fn Fetch_Difficulty_37() -> i32 {
         okbutton,
         TextButtonClass::construct_2(
             1_u32,
-            23,
-            (unsafe {
-                let _a: TextPrintType = (unsafe {
-                    operator_bitor_0(TextPrintType_TPF_CENTER, TextPrintType_TPF_6PT_GRAD)
-                });
-                operator_bitor_0(_a, TextPrintType_TPF_NOSHADOW)
-            }),
-            (((x) + (w)) - ((bwidth) + ((20) * (1)))),
-            (((y) + (h)) - ((18) * (1))),
+            37,
+            ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
+                | (anon_0_TPF_NOSHADOW as i32)) as u16),
+            (((x) + (w)) - ((bwidth) + ((20) * (2)))),
+            (((y) + (h)) - ((18) * (2))),
             bwidth,
             -1_i32,
             (false as i32)
@@ -1116,101 +1198,93 @@ pub unsafe fn Fetch_Difficulty_37() -> i32 {
         slider,
         SliderClass(
             2_u32,
-            ((x) + ((20) * (1))),
-            (((y) + (h)) - ((29) * (1))),
-            ((w) - ((40) * (1))),
-            ((8) * (1)),
+            ((x) + ((20) * (2))),
+            (((y) + (h)) - ((29) * (2))),
+            ((w) - ((40) * (2))),
+            ((8) * (2)),
             (true as i32)
         )
     );
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_3)).IsFineDifficulty != 0) {
-        (unsafe { SliderClass::Set_Maximum(&raw mut slider, 5) });
-        (unsafe { SliderClass::Set_Value(&raw mut slider, 2) });
+    if (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_13)).IsFineDifficulty {
+        (unsafe { slider.Set_Maximum(5) });
+        (unsafe { slider.Set_Value(2) });
     } else {
-        (unsafe { SliderClass::Set_Maximum(&raw mut slider, 3) });
-        (unsafe { SliderClass::Set_Value(&raw mut slider, 1) });
+        (unsafe { slider.Set_Maximum(3) });
+        (unsafe { slider.Set_Value(1) });
     }
     (unsafe { GadgetClass::Add(&raw mut slider, &mut (*buttonlist)) });
     (unsafe {
-        Set_Logic_Page_31(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)))
+        Set_Logic_Page_32(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3)))
     });
     let mut redraw: bool = true;
     let mut process: bool = true;
     'loop_: while process {
         if redraw {
             redraw = false;
-            (unsafe { Hide_Mouse_30() });
-            (unsafe { Dialog_Box_32(x, y, w, h) });
+            (unsafe { Hide_Mouse_31() });
+            (unsafe { Dialog_Box_33(x, y, w, h) });
             (unsafe {
-                Fancy_Text_Print_34(
+                Fancy_Text_Print_35(
                     (buffer.as_mut_ptr()).cast_const(),
-                    (((x) + ((20) * (1))) as u32),
-                    (((y) + ((15) * (1))) as u32),
+                    (((x) + ((20) * (2))) as u32),
+                    (((y) + ((15) * (2))) as u32),
                     (unsafe { GadgetClass::Get_Color_Scheme() }),
-                    (ColorType_TBLACK as u32),
-                    (unsafe {
-                        operator_bitor_0(TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_NOSHADOW)
-                    }),
+                    0_u32,
+                    (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_NOSHADOW as i32)) as u16),
+                    Box::new([]),
                 )
             });
             (unsafe {
                 let _x: u32 = (((slider.X) + (slider.Width)) as u32);
-                let _y: u32 = (((slider.Y) - ((9) * (1))) as u32);
-                Fancy_Text_Print_38(
+                let _y: u32 = (((slider.Y) - ((9) * (2))) as u32);
+                Fancy_Text_Print_39(
                     470,
                     _x,
                     _y,
                     (unsafe { GadgetClass::Get_Color_Scheme() }),
-                    (ColorType_TBLACK as u32),
-                    (unsafe {
-                        let _a: TextPrintType = (unsafe {
-                            operator_bitor_0(TextPrintType_TPF_RIGHT, TextPrintType_TPF_6PT_GRAD)
-                        });
-                        operator_bitor_0(_a, TextPrintType_TPF_DROPSHADOW)
-                    }),
+                    0_u32,
+                    ((((anon_0_TPF_RIGHT as i32) | (anon_0_TPF_6PT_GRAD as i32))
+                        | (anon_0_TPF_DROPSHADOW as i32)) as u16),
+                    Box::new([]),
                 )
             });
             (unsafe {
                 let _x: u32 = (slider.X as u32);
-                let _y: u32 = (((slider.Y) - ((9) * (1))) as u32);
-                Fancy_Text_Print_38(
+                let _y: u32 = (((slider.Y) - ((9) * (2))) as u32);
+                Fancy_Text_Print_39(
                     469,
                     _x,
                     _y,
                     (unsafe { GadgetClass::Get_Color_Scheme() }),
-                    (ColorType_TBLACK as u32),
-                    (unsafe {
-                        operator_bitor_0(TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_DROPSHADOW)
-                    }),
+                    0_u32,
+                    (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_DROPSHADOW as i32)) as u16),
+                    Box::new([]),
                 )
             });
             (unsafe {
                 let _x: u32 = (((slider.X) + ((slider.Width) / (2))) as u32);
-                let _y: u32 = (((slider.Y) - ((9) * (1))) as u32);
-                Fancy_Text_Print_38(
+                let _y: u32 = (((slider.Y) - ((9) * (2))) as u32);
+                Fancy_Text_Print_39(
                     471,
                     _x,
                     _y,
                     (unsafe { GadgetClass::Get_Color_Scheme() }),
-                    (ColorType_TBLACK as u32),
-                    (unsafe {
-                        let _a: TextPrintType = (unsafe {
-                            operator_bitor_0(TextPrintType_TPF_CENTER, TextPrintType_TPF_6PT_GRAD)
-                        });
-                        operator_bitor_0(_a, TextPrintType_TPF_DROPSHADOW)
-                    }),
+                    0_u32,
+                    ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
+                        | (anon_0_TPF_DROPSHADOW as i32)) as u16),
+                    Box::new([]),
                 )
             });
             if !(buttonlist).is_null() {
                 (unsafe { GadgetClass::Draw_All(&raw mut (*buttonlist), true) });
             }
-            (unsafe { Show_Mouse_35() });
+            (unsafe { Show_Mouse_36() });
         }
-        (unsafe { Call_Back_36() });
-        let mut input: i32 = (unsafe { GadgetClass::Input(&raw mut (*buttonlist)) });
+        (unsafe { Call_Back_37() });
+        let mut input: i32 = (unsafe { (*buttonlist).Input() });
         'switch: {
             match { input } {
-                __v if __v == 4109 || __v == ((1) | (32768)) => {
+                __v if __v == 13 || __v == ((1) | (32768)) => {
                     process = false;
                     break 'switch;
                 }
@@ -1220,12 +1294,144 @@ pub unsafe fn Fetch_Difficulty_37() -> i32 {
             }
         };
     }
-    return ((unsafe { SliderClass::Get_Value(&raw const slider) })
-        * (if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_3)).IsFineDifficulty != 0) {
+    return ((unsafe { slider.Get_Value() })
+        * (if (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_13)).IsFineDifficulty {
             1
         } else {
             2
         }));
+}
+unsafe impl ControlClass for EditClass {
+    unsafe fn Set_Focus(&mut self) {
+        self.Length = 0;
+        if !(self.String).is_null() {
+            self.Length = ((libc::strlen((self.String).cast_const())) as i32);
+        }
+        (unsafe { self.Set_Focus() });
+    }
+    unsafe fn Draw_Me(&mut self, forced: i32) -> i32 {
+        if ((unsafe { self.Draw_Me(forced) }) != 0) {
+            if ((*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_4))
+                == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3))
+                    as *mut GraphicViewPortClass))
+            {
+                (unsafe {
+                    let _x1: i32 = self.X;
+                    let _y1: i32 = self.Y;
+                    let _x2: i32 = ((self.X) + (self.Width));
+                    let _y2: i32 = ((self.Y) + (self.Height));
+                    Conditional_Hide_Mouse_22(_x1, _y1, _x2, _y2)
+                });
+            }
+            (unsafe { self.Draw_Background() });
+            (unsafe {
+                let _text: *const libc::c_char = (self.String).cast_const();
+                self.Draw_Text(_text)
+            });
+            if ((*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_4))
+                == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3))
+                    as *mut GraphicViewPortClass))
+            {
+                (unsafe { Conditional_Show_Mouse_23() });
+            }
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+    unsafe fn Set_Text(&mut self, text: *mut libc::c_char, max_len: i32) {
+        self.String = text;
+        self.MaxLength = ((max_len) - (1));
+        self.Length = ((libc::strlen((self.String).cast_const())) as i32);
+        (unsafe { GadgetClass::Flag_To_Redraw((self as *mut EditClass)) });
+    }
+    unsafe fn Draw_Background(&mut self) {
+        (unsafe {
+            let _x: i32 = self.X;
+            let _y: i32 = self.Y;
+            let _w: i32 = self.Width;
+            let _h: i32 = self.Height;
+            Draw_Box_24(_x, _y, _w, _h, BoxStyleEnum_BOXSTYLE_BOX, true)
+        });
+    }
+    unsafe fn Draw_Text(&mut self, text: *const libc::c_char) {
+        let flags: u16 = 0_u16;
+        if (unsafe { self.Has_Focus() }) {
+            flags = (anon_0_TPF_BRIGHT_COLOR as u16);
+        } else {
+            flags = 0_u16;
+        }
+        (unsafe {
+            let _x: u32 = (((self.X) + (1)) as u32);
+            let _y: u32 = (((self.Y) + (1)) as u32);
+            let _fore: *mut RemapControlType = self.Color;
+            let _flag: u16 = (((self.TextFlags as i32) | (flags as i32)) as u16);
+            let _width: i32 = ((self.Width) - (2));
+            Conquer_Clip_Text_Print_25(text, _x, _y, _fore, 0_u32, _flag, _width, std::ptr::null())
+        });
+    }
+    unsafe fn Set_Focus(&mut self) {
+        self.Length = 0;
+        if !(self.String).is_null() {
+            self.Length = ((libc::strlen((self.String).cast_const())) as i32);
+        }
+        (unsafe { self.Set_Focus() });
+    }
+    unsafe fn Draw_Me(&mut self, forced: i32) -> i32 {
+        if ((unsafe { self.Draw_Me(forced) }) != 0) {
+            if ((*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_4))
+                == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3))
+                    as *mut GraphicViewPortClass))
+            {
+                (unsafe {
+                    let _x1: i32 = self.X;
+                    let _y1: i32 = self.Y;
+                    let _x2: i32 = ((self.X) + (self.Width));
+                    let _y2: i32 = ((self.Y) + (self.Height));
+                    Conditional_Hide_Mouse_22(_x1, _y1, _x2, _y2)
+                });
+            }
+            (unsafe { self.Draw_Background() });
+            (unsafe {
+                let _text: *const libc::c_char = (self.String).cast_const();
+                self.Draw_Text(_text)
+            });
+            if ((*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_4))
+                == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_3))
+                    as *mut GraphicViewPortClass))
+            {
+                (unsafe { Conditional_Show_Mouse_23() });
+            }
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+}
+unsafe impl ControlClass for GaugeClass {
+    unsafe fn Set_Maximum(&mut self, value: i32) -> i32 {
+        if ((value) != (self.MaxValue)) {
+            self.MaxValue = value;
+            (unsafe { GadgetClass::Flag_To_Redraw((self as *mut GaugeClass)) });
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+    unsafe fn Set_Value(&mut self, value: i32) -> i32 {
+        if ((value) < (0)) {
+            value = 0;
+        }
+        if ((value) > (self.MaxValue)) {
+            value = self.MaxValue;
+        }
+        if ((value) != (self.CurValue)) {
+            self.CurValue = value;
+            (unsafe { GadgetClass::Flag_To_Redraw((self as *mut GaugeClass)) });
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+    unsafe fn Get_Value(&self) -> i32 {
+        return self.CurValue;
+    }
 }
 unsafe impl EditClass for PWEditClass {
     unsafe fn Draw_Text(&mut self, text: *const libc::c_char) {
@@ -1246,53 +1452,48 @@ unsafe impl EditClass for PWEditClass {
             }
             __tmp_1
         };
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut FontPtr_5))
-            == (*std::cell::LazyCell::force_mut(&mut *&raw mut GradFont6Ptr_6)))
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut FontPtr_7))
+            == (*std::cell::LazyCell::force_mut(&mut *&raw mut GradFont6Ptr_8)))
         {
-            let flags: TextPrintType = 0_u16;
-            if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) }) {
-                flags = TextPrintType_TPF_BRIGHT_COLOR;
+            let flags: u16 = 0_u16;
+            if (unsafe { self.Has_Focus() }) {
+                flags = (anon_0_TPF_BRIGHT_COLOR as u16);
             } else {
-                flags = ((0) as TextPrintType);
+                flags = 0_u16;
             }
             (unsafe {
-                let _x: i32 = ((self.X) + (1));
-                let _y: i32 = ((self.Y) + (1));
+                let _x: u32 = (((self.X) + (1)) as u32);
+                let _y: u32 = (((self.Y) + (1)) as u32);
                 let _fore: *mut RemapControlType = self.Color;
-                let _flag: TextPrintType = (unsafe {
-                    let _a: TextPrintType = self.TextFlags;
-                    operator_bitor_0(_a, flags)
-                });
+                let _flag: u16 = (((self.TextFlags as i32) | (flags as i32)) as u16);
                 let _width: i32 = ((self.Width) - (2));
                 Conquer_Clip_Text_Print_25(
                     (buffer.as_mut_ptr()).cast_const(),
                     _x,
                     _y,
                     _fore,
-                    (ColorType_TBLACK as u32),
+                    0_u32,
                     _flag,
                     _width,
                     std::ptr::null(),
                 )
             });
-            if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) })
+            if (unsafe { self.Has_Focus() })
                 && (((libc::strlen((buffer.as_mut_ptr()).cast_const())) as i32) < (self.MaxLength))
             {
                 (unsafe {
-                    let _x: i32 = (((self.X) + (1))
-                        + (unsafe { String_Pixel_Width_12((buffer.as_mut_ptr()).cast_const()) }));
-                    let _y: i32 = ((self.Y) + (1));
+                    let _x: u32 = ((((self.X) + (1))
+                        + (unsafe { String_Pixel_Width_16((buffer.as_mut_ptr()).cast_const()) }))
+                        as u32);
+                    let _y: u32 = (((self.Y) + (1)) as u32);
                     let _fore: *mut RemapControlType = self.Color;
-                    let _flag: TextPrintType = (unsafe {
-                        let _a: TextPrintType = self.TextFlags;
-                        operator_bitor_0(_a, flags)
-                    });
+                    let _flag: u16 = (((self.TextFlags as i32) | (flags as i32)) as u16);
                     Conquer_Clip_Text_Print_25(
                         c"_".as_ptr(),
                         _x,
                         _y,
                         _fore,
-                        (ColorType_TBLACK as u32),
+                        0_u32,
                         _flag,
                         -1_i32,
                         std::ptr::null(),
@@ -1301,47 +1502,47 @@ unsafe impl EditClass for PWEditClass {
             }
         } else {
             (unsafe {
-                let _x: i32 = ((self.X) + (1));
-                let _y: i32 = ((self.Y) + (1));
-                let _fore: *mut RemapControlType =
-                    if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) }) {
-                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_4))
-                            [(PlayerColorType_PCOLOR_DIALOG_BLUE) as usize]
-                            as *mut RemapControlType)
-                    } else {
-                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_4))
-                            [(PlayerColorType_PCOLOR_GREY) as usize]
-                            as *mut RemapControlType)
-                    };
-                let _flag: TextPrintType = self.TextFlags;
+                let _x: u32 = (((self.X) + (1)) as u32);
+                let _y: u32 = (((self.Y) + (1)) as u32);
+                let _fore: *mut RemapControlType = if (unsafe { self.Has_Focus() }) {
+                    (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_6))
+                        [(PlayerColorType_PCOLOR_DIALOG_BLUE) as usize]
+                        as *mut RemapControlType)
+                } else {
+                    (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_6))
+                        [(PlayerColorType_PCOLOR_GREY) as usize]
+                        as *mut RemapControlType)
+                };
+                let _flag: u16 = self.TextFlags;
                 let _width: i32 = ((self.Width) - (2));
                 Conquer_Clip_Text_Print_25(
                     (buffer.as_mut_ptr()).cast_const(),
                     _x,
                     _y,
                     _fore,
-                    (ColorType_TBLACK as u32),
+                    0_u32,
                     _flag,
                     _width,
                     std::ptr::null(),
                 )
             });
-            if (unsafe { GadgetClass::Has_Focus((self as *mut PWEditClass)) })
+            if (unsafe { self.Has_Focus() })
                 && (((libc::strlen((buffer.as_mut_ptr()).cast_const())) as i32) < (self.MaxLength))
             {
                 (unsafe {
-                    let _x: i32 = (((self.X) + (1))
-                        + (unsafe { String_Pixel_Width_12((buffer.as_mut_ptr()).cast_const()) }));
-                    let _y: i32 = ((self.Y) + (1));
-                    let _flag: TextPrintType = self.TextFlags;
+                    let _x: u32 = ((((self.X) + (1))
+                        + (unsafe { String_Pixel_Width_16((buffer.as_mut_ptr()).cast_const()) }))
+                        as u32);
+                    let _y: u32 = (((self.Y) + (1)) as u32);
+                    let _flag: u16 = self.TextFlags;
                     Conquer_Clip_Text_Print_25(
                         c"_".as_ptr(),
                         _x,
                         _y,
-                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_4))
+                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_6))
                             [(PlayerColorType_PCOLOR_DIALOG_BLUE) as usize]
                             as *mut RemapControlType),
-                        (ColorType_TBLACK as u32),
+                        0_u32,
                         _flag,
                         -1_i32,
                         std::ptr::null(),
@@ -1349,6 +1550,151 @@ unsafe impl EditClass for PWEditClass {
                 });
             }
         }
+    }
+    unsafe fn Draw_Text(&mut self, text: *const libc::c_char) {
+        let buffer: [libc::c_char; 80] = [(0 as libc::c_char); 80];
+        {
+            let mut __tmp_2 = { (buffer.as_mut_ptr() as *mut ::libc::c_void) };
+            let byte_0 = __tmp_2 as *mut u8;
+            for offset in 0..::std::mem::size_of::<[libc::c_char; 80]>() {
+                *byte_0.offset(offset as isize) = (('\0' as libc::c_char) as i32) as u8;
+            }
+            __tmp_2
+        };
+        {
+            let mut __tmp_3 = { (buffer.as_mut_ptr() as *mut ::libc::c_void) };
+            let byte_0 = __tmp_3 as *mut u8;
+            for offset in 0..libc::strlen(text) {
+                *byte_0.offset(offset as isize) = (('*' as libc::c_char) as i32) as u8;
+            }
+            __tmp_3
+        };
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut FontPtr_7))
+            == (*std::cell::LazyCell::force_mut(&mut *&raw mut GradFont6Ptr_8)))
+        {
+            let flags: u16 = 0_u16;
+            if (unsafe { self.Has_Focus() }) {
+                flags = (anon_0_TPF_BRIGHT_COLOR as u16);
+            } else {
+                flags = 0_u16;
+            }
+            (unsafe {
+                let _x: u32 = (((self.X) + (1)) as u32);
+                let _y: u32 = (((self.Y) + (1)) as u32);
+                let _fore: *mut RemapControlType = self.Color;
+                let _flag: u16 = (((self.TextFlags as i32) | (flags as i32)) as u16);
+                let _width: i32 = ((self.Width) - (2));
+                Conquer_Clip_Text_Print_25(
+                    (buffer.as_mut_ptr()).cast_const(),
+                    _x,
+                    _y,
+                    _fore,
+                    0_u32,
+                    _flag,
+                    _width,
+                    std::ptr::null(),
+                )
+            });
+            if (unsafe { self.Has_Focus() })
+                && (((libc::strlen((buffer.as_mut_ptr()).cast_const())) as i32) < (self.MaxLength))
+            {
+                (unsafe {
+                    let _x: u32 = ((((self.X) + (1))
+                        + (unsafe { String_Pixel_Width_16((buffer.as_mut_ptr()).cast_const()) }))
+                        as u32);
+                    let _y: u32 = (((self.Y) + (1)) as u32);
+                    let _fore: *mut RemapControlType = self.Color;
+                    let _flag: u16 = (((self.TextFlags as i32) | (flags as i32)) as u16);
+                    Conquer_Clip_Text_Print_25(
+                        c"_".as_ptr(),
+                        _x,
+                        _y,
+                        _fore,
+                        0_u32,
+                        _flag,
+                        -1_i32,
+                        std::ptr::null(),
+                    )
+                });
+            }
+        } else {
+            (unsafe {
+                let _x: u32 = (((self.X) + (1)) as u32);
+                let _y: u32 = (((self.Y) + (1)) as u32);
+                let _fore: *mut RemapControlType = if (unsafe { self.Has_Focus() }) {
+                    (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_6))
+                        [(PlayerColorType_PCOLOR_DIALOG_BLUE) as usize]
+                        as *mut RemapControlType)
+                } else {
+                    (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_6))
+                        [(PlayerColorType_PCOLOR_GREY) as usize]
+                        as *mut RemapControlType)
+                };
+                let _flag: u16 = self.TextFlags;
+                let _width: i32 = ((self.Width) - (2));
+                Conquer_Clip_Text_Print_25(
+                    (buffer.as_mut_ptr()).cast_const(),
+                    _x,
+                    _y,
+                    _fore,
+                    0_u32,
+                    _flag,
+                    _width,
+                    std::ptr::null(),
+                )
+            });
+            if (unsafe { self.Has_Focus() })
+                && (((libc::strlen((buffer.as_mut_ptr()).cast_const())) as i32) < (self.MaxLength))
+            {
+                (unsafe {
+                    let _x: u32 = ((((self.X) + (1))
+                        + (unsafe { String_Pixel_Width_16((buffer.as_mut_ptr()).cast_const()) }))
+                        as u32);
+                    let _y: u32 = (((self.Y) + (1)) as u32);
+                    let _flag: u16 = self.TextFlags;
+                    Conquer_Clip_Text_Print_25(
+                        c"_".as_ptr(),
+                        _x,
+                        _y,
+                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ColorRemaps_6))
+                            [(PlayerColorType_PCOLOR_DIALOG_BLUE) as usize]
+                            as *mut RemapControlType),
+                        0_u32,
+                        _flag,
+                        -1_i32,
+                        std::ptr::null(),
+                    )
+                });
+            }
+        }
+    }
+}
+unsafe impl GaugeClass for SliderClass {
+    unsafe fn Set_Maximum(&mut self, value: i32) -> i32 {
+        return (unsafe { self.Set_Maximum(value) });
+    }
+    unsafe fn Set_Value(&mut self, value: i32) -> i32 {
+        return (unsafe { self.Set_Value(value) });
+    }
+    unsafe fn Set_Maximum(&mut self, value: i32) -> i32 {
+        return (unsafe { self.Set_Maximum(value) });
+    }
+    unsafe fn Set_Value(&mut self, value: i32) -> i32 {
+        return (unsafe { self.Set_Value(value) });
+    }
+}
+unsafe impl ToggleClass for TextButtonClass {
+    unsafe fn Draw_Me(&mut self, forced: i32) -> i32 {
+        if ((unsafe { self.Draw_Me(forced) }) != 0) {
+            return ((true) as i32);
+        }
+        return ((false) as i32);
+    }
+    unsafe fn Draw_Me(&mut self, forced: i32) -> i32 {
+        if ((unsafe { self.Draw_Me(forced) }) != 0) {
+            return ((true) as i32);
+        }
+        return ((false) as i32);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

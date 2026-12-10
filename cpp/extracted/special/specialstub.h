@@ -695,6 +695,11 @@ class GaugeClass : public ControlClass {
 inline GaugeClass::GaugeClass(unsigned id, int x, int y, int w, int h) :
 	ControlClass(id, x, y, w, h, LEFTHELD|LEFTPRESS|LEFTRELEASE, true)
 {
+	/* The shipped body reads MaxValue/CurValue before writing them; the
+	** closure zeroes them so the seam is deterministic (the Rust side's
+	** field initialisers do the same). */
+	MaxValue = 0;
+	CurValue = 0;
 	Set_Maximum(255);
 	Set_Value(0);
 	HasThumb = true;
