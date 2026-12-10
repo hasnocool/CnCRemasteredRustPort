@@ -1020,6 +1020,9 @@ pub extern "C" fn cnc_goptions_td_create() -> *mut GameOptionsClass {
 /// `options` must come from `cnc_goptions_td_create` and not be used after.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_goptions_td_destroy(options: *mut GameOptionsClass) {
+    if options.is_null() {
+        return;
+    }
     destroy_options(options);
 }
 
@@ -1027,6 +1030,9 @@ pub unsafe extern "C" fn cnc_goptions_td_destroy(options: *mut GameOptionsClass)
 /// `options` must be a live pointer from `cnc_goptions_td_create`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_goptions_td_process(options: *mut GameOptionsClass) {
+    if options.is_null() {
+        return;
+    }
     process(options);
 }
 
