@@ -16,7 +16,7 @@ __pycache__/
 .omo/
 .harn/
 .autohand/
-skills/
+/skills/
 
 # Stray root-level scratch (superseded by the rust/ workspace)
 /Cargo.toml
