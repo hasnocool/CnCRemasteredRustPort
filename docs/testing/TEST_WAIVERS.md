@@ -1,0 +1,23 @@
+# Parity Test Waivers
+
+Crates with no `tests/parity.rs` and the evidence why. A waiver means the
+crate has no shipped behaviour to test: the original translation unit is
+compiled out of the shipped build, or the Rust crate is a deliberate
+scaffold (measured 0 own live lines). Fabricating tests for these would
+invent behaviour the shipped game does not have. Revisit a waiver only
+when a real translation (`src/generated.rs` with live code) lands.
+
+| Crate | Original | Evidence | Rust scaffold |
+|---|---|---|---|
+| cnc_comqueue | REDALERT/COMQUEUE.CPP | `#if (0)` at COMQUEUE.CPP:53 | lib.rs 18 lines, 0 pub fn, no generated.rs |
+| cnc_comqueue_td | TIBERIANDAWN/COMQUEUE.CPP | `#if (0)` at COMQUEUE.CPP:52 | lib.rs 11 lines, 0 pub fn, no generated.rs |
+| cnc_crew | REDALERT/CREW.CPP | 37-line TU, comments + `#include "function.h"` at line 35 only; 0 own live lines (lib.rs doc, `tools/measure_units.py --defines shipped`) | lib.rs 14 lines, 0 pub fn, no generated.rs |
+| cnc_crew_td | TIBERIANDAWN/CREW.CPP | Same empty TU as RA (see cnc_crew lib.rs doc) | lib.rs 12 lines, 0 pub fn, no generated.rs |
+| cnc_debug | REDALERT/DEBUG.CPP | Whole TU under `#ifdef CHEAT_KEYS` (DEBUG.CPP:44-557); `DEFINES.H:153-155` defines it only for INTERNAL/PLAYTEST, absent from shipped defines; 0 own live lines (lib.rs doc) | lib.rs 15 lines, 0 pub fn, no generated.rs |
+| cnc_dibfile | REDALERT/DIBFILE.CPP | `#if (0)` at DIBFILE.CPP:45 | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_dibutil | REDALERT/DIBUTIL.CPP | `#if (0)` at DIBUTIL.CPP:57 | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_dpmi | REDALERT/DPMI.CPP | `#if (0)` at DPMI.CPP:34 | lib.rs 16 lines, 0 pub fn, no generated.rs |
+| cnc_dpmi_td | TIBERIANDAWN/DPMI.CPP | `#if (0)` at DPMI.CPP:36 | lib.rs 9 lines, 0 pub fn, no generated.rs |
+
+Verification for the 9 crates above: `cargo test --tests` and clippy pass
+with 0 tests (nothing to run). Waivers recorded wave-3 (fix/1to1-blockers-wave3).
