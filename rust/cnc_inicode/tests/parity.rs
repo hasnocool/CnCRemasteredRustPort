@@ -15,25 +15,6 @@ use std::sync::Mutex;
 
 static LOCK: Mutex<()> = Mutex::new(());
 
-const INI_TEXT: &str = "[Basic]\n\
-Name=TestScen\n\
-Intro=intro.vqa\n\
-Brief=brief.vqa\n\
-Win=win.vqa\n\
-Lose=lose.vqa\n\
-Action=act.vqa\n\
-Theme=MyTheme\n\
-Player=Greece\n\
-ToCarryOver=1\n\
-ToInherit=0\n\
-CarryOverCap=500\n\
-Percent=42\n\
-[Briefing]\n\
-1=First objective.\n\
-2=Second objective.\n\
-[DIGEST]\n\
-A=0102\n";
-
 fn reset() {
     record_reset();
 }
@@ -114,7 +95,10 @@ fn full_conversion_normal() {
     unsafe {
         reset();
         script_common();
-        assert!(read_scenario_ini_write_inb(c"testscen".as_ptr() as *mut _, false));
+        assert!(read_scenario_ini_write_inb(
+            c"testscen".as_ptr() as *mut _,
+            false
+        ));
 
         let rec = &*record_get();
         let snap = snapshot_values();
@@ -127,7 +111,7 @@ fn full_conversion_normal() {
         assert_eq!(snap[51], hash_str("First objective. Second objective. "));
         assert_eq!(snap[52], 7); // TransitTheme (scripted Theme value)
         assert_eq!(snap[53], 1); // PlayerHouse (scripted HOUSE_GREECE)
-        // CarryOverPercent = Cardinal_To_Fixed(100, 50) = (50<<8)/100.
+                                 // CarryOverPercent = Cardinal_To_Fixed(100, 50) = (50<<8)/100.
         assert_eq!(snap[54], 128);
         assert_eq!(snap[55], 10000); // CarryOverMoney preset, untouched
         assert_eq!(snap[56], 500); // CarryOverCap from INI
@@ -182,7 +166,10 @@ fn full_conversion_non_normal() {
         reset();
         script_common();
         scen_set(4, 1); // Session.Type != GAME_NORMAL
-        assert!(read_scenario_ini_write_inb(c"testscen".as_ptr() as *mut _, false));
+        assert!(read_scenario_ini_write_inb(
+            c"testscen".as_ptr() as *mut _,
+            false
+        ));
         let snap = snapshot_values();
         assert_eq!((*record_get()).AssignHousesCalls, 1);
         assert_eq!(snap[61], 1); // PlayerPtr stays null
@@ -199,7 +186,10 @@ fn fresh_binary_paths() {
         reset();
         script_common();
         map_binary_set(0);
-        assert!(!read_scenario_ini_write_inb(c"testscen".as_ptr() as *mut _, true));
+        assert!(!read_scenario_ini_write_inb(
+            c"testscen".as_ptr() as *mut _,
+            true
+        ));
         let rec = &*record_get();
         assert_eq!(rec.MapBinaryCalls, 1);
         assert_eq!(rec.ReadINICalls[3], 1); // Map
@@ -212,7 +202,10 @@ fn fresh_binary_paths() {
         reset();
         script_common();
         map_binary_set(1);
-        assert!(read_scenario_ini_write_inb(c"testscen".as_ptr() as *mut _, true));
+        assert!(read_scenario_ini_write_inb(
+            c"testscen".as_ptr() as *mut _,
+            true
+        ));
         assert_eq!((*record_get()).MapBinaryCalls, 1);
         assert_eq!((*record_get()).CallBackCalls, 14);
         assert_eq!((*record_get()).WrittenLen, 72);
@@ -226,7 +219,10 @@ fn bin_length_failure() {
         reset();
         script_common();
         bin_length_fail_set(1);
-        assert!(read_scenario_ini_write_inb(c"testscen".as_ptr() as *mut _, false));
+        assert!(read_scenario_ini_write_inb(
+            c"testscen".as_ptr() as *mut _,
+            false
+        ));
         let rec = &*record_get();
         assert_eq!(rec.WrittenLen, 8); // header only; image write skipped
         assert_eq!(rec.FileWriteCalls, 1);

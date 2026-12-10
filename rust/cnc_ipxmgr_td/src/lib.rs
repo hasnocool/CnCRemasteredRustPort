@@ -990,7 +990,6 @@ pub unsafe extern "C" fn cnc_ipxmgr_td_connection_index(handle: *mut c_void, id:
     generated::IPXManagerClass::Connection_Index(handle as *mut _, id)
 }
 
-
 /// `IPXManagerClass::Send_Global_Message` (net/node NULL = broadcast).
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_td_send_global_message(
@@ -1285,7 +1284,12 @@ pub unsafe extern "C" fn cnc_ipxmgr_td_script_conn_get_data(slot: i32, data: *co
 }
 /// `script_global`.
 #[no_mangle]
-pub extern "C" fn cnc_ipxmgr_td_script_global(slot: i32, send_rc: i32, receive_rc: i32, get_rc: i32) {
+pub extern "C" fn cnc_ipxmgr_td_script_global(
+    slot: i32,
+    send_rc: i32,
+    receive_rc: i32,
+    get_rc: i32,
+) {
     script_global(slot, send_rc, receive_rc, get_rc);
 }
 /// `script_global_get`.

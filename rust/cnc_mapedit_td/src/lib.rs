@@ -59,18 +59,18 @@ pub use cnc_support::postfix;
     clippy::all
 )]
 mod generated {
+    use crate::cnc_printf;
     use crate::libcshim::*;
     use crate::postfix::*;
-    use crate::cnc_printf;
     include!("generated.rs");
 }
 
 pub use generated::{
-    BaseClass, BaseNodeClass, BaseNodeList, BuildingClass, CellClass, ControlClass,
-    Dial8Class, FacingClass, GadgetClass, GaugeClass, HouseClass, InfantryClass,
-    ListClass, MapEditClass, MapeditTdStubRecord, MissionClass, MouseClass, ObjectClass,
-    ObjectTypeClass, RemapControlType, SelectedObjectsType, TechnoClass, TechnoTypeClass,
-    TextButtonClass, TextLabelClass, TriggerClass, TriColorGaugeClass, UnitClass,
+    BaseClass, BaseNodeClass, BaseNodeList, BuildingClass, CellClass, ControlClass, Dial8Class,
+    FacingClass, GadgetClass, GaugeClass, HouseClass, InfantryClass, ListClass, MapEditClass,
+    MapeditTdStubRecord, MissionClass, MouseClass, ObjectClass, ObjectTypeClass, RemapControlType,
+    SelectedObjectsType, TechnoClass, TechnoTypeClass, TextButtonClass, TextLabelClass,
+    TriColorGaugeClass, TriggerClass, UnitClass,
 };
 
 use std::ffi::{c_char, c_void};
@@ -597,7 +597,11 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
         {
             let cur = generated::CurrentObject_25_get();
             out[62] = cur.Count_ as i64;
-            out[63] = if cur.Count_ > 0 { pooled_index(cur.Items[0]) } else { -1 };
+            out[63] = if cur.Count_ > 0 {
+                pooled_index(cur.Items[0])
+            } else {
+                -1
+            };
             if cur.Count_ > 0 && !cur.Items[0].is_null() {
                 let o = &*cur.Items[0];
                 out[64] = o.RTTI as i64;
@@ -899,7 +903,8 @@ pub unsafe extern "C" fn cnc_mapedit_td_verify_house(
     house: i32,
     objtype: *mut c_void,
 ) -> i32 {
-    (*(ptr as *mut MapEditTd)).verify_house(house as HousesType, objtype as *const ObjectTypeClass) as i32
+    (*(ptr as *mut MapEditTd)).verify_house(house as HousesType, objtype as *const ObjectTypeClass)
+        as i32
 }
 
 #[no_mangle]
@@ -1137,11 +1142,7 @@ pub unsafe extern "C" fn cnc_mapedit_td_type_ptr(idx: i32) -> *mut c_void {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapedit_td_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mapedit_td_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

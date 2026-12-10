@@ -65,9 +65,12 @@ fn installed_init_and_connections() {
         let mut node = [0x22u8; 6];
         IPXAddressClass::Set_Address_2(&mut addr, net.as_mut_ptr(), node.as_mut_ptr());
         let mut name = *b"ALICE\0";
-        assert!(
-            IPXManagerClass::Create_Connection(m, 5, name.as_mut_ptr() as *mut _, &mut addr)
-        );
+        assert!(IPXManagerClass::Create_Connection(
+            m,
+            5,
+            name.as_mut_ptr() as *mut _,
+            &mut addr
+        ));
         assert_eq!(IPXManagerClass::Num_Connections(m), 1);
         assert_eq!(IPXManagerClass::Connection_ID(m, 0), 5);
         assert_eq!(IPXManagerClass::Connection_Index(m, 5), 0);
@@ -139,9 +142,12 @@ fn oldest_send_picks_earliest_ack() {
         let mut addr = IPXAddressClass::default();
         IPXAddressClass::construct_0(&mut addr);
         let mut name = *b"CAROL\0";
-        assert!(
-            IPXManagerClass::Create_Connection(m, 3, name.as_mut_ptr() as *mut _, &mut addr)
-        );
+        assert!(IPXManagerClass::Create_Connection(
+            m,
+            3,
+            name.as_mut_ptr() as *mut _,
+            &mut addr
+        ));
         // Slot 1 is the private connection (slot 0 is the global channel).
         let mut buf = [0u8; 64];
         buf[0] = 0xAA;

@@ -425,7 +425,6 @@ pub fn stats_sent_get() -> bool {
     unsafe { *generated::GameStatisticsPacketSent_36_get() }
 }
 
-
 /// `WChatMaxAhead` (`INTERNET.CPP`).
 /// Set `WChatMaxAhead`.
 pub fn wchat_max_ahead_set(value: i32) {
@@ -455,7 +454,6 @@ pub fn spawned_from_wchat_get() -> bool {
     init();
     unsafe { *generated::SpawnedFromWChat_37_get() }
 }
-
 
 /// Set `SpawnedFromWChat`.
 pub fn spawned_from_wchat_set(value: bool) {
@@ -672,7 +670,11 @@ pub unsafe extern "C" fn cnc_internet_td_raw_set(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_internet_td_ccfile_set(available: i32, fill: *const u8, fill_len: i32) {
+pub unsafe extern "C" fn cnc_internet_td_ccfile_set(
+    available: i32,
+    fill: *const u8,
+    fill_len: i32,
+) {
     ccfile_set(available, fill, fill_len)
 }
 

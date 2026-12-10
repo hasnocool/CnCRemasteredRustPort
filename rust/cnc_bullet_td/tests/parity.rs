@@ -58,7 +58,7 @@ fn default_construction_state() {
     assert_eq!(b.tarcom(), 0);
     assert_eq!(b.altitude(), 0);
     assert_eq!(b.riser(), 0);
-    assert!(!b.payback_is(std::ptr::null_mut()) == false);
+    assert!(b.payback_is(std::ptr::null_mut()));
 }
 
 #[test]

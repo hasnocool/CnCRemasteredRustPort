@@ -66,11 +66,11 @@ mod generated {
 pub use generated::{
     BaseClass, CCPtr_TriggerTypeClass_, CellClass, CheckBoxClass, CheckListClass, ControlClass,
     DropListClass, EditClass, GadgetClass, GraphicBufferClass, GraphicViewPortClass, HouseClass,
-    HouseStaticClass, HouseTypeClass, ListClass, MapEditClass, MapeddlgStubRecord,
-    MouseClass, ObjectClass, PaletteClass, PlayerListClass, RemapControlType, ScenarioClass,
-    SessionClass, SliderClass, StaticButtonClass, TListClass_CCPtr_TriggerTypeClass__,
-    TemplateTypeClass, TerrainClass, TerrainTypeClass, TextButtonClass,
-    ThemeClass, TriggerTypeClass, TriggerTypesClass,
+    HouseStaticClass, HouseTypeClass, ListClass, MapEditClass, MapeddlgStubRecord, MouseClass,
+    ObjectClass, PaletteClass, PlayerListClass, RemapControlType, ScenarioClass, SessionClass,
+    SliderClass, StaticButtonClass, TListClass_CCPtr_TriggerTypeClass__, TemplateTypeClass,
+    TerrainClass, TerrainTypeClass, TextButtonClass, ThemeClass, TriggerTypeClass,
+    TriggerTypesClass,
 };
 
 pub type HousesType = i32;
@@ -479,7 +479,11 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[50] = h0.Control.Allies as i64;
             out[51] = h0.IsHuman as i64;
             out[52] = h0.IsPlayerControl as i64;
-            out[53] = if h0.Class.is_null() { -1 } else { (*h0.Class).House as i64 };
+            out[53] = if h0.Class.is_null() {
+                -1
+            } else {
+                (*h0.Class).House as i64
+            };
             let h1 = &generated::HouseTable_45_get()[1];
             out[54] = h1.Control.InitialCredits as i64;
             out[55] = h1.Control.TechLevel as i64;
@@ -675,11 +679,23 @@ pub unsafe extern "C" fn cnc_mapeddlg_pick_scenario(
     dir: *mut ScenarioDirType,
     var: *mut ScenarioVarType,
 ) -> i32 {
-    (*(ptr as *mut MapEditDlg)).pick_scenario(caption, &mut *scen_num, &mut *player, &mut *dir, &mut *var)
+    (*(ptr as *mut MapEditDlg)).pick_scenario(
+        caption,
+        &mut *scen_num,
+        &mut *player,
+        &mut *dir,
+        &mut *var,
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapeddlg_size_map(ptr: *mut c_void, x: i32, y: i32, w: i32, h: i32) -> i32 {
+pub unsafe extern "C" fn cnc_mapeddlg_size_map(
+    ptr: *mut c_void,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+) -> i32 {
     (*(ptr as *mut MapEditDlg)).size_map(x, y, w, h)
 }
 
@@ -869,11 +885,7 @@ pub unsafe extern "C" fn cnc_mapeddlg_last_theater_set(value: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapeddlg_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mapeddlg_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

@@ -2,7 +2,6 @@
 use cnc_conquer_td::*;
 use std::ffi::{c_char, CString};
 
-
 // Shipped TD KN values (win32lib keyboard.h): letters/digits ASCII,
 // arrows/F-keys carry WWKEY_VK_BIT (0x1000).
 const KN_NONE: i32 = 0;
@@ -88,10 +87,7 @@ fn kn_facing_and_vk_shipped() {
     assert_eq!(unsafe { KN_To_VK_73(KN_F1) }, 0x70);
     assert_eq!(unsafe { KN_To_VK_73(KN_N) }, 0x4E);
     assert_eq!(unsafe { KN_To_VK_73(KN_1) }, 0x31);
-    assert_eq!(
-        unsafe { KN_To_VK_73(KN_LEFT | 0x800) },
-        0
-    );
+    assert_eq!(unsafe { KN_To_VK_73(KN_LEFT | 0x800) }, 0);
 }
 
 #[test]
@@ -99,34 +95,86 @@ fn name_tables_shipped() {
     let _g = lock();
     reset();
     let sources = [
-        "North", "East", "South", "West", "Shipping", "Beach", "Air", "Visible",
-        "EnemyBase", "HomeBase", "Ocean",
+        "North",
+        "East",
+        "South",
+        "West",
+        "Shipping",
+        "Beach",
+        "Air",
+        "Visible",
+        "EnemyBase",
+        "HomeBase",
+        "Ocean",
     ];
     for (i, n) in sources.iter().enumerate() {
         let c = cstr(n);
-        assert_eq!(unsafe { Source_From_Name_259(c.as_ptr()) } as i32, i as i32, "{n}");
+        assert_eq!(
+            unsafe { Source_From_Name_259(c.as_ptr()) } as i32,
+            i as i32,
+            "{n}"
+        );
         let back = unsafe { Name_From_Source_260(i as SourceType) };
-        assert_eq!(unsafe { std::ffi::CStr::from_ptr(back) }.to_str().unwrap(), *n);
+        assert_eq!(
+            unsafe { std::ffi::CStr::from_ptr(back) }.to_str().unwrap(),
+            *n
+        );
     }
-    assert_eq!(unsafe { Source_From_Name_259(std::ptr::null()) }, SourceType_SOURCE_NONE);
-    assert_eq!(unsafe { Source_From_Name_259(cstr("Bogus").as_ptr()) }, SourceType_SOURCE_NONE);
+    assert_eq!(
+        unsafe { Source_From_Name_259(std::ptr::null()) },
+        SourceType_SOURCE_NONE
+    );
+    assert_eq!(
+        unsafe { Source_From_Name_259(cstr("Bogus").as_ptr()) },
+        SourceType_SOURCE_NONE
+    );
     for bad in [SourceType_SOURCE_NONE, SourceType_SOURCE_COUNT] {
         let back = unsafe { Name_From_Source_260(bad) };
-        assert_eq!(unsafe { std::ffi::CStr::from_ptr(back) }.to_str().unwrap(), "None");
+        assert_eq!(
+            unsafe { std::ffi::CStr::from_ptr(back) }.to_str().unwrap(),
+            "None"
+        );
     }
-    assert_eq!(unsafe { Theater_From_Name_261(cstr("DESERT").as_ptr()) }, TheaterType_THEATER_DESERT);
-    assert_eq!(unsafe { Theater_From_Name_261(cstr("JUNGLE").as_ptr()) }, TheaterType_THEATER_JUNGLE);
-    assert_eq!(unsafe { Theater_From_Name_261(cstr("TEMPERATE").as_ptr()) }, TheaterType_THEATER_TEMPERATE);
-    assert_eq!(unsafe { Theater_From_Name_261(cstr("winter").as_ptr()) }, TheaterType_THEATER_WINTER);
-    assert_eq!(unsafe { Theater_From_Name_261(std::ptr::null()) }, TheaterType_THEATER_NONE);
+    assert_eq!(
+        unsafe { Theater_From_Name_261(cstr("DESERT").as_ptr()) },
+        TheaterType_THEATER_DESERT
+    );
+    assert_eq!(
+        unsafe { Theater_From_Name_261(cstr("JUNGLE").as_ptr()) },
+        TheaterType_THEATER_JUNGLE
+    );
+    assert_eq!(
+        unsafe { Theater_From_Name_261(cstr("TEMPERATE").as_ptr()) },
+        TheaterType_THEATER_TEMPERATE
+    );
+    assert_eq!(
+        unsafe { Theater_From_Name_261(cstr("winter").as_ptr()) },
+        TheaterType_THEATER_WINTER
+    );
+    assert_eq!(
+        unsafe { Theater_From_Name_261(std::ptr::null()) },
+        TheaterType_THEATER_NONE
+    );
     let lang = unsafe { Language_Name_257(cstr("foo").as_ptr()) };
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(lang) }.to_str().unwrap(), "foo.ENG");
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(lang) }.to_str().unwrap(),
+        "foo.ENG"
+    );
     let f1 = unsafe { Fading_Table_Name_289(cstr("base").as_ptr(), TheaterType_THEATER_DESERT) };
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(f1) }.to_str().unwrap(), "Dbase.MRF");
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(f1) }.to_str().unwrap(),
+        "Dbase.MRF"
+    );
     let f2 = unsafe { Fading_Table_Name_289(cstr("base").as_ptr(), TheaterType_THEATER_TEMPERATE) };
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(f2) }.to_str().unwrap(), "Tbase.MRF");
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(f2) }.to_str().unwrap(),
+        "Tbase.MRF"
+    );
     let f3 = unsafe { Fading_Table_Name_289(cstr("base").as_ptr(), TheaterType_THEATER_WINTER) };
-    assert_eq!(unsafe { std::ffi::CStr::from_ptr(f3) }.to_str().unwrap(), "Wbase.MRF");
+    assert_eq!(
+        unsafe { std::ffi::CStr::from_ptr(f3) }.to_str().unwrap(),
+        "Wbase.MRF"
+    );
 }
 
 #[test]
@@ -134,10 +182,26 @@ fn fetch_techno_type_shipped() {
     let _g = lock();
     reset();
     let cases = [
-        (RTTIType_RTTI_UNITTYPE, UnitType_UNIT_MCV as i32, RTTIType_RTTI_UNITTYPE),
-        (RTTIType_RTTI_BUILDING, StructType_STRUCT_CONST as i32, RTTIType_RTTI_BUILDINGTYPE),
-        (RTTIType_RTTI_INFANTRYTYPE, InfantryType_INFANTRY_E1 as i32, RTTIType_RTTI_INFANTRYTYPE),
-        (RTTIType_RTTI_AIRCRAFT, AircraftType_AIRCRAFT_ORCA as i32, RTTIType_RTTI_AIRCRAFTTYPE),
+        (
+            RTTIType_RTTI_UNITTYPE,
+            UnitType_UNIT_MCV as i32,
+            RTTIType_RTTI_UNITTYPE,
+        ),
+        (
+            RTTIType_RTTI_BUILDING,
+            StructType_STRUCT_CONST,
+            RTTIType_RTTI_BUILDINGTYPE,
+        ),
+        (
+            RTTIType_RTTI_INFANTRYTYPE,
+            InfantryType_INFANTRY_E1 as i32,
+            RTTIType_RTTI_INFANTRYTYPE,
+        ),
+        (
+            RTTIType_RTTI_AIRCRAFT,
+            AircraftType_AIRCRAFT_ORCA as i32,
+            RTTIType_RTTI_AIRCRAFTTYPE,
+        ),
     ];
     for (t, id, rtti) in cases {
         let p = unsafe { Fetch_Techno_Type_315(t, id) };
@@ -160,7 +224,10 @@ fn misc_pure_shipped() {
     buf[5 * 256 + 3] = 77;
     unsafe { Rebuild_Interpolated_Palette_277(buf.as_mut_ptr()) };
     assert_eq!(buf[3 * 256 + 5], 77);
-    assert_eq!(unsafe { Load_Interpolated_Palettes_281(cstr("nope.vqp").as_ptr(), 0) }, 0);
+    assert_eq!(
+        unsafe { Load_Interpolated_Palettes_281(cstr("nope.vqp").as_ptr(), 0) },
+        0
+    );
     assert_eq!(unsafe { *PalettesRead_279_get() }, 1);
     let mut nm = *b"nope\0";
     assert!(unsafe { Hires_Retrieve_330(nm.as_mut_ptr() as *mut c_char) }.is_null());
@@ -168,7 +235,10 @@ fn misc_pure_shipped() {
     set_seen_width(640);
     assert_eq!(unsafe { Get_Resolution_Factor_331() }, 1);
     set_seen_width(320);
-    assert_eq!(unsafe { MixFileHandler_276(std::ptr::null_mut(), 0, std::ptr::null_mut(), 0) }, 0);
+    assert_eq!(
+        unsafe { MixFileHandler_276(std::ptr::null_mut(), 0, std::ptr::null_mut(), 0) },
+        0
+    );
     assert!(unsafe { Get_Radar_Icon_291(std::ptr::null(), 0, -1, 1) }.is_null());
 }
 
@@ -184,16 +254,22 @@ fn play_movie_and_draws() {
         let dummy = obj_new(0);
         CC_Draw_Shape_303(
             dummy as *mut ObjectClass,
-            1usize as *const std::ffi::c_void,
-            3, 10, 20,
+            std::ptr::dangling(),
+            3,
+            10,
+            20,
             WindowNumberType_WINDOW_VIRTUAL,
-            0, std::ptr::null(), std::ptr::null(),
-            0x100, 0, 0,
+            0,
+            std::ptr::null(),
+            std::ptr::null(),
+            0x100,
+            0,
+            0,
         );
         assert_eq!(rec_get(REC_DLLDRAW), 1);
         CC_Draw_Line_309(1, 2, 3, 4, 7, 9, WindowNumberType_WINDOW_VIRTUAL);
         assert_eq!(rec_get(REC_DLLDRAW), 2);
-        CC_Texture_Fill_299(1usize as *const std::ffi::c_void, 3, 0, 0, 10, 10);
+        CC_Texture_Fill_299(std::ptr::dangling(), 3, 0, 0, 10, 10);
         assert_eq!(rec_get(REC_TEXTUREFILL), 0);
         Validate_Error_328(cstr("obj").as_ptr() as *mut c_char);
         assert_eq!(rec_get(REC_GLYPHDEBUG), 2);
@@ -362,17 +438,30 @@ fn trap_object_shipped() {
     infantry_set(0, i as *mut InfantryClass);
     anims_set(0, an as *mut AnimClass);
     unsafe {
-        trap_set(RTTIType_RTTI_UNIT, XY_Coord_87(100, 200), std::ptr::null_mut());
+        trap_set(
+            RTTIType_RTTI_UNIT,
+            XY_Coord_87(100, 200),
+            std::ptr::null_mut(),
+        );
         Trap_Object_267();
-        assert_eq!(trap_ptr_unit(), u as *mut std::ffi::c_void);
-        trap_set(RTTIType_RTTI_ANIM, XY_Coord_87(300, 400), std::ptr::null_mut());
+        assert_eq!(trap_ptr_unit(), u);
+        trap_set(
+            RTTIType_RTTI_ANIM,
+            XY_Coord_87(300, 400),
+            std::ptr::null_mut(),
+        );
         Trap_Object_267();
-        assert_eq!(trap_ptr_anim(), an as *mut std::ffi::c_void);
-        trap_set(RTTIType_RTTI_NONE, XY_Coord_87(500, 600), std::ptr::null_mut());
+        assert_eq!(trap_ptr_anim(), an);
+        trap_set(
+            RTTIType_RTTI_NONE,
+            XY_Coord_87(500, 600),
+            std::ptr::null_mut(),
+        );
         Trap_Object_267();
-        assert_eq!(trap_ptr_infantry(), i as *mut std::ffi::c_void);
+        assert_eq!(trap_ptr_infantry(), i);
+        let trap_cell = &mut *std::ptr::addr_of_mut!(TrapObjType_133);
         assert_eq!(
-            *std::cell::LazyCell::force_mut(&mut *&raw mut TrapObjType_133),
+            *std::cell::LazyCell::force_mut(trap_cell),
             RTTIType_RTTI_INFANTRY
         );
     }

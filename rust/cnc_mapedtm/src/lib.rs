@@ -68,9 +68,9 @@ mod generated {
 
 pub use generated::{
     CCPtr_TeamTypeClass_, GadgetClass, GraphicBufferClass, GraphicViewPortClass, HousesType,
-    MapEditClass, MapedtmStubRecord, MouseClass, RemapControlType, TeamTypeClass,
-    TeamTypeClass_TeamMember, TeamTypesClass, TechnoTypeClass, TextButtonClass,
-    TListClass_CCPtr_TeamTypeClass__, WWMessageBoxClass,
+    MapEditClass, MapedtmStubRecord, MouseClass, RemapControlType,
+    TListClass_CCPtr_TeamTypeClass__, TeamTypeClass, TeamTypeClass_TeamMember, TeamTypesClass,
+    TechnoTypeClass, TextButtonClass, WWMessageBoxClass,
 };
 
 use std::ffi::{c_char, c_void, CStr};
@@ -109,7 +109,13 @@ impl MapEditTm {
         unsafe { MapEditClass::Team_Members(self.raw, house) }
     }
 
-    pub fn draw_member(&mut self, ptr: *const TechnoTypeClass, index: i32, quant: i32, house: HousesType) {
+    pub fn draw_member(
+        &mut self,
+        ptr: *const TechnoTypeClass,
+        index: i32,
+        quant: i32,
+        house: HousesType,
+    ) {
         unsafe { MapEditClass::Draw_Member(self.raw, ptr, index, quant, house) }
     }
 
@@ -448,11 +454,7 @@ pub unsafe extern "C" fn cnc_mapedtm_type_name_set(global_idx: i32, name: *const
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapedtm_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mapedtm_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

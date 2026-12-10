@@ -62,7 +62,6 @@ mod generated {
     use crate::{free_unsafe, malloc_unsafe};
     include!("generated.rs");
 
-
     /// `exit` lowered by the translator.
     pub unsafe fn cpp2rust_exit(code: i32) {
         std::process::exit(code);
@@ -79,28 +78,44 @@ mod generated {
         Float(f64),
     }
     impl From<i32> for VaArg {
-        fn from(v: i32) -> Self { VaArg::Int(v as i64) }
+        fn from(v: i32) -> Self {
+            VaArg::Int(v as i64)
+        }
     }
     impl From<u32> for VaArg {
-        fn from(v: u32) -> Self { VaArg::UInt(v as u64) }
+        fn from(v: u32) -> Self {
+            VaArg::UInt(v as u64)
+        }
     }
     impl From<i64> for VaArg {
-        fn from(v: i64) -> Self { VaArg::Int(v) }
+        fn from(v: i64) -> Self {
+            VaArg::Int(v)
+        }
     }
     impl From<u64> for VaArg {
-        fn from(v: u64) -> Self { VaArg::UInt(v) }
+        fn from(v: u64) -> Self {
+            VaArg::UInt(v)
+        }
     }
     impl From<*const std::ffi::c_char> for VaArg {
-        fn from(v: *const std::ffi::c_char) -> Self { VaArg::Str(v) }
+        fn from(v: *const std::ffi::c_char) -> Self {
+            VaArg::Str(v)
+        }
     }
     impl From<*mut std::ffi::c_char> for VaArg {
-        fn from(v: *mut std::ffi::c_char) -> Self { VaArg::Str(v as *const std::ffi::c_char) }
+        fn from(v: *mut std::ffi::c_char) -> Self {
+            VaArg::Str(v as *const std::ffi::c_char)
+        }
     }
     impl From<*mut std::ffi::c_void> for VaArg {
-        fn from(v: *mut std::ffi::c_void) -> Self { VaArg::Ptr(v as *const std::ffi::c_void) }
+        fn from(v: *mut std::ffi::c_void) -> Self {
+            VaArg::Ptr(v as *const std::ffi::c_void)
+        }
     }
     impl From<*const std::ffi::c_void> for VaArg {
-        fn from(v: *const std::ffi::c_void) -> Self { VaArg::Ptr(v) }
+        fn from(v: *const std::ffi::c_void) -> Self {
+            VaArg::Ptr(v)
+        }
     }
 
     /// `strstr` (`cnc_support` has no substring search).

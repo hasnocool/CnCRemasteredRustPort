@@ -255,10 +255,7 @@ fn ion_middle() {
             cnc_anim_td_explosion_warhead(),
             WarheadType_WARHEAD_PB as i32
         );
-        assert_eq!(
-            cnc_anim_td_explosion_source() as *mut BuildingClass,
-            eye
-        );
+        assert_eq!(cnc_anim_td_explosion_source() as *mut BuildingClass, eye);
     }
 }
 
@@ -291,7 +288,7 @@ fn draw_shape_recorder() {
         assert_eq!(cnc_anim_td_draw_shape_y(), 100);
         assert_eq!(cnc_anim_td_draw_shape_window(), 2);
         assert_eq!(cnc_anim_td_draw_shape_flags(), 48); // 32|16
-        // beyond Stages: tactical draws nothing
+                                                        // beyond Stages: tactical draws nothing
         StageClass::Set_Stage(&raw mut (*a).Stage, 5);
         reset_counters();
         AnimClass::Draw_It(&mut *a, 100, 100, WindowNumberType_WINDOW_TACTICAL);
@@ -336,8 +333,8 @@ fn attach_sort_overlap_shorten() {
         );
         let lst = AnimClass::Overlap_List(&*ac);
         let expect: [i16; 8] = [0, -64, -65, -63, -128, -127, -129, 32767];
-        for i in 0..8 {
-            assert_eq!(*lst.add(i), expect[i]);
+        for (i, &e) in expect.iter().enumerate() {
+            assert_eq!(*lst.add(i), e);
         }
         Shorten_Attached_Anims_120(o);
         assert_eq!((*a).Loops, 0);

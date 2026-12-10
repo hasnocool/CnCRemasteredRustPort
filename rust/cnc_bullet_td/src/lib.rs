@@ -78,9 +78,9 @@ pub use generated::{
     BuildingTypeClass, BulletClass, BulletPoolClass, BulletType, BulletTypeClass, CellClass,
     DisplayClass, FacingClass, FacingType, FlyClass, FuseClass, HouseClass, HouseTypeClass,
     HousesType, KindType, LandType, LayerType, LogicStub, MPHType, MapClass, MarkType, MoveType,
-    ObjectClass, ObjectTypeClass, OverlayType, OverlayTypeClass, RTTIType, RadarClass,
-    ResultType, RulesStub, SessionStub, SpeedType, TechnoClass, TechnoTypeClass, UnitClass,
-    WarheadType, WindowNumberType,
+    ObjectClass, ObjectTypeClass, OverlayType, OverlayTypeClass, RTTIType, RadarClass, ResultType,
+    RulesStub, SessionStub, SpeedType, TechnoClass, TechnoTypeClass, UnitClass, WarheadType,
+    WindowNumberType,
 };
 
 /// Shipped `TARGET`/`COORDINATE`/`CELL`/`DirType` spellings (the translator
@@ -537,8 +537,8 @@ pub struct Bullet {
 impl Bullet {
     pub fn new(id: BulletType) -> Bullet {
         unsafe {
-            let p = BulletClass::operator_new(std::mem::size_of::<BulletClass>())
-                as *mut BulletClass;
+            let p =
+                BulletClass::operator_new(std::mem::size_of::<BulletClass>()) as *mut BulletClass;
             if !p.is_null() {
                 BulletClass::construct_1(p, id);
             }
@@ -548,8 +548,8 @@ impl Bullet {
 
     pub fn new_default() -> Bullet {
         unsafe {
-            let p = BulletClass::operator_new(std::mem::size_of::<BulletClass>())
-                as *mut BulletClass;
+            let p =
+                BulletClass::operator_new(std::mem::size_of::<BulletClass>()) as *mut BulletClass;
             if !p.is_null() {
                 BulletClass::construct_default(p);
             }
@@ -772,12 +772,10 @@ pub unsafe extern "C" fn cnc_bullet_td_make(id: i32) -> *mut BulletClass {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_bullet_td_make_default() -> *mut BulletClass {
-    unsafe {
-        let b = Bullet::new_default();
-        let p = b.as_ptr();
-        std::mem::forget(b);
-        p
-    }
+    let b = Bullet::new_default();
+    let p = b.as_ptr();
+    std::mem::forget(b);
+    p
 }
 
 #[no_mangle]

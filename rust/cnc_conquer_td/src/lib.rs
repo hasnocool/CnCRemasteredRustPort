@@ -548,7 +548,11 @@ pub unsafe extern "C" fn cnc_conquer_td_shake_screen(shakes: i32, house: i32) {
     Shake_The_Screen_333(shakes, house as HousesType)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_td_play_movie_named(name: *const c_char, theme: i32, clrscrn: i32) {
+pub unsafe extern "C" fn cnc_conquer_td_play_movie_named(
+    name: *const c_char,
+    theme: i32,
+    clrscrn: i32,
+) {
     Play_Movie_285(name, theme as ThemeType, clrscrn != 0)
 }
 #[no_mangle]
@@ -665,7 +669,15 @@ pub unsafe extern "C" fn cnc_conquer_td_cc_draw_line_virtual(
     color: i32,
     frame: i32,
 ) {
-    CC_Draw_Line_309(x, y, x1, y1, color as u8, frame, WindowNumberType_WINDOW_VIRTUAL)
+    CC_Draw_Line_309(
+        x,
+        y,
+        x1,
+        y1,
+        color as u8,
+        frame,
+        WindowNumberType_WINDOW_VIRTUAL,
+    )
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_cc_texture_fill(

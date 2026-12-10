@@ -52,16 +52,10 @@ pub unsafe extern "C" fn cnc_init_td_select_game(fade: i32) -> i32 {
     unsafe { Select_Game_315(fade != 0) as i32 }
 }
 
-
 #[no_mangle]
 pub unsafe extern "C" fn cnc_init_td_anim_init() {
     unsafe { Anim_Init_310() }
 }
-
-
-
-
-
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_init_td_save_recording_values(file: *mut CCFileClass) -> i32 {
@@ -315,8 +309,8 @@ pub unsafe extern "C" fn cnc_init_td_set_state(id: i32, value: i64) {
             34 => (*Options_68_get_mut()).ScoreVolume = value as i32,
             35 => (*Options_68_get_mut()).MultiScoreVolume = value as i32,
             37 => *Debug_Unshroud_131_get_mut() = value != 0,
-            40 => *GameToPlay_173_get_mut() = std::mem::transmute(value as i32),
-            41 => *ModemGameToPlay_174_get_mut() = std::mem::transmute(value as i32),
+            40 => *GameToPlay_173_get_mut() = value as u32,
+            41 => *ModemGameToPlay_174_get_mut() = value as u32,
             42 => *MPlayerPrefColor_188_get_mut() = value as i32,
             43 => *MPlayerColorIdx_189_get_mut() = value as i32,
             44 => *MPlayerHouse_190_get_mut() = std::mem::transmute(value as i8),
@@ -581,57 +575,63 @@ pub unsafe extern "C" fn cnc_init_td_state_snapshot(out: *mut i64, len: i32) -> 
         v.push(NameIDOverride_49_get()[0] as i64);
         v.push(FastKey_53_get().Value as i64);
     }
-        // TD globals (appended; harness mirror in ioobj order).
-        v.push(*GameToPlay_173_get() as i64);
-        v.push(*ModemGameToPlay_174_get() as i64);
-        v.push(*CommProtocol_175_get() as i64);
-        v.push(*PlaybackGame_176_get() as i64);
-        v.push(*RecordGame_177_get() as i64);
-        v.push(*AllowAttract_178_get() as i64);
-        v.push(*FrameSendRate_179_get() as i64);
-        v.push(*MPlayerMaxAhead_180_get() as i64);
-        v.push(*MPlayerPrefColor_188_get() as i64);
-        v.push(*MPlayerColorIdx_189_get() as i64);
-        v.push(*MPlayerHouse_190_get() as i64);
-        v.push(*MPlayerLocalID_191_get() as i64);
-        v.push(*MPlayerCount_192_get() as i64);
-        v.push(*MPlayerCredits_194_get() as i64);
-        v.push(*MPlayerSolo_198_get() as i64);
-        v.push(*MPlayerUnitCount_199_get() as i64);
-        v.push(*MPlayerBlitz_206_get() as i64);
-        v.push(*MPlayerObiWan_207_get() as i64);
-        v.push(*MPlayerGamesPlayed_209_get() as i64);
-        v.push(*MPlayerNumScores_210_get() as i64);
-        v.push(*MPlayerWinner_211_get() as i64);
-        v.push(*MPlayerCurGame_212_get() as i64);
-        v.push(*GameInFocus_213_get() as i64);
-        v.push(*BreakoutAllowed_214_get() as i64);
-        v.push(*DesiredFrameRate_215_get() as i64);
-        v.push(*CarryOverMoney_216_get() as i64);
-        v.push(*IsV107_217_get() as i64);
-        v.push(*IsBridge_218_get() as i64);
-        v.push(*NetProtect_219_get() as i64);
-        v.push(*MMXAvailable_220_get() as i64);
-        v.push(*SuperRecord_122_get() as i64);
-        v.push(*NetStealth_123_get() as i64);
-        v.push(*ProcessTicks_124_get() as i64);
-        v.push(*ProcessFrames_125_get() as i64);
-        v.push(*AreThingiesEnabled_116_get() as i64);
-        v.push(*ScenarioInit_121_get() as i64);
-        v.push(*ScenPlayer_169_get() as i64);
-        v.push(*ScenDir_170_get() as i64);
-        v.push(*Scenario_171_get() as i64);
-        {
-            let bn = BridgeNet_221_get();
-            for b in bn.Net.iter() { v.push(*b as i64); }
-            for b in bn.Node.iter() { v.push(*b as i64); }
+    // TD globals (appended; harness mirror in ioobj order).
+    v.push(*GameToPlay_173_get() as i64);
+    v.push(*ModemGameToPlay_174_get() as i64);
+    v.push(*CommProtocol_175_get() as i64);
+    v.push(*PlaybackGame_176_get() as i64);
+    v.push(*RecordGame_177_get() as i64);
+    v.push(*AllowAttract_178_get() as i64);
+    v.push(*FrameSendRate_179_get() as i64);
+    v.push(*MPlayerMaxAhead_180_get() as i64);
+    v.push(*MPlayerPrefColor_188_get() as i64);
+    v.push(*MPlayerColorIdx_189_get() as i64);
+    v.push(*MPlayerHouse_190_get() as i64);
+    v.push(*MPlayerLocalID_191_get() as i64);
+    v.push(*MPlayerCount_192_get() as i64);
+    v.push(*MPlayerCredits_194_get() as i64);
+    v.push(*MPlayerSolo_198_get() as i64);
+    v.push(*MPlayerUnitCount_199_get() as i64);
+    v.push(*MPlayerBlitz_206_get() as i64);
+    v.push(*MPlayerObiWan_207_get() as i64);
+    v.push(*MPlayerGamesPlayed_209_get() as i64);
+    v.push(*MPlayerNumScores_210_get() as i64);
+    v.push(*MPlayerWinner_211_get() as i64);
+    v.push(*MPlayerCurGame_212_get() as i64);
+    v.push(*GameInFocus_213_get() as i64);
+    v.push(*BreakoutAllowed_214_get() as i64);
+    v.push(*DesiredFrameRate_215_get() as i64);
+    v.push(*CarryOverMoney_216_get() as i64);
+    v.push(*IsV107_217_get() as i64);
+    v.push(*IsBridge_218_get() as i64);
+    v.push(*NetProtect_219_get() as i64);
+    v.push(*MMXAvailable_220_get() as i64);
+    v.push(*SuperRecord_122_get() as i64);
+    v.push(*NetStealth_123_get() as i64);
+    v.push(*ProcessTicks_124_get() as i64);
+    v.push(*ProcessFrames_125_get() as i64);
+    v.push(*AreThingiesEnabled_116_get() as i64);
+    v.push(*ScenarioInit_121_get() as i64);
+    v.push(*ScenPlayer_169_get() as i64);
+    v.push(*ScenDir_170_get() as i64);
+    v.push(*Scenario_171_get() as i64);
+    {
+        let bn = BridgeNet_221_get();
+        for b in bn.Net.iter() {
+            v.push(*b as i64);
         }
-        {
-            let sn = ScenarioName_172_get();
-            for i in 0..16 { v.push(sn[i] as i64); }
+        for b in bn.Node.iter() {
+            v.push(*b as i64);
         }
-        v.push(RecordFile_168_get().DataLen as i64);
-        v.push(RecordFile_168_get().Pos as i64);
+    }
+    {
+        let sn = ScenarioName_172_get();
+        for i in 0..16 {
+            v.push(sn[i] as i64);
+        }
+    }
+    v.push(RecordFile_168_get().DataLen as i64);
+    v.push(RecordFile_168_get().Pos as i64);
     // Pad/truncate to the declared length so the harness buffer is exact.
     v.resize(STATE_SNAPSHOT_LEN, 0);
     write_snapshot(out, len, &v)

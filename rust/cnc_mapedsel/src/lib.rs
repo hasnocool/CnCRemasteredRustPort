@@ -87,9 +87,7 @@ pub struct MapEdit {
 impl MapEdit {
     pub fn new() -> Self {
         init();
-        let raw = Box::into_raw(Box::new(unsafe {
-            std::mem::zeroed::<MapEditClass>()
-        }));
+        let raw = Box::into_raw(Box::new(unsafe { std::mem::zeroed::<MapEditClass>() }));
         Self { raw }
     }
 
@@ -345,11 +343,13 @@ pub fn set_field(m: *mut MapEditClass, field: i32, value: i64) {
             4 => (*m).TacLeptonWidth = value as i16,
             5 => (*m).TacLeptonHeight = value as i16,
             6 => (*m).GrabOffset = value as i32,
-            7 => (*m).GrabbedObject = if value < 0 {
-                std::ptr::null_mut()
-            } else {
-                object_ptr(value as i32) as *mut ObjectClass
-            },
+            7 => {
+                (*m).GrabbedObject = if value < 0 {
+                    std::ptr::null_mut()
+                } else {
+                    object_ptr(value as i32) as *mut ObjectClass
+                }
+            }
             _ => {}
         }
     }
@@ -650,11 +650,7 @@ pub unsafe extern "C" fn cnc_mapedsel_set_field(ptr: *mut c_void, field: i32, va
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapedsel_snapshot(
-    ptr: *mut c_void,
-    out: *mut i64,
-    len: i32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_mapedsel_snapshot(ptr: *mut c_void, out: *mut i64, len: i32) -> i32 {
     if out.is_null() || len <= 0 {
         return 0;
     }

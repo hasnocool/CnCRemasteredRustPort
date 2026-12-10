@@ -208,7 +208,8 @@ pub fn make_building() -> *mut BuildingClass {
     let p = Box::leak(Box::new(unsafe { std::mem::zeroed::<BuildingClass>() }));
     let x = NoInitClass {};
     unsafe { BuildingClass::construct_1(p, &raw const x) };
-    unsafe { (*p).RTTI = RTTIType_RTTI_BUILDING; (*p).IsInLimbo = 1 };
+    (*p).RTTI = RTTIType_RTTI_BUILDING;
+    (*p).IsInLimbo = 1;
     unsafe { AbstractClass::Set_Active(std::ptr::addr_of_mut!(*p) as *mut AbstractClass) };
     p
 }
@@ -216,7 +217,8 @@ pub fn make_unit() -> *mut UnitClass {
     let p = Box::leak(Box::new(unsafe { std::mem::zeroed::<UnitClass>() }));
     let x = NoInitClass {};
     unsafe { UnitClass::construct_1(p, &raw const x) };
-    unsafe { (*p).RTTI = RTTIType_RTTI_UNIT; (*p).IsInLimbo = 1 };
+    (*p).RTTI = RTTIType_RTTI_UNIT;
+    (*p).IsInLimbo = 1;
     unsafe { AbstractClass::Set_Active(std::ptr::addr_of_mut!(*p) as *mut AbstractClass) };
     p
 }
@@ -548,7 +550,10 @@ pub unsafe extern "C" fn cnc_anim_td_is_invisible(f: *const AnimClass) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_set_is_invisible(f: *mut AnimClass, v: i32) {
-    unsafe { (*f).IsInLimbo = (*f).IsInLimbo; (*f).IsInvisible = v as u32 }
+    unsafe {
+        (*f).IsInLimbo = (*f).IsInLimbo;
+        (*f).IsInvisible = v as u32
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_visible_flags(f: *const AnimClass) -> u32 {
@@ -644,7 +649,6 @@ pub unsafe extern "C" fn cnc_anim_td_obj_is_anim_attached(p: *const ObjectClass)
     unsafe { (*p).IsAnimAttached as i32 }
 }
 #[no_mangle]
-#[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_obj_set_layer(p: *mut ObjectClass, v: i32) {
     unsafe { (*p).LayerVal = std::mem::transmute(v as i8) }
 }
@@ -730,11 +734,18 @@ pub unsafe extern "C" fn cnc_anim_td_anim_type_slot(t: i32) -> *mut AnimTypeClas
     anim_type_slot(t)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_td_anim_type_set_field(slot: *mut AnimTypeClass, field: i32, value: i64) {
+pub unsafe extern "C" fn cnc_anim_td_anim_type_set_field(
+    slot: *mut AnimTypeClass,
+    field: i32,
+    value: i64,
+) {
     anim_type_set_field(slot, field, value)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_td_anim_type_get_field(slot: *const AnimTypeClass, field: i32) -> i64 {
+pub unsafe extern "C" fn cnc_anim_td_anim_type_get_field(
+    slot: *const AnimTypeClass,
+    field: i32,
+) -> i64 {
     anim_type_get_field(slot, field)
 }
 #[no_mangle]
@@ -1065,7 +1076,10 @@ pub unsafe extern "C" fn cnc_anim_td_reset_counters() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_map_reset() {
-    unsafe { *Map_70_get_mut() = MapClass::default(); (*Map_70_get_mut()).InRadarVal = true; }
+    unsafe {
+        *Map_70_get_mut() = MapClass::default();
+        (*Map_70_get_mut()).InRadarVal = true;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_td_cells_reset() {

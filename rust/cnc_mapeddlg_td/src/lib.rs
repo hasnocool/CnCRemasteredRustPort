@@ -60,21 +60,21 @@ pub use cnc_support::postfix;
     clippy::all
 )]
 mod generated {
-    use crate::libcshim::*;
-    use crate::postfix::*;
     use crate::atol_122;
     use crate::cnc_strcat;
     use crate::cnc_strstr;
+    use crate::libcshim::*;
+    use crate::postfix::*;
     use crate::strtok_133;
     include!("generated.rs");
 }
 
 pub use generated::{
-    BaseClass, CellClass, CheckListClass, ControlClass, EditClass, GadgetClass,
-    GraphicBufferClass, GraphicViewPortClass, HouseClass, HouseTypeClass, ListClass,
-    MapEditClass, MapeddlgTdStubRecord, MouseClass, ObjectClass, PaletteClass, RemapControlType,
-    TeamTypeClass, TemplateTypeClass, TerrainClass, TerrainTypeClass, TextButtonClass,
-    TriggerClass, TriggersClass,
+    BaseClass, CellClass, CheckListClass, ControlClass, EditClass, GadgetClass, GraphicBufferClass,
+    GraphicViewPortClass, HouseClass, HouseTypeClass, ListClass, MapEditClass,
+    MapeddlgTdStubRecord, MouseClass, ObjectClass, PaletteClass, RemapControlType, TeamTypeClass,
+    TemplateTypeClass, TerrainClass, TerrainTypeClass, TextButtonClass, TriggerClass,
+    TriggersClass,
 };
 
 pub type HousesType = i32;
@@ -99,7 +99,8 @@ pub unsafe fn strtok_133(string: *mut c_char, delimiters: *const c_char) -> *mut
     if current.is_null() {
         return std::ptr::null_mut();
     }
-    while *current != 0 && libcshim::cnc_strchr(delimiters, *current as i32) != std::ptr::null_mut() {
+    while *current != 0 && libcshim::cnc_strchr(delimiters, *current as i32) != std::ptr::null_mut()
+    {
         current = current.offset(1);
     }
     if *current == 0 {
@@ -107,7 +108,8 @@ pub unsafe fn strtok_133(string: *mut c_char, delimiters: *const c_char) -> *mut
         return std::ptr::null_mut();
     }
     let start = current;
-    while *current != 0 && libcshim::cnc_strchr(delimiters, *current as i32) == std::ptr::null_mut() {
+    while *current != 0 && libcshim::cnc_strchr(delimiters, *current as i32) == std::ptr::null_mut()
+    {
         current = current.offset(1);
     }
     if *current != 0 {
@@ -274,9 +276,7 @@ impl MapEditDlgTd {
         var: &mut ScenarioVarType,
         multi: i32,
     ) -> i32 {
-        unsafe {
-            MapEditClass::Pick_Scenario(self.raw, caption, scen_num, player, dir, var, multi)
-        }
+        unsafe { MapEditClass::Pick_Scenario(self.raw, caption, scen_num, player, dir, var, multi) }
     }
 
     pub fn size_map(&mut self, x: i32, y: i32, w: i32, h: i32) -> i32 {
@@ -372,7 +372,11 @@ impl MapEditDlgTd {
             if !name.is_null() {
                 let s = std::ffi::CStr::from_ptr(name).to_bytes();
                 let n = s.len().min(63);
-                std::ptr::copy_nonoverlapping(s.as_ptr(), (*self.raw).ScenarioName.as_mut_ptr() as *mut u8, n);
+                std::ptr::copy_nonoverlapping(
+                    s.as_ptr(),
+                    (*self.raw).ScenarioName.as_mut_ptr() as *mut u8,
+                    n,
+                );
                 (*self.raw).ScenarioName[n] = 0;
             }
         }
@@ -602,7 +606,11 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             let pp = *generated::PlayerPtr_22_get();
             out[29] = pp.is_null() as i64;
             out[30] = if pp.is_null() { -1 } else { (*pp).Idx as i64 };
-            out[31] = if pp.is_null() { 0 } else { (*pp).IsHuman as i64 };
+            out[31] = if pp.is_null() {
+                0
+            } else {
+                (*pp).IsHuman as i64
+            };
         }
         out[32] = (*generated::Base_37_get()).House as i64;
         {
@@ -610,7 +618,11 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[33] = h0.Credits;
             out[34] = h0.Edge as i64;
             out[35] = h0.IsHuman as i64;
-            out[36] = if h0.Class.is_null() { -1 } else { (*h0.Class).House as i64 };
+            out[36] = if h0.Class.is_null() {
+                -1
+            } else {
+                (*h0.Class).House as i64
+            };
             let h1 = &generated::HouseTable_39_get()[1];
             out[37] = h1.Credits;
             out[38] = h1.Edge as i64;
@@ -816,11 +828,24 @@ pub unsafe extern "C" fn cnc_mapeddlg_td_pick_scenario(
     var: *mut ScenarioVarType,
     multi: i32,
 ) -> i32 {
-    (*(ptr as *mut MapEditDlgTd)).pick_scenario(caption, &mut *scen_num, &mut *player, &mut *dir, &mut *var, multi)
+    (*(ptr as *mut MapEditDlgTd)).pick_scenario(
+        caption,
+        &mut *scen_num,
+        &mut *player,
+        &mut *dir,
+        &mut *var,
+        multi,
+    )
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mapeddlg_td_size_map(ptr: *mut c_void, x: i32, y: i32, w: i32, h: i32) -> i32 {
+pub unsafe extern "C" fn cnc_mapeddlg_td_size_map(
+    ptr: *mut c_void,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+) -> i32 {
     (*(ptr as *mut MapEditDlgTd)).size_map(x, y, w, h)
 }
 

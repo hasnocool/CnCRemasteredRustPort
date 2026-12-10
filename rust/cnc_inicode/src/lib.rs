@@ -66,14 +66,14 @@ pub use cnc_support::postfix;
 )]
 mod generated {
     use crate::libcshim::*;
-    use crate::{cnc_strcat, cnc_strstr};
     use crate::postfix::*;
+    use crate::{cnc_strcat, cnc_strstr};
     include!("generated.rs");
 }
 
 pub use generated::{
     BaseClass, BigInt, BuildingClass, CCFileClass, HouseClass, HouseTypeClass, InicodeStubRecord,
-    MapClass, ScenarioClass, SessionClass, SHAEngine, ThemeClass, WWMessageBoxClass,
+    MapClass, SHAEngine, ScenarioClass, SessionClass, ThemeClass, WWMessageBoxClass,
 };
 
 use std::ffi::{c_char, c_void, CStr};
@@ -292,10 +292,7 @@ pub fn snapshot_values() -> [i64; SNAPSHOT_LEN] {
 // --- C ABI for the differential harness --------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_inicode_get_scenario_digest(
-    digest: *mut c_char,
-    buffer: *mut c_char,
-) {
+pub unsafe extern "C" fn cnc_inicode_get_scenario_digest(digest: *mut c_char, buffer: *mut c_char) {
     get_scenario_digest(digest, buffer)
 }
 

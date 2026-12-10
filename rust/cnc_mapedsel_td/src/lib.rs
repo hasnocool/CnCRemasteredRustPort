@@ -87,9 +87,7 @@ pub struct MapEdit {
 impl MapEdit {
     pub fn new() -> Self {
         init();
-        let raw = Box::into_raw(Box::new(unsafe {
-            std::mem::zeroed::<MapEditClass>()
-        }));
+        let raw = Box::into_raw(Box::new(unsafe { std::mem::zeroed::<MapEditClass>() }));
         Self { raw }
     }
 
@@ -362,11 +360,13 @@ pub fn set_field(m: *mut MapEditClass, field: i32, value: i64) {
             4 => (*m).TacLeptonWidth = value as i16,
             5 => (*m).TacLeptonHeight = value as i16,
             6 => (*m).GrabOffset = value as i32,
-            7 => (*m).GrabbedObject = if value < 0 {
-                std::ptr::null_mut()
-            } else {
-                object_ptr(value as i32) as *mut ObjectClass
-            },
+            7 => {
+                (*m).GrabbedObject = if value < 0 {
+                    std::ptr::null_mut()
+                } else {
+                    object_ptr(value as i32) as *mut ObjectClass
+                }
+            }
             _ => {}
         }
     }
@@ -509,7 +509,11 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
         out[111] = r.LastSetHouseButtonsHouse as i64;
         out[112] = r.LastSetHouseButtonsBase as i64;
         out[113] = *generated::ScenPlayer_13_get() as i64;
-        out[114] = if (*generated::Buttons_21_get()).is_null() { 1 } else { 0 };
+        out[114] = if (*generated::Buttons_21_get()).is_null() {
+            1
+        } else {
+            0
+        };
         out
     }
 }
