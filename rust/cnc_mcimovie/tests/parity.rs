@@ -37,6 +37,16 @@ fn open_ok(m: &mut Movie) -> bool {
 }
 
 #[test]
+fn point_rect_win32_sizes() {
+    assert_eq!(std::mem::size_of::<tagPOINT>(), 8);
+    assert_eq!(std::mem::size_of::<tagRECT>(), 16);
+    assert_eq!(
+        std::mem::size_of::<tagPOINT>(),
+        std::mem::size_of::<(i32, i32)>()
+    );
+}
+
+#[test]
 fn ctor_and_inactive_ops() {
     let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     reset();

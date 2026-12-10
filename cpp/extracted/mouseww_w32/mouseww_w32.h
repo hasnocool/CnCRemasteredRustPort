@@ -8,8 +8,32 @@
 // rendering paths in the shipped unit are #if(0) and stay excluded.
 #ifndef MOUSEWW_W32_H
 #define MOUSEWW_W32_H
-#include <windows.h>
 #include <stdint.h>
+// Win32 LONG is 32-bit; the shared shim spells LONG as host `long`
+// (64-bit), so its tagPOINT/tagRECT are 16/32 bytes. Mangle the shim
+// names on include (its MSG.pt becomes the unused *_shim64 spelling;
+// no unit here uses MSG) and define the Win32 layouts below.
+#define tagPOINT tagPOINT_shim64
+#define tagRECT tagRECT_shim64
+#define POINT POINT_shim64
+#define RECT RECT_shim64
+#include <windows.h>
+#undef tagPOINT
+#undef tagRECT
+#undef POINT
+#undef RECT
+typedef struct tagPOINT {
+	int32_t x;
+	int32_t y;
+} POINT;
+typedef struct tagRECT {
+	int32_t left;
+	int32_t top;
+	int32_t right;
+	int32_t bottom;
+} RECT;
+static_assert(sizeof(POINT) == 8, "Win32 POINT is 8 bytes");
+static_assert(sizeof(RECT) == 16, "Win32 RECT is 16 bytes");
 #include <mmsystem.h>
 typedef void VOID;
 #ifndef TRUE
@@ -127,8 +151,8 @@ int Get_Mouse_Y(void);
 void CALLBACK Process_Mouse(UINT event_id, UINT res1, uint32_t user, uint32_t res2, uint32_t res3);
 
 void CNC_MOUSEWW_W32_Reset(void);
-void CNC_MOUSEWW_W32_SetCursorPos(long x, long y);
-long CNC_MOUSEWW_W32_CursorPosCalls(void);
+void CNC_MOUSEWW_W32_SetCursorPos(int32_t x, int32_t y);
+int32_t CNC_MOUSEWW_W32_CursorPosCalls(void);
 void CNC_MOUSEWW_W32_SetForceMouseX(int value);
 void CNC_MOUSEWW_W32_SetForceMouseY(int value);
 int CNC_MOUSEWW_W32_BeginCalls(void);

@@ -350,33 +350,43 @@ impl Default for GlobalPacketType {
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
-pub struct anon_12 {
+pub struct anon_13 {
     pub IsOpen: u8,
     pub LastTime: u64,
     pub Version: u64,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
-pub struct anon_13 {
+pub struct anon_14 {
     pub House: HousesType,
     pub Color: u8,
     pub ID: HousesType,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
-pub struct anon_14 {
+pub struct anon_15 {
     pub LastTime: u64,
     pub LastChance: u8,
     pub Color: u8,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
+pub union NodeNameUnion {
+    pub Game: anon_13,
+    pub Player: anon_14,
+    pub Chat: anon_15,
+}
+impl Default for NodeNameUnion {
+    fn default() -> Self {
+        unsafe { std::mem::zeroed() }
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
 pub struct NodeNameType {
     pub Name: [c_char; 12],
     pub Address: IPXAddressClass,
-    pub Game: anon_12,
-    pub Player: anon_13,
-    pub Chat: anon_14,
+    pub U: NodeNameUnion,
 }
 impl Default for NodeNameType {
     fn default() -> Self {
@@ -646,13 +656,13 @@ pub unsafe fn Remove(this: *mut Self) -> *mut GadgetClass {
         return next;
     }
 pub unsafe fn Input(this: *mut Self) -> i32 {
-        if ((*InputHead_117_get_mut())
-            >= (*InputTail_118_get_mut()))
+        if ((*InputHead_118_get_mut())
+            >= (*InputTail_119_get_mut()))
         {
             return (anon_3_KN_NONE as i32);
         }
-        return ((*InputQueue_116_get_mut())
-            [((*InputHead_117_get_mut()).postfix_inc())
+        return ((*InputQueue_117_get_mut())
+            [((*InputHead_118_get_mut()).postfix_inc())
                 as usize] as i32);
     }
 pub unsafe fn Draw_All(this: *mut Self, mut forced: bool) {
@@ -874,7 +884,7 @@ pub unsafe fn construct_2(
         ToggleClass::construct_1(this as *mut TextButtonClass as *mut ToggleClass,
             id, x, y, w, h, 17_u32, 0_i32);
         (&raw mut (*this).TextID).write(text);
-        (&raw mut (*this).String).write((unsafe { Text_String_15(text) }));
+        (&raw mut (*this).String).write((unsafe { Text_String_16(text) }));
         (&raw mut (*this).PrintFlags).write(style);
         (&raw mut (*this).IsBlackBorder).write((if (blackborder != 0) { 1 } else { 0 } as u32));
     }
@@ -887,7 +897,7 @@ pub unsafe fn Set_Text_4(this: *mut Self, mut text: *const c_char, mut resize: b
     }
 pub unsafe fn Set_Text_5(this: *mut Self, mut text: i32, mut resize: bool) {
         (*this).TextID = text;
-        (*this).String = (unsafe { Text_String_15(text) });
+        (*this).String = (unsafe { Text_String_16(text) });
     }
 }
 impl Default for TextButtonClass {
@@ -1061,7 +1071,7 @@ pub unsafe fn Add_Item_3(this: *mut Self, mut text: *const c_char) -> i32 {
         return (((*this).ItemCount) - (1));
     }
 pub unsafe fn Add_Item_4(this: *mut Self, mut text: i32) -> i32 {
-        return (unsafe { ListClass::Add_Item_3(this as *mut ListClass, (unsafe { Text_String_15(text) })) });
+        return (unsafe { ListClass::Add_Item_3(this as *mut ListClass, (unsafe { Text_String_16(text) })) });
     }
 pub unsafe fn Current_Index(this: *mut Self) -> i32 {
         return (*this).SelectedIndex;
@@ -1203,7 +1213,7 @@ pub unsafe fn Add_Item_3(
     }
 pub unsafe fn Add_Item_4(this: *mut Self, mut text: i32, mut color: c_char) -> i32 {
         return (unsafe {
-            ColorListClass::Add_Item_3(this, (unsafe { Text_String_15(text) }), color)
+            ColorListClass::Add_Item_3(this, (unsafe { Text_String_16(text) }), color)
         });
     }
 pub unsafe fn Remove_Item(this: *mut Self, mut text: *const c_char) {
@@ -1291,7 +1301,7 @@ pub unsafe fn Set_Maximum(this: *mut Self, mut value: i32) -> i32 {
     }
 pub unsafe fn Set_Value(this: *mut Self, mut value: i32) -> i32 {
         let mut old: i32 = (*this).CurValue;
-        (*this).CurValue = (unsafe { Bound_135(value, 0, (*this).MaxValue) });
+        (*this).CurValue = (unsafe { Bound_136(value, 0, (*this).MaxValue) });
         return old;
     }
 }
@@ -1333,18 +1343,18 @@ impl CountDownTimerClass {
 pub unsafe fn construct_1(this: *mut Self, mut timer: i32, mut set: i64, mut on: i32) {
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).Started)
-            .write((*TickCount_16_get_mut()).Now);
+            .write((*TickCount_17_get_mut()).Now);
         (&raw mut (*this).ActiveFlag).write(if (on != 0) { 1 } else { 0 });
     }
 pub unsafe fn Set(this: *mut Self, mut set: i64, mut start: i32) -> i64 {
         (*this).DelayTime = set;
-        (*this).Started = (*TickCount_16_get_mut()).Now;
+        (*this).Started = (*TickCount_17_get_mut()).Now;
         (*this).ActiveFlag = 1;
         return (*this).DelayTime;
     }
 pub unsafe fn Time(this: *mut Self) -> i64 {
         let mut remain: i64 = (((*this).DelayTime)
-            - (((*TickCount_16_get_mut()).Now)
+            - (((*TickCount_17_get_mut()).Now)
                 - ((*this).Started)));
         if ((remain) < (0_i64)) {
             remain = 0_i64;
@@ -1402,10 +1412,10 @@ impl Default for AllSurfacesClass {
         }
     }
 }
-pub unsafe fn MPlayerID_To_ColorIndex_22(mut id: u16) -> PlayerColorType {
+pub unsafe fn MPlayerID_To_ColorIndex_23(mut id: u16) -> PlayerColorType {
     return (((id as i32) >> (4)) as PlayerColorType);
 }
-pub unsafe fn Build_MPlayerID_23(mut c_idx: i32, mut htype: HousesType) -> u16 {
+pub unsafe fn Build_MPlayerID_24(mut c_idx: i32, mut htype: HousesType) -> u16 {
     return ((((c_idx) << (4)) | (htype as i32)) as u16);
 }
 #[repr(C)]
@@ -1479,12 +1489,12 @@ impl Default for TcpipManagerClass {
         }
     }
 }
-pub type anon_30 = u32;
-pub const anon_30_DDE_PACKET_START_MPLAYER_GAME: anon_30 = 0;
-pub const anon_30_DDE_PACKET_GAME_RESULTS: anon_30 = 1;
-pub const anon_30_DDE_PACKET_HEART_BEAT: anon_30 = 2;
-pub const anon_30_DDE_TICKLE: anon_30 = 3;
-pub const anon_30_DDE_CONNECTION_FAILED: anon_30 = 4;
+pub type anon_31 = u32;
+pub const anon_31_DDE_PACKET_START_MPLAYER_GAME: anon_31 = 0;
+pub const anon_31_DDE_PACKET_GAME_RESULTS: anon_31 = 1;
+pub const anon_31_DDE_PACKET_HEART_BEAT: anon_31 = 2;
+pub const anon_31_DDE_TICKLE: anon_31 = 3;
+pub const anon_31_DDE_CONNECTION_FAILED: anon_31 = 4;
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct DDEServerClass {
@@ -1635,168 +1645,168 @@ impl Default for CCMessageBox {
         }
     }
 }
-pub type anon_83 = u32;
-pub const anon_83_COMMAND_AND_CONQUER: anon_83 = 43521;
+pub type anon_84 = u32;
+pub const anon_84_COMMAND_AND_CONQUER: anon_84 = 43521;
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct IPXGlobalConnClass {}
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_CallBackCalls_84_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_CallBackCalls_84_SyncCell<T> {
+struct Stub_CallBackCalls_85_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_CallBackCalls_85_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_CallBackCalls_84_SyncCell<T> {}
-unsafe impl<T> Send for Stub_CallBackCalls_84_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_CallBackCalls_85_SyncCell<T> {}
+unsafe impl<T> Send for Stub_CallBackCalls_85_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_CallBackCalls_84() -> Stub_CallBackCalls_84_SyncCell<i32> {
-    Stub_CallBackCalls_84_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_CallBackCalls_85() -> Stub_CallBackCalls_85_SyncCell<i32> {
+    Stub_CallBackCalls_85_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_CallBackCalls_84: std::sync::OnceLock<Stub_CallBackCalls_84_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_CallBackCalls_85: std::sync::OnceLock<Stub_CallBackCalls_85_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_CallBackCalls_84_get() -> &'static i32 {
-    &Stub_CallBackCalls_84.get_or_init(|| unsafe { __static_init_Stub_CallBackCalls_84() }).0
+pub unsafe fn Stub_CallBackCalls_85_get() -> &'static i32 {
+    &Stub_CallBackCalls_85.get_or_init(|| unsafe { __static_init_Stub_CallBackCalls_85() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_CallBackCalls_84_get_mut() -> &'static mut i32 {
-    let cell = Stub_CallBackCalls_84.get_or_init(|| unsafe { __static_init_Stub_CallBackCalls_84() });
-    &mut (*(cell as *const Stub_CallBackCalls_84_SyncCell<i32> as *mut Stub_CallBackCalls_84_SyncCell<i32>)).0
+pub unsafe fn Stub_CallBackCalls_85_get_mut() -> &'static mut i32 {
+    let cell = Stub_CallBackCalls_85.get_or_init(|| unsafe { __static_init_Stub_CallBackCalls_85() });
+    &mut (*(cell as *const Stub_CallBackCalls_85_SyncCell<i32> as *mut Stub_CallBackCalls_85_SyncCell<i32>)).0
 }
-pub unsafe fn Call_Back_115() {
-    (*Stub_CallBackCalls_84_get_mut()).postfix_inc();
+pub unsafe fn Call_Back_116() {
+    (*Stub_CallBackCalls_85_get_mut()).postfix_inc();
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct InputQueue_116_SyncCell<T>(T);
-impl<T> std::ops::Deref for InputQueue_116_SyncCell<T> {
+struct InputQueue_117_SyncCell<T>(T);
+impl<T> std::ops::Deref for InputQueue_117_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for InputQueue_116_SyncCell<T> {}
-unsafe impl<T> Send for InputQueue_116_SyncCell<T> {}
+unsafe impl<T> Sync for InputQueue_117_SyncCell<T> {}
+unsafe impl<T> Send for InputQueue_117_SyncCell<T> {}
 
-unsafe fn __static_init_InputQueue_116() -> InputQueue_116_SyncCell<[i32; 256]> {
-    InputQueue_116_SyncCell(unsafe {  [0_i32; 256] 
+unsafe fn __static_init_InputQueue_117() -> InputQueue_117_SyncCell<[i32; 256]> {
+    InputQueue_117_SyncCell(unsafe {  [0_i32; 256] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static InputQueue_116: std::sync::OnceLock<InputQueue_116_SyncCell<[i32; 256]>> = std::sync::OnceLock::new();
+pub static InputQueue_117: std::sync::OnceLock<InputQueue_117_SyncCell<[i32; 256]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn InputQueue_116_get() -> &'static [i32; 256] {
-    &InputQueue_116.get_or_init(|| unsafe { __static_init_InputQueue_116() }).0
+pub unsafe fn InputQueue_117_get() -> &'static [i32; 256] {
+    &InputQueue_117.get_or_init(|| unsafe { __static_init_InputQueue_117() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn InputQueue_116_get_mut() -> &'static mut [i32; 256] {
-    let cell = InputQueue_116.get_or_init(|| unsafe { __static_init_InputQueue_116() });
-    &mut (*(cell as *const InputQueue_116_SyncCell<[i32; 256]> as *mut InputQueue_116_SyncCell<[i32; 256]>)).0
+pub unsafe fn InputQueue_117_get_mut() -> &'static mut [i32; 256] {
+    let cell = InputQueue_117.get_or_init(|| unsafe { __static_init_InputQueue_117() });
+    &mut (*(cell as *const InputQueue_117_SyncCell<[i32; 256]> as *mut InputQueue_117_SyncCell<[i32; 256]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct InputHead_117_SyncCell<T>(T);
-impl<T> std::ops::Deref for InputHead_117_SyncCell<T> {
+struct InputHead_118_SyncCell<T>(T);
+impl<T> std::ops::Deref for InputHead_118_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for InputHead_117_SyncCell<T> {}
-unsafe impl<T> Send for InputHead_117_SyncCell<T> {}
+unsafe impl<T> Sync for InputHead_118_SyncCell<T> {}
+unsafe impl<T> Send for InputHead_118_SyncCell<T> {}
 
-unsafe fn __static_init_InputHead_117() -> InputHead_117_SyncCell<i32> {
-    InputHead_117_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_InputHead_118() -> InputHead_118_SyncCell<i32> {
+    InputHead_118_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static InputHead_117: std::sync::OnceLock<InputHead_117_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static InputHead_118: std::sync::OnceLock<InputHead_118_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn InputHead_117_get() -> &'static i32 {
-    &InputHead_117.get_or_init(|| unsafe { __static_init_InputHead_117() }).0
+pub unsafe fn InputHead_118_get() -> &'static i32 {
+    &InputHead_118.get_or_init(|| unsafe { __static_init_InputHead_118() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn InputHead_117_get_mut() -> &'static mut i32 {
-    let cell = InputHead_117.get_or_init(|| unsafe { __static_init_InputHead_117() });
-    &mut (*(cell as *const InputHead_117_SyncCell<i32> as *mut InputHead_117_SyncCell<i32>)).0
+pub unsafe fn InputHead_118_get_mut() -> &'static mut i32 {
+    let cell = InputHead_118.get_or_init(|| unsafe { __static_init_InputHead_118() });
+    &mut (*(cell as *const InputHead_118_SyncCell<i32> as *mut InputHead_118_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct InputTail_118_SyncCell<T>(T);
-impl<T> std::ops::Deref for InputTail_118_SyncCell<T> {
+struct InputTail_119_SyncCell<T>(T);
+impl<T> std::ops::Deref for InputTail_119_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for InputTail_118_SyncCell<T> {}
-unsafe impl<T> Send for InputTail_118_SyncCell<T> {}
+unsafe impl<T> Sync for InputTail_119_SyncCell<T> {}
+unsafe impl<T> Send for InputTail_119_SyncCell<T> {}
 
-unsafe fn __static_init_InputTail_118() -> InputTail_118_SyncCell<i32> {
-    InputTail_118_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_InputTail_119() -> InputTail_119_SyncCell<i32> {
+    InputTail_119_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static InputTail_118: std::sync::OnceLock<InputTail_118_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static InputTail_119: std::sync::OnceLock<InputTail_119_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn InputTail_118_get() -> &'static i32 {
-    &InputTail_118.get_or_init(|| unsafe { __static_init_InputTail_118() }).0
+pub unsafe fn InputTail_119_get() -> &'static i32 {
+    &InputTail_119.get_or_init(|| unsafe { __static_init_InputTail_119() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn InputTail_118_get_mut() -> &'static mut i32 {
-    let cell = InputTail_118.get_or_init(|| unsafe { __static_init_InputTail_118() });
-    &mut (*(cell as *const InputTail_118_SyncCell<i32> as *mut InputTail_118_SyncCell<i32>)).0
+pub unsafe fn InputTail_119_get_mut() -> &'static mut i32 {
+    let cell = InputTail_119.get_or_init(|| unsafe { __static_init_InputTail_119() });
+    &mut (*(cell as *const InputTail_119_SyncCell<i32> as *mut InputTail_119_SyncCell<i32>)).0
 }
-pub unsafe fn Stub_PushKey_119(mut key: i32) {
-    (*InputQueue_116_get_mut())
-        [((*InputTail_118_get_mut()) % (256)) as usize] = key;
-    (*InputTail_118_get_mut()).postfix_inc();
+pub unsafe fn Stub_PushKey_120(mut key: i32) {
+    (*InputQueue_117_get_mut())
+        [((*InputTail_119_get_mut()) % (256)) as usize] = key;
+    (*InputTail_119_get_mut()).postfix_inc();
 }
-pub unsafe fn Stub_ClearKeys_120() {
-    (*InputHead_117_get_mut()) = 0;
-    (*InputTail_118_get_mut()) = 0;
+pub unsafe fn Stub_ClearKeys_121() {
+    (*InputHead_118_get_mut()) = 0;
+    (*InputTail_119_get_mut()) = 0;
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GlobalQueue_121_SyncCell<T>(T);
-impl<T> std::ops::Deref for GlobalQueue_121_SyncCell<T> {
+struct GlobalQueue_122_SyncCell<T>(T);
+impl<T> std::ops::Deref for GlobalQueue_122_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GlobalQueue_121_SyncCell<T> {}
-unsafe impl<T> Send for GlobalQueue_121_SyncCell<T> {}
+unsafe impl<T> Sync for GlobalQueue_122_SyncCell<T> {}
+unsafe impl<T> Send for GlobalQueue_122_SyncCell<T> {}
 
-unsafe fn __static_init_GlobalQueue_121() -> GlobalQueue_121_SyncCell<[GlobalPacketType; 64]> {
-    GlobalQueue_121_SyncCell(unsafe { 
+unsafe fn __static_init_GlobalQueue_122() -> GlobalQueue_122_SyncCell<[GlobalPacketType; 64]> {
+    GlobalQueue_122_SyncCell(unsafe { 
         std::array::from_fn::<_, 64, _>(|_| {
             let mut __v: GlobalPacketType = std::mem::zeroed();
             
@@ -1807,35 +1817,35 @@ unsafe fn __static_init_GlobalQueue_121() -> GlobalQueue_121_SyncCell<[GlobalPac
 }
 
 /// The static, initialised exactly once.
-pub static GlobalQueue_121: std::sync::OnceLock<GlobalQueue_121_SyncCell<[GlobalPacketType; 64]>> = std::sync::OnceLock::new();
+pub static GlobalQueue_122: std::sync::OnceLock<GlobalQueue_122_SyncCell<[GlobalPacketType; 64]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalQueue_121_get() -> &'static [GlobalPacketType; 64] {
-    &GlobalQueue_121.get_or_init(|| unsafe { __static_init_GlobalQueue_121() }).0
+pub unsafe fn GlobalQueue_122_get() -> &'static [GlobalPacketType; 64] {
+    &GlobalQueue_122.get_or_init(|| unsafe { __static_init_GlobalQueue_122() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalQueue_121_get_mut() -> &'static mut [GlobalPacketType; 64] {
-    let cell = GlobalQueue_121.get_or_init(|| unsafe { __static_init_GlobalQueue_121() });
-    &mut (*(cell as *const GlobalQueue_121_SyncCell<[GlobalPacketType; 64]> as *mut GlobalQueue_121_SyncCell<[GlobalPacketType; 64]>)).0
+pub unsafe fn GlobalQueue_122_get_mut() -> &'static mut [GlobalPacketType; 64] {
+    let cell = GlobalQueue_122.get_or_init(|| unsafe { __static_init_GlobalQueue_122() });
+    &mut (*(cell as *const GlobalQueue_122_SyncCell<[GlobalPacketType; 64]> as *mut GlobalQueue_122_SyncCell<[GlobalPacketType; 64]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GlobalAddrQueue_122_SyncCell<T>(T);
-impl<T> std::ops::Deref for GlobalAddrQueue_122_SyncCell<T> {
+struct GlobalAddrQueue_123_SyncCell<T>(T);
+impl<T> std::ops::Deref for GlobalAddrQueue_123_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GlobalAddrQueue_122_SyncCell<T> {}
-unsafe impl<T> Send for GlobalAddrQueue_122_SyncCell<T> {}
+unsafe impl<T> Sync for GlobalAddrQueue_123_SyncCell<T> {}
+unsafe impl<T> Send for GlobalAddrQueue_123_SyncCell<T> {}
 
-unsafe fn __static_init_GlobalAddrQueue_122() -> GlobalAddrQueue_122_SyncCell<[IPXAddressClass; 64]> {
-    GlobalAddrQueue_122_SyncCell(unsafe { 
+unsafe fn __static_init_GlobalAddrQueue_123() -> GlobalAddrQueue_123_SyncCell<[IPXAddressClass; 64]> {
+    GlobalAddrQueue_123_SyncCell(unsafe { 
         std::array::from_fn::<_, 64, _>(|_| {
             let mut __v: IPXAddressClass = std::mem::zeroed();
             
@@ -1846,1342 +1856,1342 @@ unsafe fn __static_init_GlobalAddrQueue_122() -> GlobalAddrQueue_122_SyncCell<[I
 }
 
 /// The static, initialised exactly once.
-pub static GlobalAddrQueue_122: std::sync::OnceLock<GlobalAddrQueue_122_SyncCell<[IPXAddressClass; 64]>> = std::sync::OnceLock::new();
+pub static GlobalAddrQueue_123: std::sync::OnceLock<GlobalAddrQueue_123_SyncCell<[IPXAddressClass; 64]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalAddrQueue_122_get() -> &'static [IPXAddressClass; 64] {
-    &GlobalAddrQueue_122.get_or_init(|| unsafe { __static_init_GlobalAddrQueue_122() }).0
+pub unsafe fn GlobalAddrQueue_123_get() -> &'static [IPXAddressClass; 64] {
+    &GlobalAddrQueue_123.get_or_init(|| unsafe { __static_init_GlobalAddrQueue_123() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalAddrQueue_122_get_mut() -> &'static mut [IPXAddressClass; 64] {
-    let cell = GlobalAddrQueue_122.get_or_init(|| unsafe { __static_init_GlobalAddrQueue_122() });
-    &mut (*(cell as *const GlobalAddrQueue_122_SyncCell<[IPXAddressClass; 64]> as *mut GlobalAddrQueue_122_SyncCell<[IPXAddressClass; 64]>)).0
+pub unsafe fn GlobalAddrQueue_123_get_mut() -> &'static mut [IPXAddressClass; 64] {
+    let cell = GlobalAddrQueue_123.get_or_init(|| unsafe { __static_init_GlobalAddrQueue_123() });
+    &mut (*(cell as *const GlobalAddrQueue_123_SyncCell<[IPXAddressClass; 64]> as *mut GlobalAddrQueue_123_SyncCell<[IPXAddressClass; 64]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GlobalHead_123_SyncCell<T>(T);
-impl<T> std::ops::Deref for GlobalHead_123_SyncCell<T> {
+struct GlobalHead_124_SyncCell<T>(T);
+impl<T> std::ops::Deref for GlobalHead_124_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GlobalHead_123_SyncCell<T> {}
-unsafe impl<T> Send for GlobalHead_123_SyncCell<T> {}
+unsafe impl<T> Sync for GlobalHead_124_SyncCell<T> {}
+unsafe impl<T> Send for GlobalHead_124_SyncCell<T> {}
 
-unsafe fn __static_init_GlobalHead_123() -> GlobalHead_123_SyncCell<i32> {
-    GlobalHead_123_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_GlobalHead_124() -> GlobalHead_124_SyncCell<i32> {
+    GlobalHead_124_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static GlobalHead_123: std::sync::OnceLock<GlobalHead_123_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static GlobalHead_124: std::sync::OnceLock<GlobalHead_124_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalHead_123_get() -> &'static i32 {
-    &GlobalHead_123.get_or_init(|| unsafe { __static_init_GlobalHead_123() }).0
+pub unsafe fn GlobalHead_124_get() -> &'static i32 {
+    &GlobalHead_124.get_or_init(|| unsafe { __static_init_GlobalHead_124() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalHead_123_get_mut() -> &'static mut i32 {
-    let cell = GlobalHead_123.get_or_init(|| unsafe { __static_init_GlobalHead_123() });
-    &mut (*(cell as *const GlobalHead_123_SyncCell<i32> as *mut GlobalHead_123_SyncCell<i32>)).0
+pub unsafe fn GlobalHead_124_get_mut() -> &'static mut i32 {
+    let cell = GlobalHead_124.get_or_init(|| unsafe { __static_init_GlobalHead_124() });
+    &mut (*(cell as *const GlobalHead_124_SyncCell<i32> as *mut GlobalHead_124_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GlobalTail_124_SyncCell<T>(T);
-impl<T> std::ops::Deref for GlobalTail_124_SyncCell<T> {
+struct GlobalTail_125_SyncCell<T>(T);
+impl<T> std::ops::Deref for GlobalTail_125_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GlobalTail_124_SyncCell<T> {}
-unsafe impl<T> Send for GlobalTail_124_SyncCell<T> {}
+unsafe impl<T> Sync for GlobalTail_125_SyncCell<T> {}
+unsafe impl<T> Send for GlobalTail_125_SyncCell<T> {}
 
-unsafe fn __static_init_GlobalTail_124() -> GlobalTail_124_SyncCell<i32> {
-    GlobalTail_124_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_GlobalTail_125() -> GlobalTail_125_SyncCell<i32> {
+    GlobalTail_125_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static GlobalTail_124: std::sync::OnceLock<GlobalTail_124_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static GlobalTail_125: std::sync::OnceLock<GlobalTail_125_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalTail_124_get() -> &'static i32 {
-    &GlobalTail_124.get_or_init(|| unsafe { __static_init_GlobalTail_124() }).0
+pub unsafe fn GlobalTail_125_get() -> &'static i32 {
+    &GlobalTail_125.get_or_init(|| unsafe { __static_init_GlobalTail_125() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GlobalTail_124_get_mut() -> &'static mut i32 {
-    let cell = GlobalTail_124.get_or_init(|| unsafe { __static_init_GlobalTail_124() });
-    &mut (*(cell as *const GlobalTail_124_SyncCell<i32> as *mut GlobalTail_124_SyncCell<i32>)).0
+pub unsafe fn GlobalTail_125_get_mut() -> &'static mut i32 {
+    let cell = GlobalTail_125.get_or_init(|| unsafe { __static_init_GlobalTail_125() });
+    &mut (*(cell as *const GlobalTail_125_SyncCell<i32> as *mut GlobalTail_125_SyncCell<i32>)).0
 }
-pub unsafe fn Stub_PushGlobalPacket_125(
+pub unsafe fn Stub_PushGlobalPacket_126(
     packet: *const GlobalPacketType,
     address: *const IPXAddressClass,
 ) {
-    (*GlobalQueue_121_get_mut())
-        [((*GlobalTail_124_get_mut()) % (64)) as usize] =
+    (*GlobalQueue_122_get_mut())
+        [((*GlobalTail_125_get_mut()) % (64)) as usize] =
         (*packet);
-    (*GlobalAddrQueue_122_get_mut())
-        [((*GlobalTail_124_get_mut()) % (64)) as usize] =
+    (*GlobalAddrQueue_123_get_mut())
+        [((*GlobalTail_125_get_mut()) % (64)) as usize] =
         (*address);
-    (*GlobalTail_124_get_mut()).postfix_inc();
+    (*GlobalTail_125_get_mut()).postfix_inc();
 }
-pub unsafe fn Stub_ClearGlobalPackets_126() {
-    (*GlobalHead_123_get_mut()) = 0;
-    (*GlobalTail_124_get_mut()) = 0;
+pub unsafe fn Stub_ClearGlobalPackets_127() {
+    (*GlobalHead_124_get_mut()) = 0;
+    (*GlobalTail_125_get_mut()) = 0;
 }
-pub unsafe fn Stub_PendingGlobalPackets_127() -> i32 {
-    return ((*GlobalTail_124_get_mut())
-        - (*GlobalHead_123_get_mut()));
+pub unsafe fn Stub_PendingGlobalPackets_128() -> i32 {
+    return ((*GlobalTail_125_get_mut())
+        - (*GlobalHead_124_get_mut()));
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_VersionValue_85_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_VersionValue_85_SyncCell<T> {
+struct Stub_VersionValue_86_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_VersionValue_86_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_VersionValue_85_SyncCell<T> {}
-unsafe impl<T> Send for Stub_VersionValue_85_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_VersionValue_86_SyncCell<T> {}
+unsafe impl<T> Send for Stub_VersionValue_86_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_VersionValue_85() -> Stub_VersionValue_85_SyncCell<i32> {
-    Stub_VersionValue_85_SyncCell(unsafe {  2 
+unsafe fn __static_init_Stub_VersionValue_86() -> Stub_VersionValue_86_SyncCell<i32> {
+    Stub_VersionValue_86_SyncCell(unsafe {  2 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_VersionValue_85: std::sync::OnceLock<Stub_VersionValue_85_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_VersionValue_86: std::sync::OnceLock<Stub_VersionValue_86_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_VersionValue_85_get() -> &'static i32 {
-    &Stub_VersionValue_85.get_or_init(|| unsafe { __static_init_Stub_VersionValue_85() }).0
+pub unsafe fn Stub_VersionValue_86_get() -> &'static i32 {
+    &Stub_VersionValue_86.get_or_init(|| unsafe { __static_init_Stub_VersionValue_86() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_VersionValue_85_get_mut() -> &'static mut i32 {
-    let cell = Stub_VersionValue_85.get_or_init(|| unsafe { __static_init_Stub_VersionValue_85() });
-    &mut (*(cell as *const Stub_VersionValue_85_SyncCell<i32> as *mut Stub_VersionValue_85_SyncCell<i32>)).0
+pub unsafe fn Stub_VersionValue_86_get_mut() -> &'static mut i32 {
+    let cell = Stub_VersionValue_86.get_or_init(|| unsafe { __static_init_Stub_VersionValue_86() });
+    &mut (*(cell as *const Stub_VersionValue_86_SyncCell<i32> as *mut Stub_VersionValue_86_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_ReadSettingsCalls_86_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_ReadSettingsCalls_86_SyncCell<T> {
+struct Stub_ReadSettingsCalls_87_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_ReadSettingsCalls_87_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_ReadSettingsCalls_86_SyncCell<T> {}
-unsafe impl<T> Send for Stub_ReadSettingsCalls_86_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_ReadSettingsCalls_87_SyncCell<T> {}
+unsafe impl<T> Send for Stub_ReadSettingsCalls_87_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_ReadSettingsCalls_86() -> Stub_ReadSettingsCalls_86_SyncCell<i32> {
-    Stub_ReadSettingsCalls_86_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_ReadSettingsCalls_87() -> Stub_ReadSettingsCalls_87_SyncCell<i32> {
+    Stub_ReadSettingsCalls_87_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_ReadSettingsCalls_86: std::sync::OnceLock<Stub_ReadSettingsCalls_86_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_ReadSettingsCalls_87: std::sync::OnceLock<Stub_ReadSettingsCalls_87_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_ReadSettingsCalls_86_get() -> &'static i32 {
-    &Stub_ReadSettingsCalls_86.get_or_init(|| unsafe { __static_init_Stub_ReadSettingsCalls_86() }).0
+pub unsafe fn Stub_ReadSettingsCalls_87_get() -> &'static i32 {
+    &Stub_ReadSettingsCalls_87.get_or_init(|| unsafe { __static_init_Stub_ReadSettingsCalls_87() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_ReadSettingsCalls_86_get_mut() -> &'static mut i32 {
-    let cell = Stub_ReadSettingsCalls_86.get_or_init(|| unsafe { __static_init_Stub_ReadSettingsCalls_86() });
-    &mut (*(cell as *const Stub_ReadSettingsCalls_86_SyncCell<i32> as *mut Stub_ReadSettingsCalls_86_SyncCell<i32>)).0
+pub unsafe fn Stub_ReadSettingsCalls_87_get_mut() -> &'static mut i32 {
+    let cell = Stub_ReadSettingsCalls_87.get_or_init(|| unsafe { __static_init_Stub_ReadSettingsCalls_87() });
+    &mut (*(cell as *const Stub_ReadSettingsCalls_87_SyncCell<i32> as *mut Stub_ReadSettingsCalls_87_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_WriteSettingsCalls_87_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_WriteSettingsCalls_87_SyncCell<T> {
+struct Stub_WriteSettingsCalls_88_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_WriteSettingsCalls_88_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_WriteSettingsCalls_87_SyncCell<T> {}
-unsafe impl<T> Send for Stub_WriteSettingsCalls_87_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_WriteSettingsCalls_88_SyncCell<T> {}
+unsafe impl<T> Send for Stub_WriteSettingsCalls_88_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_WriteSettingsCalls_87() -> Stub_WriteSettingsCalls_87_SyncCell<i32> {
-    Stub_WriteSettingsCalls_87_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_WriteSettingsCalls_88() -> Stub_WriteSettingsCalls_88_SyncCell<i32> {
+    Stub_WriteSettingsCalls_88_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_WriteSettingsCalls_87: std::sync::OnceLock<Stub_WriteSettingsCalls_87_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_WriteSettingsCalls_88: std::sync::OnceLock<Stub_WriteSettingsCalls_88_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_WriteSettingsCalls_87_get() -> &'static i32 {
-    &Stub_WriteSettingsCalls_87.get_or_init(|| unsafe { __static_init_Stub_WriteSettingsCalls_87() }).0
+pub unsafe fn Stub_WriteSettingsCalls_88_get() -> &'static i32 {
+    &Stub_WriteSettingsCalls_88.get_or_init(|| unsafe { __static_init_Stub_WriteSettingsCalls_88() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_WriteSettingsCalls_87_get_mut() -> &'static mut i32 {
-    let cell = Stub_WriteSettingsCalls_87.get_or_init(|| unsafe { __static_init_Stub_WriteSettingsCalls_87() });
-    &mut (*(cell as *const Stub_WriteSettingsCalls_87_SyncCell<i32> as *mut Stub_WriteSettingsCalls_87_SyncCell<i32>)).0
+pub unsafe fn Stub_WriteSettingsCalls_88_get_mut() -> &'static mut i32 {
+    let cell = Stub_WriteSettingsCalls_88.get_or_init(|| unsafe { __static_init_Stub_WriteSettingsCalls_88() });
+    &mut (*(cell as *const Stub_WriteSettingsCalls_88_SyncCell<i32> as *mut Stub_WriteSettingsCalls_88_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_SpawnWChatResult_88_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_SpawnWChatResult_88_SyncCell<T> {
+struct Stub_SpawnWChatResult_89_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_SpawnWChatResult_89_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_SpawnWChatResult_88_SyncCell<T> {}
-unsafe impl<T> Send for Stub_SpawnWChatResult_88_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_SpawnWChatResult_89_SyncCell<T> {}
+unsafe impl<T> Send for Stub_SpawnWChatResult_89_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_SpawnWChatResult_88() -> Stub_SpawnWChatResult_88_SyncCell<i32> {
-    Stub_SpawnWChatResult_88_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_SpawnWChatResult_89() -> Stub_SpawnWChatResult_89_SyncCell<i32> {
+    Stub_SpawnWChatResult_89_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_SpawnWChatResult_88: std::sync::OnceLock<Stub_SpawnWChatResult_88_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_SpawnWChatResult_89: std::sync::OnceLock<Stub_SpawnWChatResult_89_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SpawnWChatResult_88_get() -> &'static i32 {
-    &Stub_SpawnWChatResult_88.get_or_init(|| unsafe { __static_init_Stub_SpawnWChatResult_88() }).0
+pub unsafe fn Stub_SpawnWChatResult_89_get() -> &'static i32 {
+    &Stub_SpawnWChatResult_89.get_or_init(|| unsafe { __static_init_Stub_SpawnWChatResult_89() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SpawnWChatResult_88_get_mut() -> &'static mut i32 {
-    let cell = Stub_SpawnWChatResult_88.get_or_init(|| unsafe { __static_init_Stub_SpawnWChatResult_88() });
-    &mut (*(cell as *const Stub_SpawnWChatResult_88_SyncCell<i32> as *mut Stub_SpawnWChatResult_88_SyncCell<i32>)).0
+pub unsafe fn Stub_SpawnWChatResult_89_get_mut() -> &'static mut i32 {
+    let cell = Stub_SpawnWChatResult_89.get_or_init(|| unsafe { __static_init_Stub_SpawnWChatResult_89() });
+    &mut (*(cell as *const Stub_SpawnWChatResult_89_SyncCell<i32> as *mut Stub_SpawnWChatResult_89_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_SendDDECalls_89_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_SendDDECalls_89_SyncCell<T> {
+struct Stub_SendDDECalls_90_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_SendDDECalls_90_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_SendDDECalls_89_SyncCell<T> {}
-unsafe impl<T> Send for Stub_SendDDECalls_89_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_SendDDECalls_90_SyncCell<T> {}
+unsafe impl<T> Send for Stub_SendDDECalls_90_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_SendDDECalls_89() -> Stub_SendDDECalls_89_SyncCell<i32> {
-    Stub_SendDDECalls_89_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_SendDDECalls_90() -> Stub_SendDDECalls_90_SyncCell<i32> {
+    Stub_SendDDECalls_90_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_SendDDECalls_89: std::sync::OnceLock<Stub_SendDDECalls_89_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_SendDDECalls_90: std::sync::OnceLock<Stub_SendDDECalls_90_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SendDDECalls_89_get() -> &'static i32 {
-    &Stub_SendDDECalls_89.get_or_init(|| unsafe { __static_init_Stub_SendDDECalls_89() }).0
+pub unsafe fn Stub_SendDDECalls_90_get() -> &'static i32 {
+    &Stub_SendDDECalls_90.get_or_init(|| unsafe { __static_init_Stub_SendDDECalls_90() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SendDDECalls_89_get_mut() -> &'static mut i32 {
-    let cell = Stub_SendDDECalls_89.get_or_init(|| unsafe { __static_init_Stub_SendDDECalls_89() });
-    &mut (*(cell as *const Stub_SendDDECalls_89_SyncCell<i32> as *mut Stub_SendDDECalls_89_SyncCell<i32>)).0
+pub unsafe fn Stub_SendDDECalls_90_get_mut() -> &'static mut i32 {
+    let cell = Stub_SendDDECalls_90.get_or_init(|| unsafe { __static_init_Stub_SendDDECalls_90() });
+    &mut (*(cell as *const Stub_SendDDECalls_90_SyncCell<i32> as *mut Stub_SendDDECalls_90_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_SendDDEResult_90_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_SendDDEResult_90_SyncCell<T> {
+struct Stub_SendDDEResult_91_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_SendDDEResult_91_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_SendDDEResult_90_SyncCell<T> {}
-unsafe impl<T> Send for Stub_SendDDEResult_90_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_SendDDEResult_91_SyncCell<T> {}
+unsafe impl<T> Send for Stub_SendDDEResult_91_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_SendDDEResult_90() -> Stub_SendDDEResult_90_SyncCell<i32> {
-    Stub_SendDDEResult_90_SyncCell(unsafe {  1 
+unsafe fn __static_init_Stub_SendDDEResult_91() -> Stub_SendDDEResult_91_SyncCell<i32> {
+    Stub_SendDDEResult_91_SyncCell(unsafe {  1 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_SendDDEResult_90: std::sync::OnceLock<Stub_SendDDEResult_90_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_SendDDEResult_91: std::sync::OnceLock<Stub_SendDDEResult_91_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SendDDEResult_90_get() -> &'static i32 {
-    &Stub_SendDDEResult_90.get_or_init(|| unsafe { __static_init_Stub_SendDDEResult_90() }).0
+pub unsafe fn Stub_SendDDEResult_91_get() -> &'static i32 {
+    &Stub_SendDDEResult_91.get_or_init(|| unsafe { __static_init_Stub_SendDDEResult_91() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SendDDEResult_90_get_mut() -> &'static mut i32 {
-    let cell = Stub_SendDDEResult_90.get_or_init(|| unsafe { __static_init_Stub_SendDDEResult_90() });
-    &mut (*(cell as *const Stub_SendDDEResult_90_SyncCell<i32> as *mut Stub_SendDDEResult_90_SyncCell<i32>)).0
+pub unsafe fn Stub_SendDDEResult_91_get_mut() -> &'static mut i32 {
+    let cell = Stub_SendDDEResult_91.get_or_init(|| unsafe { __static_init_Stub_SendDDEResult_91() });
+    &mut (*(cell as *const Stub_SendDDEResult_91_SyncCell<i32> as *mut Stub_SendDDEResult_91_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_MessageBoxCalls_91_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_MessageBoxCalls_91_SyncCell<T> {
+struct Stub_MessageBoxCalls_92_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_MessageBoxCalls_92_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_MessageBoxCalls_91_SyncCell<T> {}
-unsafe impl<T> Send for Stub_MessageBoxCalls_91_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_MessageBoxCalls_92_SyncCell<T> {}
+unsafe impl<T> Send for Stub_MessageBoxCalls_92_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_MessageBoxCalls_91() -> Stub_MessageBoxCalls_91_SyncCell<i32> {
-    Stub_MessageBoxCalls_91_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_MessageBoxCalls_92() -> Stub_MessageBoxCalls_92_SyncCell<i32> {
+    Stub_MessageBoxCalls_92_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_MessageBoxCalls_91: std::sync::OnceLock<Stub_MessageBoxCalls_91_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_MessageBoxCalls_92: std::sync::OnceLock<Stub_MessageBoxCalls_92_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_MessageBoxCalls_91_get() -> &'static i32 {
-    &Stub_MessageBoxCalls_91.get_or_init(|| unsafe { __static_init_Stub_MessageBoxCalls_91() }).0
+pub unsafe fn Stub_MessageBoxCalls_92_get() -> &'static i32 {
+    &Stub_MessageBoxCalls_92.get_or_init(|| unsafe { __static_init_Stub_MessageBoxCalls_92() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_MessageBoxCalls_91_get_mut() -> &'static mut i32 {
-    let cell = Stub_MessageBoxCalls_91.get_or_init(|| unsafe { __static_init_Stub_MessageBoxCalls_91() });
-    &mut (*(cell as *const Stub_MessageBoxCalls_91_SyncCell<i32> as *mut Stub_MessageBoxCalls_91_SyncCell<i32>)).0
+pub unsafe fn Stub_MessageBoxCalls_92_get_mut() -> &'static mut i32 {
+    let cell = Stub_MessageBoxCalls_92.get_or_init(|| unsafe { __static_init_Stub_MessageBoxCalls_92() });
+    &mut (*(cell as *const Stub_MessageBoxCalls_92_SyncCell<i32> as *mut Stub_MessageBoxCalls_92_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastMessageBoxText_92_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastMessageBoxText_92_SyncCell<T> {
+struct Stub_LastMessageBoxText_93_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastMessageBoxText_93_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastMessageBoxText_92_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastMessageBoxText_92_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastMessageBoxText_93_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastMessageBoxText_93_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastMessageBoxText_92() -> Stub_LastMessageBoxText_92_SyncCell<i32> {
-    Stub_LastMessageBoxText_92_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_LastMessageBoxText_93() -> Stub_LastMessageBoxText_93_SyncCell<i32> {
+    Stub_LastMessageBoxText_93_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastMessageBoxText_92: std::sync::OnceLock<Stub_LastMessageBoxText_92_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_LastMessageBoxText_93: std::sync::OnceLock<Stub_LastMessageBoxText_93_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastMessageBoxText_92_get() -> &'static i32 {
-    &Stub_LastMessageBoxText_92.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxText_92() }).0
+pub unsafe fn Stub_LastMessageBoxText_93_get() -> &'static i32 {
+    &Stub_LastMessageBoxText_93.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxText_93() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastMessageBoxText_92_get_mut() -> &'static mut i32 {
-    let cell = Stub_LastMessageBoxText_92.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxText_92() });
-    &mut (*(cell as *const Stub_LastMessageBoxText_92_SyncCell<i32> as *mut Stub_LastMessageBoxText_92_SyncCell<i32>)).0
+pub unsafe fn Stub_LastMessageBoxText_93_get_mut() -> &'static mut i32 {
+    let cell = Stub_LastMessageBoxText_93.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxText_93() });
+    &mut (*(cell as *const Stub_LastMessageBoxText_93_SyncCell<i32> as *mut Stub_LastMessageBoxText_93_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastMessageBoxCaption_93_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastMessageBoxCaption_93_SyncCell<T> {
+struct Stub_LastMessageBoxCaption_94_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastMessageBoxCaption_94_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastMessageBoxCaption_93_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastMessageBoxCaption_93_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastMessageBoxCaption_94_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastMessageBoxCaption_94_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastMessageBoxCaption_93() -> Stub_LastMessageBoxCaption_93_SyncCell<i32> {
-    Stub_LastMessageBoxCaption_93_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_LastMessageBoxCaption_94() -> Stub_LastMessageBoxCaption_94_SyncCell<i32> {
+    Stub_LastMessageBoxCaption_94_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastMessageBoxCaption_93: std::sync::OnceLock<Stub_LastMessageBoxCaption_93_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_LastMessageBoxCaption_94: std::sync::OnceLock<Stub_LastMessageBoxCaption_94_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastMessageBoxCaption_93_get() -> &'static i32 {
-    &Stub_LastMessageBoxCaption_93.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxCaption_93() }).0
+pub unsafe fn Stub_LastMessageBoxCaption_94_get() -> &'static i32 {
+    &Stub_LastMessageBoxCaption_94.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxCaption_94() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastMessageBoxCaption_93_get_mut() -> &'static mut i32 {
-    let cell = Stub_LastMessageBoxCaption_93.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxCaption_93() });
-    &mut (*(cell as *const Stub_LastMessageBoxCaption_93_SyncCell<i32> as *mut Stub_LastMessageBoxCaption_93_SyncCell<i32>)).0
+pub unsafe fn Stub_LastMessageBoxCaption_94_get_mut() -> &'static mut i32 {
+    let cell = Stub_LastMessageBoxCaption_94.get_or_init(|| unsafe { __static_init_Stub_LastMessageBoxCaption_94() });
+    &mut (*(cell as *const Stub_LastMessageBoxCaption_94_SyncCell<i32> as *mut Stub_LastMessageBoxCaption_94_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_DebugStringCalls_94_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_DebugStringCalls_94_SyncCell<T> {
+struct Stub_DebugStringCalls_95_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_DebugStringCalls_95_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_DebugStringCalls_94_SyncCell<T> {}
-unsafe impl<T> Send for Stub_DebugStringCalls_94_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_DebugStringCalls_95_SyncCell<T> {}
+unsafe impl<T> Send for Stub_DebugStringCalls_95_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_DebugStringCalls_94() -> Stub_DebugStringCalls_94_SyncCell<i32> {
-    Stub_DebugStringCalls_94_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_DebugStringCalls_95() -> Stub_DebugStringCalls_95_SyncCell<i32> {
+    Stub_DebugStringCalls_95_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_DebugStringCalls_94: std::sync::OnceLock<Stub_DebugStringCalls_94_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_DebugStringCalls_95: std::sync::OnceLock<Stub_DebugStringCalls_95_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_DebugStringCalls_94_get() -> &'static i32 {
-    &Stub_DebugStringCalls_94.get_or_init(|| unsafe { __static_init_Stub_DebugStringCalls_94() }).0
+pub unsafe fn Stub_DebugStringCalls_95_get() -> &'static i32 {
+    &Stub_DebugStringCalls_95.get_or_init(|| unsafe { __static_init_Stub_DebugStringCalls_95() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_DebugStringCalls_94_get_mut() -> &'static mut i32 {
-    let cell = Stub_DebugStringCalls_94.get_or_init(|| unsafe { __static_init_Stub_DebugStringCalls_94() });
-    &mut (*(cell as *const Stub_DebugStringCalls_94_SyncCell<i32> as *mut Stub_DebugStringCalls_94_SyncCell<i32>)).0
+pub unsafe fn Stub_DebugStringCalls_95_get_mut() -> &'static mut i32 {
+    let cell = Stub_DebugStringCalls_95.get_or_init(|| unsafe { __static_init_Stub_DebugStringCalls_95() });
+    &mut (*(cell as *const Stub_DebugStringCalls_95_SyncCell<i32> as *mut Stub_DebugStringCalls_95_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastDebugString_95_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastDebugString_95_SyncCell<T> {
+struct Stub_LastDebugString_96_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastDebugString_96_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastDebugString_95_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastDebugString_95_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastDebugString_96_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastDebugString_96_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastDebugString_95() -> Stub_LastDebugString_95_SyncCell<[c_char; 256]> {
-    Stub_LastDebugString_95_SyncCell(unsafe {  [(0 as c_char); 256] 
+unsafe fn __static_init_Stub_LastDebugString_96() -> Stub_LastDebugString_96_SyncCell<[c_char; 256]> {
+    Stub_LastDebugString_96_SyncCell(unsafe {  [(0 as c_char); 256] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastDebugString_95: std::sync::OnceLock<Stub_LastDebugString_95_SyncCell<[c_char; 256]>> = std::sync::OnceLock::new();
+pub static Stub_LastDebugString_96: std::sync::OnceLock<Stub_LastDebugString_96_SyncCell<[c_char; 256]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastDebugString_95_get() -> &'static [c_char; 256] {
-    &Stub_LastDebugString_95.get_or_init(|| unsafe { __static_init_Stub_LastDebugString_95() }).0
+pub unsafe fn Stub_LastDebugString_96_get() -> &'static [c_char; 256] {
+    &Stub_LastDebugString_96.get_or_init(|| unsafe { __static_init_Stub_LastDebugString_96() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastDebugString_95_get_mut() -> &'static mut [c_char; 256] {
-    let cell = Stub_LastDebugString_95.get_or_init(|| unsafe { __static_init_Stub_LastDebugString_95() });
-    &mut (*(cell as *const Stub_LastDebugString_95_SyncCell<[c_char; 256]> as *mut Stub_LastDebugString_95_SyncCell<[c_char; 256]>)).0
+pub unsafe fn Stub_LastDebugString_96_get_mut() -> &'static mut [c_char; 256] {
+    let cell = Stub_LastDebugString_96.get_or_init(|| unsafe { __static_init_Stub_LastDebugString_96() });
+    &mut (*(cell as *const Stub_LastDebugString_96_SyncCell<[c_char; 256]> as *mut Stub_LastDebugString_96_SyncCell<[c_char; 256]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_TextPrintCalls_96_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_TextPrintCalls_96_SyncCell<T> {
+struct Stub_TextPrintCalls_97_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_TextPrintCalls_97_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_TextPrintCalls_96_SyncCell<T> {}
-unsafe impl<T> Send for Stub_TextPrintCalls_96_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_TextPrintCalls_97_SyncCell<T> {}
+unsafe impl<T> Send for Stub_TextPrintCalls_97_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_TextPrintCalls_96() -> Stub_TextPrintCalls_96_SyncCell<i32> {
-    Stub_TextPrintCalls_96_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_TextPrintCalls_97() -> Stub_TextPrintCalls_97_SyncCell<i32> {
+    Stub_TextPrintCalls_97_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_TextPrintCalls_96: std::sync::OnceLock<Stub_TextPrintCalls_96_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_TextPrintCalls_97: std::sync::OnceLock<Stub_TextPrintCalls_97_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_TextPrintCalls_96_get() -> &'static i32 {
-    &Stub_TextPrintCalls_96.get_or_init(|| unsafe { __static_init_Stub_TextPrintCalls_96() }).0
+pub unsafe fn Stub_TextPrintCalls_97_get() -> &'static i32 {
+    &Stub_TextPrintCalls_97.get_or_init(|| unsafe { __static_init_Stub_TextPrintCalls_97() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_TextPrintCalls_96_get_mut() -> &'static mut i32 {
-    let cell = Stub_TextPrintCalls_96.get_or_init(|| unsafe { __static_init_Stub_TextPrintCalls_96() });
-    &mut (*(cell as *const Stub_TextPrintCalls_96_SyncCell<i32> as *mut Stub_TextPrintCalls_96_SyncCell<i32>)).0
+pub unsafe fn Stub_TextPrintCalls_97_get_mut() -> &'static mut i32 {
+    let cell = Stub_TextPrintCalls_97.get_or_init(|| unsafe { __static_init_Stub_TextPrintCalls_97() });
+    &mut (*(cell as *const Stub_TextPrintCalls_97_SyncCell<i32> as *mut Stub_TextPrintCalls_97_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastPrintText_97_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastPrintText_97_SyncCell<T> {
+struct Stub_LastPrintText_98_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastPrintText_98_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastPrintText_97_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastPrintText_97_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastPrintText_98_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastPrintText_98_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastPrintText_97() -> Stub_LastPrintText_97_SyncCell<[c_char; 256]> {
-    Stub_LastPrintText_97_SyncCell(unsafe {  [(0 as c_char); 256] 
+unsafe fn __static_init_Stub_LastPrintText_98() -> Stub_LastPrintText_98_SyncCell<[c_char; 256]> {
+    Stub_LastPrintText_98_SyncCell(unsafe {  [(0 as c_char); 256] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastPrintText_97: std::sync::OnceLock<Stub_LastPrintText_97_SyncCell<[c_char; 256]>> = std::sync::OnceLock::new();
+pub static Stub_LastPrintText_98: std::sync::OnceLock<Stub_LastPrintText_98_SyncCell<[c_char; 256]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintText_97_get() -> &'static [c_char; 256] {
-    &Stub_LastPrintText_97.get_or_init(|| unsafe { __static_init_Stub_LastPrintText_97() }).0
+pub unsafe fn Stub_LastPrintText_98_get() -> &'static [c_char; 256] {
+    &Stub_LastPrintText_98.get_or_init(|| unsafe { __static_init_Stub_LastPrintText_98() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintText_97_get_mut() -> &'static mut [c_char; 256] {
-    let cell = Stub_LastPrintText_97.get_or_init(|| unsafe { __static_init_Stub_LastPrintText_97() });
-    &mut (*(cell as *const Stub_LastPrintText_97_SyncCell<[c_char; 256]> as *mut Stub_LastPrintText_97_SyncCell<[c_char; 256]>)).0
+pub unsafe fn Stub_LastPrintText_98_get_mut() -> &'static mut [c_char; 256] {
+    let cell = Stub_LastPrintText_98.get_or_init(|| unsafe { __static_init_Stub_LastPrintText_98() });
+    &mut (*(cell as *const Stub_LastPrintText_98_SyncCell<[c_char; 256]> as *mut Stub_LastPrintText_98_SyncCell<[c_char; 256]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastPrintX_98_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastPrintX_98_SyncCell<T> {
+struct Stub_LastPrintX_99_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastPrintX_99_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastPrintX_98_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastPrintX_98_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastPrintX_99_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastPrintX_99_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastPrintX_98() -> Stub_LastPrintX_98_SyncCell<i32> {
-    Stub_LastPrintX_98_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_LastPrintX_99() -> Stub_LastPrintX_99_SyncCell<i32> {
+    Stub_LastPrintX_99_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastPrintX_98: std::sync::OnceLock<Stub_LastPrintX_98_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_LastPrintX_99: std::sync::OnceLock<Stub_LastPrintX_99_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintX_98_get() -> &'static i32 {
-    &Stub_LastPrintX_98.get_or_init(|| unsafe { __static_init_Stub_LastPrintX_98() }).0
+pub unsafe fn Stub_LastPrintX_99_get() -> &'static i32 {
+    &Stub_LastPrintX_99.get_or_init(|| unsafe { __static_init_Stub_LastPrintX_99() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintX_98_get_mut() -> &'static mut i32 {
-    let cell = Stub_LastPrintX_98.get_or_init(|| unsafe { __static_init_Stub_LastPrintX_98() });
-    &mut (*(cell as *const Stub_LastPrintX_98_SyncCell<i32> as *mut Stub_LastPrintX_98_SyncCell<i32>)).0
+pub unsafe fn Stub_LastPrintX_99_get_mut() -> &'static mut i32 {
+    let cell = Stub_LastPrintX_99.get_or_init(|| unsafe { __static_init_Stub_LastPrintX_99() });
+    &mut (*(cell as *const Stub_LastPrintX_99_SyncCell<i32> as *mut Stub_LastPrintX_99_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastPrintY_99_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastPrintY_99_SyncCell<T> {
+struct Stub_LastPrintY_100_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastPrintY_100_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastPrintY_99_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastPrintY_99_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastPrintY_100_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastPrintY_100_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastPrintY_99() -> Stub_LastPrintY_99_SyncCell<i32> {
-    Stub_LastPrintY_99_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_LastPrintY_100() -> Stub_LastPrintY_100_SyncCell<i32> {
+    Stub_LastPrintY_100_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastPrintY_99: std::sync::OnceLock<Stub_LastPrintY_99_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_LastPrintY_100: std::sync::OnceLock<Stub_LastPrintY_100_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintY_99_get() -> &'static i32 {
-    &Stub_LastPrintY_99.get_or_init(|| unsafe { __static_init_Stub_LastPrintY_99() }).0
+pub unsafe fn Stub_LastPrintY_100_get() -> &'static i32 {
+    &Stub_LastPrintY_100.get_or_init(|| unsafe { __static_init_Stub_LastPrintY_100() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintY_99_get_mut() -> &'static mut i32 {
-    let cell = Stub_LastPrintY_99.get_or_init(|| unsafe { __static_init_Stub_LastPrintY_99() });
-    &mut (*(cell as *const Stub_LastPrintY_99_SyncCell<i32> as *mut Stub_LastPrintY_99_SyncCell<i32>)).0
+pub unsafe fn Stub_LastPrintY_100_get_mut() -> &'static mut i32 {
+    let cell = Stub_LastPrintY_100.get_or_init(|| unsafe { __static_init_Stub_LastPrintY_100() });
+    &mut (*(cell as *const Stub_LastPrintY_100_SyncCell<i32> as *mut Stub_LastPrintY_100_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastPrintFore_100_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastPrintFore_100_SyncCell<T> {
+struct Stub_LastPrintFore_101_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastPrintFore_101_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastPrintFore_100_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastPrintFore_100_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastPrintFore_101_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastPrintFore_101_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastPrintFore_100() -> Stub_LastPrintFore_100_SyncCell<i32> {
-    Stub_LastPrintFore_100_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_LastPrintFore_101() -> Stub_LastPrintFore_101_SyncCell<i32> {
+    Stub_LastPrintFore_101_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastPrintFore_100: std::sync::OnceLock<Stub_LastPrintFore_100_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_LastPrintFore_101: std::sync::OnceLock<Stub_LastPrintFore_101_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintFore_100_get() -> &'static i32 {
-    &Stub_LastPrintFore_100.get_or_init(|| unsafe { __static_init_Stub_LastPrintFore_100() }).0
+pub unsafe fn Stub_LastPrintFore_101_get() -> &'static i32 {
+    &Stub_LastPrintFore_101.get_or_init(|| unsafe { __static_init_Stub_LastPrintFore_101() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintFore_100_get_mut() -> &'static mut i32 {
-    let cell = Stub_LastPrintFore_100.get_or_init(|| unsafe { __static_init_Stub_LastPrintFore_100() });
-    &mut (*(cell as *const Stub_LastPrintFore_100_SyncCell<i32> as *mut Stub_LastPrintFore_100_SyncCell<i32>)).0
+pub unsafe fn Stub_LastPrintFore_101_get_mut() -> &'static mut i32 {
+    let cell = Stub_LastPrintFore_101.get_or_init(|| unsafe { __static_init_Stub_LastPrintFore_101() });
+    &mut (*(cell as *const Stub_LastPrintFore_101_SyncCell<i32> as *mut Stub_LastPrintFore_101_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastPrintBack_101_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastPrintBack_101_SyncCell<T> {
+struct Stub_LastPrintBack_102_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastPrintBack_102_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastPrintBack_101_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastPrintBack_101_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastPrintBack_102_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastPrintBack_102_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastPrintBack_101() -> Stub_LastPrintBack_101_SyncCell<i32> {
-    Stub_LastPrintBack_101_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_LastPrintBack_102() -> Stub_LastPrintBack_102_SyncCell<i32> {
+    Stub_LastPrintBack_102_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastPrintBack_101: std::sync::OnceLock<Stub_LastPrintBack_101_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_LastPrintBack_102: std::sync::OnceLock<Stub_LastPrintBack_102_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintBack_101_get() -> &'static i32 {
-    &Stub_LastPrintBack_101.get_or_init(|| unsafe { __static_init_Stub_LastPrintBack_101() }).0
+pub unsafe fn Stub_LastPrintBack_102_get() -> &'static i32 {
+    &Stub_LastPrintBack_102.get_or_init(|| unsafe { __static_init_Stub_LastPrintBack_102() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintBack_101_get_mut() -> &'static mut i32 {
-    let cell = Stub_LastPrintBack_101.get_or_init(|| unsafe { __static_init_Stub_LastPrintBack_101() });
-    &mut (*(cell as *const Stub_LastPrintBack_101_SyncCell<i32> as *mut Stub_LastPrintBack_101_SyncCell<i32>)).0
+pub unsafe fn Stub_LastPrintBack_102_get_mut() -> &'static mut i32 {
+    let cell = Stub_LastPrintBack_102.get_or_init(|| unsafe { __static_init_Stub_LastPrintBack_102() });
+    &mut (*(cell as *const Stub_LastPrintBack_102_SyncCell<i32> as *mut Stub_LastPrintBack_102_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LastPrintFlags_102_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LastPrintFlags_102_SyncCell<T> {
+struct Stub_LastPrintFlags_103_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LastPrintFlags_103_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LastPrintFlags_102_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LastPrintFlags_102_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LastPrintFlags_103_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LastPrintFlags_103_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LastPrintFlags_102() -> Stub_LastPrintFlags_102_SyncCell<u16> {
-    Stub_LastPrintFlags_102_SyncCell(unsafe {  0_u16 
+unsafe fn __static_init_Stub_LastPrintFlags_103() -> Stub_LastPrintFlags_103_SyncCell<u16> {
+    Stub_LastPrintFlags_103_SyncCell(unsafe {  0_u16 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LastPrintFlags_102: std::sync::OnceLock<Stub_LastPrintFlags_102_SyncCell<u16>> = std::sync::OnceLock::new();
+pub static Stub_LastPrintFlags_103: std::sync::OnceLock<Stub_LastPrintFlags_103_SyncCell<u16>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintFlags_102_get() -> &'static u16 {
-    &Stub_LastPrintFlags_102.get_or_init(|| unsafe { __static_init_Stub_LastPrintFlags_102() }).0
+pub unsafe fn Stub_LastPrintFlags_103_get() -> &'static u16 {
+    &Stub_LastPrintFlags_103.get_or_init(|| unsafe { __static_init_Stub_LastPrintFlags_103() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LastPrintFlags_102_get_mut() -> &'static mut u16 {
-    let cell = Stub_LastPrintFlags_102.get_or_init(|| unsafe { __static_init_Stub_LastPrintFlags_102() });
-    &mut (*(cell as *const Stub_LastPrintFlags_102_SyncCell<u16> as *mut Stub_LastPrintFlags_102_SyncCell<u16>)).0
+pub unsafe fn Stub_LastPrintFlags_103_get_mut() -> &'static mut u16 {
+    let cell = Stub_LastPrintFlags_103.get_or_init(|| unsafe { __static_init_Stub_LastPrintFlags_103() });
+    &mut (*(cell as *const Stub_LastPrintFlags_103_SyncCell<u16> as *mut Stub_LastPrintFlags_103_SyncCell<u16>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_DialogBoxCalls_103_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_DialogBoxCalls_103_SyncCell<T> {
+struct Stub_DialogBoxCalls_104_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_DialogBoxCalls_104_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_DialogBoxCalls_103_SyncCell<T> {}
-unsafe impl<T> Send for Stub_DialogBoxCalls_103_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_DialogBoxCalls_104_SyncCell<T> {}
+unsafe impl<T> Send for Stub_DialogBoxCalls_104_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_DialogBoxCalls_103() -> Stub_DialogBoxCalls_103_SyncCell<i32> {
-    Stub_DialogBoxCalls_103_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_DialogBoxCalls_104() -> Stub_DialogBoxCalls_104_SyncCell<i32> {
+    Stub_DialogBoxCalls_104_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_DialogBoxCalls_103: std::sync::OnceLock<Stub_DialogBoxCalls_103_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_DialogBoxCalls_104: std::sync::OnceLock<Stub_DialogBoxCalls_104_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_DialogBoxCalls_103_get() -> &'static i32 {
-    &Stub_DialogBoxCalls_103.get_or_init(|| unsafe { __static_init_Stub_DialogBoxCalls_103() }).0
+pub unsafe fn Stub_DialogBoxCalls_104_get() -> &'static i32 {
+    &Stub_DialogBoxCalls_104.get_or_init(|| unsafe { __static_init_Stub_DialogBoxCalls_104() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_DialogBoxCalls_103_get_mut() -> &'static mut i32 {
-    let cell = Stub_DialogBoxCalls_103.get_or_init(|| unsafe { __static_init_Stub_DialogBoxCalls_103() });
-    &mut (*(cell as *const Stub_DialogBoxCalls_103_SyncCell<i32> as *mut Stub_DialogBoxCalls_103_SyncCell<i32>)).0
+pub unsafe fn Stub_DialogBoxCalls_104_get_mut() -> &'static mut i32 {
+    let cell = Stub_DialogBoxCalls_104.get_or_init(|| unsafe { __static_init_Stub_DialogBoxCalls_104() });
+    &mut (*(cell as *const Stub_DialogBoxCalls_104_SyncCell<i32> as *mut Stub_DialogBoxCalls_104_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_DrawBoxCalls_104_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_DrawBoxCalls_104_SyncCell<T> {
+struct Stub_DrawBoxCalls_105_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_DrawBoxCalls_105_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_DrawBoxCalls_104_SyncCell<T> {}
-unsafe impl<T> Send for Stub_DrawBoxCalls_104_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_DrawBoxCalls_105_SyncCell<T> {}
+unsafe impl<T> Send for Stub_DrawBoxCalls_105_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_DrawBoxCalls_104() -> Stub_DrawBoxCalls_104_SyncCell<i32> {
-    Stub_DrawBoxCalls_104_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_DrawBoxCalls_105() -> Stub_DrawBoxCalls_105_SyncCell<i32> {
+    Stub_DrawBoxCalls_105_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_DrawBoxCalls_104: std::sync::OnceLock<Stub_DrawBoxCalls_104_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_DrawBoxCalls_105: std::sync::OnceLock<Stub_DrawBoxCalls_105_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_DrawBoxCalls_104_get() -> &'static i32 {
-    &Stub_DrawBoxCalls_104.get_or_init(|| unsafe { __static_init_Stub_DrawBoxCalls_104() }).0
+pub unsafe fn Stub_DrawBoxCalls_105_get() -> &'static i32 {
+    &Stub_DrawBoxCalls_105.get_or_init(|| unsafe { __static_init_Stub_DrawBoxCalls_105() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_DrawBoxCalls_104_get_mut() -> &'static mut i32 {
-    let cell = Stub_DrawBoxCalls_104.get_or_init(|| unsafe { __static_init_Stub_DrawBoxCalls_104() });
-    &mut (*(cell as *const Stub_DrawBoxCalls_104_SyncCell<i32> as *mut Stub_DrawBoxCalls_104_SyncCell<i32>)).0
+pub unsafe fn Stub_DrawBoxCalls_105_get_mut() -> &'static mut i32 {
+    let cell = Stub_DrawBoxCalls_105.get_or_init(|| unsafe { __static_init_Stub_DrawBoxCalls_105() });
+    &mut (*(cell as *const Stub_DrawBoxCalls_105_SyncCell<i32> as *mut Stub_DrawBoxCalls_105_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_LoadTitleCalls_105_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_LoadTitleCalls_105_SyncCell<T> {
+struct Stub_LoadTitleCalls_106_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_LoadTitleCalls_106_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_LoadTitleCalls_105_SyncCell<T> {}
-unsafe impl<T> Send for Stub_LoadTitleCalls_105_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_LoadTitleCalls_106_SyncCell<T> {}
+unsafe impl<T> Send for Stub_LoadTitleCalls_106_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_LoadTitleCalls_105() -> Stub_LoadTitleCalls_105_SyncCell<i32> {
-    Stub_LoadTitleCalls_105_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_LoadTitleCalls_106() -> Stub_LoadTitleCalls_106_SyncCell<i32> {
+    Stub_LoadTitleCalls_106_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_LoadTitleCalls_105: std::sync::OnceLock<Stub_LoadTitleCalls_105_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_LoadTitleCalls_106: std::sync::OnceLock<Stub_LoadTitleCalls_106_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LoadTitleCalls_105_get() -> &'static i32 {
-    &Stub_LoadTitleCalls_105.get_or_init(|| unsafe { __static_init_Stub_LoadTitleCalls_105() }).0
+pub unsafe fn Stub_LoadTitleCalls_106_get() -> &'static i32 {
+    &Stub_LoadTitleCalls_106.get_or_init(|| unsafe { __static_init_Stub_LoadTitleCalls_106() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_LoadTitleCalls_105_get_mut() -> &'static mut i32 {
-    let cell = Stub_LoadTitleCalls_105.get_or_init(|| unsafe { __static_init_Stub_LoadTitleCalls_105() });
-    &mut (*(cell as *const Stub_LoadTitleCalls_105_SyncCell<i32> as *mut Stub_LoadTitleCalls_105_SyncCell<i32>)).0
+pub unsafe fn Stub_LoadTitleCalls_106_get_mut() -> &'static mut i32 {
+    let cell = Stub_LoadTitleCalls_106.get_or_init(|| unsafe { __static_init_Stub_LoadTitleCalls_106() });
+    &mut (*(cell as *const Stub_LoadTitleCalls_106_SyncCell<i32> as *mut Stub_LoadTitleCalls_106_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_SetPaletteCalls_106_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_SetPaletteCalls_106_SyncCell<T> {
+struct Stub_SetPaletteCalls_107_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_SetPaletteCalls_107_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_SetPaletteCalls_106_SyncCell<T> {}
-unsafe impl<T> Send for Stub_SetPaletteCalls_106_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_SetPaletteCalls_107_SyncCell<T> {}
+unsafe impl<T> Send for Stub_SetPaletteCalls_107_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_SetPaletteCalls_106() -> Stub_SetPaletteCalls_106_SyncCell<i32> {
-    Stub_SetPaletteCalls_106_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_SetPaletteCalls_107() -> Stub_SetPaletteCalls_107_SyncCell<i32> {
+    Stub_SetPaletteCalls_107_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_SetPaletteCalls_106: std::sync::OnceLock<Stub_SetPaletteCalls_106_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_SetPaletteCalls_107: std::sync::OnceLock<Stub_SetPaletteCalls_107_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SetPaletteCalls_106_get() -> &'static i32 {
-    &Stub_SetPaletteCalls_106.get_or_init(|| unsafe { __static_init_Stub_SetPaletteCalls_106() }).0
+pub unsafe fn Stub_SetPaletteCalls_107_get() -> &'static i32 {
+    &Stub_SetPaletteCalls_107.get_or_init(|| unsafe { __static_init_Stub_SetPaletteCalls_107() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SetPaletteCalls_106_get_mut() -> &'static mut i32 {
-    let cell = Stub_SetPaletteCalls_106.get_or_init(|| unsafe { __static_init_Stub_SetPaletteCalls_106() });
-    &mut (*(cell as *const Stub_SetPaletteCalls_106_SyncCell<i32> as *mut Stub_SetPaletteCalls_106_SyncCell<i32>)).0
+pub unsafe fn Stub_SetPaletteCalls_107_get_mut() -> &'static mut i32 {
+    let cell = Stub_SetPaletteCalls_107.get_or_init(|| unsafe { __static_init_Stub_SetPaletteCalls_107() });
+    &mut (*(cell as *const Stub_SetPaletteCalls_107_SyncCell<i32> as *mut Stub_SetPaletteCalls_107_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_BlitCalls_107_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_BlitCalls_107_SyncCell<T> {
+struct Stub_BlitCalls_108_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_BlitCalls_108_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_BlitCalls_107_SyncCell<T> {}
-unsafe impl<T> Send for Stub_BlitCalls_107_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_BlitCalls_108_SyncCell<T> {}
+unsafe impl<T> Send for Stub_BlitCalls_108_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_BlitCalls_107() -> Stub_BlitCalls_107_SyncCell<i32> {
-    Stub_BlitCalls_107_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_BlitCalls_108() -> Stub_BlitCalls_108_SyncCell<i32> {
+    Stub_BlitCalls_108_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_BlitCalls_107: std::sync::OnceLock<Stub_BlitCalls_107_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_BlitCalls_108: std::sync::OnceLock<Stub_BlitCalls_108_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_BlitCalls_107_get() -> &'static i32 {
-    &Stub_BlitCalls_107.get_or_init(|| unsafe { __static_init_Stub_BlitCalls_107() }).0
+pub unsafe fn Stub_BlitCalls_108_get() -> &'static i32 {
+    &Stub_BlitCalls_108.get_or_init(|| unsafe { __static_init_Stub_BlitCalls_108() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_BlitCalls_107_get_mut() -> &'static mut i32 {
-    let cell = Stub_BlitCalls_107.get_or_init(|| unsafe { __static_init_Stub_BlitCalls_107() });
-    &mut (*(cell as *const Stub_BlitCalls_107_SyncCell<i32> as *mut Stub_BlitCalls_107_SyncCell<i32>)).0
+pub unsafe fn Stub_BlitCalls_108_get_mut() -> &'static mut i32 {
+    let cell = Stub_BlitCalls_108.get_or_init(|| unsafe { __static_init_Stub_BlitCalls_108() });
+    &mut (*(cell as *const Stub_BlitCalls_108_SyncCell<i32> as *mut Stub_BlitCalls_108_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_MouseState_108_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_MouseState_108_SyncCell<T> {
+struct Stub_MouseState_109_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_MouseState_109_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_MouseState_108_SyncCell<T> {}
-unsafe impl<T> Send for Stub_MouseState_108_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_MouseState_109_SyncCell<T> {}
+unsafe impl<T> Send for Stub_MouseState_109_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_MouseState_108() -> Stub_MouseState_108_SyncCell<i32> {
-    Stub_MouseState_108_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_MouseState_109() -> Stub_MouseState_109_SyncCell<i32> {
+    Stub_MouseState_109_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_MouseState_108: std::sync::OnceLock<Stub_MouseState_108_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_MouseState_109: std::sync::OnceLock<Stub_MouseState_109_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_MouseState_108_get() -> &'static i32 {
-    &Stub_MouseState_108.get_or_init(|| unsafe { __static_init_Stub_MouseState_108() }).0
+pub unsafe fn Stub_MouseState_109_get() -> &'static i32 {
+    &Stub_MouseState_109.get_or_init(|| unsafe { __static_init_Stub_MouseState_109() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_MouseState_108_get_mut() -> &'static mut i32 {
-    let cell = Stub_MouseState_108.get_or_init(|| unsafe { __static_init_Stub_MouseState_108() });
-    &mut (*(cell as *const Stub_MouseState_108_SyncCell<i32> as *mut Stub_MouseState_108_SyncCell<i32>)).0
+pub unsafe fn Stub_MouseState_109_get_mut() -> &'static mut i32 {
+    let cell = Stub_MouseState_109.get_or_init(|| unsafe { __static_init_Stub_MouseState_109() });
+    &mut (*(cell as *const Stub_MouseState_109_SyncCell<i32> as *mut Stub_MouseState_109_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_ShowMouseCalls_109_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_ShowMouseCalls_109_SyncCell<T> {
+struct Stub_ShowMouseCalls_110_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_ShowMouseCalls_110_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_ShowMouseCalls_109_SyncCell<T> {}
-unsafe impl<T> Send for Stub_ShowMouseCalls_109_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_ShowMouseCalls_110_SyncCell<T> {}
+unsafe impl<T> Send for Stub_ShowMouseCalls_110_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_ShowMouseCalls_109() -> Stub_ShowMouseCalls_109_SyncCell<i32> {
-    Stub_ShowMouseCalls_109_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_ShowMouseCalls_110() -> Stub_ShowMouseCalls_110_SyncCell<i32> {
+    Stub_ShowMouseCalls_110_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_ShowMouseCalls_109: std::sync::OnceLock<Stub_ShowMouseCalls_109_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_ShowMouseCalls_110: std::sync::OnceLock<Stub_ShowMouseCalls_110_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_ShowMouseCalls_109_get() -> &'static i32 {
-    &Stub_ShowMouseCalls_109.get_or_init(|| unsafe { __static_init_Stub_ShowMouseCalls_109() }).0
+pub unsafe fn Stub_ShowMouseCalls_110_get() -> &'static i32 {
+    &Stub_ShowMouseCalls_110.get_or_init(|| unsafe { __static_init_Stub_ShowMouseCalls_110() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_ShowMouseCalls_109_get_mut() -> &'static mut i32 {
-    let cell = Stub_ShowMouseCalls_109.get_or_init(|| unsafe { __static_init_Stub_ShowMouseCalls_109() });
-    &mut (*(cell as *const Stub_ShowMouseCalls_109_SyncCell<i32> as *mut Stub_ShowMouseCalls_109_SyncCell<i32>)).0
+pub unsafe fn Stub_ShowMouseCalls_110_get_mut() -> &'static mut i32 {
+    let cell = Stub_ShowMouseCalls_110.get_or_init(|| unsafe { __static_init_Stub_ShowMouseCalls_110() });
+    &mut (*(cell as *const Stub_ShowMouseCalls_110_SyncCell<i32> as *mut Stub_ShowMouseCalls_110_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_HideMouseCalls_110_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_HideMouseCalls_110_SyncCell<T> {
+struct Stub_HideMouseCalls_111_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_HideMouseCalls_111_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_HideMouseCalls_110_SyncCell<T> {}
-unsafe impl<T> Send for Stub_HideMouseCalls_110_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_HideMouseCalls_111_SyncCell<T> {}
+unsafe impl<T> Send for Stub_HideMouseCalls_111_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_HideMouseCalls_110() -> Stub_HideMouseCalls_110_SyncCell<i32> {
-    Stub_HideMouseCalls_110_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_HideMouseCalls_111() -> Stub_HideMouseCalls_111_SyncCell<i32> {
+    Stub_HideMouseCalls_111_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_HideMouseCalls_110: std::sync::OnceLock<Stub_HideMouseCalls_110_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_HideMouseCalls_111: std::sync::OnceLock<Stub_HideMouseCalls_111_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_HideMouseCalls_110_get() -> &'static i32 {
-    &Stub_HideMouseCalls_110.get_or_init(|| unsafe { __static_init_Stub_HideMouseCalls_110() }).0
+pub unsafe fn Stub_HideMouseCalls_111_get() -> &'static i32 {
+    &Stub_HideMouseCalls_111.get_or_init(|| unsafe { __static_init_Stub_HideMouseCalls_111() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_HideMouseCalls_110_get_mut() -> &'static mut i32 {
-    let cell = Stub_HideMouseCalls_110.get_or_init(|| unsafe { __static_init_Stub_HideMouseCalls_110() });
-    &mut (*(cell as *const Stub_HideMouseCalls_110_SyncCell<i32> as *mut Stub_HideMouseCalls_110_SyncCell<i32>)).0
+pub unsafe fn Stub_HideMouseCalls_111_get_mut() -> &'static mut i32 {
+    let cell = Stub_HideMouseCalls_111.get_or_init(|| unsafe { __static_init_Stub_HideMouseCalls_111() });
+    &mut (*(cell as *const Stub_HideMouseCalls_111_SyncCell<i32> as *mut Stub_HideMouseCalls_111_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_FocusChecks_111_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_FocusChecks_111_SyncCell<T> {
+struct Stub_FocusChecks_112_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_FocusChecks_112_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_FocusChecks_111_SyncCell<T> {}
-unsafe impl<T> Send for Stub_FocusChecks_111_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_FocusChecks_112_SyncCell<T> {}
+unsafe impl<T> Send for Stub_FocusChecks_112_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_FocusChecks_111() -> Stub_FocusChecks_111_SyncCell<i32> {
-    Stub_FocusChecks_111_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_FocusChecks_112() -> Stub_FocusChecks_112_SyncCell<i32> {
+    Stub_FocusChecks_112_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_FocusChecks_111: std::sync::OnceLock<Stub_FocusChecks_111_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_FocusChecks_112: std::sync::OnceLock<Stub_FocusChecks_112_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_FocusChecks_111_get() -> &'static i32 {
-    &Stub_FocusChecks_111.get_or_init(|| unsafe { __static_init_Stub_FocusChecks_111() }).0
+pub unsafe fn Stub_FocusChecks_112_get() -> &'static i32 {
+    &Stub_FocusChecks_112.get_or_init(|| unsafe { __static_init_Stub_FocusChecks_112() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_FocusChecks_111_get_mut() -> &'static mut i32 {
-    let cell = Stub_FocusChecks_111.get_or_init(|| unsafe { __static_init_Stub_FocusChecks_111() });
-    &mut (*(cell as *const Stub_FocusChecks_111_SyncCell<i32> as *mut Stub_FocusChecks_111_SyncCell<i32>)).0
+pub unsafe fn Stub_FocusChecks_112_get_mut() -> &'static mut i32 {
+    let cell = Stub_FocusChecks_112.get_or_init(|| unsafe { __static_init_Stub_FocusChecks_112() });
+    &mut (*(cell as *const Stub_FocusChecks_112_SyncCell<i32> as *mut Stub_FocusChecks_112_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_FocusAfterChecks_112_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_FocusAfterChecks_112_SyncCell<T> {
+struct Stub_FocusAfterChecks_113_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_FocusAfterChecks_113_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_FocusAfterChecks_112_SyncCell<T> {}
-unsafe impl<T> Send for Stub_FocusAfterChecks_112_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_FocusAfterChecks_113_SyncCell<T> {}
+unsafe impl<T> Send for Stub_FocusAfterChecks_113_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_FocusAfterChecks_112() -> Stub_FocusAfterChecks_112_SyncCell<i32> {
-    Stub_FocusAfterChecks_112_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_FocusAfterChecks_113() -> Stub_FocusAfterChecks_113_SyncCell<i32> {
+    Stub_FocusAfterChecks_113_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_FocusAfterChecks_112: std::sync::OnceLock<Stub_FocusAfterChecks_112_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_FocusAfterChecks_113: std::sync::OnceLock<Stub_FocusAfterChecks_113_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_FocusAfterChecks_112_get() -> &'static i32 {
-    &Stub_FocusAfterChecks_112.get_or_init(|| unsafe { __static_init_Stub_FocusAfterChecks_112() }).0
+pub unsafe fn Stub_FocusAfterChecks_113_get() -> &'static i32 {
+    &Stub_FocusAfterChecks_113.get_or_init(|| unsafe { __static_init_Stub_FocusAfterChecks_113() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_FocusAfterChecks_112_get_mut() -> &'static mut i32 {
-    let cell = Stub_FocusAfterChecks_112.get_or_init(|| unsafe { __static_init_Stub_FocusAfterChecks_112() });
-    &mut (*(cell as *const Stub_FocusAfterChecks_112_SyncCell<i32> as *mut Stub_FocusAfterChecks_112_SyncCell<i32>)).0
+pub unsafe fn Stub_FocusAfterChecks_113_get_mut() -> &'static mut i32 {
+    let cell = Stub_FocusAfterChecks_113.get_or_init(|| unsafe { __static_init_Stub_FocusAfterChecks_113() });
+    &mut (*(cell as *const Stub_FocusAfterChecks_113_SyncCell<i32> as *mut Stub_FocusAfterChecks_113_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_ShowWindowCalls_113_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_ShowWindowCalls_113_SyncCell<T> {
+struct Stub_ShowWindowCalls_114_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_ShowWindowCalls_114_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_ShowWindowCalls_113_SyncCell<T> {}
-unsafe impl<T> Send for Stub_ShowWindowCalls_113_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_ShowWindowCalls_114_SyncCell<T> {}
+unsafe impl<T> Send for Stub_ShowWindowCalls_114_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_ShowWindowCalls_113() -> Stub_ShowWindowCalls_113_SyncCell<i32> {
-    Stub_ShowWindowCalls_113_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_ShowWindowCalls_114() -> Stub_ShowWindowCalls_114_SyncCell<i32> {
+    Stub_ShowWindowCalls_114_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_ShowWindowCalls_113: std::sync::OnceLock<Stub_ShowWindowCalls_113_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_ShowWindowCalls_114: std::sync::OnceLock<Stub_ShowWindowCalls_114_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_ShowWindowCalls_113_get() -> &'static i32 {
-    &Stub_ShowWindowCalls_113.get_or_init(|| unsafe { __static_init_Stub_ShowWindowCalls_113() }).0
+pub unsafe fn Stub_ShowWindowCalls_114_get() -> &'static i32 {
+    &Stub_ShowWindowCalls_114.get_or_init(|| unsafe { __static_init_Stub_ShowWindowCalls_114() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_ShowWindowCalls_113_get_mut() -> &'static mut i32 {
-    let cell = Stub_ShowWindowCalls_113.get_or_init(|| unsafe { __static_init_Stub_ShowWindowCalls_113() });
-    &mut (*(cell as *const Stub_ShowWindowCalls_113_SyncCell<i32> as *mut Stub_ShowWindowCalls_113_SyncCell<i32>)).0
+pub unsafe fn Stub_ShowWindowCalls_114_get_mut() -> &'static mut i32 {
+    let cell = Stub_ShowWindowCalls_114.get_or_init(|| unsafe { __static_init_Stub_ShowWindowCalls_114() });
+    &mut (*(cell as *const Stub_ShowWindowCalls_114_SyncCell<i32> as *mut Stub_ShowWindowCalls_114_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct TheirProcessTime_73_SyncCell<T>(T);
-impl<T> std::ops::Deref for TheirProcessTime_73_SyncCell<T> {
+struct TheirProcessTime_74_SyncCell<T>(T);
+impl<T> std::ops::Deref for TheirProcessTime_74_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for TheirProcessTime_73_SyncCell<T> {}
-unsafe impl<T> Send for TheirProcessTime_73_SyncCell<T> {}
+unsafe impl<T> Sync for TheirProcessTime_74_SyncCell<T> {}
+unsafe impl<T> Send for TheirProcessTime_74_SyncCell<T> {}
 
-unsafe fn __static_init_TheirProcessTime_73() -> TheirProcessTime_73_SyncCell<[i32; 5]> {
-    TheirProcessTime_73_SyncCell(unsafe {  [0_i32; 5] 
+unsafe fn __static_init_TheirProcessTime_74() -> TheirProcessTime_74_SyncCell<[i32; 5]> {
+    TheirProcessTime_74_SyncCell(unsafe {  [0_i32; 5] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static TheirProcessTime_73: std::sync::OnceLock<TheirProcessTime_73_SyncCell<[i32; 5]>> = std::sync::OnceLock::new();
+pub static TheirProcessTime_74: std::sync::OnceLock<TheirProcessTime_74_SyncCell<[i32; 5]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn TheirProcessTime_73_get() -> &'static [i32; 5] {
-    &TheirProcessTime_73.get_or_init(|| unsafe { __static_init_TheirProcessTime_73() }).0
+pub unsafe fn TheirProcessTime_74_get() -> &'static [i32; 5] {
+    &TheirProcessTime_74.get_or_init(|| unsafe { __static_init_TheirProcessTime_74() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn TheirProcessTime_73_get_mut() -> &'static mut [i32; 5] {
-    let cell = TheirProcessTime_73.get_or_init(|| unsafe { __static_init_TheirProcessTime_73() });
-    &mut (*(cell as *const TheirProcessTime_73_SyncCell<[i32; 5]> as *mut TheirProcessTime_73_SyncCell<[i32; 5]>)).0
+pub unsafe fn TheirProcessTime_74_get_mut() -> &'static mut [i32; 5] {
+    let cell = TheirProcessTime_74.get_or_init(|| unsafe { __static_init_TheirProcessTime_74() });
+    &mut (*(cell as *const TheirProcessTime_74_SyncCell<[i32; 5]> as *mut TheirProcessTime_74_SyncCell<[i32; 5]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct BuildLevel_74_SyncCell<T>(T);
-impl<T> std::ops::Deref for BuildLevel_74_SyncCell<T> {
+struct BuildLevel_75_SyncCell<T>(T);
+impl<T> std::ops::Deref for BuildLevel_75_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for BuildLevel_74_SyncCell<T> {}
-unsafe impl<T> Send for BuildLevel_74_SyncCell<T> {}
+unsafe impl<T> Sync for BuildLevel_75_SyncCell<T> {}
+unsafe impl<T> Send for BuildLevel_75_SyncCell<T> {}
 
-unsafe fn __static_init_BuildLevel_74() -> BuildLevel_74_SyncCell<u32> {
-    BuildLevel_74_SyncCell(unsafe {  0_u32 
+unsafe fn __static_init_BuildLevel_75() -> BuildLevel_75_SyncCell<u32> {
+    BuildLevel_75_SyncCell(unsafe {  0_u32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static BuildLevel_74: std::sync::OnceLock<BuildLevel_74_SyncCell<u32>> = std::sync::OnceLock::new();
+pub static BuildLevel_75: std::sync::OnceLock<BuildLevel_75_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BuildLevel_74_get() -> &'static u32 {
-    &BuildLevel_74.get_or_init(|| unsafe { __static_init_BuildLevel_74() }).0
+pub unsafe fn BuildLevel_75_get() -> &'static u32 {
+    &BuildLevel_75.get_or_init(|| unsafe { __static_init_BuildLevel_75() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BuildLevel_74_get_mut() -> &'static mut u32 {
-    let cell = BuildLevel_74.get_or_init(|| unsafe { __static_init_BuildLevel_74() });
-    &mut (*(cell as *const BuildLevel_74_SyncCell<u32> as *mut BuildLevel_74_SyncCell<u32>)).0
+pub unsafe fn BuildLevel_75_get_mut() -> &'static mut u32 {
+    let cell = BuildLevel_75.get_or_init(|| unsafe { __static_init_BuildLevel_75() });
+    &mut (*(cell as *const BuildLevel_75_SyncCell<u32> as *mut BuildLevel_75_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Seed_75_SyncCell<T>(T);
-impl<T> std::ops::Deref for Seed_75_SyncCell<T> {
+struct Seed_76_SyncCell<T>(T);
+impl<T> std::ops::Deref for Seed_76_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Seed_75_SyncCell<T> {}
-unsafe impl<T> Send for Seed_75_SyncCell<T> {}
+unsafe impl<T> Sync for Seed_76_SyncCell<T> {}
+unsafe impl<T> Send for Seed_76_SyncCell<T> {}
 
-unsafe fn __static_init_Seed_75() -> Seed_75_SyncCell<i32> {
-    Seed_75_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Seed_76() -> Seed_76_SyncCell<i32> {
+    Seed_76_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Seed_75: std::sync::OnceLock<Seed_75_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Seed_76: std::sync::OnceLock<Seed_76_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Seed_75_get() -> &'static i32 {
-    &Seed_75.get_or_init(|| unsafe { __static_init_Seed_75() }).0
+pub unsafe fn Seed_76_get() -> &'static i32 {
+    &Seed_76.get_or_init(|| unsafe { __static_init_Seed_76() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Seed_75_get_mut() -> &'static mut i32 {
-    let cell = Seed_75.get_or_init(|| unsafe { __static_init_Seed_75() });
-    &mut (*(cell as *const Seed_75_SyncCell<i32> as *mut Seed_75_SyncCell<i32>)).0
+pub unsafe fn Seed_76_get_mut() -> &'static mut i32 {
+    let cell = Seed_76.get_or_init(|| unsafe { __static_init_Seed_76() });
+    &mut (*(cell as *const Seed_76_SyncCell<i32> as *mut Seed_76_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct CustomSeed_76_SyncCell<T>(T);
-impl<T> std::ops::Deref for CustomSeed_76_SyncCell<T> {
+struct CustomSeed_77_SyncCell<T>(T);
+impl<T> std::ops::Deref for CustomSeed_77_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for CustomSeed_76_SyncCell<T> {}
-unsafe impl<T> Send for CustomSeed_76_SyncCell<T> {}
+unsafe impl<T> Sync for CustomSeed_77_SyncCell<T> {}
+unsafe impl<T> Send for CustomSeed_77_SyncCell<T> {}
 
-unsafe fn __static_init_CustomSeed_76() -> CustomSeed_76_SyncCell<i32> {
-    CustomSeed_76_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_CustomSeed_77() -> CustomSeed_77_SyncCell<i32> {
+    CustomSeed_77_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static CustomSeed_76: std::sync::OnceLock<CustomSeed_76_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static CustomSeed_77: std::sync::OnceLock<CustomSeed_77_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CustomSeed_76_get() -> &'static i32 {
-    &CustomSeed_76.get_or_init(|| unsafe { __static_init_CustomSeed_76() }).0
+pub unsafe fn CustomSeed_77_get() -> &'static i32 {
+    &CustomSeed_77.get_or_init(|| unsafe { __static_init_CustomSeed_77() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CustomSeed_76_get_mut() -> &'static mut i32 {
-    let cell = CustomSeed_76.get_or_init(|| unsafe { __static_init_CustomSeed_76() });
-    &mut (*(cell as *const CustomSeed_76_SyncCell<i32> as *mut CustomSeed_76_SyncCell<i32>)).0
+pub unsafe fn CustomSeed_77_get_mut() -> &'static mut i32 {
+    let cell = CustomSeed_77.get_or_init(|| unsafe { __static_init_CustomSeed_77() });
+    &mut (*(cell as *const CustomSeed_77_SyncCell<i32> as *mut CustomSeed_77_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerMax_77_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerMax_77_SyncCell<T> {
+struct MPlayerMax_78_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerMax_78_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerMax_77_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerMax_77_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerMax_78_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerMax_78_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerMax_77() -> MPlayerMax_77_SyncCell<i32> {
-    MPlayerMax_77_SyncCell(unsafe {  6 
+unsafe fn __static_init_MPlayerMax_78() -> MPlayerMax_78_SyncCell<i32> {
+    MPlayerMax_78_SyncCell(unsafe {  6 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerMax_77: std::sync::OnceLock<MPlayerMax_77_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerMax_78: std::sync::OnceLock<MPlayerMax_78_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerMax_77_get() -> &'static i32 {
-    &MPlayerMax_77.get_or_init(|| unsafe { __static_init_MPlayerMax_77() }).0
+pub unsafe fn MPlayerMax_78_get() -> &'static i32 {
+    &MPlayerMax_78.get_or_init(|| unsafe { __static_init_MPlayerMax_78() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerMax_77_get_mut() -> &'static mut i32 {
-    let cell = MPlayerMax_77.get_or_init(|| unsafe { __static_init_MPlayerMax_77() });
-    &mut (*(cell as *const MPlayerMax_77_SyncCell<i32> as *mut MPlayerMax_77_SyncCell<i32>)).0
+pub unsafe fn MPlayerMax_78_get_mut() -> &'static mut i32 {
+    let cell = MPlayerMax_78.get_or_init(|| unsafe { __static_init_MPlayerMax_78() });
+    &mut (*(cell as *const MPlayerMax_78_SyncCell<i32> as *mut MPlayerMax_78_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GameStatisticsPacketSent_78_SyncCell<T>(T);
-impl<T> std::ops::Deref for GameStatisticsPacketSent_78_SyncCell<T> {
+struct GameStatisticsPacketSent_79_SyncCell<T>(T);
+impl<T> std::ops::Deref for GameStatisticsPacketSent_79_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GameStatisticsPacketSent_78_SyncCell<T> {}
-unsafe impl<T> Send for GameStatisticsPacketSent_78_SyncCell<T> {}
+unsafe impl<T> Sync for GameStatisticsPacketSent_79_SyncCell<T> {}
+unsafe impl<T> Send for GameStatisticsPacketSent_79_SyncCell<T> {}
 
-unsafe fn __static_init_GameStatisticsPacketSent_78() -> GameStatisticsPacketSent_78_SyncCell<bool> {
-    GameStatisticsPacketSent_78_SyncCell(unsafe {  false 
+unsafe fn __static_init_GameStatisticsPacketSent_79() -> GameStatisticsPacketSent_79_SyncCell<bool> {
+    GameStatisticsPacketSent_79_SyncCell(unsafe {  false 
     })
 }
 
 /// The static, initialised exactly once.
-pub static GameStatisticsPacketSent_78: std::sync::OnceLock<GameStatisticsPacketSent_78_SyncCell<bool>> = std::sync::OnceLock::new();
+pub static GameStatisticsPacketSent_79: std::sync::OnceLock<GameStatisticsPacketSent_79_SyncCell<bool>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GameStatisticsPacketSent_78_get() -> &'static bool {
-    &GameStatisticsPacketSent_78.get_or_init(|| unsafe { __static_init_GameStatisticsPacketSent_78() }).0
+pub unsafe fn GameStatisticsPacketSent_79_get() -> &'static bool {
+    &GameStatisticsPacketSent_79.get_or_init(|| unsafe { __static_init_GameStatisticsPacketSent_79() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GameStatisticsPacketSent_78_get_mut() -> &'static mut bool {
-    let cell = GameStatisticsPacketSent_78.get_or_init(|| unsafe { __static_init_GameStatisticsPacketSent_78() });
-    &mut (*(cell as *const GameStatisticsPacketSent_78_SyncCell<bool> as *mut GameStatisticsPacketSent_78_SyncCell<bool>)).0
+pub unsafe fn GameStatisticsPacketSent_79_get_mut() -> &'static mut bool {
+    let cell = GameStatisticsPacketSent_79.get_or_init(|| unsafe { __static_init_GameStatisticsPacketSent_79() });
+    &mut (*(cell as *const GameStatisticsPacketSent_79_SyncCell<bool> as *mut GameStatisticsPacketSent_79_SyncCell<bool>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Stub_SetForegroundCalls_114_SyncCell<T>(T);
-impl<T> std::ops::Deref for Stub_SetForegroundCalls_114_SyncCell<T> {
+struct Stub_SetForegroundCalls_115_SyncCell<T>(T);
+impl<T> std::ops::Deref for Stub_SetForegroundCalls_115_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Stub_SetForegroundCalls_114_SyncCell<T> {}
-unsafe impl<T> Send for Stub_SetForegroundCalls_114_SyncCell<T> {}
+unsafe impl<T> Sync for Stub_SetForegroundCalls_115_SyncCell<T> {}
+unsafe impl<T> Send for Stub_SetForegroundCalls_115_SyncCell<T> {}
 
-unsafe fn __static_init_Stub_SetForegroundCalls_114() -> Stub_SetForegroundCalls_114_SyncCell<i32> {
-    Stub_SetForegroundCalls_114_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_Stub_SetForegroundCalls_115() -> Stub_SetForegroundCalls_115_SyncCell<i32> {
+    Stub_SetForegroundCalls_115_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Stub_SetForegroundCalls_114: std::sync::OnceLock<Stub_SetForegroundCalls_114_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static Stub_SetForegroundCalls_115: std::sync::OnceLock<Stub_SetForegroundCalls_115_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SetForegroundCalls_114_get() -> &'static i32 {
-    &Stub_SetForegroundCalls_114.get_or_init(|| unsafe { __static_init_Stub_SetForegroundCalls_114() }).0
+pub unsafe fn Stub_SetForegroundCalls_115_get() -> &'static i32 {
+    &Stub_SetForegroundCalls_115.get_or_init(|| unsafe { __static_init_Stub_SetForegroundCalls_115() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Stub_SetForegroundCalls_114_get_mut() -> &'static mut i32 {
-    let cell = Stub_SetForegroundCalls_114.get_or_init(|| unsafe { __static_init_Stub_SetForegroundCalls_114() });
-    &mut (*(cell as *const Stub_SetForegroundCalls_114_SyncCell<i32> as *mut Stub_SetForegroundCalls_114_SyncCell<i32>)).0
+pub unsafe fn Stub_SetForegroundCalls_115_get_mut() -> &'static mut i32 {
+    let cell = Stub_SetForegroundCalls_115.get_or_init(|| unsafe { __static_init_Stub_SetForegroundCalls_115() });
+    &mut (*(cell as *const Stub_SetForegroundCalls_115_SyncCell<i32> as *mut Stub_SetForegroundCalls_115_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct PaletteStorage_128_SyncCell<T>(T);
-impl<T> std::ops::Deref for PaletteStorage_128_SyncCell<T> {
+struct PaletteStorage_129_SyncCell<T>(T);
+impl<T> std::ops::Deref for PaletteStorage_129_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for PaletteStorage_128_SyncCell<T> {}
-unsafe impl<T> Send for PaletteStorage_128_SyncCell<T> {}
+unsafe impl<T> Sync for PaletteStorage_129_SyncCell<T> {}
+unsafe impl<T> Send for PaletteStorage_129_SyncCell<T> {}
 
-unsafe fn __static_init_PaletteStorage_128() -> PaletteStorage_128_SyncCell<[u8; 768]> {
-    PaletteStorage_128_SyncCell(unsafe {  [0_u8; 768] 
+unsafe fn __static_init_PaletteStorage_129() -> PaletteStorage_129_SyncCell<[u8; 768]> {
+    PaletteStorage_129_SyncCell(unsafe {  [0_u8; 768] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static PaletteStorage_128: std::sync::OnceLock<PaletteStorage_128_SyncCell<[u8; 768]>> = std::sync::OnceLock::new();
+pub static PaletteStorage_129: std::sync::OnceLock<PaletteStorage_129_SyncCell<[u8; 768]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn PaletteStorage_128_get() -> &'static [u8; 768] {
-    &PaletteStorage_128.get_or_init(|| unsafe { __static_init_PaletteStorage_128() }).0
+pub unsafe fn PaletteStorage_129_get() -> &'static [u8; 768] {
+    &PaletteStorage_129.get_or_init(|| unsafe { __static_init_PaletteStorage_129() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn PaletteStorage_128_get_mut() -> &'static mut [u8; 768] {
-    let cell = PaletteStorage_128.get_or_init(|| unsafe { __static_init_PaletteStorage_128() });
-    &mut (*(cell as *const PaletteStorage_128_SyncCell<[u8; 768]> as *mut PaletteStorage_128_SyncCell<[u8; 768]>)).0
+pub unsafe fn PaletteStorage_129_get_mut() -> &'static mut [u8; 768] {
+    let cell = PaletteStorage_129.get_or_init(|| unsafe { __static_init_PaletteStorage_129() });
+    &mut (*(cell as *const PaletteStorage_129_SyncCell<[u8; 768]> as *mut PaletteStorage_129_SyncCell<[u8; 768]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Ipx_28_SyncCell<T>(T);
-impl<T> std::ops::Deref for Ipx_28_SyncCell<T> {
+struct Ipx_29_SyncCell<T>(T);
+impl<T> std::ops::Deref for Ipx_29_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Ipx_28_SyncCell<T> {}
-unsafe impl<T> Send for Ipx_28_SyncCell<T> {}
+unsafe impl<T> Sync for Ipx_29_SyncCell<T> {}
+unsafe impl<T> Send for Ipx_29_SyncCell<T> {}
 
-unsafe fn __static_init_Ipx_28() -> Ipx_28_SyncCell<IPXManagerClass> {
-    Ipx_28_SyncCell(unsafe { 
+unsafe fn __static_init_Ipx_29() -> Ipx_29_SyncCell<IPXManagerClass> {
+    Ipx_29_SyncCell(unsafe { 
     {
         let mut __v: IPXManagerClass = std::mem::zeroed();
         
@@ -3192,35 +3202,35 @@ unsafe fn __static_init_Ipx_28() -> Ipx_28_SyncCell<IPXManagerClass> {
 }
 
 /// The static, initialised exactly once.
-pub static Ipx_28: std::sync::OnceLock<Ipx_28_SyncCell<IPXManagerClass>> = std::sync::OnceLock::new();
+pub static Ipx_29: std::sync::OnceLock<Ipx_29_SyncCell<IPXManagerClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Ipx_28_get() -> &'static IPXManagerClass {
-    &Ipx_28.get_or_init(|| unsafe { __static_init_Ipx_28() }).0
+pub unsafe fn Ipx_29_get() -> &'static IPXManagerClass {
+    &Ipx_29.get_or_init(|| unsafe { __static_init_Ipx_29() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Ipx_28_get_mut() -> &'static mut IPXManagerClass {
-    let cell = Ipx_28.get_or_init(|| unsafe { __static_init_Ipx_28() });
-    &mut (*(cell as *const Ipx_28_SyncCell<IPXManagerClass> as *mut Ipx_28_SyncCell<IPXManagerClass>)).0
+pub unsafe fn Ipx_29_get_mut() -> &'static mut IPXManagerClass {
+    let cell = Ipx_29.get_or_init(|| unsafe { __static_init_Ipx_29() });
+    &mut (*(cell as *const Ipx_29_SyncCell<IPXManagerClass> as *mut Ipx_29_SyncCell<IPXManagerClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Winsock_29_SyncCell<T>(T);
-impl<T> std::ops::Deref for Winsock_29_SyncCell<T> {
+struct Winsock_30_SyncCell<T>(T);
+impl<T> std::ops::Deref for Winsock_30_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Winsock_29_SyncCell<T> {}
-unsafe impl<T> Send for Winsock_29_SyncCell<T> {}
+unsafe impl<T> Sync for Winsock_30_SyncCell<T> {}
+unsafe impl<T> Send for Winsock_30_SyncCell<T> {}
 
-unsafe fn __static_init_Winsock_29() -> Winsock_29_SyncCell<TcpipManagerClass> {
-    Winsock_29_SyncCell(unsafe { 
+unsafe fn __static_init_Winsock_30() -> Winsock_30_SyncCell<TcpipManagerClass> {
+    Winsock_30_SyncCell(unsafe { 
         {
             let mut __v: TcpipManagerClass = std::mem::zeroed();
             
@@ -3231,35 +3241,35 @@ unsafe fn __static_init_Winsock_29() -> Winsock_29_SyncCell<TcpipManagerClass> {
 }
 
 /// The static, initialised exactly once.
-pub static Winsock_29: std::sync::OnceLock<Winsock_29_SyncCell<TcpipManagerClass>> = std::sync::OnceLock::new();
+pub static Winsock_30: std::sync::OnceLock<Winsock_30_SyncCell<TcpipManagerClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Winsock_29_get() -> &'static TcpipManagerClass {
-    &Winsock_29.get_or_init(|| unsafe { __static_init_Winsock_29() }).0
+pub unsafe fn Winsock_30_get() -> &'static TcpipManagerClass {
+    &Winsock_30.get_or_init(|| unsafe { __static_init_Winsock_30() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Winsock_29_get_mut() -> &'static mut TcpipManagerClass {
-    let cell = Winsock_29.get_or_init(|| unsafe { __static_init_Winsock_29() });
-    &mut (*(cell as *const Winsock_29_SyncCell<TcpipManagerClass> as *mut Winsock_29_SyncCell<TcpipManagerClass>)).0
+pub unsafe fn Winsock_30_get_mut() -> &'static mut TcpipManagerClass {
+    let cell = Winsock_30.get_or_init(|| unsafe { __static_init_Winsock_30() });
+    &mut (*(cell as *const Winsock_30_SyncCell<TcpipManagerClass> as *mut Winsock_30_SyncCell<TcpipManagerClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct DDEServer_31_SyncCell<T>(T);
-impl<T> std::ops::Deref for DDEServer_31_SyncCell<T> {
+struct DDEServer_32_SyncCell<T>(T);
+impl<T> std::ops::Deref for DDEServer_32_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for DDEServer_31_SyncCell<T> {}
-unsafe impl<T> Send for DDEServer_31_SyncCell<T> {}
+unsafe impl<T> Sync for DDEServer_32_SyncCell<T> {}
+unsafe impl<T> Send for DDEServer_32_SyncCell<T> {}
 
-unsafe fn __static_init_DDEServer_31() -> DDEServer_31_SyncCell<DDEServerClass> {
-    DDEServer_31_SyncCell(unsafe { 
+unsafe fn __static_init_DDEServer_32() -> DDEServer_32_SyncCell<DDEServerClass> {
+    DDEServer_32_SyncCell(unsafe { 
         {
             let mut __v: DDEServerClass = std::mem::zeroed();
             
@@ -3270,35 +3280,35 @@ unsafe fn __static_init_DDEServer_31() -> DDEServer_31_SyncCell<DDEServerClass> 
 }
 
 /// The static, initialised exactly once.
-pub static DDEServer_31: std::sync::OnceLock<DDEServer_31_SyncCell<DDEServerClass>> = std::sync::OnceLock::new();
+pub static DDEServer_32: std::sync::OnceLock<DDEServer_32_SyncCell<DDEServerClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn DDEServer_31_get() -> &'static DDEServerClass {
-    &DDEServer_31.get_or_init(|| unsafe { __static_init_DDEServer_31() }).0
+pub unsafe fn DDEServer_32_get() -> &'static DDEServerClass {
+    &DDEServer_32.get_or_init(|| unsafe { __static_init_DDEServer_32() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn DDEServer_31_get_mut() -> &'static mut DDEServerClass {
-    let cell = DDEServer_31.get_or_init(|| unsafe { __static_init_DDEServer_31() });
-    &mut (*(cell as *const DDEServer_31_SyncCell<DDEServerClass> as *mut DDEServer_31_SyncCell<DDEServerClass>)).0
+pub unsafe fn DDEServer_32_get_mut() -> &'static mut DDEServerClass {
+    let cell = DDEServer_32.get_or_init(|| unsafe { __static_init_DDEServer_32() });
+    &mut (*(cell as *const DDEServer_32_SyncCell<DDEServerClass> as *mut DDEServer_32_SyncCell<DDEServerClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct TickCount_16_SyncCell<T>(T);
-impl<T> std::ops::Deref for TickCount_16_SyncCell<T> {
+struct TickCount_17_SyncCell<T>(T);
+impl<T> std::ops::Deref for TickCount_17_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for TickCount_16_SyncCell<T> {}
-unsafe impl<T> Send for TickCount_16_SyncCell<T> {}
+unsafe impl<T> Sync for TickCount_17_SyncCell<T> {}
+unsafe impl<T> Send for TickCount_17_SyncCell<T> {}
 
-unsafe fn __static_init_TickCount_16() -> TickCount_16_SyncCell<TimerClass> {
-    TickCount_16_SyncCell(unsafe { 
+unsafe fn __static_init_TickCount_17() -> TickCount_17_SyncCell<TimerClass> {
+    TickCount_17_SyncCell(unsafe { 
         {
             let mut __v: TimerClass = std::mem::zeroed();
             
@@ -3309,35 +3319,35 @@ unsafe fn __static_init_TickCount_16() -> TickCount_16_SyncCell<TimerClass> {
 }
 
 /// The static, initialised exactly once.
-pub static TickCount_16: std::sync::OnceLock<TickCount_16_SyncCell<TimerClass>> = std::sync::OnceLock::new();
+pub static TickCount_17: std::sync::OnceLock<TickCount_17_SyncCell<TimerClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn TickCount_16_get() -> &'static TimerClass {
-    &TickCount_16.get_or_init(|| unsafe { __static_init_TickCount_16() }).0
+pub unsafe fn TickCount_17_get() -> &'static TimerClass {
+    &TickCount_17.get_or_init(|| unsafe { __static_init_TickCount_17() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn TickCount_16_get_mut() -> &'static mut TimerClass {
-    let cell = TickCount_16.get_or_init(|| unsafe { __static_init_TickCount_16() });
-    &mut (*(cell as *const TickCount_16_SyncCell<TimerClass> as *mut TickCount_16_SyncCell<TimerClass>)).0
+pub unsafe fn TickCount_17_get_mut() -> &'static mut TimerClass {
+    let cell = TickCount_17.get_or_init(|| unsafe { __static_init_TickCount_17() });
+    &mut (*(cell as *const TickCount_17_SyncCell<TimerClass> as *mut TickCount_17_SyncCell<TimerClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Special_35_SyncCell<T>(T);
-impl<T> std::ops::Deref for Special_35_SyncCell<T> {
+struct Special_36_SyncCell<T>(T);
+impl<T> std::ops::Deref for Special_36_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Special_35_SyncCell<T> {}
-unsafe impl<T> Send for Special_35_SyncCell<T> {}
+unsafe impl<T> Sync for Special_36_SyncCell<T> {}
+unsafe impl<T> Send for Special_36_SyncCell<T> {}
 
-unsafe fn __static_init_Special_35() -> Special_35_SyncCell<SpecialClass> {
-    Special_35_SyncCell(unsafe { 
+unsafe fn __static_init_Special_36() -> Special_36_SyncCell<SpecialClass> {
+    Special_36_SyncCell(unsafe { 
         {
             let mut __v: SpecialClass = std::mem::zeroed();
             
@@ -3348,35 +3358,35 @@ unsafe fn __static_init_Special_35() -> Special_35_SyncCell<SpecialClass> {
 }
 
 /// The static, initialised exactly once.
-pub static Special_35: std::sync::OnceLock<Special_35_SyncCell<SpecialClass>> = std::sync::OnceLock::new();
+pub static Special_36: std::sync::OnceLock<Special_36_SyncCell<SpecialClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Special_35_get() -> &'static SpecialClass {
-    &Special_35.get_or_init(|| unsafe { __static_init_Special_35() }).0
+pub unsafe fn Special_36_get() -> &'static SpecialClass {
+    &Special_36.get_or_init(|| unsafe { __static_init_Special_36() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Special_35_get_mut() -> &'static mut SpecialClass {
-    let cell = Special_35.get_or_init(|| unsafe { __static_init_Special_35() });
-    &mut (*(cell as *const Special_35_SyncCell<SpecialClass> as *mut Special_35_SyncCell<SpecialClass>)).0
+pub unsafe fn Special_36_get_mut() -> &'static mut SpecialClass {
+    let cell = Special_36.get_or_init(|| unsafe { __static_init_Special_36() });
+    &mut (*(cell as *const Special_36_SyncCell<SpecialClass> as *mut Special_36_SyncCell<SpecialClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Options_32_SyncCell<T>(T);
-impl<T> std::ops::Deref for Options_32_SyncCell<T> {
+struct Options_33_SyncCell<T>(T);
+impl<T> std::ops::Deref for Options_33_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Options_32_SyncCell<T> {}
-unsafe impl<T> Send for Options_32_SyncCell<T> {}
+unsafe impl<T> Sync for Options_33_SyncCell<T> {}
+unsafe impl<T> Send for Options_33_SyncCell<T> {}
 
-unsafe fn __static_init_Options_32() -> Options_32_SyncCell<GameOptionsClass> {
-    Options_32_SyncCell(unsafe { 
+unsafe fn __static_init_Options_33() -> Options_33_SyncCell<GameOptionsClass> {
+    Options_33_SyncCell(unsafe { 
         {
             let mut __v: GameOptionsClass = std::mem::zeroed();
             
@@ -3387,35 +3397,35 @@ unsafe fn __static_init_Options_32() -> Options_32_SyncCell<GameOptionsClass> {
 }
 
 /// The static, initialised exactly once.
-pub static Options_32: std::sync::OnceLock<Options_32_SyncCell<GameOptionsClass>> = std::sync::OnceLock::new();
+pub static Options_33: std::sync::OnceLock<Options_33_SyncCell<GameOptionsClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Options_32_get() -> &'static GameOptionsClass {
-    &Options_32.get_or_init(|| unsafe { __static_init_Options_32() }).0
+pub unsafe fn Options_33_get() -> &'static GameOptionsClass {
+    &Options_33.get_or_init(|| unsafe { __static_init_Options_33() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Options_32_get_mut() -> &'static mut GameOptionsClass {
-    let cell = Options_32.get_or_init(|| unsafe { __static_init_Options_32() });
-    &mut (*(cell as *const Options_32_SyncCell<GameOptionsClass> as *mut Options_32_SyncCell<GameOptionsClass>)).0
+pub unsafe fn Options_33_get_mut() -> &'static mut GameOptionsClass {
+    let cell = Options_33.get_or_init(|| unsafe { __static_init_Options_33() });
+    &mut (*(cell as *const Options_33_SyncCell<GameOptionsClass> as *mut Options_33_SyncCell<GameOptionsClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Map_33_SyncCell<T>(T);
-impl<T> std::ops::Deref for Map_33_SyncCell<T> {
+struct Map_34_SyncCell<T>(T);
+impl<T> std::ops::Deref for Map_34_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Map_33_SyncCell<T> {}
-unsafe impl<T> Send for Map_33_SyncCell<T> {}
+unsafe impl<T> Sync for Map_34_SyncCell<T> {}
+unsafe impl<T> Send for Map_34_SyncCell<T> {}
 
-unsafe fn __static_init_Map_33() -> Map_33_SyncCell<MapClass> {
-    Map_33_SyncCell(unsafe { 
+unsafe fn __static_init_Map_34() -> Map_34_SyncCell<MapClass> {
+    Map_34_SyncCell(unsafe { 
     {
         let mut __v: MapClass = std::mem::zeroed();
         
@@ -3426,35 +3436,35 @@ unsafe fn __static_init_Map_33() -> Map_33_SyncCell<MapClass> {
 }
 
 /// The static, initialised exactly once.
-pub static Map_33: std::sync::OnceLock<Map_33_SyncCell<MapClass>> = std::sync::OnceLock::new();
+pub static Map_34: std::sync::OnceLock<Map_34_SyncCell<MapClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Map_33_get() -> &'static MapClass {
-    &Map_33.get_or_init(|| unsafe { __static_init_Map_33() }).0
+pub unsafe fn Map_34_get() -> &'static MapClass {
+    &Map_34.get_or_init(|| unsafe { __static_init_Map_34() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Map_33_get_mut() -> &'static mut MapClass {
-    let cell = Map_33.get_or_init(|| unsafe { __static_init_Map_33() });
-    &mut (*(cell as *const Map_33_SyncCell<MapClass> as *mut Map_33_SyncCell<MapClass>)).0
+pub unsafe fn Map_34_get_mut() -> &'static mut MapClass {
+    let cell = Map_34.get_or_init(|| unsafe { __static_init_Map_34() });
+    &mut (*(cell as *const Map_34_SyncCell<MapClass> as *mut Map_34_SyncCell<MapClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Messages_34_SyncCell<T>(T);
-impl<T> std::ops::Deref for Messages_34_SyncCell<T> {
+struct Messages_35_SyncCell<T>(T);
+impl<T> std::ops::Deref for Messages_35_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Messages_34_SyncCell<T> {}
-unsafe impl<T> Send for Messages_34_SyncCell<T> {}
+unsafe impl<T> Sync for Messages_35_SyncCell<T> {}
+unsafe impl<T> Send for Messages_35_SyncCell<T> {}
 
-unsafe fn __static_init_Messages_34() -> Messages_34_SyncCell<MessageListClass> {
-    Messages_34_SyncCell(unsafe { 
+unsafe fn __static_init_Messages_35() -> Messages_35_SyncCell<MessageListClass> {
+    Messages_35_SyncCell(unsafe { 
         {
             let mut __v: MessageListClass = std::mem::zeroed();
             
@@ -3465,35 +3475,35 @@ unsafe fn __static_init_Messages_34() -> Messages_34_SyncCell<MessageListClass> 
 }
 
 /// The static, initialised exactly once.
-pub static Messages_34: std::sync::OnceLock<Messages_34_SyncCell<MessageListClass>> = std::sync::OnceLock::new();
+pub static Messages_35: std::sync::OnceLock<Messages_35_SyncCell<MessageListClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Messages_34_get() -> &'static MessageListClass {
-    &Messages_34.get_or_init(|| unsafe { __static_init_Messages_34() }).0
+pub unsafe fn Messages_35_get() -> &'static MessageListClass {
+    &Messages_35.get_or_init(|| unsafe { __static_init_Messages_35() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Messages_34_get_mut() -> &'static mut MessageListClass {
-    let cell = Messages_34.get_or_init(|| unsafe { __static_init_Messages_34() });
-    &mut (*(cell as *const Messages_34_SyncCell<MessageListClass> as *mut Messages_34_SyncCell<MessageListClass>)).0
+pub unsafe fn Messages_35_get_mut() -> &'static mut MessageListClass {
+    let cell = Messages_35.get_or_init(|| unsafe { __static_init_Messages_35() });
+    &mut (*(cell as *const Messages_35_SyncCell<MessageListClass> as *mut Messages_35_SyncCell<MessageListClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct SeenBuff_17_SyncCell<T>(T);
-impl<T> std::ops::Deref for SeenBuff_17_SyncCell<T> {
+struct SeenBuff_18_SyncCell<T>(T);
+impl<T> std::ops::Deref for SeenBuff_18_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for SeenBuff_17_SyncCell<T> {}
-unsafe impl<T> Send for SeenBuff_17_SyncCell<T> {}
+unsafe impl<T> Sync for SeenBuff_18_SyncCell<T> {}
+unsafe impl<T> Send for SeenBuff_18_SyncCell<T> {}
 
-unsafe fn __static_init_SeenBuff_17() -> SeenBuff_17_SyncCell<GraphicViewPortClass> {
-    SeenBuff_17_SyncCell(unsafe { 
+unsafe fn __static_init_SeenBuff_18() -> SeenBuff_18_SyncCell<GraphicViewPortClass> {
+    SeenBuff_18_SyncCell(unsafe { 
         {
             let mut __v: GraphicViewPortClass = std::mem::zeroed();
             
@@ -3504,35 +3514,35 @@ unsafe fn __static_init_SeenBuff_17() -> SeenBuff_17_SyncCell<GraphicViewPortCla
 }
 
 /// The static, initialised exactly once.
-pub static SeenBuff_17: std::sync::OnceLock<SeenBuff_17_SyncCell<GraphicViewPortClass>> = std::sync::OnceLock::new();
+pub static SeenBuff_18: std::sync::OnceLock<SeenBuff_18_SyncCell<GraphicViewPortClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn SeenBuff_17_get() -> &'static GraphicViewPortClass {
-    &SeenBuff_17.get_or_init(|| unsafe { __static_init_SeenBuff_17() }).0
+pub unsafe fn SeenBuff_18_get() -> &'static GraphicViewPortClass {
+    &SeenBuff_18.get_or_init(|| unsafe { __static_init_SeenBuff_18() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn SeenBuff_17_get_mut() -> &'static mut GraphicViewPortClass {
-    let cell = SeenBuff_17.get_or_init(|| unsafe { __static_init_SeenBuff_17() });
-    &mut (*(cell as *const SeenBuff_17_SyncCell<GraphicViewPortClass> as *mut SeenBuff_17_SyncCell<GraphicViewPortClass>)).0
+pub unsafe fn SeenBuff_18_get_mut() -> &'static mut GraphicViewPortClass {
+    let cell = SeenBuff_18.get_or_init(|| unsafe { __static_init_SeenBuff_18() });
+    &mut (*(cell as *const SeenBuff_18_SyncCell<GraphicViewPortClass> as *mut SeenBuff_18_SyncCell<GraphicViewPortClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct HidPage_18_SyncCell<T>(T);
-impl<T> std::ops::Deref for HidPage_18_SyncCell<T> {
+struct HidPage_19_SyncCell<T>(T);
+impl<T> std::ops::Deref for HidPage_19_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for HidPage_18_SyncCell<T> {}
-unsafe impl<T> Send for HidPage_18_SyncCell<T> {}
+unsafe impl<T> Sync for HidPage_19_SyncCell<T> {}
+unsafe impl<T> Send for HidPage_19_SyncCell<T> {}
 
-unsafe fn __static_init_HidPage_18() -> HidPage_18_SyncCell<GraphicViewPortClass> {
-    HidPage_18_SyncCell(unsafe { 
+unsafe fn __static_init_HidPage_19() -> HidPage_19_SyncCell<GraphicViewPortClass> {
+    HidPage_19_SyncCell(unsafe { 
         {
             let mut __v: GraphicViewPortClass = std::mem::zeroed();
             
@@ -3543,71 +3553,71 @@ unsafe fn __static_init_HidPage_18() -> HidPage_18_SyncCell<GraphicViewPortClass
 }
 
 /// The static, initialised exactly once.
-pub static HidPage_18: std::sync::OnceLock<HidPage_18_SyncCell<GraphicViewPortClass>> = std::sync::OnceLock::new();
+pub static HidPage_19: std::sync::OnceLock<HidPage_19_SyncCell<GraphicViewPortClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn HidPage_18_get() -> &'static GraphicViewPortClass {
-    &HidPage_18.get_or_init(|| unsafe { __static_init_HidPage_18() }).0
+pub unsafe fn HidPage_19_get() -> &'static GraphicViewPortClass {
+    &HidPage_19.get_or_init(|| unsafe { __static_init_HidPage_19() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn HidPage_18_get_mut() -> &'static mut GraphicViewPortClass {
-    let cell = HidPage_18.get_or_init(|| unsafe { __static_init_HidPage_18() });
-    &mut (*(cell as *const HidPage_18_SyncCell<GraphicViewPortClass> as *mut HidPage_18_SyncCell<GraphicViewPortClass>)).0
+pub unsafe fn HidPage_19_get_mut() -> &'static mut GraphicViewPortClass {
+    let cell = HidPage_19.get_or_init(|| unsafe { __static_init_HidPage_19() });
+    &mut (*(cell as *const HidPage_19_SyncCell<GraphicViewPortClass> as *mut HidPage_19_SyncCell<GraphicViewPortClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct LogicPage_19_SyncCell<T>(T);
-impl<T> std::ops::Deref for LogicPage_19_SyncCell<T> {
+struct LogicPage_20_SyncCell<T>(T);
+impl<T> std::ops::Deref for LogicPage_20_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for LogicPage_19_SyncCell<T> {}
-unsafe impl<T> Send for LogicPage_19_SyncCell<T> {}
+unsafe impl<T> Sync for LogicPage_20_SyncCell<T> {}
+unsafe impl<T> Send for LogicPage_20_SyncCell<T> {}
 
-unsafe fn __static_init_LogicPage_19() -> LogicPage_19_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_19_SyncCell(unsafe { 
-        (&raw mut (*SeenBuff_17_get_mut())
+unsafe fn __static_init_LogicPage_20() -> LogicPage_20_SyncCell<*mut GraphicViewPortClass> {
+    LogicPage_20_SyncCell(unsafe { 
+        (&raw mut (*SeenBuff_18_get_mut())
             as *mut GraphicViewPortClass)
     
     })
 }
 
 /// The static, initialised exactly once.
-pub static LogicPage_19: std::sync::OnceLock<LogicPage_19_SyncCell<*mut GraphicViewPortClass>> = std::sync::OnceLock::new();
+pub static LogicPage_20: std::sync::OnceLock<LogicPage_20_SyncCell<*mut GraphicViewPortClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn LogicPage_19_get() -> &'static *mut GraphicViewPortClass {
-    &LogicPage_19.get_or_init(|| unsafe { __static_init_LogicPage_19() }).0
+pub unsafe fn LogicPage_20_get() -> &'static *mut GraphicViewPortClass {
+    &LogicPage_20.get_or_init(|| unsafe { __static_init_LogicPage_20() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn LogicPage_19_get_mut() -> &'static mut *mut GraphicViewPortClass {
-    let cell = LogicPage_19.get_or_init(|| unsafe { __static_init_LogicPage_19() });
-    &mut (*(cell as *const LogicPage_19_SyncCell<*mut GraphicViewPortClass> as *mut LogicPage_19_SyncCell<*mut GraphicViewPortClass>)).0
+pub unsafe fn LogicPage_20_get_mut() -> &'static mut *mut GraphicViewPortClass {
+    let cell = LogicPage_20.get_or_init(|| unsafe { __static_init_LogicPage_20() });
+    &mut (*(cell as *const LogicPage_20_SyncCell<*mut GraphicViewPortClass> as *mut LogicPage_20_SyncCell<*mut GraphicViewPortClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct AllSurfaces_20_SyncCell<T>(T);
-impl<T> std::ops::Deref for AllSurfaces_20_SyncCell<T> {
+struct AllSurfaces_21_SyncCell<T>(T);
+impl<T> std::ops::Deref for AllSurfaces_21_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for AllSurfaces_20_SyncCell<T> {}
-unsafe impl<T> Send for AllSurfaces_20_SyncCell<T> {}
+unsafe impl<T> Sync for AllSurfaces_21_SyncCell<T> {}
+unsafe impl<T> Send for AllSurfaces_21_SyncCell<T> {}
 
-unsafe fn __static_init_AllSurfaces_20() -> AllSurfaces_20_SyncCell<AllSurfacesClass> {
-    AllSurfaces_20_SyncCell(unsafe { 
+unsafe fn __static_init_AllSurfaces_21() -> AllSurfaces_21_SyncCell<AllSurfacesClass> {
+    AllSurfaces_21_SyncCell(unsafe { 
         {
             let mut __v: AllSurfacesClass = std::mem::zeroed();
             
@@ -3618,70 +3628,70 @@ unsafe fn __static_init_AllSurfaces_20() -> AllSurfaces_20_SyncCell<AllSurfacesC
 }
 
 /// The static, initialised exactly once.
-pub static AllSurfaces_20: std::sync::OnceLock<AllSurfaces_20_SyncCell<AllSurfacesClass>> = std::sync::OnceLock::new();
+pub static AllSurfaces_21: std::sync::OnceLock<AllSurfaces_21_SyncCell<AllSurfacesClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn AllSurfaces_20_get() -> &'static AllSurfacesClass {
-    &AllSurfaces_20.get_or_init(|| unsafe { __static_init_AllSurfaces_20() }).0
+pub unsafe fn AllSurfaces_21_get() -> &'static AllSurfacesClass {
+    &AllSurfaces_21.get_or_init(|| unsafe { __static_init_AllSurfaces_21() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn AllSurfaces_20_get_mut() -> &'static mut AllSurfacesClass {
-    let cell = AllSurfaces_20.get_or_init(|| unsafe { __static_init_AllSurfaces_20() });
-    &mut (*(cell as *const AllSurfaces_20_SyncCell<AllSurfacesClass> as *mut AllSurfaces_20_SyncCell<AllSurfacesClass>)).0
+pub unsafe fn AllSurfaces_21_get_mut() -> &'static mut AllSurfacesClass {
+    let cell = AllSurfaces_21.get_or_init(|| unsafe { __static_init_AllSurfaces_21() });
+    &mut (*(cell as *const AllSurfaces_21_SyncCell<AllSurfacesClass> as *mut AllSurfaces_21_SyncCell<AllSurfacesClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Palette_21_SyncCell<T>(T);
-impl<T> std::ops::Deref for Palette_21_SyncCell<T> {
+struct Palette_22_SyncCell<T>(T);
+impl<T> std::ops::Deref for Palette_22_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Palette_21_SyncCell<T> {}
-unsafe impl<T> Send for Palette_21_SyncCell<T> {}
+unsafe impl<T> Sync for Palette_22_SyncCell<T> {}
+unsafe impl<T> Send for Palette_22_SyncCell<T> {}
 
-unsafe fn __static_init_Palette_21() -> Palette_21_SyncCell<*mut u8> {
-    Palette_21_SyncCell(unsafe { 
-    (*PaletteStorage_128_get_mut()).as_mut_ptr()
+unsafe fn __static_init_Palette_22() -> Palette_22_SyncCell<*mut u8> {
+    Palette_22_SyncCell(unsafe { 
+    (*PaletteStorage_129_get_mut()).as_mut_ptr()
 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Palette_21: std::sync::OnceLock<Palette_21_SyncCell<*mut u8>> = std::sync::OnceLock::new();
+pub static Palette_22: std::sync::OnceLock<Palette_22_SyncCell<*mut u8>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Palette_21_get() -> &'static *mut u8 {
-    &Palette_21.get_or_init(|| unsafe { __static_init_Palette_21() }).0
+pub unsafe fn Palette_22_get() -> &'static *mut u8 {
+    &Palette_22.get_or_init(|| unsafe { __static_init_Palette_22() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Palette_21_get_mut() -> &'static mut *mut u8 {
-    let cell = Palette_21.get_or_init(|| unsafe { __static_init_Palette_21() });
-    &mut (*(cell as *const Palette_21_SyncCell<*mut u8> as *mut Palette_21_SyncCell<*mut u8>)).0
+pub unsafe fn Palette_22_get_mut() -> &'static mut *mut u8 {
+    let cell = Palette_22.get_or_init(|| unsafe { __static_init_Palette_22() });
+    &mut (*(cell as *const Palette_22_SyncCell<*mut u8> as *mut Palette_22_SyncCell<*mut u8>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct KeyboardStorage_129_SyncCell<T>(T);
-impl<T> std::ops::Deref for KeyboardStorage_129_SyncCell<T> {
+struct KeyboardStorage_130_SyncCell<T>(T);
+impl<T> std::ops::Deref for KeyboardStorage_130_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for KeyboardStorage_129_SyncCell<T> {}
-unsafe impl<T> Send for KeyboardStorage_129_SyncCell<T> {}
+unsafe impl<T> Sync for KeyboardStorage_130_SyncCell<T> {}
+unsafe impl<T> Send for KeyboardStorage_130_SyncCell<T> {}
 
-unsafe fn __static_init_KeyboardStorage_129() -> KeyboardStorage_129_SyncCell<WWKeyboardClass> {
-    KeyboardStorage_129_SyncCell(unsafe { 
+unsafe fn __static_init_KeyboardStorage_130() -> KeyboardStorage_130_SyncCell<WWKeyboardClass> {
+    KeyboardStorage_130_SyncCell(unsafe { 
         {
             let mut __v: WWKeyboardClass = std::mem::zeroed();
             
@@ -3692,401 +3702,401 @@ unsafe fn __static_init_KeyboardStorage_129() -> KeyboardStorage_129_SyncCell<WW
 }
 
 /// The static, initialised exactly once.
-pub static KeyboardStorage_129: std::sync::OnceLock<KeyboardStorage_129_SyncCell<WWKeyboardClass>> = std::sync::OnceLock::new();
+pub static KeyboardStorage_130: std::sync::OnceLock<KeyboardStorage_130_SyncCell<WWKeyboardClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn KeyboardStorage_129_get() -> &'static WWKeyboardClass {
-    &KeyboardStorage_129.get_or_init(|| unsafe { __static_init_KeyboardStorage_129() }).0
+pub unsafe fn KeyboardStorage_130_get() -> &'static WWKeyboardClass {
+    &KeyboardStorage_130.get_or_init(|| unsafe { __static_init_KeyboardStorage_130() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn KeyboardStorage_129_get_mut() -> &'static mut WWKeyboardClass {
-    let cell = KeyboardStorage_129.get_or_init(|| unsafe { __static_init_KeyboardStorage_129() });
-    &mut (*(cell as *const KeyboardStorage_129_SyncCell<WWKeyboardClass> as *mut KeyboardStorage_129_SyncCell<WWKeyboardClass>)).0
+pub unsafe fn KeyboardStorage_130_get_mut() -> &'static mut WWKeyboardClass {
+    let cell = KeyboardStorage_130.get_or_init(|| unsafe { __static_init_KeyboardStorage_130() });
+    &mut (*(cell as *const KeyboardStorage_130_SyncCell<WWKeyboardClass> as *mut KeyboardStorage_130_SyncCell<WWKeyboardClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct _Kbd_24_SyncCell<T>(T);
-impl<T> std::ops::Deref for _Kbd_24_SyncCell<T> {
+struct _Kbd_25_SyncCell<T>(T);
+impl<T> std::ops::Deref for _Kbd_25_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for _Kbd_24_SyncCell<T> {}
-unsafe impl<T> Send for _Kbd_24_SyncCell<T> {}
+unsafe impl<T> Sync for _Kbd_25_SyncCell<T> {}
+unsafe impl<T> Send for _Kbd_25_SyncCell<T> {}
 
-unsafe fn __static_init__Kbd_24() -> _Kbd_24_SyncCell<*mut WWKeyboardClass> {
-    _Kbd_24_SyncCell(unsafe { 
-        (&raw mut (*KeyboardStorage_129_get_mut())
+unsafe fn __static_init__Kbd_25() -> _Kbd_25_SyncCell<*mut WWKeyboardClass> {
+    _Kbd_25_SyncCell(unsafe { 
+        (&raw mut (*KeyboardStorage_130_get_mut())
             as *mut WWKeyboardClass)
     
     })
 }
 
 /// The static, initialised exactly once.
-pub static _Kbd_24: std::sync::OnceLock<_Kbd_24_SyncCell<*mut WWKeyboardClass>> = std::sync::OnceLock::new();
+pub static _Kbd_25: std::sync::OnceLock<_Kbd_25_SyncCell<*mut WWKeyboardClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn _Kbd_24_get() -> &'static *mut WWKeyboardClass {
-    &_Kbd_24.get_or_init(|| unsafe { __static_init__Kbd_24() }).0
+pub unsafe fn _Kbd_25_get() -> &'static *mut WWKeyboardClass {
+    &_Kbd_25.get_or_init(|| unsafe { __static_init__Kbd_25() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn _Kbd_24_get_mut() -> &'static mut *mut WWKeyboardClass {
-    let cell = _Kbd_24.get_or_init(|| unsafe { __static_init__Kbd_24() });
-    &mut (*(cell as *const _Kbd_24_SyncCell<*mut WWKeyboardClass> as *mut _Kbd_24_SyncCell<*mut WWKeyboardClass>)).0
+pub unsafe fn _Kbd_25_get_mut() -> &'static mut *mut WWKeyboardClass {
+    let cell = _Kbd_25.get_or_init(|| unsafe { __static_init__Kbd_25() });
+    &mut (*(cell as *const _Kbd_25_SyncCell<*mut WWKeyboardClass> as *mut _Kbd_25_SyncCell<*mut WWKeyboardClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GameInFocus_25_SyncCell<T>(T);
-impl<T> std::ops::Deref for GameInFocus_25_SyncCell<T> {
+struct GameInFocus_26_SyncCell<T>(T);
+impl<T> std::ops::Deref for GameInFocus_26_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GameInFocus_25_SyncCell<T> {}
-unsafe impl<T> Send for GameInFocus_25_SyncCell<T> {}
+unsafe impl<T> Sync for GameInFocus_26_SyncCell<T> {}
+unsafe impl<T> Send for GameInFocus_26_SyncCell<T> {}
 
-unsafe fn __static_init_GameInFocus_25() -> GameInFocus_25_SyncCell<bool> {
-    GameInFocus_25_SyncCell(unsafe {  true 
+unsafe fn __static_init_GameInFocus_26() -> GameInFocus_26_SyncCell<bool> {
+    GameInFocus_26_SyncCell(unsafe {  true 
     })
 }
 
 /// The static, initialised exactly once.
-pub static GameInFocus_25: std::sync::OnceLock<GameInFocus_25_SyncCell<bool>> = std::sync::OnceLock::new();
+pub static GameInFocus_26: std::sync::OnceLock<GameInFocus_26_SyncCell<bool>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GameInFocus_25_get() -> &'static bool {
-    &GameInFocus_25.get_or_init(|| unsafe { __static_init_GameInFocus_25() }).0
+pub unsafe fn GameInFocus_26_get() -> &'static bool {
+    &GameInFocus_26.get_or_init(|| unsafe { __static_init_GameInFocus_26() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GameInFocus_25_get_mut() -> &'static mut bool {
-    let cell = GameInFocus_25.get_or_init(|| unsafe { __static_init_GameInFocus_25() });
-    &mut (*(cell as *const GameInFocus_25_SyncCell<bool> as *mut GameInFocus_25_SyncCell<bool>)).0
+pub unsafe fn GameInFocus_26_get_mut() -> &'static mut bool {
+    let cell = GameInFocus_26.get_or_init(|| unsafe { __static_init_GameInFocus_26() });
+    &mut (*(cell as *const GameInFocus_26_SyncCell<bool> as *mut GameInFocus_26_SyncCell<bool>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct InMainLoop_26_SyncCell<T>(T);
-impl<T> std::ops::Deref for InMainLoop_26_SyncCell<T> {
+struct InMainLoop_27_SyncCell<T>(T);
+impl<T> std::ops::Deref for InMainLoop_27_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for InMainLoop_26_SyncCell<T> {}
-unsafe impl<T> Send for InMainLoop_26_SyncCell<T> {}
+unsafe impl<T> Sync for InMainLoop_27_SyncCell<T> {}
+unsafe impl<T> Send for InMainLoop_27_SyncCell<T> {}
 
-unsafe fn __static_init_InMainLoop_26() -> InMainLoop_26_SyncCell<bool> {
-    InMainLoop_26_SyncCell(unsafe {  false 
+unsafe fn __static_init_InMainLoop_27() -> InMainLoop_27_SyncCell<bool> {
+    InMainLoop_27_SyncCell(unsafe {  false 
     })
 }
 
 /// The static, initialised exactly once.
-pub static InMainLoop_26: std::sync::OnceLock<InMainLoop_26_SyncCell<bool>> = std::sync::OnceLock::new();
+pub static InMainLoop_27: std::sync::OnceLock<InMainLoop_27_SyncCell<bool>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn InMainLoop_26_get() -> &'static bool {
-    &InMainLoop_26.get_or_init(|| unsafe { __static_init_InMainLoop_26() }).0
+pub unsafe fn InMainLoop_27_get() -> &'static bool {
+    &InMainLoop_27.get_or_init(|| unsafe { __static_init_InMainLoop_27() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn InMainLoop_26_get_mut() -> &'static mut bool {
-    let cell = InMainLoop_26.get_or_init(|| unsafe { __static_init_InMainLoop_26() });
-    &mut (*(cell as *const InMainLoop_26_SyncCell<bool> as *mut InMainLoop_26_SyncCell<bool>)).0
+pub unsafe fn InMainLoop_27_get_mut() -> &'static mut bool {
+    let cell = InMainLoop_27.get_or_init(|| unsafe { __static_init_InMainLoop_27() });
+    &mut (*(cell as *const InMainLoop_27_SyncCell<bool> as *mut InMainLoop_27_SyncCell<bool>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MainWindow_27_SyncCell<T>(T);
-impl<T> std::ops::Deref for MainWindow_27_SyncCell<T> {
+struct MainWindow_28_SyncCell<T>(T);
+impl<T> std::ops::Deref for MainWindow_28_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MainWindow_27_SyncCell<T> {}
-unsafe impl<T> Send for MainWindow_27_SyncCell<T> {}
+unsafe impl<T> Sync for MainWindow_28_SyncCell<T> {}
+unsafe impl<T> Send for MainWindow_28_SyncCell<T> {}
 
-unsafe fn __static_init_MainWindow_27() -> MainWindow_27_SyncCell<*mut c_void> {
-    MainWindow_27_SyncCell(unsafe {  std::ptr::null_mut() 
+unsafe fn __static_init_MainWindow_28() -> MainWindow_28_SyncCell<*mut c_void> {
+    MainWindow_28_SyncCell(unsafe {  std::ptr::null_mut() 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MainWindow_27: std::sync::OnceLock<MainWindow_27_SyncCell<*mut c_void>> = std::sync::OnceLock::new();
+pub static MainWindow_28: std::sync::OnceLock<MainWindow_28_SyncCell<*mut c_void>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MainWindow_27_get() -> &'static *mut c_void {
-    &MainWindow_27.get_or_init(|| unsafe { __static_init_MainWindow_27() }).0
+pub unsafe fn MainWindow_28_get() -> &'static *mut c_void {
+    &MainWindow_28.get_or_init(|| unsafe { __static_init_MainWindow_28() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MainWindow_27_get_mut() -> &'static mut *mut c_void {
-    let cell = MainWindow_27.get_or_init(|| unsafe { __static_init_MainWindow_27() });
-    &mut (*(cell as *const MainWindow_27_SyncCell<*mut c_void> as *mut MainWindow_27_SyncCell<*mut c_void>)).0
+pub unsafe fn MainWindow_28_get_mut() -> &'static mut *mut c_void {
+    let cell = MainWindow_28.get_or_init(|| unsafe { __static_init_MainWindow_28() });
+    &mut (*(cell as *const MainWindow_28_SyncCell<*mut c_void> as *mut MainWindow_28_SyncCell<*mut c_void>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GameToPlay_36_SyncCell<T>(T);
-impl<T> std::ops::Deref for GameToPlay_36_SyncCell<T> {
+struct GameToPlay_37_SyncCell<T>(T);
+impl<T> std::ops::Deref for GameToPlay_37_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GameToPlay_36_SyncCell<T> {}
-unsafe impl<T> Send for GameToPlay_36_SyncCell<T> {}
+unsafe impl<T> Sync for GameToPlay_37_SyncCell<T> {}
+unsafe impl<T> Send for GameToPlay_37_SyncCell<T> {}
 
-unsafe fn __static_init_GameToPlay_36() -> GameToPlay_36_SyncCell<GameEnum> {
-    GameToPlay_36_SyncCell(unsafe {  0_u32 
+unsafe fn __static_init_GameToPlay_37() -> GameToPlay_37_SyncCell<GameEnum> {
+    GameToPlay_37_SyncCell(unsafe {  0_u32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static GameToPlay_36: std::sync::OnceLock<GameToPlay_36_SyncCell<GameEnum>> = std::sync::OnceLock::new();
+pub static GameToPlay_37: std::sync::OnceLock<GameToPlay_37_SyncCell<GameEnum>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GameToPlay_36_get() -> &'static GameEnum {
-    &GameToPlay_36.get_or_init(|| unsafe { __static_init_GameToPlay_36() }).0
+pub unsafe fn GameToPlay_37_get() -> &'static GameEnum {
+    &GameToPlay_37.get_or_init(|| unsafe { __static_init_GameToPlay_37() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GameToPlay_36_get_mut() -> &'static mut GameEnum {
-    let cell = GameToPlay_36.get_or_init(|| unsafe { __static_init_GameToPlay_36() });
-    &mut (*(cell as *const GameToPlay_36_SyncCell<GameEnum> as *mut GameToPlay_36_SyncCell<GameEnum>)).0
+pub unsafe fn GameToPlay_37_get_mut() -> &'static mut GameEnum {
+    let cell = GameToPlay_37.get_or_init(|| unsafe { __static_init_GameToPlay_37() });
+    &mut (*(cell as *const GameToPlay_37_SyncCell<GameEnum> as *mut GameToPlay_37_SyncCell<GameEnum>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Scenario_37_SyncCell<T>(T);
-impl<T> std::ops::Deref for Scenario_37_SyncCell<T> {
+struct Scenario_38_SyncCell<T>(T);
+impl<T> std::ops::Deref for Scenario_38_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Scenario_37_SyncCell<T> {}
-unsafe impl<T> Send for Scenario_37_SyncCell<T> {}
+unsafe impl<T> Sync for Scenario_38_SyncCell<T> {}
+unsafe impl<T> Send for Scenario_38_SyncCell<T> {}
 
-unsafe fn __static_init_Scenario_37() -> Scenario_37_SyncCell<u32> {
-    Scenario_37_SyncCell(unsafe {  0_u32 
+unsafe fn __static_init_Scenario_38() -> Scenario_38_SyncCell<u32> {
+    Scenario_38_SyncCell(unsafe {  0_u32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static Scenario_37: std::sync::OnceLock<Scenario_37_SyncCell<u32>> = std::sync::OnceLock::new();
+pub static Scenario_38: std::sync::OnceLock<Scenario_38_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Scenario_37_get() -> &'static u32 {
-    &Scenario_37.get_or_init(|| unsafe { __static_init_Scenario_37() }).0
+pub unsafe fn Scenario_38_get() -> &'static u32 {
+    &Scenario_38.get_or_init(|| unsafe { __static_init_Scenario_38() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Scenario_37_get_mut() -> &'static mut u32 {
-    let cell = Scenario_37.get_or_init(|| unsafe { __static_init_Scenario_37() });
-    &mut (*(cell as *const Scenario_37_SyncCell<u32> as *mut Scenario_37_SyncCell<u32>)).0
+pub unsafe fn Scenario_38_get_mut() -> &'static mut u32 {
+    let cell = Scenario_38.get_or_init(|| unsafe { __static_init_Scenario_38() });
+    &mut (*(cell as *const Scenario_38_SyncCell<u32> as *mut Scenario_38_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct ScenarioIdx_38_SyncCell<T>(T);
-impl<T> std::ops::Deref for ScenarioIdx_38_SyncCell<T> {
+struct ScenarioIdx_39_SyncCell<T>(T);
+impl<T> std::ops::Deref for ScenarioIdx_39_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for ScenarioIdx_38_SyncCell<T> {}
-unsafe impl<T> Send for ScenarioIdx_38_SyncCell<T> {}
+unsafe impl<T> Sync for ScenarioIdx_39_SyncCell<T> {}
+unsafe impl<T> Send for ScenarioIdx_39_SyncCell<T> {}
 
-unsafe fn __static_init_ScenarioIdx_38() -> ScenarioIdx_38_SyncCell<i32> {
-    ScenarioIdx_38_SyncCell(unsafe {  -1_i32 
+unsafe fn __static_init_ScenarioIdx_39() -> ScenarioIdx_39_SyncCell<i32> {
+    ScenarioIdx_39_SyncCell(unsafe {  -1_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static ScenarioIdx_38: std::sync::OnceLock<ScenarioIdx_38_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static ScenarioIdx_39: std::sync::OnceLock<ScenarioIdx_39_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn ScenarioIdx_38_get() -> &'static i32 {
-    &ScenarioIdx_38.get_or_init(|| unsafe { __static_init_ScenarioIdx_38() }).0
+pub unsafe fn ScenarioIdx_39_get() -> &'static i32 {
+    &ScenarioIdx_39.get_or_init(|| unsafe { __static_init_ScenarioIdx_39() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn ScenarioIdx_38_get_mut() -> &'static mut i32 {
-    let cell = ScenarioIdx_38.get_or_init(|| unsafe { __static_init_ScenarioIdx_38() });
-    &mut (*(cell as *const ScenarioIdx_38_SyncCell<i32> as *mut ScenarioIdx_38_SyncCell<i32>)).0
+pub unsafe fn ScenarioIdx_39_get_mut() -> &'static mut i32 {
+    let cell = ScenarioIdx_39.get_or_init(|| unsafe { __static_init_ScenarioIdx_39() });
+    &mut (*(cell as *const ScenarioIdx_39_SyncCell<i32> as *mut ScenarioIdx_39_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct IsV107_39_SyncCell<T>(T);
-impl<T> std::ops::Deref for IsV107_39_SyncCell<T> {
+struct IsV107_40_SyncCell<T>(T);
+impl<T> std::ops::Deref for IsV107_40_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for IsV107_39_SyncCell<T> {}
-unsafe impl<T> Send for IsV107_39_SyncCell<T> {}
+unsafe impl<T> Sync for IsV107_40_SyncCell<T> {}
+unsafe impl<T> Send for IsV107_40_SyncCell<T> {}
 
-unsafe fn __static_init_IsV107_39() -> IsV107_39_SyncCell<bool> {
-    IsV107_39_SyncCell(unsafe {  false 
+unsafe fn __static_init_IsV107_40() -> IsV107_40_SyncCell<bool> {
+    IsV107_40_SyncCell(unsafe {  false 
     })
 }
 
 /// The static, initialised exactly once.
-pub static IsV107_39: std::sync::OnceLock<IsV107_39_SyncCell<bool>> = std::sync::OnceLock::new();
+pub static IsV107_40: std::sync::OnceLock<IsV107_40_SyncCell<bool>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn IsV107_39_get() -> &'static bool {
-    &IsV107_39.get_or_init(|| unsafe { __static_init_IsV107_39() }).0
+pub unsafe fn IsV107_40_get() -> &'static bool {
+    &IsV107_40.get_or_init(|| unsafe { __static_init_IsV107_40() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn IsV107_39_get_mut() -> &'static mut bool {
-    let cell = IsV107_39.get_or_init(|| unsafe { __static_init_IsV107_39() });
-    &mut (*(cell as *const IsV107_39_SyncCell<bool> as *mut IsV107_39_SyncCell<bool>)).0
+pub unsafe fn IsV107_40_get_mut() -> &'static mut bool {
+    let cell = IsV107_40.get_or_init(|| unsafe { __static_init_IsV107_40() });
+    &mut (*(cell as *const IsV107_40_SyncCell<bool> as *mut IsV107_40_SyncCell<bool>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct NetOpen_40_SyncCell<T>(T);
-impl<T> std::ops::Deref for NetOpen_40_SyncCell<T> {
+struct NetOpen_41_SyncCell<T>(T);
+impl<T> std::ops::Deref for NetOpen_41_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for NetOpen_40_SyncCell<T> {}
-unsafe impl<T> Send for NetOpen_40_SyncCell<T> {}
+unsafe impl<T> Sync for NetOpen_41_SyncCell<T> {}
+unsafe impl<T> Send for NetOpen_41_SyncCell<T> {}
 
-unsafe fn __static_init_NetOpen_40() -> NetOpen_40_SyncCell<bool> {
-    NetOpen_40_SyncCell(unsafe {  false 
+unsafe fn __static_init_NetOpen_41() -> NetOpen_41_SyncCell<bool> {
+    NetOpen_41_SyncCell(unsafe {  false 
     })
 }
 
 /// The static, initialised exactly once.
-pub static NetOpen_40: std::sync::OnceLock<NetOpen_40_SyncCell<bool>> = std::sync::OnceLock::new();
+pub static NetOpen_41: std::sync::OnceLock<NetOpen_41_SyncCell<bool>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn NetOpen_40_get() -> &'static bool {
-    &NetOpen_40.get_or_init(|| unsafe { __static_init_NetOpen_40() }).0
+pub unsafe fn NetOpen_41_get() -> &'static bool {
+    &NetOpen_41.get_or_init(|| unsafe { __static_init_NetOpen_41() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn NetOpen_40_get_mut() -> &'static mut bool {
-    let cell = NetOpen_40.get_or_init(|| unsafe { __static_init_NetOpen_40() });
-    &mut (*(cell as *const NetOpen_40_SyncCell<bool> as *mut NetOpen_40_SyncCell<bool>)).0
+pub unsafe fn NetOpen_41_get_mut() -> &'static mut bool {
+    let cell = NetOpen_41.get_or_init(|| unsafe { __static_init_NetOpen_41() });
+    &mut (*(cell as *const NetOpen_41_SyncCell<bool> as *mut NetOpen_41_SyncCell<bool>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct NetStealth_41_SyncCell<T>(T);
-impl<T> std::ops::Deref for NetStealth_41_SyncCell<T> {
+struct NetStealth_42_SyncCell<T>(T);
+impl<T> std::ops::Deref for NetStealth_42_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for NetStealth_41_SyncCell<T> {}
-unsafe impl<T> Send for NetStealth_41_SyncCell<T> {}
+unsafe impl<T> Sync for NetStealth_42_SyncCell<T> {}
+unsafe impl<T> Send for NetStealth_42_SyncCell<T> {}
 
-unsafe fn __static_init_NetStealth_41() -> NetStealth_41_SyncCell<bool> {
-    NetStealth_41_SyncCell(unsafe {  false 
+unsafe fn __static_init_NetStealth_42() -> NetStealth_42_SyncCell<bool> {
+    NetStealth_42_SyncCell(unsafe {  false 
     })
 }
 
 /// The static, initialised exactly once.
-pub static NetStealth_41: std::sync::OnceLock<NetStealth_41_SyncCell<bool>> = std::sync::OnceLock::new();
+pub static NetStealth_42: std::sync::OnceLock<NetStealth_42_SyncCell<bool>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn NetStealth_41_get() -> &'static bool {
-    &NetStealth_41.get_or_init(|| unsafe { __static_init_NetStealth_41() }).0
+pub unsafe fn NetStealth_42_get() -> &'static bool {
+    &NetStealth_42.get_or_init(|| unsafe { __static_init_NetStealth_42() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn NetStealth_41_get_mut() -> &'static mut bool {
-    let cell = NetStealth_41.get_or_init(|| unsafe { __static_init_NetStealth_41() });
-    &mut (*(cell as *const NetStealth_41_SyncCell<bool> as *mut NetStealth_41_SyncCell<bool>)).0
+pub unsafe fn NetStealth_42_get_mut() -> &'static mut bool {
+    let cell = NetStealth_42.get_or_init(|| unsafe { __static_init_NetStealth_42() });
+    &mut (*(cell as *const NetStealth_42_SyncCell<bool> as *mut NetStealth_42_SyncCell<bool>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct IsBridge_42_SyncCell<T>(T);
-impl<T> std::ops::Deref for IsBridge_42_SyncCell<T> {
+struct IsBridge_43_SyncCell<T>(T);
+impl<T> std::ops::Deref for IsBridge_43_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for IsBridge_42_SyncCell<T> {}
-unsafe impl<T> Send for IsBridge_42_SyncCell<T> {}
+unsafe impl<T> Sync for IsBridge_43_SyncCell<T> {}
+unsafe impl<T> Send for IsBridge_43_SyncCell<T> {}
 
-unsafe fn __static_init_IsBridge_42() -> IsBridge_42_SyncCell<i32> {
-    IsBridge_42_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_IsBridge_43() -> IsBridge_43_SyncCell<i32> {
+    IsBridge_43_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static IsBridge_42: std::sync::OnceLock<IsBridge_42_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static IsBridge_43: std::sync::OnceLock<IsBridge_43_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn IsBridge_42_get() -> &'static i32 {
-    &IsBridge_42.get_or_init(|| unsafe { __static_init_IsBridge_42() }).0
+pub unsafe fn IsBridge_43_get() -> &'static i32 {
+    &IsBridge_43.get_or_init(|| unsafe { __static_init_IsBridge_43() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn IsBridge_42_get_mut() -> &'static mut i32 {
-    let cell = IsBridge_42.get_or_init(|| unsafe { __static_init_IsBridge_42() });
-    &mut (*(cell as *const IsBridge_42_SyncCell<i32> as *mut IsBridge_42_SyncCell<i32>)).0
+pub unsafe fn IsBridge_43_get_mut() -> &'static mut i32 {
+    let cell = IsBridge_43.get_or_init(|| unsafe { __static_init_IsBridge_43() });
+    &mut (*(cell as *const IsBridge_43_SyncCell<i32> as *mut IsBridge_43_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct BridgeNet_43_SyncCell<T>(T);
-impl<T> std::ops::Deref for BridgeNet_43_SyncCell<T> {
+struct BridgeNet_44_SyncCell<T>(T);
+impl<T> std::ops::Deref for BridgeNet_44_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for BridgeNet_43_SyncCell<T> {}
-unsafe impl<T> Send for BridgeNet_43_SyncCell<T> {}
+unsafe impl<T> Sync for BridgeNet_44_SyncCell<T> {}
+unsafe impl<T> Send for BridgeNet_44_SyncCell<T> {}
 
-unsafe fn __static_init_BridgeNet_43() -> BridgeNet_43_SyncCell<IPXAddressClass> {
-    BridgeNet_43_SyncCell(unsafe { 
+unsafe fn __static_init_BridgeNet_44() -> BridgeNet_44_SyncCell<IPXAddressClass> {
+    BridgeNet_44_SyncCell(unsafe { 
         {
             let mut __v: IPXAddressClass = std::mem::zeroed();
             
@@ -4097,101 +4107,101 @@ unsafe fn __static_init_BridgeNet_43() -> BridgeNet_43_SyncCell<IPXAddressClass>
 }
 
 /// The static, initialised exactly once.
-pub static BridgeNet_43: std::sync::OnceLock<BridgeNet_43_SyncCell<IPXAddressClass>> = std::sync::OnceLock::new();
+pub static BridgeNet_44: std::sync::OnceLock<BridgeNet_44_SyncCell<IPXAddressClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BridgeNet_43_get() -> &'static IPXAddressClass {
-    &BridgeNet_43.get_or_init(|| unsafe { __static_init_BridgeNet_43() }).0
+pub unsafe fn BridgeNet_44_get() -> &'static IPXAddressClass {
+    &BridgeNet_44.get_or_init(|| unsafe { __static_init_BridgeNet_44() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BridgeNet_43_get_mut() -> &'static mut IPXAddressClass {
-    let cell = BridgeNet_43.get_or_init(|| unsafe { __static_init_BridgeNet_43() });
-    &mut (*(cell as *const BridgeNet_43_SyncCell<IPXAddressClass> as *mut BridgeNet_43_SyncCell<IPXAddressClass>)).0
+pub unsafe fn BridgeNet_44_get_mut() -> &'static mut IPXAddressClass {
+    let cell = BridgeNet_44.get_or_init(|| unsafe { __static_init_BridgeNet_44() });
+    &mut (*(cell as *const BridgeNet_44_SyncCell<IPXAddressClass> as *mut BridgeNet_44_SyncCell<IPXAddressClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MetaPacket_44_SyncCell<T>(T);
-impl<T> std::ops::Deref for MetaPacket_44_SyncCell<T> {
+struct MetaPacket_45_SyncCell<T>(T);
+impl<T> std::ops::Deref for MetaPacket_45_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MetaPacket_44_SyncCell<T> {}
-unsafe impl<T> Send for MetaPacket_44_SyncCell<T> {}
+unsafe impl<T> Sync for MetaPacket_45_SyncCell<T> {}
+unsafe impl<T> Send for MetaPacket_45_SyncCell<T> {}
 
-unsafe fn __static_init_MetaPacket_44() -> MetaPacket_44_SyncCell<*mut c_char> {
-    MetaPacket_44_SyncCell(unsafe {  std::ptr::null_mut() 
+unsafe fn __static_init_MetaPacket_45() -> MetaPacket_45_SyncCell<*mut c_char> {
+    MetaPacket_45_SyncCell(unsafe {  std::ptr::null_mut() 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MetaPacket_44: std::sync::OnceLock<MetaPacket_44_SyncCell<*mut c_char>> = std::sync::OnceLock::new();
+pub static MetaPacket_45: std::sync::OnceLock<MetaPacket_45_SyncCell<*mut c_char>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MetaPacket_44_get() -> &'static *mut c_char {
-    &MetaPacket_44.get_or_init(|| unsafe { __static_init_MetaPacket_44() }).0
+pub unsafe fn MetaPacket_45_get() -> &'static *mut c_char {
+    &MetaPacket_45.get_or_init(|| unsafe { __static_init_MetaPacket_45() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MetaPacket_44_get_mut() -> &'static mut *mut c_char {
-    let cell = MetaPacket_44.get_or_init(|| unsafe { __static_init_MetaPacket_44() });
-    &mut (*(cell as *const MetaPacket_44_SyncCell<*mut c_char> as *mut MetaPacket_44_SyncCell<*mut c_char>)).0
+pub unsafe fn MetaPacket_45_get_mut() -> &'static mut *mut c_char {
+    let cell = MetaPacket_45.get_or_init(|| unsafe { __static_init_MetaPacket_45() });
+    &mut (*(cell as *const MetaPacket_45_SyncCell<*mut c_char> as *mut MetaPacket_45_SyncCell<*mut c_char>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MetaSize_45_SyncCell<T>(T);
-impl<T> std::ops::Deref for MetaSize_45_SyncCell<T> {
+struct MetaSize_46_SyncCell<T>(T);
+impl<T> std::ops::Deref for MetaSize_46_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MetaSize_45_SyncCell<T> {}
-unsafe impl<T> Send for MetaSize_45_SyncCell<T> {}
+unsafe impl<T> Sync for MetaSize_46_SyncCell<T> {}
+unsafe impl<T> Send for MetaSize_46_SyncCell<T> {}
 
-unsafe fn __static_init_MetaSize_45() -> MetaSize_45_SyncCell<i32> {
-    MetaSize_45_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MetaSize_46() -> MetaSize_46_SyncCell<i32> {
+    MetaSize_46_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MetaSize_45: std::sync::OnceLock<MetaSize_45_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MetaSize_46: std::sync::OnceLock<MetaSize_46_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MetaSize_45_get() -> &'static i32 {
-    &MetaSize_45.get_or_init(|| unsafe { __static_init_MetaSize_45() }).0
+pub unsafe fn MetaSize_46_get() -> &'static i32 {
+    &MetaSize_46.get_or_init(|| unsafe { __static_init_MetaSize_46() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MetaSize_45_get_mut() -> &'static mut i32 {
-    let cell = MetaSize_45.get_or_init(|| unsafe { __static_init_MetaSize_45() });
-    &mut (*(cell as *const MetaSize_45_SyncCell<i32> as *mut MetaSize_45_SyncCell<i32>)).0
+pub unsafe fn MetaSize_46_get_mut() -> &'static mut i32 {
+    let cell = MetaSize_46.get_or_init(|| unsafe { __static_init_MetaSize_46() });
+    &mut (*(cell as *const MetaSize_46_SyncCell<i32> as *mut MetaSize_46_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GPacket_46_SyncCell<T>(T);
-impl<T> std::ops::Deref for GPacket_46_SyncCell<T> {
+struct GPacket_47_SyncCell<T>(T);
+impl<T> std::ops::Deref for GPacket_47_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GPacket_46_SyncCell<T> {}
-unsafe impl<T> Send for GPacket_46_SyncCell<T> {}
+unsafe impl<T> Sync for GPacket_47_SyncCell<T> {}
+unsafe impl<T> Send for GPacket_47_SyncCell<T> {}
 
-unsafe fn __static_init_GPacket_46() -> GPacket_46_SyncCell<GlobalPacketType> {
-    GPacket_46_SyncCell(unsafe { 
+unsafe fn __static_init_GPacket_47() -> GPacket_47_SyncCell<GlobalPacketType> {
+    GPacket_47_SyncCell(unsafe { 
         {
             let mut __v: GlobalPacketType = std::mem::zeroed();
             
@@ -4202,68 +4212,68 @@ unsafe fn __static_init_GPacket_46() -> GPacket_46_SyncCell<GlobalPacketType> {
 }
 
 /// The static, initialised exactly once.
-pub static GPacket_46: std::sync::OnceLock<GPacket_46_SyncCell<GlobalPacketType>> = std::sync::OnceLock::new();
+pub static GPacket_47: std::sync::OnceLock<GPacket_47_SyncCell<GlobalPacketType>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GPacket_46_get() -> &'static GlobalPacketType {
-    &GPacket_46.get_or_init(|| unsafe { __static_init_GPacket_46() }).0
+pub unsafe fn GPacket_47_get() -> &'static GlobalPacketType {
+    &GPacket_47.get_or_init(|| unsafe { __static_init_GPacket_47() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GPacket_46_get_mut() -> &'static mut GlobalPacketType {
-    let cell = GPacket_46.get_or_init(|| unsafe { __static_init_GPacket_46() });
-    &mut (*(cell as *const GPacket_46_SyncCell<GlobalPacketType> as *mut GPacket_46_SyncCell<GlobalPacketType>)).0
+pub unsafe fn GPacket_47_get_mut() -> &'static mut GlobalPacketType {
+    let cell = GPacket_47.get_or_init(|| unsafe { __static_init_GPacket_47() });
+    &mut (*(cell as *const GPacket_47_SyncCell<GlobalPacketType> as *mut GPacket_47_SyncCell<GlobalPacketType>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GPacketlen_47_SyncCell<T>(T);
-impl<T> std::ops::Deref for GPacketlen_47_SyncCell<T> {
+struct GPacketlen_48_SyncCell<T>(T);
+impl<T> std::ops::Deref for GPacketlen_48_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GPacketlen_47_SyncCell<T> {}
-unsafe impl<T> Send for GPacketlen_47_SyncCell<T> {}
+unsafe impl<T> Sync for GPacketlen_48_SyncCell<T> {}
+unsafe impl<T> Send for GPacketlen_48_SyncCell<T> {}
 
-unsafe fn __static_init_GPacketlen_47() -> GPacketlen_47_SyncCell<i32> {
-    GPacketlen_47_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_GPacketlen_48() -> GPacketlen_48_SyncCell<i32> {
+    GPacketlen_48_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static GPacketlen_47: std::sync::OnceLock<GPacketlen_47_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static GPacketlen_48: std::sync::OnceLock<GPacketlen_48_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GPacketlen_47_get() -> &'static i32 {
-    &GPacketlen_47.get_or_init(|| unsafe { __static_init_GPacketlen_47() }).0
+pub unsafe fn GPacketlen_48_get() -> &'static i32 {
+    &GPacketlen_48.get_or_init(|| unsafe { __static_init_GPacketlen_48() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GPacketlen_47_get_mut() -> &'static mut i32 {
-    let cell = GPacketlen_47.get_or_init(|| unsafe { __static_init_GPacketlen_47() });
-    &mut (*(cell as *const GPacketlen_47_SyncCell<i32> as *mut GPacketlen_47_SyncCell<i32>)).0
+pub unsafe fn GPacketlen_48_get_mut() -> &'static mut i32 {
+    let cell = GPacketlen_48.get_or_init(|| unsafe { __static_init_GPacketlen_48() });
+    &mut (*(cell as *const GPacketlen_48_SyncCell<i32> as *mut GPacketlen_48_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GAddress_48_SyncCell<T>(T);
-impl<T> std::ops::Deref for GAddress_48_SyncCell<T> {
+struct GAddress_49_SyncCell<T>(T);
+impl<T> std::ops::Deref for GAddress_49_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GAddress_48_SyncCell<T> {}
-unsafe impl<T> Send for GAddress_48_SyncCell<T> {}
+unsafe impl<T> Sync for GAddress_49_SyncCell<T> {}
+unsafe impl<T> Send for GAddress_49_SyncCell<T> {}
 
-unsafe fn __static_init_GAddress_48() -> GAddress_48_SyncCell<IPXAddressClass> {
-    GAddress_48_SyncCell(unsafe { 
+unsafe fn __static_init_GAddress_49() -> GAddress_49_SyncCell<IPXAddressClass> {
+    GAddress_49_SyncCell(unsafe { 
         {
             let mut __v: IPXAddressClass = std::mem::zeroed();
             
@@ -4274,761 +4284,761 @@ unsafe fn __static_init_GAddress_48() -> GAddress_48_SyncCell<IPXAddressClass> {
 }
 
 /// The static, initialised exactly once.
-pub static GAddress_48: std::sync::OnceLock<GAddress_48_SyncCell<IPXAddressClass>> = std::sync::OnceLock::new();
+pub static GAddress_49: std::sync::OnceLock<GAddress_49_SyncCell<IPXAddressClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GAddress_48_get() -> &'static IPXAddressClass {
-    &GAddress_48.get_or_init(|| unsafe { __static_init_GAddress_48() }).0
+pub unsafe fn GAddress_49_get() -> &'static IPXAddressClass {
+    &GAddress_49.get_or_init(|| unsafe { __static_init_GAddress_49() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GAddress_48_get_mut() -> &'static mut IPXAddressClass {
-    let cell = GAddress_48.get_or_init(|| unsafe { __static_init_GAddress_48() });
-    &mut (*(cell as *const GAddress_48_SyncCell<IPXAddressClass> as *mut GAddress_48_SyncCell<IPXAddressClass>)).0
+pub unsafe fn GAddress_49_get_mut() -> &'static mut IPXAddressClass {
+    let cell = GAddress_49.get_or_init(|| unsafe { __static_init_GAddress_49() });
+    &mut (*(cell as *const GAddress_49_SyncCell<IPXAddressClass> as *mut GAddress_49_SyncCell<IPXAddressClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct GProductID_49_SyncCell<T>(T);
-impl<T> std::ops::Deref for GProductID_49_SyncCell<T> {
+struct GProductID_50_SyncCell<T>(T);
+impl<T> std::ops::Deref for GProductID_50_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for GProductID_49_SyncCell<T> {}
-unsafe impl<T> Send for GProductID_49_SyncCell<T> {}
+unsafe impl<T> Sync for GProductID_50_SyncCell<T> {}
+unsafe impl<T> Send for GProductID_50_SyncCell<T> {}
 
-unsafe fn __static_init_GProductID_49() -> GProductID_49_SyncCell<u16> {
-    GProductID_49_SyncCell(unsafe {  0_u16 
+unsafe fn __static_init_GProductID_50() -> GProductID_50_SyncCell<u16> {
+    GProductID_50_SyncCell(unsafe {  0_u16 
     })
 }
 
 /// The static, initialised exactly once.
-pub static GProductID_49: std::sync::OnceLock<GProductID_49_SyncCell<u16>> = std::sync::OnceLock::new();
+pub static GProductID_50: std::sync::OnceLock<GProductID_50_SyncCell<u16>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GProductID_49_get() -> &'static u16 {
-    &GProductID_49.get_or_init(|| unsafe { __static_init_GProductID_49() }).0
+pub unsafe fn GProductID_50_get() -> &'static u16 {
+    &GProductID_50.get_or_init(|| unsafe { __static_init_GProductID_50() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GProductID_49_get_mut() -> &'static mut u16 {
-    let cell = GProductID_49.get_or_init(|| unsafe { __static_init_GProductID_49() });
-    &mut (*(cell as *const GProductID_49_SyncCell<u16> as *mut GProductID_49_SyncCell<u16>)).0
+pub unsafe fn GProductID_50_get_mut() -> &'static mut u16 {
+    let cell = GProductID_50.get_or_init(|| unsafe { __static_init_GProductID_50() });
+    &mut (*(cell as *const GProductID_50_SyncCell<u16> as *mut GProductID_50_SyncCell<u16>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerName_50_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerName_50_SyncCell<T> {
+struct MPlayerName_51_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerName_51_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerName_50_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerName_50_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerName_51_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerName_51_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerName_50() -> MPlayerName_50_SyncCell<[c_char; 12]> {
-    MPlayerName_50_SyncCell(unsafe {  [(0 as c_char); 12] 
+unsafe fn __static_init_MPlayerName_51() -> MPlayerName_51_SyncCell<[c_char; 12]> {
+    MPlayerName_51_SyncCell(unsafe {  [(0 as c_char); 12] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerName_50: std::sync::OnceLock<MPlayerName_50_SyncCell<[c_char; 12]>> = std::sync::OnceLock::new();
+pub static MPlayerName_51: std::sync::OnceLock<MPlayerName_51_SyncCell<[c_char; 12]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerName_50_get() -> &'static [c_char; 12] {
-    &MPlayerName_50.get_or_init(|| unsafe { __static_init_MPlayerName_50() }).0
+pub unsafe fn MPlayerName_51_get() -> &'static [c_char; 12] {
+    &MPlayerName_51.get_or_init(|| unsafe { __static_init_MPlayerName_51() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerName_50_get_mut() -> &'static mut [c_char; 12] {
-    let cell = MPlayerName_50.get_or_init(|| unsafe { __static_init_MPlayerName_50() });
-    &mut (*(cell as *const MPlayerName_50_SyncCell<[c_char; 12]> as *mut MPlayerName_50_SyncCell<[c_char; 12]>)).0
+pub unsafe fn MPlayerName_51_get_mut() -> &'static mut [c_char; 12] {
+    let cell = MPlayerName_51.get_or_init(|| unsafe { __static_init_MPlayerName_51() });
+    &mut (*(cell as *const MPlayerName_51_SyncCell<[c_char; 12]> as *mut MPlayerName_51_SyncCell<[c_char; 12]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerGameName_51_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerGameName_51_SyncCell<T> {
+struct MPlayerGameName_52_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerGameName_52_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerGameName_51_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerGameName_51_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerGameName_52_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerGameName_52_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerGameName_51() -> MPlayerGameName_51_SyncCell<[c_char; 12]> {
-    MPlayerGameName_51_SyncCell(unsafe {  [(0 as c_char); 12] 
+unsafe fn __static_init_MPlayerGameName_52() -> MPlayerGameName_52_SyncCell<[c_char; 12]> {
+    MPlayerGameName_52_SyncCell(unsafe {  [(0 as c_char); 12] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerGameName_51: std::sync::OnceLock<MPlayerGameName_51_SyncCell<[c_char; 12]>> = std::sync::OnceLock::new();
+pub static MPlayerGameName_52: std::sync::OnceLock<MPlayerGameName_52_SyncCell<[c_char; 12]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGameName_51_get() -> &'static [c_char; 12] {
-    &MPlayerGameName_51.get_or_init(|| unsafe { __static_init_MPlayerGameName_51() }).0
+pub unsafe fn MPlayerGameName_52_get() -> &'static [c_char; 12] {
+    &MPlayerGameName_52.get_or_init(|| unsafe { __static_init_MPlayerGameName_52() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGameName_51_get_mut() -> &'static mut [c_char; 12] {
-    let cell = MPlayerGameName_51.get_or_init(|| unsafe { __static_init_MPlayerGameName_51() });
-    &mut (*(cell as *const MPlayerGameName_51_SyncCell<[c_char; 12]> as *mut MPlayerGameName_51_SyncCell<[c_char; 12]>)).0
+pub unsafe fn MPlayerGameName_52_get_mut() -> &'static mut [c_char; 12] {
+    let cell = MPlayerGameName_52.get_or_init(|| unsafe { __static_init_MPlayerGameName_52() });
+    &mut (*(cell as *const MPlayerGameName_52_SyncCell<[c_char; 12]> as *mut MPlayerGameName_52_SyncCell<[c_char; 12]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerNames_52_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerNames_52_SyncCell<T> {
+struct MPlayerNames_53_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerNames_53_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerNames_52_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerNames_52_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerNames_53_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerNames_53_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerNames_52() -> MPlayerNames_52_SyncCell<[[c_char; 12]; 6]> {
-    MPlayerNames_52_SyncCell(unsafe {  [[(0 as c_char); 12]; 6] 
+unsafe fn __static_init_MPlayerNames_53() -> MPlayerNames_53_SyncCell<[[c_char; 12]; 6]> {
+    MPlayerNames_53_SyncCell(unsafe {  [[(0 as c_char); 12]; 6] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerNames_52: std::sync::OnceLock<MPlayerNames_52_SyncCell<[[c_char; 12]; 6]>> = std::sync::OnceLock::new();
+pub static MPlayerNames_53: std::sync::OnceLock<MPlayerNames_53_SyncCell<[[c_char; 12]; 6]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerNames_52_get() -> &'static [[c_char; 12]; 6] {
-    &MPlayerNames_52.get_or_init(|| unsafe { __static_init_MPlayerNames_52() }).0
+pub unsafe fn MPlayerNames_53_get() -> &'static [[c_char; 12]; 6] {
+    &MPlayerNames_53.get_or_init(|| unsafe { __static_init_MPlayerNames_53() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerNames_52_get_mut() -> &'static mut [[c_char; 12]; 6] {
-    let cell = MPlayerNames_52.get_or_init(|| unsafe { __static_init_MPlayerNames_52() });
-    &mut (*(cell as *const MPlayerNames_52_SyncCell<[[c_char; 12]; 6]> as *mut MPlayerNames_52_SyncCell<[[c_char; 12]; 6]>)).0
+pub unsafe fn MPlayerNames_53_get_mut() -> &'static mut [[c_char; 12]; 6] {
+    let cell = MPlayerNames_53.get_or_init(|| unsafe { __static_init_MPlayerNames_53() });
+    &mut (*(cell as *const MPlayerNames_53_SyncCell<[[c_char; 12]; 6]> as *mut MPlayerNames_53_SyncCell<[[c_char; 12]; 6]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerID_53_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerID_53_SyncCell<T> {
+struct MPlayerID_54_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerID_54_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerID_53_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerID_53_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerID_54_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerID_54_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerID_53() -> MPlayerID_53_SyncCell<[u8; 6]> {
-    MPlayerID_53_SyncCell(unsafe {  [0_u8; 6] 
+unsafe fn __static_init_MPlayerID_54() -> MPlayerID_54_SyncCell<[u8; 6]> {
+    MPlayerID_54_SyncCell(unsafe {  [0_u8; 6] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerID_53: std::sync::OnceLock<MPlayerID_53_SyncCell<[u8; 6]>> = std::sync::OnceLock::new();
+pub static MPlayerID_54: std::sync::OnceLock<MPlayerID_54_SyncCell<[u8; 6]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerID_53_get() -> &'static [u8; 6] {
-    &MPlayerID_53.get_or_init(|| unsafe { __static_init_MPlayerID_53() }).0
+pub unsafe fn MPlayerID_54_get() -> &'static [u8; 6] {
+    &MPlayerID_54.get_or_init(|| unsafe { __static_init_MPlayerID_54() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerID_53_get_mut() -> &'static mut [u8; 6] {
-    let cell = MPlayerID_53.get_or_init(|| unsafe { __static_init_MPlayerID_53() });
-    &mut (*(cell as *const MPlayerID_53_SyncCell<[u8; 6]> as *mut MPlayerID_53_SyncCell<[u8; 6]>)).0
+pub unsafe fn MPlayerID_54_get_mut() -> &'static mut [u8; 6] {
+    let cell = MPlayerID_54.get_or_init(|| unsafe { __static_init_MPlayerID_54() });
+    &mut (*(cell as *const MPlayerID_54_SyncCell<[u8; 6]> as *mut MPlayerID_54_SyncCell<[u8; 6]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerHouses_54_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerHouses_54_SyncCell<T> {
+struct MPlayerHouses_55_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerHouses_55_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerHouses_54_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerHouses_54_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerHouses_55_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerHouses_55_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerHouses_54() -> MPlayerHouses_54_SyncCell<[HousesType; 6]> {
-    MPlayerHouses_54_SyncCell(unsafe {  [(0 as c_char); 6] 
+unsafe fn __static_init_MPlayerHouses_55() -> MPlayerHouses_55_SyncCell<[HousesType; 6]> {
+    MPlayerHouses_55_SyncCell(unsafe {  [(0 as c_char); 6] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerHouses_54: std::sync::OnceLock<MPlayerHouses_54_SyncCell<[HousesType; 6]>> = std::sync::OnceLock::new();
+pub static MPlayerHouses_55: std::sync::OnceLock<MPlayerHouses_55_SyncCell<[HousesType; 6]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerHouses_54_get() -> &'static [HousesType; 6] {
-    &MPlayerHouses_54.get_or_init(|| unsafe { __static_init_MPlayerHouses_54() }).0
+pub unsafe fn MPlayerHouses_55_get() -> &'static [HousesType; 6] {
+    &MPlayerHouses_55.get_or_init(|| unsafe { __static_init_MPlayerHouses_55() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerHouses_54_get_mut() -> &'static mut [HousesType; 6] {
-    let cell = MPlayerHouses_54.get_or_init(|| unsafe { __static_init_MPlayerHouses_54() });
-    &mut (*(cell as *const MPlayerHouses_54_SyncCell<[HousesType; 6]> as *mut MPlayerHouses_54_SyncCell<[HousesType; 6]>)).0
+pub unsafe fn MPlayerHouses_55_get_mut() -> &'static mut [HousesType; 6] {
+    let cell = MPlayerHouses_55.get_or_init(|| unsafe { __static_init_MPlayerHouses_55() });
+    &mut (*(cell as *const MPlayerHouses_55_SyncCell<[HousesType; 6]> as *mut MPlayerHouses_55_SyncCell<[HousesType; 6]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerCount_55_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerCount_55_SyncCell<T> {
+struct MPlayerCount_56_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerCount_56_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerCount_55_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerCount_55_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerCount_56_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerCount_56_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerCount_55() -> MPlayerCount_55_SyncCell<i32> {
-    MPlayerCount_55_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerCount_56() -> MPlayerCount_56_SyncCell<i32> {
+    MPlayerCount_56_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerCount_55: std::sync::OnceLock<MPlayerCount_55_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerCount_56: std::sync::OnceLock<MPlayerCount_56_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCount_55_get() -> &'static i32 {
-    &MPlayerCount_55.get_or_init(|| unsafe { __static_init_MPlayerCount_55() }).0
+pub unsafe fn MPlayerCount_56_get() -> &'static i32 {
+    &MPlayerCount_56.get_or_init(|| unsafe { __static_init_MPlayerCount_56() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCount_55_get_mut() -> &'static mut i32 {
-    let cell = MPlayerCount_55.get_or_init(|| unsafe { __static_init_MPlayerCount_55() });
-    &mut (*(cell as *const MPlayerCount_55_SyncCell<i32> as *mut MPlayerCount_55_SyncCell<i32>)).0
+pub unsafe fn MPlayerCount_56_get_mut() -> &'static mut i32 {
+    let cell = MPlayerCount_56.get_or_init(|| unsafe { __static_init_MPlayerCount_56() });
+    &mut (*(cell as *const MPlayerCount_56_SyncCell<i32> as *mut MPlayerCount_56_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerLocalID_56_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerLocalID_56_SyncCell<T> {
+struct MPlayerLocalID_57_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerLocalID_57_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerLocalID_56_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerLocalID_56_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerLocalID_57_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerLocalID_57_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerLocalID_56() -> MPlayerLocalID_56_SyncCell<u8> {
-    MPlayerLocalID_56_SyncCell(unsafe {  0_u8 
+unsafe fn __static_init_MPlayerLocalID_57() -> MPlayerLocalID_57_SyncCell<u8> {
+    MPlayerLocalID_57_SyncCell(unsafe {  0_u8 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerLocalID_56: std::sync::OnceLock<MPlayerLocalID_56_SyncCell<u8>> = std::sync::OnceLock::new();
+pub static MPlayerLocalID_57: std::sync::OnceLock<MPlayerLocalID_57_SyncCell<u8>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerLocalID_56_get() -> &'static u8 {
-    &MPlayerLocalID_56.get_or_init(|| unsafe { __static_init_MPlayerLocalID_56() }).0
+pub unsafe fn MPlayerLocalID_57_get() -> &'static u8 {
+    &MPlayerLocalID_57.get_or_init(|| unsafe { __static_init_MPlayerLocalID_57() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerLocalID_56_get_mut() -> &'static mut u8 {
-    let cell = MPlayerLocalID_56.get_or_init(|| unsafe { __static_init_MPlayerLocalID_56() });
-    &mut (*(cell as *const MPlayerLocalID_56_SyncCell<u8> as *mut MPlayerLocalID_56_SyncCell<u8>)).0
+pub unsafe fn MPlayerLocalID_57_get_mut() -> &'static mut u8 {
+    let cell = MPlayerLocalID_57.get_or_init(|| unsafe { __static_init_MPlayerLocalID_57() });
+    &mut (*(cell as *const MPlayerLocalID_57_SyncCell<u8> as *mut MPlayerLocalID_57_SyncCell<u8>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerColorIdx_57_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerColorIdx_57_SyncCell<T> {
+struct MPlayerColorIdx_58_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerColorIdx_58_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerColorIdx_57_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerColorIdx_57_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerColorIdx_58_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerColorIdx_58_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerColorIdx_57() -> MPlayerColorIdx_57_SyncCell<i32> {
-    MPlayerColorIdx_57_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerColorIdx_58() -> MPlayerColorIdx_58_SyncCell<i32> {
+    MPlayerColorIdx_58_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerColorIdx_57: std::sync::OnceLock<MPlayerColorIdx_57_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerColorIdx_58: std::sync::OnceLock<MPlayerColorIdx_58_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerColorIdx_57_get() -> &'static i32 {
-    &MPlayerColorIdx_57.get_or_init(|| unsafe { __static_init_MPlayerColorIdx_57() }).0
+pub unsafe fn MPlayerColorIdx_58_get() -> &'static i32 {
+    &MPlayerColorIdx_58.get_or_init(|| unsafe { __static_init_MPlayerColorIdx_58() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerColorIdx_57_get_mut() -> &'static mut i32 {
-    let cell = MPlayerColorIdx_57.get_or_init(|| unsafe { __static_init_MPlayerColorIdx_57() });
-    &mut (*(cell as *const MPlayerColorIdx_57_SyncCell<i32> as *mut MPlayerColorIdx_57_SyncCell<i32>)).0
+pub unsafe fn MPlayerColorIdx_58_get_mut() -> &'static mut i32 {
+    let cell = MPlayerColorIdx_58.get_or_init(|| unsafe { __static_init_MPlayerColorIdx_58() });
+    &mut (*(cell as *const MPlayerColorIdx_58_SyncCell<i32> as *mut MPlayerColorIdx_58_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerPrefColor_58_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerPrefColor_58_SyncCell<T> {
+struct MPlayerPrefColor_59_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerPrefColor_59_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerPrefColor_58_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerPrefColor_58_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerPrefColor_59_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerPrefColor_59_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerPrefColor_58() -> MPlayerPrefColor_58_SyncCell<i32> {
-    MPlayerPrefColor_58_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerPrefColor_59() -> MPlayerPrefColor_59_SyncCell<i32> {
+    MPlayerPrefColor_59_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerPrefColor_58: std::sync::OnceLock<MPlayerPrefColor_58_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerPrefColor_59: std::sync::OnceLock<MPlayerPrefColor_59_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerPrefColor_58_get() -> &'static i32 {
-    &MPlayerPrefColor_58.get_or_init(|| unsafe { __static_init_MPlayerPrefColor_58() }).0
+pub unsafe fn MPlayerPrefColor_59_get() -> &'static i32 {
+    &MPlayerPrefColor_59.get_or_init(|| unsafe { __static_init_MPlayerPrefColor_59() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerPrefColor_58_get_mut() -> &'static mut i32 {
-    let cell = MPlayerPrefColor_58.get_or_init(|| unsafe { __static_init_MPlayerPrefColor_58() });
-    &mut (*(cell as *const MPlayerPrefColor_58_SyncCell<i32> as *mut MPlayerPrefColor_58_SyncCell<i32>)).0
+pub unsafe fn MPlayerPrefColor_59_get_mut() -> &'static mut i32 {
+    let cell = MPlayerPrefColor_59.get_or_init(|| unsafe { __static_init_MPlayerPrefColor_59() });
+    &mut (*(cell as *const MPlayerPrefColor_59_SyncCell<i32> as *mut MPlayerPrefColor_59_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerHouse_59_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerHouse_59_SyncCell<T> {
+struct MPlayerHouse_60_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerHouse_60_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerHouse_59_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerHouse_59_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerHouse_60_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerHouse_60_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerHouse_59() -> MPlayerHouse_59_SyncCell<HousesType> {
-    MPlayerHouse_59_SyncCell(unsafe {  HousesType_HOUSE_GOOD 
+unsafe fn __static_init_MPlayerHouse_60() -> MPlayerHouse_60_SyncCell<HousesType> {
+    MPlayerHouse_60_SyncCell(unsafe {  HousesType_HOUSE_GOOD 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerHouse_59: std::sync::OnceLock<MPlayerHouse_59_SyncCell<HousesType>> = std::sync::OnceLock::new();
+pub static MPlayerHouse_60: std::sync::OnceLock<MPlayerHouse_60_SyncCell<HousesType>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerHouse_59_get() -> &'static HousesType {
-    &MPlayerHouse_59.get_or_init(|| unsafe { __static_init_MPlayerHouse_59() }).0
+pub unsafe fn MPlayerHouse_60_get() -> &'static HousesType {
+    &MPlayerHouse_60.get_or_init(|| unsafe { __static_init_MPlayerHouse_60() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerHouse_59_get_mut() -> &'static mut HousesType {
-    let cell = MPlayerHouse_59.get_or_init(|| unsafe { __static_init_MPlayerHouse_59() });
-    &mut (*(cell as *const MPlayerHouse_59_SyncCell<HousesType> as *mut MPlayerHouse_59_SyncCell<HousesType>)).0
+pub unsafe fn MPlayerHouse_60_get_mut() -> &'static mut HousesType {
+    let cell = MPlayerHouse_60.get_or_init(|| unsafe { __static_init_MPlayerHouse_60() });
+    &mut (*(cell as *const MPlayerHouse_60_SyncCell<HousesType> as *mut MPlayerHouse_60_SyncCell<HousesType>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerBases_60_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerBases_60_SyncCell<T> {
+struct MPlayerBases_61_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerBases_61_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerBases_60_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerBases_60_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerBases_61_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerBases_61_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerBases_60() -> MPlayerBases_60_SyncCell<i32> {
-    MPlayerBases_60_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerBases_61() -> MPlayerBases_61_SyncCell<i32> {
+    MPlayerBases_61_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerBases_60: std::sync::OnceLock<MPlayerBases_60_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerBases_61: std::sync::OnceLock<MPlayerBases_61_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerBases_60_get() -> &'static i32 {
-    &MPlayerBases_60.get_or_init(|| unsafe { __static_init_MPlayerBases_60() }).0
+pub unsafe fn MPlayerBases_61_get() -> &'static i32 {
+    &MPlayerBases_61.get_or_init(|| unsafe { __static_init_MPlayerBases_61() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerBases_60_get_mut() -> &'static mut i32 {
-    let cell = MPlayerBases_60.get_or_init(|| unsafe { __static_init_MPlayerBases_60() });
-    &mut (*(cell as *const MPlayerBases_60_SyncCell<i32> as *mut MPlayerBases_60_SyncCell<i32>)).0
+pub unsafe fn MPlayerBases_61_get_mut() -> &'static mut i32 {
+    let cell = MPlayerBases_61.get_or_init(|| unsafe { __static_init_MPlayerBases_61() });
+    &mut (*(cell as *const MPlayerBases_61_SyncCell<i32> as *mut MPlayerBases_61_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerCredits_61_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerCredits_61_SyncCell<T> {
+struct MPlayerCredits_62_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerCredits_62_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerCredits_61_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerCredits_61_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerCredits_62_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerCredits_62_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerCredits_61() -> MPlayerCredits_61_SyncCell<i32> {
-    MPlayerCredits_61_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerCredits_62() -> MPlayerCredits_62_SyncCell<i32> {
+    MPlayerCredits_62_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerCredits_61: std::sync::OnceLock<MPlayerCredits_61_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerCredits_62: std::sync::OnceLock<MPlayerCredits_62_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCredits_61_get() -> &'static i32 {
-    &MPlayerCredits_61.get_or_init(|| unsafe { __static_init_MPlayerCredits_61() }).0
+pub unsafe fn MPlayerCredits_62_get() -> &'static i32 {
+    &MPlayerCredits_62.get_or_init(|| unsafe { __static_init_MPlayerCredits_62() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCredits_61_get_mut() -> &'static mut i32 {
-    let cell = MPlayerCredits_61.get_or_init(|| unsafe { __static_init_MPlayerCredits_61() });
-    &mut (*(cell as *const MPlayerCredits_61_SyncCell<i32> as *mut MPlayerCredits_61_SyncCell<i32>)).0
+pub unsafe fn MPlayerCredits_62_get_mut() -> &'static mut i32 {
+    let cell = MPlayerCredits_62.get_or_init(|| unsafe { __static_init_MPlayerCredits_62() });
+    &mut (*(cell as *const MPlayerCredits_62_SyncCell<i32> as *mut MPlayerCredits_62_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerTiberium_62_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerTiberium_62_SyncCell<T> {
+struct MPlayerTiberium_63_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerTiberium_63_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerTiberium_62_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerTiberium_62_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerTiberium_63_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerTiberium_63_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerTiberium_62() -> MPlayerTiberium_62_SyncCell<i32> {
-    MPlayerTiberium_62_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerTiberium_63() -> MPlayerTiberium_63_SyncCell<i32> {
+    MPlayerTiberium_63_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerTiberium_62: std::sync::OnceLock<MPlayerTiberium_62_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerTiberium_63: std::sync::OnceLock<MPlayerTiberium_63_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerTiberium_62_get() -> &'static i32 {
-    &MPlayerTiberium_62.get_or_init(|| unsafe { __static_init_MPlayerTiberium_62() }).0
+pub unsafe fn MPlayerTiberium_63_get() -> &'static i32 {
+    &MPlayerTiberium_63.get_or_init(|| unsafe { __static_init_MPlayerTiberium_63() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerTiberium_62_get_mut() -> &'static mut i32 {
-    let cell = MPlayerTiberium_62.get_or_init(|| unsafe { __static_init_MPlayerTiberium_62() });
-    &mut (*(cell as *const MPlayerTiberium_62_SyncCell<i32> as *mut MPlayerTiberium_62_SyncCell<i32>)).0
+pub unsafe fn MPlayerTiberium_63_get_mut() -> &'static mut i32 {
+    let cell = MPlayerTiberium_63.get_or_init(|| unsafe { __static_init_MPlayerTiberium_63() });
+    &mut (*(cell as *const MPlayerTiberium_63_SyncCell<i32> as *mut MPlayerTiberium_63_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerGoodies_63_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerGoodies_63_SyncCell<T> {
+struct MPlayerGoodies_64_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerGoodies_64_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerGoodies_63_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerGoodies_63_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerGoodies_64_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerGoodies_64_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerGoodies_63() -> MPlayerGoodies_63_SyncCell<i32> {
-    MPlayerGoodies_63_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerGoodies_64() -> MPlayerGoodies_64_SyncCell<i32> {
+    MPlayerGoodies_64_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerGoodies_63: std::sync::OnceLock<MPlayerGoodies_63_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerGoodies_64: std::sync::OnceLock<MPlayerGoodies_64_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGoodies_63_get() -> &'static i32 {
-    &MPlayerGoodies_63.get_or_init(|| unsafe { __static_init_MPlayerGoodies_63() }).0
+pub unsafe fn MPlayerGoodies_64_get() -> &'static i32 {
+    &MPlayerGoodies_64.get_or_init(|| unsafe { __static_init_MPlayerGoodies_64() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGoodies_63_get_mut() -> &'static mut i32 {
-    let cell = MPlayerGoodies_63.get_or_init(|| unsafe { __static_init_MPlayerGoodies_63() });
-    &mut (*(cell as *const MPlayerGoodies_63_SyncCell<i32> as *mut MPlayerGoodies_63_SyncCell<i32>)).0
+pub unsafe fn MPlayerGoodies_64_get_mut() -> &'static mut i32 {
+    let cell = MPlayerGoodies_64.get_or_init(|| unsafe { __static_init_MPlayerGoodies_64() });
+    &mut (*(cell as *const MPlayerGoodies_64_SyncCell<i32> as *mut MPlayerGoodies_64_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerGhosts_64_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerGhosts_64_SyncCell<T> {
+struct MPlayerGhosts_65_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerGhosts_65_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerGhosts_64_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerGhosts_64_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerGhosts_65_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerGhosts_65_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerGhosts_64() -> MPlayerGhosts_64_SyncCell<i32> {
-    MPlayerGhosts_64_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerGhosts_65() -> MPlayerGhosts_65_SyncCell<i32> {
+    MPlayerGhosts_65_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerGhosts_64: std::sync::OnceLock<MPlayerGhosts_64_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerGhosts_65: std::sync::OnceLock<MPlayerGhosts_65_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGhosts_64_get() -> &'static i32 {
-    &MPlayerGhosts_64.get_or_init(|| unsafe { __static_init_MPlayerGhosts_64() }).0
+pub unsafe fn MPlayerGhosts_65_get() -> &'static i32 {
+    &MPlayerGhosts_65.get_or_init(|| unsafe { __static_init_MPlayerGhosts_65() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGhosts_64_get_mut() -> &'static mut i32 {
-    let cell = MPlayerGhosts_64.get_or_init(|| unsafe { __static_init_MPlayerGhosts_64() });
-    &mut (*(cell as *const MPlayerGhosts_64_SyncCell<i32> as *mut MPlayerGhosts_64_SyncCell<i32>)).0
+pub unsafe fn MPlayerGhosts_65_get_mut() -> &'static mut i32 {
+    let cell = MPlayerGhosts_65.get_or_init(|| unsafe { __static_init_MPlayerGhosts_65() });
+    &mut (*(cell as *const MPlayerGhosts_65_SyncCell<i32> as *mut MPlayerGhosts_65_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerSolo_65_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerSolo_65_SyncCell<T> {
+struct MPlayerSolo_66_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerSolo_66_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerSolo_65_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerSolo_65_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerSolo_66_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerSolo_66_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerSolo_65() -> MPlayerSolo_65_SyncCell<i32> {
-    MPlayerSolo_65_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_MPlayerSolo_66() -> MPlayerSolo_66_SyncCell<i32> {
+    MPlayerSolo_66_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerSolo_65: std::sync::OnceLock<MPlayerSolo_65_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerSolo_66: std::sync::OnceLock<MPlayerSolo_66_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerSolo_65_get() -> &'static i32 {
-    &MPlayerSolo_65.get_or_init(|| unsafe { __static_init_MPlayerSolo_65() }).0
+pub unsafe fn MPlayerSolo_66_get() -> &'static i32 {
+    &MPlayerSolo_66.get_or_init(|| unsafe { __static_init_MPlayerSolo_66() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerSolo_65_get_mut() -> &'static mut i32 {
-    let cell = MPlayerSolo_65.get_or_init(|| unsafe { __static_init_MPlayerSolo_65() });
-    &mut (*(cell as *const MPlayerSolo_65_SyncCell<i32> as *mut MPlayerSolo_65_SyncCell<i32>)).0
+pub unsafe fn MPlayerSolo_66_get_mut() -> &'static mut i32 {
+    let cell = MPlayerSolo_66.get_or_init(|| unsafe { __static_init_MPlayerSolo_66() });
+    &mut (*(cell as *const MPlayerSolo_66_SyncCell<i32> as *mut MPlayerSolo_66_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerUnitCount_66_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerUnitCount_66_SyncCell<T> {
+struct MPlayerUnitCount_67_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerUnitCount_67_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerUnitCount_66_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerUnitCount_66_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerUnitCount_67_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerUnitCount_67_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerUnitCount_66() -> MPlayerUnitCount_66_SyncCell<i32> {
-    MPlayerUnitCount_66_SyncCell(unsafe {  10 
+unsafe fn __static_init_MPlayerUnitCount_67() -> MPlayerUnitCount_67_SyncCell<i32> {
+    MPlayerUnitCount_67_SyncCell(unsafe {  10 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerUnitCount_66: std::sync::OnceLock<MPlayerUnitCount_66_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static MPlayerUnitCount_67: std::sync::OnceLock<MPlayerUnitCount_67_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerUnitCount_66_get() -> &'static i32 {
-    &MPlayerUnitCount_66.get_or_init(|| unsafe { __static_init_MPlayerUnitCount_66() }).0
+pub unsafe fn MPlayerUnitCount_67_get() -> &'static i32 {
+    &MPlayerUnitCount_67.get_or_init(|| unsafe { __static_init_MPlayerUnitCount_67() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerUnitCount_66_get_mut() -> &'static mut i32 {
-    let cell = MPlayerUnitCount_66.get_or_init(|| unsafe { __static_init_MPlayerUnitCount_66() });
-    &mut (*(cell as *const MPlayerUnitCount_66_SyncCell<i32> as *mut MPlayerUnitCount_66_SyncCell<i32>)).0
+pub unsafe fn MPlayerUnitCount_67_get_mut() -> &'static mut i32 {
+    let cell = MPlayerUnitCount_67.get_or_init(|| unsafe { __static_init_MPlayerUnitCount_67() });
+    &mut (*(cell as *const MPlayerUnitCount_67_SyncCell<i32> as *mut MPlayerUnitCount_67_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerMaxAhead_67_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerMaxAhead_67_SyncCell<T> {
+struct MPlayerMaxAhead_68_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerMaxAhead_68_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerMaxAhead_67_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerMaxAhead_67_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerMaxAhead_68_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerMaxAhead_68_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerMaxAhead_67() -> MPlayerMaxAhead_67_SyncCell<u64> {
-    MPlayerMaxAhead_67_SyncCell(unsafe {  3_u64 
+unsafe fn __static_init_MPlayerMaxAhead_68() -> MPlayerMaxAhead_68_SyncCell<u64> {
+    MPlayerMaxAhead_68_SyncCell(unsafe {  3_u64 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerMaxAhead_67: std::sync::OnceLock<MPlayerMaxAhead_67_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static MPlayerMaxAhead_68: std::sync::OnceLock<MPlayerMaxAhead_68_SyncCell<u64>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerMaxAhead_67_get() -> &'static u64 {
-    &MPlayerMaxAhead_67.get_or_init(|| unsafe { __static_init_MPlayerMaxAhead_67() }).0
+pub unsafe fn MPlayerMaxAhead_68_get() -> &'static u64 {
+    &MPlayerMaxAhead_68.get_or_init(|| unsafe { __static_init_MPlayerMaxAhead_68() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerMaxAhead_67_get_mut() -> &'static mut u64 {
-    let cell = MPlayerMaxAhead_67.get_or_init(|| unsafe { __static_init_MPlayerMaxAhead_67() });
-    &mut (*(cell as *const MPlayerMaxAhead_67_SyncCell<u64> as *mut MPlayerMaxAhead_67_SyncCell<u64>)).0
+pub unsafe fn MPlayerMaxAhead_68_get_mut() -> &'static mut u64 {
+    let cell = MPlayerMaxAhead_68.get_or_init(|| unsafe { __static_init_MPlayerMaxAhead_68() });
+    &mut (*(cell as *const MPlayerMaxAhead_68_SyncCell<u64> as *mut MPlayerMaxAhead_68_SyncCell<u64>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerCountMin_68_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerCountMin_68_SyncCell<T> {
+struct MPlayerCountMin_69_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerCountMin_69_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerCountMin_68_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerCountMin_68_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerCountMin_69_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerCountMin_69_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerCountMin_68() -> MPlayerCountMin_68_SyncCell<[i32; 2]> {
-    MPlayerCountMin_68_SyncCell(unsafe {  [1, 0] 
+unsafe fn __static_init_MPlayerCountMin_69() -> MPlayerCountMin_69_SyncCell<[i32; 2]> {
+    MPlayerCountMin_69_SyncCell(unsafe {  [1, 0] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerCountMin_68: std::sync::OnceLock<MPlayerCountMin_68_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
+pub static MPlayerCountMin_69: std::sync::OnceLock<MPlayerCountMin_69_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCountMin_68_get() -> &'static [i32; 2] {
-    &MPlayerCountMin_68.get_or_init(|| unsafe { __static_init_MPlayerCountMin_68() }).0
+pub unsafe fn MPlayerCountMin_69_get() -> &'static [i32; 2] {
+    &MPlayerCountMin_69.get_or_init(|| unsafe { __static_init_MPlayerCountMin_69() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCountMin_68_get_mut() -> &'static mut [i32; 2] {
-    let cell = MPlayerCountMin_68.get_or_init(|| unsafe { __static_init_MPlayerCountMin_68() });
-    &mut (*(cell as *const MPlayerCountMin_68_SyncCell<[i32; 2]> as *mut MPlayerCountMin_68_SyncCell<[i32; 2]>)).0
+pub unsafe fn MPlayerCountMin_69_get_mut() -> &'static mut [i32; 2] {
+    let cell = MPlayerCountMin_69.get_or_init(|| unsafe { __static_init_MPlayerCountMin_69() });
+    &mut (*(cell as *const MPlayerCountMin_69_SyncCell<[i32; 2]> as *mut MPlayerCountMin_69_SyncCell<[i32; 2]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerCountMax_69_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerCountMax_69_SyncCell<T> {
+struct MPlayerCountMax_70_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerCountMax_70_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerCountMax_69_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerCountMax_69_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerCountMax_70_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerCountMax_70_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerCountMax_69() -> MPlayerCountMax_69_SyncCell<[i32; 2]> {
-    MPlayerCountMax_69_SyncCell(unsafe {  [50, 12] 
+unsafe fn __static_init_MPlayerCountMax_70() -> MPlayerCountMax_70_SyncCell<[i32; 2]> {
+    MPlayerCountMax_70_SyncCell(unsafe {  [50, 12] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerCountMax_69: std::sync::OnceLock<MPlayerCountMax_69_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
+pub static MPlayerCountMax_70: std::sync::OnceLock<MPlayerCountMax_70_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCountMax_69_get() -> &'static [i32; 2] {
-    &MPlayerCountMax_69.get_or_init(|| unsafe { __static_init_MPlayerCountMax_69() }).0
+pub unsafe fn MPlayerCountMax_70_get() -> &'static [i32; 2] {
+    &MPlayerCountMax_70.get_or_init(|| unsafe { __static_init_MPlayerCountMax_70() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerCountMax_69_get_mut() -> &'static mut [i32; 2] {
-    let cell = MPlayerCountMax_69.get_or_init(|| unsafe { __static_init_MPlayerCountMax_69() });
-    &mut (*(cell as *const MPlayerCountMax_69_SyncCell<[i32; 2]> as *mut MPlayerCountMax_69_SyncCell<[i32; 2]>)).0
+pub unsafe fn MPlayerCountMax_70_get_mut() -> &'static mut [i32; 2] {
+    let cell = MPlayerCountMax_70.get_or_init(|| unsafe { __static_init_MPlayerCountMax_70() });
+    &mut (*(cell as *const MPlayerCountMax_70_SyncCell<[i32; 2]> as *mut MPlayerCountMax_70_SyncCell<[i32; 2]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerGColors_71_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerGColors_71_SyncCell<T> {
+struct MPlayerGColors_72_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerGColors_72_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerGColors_71_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerGColors_71_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerGColors_72_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerGColors_72_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerGColors_71() -> MPlayerGColors_71_SyncCell<[i32; 6]> {
-    MPlayerGColors_71_SyncCell(unsafe {  [5, 127, 135, 26, 4, 202] 
+unsafe fn __static_init_MPlayerGColors_72() -> MPlayerGColors_72_SyncCell<[i32; 6]> {
+    MPlayerGColors_72_SyncCell(unsafe {  [5, 127, 135, 26, 4, 202] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerGColors_71: std::sync::OnceLock<MPlayerGColors_71_SyncCell<[i32; 6]>> = std::sync::OnceLock::new();
+pub static MPlayerGColors_72: std::sync::OnceLock<MPlayerGColors_72_SyncCell<[i32; 6]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGColors_71_get() -> &'static [i32; 6] {
-    &MPlayerGColors_71.get_or_init(|| unsafe { __static_init_MPlayerGColors_71() }).0
+pub unsafe fn MPlayerGColors_72_get() -> &'static [i32; 6] {
+    &MPlayerGColors_72.get_or_init(|| unsafe { __static_init_MPlayerGColors_72() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerGColors_71_get_mut() -> &'static mut [i32; 6] {
-    let cell = MPlayerGColors_71.get_or_init(|| unsafe { __static_init_MPlayerGColors_71() });
-    &mut (*(cell as *const MPlayerGColors_71_SyncCell<[i32; 6]> as *mut MPlayerGColors_71_SyncCell<[i32; 6]>)).0
+pub unsafe fn MPlayerGColors_72_get_mut() -> &'static mut [i32; 6] {
+    let cell = MPlayerGColors_72.get_or_init(|| unsafe { __static_init_MPlayerGColors_72() });
+    &mut (*(cell as *const MPlayerGColors_72_SyncCell<[i32; 6]> as *mut MPlayerGColors_72_SyncCell<[i32; 6]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerTColors_70_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerTColors_70_SyncCell<T> {
+struct MPlayerTColors_71_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerTColors_71_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerTColors_70_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerTColors_70_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerTColors_71_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerTColors_71_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerTColors_70() -> MPlayerTColors_70_SyncCell<[i32; 6]> {
-    MPlayerTColors_70_SyncCell(unsafe { 
+unsafe fn __static_init_MPlayerTColors_71() -> MPlayerTColors_71_SyncCell<[i32; 6]> {
+    MPlayerTColors_71_SyncCell(unsafe { 
         [
             (anon_1_CC_GDI_COLOR as i32),
             (anon_1_CC_NOD_COLOR as i32),
@@ -5042,68 +5052,68 @@ unsafe fn __static_init_MPlayerTColors_70() -> MPlayerTColors_70_SyncCell<[i32; 
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerTColors_70: std::sync::OnceLock<MPlayerTColors_70_SyncCell<[i32; 6]>> = std::sync::OnceLock::new();
+pub static MPlayerTColors_71: std::sync::OnceLock<MPlayerTColors_71_SyncCell<[i32; 6]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerTColors_70_get() -> &'static [i32; 6] {
-    &MPlayerTColors_70.get_or_init(|| unsafe { __static_init_MPlayerTColors_70() }).0
+pub unsafe fn MPlayerTColors_71_get() -> &'static [i32; 6] {
+    &MPlayerTColors_71.get_or_init(|| unsafe { __static_init_MPlayerTColors_71() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerTColors_70_get_mut() -> &'static mut [i32; 6] {
-    let cell = MPlayerTColors_70.get_or_init(|| unsafe { __static_init_MPlayerTColors_70() });
-    &mut (*(cell as *const MPlayerTColors_70_SyncCell<[i32; 6]> as *mut MPlayerTColors_70_SyncCell<[i32; 6]>)).0
+pub unsafe fn MPlayerTColors_71_get_mut() -> &'static mut [i32; 6] {
+    let cell = MPlayerTColors_71.get_or_init(|| unsafe { __static_init_MPlayerTColors_71() });
+    &mut (*(cell as *const MPlayerTColors_71_SyncCell<[i32; 6]> as *mut MPlayerTColors_71_SyncCell<[i32; 6]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct ColorUsed_72_SyncCell<T>(T);
-impl<T> std::ops::Deref for ColorUsed_72_SyncCell<T> {
+struct ColorUsed_73_SyncCell<T>(T);
+impl<T> std::ops::Deref for ColorUsed_73_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for ColorUsed_72_SyncCell<T> {}
-unsafe impl<T> Send for ColorUsed_72_SyncCell<T> {}
+unsafe impl<T> Sync for ColorUsed_73_SyncCell<T> {}
+unsafe impl<T> Send for ColorUsed_73_SyncCell<T> {}
 
-unsafe fn __static_init_ColorUsed_72() -> ColorUsed_72_SyncCell<[i32; 6]> {
-    ColorUsed_72_SyncCell(unsafe {  [0_i32; 6] 
+unsafe fn __static_init_ColorUsed_73() -> ColorUsed_73_SyncCell<[i32; 6]> {
+    ColorUsed_73_SyncCell(unsafe {  [0_i32; 6] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static ColorUsed_72: std::sync::OnceLock<ColorUsed_72_SyncCell<[i32; 6]>> = std::sync::OnceLock::new();
+pub static ColorUsed_73: std::sync::OnceLock<ColorUsed_73_SyncCell<[i32; 6]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn ColorUsed_72_get() -> &'static [i32; 6] {
-    &ColorUsed_72.get_or_init(|| unsafe { __static_init_ColorUsed_72() }).0
+pub unsafe fn ColorUsed_73_get() -> &'static [i32; 6] {
+    &ColorUsed_73.get_or_init(|| unsafe { __static_init_ColorUsed_73() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn ColorUsed_72_get_mut() -> &'static mut [i32; 6] {
-    let cell = ColorUsed_72.get_or_init(|| unsafe { __static_init_ColorUsed_72() });
-    &mut (*(cell as *const ColorUsed_72_SyncCell<[i32; 6]> as *mut ColorUsed_72_SyncCell<[i32; 6]>)).0
+pub unsafe fn ColorUsed_73_get_mut() -> &'static mut [i32; 6] {
+    let cell = ColorUsed_73.get_or_init(|| unsafe { __static_init_ColorUsed_73() });
+    &mut (*(cell as *const ColorUsed_73_SyncCell<[i32; 6]> as *mut ColorUsed_73_SyncCell<[i32; 6]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Games_79_SyncCell<T>(T);
-impl<T> std::ops::Deref for Games_79_SyncCell<T> {
+struct Games_80_SyncCell<T>(T);
+impl<T> std::ops::Deref for Games_80_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Games_79_SyncCell<T> {}
-unsafe impl<T> Send for Games_79_SyncCell<T> {}
+unsafe impl<T> Sync for Games_80_SyncCell<T> {}
+unsafe impl<T> Send for Games_80_SyncCell<T> {}
 
-unsafe fn __static_init_Games_79() -> Games_79_SyncCell<DynamicVectorClass_NodeNameType_ptr_> {
-    Games_79_SyncCell(unsafe { 
+unsafe fn __static_init_Games_80() -> Games_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_> {
+    Games_80_SyncCell(unsafe { 
         {
             let mut __v: DynamicVectorClass_NodeNameType_ptr_ =
                 std::mem::zeroed();
@@ -5115,35 +5125,35 @@ unsafe fn __static_init_Games_79() -> Games_79_SyncCell<DynamicVectorClass_NodeN
 }
 
 /// The static, initialised exactly once.
-pub static Games_79: std::sync::OnceLock<Games_79_SyncCell<DynamicVectorClass_NodeNameType_ptr_>> = std::sync::OnceLock::new();
+pub static Games_80: std::sync::OnceLock<Games_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Games_79_get() -> &'static DynamicVectorClass_NodeNameType_ptr_ {
-    &Games_79.get_or_init(|| unsafe { __static_init_Games_79() }).0
+pub unsafe fn Games_80_get() -> &'static DynamicVectorClass_NodeNameType_ptr_ {
+    &Games_80.get_or_init(|| unsafe { __static_init_Games_80() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Games_79_get_mut() -> &'static mut DynamicVectorClass_NodeNameType_ptr_ {
-    let cell = Games_79.get_or_init(|| unsafe { __static_init_Games_79() });
-    &mut (*(cell as *const Games_79_SyncCell<DynamicVectorClass_NodeNameType_ptr_> as *mut Games_79_SyncCell<DynamicVectorClass_NodeNameType_ptr_>)).0
+pub unsafe fn Games_80_get_mut() -> &'static mut DynamicVectorClass_NodeNameType_ptr_ {
+    let cell = Games_80.get_or_init(|| unsafe { __static_init_Games_80() });
+    &mut (*(cell as *const Games_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_> as *mut Games_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct Players_80_SyncCell<T>(T);
-impl<T> std::ops::Deref for Players_80_SyncCell<T> {
+struct Players_81_SyncCell<T>(T);
+impl<T> std::ops::Deref for Players_81_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for Players_80_SyncCell<T> {}
-unsafe impl<T> Send for Players_80_SyncCell<T> {}
+unsafe impl<T> Sync for Players_81_SyncCell<T> {}
+unsafe impl<T> Send for Players_81_SyncCell<T> {}
 
-unsafe fn __static_init_Players_80() -> Players_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_> {
-    Players_80_SyncCell(unsafe { 
+unsafe fn __static_init_Players_81() -> Players_81_SyncCell<DynamicVectorClass_NodeNameType_ptr_> {
+    Players_81_SyncCell(unsafe { 
         {
             let mut __v: DynamicVectorClass_NodeNameType_ptr_ =
                 std::mem::zeroed();
@@ -5155,35 +5165,35 @@ unsafe fn __static_init_Players_80() -> Players_80_SyncCell<DynamicVectorClass_N
 }
 
 /// The static, initialised exactly once.
-pub static Players_80: std::sync::OnceLock<Players_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_>> = std::sync::OnceLock::new();
+pub static Players_81: std::sync::OnceLock<Players_81_SyncCell<DynamicVectorClass_NodeNameType_ptr_>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Players_80_get() -> &'static DynamicVectorClass_NodeNameType_ptr_ {
-    &Players_80.get_or_init(|| unsafe { __static_init_Players_80() }).0
+pub unsafe fn Players_81_get() -> &'static DynamicVectorClass_NodeNameType_ptr_ {
+    &Players_81.get_or_init(|| unsafe { __static_init_Players_81() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Players_80_get_mut() -> &'static mut DynamicVectorClass_NodeNameType_ptr_ {
-    let cell = Players_80.get_or_init(|| unsafe { __static_init_Players_80() });
-    &mut (*(cell as *const Players_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_> as *mut Players_80_SyncCell<DynamicVectorClass_NodeNameType_ptr_>)).0
+pub unsafe fn Players_81_get_mut() -> &'static mut DynamicVectorClass_NodeNameType_ptr_ {
+    let cell = Players_81.get_or_init(|| unsafe { __static_init_Players_81() });
+    &mut (*(cell as *const Players_81_SyncCell<DynamicVectorClass_NodeNameType_ptr_> as *mut Players_81_SyncCell<DynamicVectorClass_NodeNameType_ptr_>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerScenarios_81_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerScenarios_81_SyncCell<T> {
+struct MPlayerScenarios_82_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerScenarios_82_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerScenarios_81_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerScenarios_81_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerScenarios_82_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerScenarios_82_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerScenarios_81() -> MPlayerScenarios_81_SyncCell<DynamicVectorClass_char_ptr_> {
-    MPlayerScenarios_81_SyncCell(unsafe { 
+unsafe fn __static_init_MPlayerScenarios_82() -> MPlayerScenarios_82_SyncCell<DynamicVectorClass_char_ptr_> {
+    MPlayerScenarios_82_SyncCell(unsafe { 
         {
             let mut __v: DynamicVectorClass_char_ptr_ = std::mem::zeroed();
             
@@ -5194,35 +5204,35 @@ unsafe fn __static_init_MPlayerScenarios_81() -> MPlayerScenarios_81_SyncCell<Dy
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerScenarios_81: std::sync::OnceLock<MPlayerScenarios_81_SyncCell<DynamicVectorClass_char_ptr_>> = std::sync::OnceLock::new();
+pub static MPlayerScenarios_82: std::sync::OnceLock<MPlayerScenarios_82_SyncCell<DynamicVectorClass_char_ptr_>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerScenarios_81_get() -> &'static DynamicVectorClass_char_ptr_ {
-    &MPlayerScenarios_81.get_or_init(|| unsafe { __static_init_MPlayerScenarios_81() }).0
+pub unsafe fn MPlayerScenarios_82_get() -> &'static DynamicVectorClass_char_ptr_ {
+    &MPlayerScenarios_82.get_or_init(|| unsafe { __static_init_MPlayerScenarios_82() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerScenarios_81_get_mut() -> &'static mut DynamicVectorClass_char_ptr_ {
-    let cell = MPlayerScenarios_81.get_or_init(|| unsafe { __static_init_MPlayerScenarios_81() });
-    &mut (*(cell as *const MPlayerScenarios_81_SyncCell<DynamicVectorClass_char_ptr_> as *mut MPlayerScenarios_81_SyncCell<DynamicVectorClass_char_ptr_>)).0
+pub unsafe fn MPlayerScenarios_82_get_mut() -> &'static mut DynamicVectorClass_char_ptr_ {
+    let cell = MPlayerScenarios_82.get_or_init(|| unsafe { __static_init_MPlayerScenarios_82() });
+    &mut (*(cell as *const MPlayerScenarios_82_SyncCell<DynamicVectorClass_char_ptr_> as *mut MPlayerScenarios_82_SyncCell<DynamicVectorClass_char_ptr_>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MPlayerFilenum_82_SyncCell<T>(T);
-impl<T> std::ops::Deref for MPlayerFilenum_82_SyncCell<T> {
+struct MPlayerFilenum_83_SyncCell<T>(T);
+impl<T> std::ops::Deref for MPlayerFilenum_83_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MPlayerFilenum_82_SyncCell<T> {}
-unsafe impl<T> Send for MPlayerFilenum_82_SyncCell<T> {}
+unsafe impl<T> Sync for MPlayerFilenum_83_SyncCell<T> {}
+unsafe impl<T> Send for MPlayerFilenum_83_SyncCell<T> {}
 
-unsafe fn __static_init_MPlayerFilenum_82() -> MPlayerFilenum_82_SyncCell<DynamicVectorClass_int_> {
-    MPlayerFilenum_82_SyncCell(unsafe { 
+unsafe fn __static_init_MPlayerFilenum_83() -> MPlayerFilenum_83_SyncCell<DynamicVectorClass_int_> {
+    MPlayerFilenum_83_SyncCell(unsafe { 
         {
             let mut __v: DynamicVectorClass_int_ = std::mem::zeroed();
             
@@ -5233,35 +5243,35 @@ unsafe fn __static_init_MPlayerFilenum_82() -> MPlayerFilenum_82_SyncCell<Dynami
 }
 
 /// The static, initialised exactly once.
-pub static MPlayerFilenum_82: std::sync::OnceLock<MPlayerFilenum_82_SyncCell<DynamicVectorClass_int_>> = std::sync::OnceLock::new();
+pub static MPlayerFilenum_83: std::sync::OnceLock<MPlayerFilenum_83_SyncCell<DynamicVectorClass_int_>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerFilenum_82_get() -> &'static DynamicVectorClass_int_ {
-    &MPlayerFilenum_82.get_or_init(|| unsafe { __static_init_MPlayerFilenum_82() }).0
+pub unsafe fn MPlayerFilenum_83_get() -> &'static DynamicVectorClass_int_ {
+    &MPlayerFilenum_83.get_or_init(|| unsafe { __static_init_MPlayerFilenum_83() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MPlayerFilenum_82_get_mut() -> &'static mut DynamicVectorClass_int_ {
-    let cell = MPlayerFilenum_82.get_or_init(|| unsafe { __static_init_MPlayerFilenum_82() });
-    &mut (*(cell as *const MPlayerFilenum_82_SyncCell<DynamicVectorClass_int_> as *mut MPlayerFilenum_82_SyncCell<DynamicVectorClass_int_>)).0
+pub unsafe fn MPlayerFilenum_83_get_mut() -> &'static mut DynamicVectorClass_int_ {
+    let cell = MPlayerFilenum_83.get_or_init(|| unsafe { __static_init_MPlayerFilenum_83() });
+    &mut (*(cell as *const MPlayerFilenum_83_SyncCell<DynamicVectorClass_int_> as *mut MPlayerFilenum_83_SyncCell<DynamicVectorClass_int_>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct HousePool_130_SyncCell<T>(T);
-impl<T> std::ops::Deref for HousePool_130_SyncCell<T> {
+struct HousePool_131_SyncCell<T>(T);
+impl<T> std::ops::Deref for HousePool_131_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for HousePool_130_SyncCell<T> {}
-unsafe impl<T> Send for HousePool_130_SyncCell<T> {}
+unsafe impl<T> Sync for HousePool_131_SyncCell<T> {}
+unsafe impl<T> Send for HousePool_131_SyncCell<T> {}
 
-unsafe fn __static_init_HousePool_130() -> HousePool_130_SyncCell<[HouseClass; 10]> {
-    HousePool_130_SyncCell(unsafe { 
+unsafe fn __static_init_HousePool_131() -> HousePool_131_SyncCell<[HouseClass; 10]> {
+    HousePool_131_SyncCell(unsafe { 
         std::array::from_fn::<_, 10, _>(|_| {
             let mut __v: HouseClass = std::mem::zeroed();
             
@@ -5272,261 +5282,261 @@ unsafe fn __static_init_HousePool_130() -> HousePool_130_SyncCell<[HouseClass; 1
 }
 
 /// The static, initialised exactly once.
-pub static HousePool_130: std::sync::OnceLock<HousePool_130_SyncCell<[HouseClass; 10]>> = std::sync::OnceLock::new();
+pub static HousePool_131: std::sync::OnceLock<HousePool_131_SyncCell<[HouseClass; 10]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn HousePool_130_get() -> &'static [HouseClass; 10] {
-    &HousePool_130.get_or_init(|| unsafe { __static_init_HousePool_130() }).0
+pub unsafe fn HousePool_131_get() -> &'static [HouseClass; 10] {
+    &HousePool_131.get_or_init(|| unsafe { __static_init_HousePool_131() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn HousePool_130_get_mut() -> &'static mut [HouseClass; 10] {
-    let cell = HousePool_130.get_or_init(|| unsafe { __static_init_HousePool_130() });
-    &mut (*(cell as *const HousePool_130_SyncCell<[HouseClass; 10]> as *mut HousePool_130_SyncCell<[HouseClass; 10]>)).0
+pub unsafe fn HousePool_131_get_mut() -> &'static mut [HouseClass; 10] {
+    let cell = HousePool_131.get_or_init(|| unsafe { __static_init_HousePool_131() });
+    &mut (*(cell as *const HousePool_131_SyncCell<[HouseClass; 10]> as *mut HousePool_131_SyncCell<[HouseClass; 10]>)).0
 }
-pub unsafe fn Stub_SetTick_131(mut now: i64) {
-    (*TickCount_16_get_mut()).Now = now;
+pub unsafe fn Stub_SetTick_132(mut now: i64) {
+    (*TickCount_17_get_mut()).Now = now;
 }
-pub unsafe fn Stub_SetMouseState_132(mut count: i32) {
-    (*Stub_MouseState_108_get_mut()) = count;
+pub unsafe fn Stub_SetMouseState_133(mut count: i32) {
+    (*Stub_MouseState_109_get_mut()) = count;
 }
-pub unsafe fn Stub_SetFocusAfterChecks_133(mut count: i32) {
-    (*Stub_FocusAfterChecks_112_get_mut()) = count;
+pub unsafe fn Stub_SetFocusAfterChecks_134(mut count: i32) {
+    (*Stub_FocusAfterChecks_113_get_mut()) = count;
 }
-pub unsafe fn Stub_ResetAll_134() {
-    (*InputHead_117_get_mut()) = 0;
-    (*InputTail_118_get_mut()) = 0;
-    (*GlobalHead_123_get_mut()) = 0;
-    (*GlobalTail_124_get_mut()) = 0;
-    (*Stub_ReadSettingsCalls_86_get_mut()) = 0;
-    (*Stub_WriteSettingsCalls_87_get_mut()) = 0;
-    (*Stub_SpawnWChatResult_88_get_mut()) = 0;
-    (*Stub_SendDDECalls_89_get_mut()) = 0;
-    (*Stub_SendDDEResult_90_get_mut()) = 1;
-    (*Stub_MessageBoxCalls_91_get_mut()) = 0;
-    (*Stub_LastMessageBoxText_92_get_mut()) = 0;
-    (*Stub_LastMessageBoxCaption_93_get_mut()) = 0;
-    (*Stub_DebugStringCalls_94_get_mut()) = 0;
-    (*Stub_LastDebugString_95_get_mut())[(0) as usize] =
+pub unsafe fn Stub_ResetAll_135() {
+    (*InputHead_118_get_mut()) = 0;
+    (*InputTail_119_get_mut()) = 0;
+    (*GlobalHead_124_get_mut()) = 0;
+    (*GlobalTail_125_get_mut()) = 0;
+    (*Stub_ReadSettingsCalls_87_get_mut()) = 0;
+    (*Stub_WriteSettingsCalls_88_get_mut()) = 0;
+    (*Stub_SpawnWChatResult_89_get_mut()) = 0;
+    (*Stub_SendDDECalls_90_get_mut()) = 0;
+    (*Stub_SendDDEResult_91_get_mut()) = 1;
+    (*Stub_MessageBoxCalls_92_get_mut()) = 0;
+    (*Stub_LastMessageBoxText_93_get_mut()) = 0;
+    (*Stub_LastMessageBoxCaption_94_get_mut()) = 0;
+    (*Stub_DebugStringCalls_95_get_mut()) = 0;
+    (*Stub_LastDebugString_96_get_mut())[(0) as usize] =
         (0 as c_char);
-    (*Stub_TextPrintCalls_96_get_mut()) = 0;
-    (*Stub_LastPrintText_97_get_mut())[(0) as usize] =
+    (*Stub_TextPrintCalls_97_get_mut()) = 0;
+    (*Stub_LastPrintText_98_get_mut())[(0) as usize] =
         (0 as c_char);
-    (*Stub_LastPrintX_98_get_mut()) = 0;
-    (*Stub_LastPrintY_99_get_mut()) = 0;
-    (*Stub_LastPrintFore_100_get_mut()) = 0;
-    (*Stub_LastPrintBack_101_get_mut()) = 0;
-    (*Stub_LastPrintFlags_102_get_mut()) = 0_u16;
-    (*Stub_DialogBoxCalls_103_get_mut()) = 0;
-    (*Stub_DrawBoxCalls_104_get_mut()) = 0;
-    (*Stub_LoadTitleCalls_105_get_mut()) = 0;
-    (*Stub_SetPaletteCalls_106_get_mut()) = 0;
-    (*Stub_BlitCalls_107_get_mut()) = 0;
-    (*Stub_MouseState_108_get_mut()) = 0;
-    (*Stub_ShowMouseCalls_109_get_mut()) = 0;
-    (*Stub_HideMouseCalls_110_get_mut()) = 0;
-    (*Stub_FocusChecks_111_get_mut()) = 0;
-    (*Stub_FocusAfterChecks_112_get_mut()) = 0;
-    (*Stub_CallBackCalls_84_get_mut()) = 0;
-    (*Stub_ShowWindowCalls_113_get_mut()) = 0;
-    (*Stub_SetForegroundCalls_114_get_mut()) = 0;
-    (*TickCount_16_get_mut()).Now = 0_i64;
-    (*Ipx_28_get_mut()).InitResult = 1;
-    (*Ipx_28_get_mut()).ServiceCalls = 0;
-    (*Ipx_28_get_mut()).SendCalls = 0;
-    (*Ipx_28_get_mut()).LastAck = 0;
-    (*Ipx_28_get_mut()).LastLen = 0;
-    (*Ipx_28_get_mut()).TimingRetry = 0;
-    (*Ipx_28_get_mut()).TimingMaxRetries = 0;
-    (*Ipx_28_get_mut()).TimingTimeout = 0;
-    (*Ipx_28_get_mut()).NumSendScript = 0;
-    (*Ipx_28_get_mut()).ResponseTimeScript = 0_u64;
-    (*Ipx_28_get_mut()).CreateResult = true;
-    (*Ipx_28_get_mut()).CreateCalls = 0;
-    (*Ipx_28_get_mut()).LastCreateID = 0;
-    (*Ipx_28_get_mut()).LastCreateName[(0) as usize] =
+    (*Stub_LastPrintX_99_get_mut()) = 0;
+    (*Stub_LastPrintY_100_get_mut()) = 0;
+    (*Stub_LastPrintFore_101_get_mut()) = 0;
+    (*Stub_LastPrintBack_102_get_mut()) = 0;
+    (*Stub_LastPrintFlags_103_get_mut()) = 0_u16;
+    (*Stub_DialogBoxCalls_104_get_mut()) = 0;
+    (*Stub_DrawBoxCalls_105_get_mut()) = 0;
+    (*Stub_LoadTitleCalls_106_get_mut()) = 0;
+    (*Stub_SetPaletteCalls_107_get_mut()) = 0;
+    (*Stub_BlitCalls_108_get_mut()) = 0;
+    (*Stub_MouseState_109_get_mut()) = 0;
+    (*Stub_ShowMouseCalls_110_get_mut()) = 0;
+    (*Stub_HideMouseCalls_111_get_mut()) = 0;
+    (*Stub_FocusChecks_112_get_mut()) = 0;
+    (*Stub_FocusAfterChecks_113_get_mut()) = 0;
+    (*Stub_CallBackCalls_85_get_mut()) = 0;
+    (*Stub_ShowWindowCalls_114_get_mut()) = 0;
+    (*Stub_SetForegroundCalls_115_get_mut()) = 0;
+    (*TickCount_17_get_mut()).Now = 0_i64;
+    (*Ipx_29_get_mut()).InitResult = 1;
+    (*Ipx_29_get_mut()).ServiceCalls = 0;
+    (*Ipx_29_get_mut()).SendCalls = 0;
+    (*Ipx_29_get_mut()).LastAck = 0;
+    (*Ipx_29_get_mut()).LastLen = 0;
+    (*Ipx_29_get_mut()).TimingRetry = 0;
+    (*Ipx_29_get_mut()).TimingMaxRetries = 0;
+    (*Ipx_29_get_mut()).TimingTimeout = 0;
+    (*Ipx_29_get_mut()).NumSendScript = 0;
+    (*Ipx_29_get_mut()).ResponseTimeScript = 0_u64;
+    (*Ipx_29_get_mut()).CreateResult = true;
+    (*Ipx_29_get_mut()).CreateCalls = 0;
+    (*Ipx_29_get_mut()).LastCreateID = 0;
+    (*Ipx_29_get_mut()).LastCreateName[(0) as usize] =
         (0 as c_char);
-    (*Ipx_28_get_mut()).DeleteCalls = 0;
-    (*Ipx_28_get_mut()).LastDeleteID = 0;
-    (*Ipx_28_get_mut()).GetCalls = 0;
-    (*Winsock_29_get_mut()).Connected = 0;
-    (*GameInFocus_25_get_mut()) = true;
-    (*InMainLoop_26_get_mut()) = false;
-    (*GameToPlay_36_get_mut()) = GameEnum_GAME_NORMAL;
-    (*Scenario_37_get_mut()) = 0_u32;
-    (*ScenarioIdx_38_get_mut()) = -1_i32;
-    (*IsV107_39_get_mut()) = false;
-    (*NetOpen_40_get_mut()) = false;
-    (*NetStealth_41_get_mut()) = false;
-    (*IsBridge_42_get_mut()) = 0;
-    (*MetaPacket_44_get_mut()) = std::ptr::null_mut();
-    (*MetaSize_45_get_mut()) = 0;
-    (*GProductID_49_get_mut()) = 0_u16;
+    (*Ipx_29_get_mut()).DeleteCalls = 0;
+    (*Ipx_29_get_mut()).LastDeleteID = 0;
+    (*Ipx_29_get_mut()).GetCalls = 0;
+    (*Winsock_30_get_mut()).Connected = 0;
+    (*GameInFocus_26_get_mut()) = true;
+    (*InMainLoop_27_get_mut()) = false;
+    (*GameToPlay_37_get_mut()) = GameEnum_GAME_NORMAL;
+    (*Scenario_38_get_mut()) = 0_u32;
+    (*ScenarioIdx_39_get_mut()) = -1_i32;
+    (*IsV107_40_get_mut()) = false;
+    (*NetOpen_41_get_mut()) = false;
+    (*NetStealth_42_get_mut()) = false;
+    (*IsBridge_43_get_mut()) = 0;
+    (*MetaPacket_45_get_mut()) = std::ptr::null_mut();
+    (*MetaSize_46_get_mut()) = 0;
+    (*GProductID_50_get_mut()) = 0_u16;
     {
-        let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+        let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
             as *mut GlobalPacketType) as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((&raw mut (*GPacket_46_get_mut())
+        ((&raw mut (*GPacket_47_get_mut())
             as *mut GlobalPacketType) as *mut c_void)
     };
     {
-        let mut byte_0 = ((&raw mut (*GAddress_48_get_mut())
+        let mut byte_0 = ((&raw mut (*GAddress_49_get_mut())
             as *mut IPXAddressClass) as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<IPXAddressClass>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((&raw mut (*GAddress_48_get_mut())
+        ((&raw mut (*GAddress_49_get_mut())
             as *mut IPXAddressClass) as *mut c_void)
     };
     {
-        let mut byte_0 = ((&raw mut (*BridgeNet_43_get_mut())
+        let mut byte_0 = ((&raw mut (*BridgeNet_44_get_mut())
             as *mut IPXAddressClass) as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<IPXAddressClass>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((&raw mut (*BridgeNet_43_get_mut())
+        ((&raw mut (*BridgeNet_44_get_mut())
             as *mut IPXAddressClass) as *mut c_void)
     };
-    (*MPlayerName_50_get_mut())[(0) as usize] =
+    (*MPlayerName_51_get_mut())[(0) as usize] =
         (0 as c_char);
-    (*MPlayerGameName_51_get_mut())[(0) as usize] =
+    (*MPlayerGameName_52_get_mut())[(0) as usize] =
         (0 as c_char);
     {
-        let mut byte_0 = ((*MPlayerNames_52_get_mut()).as_mut_ptr()
+        let mut byte_0 = ((*MPlayerNames_53_get_mut()).as_mut_ptr()
             as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<[[c_char; 12]; 6]>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((*MPlayerNames_52_get_mut()).as_mut_ptr()
+        ((*MPlayerNames_53_get_mut()).as_mut_ptr()
             as *mut c_void)
     };
     {
-        let mut byte_0 = ((*MPlayerID_53_get_mut()).as_mut_ptr()
+        let mut byte_0 = ((*MPlayerID_54_get_mut()).as_mut_ptr()
             as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<[u8; 6]>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((*MPlayerID_53_get_mut()).as_mut_ptr()
+        ((*MPlayerID_54_get_mut()).as_mut_ptr()
             as *mut c_void)
     };
     {
-        let mut byte_0 = ((*MPlayerHouses_54_get_mut())
+        let mut byte_0 = ((*MPlayerHouses_55_get_mut())
             .as_mut_ptr() as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<[HousesType; 6]>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((*MPlayerHouses_54_get_mut()).as_mut_ptr()
+        ((*MPlayerHouses_55_get_mut()).as_mut_ptr()
             as *mut c_void)
     };
-    (*MPlayerCount_55_get_mut()) = 0;
-    (*MPlayerLocalID_56_get_mut()) = 0_u8;
-    (*MPlayerColorIdx_57_get_mut()) = 0;
-    (*MPlayerPrefColor_58_get_mut()) = 0;
-    (*MPlayerHouse_59_get_mut()) = HousesType_HOUSE_GOOD;
-    (*MPlayerBases_60_get_mut()) = 0;
-    (*MPlayerCredits_61_get_mut()) = 0;
-    (*MPlayerTiberium_62_get_mut()) = 0;
-    (*MPlayerGoodies_63_get_mut()) = 0;
-    (*MPlayerGhosts_64_get_mut()) = 0;
-    (*MPlayerSolo_65_get_mut()) = 0;
-    (*MPlayerUnitCount_66_get_mut()) = 10;
-    (*MPlayerMaxAhead_67_get_mut()) = 3_u64;
+    (*MPlayerCount_56_get_mut()) = 0;
+    (*MPlayerLocalID_57_get_mut()) = 0_u8;
+    (*MPlayerColorIdx_58_get_mut()) = 0;
+    (*MPlayerPrefColor_59_get_mut()) = 0;
+    (*MPlayerHouse_60_get_mut()) = HousesType_HOUSE_GOOD;
+    (*MPlayerBases_61_get_mut()) = 0;
+    (*MPlayerCredits_62_get_mut()) = 0;
+    (*MPlayerTiberium_63_get_mut()) = 0;
+    (*MPlayerGoodies_64_get_mut()) = 0;
+    (*MPlayerGhosts_65_get_mut()) = 0;
+    (*MPlayerSolo_66_get_mut()) = 0;
+    (*MPlayerUnitCount_67_get_mut()) = 10;
+    (*MPlayerMaxAhead_68_get_mut()) = 3_u64;
     {
-        let mut byte_0 = ((*ColorUsed_72_get_mut()).as_mut_ptr()
+        let mut byte_0 = ((*ColorUsed_73_get_mut()).as_mut_ptr()
             as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<[i32; 6]>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((*ColorUsed_72_get_mut()).as_mut_ptr()
+        ((*ColorUsed_73_get_mut()).as_mut_ptr()
             as *mut c_void)
     };
     {
-        let mut byte_0 = ((*TheirProcessTime_73_get_mut())
+        let mut byte_0 = ((*TheirProcessTime_74_get_mut())
             .as_mut_ptr() as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<[i32; 5]>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((*TheirProcessTime_73_get_mut()).as_mut_ptr()
+        ((*TheirProcessTime_74_get_mut()).as_mut_ptr()
             as *mut c_void)
     };
-    (*BuildLevel_74_get_mut()) = 0_u32;
-    (*Seed_75_get_mut()) = 0;
-    (*CustomSeed_76_get_mut()) = 0;
-    (*MPlayerMax_77_get_mut()) = 6;
-    (*GameStatisticsPacketSent_78_get_mut()) = false;
+    (*BuildLevel_75_get_mut()) = 0_u32;
+    (*Seed_76_get_mut()) = 0;
+    (*CustomSeed_77_get_mut()) = 0;
+    (*MPlayerMax_78_get_mut()) = 6;
+    (*GameStatisticsPacketSent_79_get_mut()) = false;
     {
-        let mut byte_0 = ((*HousePool_130_get_mut()).as_mut_ptr()
+        let mut byte_0 = ((*HousePool_131_get_mut()).as_mut_ptr()
             as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<[HouseClass; 10]>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((*HousePool_130_get_mut()).as_mut_ptr()
+        ((*HousePool_131_get_mut()).as_mut_ptr()
             as *mut c_void)
     };
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (HousesType_HOUSE_COUNT as i32)) {
             'for_body: {
-                (*HousePool_130_get_mut())[(i) as usize]
+                (*HousePool_131_get_mut())[(i) as usize]
                     .HouseID = ((i) as HousesType);
             }
             i.postfix_inc();
         }
     }
-    (*Options_32_get_mut()).GameSpeed = 0_u32;
+    (*Options_33_get_mut()).GameSpeed = 0_u32;
     {
-        let mut byte_0 = ((&raw mut (*Special_35_get_mut())
+        let mut byte_0 = ((&raw mut (*Special_36_get_mut())
             as *mut SpecialClass) as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<SpecialClass>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((&raw mut (*Special_35_get_mut())
+        ((&raw mut (*Special_36_get_mut())
             as *mut SpecialClass) as *mut c_void)
     };
-    (*Map_33_get_mut()).FlagRedrawCalls = 0;
-    (*Map_33_get_mut()).LastForced = 0;
-    (*Messages_34_get_mut()) = {
+    (*Map_34_get_mut()).FlagRedrawCalls = 0;
+    (*Map_34_get_mut()).LastForced = 0;
+    (*Messages_35_get_mut()) = {
         let mut __v: MessageListClass = std::mem::zeroed();
         
         __v
     };
     (unsafe {
         DynamicVectorClass_NodeNameType_ptr_::Clear(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
         )
     });
     (unsafe {
         DynamicVectorClass_NodeNameType_ptr_::Clear(
-            &raw mut (*Players_80_get_mut()),
+            &raw mut (*Players_81_get_mut()),
         )
     });
     (unsafe {
         DynamicVectorClass_char_ptr_::Clear(
-            &raw mut (*MPlayerScenarios_81_get_mut()),
+            &raw mut (*MPlayerScenarios_82_get_mut()),
         )
     });
     (unsafe {
         DynamicVectorClass_int_::Clear(
-            &raw mut (*MPlayerFilenum_82_get_mut()),
+            &raw mut (*MPlayerFilenum_83_get_mut()),
         )
     });
-    (*SeenBuff_17_get_mut()).Width = 320;
-    (*SeenBuff_17_get_mut()).Height = 200;
-    (*HidPage_18_get_mut()).Width = 320;
-    (*HidPage_18_get_mut()).Height = 200;
-    (*LogicPage_19_get_mut()) =
-        (&raw mut (*SeenBuff_17_get_mut())
+    (*SeenBuff_18_get_mut()).Width = 320;
+    (*SeenBuff_18_get_mut()).Height = 200;
+    (*HidPage_19_get_mut()).Width = 320;
+    (*HidPage_19_get_mut()).Height = 200;
+    (*LogicPage_20_get_mut()) =
+        (&raw mut (*SeenBuff_18_get_mut())
             as *mut GraphicViewPortClass);
-    (*AllSurfaces_20_get_mut()).SurfacesRestored = 0;
-    (*(*_Kbd_24_get_mut())).MouseQX = 0;
-    (*(*_Kbd_24_get_mut())).MouseQY = 0;
-    (*Stub_VersionValue_85_get_mut()) = 2;
+    (*AllSurfaces_21_get_mut()).SurfacesRestored = 0;
+    (*(*_Kbd_25_get_mut())).MouseQX = 0;
+    (*(*_Kbd_25_get_mut())).MouseQY = 0;
+    (*Stub_VersionValue_86_get_mut()) = 2;
 }
 
 impl TimerClass {
@@ -5563,7 +5573,7 @@ pub unsafe fn Fill_Rect(
     }
 }
 
-pub unsafe fn RecordPrint_136(
+pub unsafe fn RecordPrint_137(
     mut text: *const c_char,
     mut x: u32,
     mut y: u32,
@@ -5571,10 +5581,10 @@ pub unsafe fn RecordPrint_136(
     mut back: u32,
     mut flag: u16,
 ) {
-    (*Stub_TextPrintCalls_96_get_mut()).postfix_inc();
+    (*Stub_TextPrintCalls_97_get_mut()).postfix_inc();
     (unsafe {
         let ___dest: *mut c_char =
-            (*Stub_LastPrintText_97_get_mut()).as_mut_ptr();
+            (*Stub_LastPrintText_98_get_mut()).as_mut_ptr();
         let ___n: usize =
             (::std::mem::size_of::<[c_char; 256]>() as usize).wrapping_sub(1_usize);
         cnc_strncpy(
@@ -5587,16 +5597,16 @@ pub unsafe fn RecordPrint_136(
             ___n,
         )
     });
-    (*Stub_LastPrintText_97_get_mut())
+    (*Stub_LastPrintText_98_get_mut())
         [((::std::mem::size_of::<[c_char; 256]>() as usize).wrapping_sub(1_usize))] =
         (0 as c_char);
-    (*Stub_LastPrintX_98_get_mut()) = (x as i32);
-    (*Stub_LastPrintY_99_get_mut()) = (y as i32);
-    (*Stub_LastPrintFore_100_get_mut()) = (fore as i32);
-    (*Stub_LastPrintBack_101_get_mut()) = (back as i32);
-    (*Stub_LastPrintFlags_102_get_mut()) = flag;
+    (*Stub_LastPrintX_99_get_mut()) = (x as i32);
+    (*Stub_LastPrintY_100_get_mut()) = (y as i32);
+    (*Stub_LastPrintFore_101_get_mut()) = (fore as i32);
+    (*Stub_LastPrintBack_102_get_mut()) = (back as i32);
+    (*Stub_LastPrintFlags_103_get_mut()) = flag;
 }
-pub unsafe fn Fancy_Text_Print_138(
+pub unsafe fn Fancy_Text_Print_139(
     mut text: *const c_char,
     mut x: u32,
     mut y: u32,
@@ -5604,9 +5614,9 @@ pub unsafe fn Fancy_Text_Print_138(
     mut back: u32,
     mut flag: u16,
 ) {
-    (unsafe { RecordPrint_136(text, x, y, fore, back, flag) });
+    (unsafe { RecordPrint_137(text, x, y, fore, back, flag) });
 }
-pub unsafe fn Fancy_Text_Print_139(
+pub unsafe fn Fancy_Text_Print_140(
     mut text: i32,
     mut x: u32,
     mut y: u32,
@@ -5614,13 +5624,13 @@ pub unsafe fn Fancy_Text_Print_139(
     mut back: u32,
     mut flag: u16,
 ) {
-    (unsafe { RecordPrint_136((unsafe { Text_String_15(text) }), x, y, fore, back, flag) });
+    (unsafe { RecordPrint_137((unsafe { Text_String_16(text) }), x, y, fore, back, flag) });
 }
-pub unsafe fn Dialog_Box_140(mut x: i32, mut y: i32, mut w: i32, mut h: i32) {
-    (*Stub_DialogBoxCalls_103_get_mut()).postfix_inc();
+pub unsafe fn Dialog_Box_141(mut x: i32, mut y: i32, mut w: i32, mut h: i32) {
+    (*Stub_DialogBoxCalls_104_get_mut()).postfix_inc();
 }
-pub unsafe fn Draw_Caption_141(mut text: i32, mut x: i32, mut y: i32, mut w: i32) {}
-pub unsafe fn Draw_Box_142(
+pub unsafe fn Draw_Caption_142(mut text: i32, mut x: i32, mut y: i32, mut w: i32) {}
+pub unsafe fn Draw_Box_143(
     mut x: i32,
     mut y: i32,
     mut w: i32,
@@ -5628,39 +5638,39 @@ pub unsafe fn Draw_Box_142(
     mut style: BoxStyleEnum,
     mut filled: i32,
 ) {
-    (*Stub_DrawBoxCalls_104_get_mut()).postfix_inc();
+    (*Stub_DrawBoxCalls_105_get_mut()).postfix_inc();
 }
-pub unsafe fn Format_Window_String_143(
+pub unsafe fn Format_Window_String_144(
     mut string: *mut c_char,
     mut maxlinelen: i32,
     width: *mut i32,
     height: *mut i32,
 ) -> i32 {
-    (*width) = ((unsafe { String_Pixel_Width_144((string).cast_const()) }) as i32);
+    (*width) = ((unsafe { String_Pixel_Width_145((string).cast_const()) }) as i32);
     (*height) = 6;
     return 0;
 }
-pub unsafe fn Load_Title_Screen_145(
+pub unsafe fn Load_Title_Screen_146(
     mut name: *mut c_char,
     mut video_page: *mut GraphicViewPortClass,
     mut palette: *mut u8,
 ) {
-    (*Stub_LoadTitleCalls_105_get_mut()).postfix_inc();
+    (*Stub_LoadTitleCalls_106_get_mut()).postfix_inc();
 }
-pub unsafe fn Blit_Hid_Page_To_Seen_Buff_146() {
-    (*Stub_BlitCalls_107_get_mut()).postfix_inc();
+pub unsafe fn Blit_Hid_Page_To_Seen_Buff_147() {
+    (*Stub_BlitCalls_108_get_mut()).postfix_inc();
 }
-pub unsafe fn Set_Palette_147(mut palette: *mut u8) {
-    (*Stub_SetPaletteCalls_106_get_mut()).postfix_inc();
+pub unsafe fn Set_Palette_148(mut palette: *mut u8) {
+    (*Stub_SetPaletteCalls_107_get_mut()).postfix_inc();
 }
-pub unsafe fn Set_Logic_Page_148(page: *mut GraphicViewPortClass) {
-    (*LogicPage_19_get_mut()) = (page);
+pub unsafe fn Set_Logic_Page_149(page: *mut GraphicViewPortClass) {
+    (*LogicPage_20_get_mut()) = (page);
 }
-pub unsafe fn Hires_Retrieve_149(mut name: *mut c_char) -> *const c_void {
-    let mut slot: *mut c_char = (*storage_150_get_mut())
-        [((*next_151_get_mut()) % (16)) as usize]
+pub unsafe fn Hires_Retrieve_150(mut name: *mut c_char) -> *const c_void {
+    let mut slot: *mut c_char = (*storage_151_get_mut())
+        [((*next_152_get_mut()) % (16)) as usize]
         .as_mut_ptr();
-    (*next_151_get_mut()).postfix_inc();
+    (*next_152_get_mut()).postfix_inc();
     (unsafe {
         cnc_strncpy(
             slot,
@@ -5680,77 +5690,77 @@ pub unsafe fn Hires_Retrieve_149(mut name: *mut c_char) -> *const c_void {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct storage_150_SyncCell<T>(T);
-impl<T> std::ops::Deref for storage_150_SyncCell<T> {
+struct storage_151_SyncCell<T>(T);
+impl<T> std::ops::Deref for storage_151_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for storage_150_SyncCell<T> {}
-unsafe impl<T> Send for storage_150_SyncCell<T> {}
+unsafe impl<T> Sync for storage_151_SyncCell<T> {}
+unsafe impl<T> Send for storage_151_SyncCell<T> {}
 
-unsafe fn __static_init_storage_150() -> storage_150_SyncCell<[[c_char; 32]; 16]> {
-    storage_150_SyncCell(unsafe {  [[(0 as c_char); 32]; 16] 
+unsafe fn __static_init_storage_151() -> storage_151_SyncCell<[[c_char; 32]; 16]> {
+    storage_151_SyncCell(unsafe {  [[(0 as c_char); 32]; 16] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static storage_150: std::sync::OnceLock<storage_150_SyncCell<[[c_char; 32]; 16]>> = std::sync::OnceLock::new();
+pub static storage_151: std::sync::OnceLock<storage_151_SyncCell<[[c_char; 32]; 16]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn storage_150_get() -> &'static [[c_char; 32]; 16] {
-    &storage_150.get_or_init(|| unsafe { __static_init_storage_150() }).0
+pub unsafe fn storage_151_get() -> &'static [[c_char; 32]; 16] {
+    &storage_151.get_or_init(|| unsafe { __static_init_storage_151() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn storage_150_get_mut() -> &'static mut [[c_char; 32]; 16] {
-    let cell = storage_150.get_or_init(|| unsafe { __static_init_storage_150() });
-    &mut (*(cell as *const storage_150_SyncCell<[[c_char; 32]; 16]> as *mut storage_150_SyncCell<[[c_char; 32]; 16]>)).0
+pub unsafe fn storage_151_get_mut() -> &'static mut [[c_char; 32]; 16] {
+    let cell = storage_151.get_or_init(|| unsafe { __static_init_storage_151() });
+    &mut (*(cell as *const storage_151_SyncCell<[[c_char; 32]; 16]> as *mut storage_151_SyncCell<[[c_char; 32]; 16]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct next_151_SyncCell<T>(T);
-impl<T> std::ops::Deref for next_151_SyncCell<T> {
+struct next_152_SyncCell<T>(T);
+impl<T> std::ops::Deref for next_152_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for next_151_SyncCell<T> {}
-unsafe impl<T> Send for next_151_SyncCell<T> {}
+unsafe impl<T> Sync for next_152_SyncCell<T> {}
+unsafe impl<T> Send for next_152_SyncCell<T> {}
 
-unsafe fn __static_init_next_151() -> next_151_SyncCell<i32> {
-    next_151_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_next_152() -> next_152_SyncCell<i32> {
+    next_152_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static next_151: std::sync::OnceLock<next_151_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static next_152: std::sync::OnceLock<next_152_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn next_151_get() -> &'static i32 {
-    &next_151.get_or_init(|| unsafe { __static_init_next_151() }).0
+pub unsafe fn next_152_get() -> &'static i32 {
+    &next_152.get_or_init(|| unsafe { __static_init_next_152() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn next_151_get_mut() -> &'static mut i32 {
-    let cell = next_151.get_or_init(|| unsafe { __static_init_next_151() });
-    &mut (*(cell as *const next_151_SyncCell<i32> as *mut next_151_SyncCell<i32>)).0
+pub unsafe fn next_152_get_mut() -> &'static mut i32 {
+    let cell = next_152.get_or_init(|| unsafe { __static_init_next_152() });
+    &mut (*(cell as *const next_152_SyncCell<i32> as *mut next_152_SyncCell<i32>)).0
 }
-pub unsafe fn String_Pixel_Width_144(mut string: *const c_char) -> u32 {
+pub unsafe fn String_Pixel_Width_145(mut string: *const c_char) -> u32 {
     return if !(string).is_null() {
         ((cnc_strlen(string)) as u32).wrapping_mul((6_u32 as u32))
     } else {
         0_u32
     };
 }
-pub unsafe fn Text_String_15(mut string: i32) -> *const c_char {
+pub unsafe fn Text_String_16(mut string: i32) -> *const c_char {
     'switch: {
         match { string } {
             __v if __v == 296 => {
@@ -5783,14 +5793,14 @@ pub unsafe fn Text_String_15(mut string: i32) -> *const c_char {
             _ => {
                 (unsafe {
                     crate::cnc_snprintf(
-                        (*buf_152_get_mut()).as_mut_ptr()
+                        (*buf_153_get_mut()).as_mut_ptr()
                             as *mut c_char,
                         ::std::mem::size_of::<[c_char; 64]>() as usize,
                         c"TXT%d".as_ptr() as *const c_char,
                         (string),
                     )
                 });
-                return ((*buf_152_get_mut()).as_mut_ptr())
+                return ((*buf_153_get_mut()).as_mut_ptr())
                     .cast_const();
             }
         }
@@ -5800,49 +5810,49 @@ pub unsafe fn Text_String_15(mut string: i32) -> *const c_char {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct buf_152_SyncCell<T>(T);
-impl<T> std::ops::Deref for buf_152_SyncCell<T> {
+struct buf_153_SyncCell<T>(T);
+impl<T> std::ops::Deref for buf_153_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for buf_152_SyncCell<T> {}
-unsafe impl<T> Send for buf_152_SyncCell<T> {}
+unsafe impl<T> Sync for buf_153_SyncCell<T> {}
+unsafe impl<T> Send for buf_153_SyncCell<T> {}
 
-unsafe fn __static_init_buf_152() -> buf_152_SyncCell<[c_char; 64]> {
-    buf_152_SyncCell(unsafe {  [(0 as c_char); 64] 
+unsafe fn __static_init_buf_153() -> buf_153_SyncCell<[c_char; 64]> {
+    buf_153_SyncCell(unsafe {  [(0 as c_char); 64] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static buf_152: std::sync::OnceLock<buf_152_SyncCell<[c_char; 64]>> = std::sync::OnceLock::new();
+pub static buf_153: std::sync::OnceLock<buf_153_SyncCell<[c_char; 64]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn buf_152_get() -> &'static [c_char; 64] {
-    &buf_152.get_or_init(|| unsafe { __static_init_buf_152() }).0
+pub unsafe fn buf_153_get() -> &'static [c_char; 64] {
+    &buf_153.get_or_init(|| unsafe { __static_init_buf_153() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn buf_152_get_mut() -> &'static mut [c_char; 64] {
-    let cell = buf_152.get_or_init(|| unsafe { __static_init_buf_152() });
-    &mut (*(cell as *const buf_152_SyncCell<[c_char; 64]> as *mut buf_152_SyncCell<[c_char; 64]>)).0
+pub unsafe fn buf_153_get_mut() -> &'static mut [c_char; 64] {
+    let cell = buf_153.get_or_init(|| unsafe { __static_init_buf_153() });
+    &mut (*(cell as *const buf_153_SyncCell<[c_char; 64]> as *mut buf_153_SyncCell<[c_char; 64]>)).0
 }
-pub unsafe fn Show_Mouse_153() {
-    (*Stub_ShowMouseCalls_109_get_mut()).postfix_inc();
-    if ((*Stub_MouseState_108_get_mut()) > (0)) {
-        (*Stub_MouseState_108_get_mut()).postfix_dec();
+pub unsafe fn Show_Mouse_154() {
+    (*Stub_ShowMouseCalls_110_get_mut()).postfix_inc();
+    if ((*Stub_MouseState_109_get_mut()) > (0)) {
+        (*Stub_MouseState_109_get_mut()).postfix_dec();
     }
 }
-pub unsafe fn Hide_Mouse_154() {
-    (*Stub_HideMouseCalls_110_get_mut()).postfix_inc();
+pub unsafe fn Hide_Mouse_155() {
+    (*Stub_HideMouseCalls_111_get_mut()).postfix_inc();
 }
-pub unsafe fn Get_Mouse_State_155() -> i32 {
-    return (*Stub_MouseState_108_get_mut());
+pub unsafe fn Get_Mouse_State_156() -> i32 {
+    return (*Stub_MouseState_109_get_mut());
 }
-pub unsafe fn Bound_135(mut original: i32, mut min: i32, mut max: i32) -> i32 {
+pub unsafe fn Bound_136(mut original: i32, mut min: i32, mut max: i32) -> i32 {
     if ((original) < (min)) {
         return min;
     }
@@ -5851,7 +5861,7 @@ pub unsafe fn Bound_135(mut original: i32, mut min: i32, mut max: i32) -> i32 {
     }
     return original;
 }
-pub unsafe fn strupr_156(mut str: *mut c_char) -> *mut c_char {
+pub unsafe fn strupr_157(mut str: *mut c_char) -> *mut c_char {
     {
         let mut p: *mut c_char = str;
         'loop_: while (!(p).is_null()) && ((*p) != 0) {
@@ -5869,7 +5879,7 @@ pub unsafe fn strupr_156(mut str: *mut c_char) -> *mut c_char {
     }
     return str;
 }
-pub unsafe fn stricmp_157(mut first: *const c_char, mut second: *const c_char) -> i32 {
+pub unsafe fn stricmp_158(mut first: *const c_char, mut second: *const c_char) -> i32 {
     if (!(!(first).is_null())) || (!(!(second).is_null())) {
         return if ((first) == (second)) { 0 } else { -1_i32 };
     }
@@ -5896,7 +5906,7 @@ pub unsafe fn stricmp_157(mut first: *const c_char, mut second: *const c_char) -
     }
     return (((*first) as i32) - ((*second) as i32));
 }
-pub unsafe fn Calculate_CRC_158(mut buffer: *mut c_void, mut length: i64) -> i64 {
+pub unsafe fn Calculate_CRC_159(mut buffer: *mut c_void, mut length: i64) -> i64 {
     let mut crc: u32 = 0_u32;
     let mut p: *const u8 = (buffer as *const u8);
     let mut words: i64 = ((length) / (4_i64));
@@ -5932,7 +5942,7 @@ pub unsafe fn Calculate_CRC_158(mut buffer: *mut c_void, mut length: i64) -> i64
     }
     return (crc as i64);
 }
-pub unsafe fn Add_CRC_159(mut crc: *mut u32, mut val: u32) {
+pub unsafe fn Add_CRC_160(mut crc: *mut u32, mut val: u32) {
     let mut hibit: i32 = 0_i32;
     if (((*crc) & (2147483648_u32)) != 0) {
         hibit = 1;
@@ -5943,27 +5953,27 @@ pub unsafe fn Add_CRC_159(mut crc: *mut u32, mut val: u32) {
     (*crc) = (*crc).wrapping_add(val);
     (*crc) = (*crc).wrapping_add((hibit as u32));
 }
-pub unsafe fn Cardinal_To_Fixed_160(mut base: u32, mut cardinal: u32) -> u32 {
+pub unsafe fn Cardinal_To_Fixed_161(mut base: u32, mut cardinal: u32) -> u32 {
     if ((base) == (0_u32)) {
         return 65535_u32;
     }
     return (((cardinal as u32) << (8)).wrapping_div(base));
 }
-pub unsafe fn Fixed_To_Cardinal_161(mut base: u32, mut fixed: u32) -> u32 {
+pub unsafe fn Fixed_To_Cardinal_162(mut base: u32, mut fixed: u32) -> u32 {
     let mut temp: u32 = (((base).wrapping_mul(fixed)) as u32).wrapping_add((128_u32 as u32));
     if (((temp) & (4278190080_u32)) != 0) {
         return 65535_u32;
     }
     return (((temp) >> (8)) as u32);
 }
-pub unsafe fn Version_Number_162() -> i32 {
-    return (*Stub_VersionValue_85_get_mut());
+pub unsafe fn Version_Number_163() -> i32 {
+    return (*Stub_VersionValue_86_get_mut());
 }
-pub unsafe fn CCDebugString_163(mut string: *mut c_char) {
-    (*Stub_DebugStringCalls_94_get_mut()).postfix_inc();
+pub unsafe fn CCDebugString_164(mut string: *mut c_char) {
+    (*Stub_DebugStringCalls_95_get_mut()).postfix_inc();
     (unsafe {
         let ___dest: *mut c_char =
-            (*Stub_LastDebugString_95_get_mut()).as_mut_ptr();
+            (*Stub_LastDebugString_96_get_mut()).as_mut_ptr();
         let ___n: usize =
             (::std::mem::size_of::<[c_char; 256]>() as usize).wrapping_sub(1_usize);
         cnc_strncpy(
@@ -5976,28 +5986,28 @@ pub unsafe fn CCDebugString_163(mut string: *mut c_char) {
             ___n,
         )
     });
-    (*Stub_LastDebugString_95_get_mut())
+    (*Stub_LastDebugString_96_get_mut())
         [((::std::mem::size_of::<[c_char; 256]>() as usize).wrapping_sub(1_usize))] =
         (0 as c_char);
 }
-pub unsafe fn Read_MultiPlayer_Settings_164() {
-    (*Stub_ReadSettingsCalls_86_get_mut()).postfix_inc();
+pub unsafe fn Read_MultiPlayer_Settings_165() {
+    (*Stub_ReadSettingsCalls_87_get_mut()).postfix_inc();
 }
-pub unsafe fn Write_MultiPlayer_Settings_165() {
-    (*Stub_WriteSettingsCalls_87_get_mut()).postfix_inc();
+pub unsafe fn Write_MultiPlayer_Settings_166() {
+    (*Stub_WriteSettingsCalls_88_get_mut()).postfix_inc();
 }
-pub unsafe fn Spawn_WChat_166(mut can_launch: bool) -> bool {
-    return ((*Stub_SpawnWChatResult_88_get_mut()) != (0));
+pub unsafe fn Spawn_WChat_167(mut can_launch: bool) -> bool {
+    return ((*Stub_SpawnWChatResult_89_get_mut()) != (0));
 }
 impl Keyboard {
 pub unsafe fn Check() -> i32 {
-        (*Stub_FocusChecks_111_get_mut()).postfix_inc();
-        if ((*Stub_FocusAfterChecks_112_get_mut()) > (0)) {
-            (*Stub_FocusAfterChecks_112_get_mut())
+        (*Stub_FocusChecks_112_get_mut()).postfix_inc();
+        if ((*Stub_FocusAfterChecks_113_get_mut()) > (0)) {
+            (*Stub_FocusAfterChecks_113_get_mut())
                 .postfix_dec();
-            if ((*Stub_FocusAfterChecks_112_get_mut()) == (0))
+            if ((*Stub_FocusAfterChecks_113_get_mut()) == (0))
             {
-                (*GameInFocus_25_get_mut()) = true;
+                (*GameInFocus_26_get_mut()) = true;
             }
         }
         return (anon_3_KN_NONE as i32);
@@ -6008,12 +6018,12 @@ pub unsafe fn Get() -> i32 {
 pub unsafe fn Clear() {}
 }
 
-pub unsafe fn ShowWindow_167(mut hwnd: *mut c_void, mut cmd: i32) -> i32 {
-    (*Stub_ShowWindowCalls_113_get_mut()).postfix_inc();
+pub unsafe fn ShowWindow_168(mut hwnd: *mut c_void, mut cmd: i32) -> i32 {
+    (*Stub_ShowWindowCalls_114_get_mut()).postfix_inc();
     return 1;
 }
-pub unsafe fn SetForegroundWindow_168(mut hwnd: *mut c_void) -> i32 {
-    (*Stub_SetForegroundCalls_114_get_mut()).postfix_inc();
+pub unsafe fn SetForegroundWindow_169(mut hwnd: *mut c_void) -> i32 {
+    (*Stub_SetForegroundCalls_115_get_mut()).postfix_inc();
     return 1;
 }
 impl IPXManagerClass {
@@ -6150,20 +6160,20 @@ pub unsafe fn Get_Global_Message(
         mut product_id: *mut u16,
     ) -> i32 {
         (*this).GetCalls.postfix_inc();
-        if ((*GlobalHead_123_get_mut())
-            >= (*GlobalTail_124_get_mut()))
+        if ((*GlobalHead_124_get_mut())
+            >= (*GlobalTail_125_get_mut()))
         {
             return 0;
         }
         let mut packet: GlobalPacketType =
-            (*GlobalQueue_121_get_mut())
-                [((*GlobalHead_123_get_mut()) % (64))
+            (*GlobalQueue_122_get_mut())
+                [((*GlobalHead_124_get_mut()) % (64))
                     as usize];
         let mut addr: IPXAddressClass =
-            (*GlobalAddrQueue_122_get_mut())
-                [((*GlobalHead_123_get_mut()) % (64))
+            (*GlobalAddrQueue_123_get_mut())
+                [((*GlobalHead_124_get_mut()) % (64))
                     as usize];
-        (*GlobalHead_123_get_mut()).postfix_inc();
+        (*GlobalHead_124_get_mut()).postfix_inc();
         if !(buf).is_null() {
             {
                 let mut __tmp_30 =
@@ -6185,13 +6195,13 @@ pub unsafe fn Get_Global_Message(
             (*address) = addr;
         }
         if !(product_id).is_null() {
-            (*product_id) = (anon_83_COMMAND_AND_CONQUER as u16);
+            (*product_id) = (anon_84_COMMAND_AND_CONQUER as u16);
         }
         return 1;
     }
 pub unsafe fn Service(this: *mut Self) -> i32 {
         (*this).ServiceCalls.postfix_inc();
-        (*TickCount_16_get_mut())
+        (*TickCount_17_get_mut())
             .Now
             .postfix_inc();
         return 0;
@@ -6200,7 +6210,7 @@ pub unsafe fn Global_Num_Send(this: *mut Self) -> i32 {
         return (*this).NumSendScript;
     }
 pub unsafe fn Global_Num_Receive(this: *mut Self) -> i32 {
-        return (unsafe { Stub_PendingGlobalPackets_127() });
+        return (unsafe { Stub_PendingGlobalPackets_128() });
     }
 pub unsafe fn Global_Response_Time(this: *mut Self) -> u64 {
         return (*this).ResponseTimeScript;
@@ -6231,23 +6241,23 @@ pub unsafe fn Get_MPlayer_Game_Info_Length(this: *mut Self) -> i32 {
     }
 }
 
-pub unsafe fn Send_Data_To_DDE_Server_169(
+pub unsafe fn Send_Data_To_DDE_Server_170(
     mut data: *mut c_char,
     mut length: i32,
     mut packet_type: i32,
 ) -> i32 {
-    (*Stub_SendDDECalls_89_get_mut()).postfix_inc();
-    return ((*Stub_SendDDEResult_90_get_mut()) as i32);
+    (*Stub_SendDDECalls_90_get_mut()).postfix_inc();
+    return ((*Stub_SendDDEResult_91_get_mut()) as i32);
 }
 impl HouseClass {
     pub unsafe fn As_Pointer(mut house: HousesType) -> *mut HouseClass {
         if ((house as i32) < (HousesType_HOUSE_GOOD as i32))
             || ((house as i32) >= (HousesType_HOUSE_COUNT as i32))
         {
-            return (&mut (*HousePool_130_get_mut())
+            return (&mut (*HousePool_131_get_mut())
                 [(0) as usize] as *mut HouseClass);
         }
-        return (&mut (*HousePool_130_get_mut())
+        return (&mut (*HousePool_131_get_mut())
             [(house as i32) as usize] as *mut HouseClass);
     }
 }
@@ -6423,15 +6433,15 @@ pub unsafe fn Set_Width(this: *mut Self, mut width: i32) {}
 
 impl CCMessageBox {
 pub unsafe fn Process_2(this: *mut Self, mut text: i32) -> i32 {
-        (*Stub_MessageBoxCalls_91_get_mut()).postfix_inc();
-        (*Stub_LastMessageBoxText_92_get_mut()) = text;
-        (*Stub_LastMessageBoxCaption_93_get_mut()) = 0;
+        (*Stub_MessageBoxCalls_92_get_mut()).postfix_inc();
+        (*Stub_LastMessageBoxText_93_get_mut()) = text;
+        (*Stub_LastMessageBoxCaption_94_get_mut()) = 0;
         return 0;
     }
 pub unsafe fn Process_3(this: *mut Self, mut text: i32, mut caption: i32) -> i32 {
-        (*Stub_MessageBoxCalls_91_get_mut()).postfix_inc();
-        (*Stub_LastMessageBoxText_92_get_mut()) = text;
-        (*Stub_LastMessageBoxCaption_93_get_mut()) = caption;
+        (*Stub_MessageBoxCalls_92_get_mut()).postfix_inc();
+        (*Stub_LastMessageBoxText_93_get_mut()) = text;
+        (*Stub_LastMessageBoxCaption_94_get_mut()) = caption;
         return 0;
     }
 pub unsafe fn Process_4(
@@ -6444,10 +6454,10 @@ pub unsafe fn Process_4(
     }
 }
 
-pub unsafe fn MAX_170(mut a: u64, mut b: u64) -> u64 {
+pub unsafe fn MAX_171(mut a: u64, mut b: u64) -> u64 {
     return if ((a) > (b)) { a } else { b };
 }
-pub unsafe fn MAX_171(mut a: u32, mut b: u32) -> u32 {
+pub unsafe fn MAX_172(mut a: u32, mut b: u32) -> u32 {
     return if ((a) > (b)) { a } else { b };
 }
 pub type JoinStateType = i32;
@@ -6465,32 +6475,32 @@ pub const JoinEventType_EV_PLAYER_SIGNOFF: JoinEventType = 4;
 pub const JoinEventType_EV_GAME_SIGNOFF: JoinEventType = 5;
 pub const JoinEventType_EV_GAME_OPTIONS: JoinEventType = 6;
 pub const JoinEventType_EV_MESSAGE: JoinEventType = 7;
-pub unsafe fn Init_Network_172() -> bool {
+pub unsafe fn Init_Network_173() -> bool {
     let mut net: [u8; 4] = <[u8; 4]>::default();
     let mut node: [u8; 6] = <[u8; 6]>::default();
     if !((unsafe {
-        IPXManagerClass::Init(&raw mut (*Ipx_28_get_mut()))
+        IPXManagerClass::Init(&raw mut (*Ipx_29_get_mut()))
     }) != 0)
     {
         return (false);
     }
-    if !(!(*MetaPacket_44_get_mut()).is_null()) {
-        (*MetaPacket_44_get_mut()) = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(::std::mem::size_of::<EventClass>() as usize).wrapping_mul(256_usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
+    if !(!(*MetaPacket_45_get_mut()).is_null()) {
+        (*MetaPacket_45_get_mut()) = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(::std::mem::size_of::<EventClass>() as usize).wrapping_mul(256_usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
     }
-    if !(((*GameToPlay_36_get_mut()) as i32)
+    if !(((*GameToPlay_37_get_mut()) as i32)
         == (GameEnum_GAME_INTERNET as i32))
     {
-        if ((*IsBridge_42_get_mut()) != 0) {
+        if ((*IsBridge_43_get_mut()) != 0) {
             (unsafe {
                 IPXAddressClass::Get_Address(
-                    &raw mut (*BridgeNet_43_get_mut()),
+                    &raw mut (*BridgeNet_44_get_mut()),
                     net.as_mut_ptr(),
                     node.as_mut_ptr(),
                 )
             });
             (unsafe {
                 IPXManagerClass::Set_Bridge(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                     net.as_mut_ptr(),
                 )
             });
@@ -6498,9 +6508,9 @@ pub unsafe fn Init_Network_172() -> bool {
     }
     return (true);
 }
-pub unsafe fn Shutdown_Network_173() {
+pub unsafe fn Shutdown_Network_174() {
     {
-        let mut __p = (*MetaPacket_44_get_mut());
+        let mut __p = (*MetaPacket_45_get_mut());
         if !__p.is_null() {
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -6509,33 +6519,33 @@ pub unsafe fn Shutdown_Network_173() {
             )))
         }
     };
-    (*MetaPacket_44_get_mut()) = std::ptr::null_mut();
-    (*MPlayerGameName_51_get_mut())[(0) as usize] =
+    (*MetaPacket_45_get_mut()) = std::ptr::null_mut();
+    (*MPlayerGameName_52_get_mut())[(0) as usize] =
         (0 as c_char);
 }
-pub unsafe fn Process_Global_Packet_174(
+pub unsafe fn Process_Global_Packet_175(
     mut packet: *mut GlobalPacketType,
     mut address: *mut IPXAddressClass,
 ) -> bool {
     let mut mypacket: GlobalPacketType = std::mem::zeroed();
     if (((*packet).Command as i32) == (NetCommandType_NET_QUERY_GAME as i32))
-        && (((*NetStealth_41_get_mut()) as i32) == (0))
+        && (((*NetStealth_42_get_mut()) as i32) == (0))
     {
         if (((cnc_strlen(
-            ((*MPlayerName_50_get_mut()).as_mut_ptr())
+            ((*MPlayerName_51_get_mut()).as_mut_ptr())
                 .cast_const(),
         )) > (0_usize))
             && ((cnc_strlen(
-                ((*MPlayerGameName_51_get_mut()).as_mut_ptr())
+                ((*MPlayerGameName_52_get_mut()).as_mut_ptr())
                     .cast_const(),
             )) > (0_usize)))
-            && ((!(*NetOpen_40_get_mut()))
-                || ((*NetOpen_40_get_mut())
+            && ((!(*NetOpen_41_get_mut()))
+                || ((*NetOpen_41_get_mut())
                     && (!(cnc_strcmp(
-                        ((*MPlayerName_50_get_mut())
+                        ((*MPlayerName_51_get_mut())
                             .as_mut_ptr())
                         .cast_const(),
-                        ((*MPlayerGameName_51_get_mut())
+                        ((*MPlayerGameName_52_get_mut())
                             .as_mut_ptr())
                         .cast_const(),
                     ) != 0))))
@@ -6552,21 +6562,21 @@ pub unsafe fn Process_Global_Packet_174(
             (unsafe {
                 cnc_strcpy(
                     mypacket.Name.as_mut_ptr(),
-                    ((*MPlayerGameName_51_get_mut())
+                    ((*MPlayerGameName_52_get_mut())
                         .as_mut_ptr())
                     .cast_const(),
                 )
             });
-            if (*IsV107_39_get_mut()) {
+            if (*IsV107_40_get_mut()) {
                 mypacket.U.GameInfo.Version = 1_u64;
             } else {
                 mypacket.U.GameInfo.Version = 2_u64;
             }
             mypacket.U.GameInfo.IsOpen =
-                ((*NetOpen_40_get_mut()) as u32);
+                ((*NetOpen_41_get_mut()) as u32);
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                     ((&mut mypacket as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     1,
@@ -6579,14 +6589,14 @@ pub unsafe fn Process_Global_Packet_174(
         if (((((*packet).Command as i32) == (NetCommandType_NET_QUERY_PLAYER as i32))
             && (!(cnc_strcmp(
                 ((*packet).Name.as_mut_ptr()).cast_const(),
-                ((*MPlayerGameName_51_get_mut()).as_mut_ptr())
+                ((*MPlayerGameName_52_get_mut()).as_mut_ptr())
                     .cast_const(),
             ) != 0)))
             && ((cnc_strlen(
-                ((*MPlayerGameName_51_get_mut()).as_mut_ptr())
+                ((*MPlayerGameName_52_get_mut()).as_mut_ptr())
                     .cast_const(),
             )) > (0_usize)))
-            && (((*NetStealth_41_get_mut()) as i32) == (0))
+            && (((*NetStealth_42_get_mut()) as i32) == (0))
         {
             {
                 let mut __tmp_1 = { (packet as *mut c_void) };
@@ -6600,23 +6610,23 @@ pub unsafe fn Process_Global_Packet_174(
             (unsafe {
                 cnc_strcpy(
                     mypacket.Name.as_mut_ptr(),
-                    ((*MPlayerName_50_get_mut()).as_mut_ptr())
+                    ((*MPlayerName_51_get_mut()).as_mut_ptr())
                         .cast_const(),
                 )
             });
             mypacket.U.PlayerInfo.House =
-                (*MPlayerHouse_59_get_mut());
+                (*MPlayerHouse_60_get_mut());
             mypacket.U.PlayerInfo.Color =
-                ((*MPlayerColorIdx_57_get_mut()) as u32);
+                ((*MPlayerColorIdx_58_get_mut()) as u32);
             mypacket.U.PlayerInfo.NameCRC = ((unsafe {
-                Compute_Name_CRC_176(
-                    (*MPlayerGameName_51_get_mut())
+                Compute_Name_CRC_177(
+                    (*MPlayerGameName_52_get_mut())
                         .as_mut_ptr(),
                 )
             }) as u32);
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                     ((&mut mypacket as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     1,
@@ -6628,7 +6638,7 @@ pub unsafe fn Process_Global_Packet_174(
     }
     return (false);
 }
-pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
+pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
     let mut i: i32 = 0_i32;
     let mut j: i32 = 0_i32;
     let mut house: HousesType = (0 as c_char);
@@ -6639,9 +6649,9 @@ pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
         (unsafe {
             cnc_sprintf(
                 txt.as_mut_ptr(),
-                (unsafe { Text_String_15(296) }),
+                (unsafe { Text_String_16(296) }),
                 Box::new([CrtArg::Str(unsafe { IPXManagerClass::Connection_Name(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                         id,
                     ) })]),
             )
@@ -6650,9 +6660,9 @@ pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
         (unsafe {
             cnc_sprintf(
                 txt.as_mut_ptr(),
-                (unsafe { Text_String_15(297) }),
+                (unsafe { Text_String_16(297) }),
                 Box::new([CrtArg::Str(unsafe { IPXManagerClass::Connection_Name(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                         id,
                     ) })]),
             )
@@ -6661,10 +6671,10 @@ pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
     if (cnc_strlen((txt.as_mut_ptr()).cast_const()) != 0) {
         (unsafe {
             MessageListClass::Add_Message(
-                &raw mut (*Messages_34_get_mut()),
+                &raw mut (*Messages_35_get_mut()),
                 txt.as_mut_ptr(),
-                (*MPlayerTColors_70_get_mut())
-                    [(unsafe { MPlayerID_To_ColorIndex_22(((id as u8) as u16)) }) as usize],
+                (*MPlayerTColors_71_get_mut())
+                    [(unsafe { MPlayerID_To_ColorIndex_23(((id as u8) as u16)) }) as usize],
                 ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
                     | (anon_2_TPF_FULLSHADOW as i32)) as u16),
                 600,
@@ -6674,57 +6684,57 @@ pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
         });
         (unsafe {
             MapClass::Flag_To_Redraw(
-                &raw mut (*Map_33_get_mut()),
+                &raw mut (*Map_34_get_mut()),
                 false,
             )
         });
     }
     (unsafe {
         IPXManagerClass::Delete_Connection(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             id,
         )
     });
     i = 0;
-    'loop_: while ((i) < (*MPlayerCount_55_get_mut())) {
+    'loop_: while ((i) < (*MPlayerCount_56_get_mut())) {
         'for_body: {
-            if (((*MPlayerID_53_get_mut())[(i) as usize]
+            if (((*MPlayerID_54_get_mut())[(i) as usize]
                 as i32)
                 == ((id as u8) as i32))
             {
-                house = (*MPlayerHouses_54_get_mut())
+                house = (*MPlayerHouses_55_get_mut())
                     [(i) as usize];
                 housep = (unsafe { HouseClass::As_Pointer(house) });
                 (*housep).IsHuman = (false as u32);
                 (*housep).IsStarted = (true as u32);
                 j = i;
                 'loop_: while ((j)
-                    < ((*MPlayerCount_55_get_mut()) - (1)))
+                    < ((*MPlayerCount_56_get_mut()) - (1)))
                 {
                     'for_body: {
-                        (*MPlayerID_53_get_mut())
+                        (*MPlayerID_54_get_mut())
                             [(j) as usize] =
-                            (*MPlayerID_53_get_mut())
+                            (*MPlayerID_54_get_mut())
                                 [((j) + (1)) as usize];
-                        (*MPlayerHouses_54_get_mut())
+                        (*MPlayerHouses_55_get_mut())
                             [(j) as usize] =
-                            (*MPlayerHouses_54_get_mut())
+                            (*MPlayerHouses_55_get_mut())
                                 [((j) + (1)) as usize];
                         (unsafe {
                             let ___dest: *mut c_char =
-                                (*MPlayerNames_52_get_mut())
+                                (*MPlayerNames_53_get_mut())
                                     [(j) as usize]
                                     .as_mut_ptr();
                             let ___src: *const c_char =
-                                ((*MPlayerNames_52_get_mut())
+                                ((*MPlayerNames_53_get_mut())
                                     [((j) + (1)) as usize]
                                     .as_mut_ptr())
                                 .cast_const();
                             cnc_strcpy(___dest, ___src)
                         });
-                        (*TheirProcessTime_73_get_mut())
+                        (*TheirProcessTime_74_get_mut())
                             [(j) as usize] =
-                            (*TheirProcessTime_73_get_mut())
+                            (*TheirProcessTime_74_get_mut())
                                 [((j) + (1)) as usize];
                     }
                     j.postfix_inc();
@@ -6733,21 +6743,21 @@ pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
         }
         i.postfix_inc();
     }
-    (*MPlayerCount_55_get_mut()).postfix_dec();
-    if ((*MPlayerCount_55_get_mut()) == (1)) {
+    (*MPlayerCount_56_get_mut()).postfix_dec();
+    if ((*MPlayerCount_56_get_mut()) == (1)) {
         (unsafe {
             cnc_sprintf(
                 txt.as_mut_ptr(),
                 c"%s".as_ptr(),
-                Box::new([CrtArg::Str((unsafe { Text_String_15(670) }))]),
+                Box::new([CrtArg::Str((unsafe { Text_String_16(670) }))]),
             )
         });
         (unsafe {
             MessageListClass::Add_Message(
-                &raw mut (*Messages_34_get_mut()),
+                &raw mut (*Messages_35_get_mut()),
                 txt.as_mut_ptr(),
-                (*MPlayerTColors_70_get_mut())
-                    [(unsafe { MPlayerID_To_ColorIndex_22(((id as u8) as u16)) }) as usize],
+                (*MPlayerTColors_71_get_mut())
+                    [(unsafe { MPlayerID_To_ColorIndex_23(((id as u8) as u16)) }) as usize],
                 ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
                     | (anon_2_TPF_FULLSHADOW as i32)) as u16),
                 600,
@@ -6757,49 +6767,49 @@ pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
         });
         (unsafe {
             MapClass::Flag_To_Redraw(
-                &raw mut (*Map_33_get_mut()),
+                &raw mut (*Map_34_get_mut()),
                 false,
             )
         });
     }
 }
-pub unsafe fn Remote_Connect_179() -> bool {
+pub unsafe fn Remote_Connect_180() -> bool {
     let mut rc: i32 = 0_i32;
     let mut stealth: i32 = 0_i32;
     (unsafe {
         IPXManagerClass::Set_Timing(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             30_u64,
             (-1_i32 as u64),
             600_u64,
         )
     });
-    stealth = ((*NetStealth_41_get_mut()) as i32);
-    (*NetStealth_41_get_mut()) = false;
-    (*MPlayerGameName_51_get_mut())[(0) as usize] =
+    stealth = ((*NetStealth_42_get_mut()) as i32);
+    (*NetStealth_42_get_mut()) = false;
+    (*MPlayerGameName_52_get_mut())[(0) as usize] =
         (0 as c_char);
-    (*NetOpen_40_get_mut()) = true;
-    (unsafe { Read_MultiPlayer_Settings_164() });
+    (*NetOpen_41_get_mut()) = true;
+    (unsafe { Read_MultiPlayer_Settings_165() });
     'loop_: while true {
-        rc = (unsafe { Net_Join_Dialog_180() });
+        rc = (unsafe { Net_Join_Dialog_181() });
         if ((rc) == (-1_i32)) {
-            (*NetStealth_41_get_mut()) = (stealth != 0);
-            (*NetOpen_40_get_mut()) = false;
+            (*NetStealth_42_get_mut()) = (stealth != 0);
+            (*NetOpen_41_get_mut()) = false;
             return (false);
         } else {
             if ((rc) == (0)) {
-                (unsafe { Write_MultiPlayer_Settings_165() });
-                (*NetStealth_41_get_mut()) = (stealth != 0);
-                (*NetOpen_40_get_mut()) = false;
+                (unsafe { Write_MultiPlayer_Settings_166() });
+                (*NetStealth_42_get_mut()) = (stealth != 0);
+                (*NetOpen_41_get_mut()) = false;
                 return (true);
             } else {
                 if ((rc) == (1)) {
-                    if ((unsafe { Net_New_Dialog_181() }) != 0) {
-                        (unsafe { Write_MultiPlayer_Settings_165() });
-                        (*NetOpen_40_get_mut()) = false;
-                        (*NetStealth_41_get_mut()) =
+                    if ((unsafe { Net_New_Dialog_182() }) != 0) {
+                        (unsafe { Write_MultiPlayer_Settings_166() });
+                        (*NetOpen_41_get_mut()) = false;
+                        (*NetStealth_42_get_mut()) =
                             (stealth != 0);
-                        (*NetOpen_40_get_mut()) = false;
+                        (*NetOpen_41_get_mut()) = false;
                         return (true);
                     } else {
                         continue 'loop_;
@@ -6810,48 +6820,48 @@ pub unsafe fn Remote_Connect_179() -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn Server_Remote_Connect_182() -> bool {
+pub unsafe fn Server_Remote_Connect_183() -> bool {
     let mut stealth: i32 = 0_i32;
     (unsafe {
         IPXManagerClass::Set_Timing(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             30_u64,
             (-1_i32 as u64),
             600_u64,
         )
     });
-    stealth = ((*NetStealth_41_get_mut()) as i32);
-    (*NetStealth_41_get_mut()) = false;
-    (*NetOpen_40_get_mut()) = true;
-    (unsafe { Read_MultiPlayer_Settings_164() });
-    if !((unsafe { Net_Fake_New_Dialog_183() }) != 0) {
-        (unsafe { Write_MultiPlayer_Settings_165() });
+    stealth = ((*NetStealth_42_get_mut()) as i32);
+    (*NetStealth_42_get_mut()) = false;
+    (*NetOpen_41_get_mut()) = true;
+    (unsafe { Read_MultiPlayer_Settings_165() });
+    if !((unsafe { Net_Fake_New_Dialog_184() }) != 0) {
+        (unsafe { Write_MultiPlayer_Settings_166() });
         return (false);
     }
-    (*NetOpen_40_get_mut()) = false;
-    (*NetStealth_41_get_mut()) = (stealth != 0);
-    (unsafe { Write_MultiPlayer_Settings_165() });
+    (*NetOpen_41_get_mut()) = false;
+    (*NetStealth_42_get_mut()) = (stealth != 0);
+    (unsafe { Write_MultiPlayer_Settings_166() });
     return (true);
 }
-pub unsafe fn Client_Remote_Connect_184() -> bool {
+pub unsafe fn Client_Remote_Connect_185() -> bool {
     let mut rc: i32 = 0_i32;
     let mut stealth: i32 = 0_i32;
     (unsafe {
         IPXManagerClass::Set_Timing(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             30_u64,
             (-1_i32 as u64),
             600_u64,
         )
     });
-    stealth = ((*NetStealth_41_get_mut()) as i32);
-    (*NetStealth_41_get_mut()) = false;
-    (*NetOpen_40_get_mut()) = true;
-    (unsafe { Read_MultiPlayer_Settings_164() });
-    rc = (unsafe { Net_Fake_Join_Dialog_185() });
-    (unsafe { Write_MultiPlayer_Settings_165() });
-    (*NetStealth_41_get_mut()) = (stealth != 0);
-    (*NetOpen_40_get_mut()) = false;
+    stealth = ((*NetStealth_42_get_mut()) as i32);
+    (*NetStealth_42_get_mut()) = false;
+    (*NetOpen_41_get_mut()) = true;
+    (unsafe { Read_MultiPlayer_Settings_165() });
+    rc = (unsafe { Net_Fake_Join_Dialog_186() });
+    (unsafe { Write_MultiPlayer_Settings_166() });
+    (*NetStealth_42_get_mut()) = (stealth != 0);
+    (*NetOpen_41_get_mut()) = false;
     if ((rc) == (-1_i32)) {
         return (false);
     } else {
@@ -6859,10 +6869,10 @@ pub unsafe fn Client_Remote_Connect_184() -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn Net_Join_Dialog_180() -> i32 {
+pub unsafe fn Net_Join_Dialog_181() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
-            &raw mut (*SeenBuff_17_get_mut()),
+            &raw mut (*SeenBuff_18_get_mut()),
         )
     }) == (320))
     {
@@ -6964,17 +6974,17 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
     let mut crc: u16 = 0_u16;
     let mut up_button: *const c_void = std::ptr::null();
     let mut down_button: *const c_void = std::ptr::null();
-    if (*InMainLoop_26_get_mut()) {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
+    if (*InMainLoop_27_get_mut()) {
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
     } else {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
     }
     let mut commands: *mut GadgetClass = std::ptr::null_mut();
     let mut name_edt: EditClass = std::mem::zeroed();
     EditClass::construct_1(&raw mut name_edt, 
-            (anon_186_BUTTON_NAME as i32),
+            (anon_187_BUTTON_NAME as i32),
             namebuf.as_mut_ptr(),
             12,
             ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -6987,7 +6997,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut gdibtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut gdibtn, 
-            (anon_186_BUTTON_GDI as u32),
+            (anon_187_BUTTON_GDI as u32),
             241,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7000,7 +7010,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut nodbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut nodbtn, 
-            (anon_186_BUTTON_NOD as u32),
+            (anon_187_BUTTON_NOD as u32),
             242,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7013,7 +7023,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut gamelist: ListClass = std::mem::zeroed();
     ListClass::construct_1(&raw mut gamelist, 
-            (anon_186_BUTTON_GAMELIST as i32),
+            (anon_187_BUTTON_GAMELIST as i32),
             d_gamelist_x,
             d_gamelist_y,
             d_gamelist_w,
@@ -7025,7 +7035,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut playerlist: ColorListClass = std::mem::zeroed();
     ColorListClass::construct_1(&raw mut playerlist, 
-            (anon_186_BUTTON_PLAYERLIST as i32),
+            (anon_187_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -7037,7 +7047,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut joinbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut joinbtn, 
-            (anon_186_BUTTON_JOIN as u32),
+            (anon_187_BUTTON_JOIN as u32),
             256,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7050,7 +7060,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut cancelbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut cancelbtn, 
-            (anon_186_BUTTON_CANCEL as u32),
+            (anon_187_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7063,7 +7073,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut newbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut newbtn, 
-            (anon_186_BUTTON_NEW as u32),
+            (anon_187_BUTTON_NEW as u32),
             255,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7076,7 +7086,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         );
     let mut sendbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut sendbtn, 
-            (anon_186_BUTTON_SEND as u32),
+            (anon_187_BUTTON_SEND as u32),
             257,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7088,12 +7098,12 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             (false as i32)
         );
     (unsafe { ListClass::Set_Tabs((&raw mut playerlist as *mut ListClass), (tabs.as_mut_ptr()).cast_const()) });
-    (*MPlayerColorIdx_57_get_mut()) =
-        (*MPlayerPrefColor_58_get_mut());
+    (*MPlayerColorIdx_58_get_mut()) =
+        (*MPlayerPrefColor_59_get_mut());
     (unsafe {
         cnc_strcpy(
             namebuf.as_mut_ptr(),
-            ((*MPlayerName_50_get_mut()).as_mut_ptr())
+            ((*MPlayerName_51_get_mut()).as_mut_ptr())
                 .cast_const(),
         )
     });
@@ -7101,8 +7111,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
     (unsafe {
         EditClass::Set_Color(
             &raw mut name_edt,
-            (*MPlayerTColors_70_get_mut())
-                [(*MPlayerColorIdx_57_get_mut()) as usize],
+            (*MPlayerTColors_71_get_mut())
+                [(*MPlayerColorIdx_58_get_mut()) as usize],
         )
     });
     (unsafe {
@@ -7112,7 +7122,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             -1_i32,
         )
     });
-    if (((*MPlayerHouse_59_get_mut()) as i32)
+    if (((*MPlayerHouse_60_get_mut()) as i32)
         == (HousesType_HOUSE_GOOD as i32))
     {
         (unsafe { ToggleClass::Turn_On((&raw mut gdibtn as *mut ToggleClass)) });
@@ -7120,7 +7130,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         (unsafe { ToggleClass::Turn_On((&raw mut nodbtn as *mut ToggleClass)) });
     }
     (unsafe {
-        Fancy_Text_Print_138(
+        Fancy_Text_Print_139(
             c"".as_ptr(),
             0_u32,
             0_u32,
@@ -7133,7 +7143,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
     });
     (unsafe {
         MessageListClass::Init(
-            &raw mut (*Messages_34_get_mut()),
+            &raw mut (*Messages_35_get_mut()),
             ((d_message_x) + (2)),
             ((d_message_y) + (2)),
             4,
@@ -7141,45 +7151,45 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             d_txt6_h,
         )
     });
-    (unsafe { Send_Join_Queries_187(game_index, 1, 0) });
+    (unsafe { Send_Join_Queries_188(game_index, 1, 0) });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { Set_Palette_147((*Palette_21_get_mut())) });
-    'loop_: while ((unsafe { Get_Mouse_State_155() }) > (0)) {
-        (unsafe { Show_Mouse_153() });
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { Set_Palette_148((*Palette_22_get_mut())) });
+    'loop_: while ((unsafe { Get_Mouse_State_156() }) > (0)) {
+        (unsafe { Show_Mouse_154() });
     }
     'loop_: while process {
-        if ((*AllSurfaces_20_get_mut()).SurfacesRestored != 0)
+        if ((*AllSurfaces_21_get_mut()).SurfacesRestored != 0)
         {
-            (*AllSurfaces_20_get_mut()).SurfacesRestored = 0;
+            (*AllSurfaces_21_get_mut()).SurfacesRestored = 0;
             display = RedrawType_REDRAW_ALL;
         }
         if (display != 0) {
-            (unsafe { Hide_Mouse_154() });
+            (unsafe { Hide_Mouse_155() });
             if ((display as i32) >= (RedrawType_REDRAW_BACKGROUND as i32)) {
                 (unsafe {
-                    Load_Title_Screen_145(
+                    Load_Title_Screen_146(
                         (c"HTITLE.PCX".as_ptr()).cast_mut(),
-                        (&raw mut (*HidPage_18_get_mut())
+                        (&raw mut (*HidPage_19_get_mut())
                             as *mut GraphicViewPortClass),
-                        (*Palette_21_get_mut()),
+                        (*Palette_22_get_mut()),
                     )
                 });
-                (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
+                (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
                 (unsafe {
-                    Set_Palette_147((*Palette_21_get_mut()))
+                    Set_Palette_148((*Palette_22_get_mut()))
                 });
-                (unsafe { Dialog_Box_140(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
-                (unsafe { Draw_Caption_141(254, d_dialog_x, d_dialog_y, d_dialog_w) });
+                (unsafe { Dialog_Box_141(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
+                (unsafe { Draw_Caption_142(254, d_dialog_x, d_dialog_y, d_dialog_w) });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         258,
                         (((d_name_x) - (5)) as u32),
                         (((d_name_y) + (1)) as u32),
@@ -7191,7 +7201,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         259,
                         (((d_gdi_x) - (5)) as u32),
                         (((d_gdi_y) + (1)) as u32),
@@ -7203,7 +7213,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         260,
                         (((cbox_x[(0) as usize]) - (5)) as u32),
                         (((d_color_y) + (1)) as u32),
@@ -7215,7 +7225,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         261,
                         (((d_gamelist_x) + ((d_gamelist_w) / (2))) as u32),
                         (((d_gamelist_y) - (d_txt6_h)) as u32),
@@ -7227,7 +7237,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         262,
                         (((d_playerlist_x) + ((d_playerlist_w) / (2))) as u32),
                         (((d_playerlist_y) - (d_txt6_h)) as u32),
@@ -7240,7 +7250,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 });
                 if ((joinstate as i32) > (JoinStateType_JOIN_NOTHING as i32)) {
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (namebuf.as_mut_ptr()).cast_const(),
                             (d_name_x as u32),
                             (((d_name_y) + (1)) as u32),
@@ -7251,11 +7261,11 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 as u16),
                         )
                     });
-                    if (((*MPlayerHouse_59_get_mut()) as i32)
+                    if (((*MPlayerHouse_60_get_mut()) as i32)
                         == (HousesType_HOUSE_GOOD as i32))
                     {
                         (unsafe {
-                            Fancy_Text_Print_139(
+                            Fancy_Text_Print_140(
                                 241,
                                 (d_gdi_x as u32),
                                 (((d_gdi_y) + (1)) as u32),
@@ -7268,7 +7278,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            Fancy_Text_Print_139(
+                            Fancy_Text_Print_140(
                                 242,
                                 (d_gdi_x as u32),
                                 (((d_gdi_y) + (1)) as u32),
@@ -7316,9 +7326,9 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             let _sy: i32 = ((d_color_y) + (1));
                             let _dx: i32 = ((((cbox_x[(i) as usize]) + (1)) + (d_color_w)) - (2));
                             let _dy: i32 = ((((d_color_y) + (1)) + (d_color_h)) - (2));
-                            let _color: u8 = ((*MPlayerGColors_71_get_mut())[(i) as usize] as u8);
+                            let _color: u8 = ((*MPlayerGColors_72_get_mut())[(i) as usize] as u8);
                             GraphicViewPortClass::Fill_Rect(
-                                &raw mut (*(*LogicPage_19_get_mut())),
+                                &raw mut (*(*LogicPage_20_get_mut())),
                                 _sx,
                                 _sy,
                                 _dx,
@@ -7327,10 +7337,10 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             )
                         });
                         if ((i)
-                            == (*MPlayerColorIdx_57_get_mut()))
+                            == (*MPlayerColorIdx_58_get_mut()))
                         {
                             (unsafe {
-                                Draw_Box_142(
+                                Draw_Box_143(
                                     cbox_x[(i) as usize],
                                     d_color_y,
                                     d_color_w,
@@ -7341,7 +7351,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             });
                         } else {
                             (unsafe {
-                                Draw_Box_142(
+                                Draw_Box_143(
                                     cbox_x[(i) as usize],
                                     d_color_y,
                                     d_color_w,
@@ -7357,7 +7367,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             }
             if ((display as i32) >= (RedrawType_REDRAW_MESSAGE as i32)) {
                 (unsafe {
-                    Draw_Box_142(
+                    Draw_Box_143(
                         d_message_x,
                         d_message_y,
                         d_message_w,
@@ -7368,14 +7378,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 });
                 (unsafe {
                     MessageListClass::Draw(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 });
                 (unsafe {
                     let _sx: i32 = ((d_dialog_x) + (2));
                     let _dx: i32 = (((d_dialog_x) + (d_dialog_w)) - (4));
                     GraphicViewPortClass::Fill_Rect(
-                        &raw mut (*(*LogicPage_19_get_mut())),
+                        &raw mut (*(*LogicPage_20_get_mut())),
                         _sx,
                         d_msg1_y,
                         _dx,
@@ -7386,8 +7396,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32))
                     && (parms_received != 0)
                 {
-                    p = (unsafe { Text_String_15(263) });
-                    if ((*ScenarioIdx_38_get_mut())
+                    p = (unsafe { Text_String_16(263) });
+                    if ((*ScenarioIdx_39_get_mut())
                         != (-1_i32))
                     {
                         (unsafe {
@@ -7397,15 +7407,15 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 Box::new([
                                     CrtArg::Str(p),
                                     CrtArg::Str((*(unsafe { DynamicVectorClass_char_ptr_::operator_index_3(
-                                            &raw mut (*MPlayerScenarios_81_get_mut()),
-                                            (*ScenarioIdx_38_get_mut()),
+                                            &raw mut (*MPlayerScenarios_82_get_mut()),
+                                            (*ScenarioIdx_39_get_mut()),
                                         )
                                      }))),
                                 ]),
                             )
                         });
                         (unsafe {
-                            Fancy_Text_Print_138(
+                            Fancy_Text_Print_139(
                                 (txt.as_mut_ptr()).cast_const(),
                                 (d_dialog_cx as u32),
                                 (d_msg1_y as u32),
@@ -7423,11 +7433,11 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(264) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(264) }))]),
                             )
                         });
                         (unsafe {
-                            Fancy_Text_Print_138(
+                            Fancy_Text_Print_139(
                                 (txt.as_mut_ptr()).cast_const(),
                                 (d_dialog_cx as u32),
                                 (d_msg1_y as u32),
@@ -7441,20 +7451,20 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             )
                         });
                     }
-                    p = (unsafe { Text_String_15(265) });
+                    p = (unsafe { Text_String_16(265) });
                     (unsafe {
                         cnc_sprintf(
                             txt.as_mut_ptr(),
                             c"%s %d".as_ptr(),
                             Box::new([
                                 CrtArg::Str(p),
-                                (*MPlayerCredits_61_get_mut())
+                                (*MPlayerCredits_62_get_mut())
                                     .into(),
                             ]),
                         )
                     });
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (txt.as_mut_ptr()).cast_const(),
                             (d_dialog_cx as u32),
                             (d_msg2_y as u32),
@@ -7465,23 +7475,23 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 | (anon_2_TPF_CENTER as i32)) as u16),
                         )
                     });
-                    p = (unsafe { Text_String_15(638) });
+                    p = (unsafe { Text_String_16(638) });
                     (unsafe {
                         cnc_sprintf(
                             txt.as_mut_ptr(),
                             c"%s %d".as_ptr(),
                             Box::new([
                                 CrtArg::Str(p),
-                                (*MPlayerUnitCount_66_get_mut())
+                                (*MPlayerUnitCount_67_get_mut())
                                 .into(),
                             ]),
                         )
                     });
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (txt.as_mut_ptr()).cast_const(),
                             (((d_dialog_x) + ((d_dialog_w) / (4))) as u32)
-                                .wrapping_sub((unsafe { String_Pixel_Width_144(p) })),
+                                .wrapping_sub((unsafe { String_Pixel_Width_145(p) })),
                             (d_msg3_y as u32),
                             (anon_1_CC_GREEN as u32),
                             (anon_0_TBLACK as u32),
@@ -7490,8 +7500,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 as u16),
                         )
                     });
-                    p = (unsafe { Text_String_15(639) });
-                    if ((*BuildLevel_74_get_mut()) <= (7_u32))
+                    p = (unsafe { Text_String_16(639) });
+                    if ((*BuildLevel_75_get_mut()) <= (7_u32))
                     {
                         (unsafe {
                             cnc_sprintf(
@@ -7499,7 +7509,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 c"%s %d".as_ptr(),
                                 Box::new([
                                     CrtArg::Str(p),
-                                    (*BuildLevel_74_get_mut())
+                                    (*BuildLevel_75_get_mut())
                                         .into(),
                                 ]),
                             )
@@ -7510,10 +7520,10 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         });
                     }
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (txt.as_mut_ptr()).cast_const(),
                             ((((d_dialog_x) + (d_dialog_w)) - ((d_dialog_w) / (4))) as u32)
-                                .wrapping_sub((unsafe { String_Pixel_Width_144(p) })),
+                                .wrapping_sub((unsafe { String_Pixel_Width_145(p) })),
                             (d_msg3_y as u32),
                             (anon_1_CC_GREEN as u32),
                             (anon_0_TBLACK as u32),
@@ -7522,13 +7532,13 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 as u16),
                         )
                     });
-                    p = (unsafe { Text_String_15(266) });
-                    if ((*MPlayerBases_60_get_mut()) != 0) {
+                    p = (unsafe { Text_String_16(266) });
+                    if ((*MPlayerBases_61_get_mut()) != 0) {
                         (unsafe {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(189) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(189) }))]),
                             )
                         });
                     } else {
@@ -7536,15 +7546,15 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(190) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(190) }))]),
                             )
                         });
                     }
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (txt.as_mut_ptr()).cast_const(),
                             (((d_dialog_x) + ((d_dialog_w) / (4))) as u32)
-                                .wrapping_sub((unsafe { String_Pixel_Width_144(p) })),
+                                .wrapping_sub((unsafe { String_Pixel_Width_145(p) })),
                             (d_msg4_y as u32),
                             (anon_1_CC_GREEN as u32),
                             (anon_0_TBLACK as u32),
@@ -7553,13 +7563,13 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 as u16),
                         )
                     });
-                    p = (unsafe { Text_String_15(267) });
-                    if ((*MPlayerTiberium_62_get_mut()) != 0) {
+                    p = (unsafe { Text_String_16(267) });
+                    if ((*MPlayerTiberium_63_get_mut()) != 0) {
                         (unsafe {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(189) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(189) }))]),
                             )
                         });
                     } else {
@@ -7567,15 +7577,15 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(190) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(190) }))]),
                             )
                         });
                     }
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (txt.as_mut_ptr()).cast_const(),
                             (((d_dialog_x) + ((d_dialog_w) / (4))) as u32)
-                                .wrapping_sub((unsafe { String_Pixel_Width_144(p) })),
+                                .wrapping_sub((unsafe { String_Pixel_Width_145(p) })),
                             (d_msg5_y as u32),
                             (anon_1_CC_GREEN as u32),
                             (anon_0_TBLACK as u32),
@@ -7584,13 +7594,13 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 as u16),
                         )
                     });
-                    p = (unsafe { Text_String_15(268) });
-                    if ((*MPlayerGoodies_63_get_mut()) != 0) {
+                    p = (unsafe { Text_String_16(268) });
+                    if ((*MPlayerGoodies_64_get_mut()) != 0) {
                         (unsafe {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(189) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(189) }))]),
                             )
                         });
                     } else {
@@ -7598,15 +7608,15 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(190) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(190) }))]),
                             )
                         });
                     }
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (txt.as_mut_ptr()).cast_const(),
                             ((((d_dialog_x) + (d_dialog_w)) - ((d_dialog_w) / (4))) as u32)
-                                .wrapping_sub((unsafe { String_Pixel_Width_144(p) })),
+                                .wrapping_sub((unsafe { String_Pixel_Width_145(p) })),
                             (d_msg4_y as u32),
                             (anon_1_CC_GREEN as u32),
                             (anon_0_TBLACK as u32),
@@ -7615,27 +7625,27 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 as u16),
                         )
                     });
-                    if ((*Special_35_get_mut())
+                    if ((*Special_36_get_mut())
                         .IsCaptureTheFlag
                         != 0)
                     {
-                        p = (unsafe { Text_String_15(671) });
+                        p = (unsafe { Text_String_16(671) });
                         (unsafe {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
-                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(189) }))]),
+                                Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(189) }))]),
                             )
                         });
                     } else {
-                        p = (unsafe { Text_String_15(269) });
-                        if ((*MPlayerGhosts_64_get_mut()) != 0)
+                        p = (unsafe { Text_String_16(269) });
+                        if ((*MPlayerGhosts_65_get_mut()) != 0)
                         {
                             (unsafe {
                                 cnc_sprintf(
                                     txt.as_mut_ptr(),
                                     c"%s %s".as_ptr(),
-                                    Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(189) }))]),
+                                    Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(189) }))]),
                                 )
                             });
                         } else {
@@ -7643,16 +7653,16 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 cnc_sprintf(
                                     txt.as_mut_ptr(),
                                     c"%s %s".as_ptr(),
-                                    Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_15(190) }))]),
+                                    Box::new([CrtArg::Str(p), CrtArg::Str((unsafe { Text_String_16(190) }))]),
                                 )
                             });
                         }
                     }
                     (unsafe {
-                        Fancy_Text_Print_138(
+                        Fancy_Text_Print_139(
                             (txt.as_mut_ptr()).cast_const(),
                             ((((d_dialog_x) + (d_dialog_w)) - ((d_dialog_w) / (4))) as u32)
-                                .wrapping_sub((unsafe { String_Pixel_Width_144(p) })),
+                                .wrapping_sub((unsafe { String_Pixel_Width_145(p) })),
                             (d_msg5_y as u32),
                             (anon_1_CC_GREEN as u32),
                             (anon_0_TBLACK as u32),
@@ -7664,7 +7674,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 } else {
                     if ((joinstate as i32) == (JoinStateType_JOIN_REJECTED as i32)) {
                         (unsafe {
-                            Fancy_Text_Print_139(
+                            Fancy_Text_Print_140(
                                 270,
                                 (d_dialog_cx as u32),
                                 (d_msg3_y as u32),
@@ -7679,7 +7689,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     }
                 }
             }
-            (unsafe { Show_Mouse_153() });
+            (unsafe { Show_Mouse_154() });
             display = RedrawType_REDRAW_NONE;
         }
         input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
@@ -7688,26 +7698,26 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 if ((joinstate as i32) > (JoinStateType_JOIN_NOTHING as i32)) {
                     break;
                 }
-                if (((((*(*_Kbd_24_get_mut())).MouseQX)
+                if (((((*(*_Kbd_25_get_mut())).MouseQX)
                     > (cbox_x[(0) as usize]))
-                    && (((*(*_Kbd_24_get_mut())).MouseQX)
+                    && (((*(*_Kbd_25_get_mut())).MouseQX)
                         < ((cbox_x[((6) - (1)) as usize]) + (d_color_w))))
-                    && (((*(*_Kbd_24_get_mut())).MouseQY)
+                    && (((*(*_Kbd_25_get_mut())).MouseQY)
                         > (d_color_y)))
-                    && (((*(*_Kbd_24_get_mut())).MouseQY)
+                    && (((*(*_Kbd_25_get_mut())).MouseQY)
                         < ((d_color_y) + (d_color_h)))
                 {
-                    (*MPlayerPrefColor_58_get_mut()) =
-                        ((((*(*_Kbd_24_get_mut())).MouseQX)
+                    (*MPlayerPrefColor_59_get_mut()) =
+                        ((((*(*_Kbd_25_get_mut())).MouseQX)
                             - (cbox_x[(0) as usize]))
                             / (d_color_w));
-                    (*MPlayerColorIdx_57_get_mut()) =
-                        (*MPlayerPrefColor_58_get_mut());
+                    (*MPlayerColorIdx_58_get_mut()) =
+                        (*MPlayerPrefColor_59_get_mut());
                     (unsafe {
                         EditClass::Set_Color(
                             &raw mut name_edt,
-                            (*MPlayerTColors_70_get_mut())
-                                [(*MPlayerColorIdx_57_get_mut()) as usize],
+                            (*MPlayerTColors_71_get_mut())
+                                [(*MPlayerColorIdx_58_get_mut()) as usize],
                         )
                     });
                     (unsafe { GadgetClass::Flag_To_Redraw((&raw mut name_edt as *mut GadgetClass)) });
@@ -7715,46 +7725,46 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 }
                 break;
             }
-            __v if __v == ((anon_186_BUTTON_GAMELIST as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_187_BUTTON_GAMELIST as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
                     (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, game_index) });
                 } else {
                     if ((unsafe { ListClass::Current_Index(&raw mut gamelist) }) != (game_index)) {
                         (unsafe {
-                            Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass))
+                            Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass))
                         });
                         game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                        (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+                        (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
                     }
                 }
                 break;
             }
-            __v if __v == ((anon_186_BUTTON_GDI as i32) | (anon_3_KN_BUTTON as i32)) => {
-                (*MPlayerHouse_59_get_mut()) =
+            __v if __v == ((anon_187_BUTTON_GDI as i32) | (anon_3_KN_BUTTON as i32)) => {
+                (*MPlayerHouse_60_get_mut()) =
                     HousesType_HOUSE_GOOD;
                 (unsafe { ToggleClass::Turn_On((&raw mut gdibtn as *mut ToggleClass)) });
                 (unsafe { ToggleClass::Turn_Off((&raw mut nodbtn as *mut ToggleClass)) });
                 break;
             }
-            __v if __v == ((anon_186_BUTTON_NOD as i32) | (anon_3_KN_BUTTON as i32)) => {
-                (*MPlayerHouse_59_get_mut()) =
+            __v if __v == ((anon_187_BUTTON_NOD as i32) | (anon_3_KN_BUTTON as i32)) => {
+                (*MPlayerHouse_60_get_mut()) =
                     HousesType_HOUSE_BAD;
                 (unsafe { ToggleClass::Turn_Off((&raw mut gdibtn as *mut ToggleClass)) });
                 (unsafe { ToggleClass::Turn_On((&raw mut nodbtn as *mut ToggleClass)) });
                 break;
             }
-            __v if __v == ((anon_186_BUTTON_JOIN as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_187_BUTTON_JOIN as i32) | (anon_3_KN_BUTTON as i32)) => {
                 (unsafe { GadgetClass::Clear_Focus((&raw mut name_edt as *mut GadgetClass)) });
                 (unsafe { GadgetClass::Flag_To_Redraw((&raw mut name_edt as *mut GadgetClass)) });
                 join_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
                 parms_received = 0;
                 if ((unsafe {
-                    Request_To_Join_189(
+                    Request_To_Join_190(
                         namebuf.as_mut_ptr(),
                         join_index,
                         (&mut playerlist as *mut ColorListClass as *mut ListClass),
-                        (*MPlayerHouse_59_get_mut()),
-                        (*MPlayerColorIdx_57_get_mut()),
+                        (*MPlayerHouse_60_get_mut()),
+                        (*MPlayerColorIdx_58_get_mut()),
                     )
                 }) != 0)
                 {
@@ -7767,14 +7777,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             __v if __v == ((anon_3_KN_ESC) as i32) => {
                 if !((unsafe {
                     MessageListClass::Get_Edit_Buf(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 })
                 .is_null())
                 {
                     (unsafe {
                         MessageListClass::Input(
-                            &raw mut (*Messages_34_get_mut()),
+                            &raw mut (*Messages_35_get_mut()),
                             &mut input,
                         )
                     });
@@ -7782,26 +7792,26 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     break;
                 }
             }
-            __v if __v == ((anon_186_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_187_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
                 {
                     let mut byte_0 =
-                        ((&raw mut (*GPacket_46_get_mut())
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void) as *mut u8;
                     for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                         *byte_0.offset(offset as isize) = 0 as u8;
                     }
-                    ((&raw mut (*GPacket_46_get_mut())
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void)
                 };
-                (*GPacket_46_get_mut()).Command =
+                (*GPacket_47_get_mut()).Command =
                     NetCommandType_NET_SIGN_OFF;
                 (unsafe {
                     cnc_strcpy(
-                        (*GPacket_46_get_mut())
+                        (*GPacket_47_get_mut())
                             .Name
                             .as_mut_ptr(),
-                        ((*MPlayerName_50_get_mut())
+                        ((*MPlayerName_51_get_mut())
                             .as_mut_ptr())
                         .cast_const(),
                     )
@@ -7827,19 +7837,19 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     }
                     if ((unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Count(
-                            &raw const (*Players_80_get_mut()),
+                            &raw const (*Players_81_get_mut()),
                         )
                     }) != 0)
                     {
                         who = (*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 0,
                             )
                         }));
                         (unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Delete_6(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 0,
                             )
                         });
@@ -7854,22 +7864,22 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     'loop_: while ((i)
                         < (unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Count(
-                                &raw const (*Players_80_get_mut()),
+                                &raw const (*Players_81_get_mut()),
                             )
                         }))
                     {
                         'for_body: {
                             (unsafe {
                                 IPXManagerClass::Send_Global_Message(
-                                    &raw mut (*Ipx_28_get_mut()),
-                                    ((&raw mut (*GPacket_46_get_mut())
+                                    &raw mut (*Ipx_29_get_mut()),
+                                    ((&raw mut (*GPacket_47_get_mut())
                                         as *mut GlobalPacketType)
                                         as *mut c_void),
                                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                                     1,
                                     (&mut ((*(*(unsafe {
                                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                            &raw mut (*Players_80_get_mut()),
+                                            &raw mut (*Players_81_get_mut()),
                                             i,
                                         )
                                     })))
@@ -7879,7 +7889,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             });
                             (unsafe {
                                 IPXManagerClass::Service(
-                                    &raw mut (*Ipx_28_get_mut()),
+                                    &raw mut (*Ipx_29_get_mut()),
                                 )
                             });
                         }
@@ -7888,8 +7898,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 }
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -7899,8 +7909,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 });
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -7908,40 +7918,40 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         std::ptr::null_mut(),
                     )
                 });
-                if ((*IsBridge_42_get_mut()) != 0) {
+                if ((*IsBridge_43_get_mut()) != 0) {
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             0,
-                            (&raw mut (*BridgeNet_43_get_mut())
+                            (&raw mut (*BridgeNet_44_get_mut())
                                 as *mut IPXAddressClass),
                         )
                     });
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             0,
-                            (&raw mut (*BridgeNet_43_get_mut())
+                            (&raw mut (*BridgeNet_44_get_mut())
                                 as *mut IPXAddressClass),
                         )
                     });
                 }
                 'loop_: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) > (0))
                     && ((unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) != (0))
                 {}
@@ -7949,14 +7959,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     process = false;
                     rc = -1_i32;
                 } else {
-                    (*MPlayerGameName_51_get_mut())
+                    (*MPlayerGameName_52_get_mut())
                         [(0) as usize] = (0 as c_char);
                     joinstate = JoinStateType_JOIN_NOTHING;
                     display = RedrawType_REDRAW_ALL;
                 }
                 break;
             }
-            __v if __v == ((anon_186_BUTTON_NEW as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_187_BUTTON_NEW as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((cnc_strlen((namebuf.as_mut_ptr()).cast_const())) == (0_usize)) {
                     {
                         let mut __tmp_2: CCMessageBox = std::mem::zeroed();
@@ -7978,16 +7988,16 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 'loop_: while ((i)
                     < (unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Count(
-                            &raw const (*Games_79_get_mut()),
+                            &raw const (*Games_80_get_mut()),
                         )
                     }))
                 {
                     'for_body: {
                         if !((unsafe {
-                            stricmp_157(
+                            stricmp_158(
                                 ((*(*(unsafe {
                                     DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                        &raw mut (*Games_79_get_mut()),
+                                        &raw mut (*Games_80_get_mut()),
                                         i,
                                     )
                                 })))
@@ -8022,14 +8032,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 }
                 (unsafe {
                     cnc_strcpy(
-                        (*MPlayerName_50_get_mut())
+                        (*MPlayerName_51_get_mut())
                             .as_mut_ptr(),
                         (namebuf.as_mut_ptr()).cast_const(),
                     )
                 });
                 (unsafe {
                     cnc_strcpy(
-                        (*MPlayerGameName_51_get_mut())
+                        (*MPlayerGameName_52_get_mut())
                             .as_mut_ptr(),
                         (namebuf.as_mut_ptr()).cast_const(),
                     )
@@ -8043,14 +8053,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             _ => {
                 if (unsafe {
                     MessageListClass::Get_Edit_Buf(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 })
                 .is_null()
                 {
                     if ((((input) == (anon_3_KN_M as i32))
                         && ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)))
-                        || ((input) == ((anon_186_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
+                        || ((input) == ((anon_187_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
                         || ((input) == (anon_3_KN_F4 as i32))
                     {
                         {
@@ -8061,12 +8071,12 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             }
                             __tmp_4
                         };
-                        (unsafe { cnc_strcpy(txt.as_mut_ptr(), (unsafe { Text_String_15(294) })) });
+                        (unsafe { cnc_strcpy(txt.as_mut_ptr(), (unsafe { Text_String_16(294) })) });
                         (unsafe {
                             MessageListClass::Add_Edit(
-                                &raw mut (*Messages_34_get_mut()),
-                                (*MPlayerTColors_70_get_mut())
-                                    [(*MPlayerColorIdx_57_get_mut()) as usize],
+                                &raw mut (*Messages_35_get_mut()),
+                                (*MPlayerTColors_71_get_mut())
+                                    [(*MPlayerColorIdx_58_get_mut()) as usize],
                                 ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
                                     | (anon_2_TPF_FULLSHADOW as i32))
                                     as u16),
@@ -8081,12 +8091,12 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         display = RedrawType_REDRAW_MESSAGE;
                         break;
                     }
-                } else if ((input) == ((anon_186_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
+                } else if ((input) == ((anon_187_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
                     input = (anon_3_KN_RETURN as i32);
                 }
                 if ((unsafe {
                     MessageListClass::Manage(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 }) != 0)
                 {
@@ -8094,14 +8104,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 }
                 i = (unsafe {
                     MessageListClass::Input(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                         &mut input,
                     )
                 });
                 if ((i) == (1)) {
                     (unsafe {
                         MessageListClass::Draw(
-                            &raw mut (*Messages_34_get_mut()),
+                            &raw mut (*Messages_35_get_mut()),
                         )
                     });
                 } else {
@@ -8116,27 +8126,27 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             message_length = ((cnc_strlen(
                                 (unsafe {
                                     MessageListClass::Get_Edit_Buf(
-                                        &raw mut (*Messages_34_get_mut()),
+                                        &raw mut (*Messages_35_get_mut()),
                                     )
                                 })
                                 .cast_const(),
                             )) as i32);
                             crc = (((unsafe {
-                                Calculate_CRC_158(
+                                Calculate_CRC_159(
                                     ((unsafe {
                                         MessageListClass::Get_Edit_Buf(
-                                            &raw mut (*Messages_34_get_mut()),
+                                            &raw mut (*Messages_35_get_mut()),
                                         )
                                     }) as *mut c_void),
                                     (message_length as i64),
                                 )
                             }) & (65535_i64)) as u16);
                             'loop_: while ((sent_so_far) < (message_length)) {
-                                (*GPacket_46_get_mut())
+                                (*GPacket_47_get_mut())
                                     .Command = NetCommandType_NET_MESSAGE;
                                 (unsafe {
                                     cnc_strcpy(
-                                        (*GPacket_46_get_mut())
+                                        (*GPacket_47_get_mut())
                                         .Name
                                         .as_mut_ptr(),
                                         (namebuf.as_mut_ptr()).cast_const(),
@@ -8146,7 +8156,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                     let mut __tmp_5 = {
                                         ((unsafe {
                                             MessageListClass::Get_Edit_Buf(
-                                                &raw mut (*Messages_34_get_mut()),
+                                                &raw mut (*Messages_35_get_mut()),
                                             )
                                         })
                                         .offset((sent_so_far) as isize)
@@ -8155,7 +8165,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                     if (((28) - (5)) as usize) != 0 {
                                         ::std::ptr::copy_nonoverlapping(
                                             __tmp_5,
-                                            ((*GPacket_46_get_mut())
+                                            ((*GPacket_47_get_mut())
                                             .U
                                             .Message
                                             .Buf
@@ -8164,7 +8174,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                             (((28) - (5)) as usize),
                                         )
                                     }
-                                    ((*GPacket_46_get_mut())
+                                    ((*GPacket_47_get_mut())
                                         .U
                                         .Message
                                         .Buf
@@ -8173,7 +8183,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 };
                                 actual_message_size = (((28) - (5)) as i64);
                                 the_string =
-                                    (*GPacket_46_get_mut())
+                                    (*GPacket_47_get_mut())
                                         .U
                                         .Message
                                         .Buf
@@ -8205,14 +8215,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 } else {
                                     actual_message_size = (((28) - (5)) as i64);
                                 }
-                                (*((*GPacket_46_get_mut())
+                                (*((*GPacket_47_get_mut())
                                     .U
                                     .Message
                                     .Buf
                                     .as_mut_ptr()
                                     .offset((28) as isize)
                                     .offset(-((5) as isize)))) = (0 as c_char);
-                                (*(((*GPacket_46_get_mut())
+                                (*(((*GPacket_47_get_mut())
                                     .U
                                     .Message
                                     .Buf
@@ -8220,7 +8230,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                     .offset((28) as isize)
                                     .offset(-((4) as isize)))
                                     as *mut u16)) = magic_number;
-                                (*(((*GPacket_46_get_mut())
+                                (*(((*GPacket_47_get_mut())
                                     .U
                                     .Message
                                     .Buf
@@ -8228,21 +8238,21 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                     .offset((28) as isize)
                                     .offset(-((2) as isize)))
                                     as *mut u16)) = crc;
-                                (*GPacket_46_get_mut())
+                                (*GPacket_47_get_mut())
                                     .U
                                     .Message
                                     .ID = ((unsafe {
-                                    Build_MPlayerID_23(
-                                        (*MPlayerColorIdx_57_get_mut()),
-                                        (*MPlayerHouse_59_get_mut()),
+                                    Build_MPlayerID_24(
+                                        (*MPlayerColorIdx_58_get_mut()),
+                                        (*MPlayerHouse_60_get_mut()),
                                     )
                                 }) as u64);
-                                (*GPacket_46_get_mut())
+                                (*GPacket_47_get_mut())
                                     .U
                                     .Message
                                     .NameCRC = ((unsafe {
-                                    Compute_Name_CRC_176(
-                                        (*MPlayerGameName_51_get_mut())
+                                    Compute_Name_CRC_177(
+                                        (*MPlayerGameName_52_get_mut())
                                         .as_mut_ptr(),
                                     )
                                 }) as u32);
@@ -8251,17 +8261,17 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                     'loop_: while ((i)
                                         < (unsafe {
                                             DynamicVectorClass_NodeNameType_ptr_::Count(
-                                                &raw const (*Players_80_get_mut()),
+                                                &raw const (*Players_81_get_mut()),
                                             )
                                         }))
                                     {
                                         'for_body: {
                                             (unsafe {
-                                                IPXManagerClass :: Send_Global_Message ( &raw mut (*Ipx_28_get_mut()) , ( ( &raw mut (*GPacket_46_get_mut()) as *mut GlobalPacketType ) as *mut c_void ) , ( ::std::mem::size_of::<GlobalPacketType>() as i32 ) , 1 , ( & mut ( ( * ( * ( unsafe { DynamicVectorClass_NodeNameType_ptr_ :: operator_index_3 ( &raw mut (*Players_80_get_mut()) , i , ) } ) ) ) . Address ) as *mut IPXAddressClass ) , )
+                                                IPXManagerClass :: Send_Global_Message ( &raw mut (*Ipx_29_get_mut()) , ( ( &raw mut (*GPacket_47_get_mut()) as *mut GlobalPacketType ) as *mut c_void ) , ( ::std::mem::size_of::<GlobalPacketType>() as i32 ) , 1 , ( & mut ( ( * ( * ( unsafe { DynamicVectorClass_NodeNameType_ptr_ :: operator_index_3 ( &raw mut (*Players_81_get_mut()) , i , ) } ) ) ) . Address ) as *mut IPXAddressClass ) , )
                                             });
                                             (unsafe {
                                                 IPXManagerClass::Service(
-                                                    &raw mut (*Ipx_28_get_mut()),
+                                                    &raw mut (*Ipx_29_get_mut()),
                                                 )
                                             });
                                         }
@@ -8270,19 +8280,19 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                     (unsafe {
                                         cnc_sprintf(
                                             txt.as_mut_ptr(),
-                                            (unsafe { Text_String_15(337) }),
+                                            (unsafe { Text_String_16(337) }),
                                             Box::new([
-                                                CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                                                CrtArg::Str(((*GPacket_46_get_mut()).U.Message.Buf.as_mut_ptr())),
+                                                CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                                                CrtArg::Str(((*GPacket_47_get_mut()).U.Message.Buf.as_mut_ptr())),
                                             ]),
                                         )
                                     });
                                     (unsafe {
                                         MessageListClass::Add_Message(
-                                            &raw mut (*Messages_34_get_mut()),
+                                            &raw mut (*Messages_35_get_mut()),
                                             txt.as_mut_ptr(),
-                                            (*MPlayerTColors_70_get_mut())
-                                                [(*MPlayerColorIdx_57_get_mut())
+                                            (*MPlayerTColors_71_get_mut())
+                                                [(*MPlayerColorIdx_58_get_mut())
                                                     as usize],
                                             ((((anon_2_TPF_6PT_GRAD as i32)
                                                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -8298,17 +8308,17 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                     'loop_: while ((i)
                                         < (unsafe {
                                             DynamicVectorClass_NodeNameType_ptr_::Count(
-                                                &raw const (*Players_80_get_mut()),
+                                                &raw const (*Players_81_get_mut()),
                                             )
                                         }))
                                     {
                                         'for_body: {
                                             (unsafe {
-                                                IPXManagerClass :: Send_Global_Message ( &raw mut (*Ipx_28_get_mut()) , ( ( &raw mut (*GPacket_46_get_mut()) as *mut GlobalPacketType ) as *mut c_void ) , ( ::std::mem::size_of::<GlobalPacketType>() as i32 ) , 1 , ( & mut ( ( * ( * ( unsafe { DynamicVectorClass_NodeNameType_ptr_ :: operator_index_3 ( &raw mut (*Players_80_get_mut()) , i , ) } ) ) ) . Address ) as *mut IPXAddressClass ) , )
+                                                IPXManagerClass :: Send_Global_Message ( &raw mut (*Ipx_29_get_mut()) , ( ( &raw mut (*GPacket_47_get_mut()) as *mut GlobalPacketType ) as *mut c_void ) , ( ::std::mem::size_of::<GlobalPacketType>() as i32 ) , 1 , ( & mut ( ( * ( * ( unsafe { DynamicVectorClass_NodeNameType_ptr_ :: operator_index_3 ( &raw mut (*Players_81_get_mut()) , i , ) } ) ) ) . Address ) as *mut IPXAddressClass ) , )
                                             });
                                             (unsafe {
                                                 IPXManagerClass::Service(
-                                                    &raw mut (*Ipx_28_get_mut()),
+                                                    &raw mut (*Ipx_29_get_mut()),
                                                 )
                                             });
                                         }
@@ -8324,9 +8334,9 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 break;
             }
         });
-        (unsafe { Send_Join_Queries_187(game_index, 0, 0) });
+        (unsafe { Send_Join_Queries_188(game_index, 0, 0) });
         event = (unsafe {
-            Get_Join_Responses_190(
+            Get_Join_Responses_191(
                 (&mut joinstate as *mut JoinStateType),
                 (&mut gamelist as *mut ListClass),
                 (&mut playerlist as *mut ColorListClass),
@@ -8340,9 +8350,9 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 process = false;
             } else {
                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
-                    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+                    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
                     item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(((12) + (4)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-                    if (((*MPlayerHouse_59_get_mut()) as i32)
+                    if (((*MPlayerHouse_60_get_mut()) as i32)
                         == (HousesType_HOUSE_GOOD as i32))
                     {
                         (unsafe {
@@ -8350,8 +8360,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
-                                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                                    CrtArg::Str((unsafe { Text_String_15(241) })),
+                                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                                    CrtArg::Str((unsafe { Text_String_16(241) })),
                                 ]),
                             )
                         });
@@ -8361,8 +8371,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
-                                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                                    CrtArg::Str((unsafe { Text_String_15(242) })),
+                                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                                    CrtArg::Str((unsafe { Text_String_16(242) })),
                                 ]),
                             )
                         });
@@ -8371,8 +8381,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         ColorListClass::Add_Item_3(
                             &raw mut playerlist,
                             (item).cast_const(),
-                            ((*MPlayerTColors_70_get_mut())
-                                [(*MPlayerColorIdx_57_get_mut()) as usize] as c_char),
+                            ((*MPlayerTColors_71_get_mut())
+                                [(*MPlayerColorIdx_58_get_mut()) as usize] as c_char),
                         )
                     });
                     who = {
@@ -8384,7 +8394,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     (unsafe {
                         cnc_strcpy(
                             (*who).Name.as_mut_ptr(),
-                            ((*MPlayerName_50_get_mut())
+                            ((*MPlayerName_51_get_mut())
                                 .as_mut_ptr())
                             .cast_const(),
                         )
@@ -8394,18 +8404,18 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         
                         __v
                     };
-                    (*who).Player.House =
-                        (*MPlayerHouse_59_get_mut());
-                    (*who).Player.Color =
-                        ((*MPlayerColorIdx_57_get_mut())
+                    (*who).U.Player.House =
+                        (*MPlayerHouse_60_get_mut());
+                    (*who).U.Player.Color =
+                        ((*MPlayerColorIdx_58_get_mut())
                             as u8);
                     (unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Add(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             who,
                         )
                     });
-                    (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+                    (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
                 } else {
                     if ((joinstate as i32) == (JoinStateType_JOIN_REJECTED as i32)) {
                         if ((unsafe { ListClass::Count((&raw const playerlist as *const ListClass)) }) != 0) {
@@ -8436,19 +8446,19 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         }
                         if ((unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Count(
-                                &raw const (*Players_80_get_mut()),
+                                &raw const (*Players_81_get_mut()),
                             )
                         }) != 0)
                         {
                             who = (*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     0,
                                 )
                             }));
                             (unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::Delete_6(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     0,
                                 )
                             });
@@ -8461,7 +8471,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         }
                         (unsafe {
                             MessageListClass::Init(
-                                &raw mut (*Messages_34_get_mut()),
+                                &raw mut (*Messages_35_get_mut()),
                                 ((d_message_x) + (2)),
                                 ((d_message_y) + (2)),
                                 4,
@@ -8477,7 +8487,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         {
             (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, 0) });
             game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-            (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+            (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
         } else if ((event as i32) == (JoinEventType_EV_GAME_OPTIONS as i32)) {
             parms_received = 1;
             display = RedrawType_REDRAW_MESSAGE;
@@ -8490,38 +8500,38 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, join_index) });
             } else {
                 (unsafe { GadgetClass::Flag_To_Redraw((&raw mut gamelist as *mut GadgetClass)) });
-                (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+                (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
                 game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+                (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
             }
         }
         (unsafe {
             IPXManagerClass::Service(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         });
         i = 0;
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Games_79_get_mut()),
+                    &raw const (*Games_80_get_mut()),
                 )
             }))
         {
             'for_body: {
                 if ((((unsafe {
                     TimerClass::Time(
-                        &raw mut (*TickCount_16_get_mut()),
+                        &raw mut (*TickCount_17_get_mut()),
                     )
                 }) as u64)
                     .wrapping_sub(
                         (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         })))
-                        .Game
+                        .U.Game
                         .LastTime,
                     ))
                     > (400_u64))
@@ -8529,12 +8539,12 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     (unsafe {
                         let _item: *mut NodeNameType = (*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         }));
                         DynamicVectorClass_NodeNameType_ptr_::Delete_7(
-                            &raw mut (*Games_79_get_mut()),
+                            &raw mut (*Games_80_get_mut()),
                             _item,
                         )
                     });
@@ -8554,19 +8564,19 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     if ((i) <= (game_index)) {
                         (unsafe { GadgetClass::Flag_To_Redraw((&raw mut gamelist as *mut GadgetClass)) });
                         (unsafe {
-                            Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass))
+                            Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass))
                         });
                         game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                        (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+                        (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
                     }
                 }
             }
             i.postfix_inc();
         }
-        (unsafe { Call_Back_115() });
+        (unsafe { Call_Back_116() });
     }
     if ((rc) == (0)) {
-        if ((*ScenarioIdx_38_get_mut()) == (-1_i32)) {
+        if ((*ScenarioIdx_39_get_mut()) == (-1_i32)) {
             {
                 let mut __tmp_6: CCMessageBox = std::mem::zeroed();
                 (unsafe {
@@ -8597,19 +8607,19 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             }
             if ((unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }) != 0)
             {
                 who = (*(unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                        &raw mut (*Players_80_get_mut()),
+                        &raw mut (*Players_81_get_mut()),
                         0,
                     )
                 }));
                 (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Delete_6(
-                        &raw mut (*Players_80_get_mut()),
+                        &raw mut (*Players_81_get_mut()),
                         0,
                     )
                 });
@@ -8621,23 +8631,23 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                 };
             }
             {
-                let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+                let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
                     as *mut u8;
                 for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
-                ((&raw mut (*GPacket_46_get_mut())
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
             };
-            (*GPacket_46_get_mut()).Command =
+            (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_SIGN_OFF;
             (unsafe {
                 cnc_strcpy(
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr(),
-                    ((*MPlayerName_50_get_mut()).as_mut_ptr())
+                    ((*MPlayerName_51_get_mut()).as_mut_ptr())
                         .cast_const(),
                 )
             });
@@ -8645,22 +8655,22 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             1,
                             (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -8669,7 +8679,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     });
                     (unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     });
                 }
@@ -8677,8 +8687,8 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             }
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
@@ -8687,69 +8697,69 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             });
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
                     std::ptr::null_mut(),
                 )
             });
-            if ((*IsBridge_42_get_mut()) != 0) {
+            if ((*IsBridge_43_get_mut()) != 0) {
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         0,
-                        (&raw mut (*BridgeNet_43_get_mut())
+                        (&raw mut (*BridgeNet_44_get_mut())
                             as *mut IPXAddressClass),
                     )
                 });
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         0,
-                        (&raw mut (*BridgeNet_43_get_mut())
+                        (&raw mut (*BridgeNet_44_get_mut())
                             as *mut IPXAddressClass),
                     )
                 });
             }
             'loop_: while ((unsafe {
                 IPXManagerClass::Global_Num_Send(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                 )
             }) > (0))
                 && ((unsafe {
                     IPXManagerClass::Service(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) != (0))
             {}
             rc = -1_i32;
         } else {
-            (*MPlayerCount_55_get_mut()) = (unsafe {
+            (*MPlayerCount_56_get_mut()) = (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             });
-            (*MPlayerLocalID_56_get_mut()) = ((unsafe {
-                Build_MPlayerID_23(
-                    (*MPlayerColorIdx_57_get_mut()),
-                    (*MPlayerHouse_59_get_mut()),
+            (*MPlayerLocalID_57_get_mut()) = ((unsafe {
+                Build_MPlayerID_24(
+                    (*MPlayerColorIdx_58_get_mut()),
+                    (*MPlayerHouse_60_get_mut()),
                 )
             })
                 as u8);
-            (*Scenario_37_get_mut()) = ((*(unsafe {
+            (*Scenario_38_get_mut()) = ((*(unsafe {
                 DynamicVectorClass_int_::operator_index_3(
-                    &raw mut (*MPlayerFilenum_82_get_mut()),
-                    (*ScenarioIdx_38_get_mut()),
+                    &raw mut (*MPlayerFilenum_83_get_mut()),
+                    (*ScenarioIdx_39_get_mut()),
                 )
             }))
                 as u32);
@@ -8757,18 +8767,18 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     if (cnc_strcmp(
-                        ((*MPlayerName_50_get_mut())
+                        ((*MPlayerName_51_get_mut())
                             .as_mut_ptr())
                         .cast_const(),
                         ((*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         })))
@@ -8780,27 +8790,27 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         id = ((unsafe {
                             let _c_idx: i32 = ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
-                            .Player
+                            .U.Player
                             .Color as i32);
                             let _htype: HousesType = (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
-                            .Player
+                            .U.Player
                             .House;
-                            Build_MPlayerID_23(_c_idx, _htype)
+                            Build_MPlayerID_24(_c_idx, _htype)
                         }) as u8);
                         tmp_id[(i) as usize] = id;
                         (unsafe {
                             let _name: *mut c_char = (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -8808,14 +8818,14 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                             .as_mut_ptr();
                             let _address: *mut IPXAddressClass = (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
                             .Address)
                                 as *mut IPXAddressClass);
                             IPXManagerClass::Create_Connection(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                                 (id as i32),
                                 _name,
                                 _address,
@@ -8823,20 +8833,20 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         });
                     } else {
                         tmp_id[(i) as usize] =
-                            (*MPlayerLocalID_56_get_mut());
+                            (*MPlayerLocalID_57_get_mut());
                     }
                 }
                 i.postfix_inc();
             }
             i = 0;
-            'loop_: while ((i) < (*MPlayerCount_55_get_mut()))
+            'loop_: while ((i) < (*MPlayerCount_56_get_mut()))
             {
                 'for_body: {
                     min_index = 0;
                     min_id = 255_u8;
                     j = 0;
                     'loop_: while ((j)
-                        < (*MPlayerCount_55_get_mut()))
+                        < (*MPlayerCount_56_get_mut()))
                     {
                         'for_body: {
                             if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
@@ -8846,27 +8856,27 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                         }
                         j.postfix_inc();
                     }
-                    (*MPlayerID_53_get_mut())[(i) as usize] =
+                    (*MPlayerID_54_get_mut())[(i) as usize] =
                         tmp_id[(min_index) as usize];
                     tmp_id[(min_index) as usize] = 255_u8;
                 }
                 i.postfix_inc();
             }
             i = 0;
-            'loop_: while ((i) < (*MPlayerCount_55_get_mut()))
+            'loop_: while ((i) < (*MPlayerCount_56_get_mut()))
             {
                 'for_body: {
-                    if (((*MPlayerID_53_get_mut())
+                    if (((*MPlayerID_54_get_mut())
                         [(i) as usize] as i32)
-                        == ((*MPlayerLocalID_56_get_mut())
+                        == ((*MPlayerLocalID_57_get_mut())
                             as i32))
                     {
                         (unsafe {
                             cnc_strcpy(
-                                (*MPlayerNames_52_get_mut())
+                                (*MPlayerNames_53_get_mut())
                                     [(i) as usize]
                                     .as_mut_ptr(),
-                                ((*MPlayerName_50_get_mut())
+                                ((*MPlayerName_51_get_mut())
                                     .as_mut_ptr())
                                 .cast_const(),
                             )
@@ -8874,13 +8884,13 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
                     } else {
                         (unsafe {
                             let ___dest: *mut c_char =
-                                (*MPlayerNames_52_get_mut())
+                                (*MPlayerNames_53_get_mut())
                                     [(i) as usize]
                                     .as_mut_ptr();
                             let ___src: *const c_char = (unsafe {
                                 IPXManagerClass::Connection_Name(
-                                    &raw mut (*Ipx_28_get_mut()),
-                                    ((*MPlayerID_53_get_mut())
+                                    &raw mut (*Ipx_29_get_mut()),
+                                    ((*MPlayerID_54_get_mut())
                                         [(i) as usize] as i32),
                                 )
                             })
@@ -8893,10 +8903,10 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
             }
         }
         i = ((unsafe {
-            MAX_170(
+            MAX_171(
                 (unsafe {
                     IPXManagerClass::Global_Response_Time(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 })
                 .wrapping_mul(2_u64),
@@ -8905,12 +8915,12 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         }) as i32);
         starttime = ((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) as u64);
         'loop_: while ((((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) as u64)
             .wrapping_sub(starttime))
@@ -8918,7 +8928,7 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
         {
             (unsafe {
                 IPXManagerClass::Service(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                 )
             });
         }
@@ -8926,48 +8936,48 @@ pub unsafe fn Net_Join_Dialog_180() -> i32 {
     (unsafe {
         let _retrydelta: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_add(2_u64);
         let _timeout: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_mul(4_u64);
         IPXManagerClass::Set_Timing(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             _retrydelta,
             (-1_i32 as u64),
             _timeout,
         )
     });
-    (unsafe { Clear_Game_List_191((&mut gamelist as *mut ListClass)) });
-    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
-    (unsafe { Hide_Mouse_154() });
+    (unsafe { Clear_Game_List_192((&mut gamelist as *mut ListClass)) });
+    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+    (unsafe { Hide_Mouse_155() });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { Show_Mouse_153() });
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { Show_Mouse_154() });
     return (rc);
 }
-pub type anon_186 = u32;
-pub const anon_186_BUTTON_NAME: anon_186 = 100;
-pub const anon_186_BUTTON_GDI: anon_186 = 101;
-pub const anon_186_BUTTON_NOD: anon_186 = 102;
-pub const anon_186_BUTTON_GAMELIST: anon_186 = 103;
-pub const anon_186_BUTTON_PLAYERLIST: anon_186 = 104;
-pub const anon_186_BUTTON_JOIN: anon_186 = 105;
-pub const anon_186_BUTTON_CANCEL: anon_186 = 106;
-pub const anon_186_BUTTON_NEW: anon_186 = 107;
-pub const anon_186_BUTTON_SEND: anon_186 = 108;
+pub type anon_187 = u32;
+pub const anon_187_BUTTON_NAME: anon_187 = 100;
+pub const anon_187_BUTTON_GDI: anon_187 = 101;
+pub const anon_187_BUTTON_NOD: anon_187 = 102;
+pub const anon_187_BUTTON_GAMELIST: anon_187 = 103;
+pub const anon_187_BUTTON_PLAYERLIST: anon_187 = 104;
+pub const anon_187_BUTTON_JOIN: anon_187 = 105;
+pub const anon_187_BUTTON_CANCEL: anon_187 = 106;
+pub const anon_187_BUTTON_NEW: anon_187 = 107;
+pub const anon_187_BUTTON_SEND: anon_187 = 108;
 pub type RedrawType = u32;
 pub const RedrawType_REDRAW_NONE: RedrawType = 0;
 pub const RedrawType_REDRAW_MESSAGE: RedrawType = 1;
@@ -8975,7 +8985,7 @@ pub const RedrawType_REDRAW_COLORS: RedrawType = 2;
 pub const RedrawType_REDRAW_BUTTONS: RedrawType = 3;
 pub const RedrawType_REDRAW_BACKGROUND: RedrawType = 4;
 pub const RedrawType_REDRAW_ALL: RedrawType = 4;
-pub unsafe fn Clear_Game_List_191(mut gamelist: *mut ListClass) {
+pub unsafe fn Clear_Game_List_192(mut gamelist: *mut ListClass) {
     let mut item: *mut c_char = std::ptr::null_mut();
     let mut i: i32 = 0_i32;
     'loop_: while ((unsafe { ListClass::Count(&raw const (*(gamelist).cast_const())) }) != 0) {
@@ -8998,7 +9008,7 @@ pub unsafe fn Clear_Game_List_191(mut gamelist: *mut ListClass) {
     'loop_: while ((i)
         < (unsafe {
             DynamicVectorClass_NodeNameType_ptr_::Count(
-                &raw const (*Games_79_get_mut()),
+                &raw const (*Games_80_get_mut()),
             )
         }))
     {
@@ -9006,7 +9016,7 @@ pub unsafe fn Clear_Game_List_191(mut gamelist: *mut ListClass) {
             {
                 let mut __p = (*(unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                        &raw mut (*Games_79_get_mut()),
+                        &raw mut (*Games_80_get_mut()),
                         i,
                     )
                 }));
@@ -9019,11 +9029,11 @@ pub unsafe fn Clear_Game_List_191(mut gamelist: *mut ListClass) {
     }
     (unsafe {
         DynamicVectorClass_NodeNameType_ptr_::Clear(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
         )
     });
 }
-pub unsafe fn Clear_Player_List_188(mut playerlist: *mut ListClass) {
+pub unsafe fn Clear_Player_List_189(mut playerlist: *mut ListClass) {
     let mut item: *mut c_char = std::ptr::null_mut();
     let mut i: i32 = 0_i32;
     'loop_: while ((unsafe { ListClass::Count(&raw const (*(playerlist).cast_const())) }) != 0) {
@@ -9046,7 +9056,7 @@ pub unsafe fn Clear_Player_List_188(mut playerlist: *mut ListClass) {
     'loop_: while ((i)
         < (unsafe {
             DynamicVectorClass_NodeNameType_ptr_::Count(
-                &raw const (*Players_80_get_mut()),
+                &raw const (*Players_81_get_mut()),
             )
         }))
     {
@@ -9054,7 +9064,7 @@ pub unsafe fn Clear_Player_List_188(mut playerlist: *mut ListClass) {
             {
                 let mut __p = (*(unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                        &raw mut (*Players_80_get_mut()),
+                        &raw mut (*Players_81_get_mut()),
                         i,
                     )
                 }));
@@ -9067,11 +9077,11 @@ pub unsafe fn Clear_Player_List_188(mut playerlist: *mut ListClass) {
     }
     (unsafe {
         DynamicVectorClass_NodeNameType_ptr_::Clear(
-            &raw mut (*Players_80_get_mut()),
+            &raw mut (*Players_81_get_mut()),
         )
     });
 }
-pub unsafe fn Request_To_Join_189(
+pub unsafe fn Request_To_Join_190(
     mut playername: *mut c_char,
     mut join_index: i32,
     mut playerlist: *mut ListClass,
@@ -9082,13 +9092,13 @@ pub unsafe fn Request_To_Join_189(
     playerlist = playerlist;
     if (((unsafe {
         DynamicVectorClass_NodeNameType_ptr_::Count(
-            &raw const (*Games_79_get_mut()),
+            &raw const (*Games_80_get_mut()),
         )
     }) == (0))
         || ((join_index)
             > (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Games_79_get_mut()),
+                    &raw const (*Games_80_get_mut()),
                 )
             })))
         || ((join_index) < (0))
@@ -9124,11 +9134,11 @@ pub unsafe fn Request_To_Join_189(
     }
     if !((*(*(unsafe {
         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
             join_index,
         )
     })))
-    .Game
+    .U.Game
     .IsOpen
         != 0)
     {
@@ -9150,17 +9160,17 @@ pub unsafe fn Request_To_Join_189(
     'loop_: while ((i)
         < (unsafe {
             DynamicVectorClass_NodeNameType_ptr_::Count(
-                &raw const (*Players_80_get_mut()),
+                &raw const (*Players_81_get_mut()),
             )
         }))
     {
         'for_body: {
             if !((unsafe {
-                stricmp_157(
+                stricmp_158(
                     (playername).cast_const(),
                     ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
@@ -9188,18 +9198,18 @@ pub unsafe fn Request_To_Join_189(
         i.postfix_inc();
     }
     let mut v: i32 = 0_i32;
-    if (*IsV107_39_get_mut()) {
+    if (*IsV107_40_get_mut()) {
         v = 1;
     } else {
         v = 2;
     }
     if (((*(*(unsafe {
         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
             join_index,
         )
     })))
-    .Game
+    .U.Game
     .Version)
         > (v as u64))
     {
@@ -9219,11 +9229,11 @@ pub unsafe fn Request_To_Join_189(
     } else {
         if (((*(*(unsafe {
             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                &raw mut (*Games_79_get_mut()),
+                &raw mut (*Games_80_get_mut()),
                 join_index,
             )
         })))
-        .Game
+        .U.Game
         .Version)
             < (v as u64))
         {
@@ -9244,48 +9254,48 @@ pub unsafe fn Request_To_Join_189(
     }
     (unsafe {
         cnc_strcpy(
-            (*MPlayerName_50_get_mut()).as_mut_ptr(),
+            (*MPlayerName_51_get_mut()).as_mut_ptr(),
             (playername).cast_const(),
         )
     });
     {
-        let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+        let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
             as *mut GlobalPacketType) as *mut c_void) as *mut u8;
         for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
             *byte_0.offset(offset as isize) = 0 as u8;
         }
-        ((&raw mut (*GPacket_46_get_mut())
+        ((&raw mut (*GPacket_47_get_mut())
             as *mut GlobalPacketType) as *mut c_void)
     };
-    (*GPacket_46_get_mut()).Command =
+    (*GPacket_47_get_mut()).Command =
         NetCommandType_NET_QUERY_JOIN;
     (unsafe {
         cnc_strcpy(
-            (*GPacket_46_get_mut())
+            (*GPacket_47_get_mut())
                 .Name
                 .as_mut_ptr(),
-            ((*MPlayerName_50_get_mut()).as_mut_ptr())
+            ((*MPlayerName_51_get_mut()).as_mut_ptr())
                 .cast_const(),
         )
     });
-    (*GPacket_46_get_mut())
+    (*GPacket_47_get_mut())
         .U
         .PlayerInfo
         .House = house;
-    (*GPacket_46_get_mut())
+    (*GPacket_47_get_mut())
         .U
         .PlayerInfo
         .Color = (color as u32);
     (unsafe {
         IPXManagerClass::Send_Global_Message(
-            &raw mut (*Ipx_28_get_mut()),
-            ((&raw mut (*GPacket_46_get_mut())
+            &raw mut (*Ipx_29_get_mut()),
+            ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void),
             (::std::mem::size_of::<GlobalPacketType>() as i32),
             1,
             (&mut ((*(*(unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                    &raw mut (*Games_79_get_mut()),
+                    &raw mut (*Games_80_get_mut()),
                     join_index,
                 )
             })))
@@ -9294,49 +9304,49 @@ pub unsafe fn Request_To_Join_189(
     });
     return ((true) as i32);
 }
-pub unsafe fn Send_Join_Queries_187(mut curgame: i32, mut gamenow: i32, mut playernow: i32) {
+pub unsafe fn Send_Join_Queries_188(mut curgame: i32, mut gamenow: i32, mut playernow: i32) {
     if (((unsafe {
-        TimerClass::Time(&raw mut (*TickCount_16_get_mut()))
-    }) - ((*lasttime1_192_get_mut()) as i64))
+        TimerClass::Time(&raw mut (*TickCount_17_get_mut()))
+    }) - ((*lasttime1_193_get_mut()) as i64))
         > (120_i64))
         || (gamenow != 0)
     {
-        (*lasttime1_192_get_mut()) = ((unsafe {
+        (*lasttime1_193_get_mut()) = ((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) as i32);
         {
-            let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+            let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
                 as *mut u8;
             for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                 *byte_0.offset(offset as isize) = 0 as u8;
             }
-            ((&raw mut (*GPacket_46_get_mut())
+            ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
         };
-        (*GPacket_46_get_mut()).Command =
+        (*GPacket_47_get_mut()).Command =
             NetCommandType_NET_QUERY_GAME;
         (unsafe {
             IPXManagerClass::Send_Global_Message(
-                &raw mut (*Ipx_28_get_mut()),
-                ((&raw mut (*GPacket_46_get_mut())
+                &raw mut (*Ipx_29_get_mut()),
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void),
                 (::std::mem::size_of::<GlobalPacketType>() as i32),
                 0,
                 std::ptr::null_mut(),
             )
         });
-        if ((*IsBridge_42_get_mut()) != 0) {
+        if ((*IsBridge_43_get_mut()) != 0) {
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
-                    (&raw mut (*BridgeNet_43_get_mut())
+                    (&raw mut (*BridgeNet_44_get_mut())
                         as *mut IPXAddressClass),
                 )
             });
@@ -9346,42 +9356,42 @@ pub unsafe fn Send_Join_Queries_187(mut curgame: i32, mut gamenow: i32, mut play
         && ((curgame)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Games_79_get_mut()),
+                    &raw const (*Games_80_get_mut()),
                 )
             })))
         && ((((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
-        }) - ((*lasttime2_193_get_mut()) as i64))
+        }) - ((*lasttime2_194_get_mut()) as i64))
             > (35_i64))
             || (playernow != 0))
     {
-        (*lasttime2_193_get_mut()) = ((unsafe {
+        (*lasttime2_194_get_mut()) = ((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) as i32);
         {
-            let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+            let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
                 as *mut u8;
             for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                 *byte_0.offset(offset as isize) = 0 as u8;
             }
-            ((&raw mut (*GPacket_46_get_mut())
+            ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
         };
-        (*GPacket_46_get_mut()).Command =
+        (*GPacket_47_get_mut()).Command =
             NetCommandType_NET_QUERY_PLAYER;
         (unsafe {
             cnc_strcpy(
-                (*GPacket_46_get_mut())
+                (*GPacket_47_get_mut())
                     .Name
                     .as_mut_ptr(),
                 ((*(*(unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                        &raw mut (*Games_79_get_mut()),
+                        &raw mut (*Games_80_get_mut()),
                         curgame,
                     )
                 })))
@@ -9392,23 +9402,23 @@ pub unsafe fn Send_Join_Queries_187(mut curgame: i32, mut gamenow: i32, mut play
         });
         (unsafe {
             IPXManagerClass::Send_Global_Message(
-                &raw mut (*Ipx_28_get_mut()),
-                ((&raw mut (*GPacket_46_get_mut())
+                &raw mut (*Ipx_29_get_mut()),
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void),
                 (::std::mem::size_of::<GlobalPacketType>() as i32),
                 0,
                 std::ptr::null_mut(),
             )
         });
-        if ((*IsBridge_42_get_mut()) != 0) {
+        if ((*IsBridge_43_get_mut()) != 0) {
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
-                    (&raw mut (*BridgeNet_43_get_mut())
+                    (&raw mut (*BridgeNet_44_get_mut())
                         as *mut IPXAddressClass),
                 )
             });
@@ -9418,70 +9428,70 @@ pub unsafe fn Send_Join_Queries_187(mut curgame: i32, mut gamenow: i32, mut play
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct lasttime1_192_SyncCell<T>(T);
-impl<T> std::ops::Deref for lasttime1_192_SyncCell<T> {
+struct lasttime1_193_SyncCell<T>(T);
+impl<T> std::ops::Deref for lasttime1_193_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for lasttime1_192_SyncCell<T> {}
-unsafe impl<T> Send for lasttime1_192_SyncCell<T> {}
+unsafe impl<T> Sync for lasttime1_193_SyncCell<T> {}
+unsafe impl<T> Send for lasttime1_193_SyncCell<T> {}
 
-unsafe fn __static_init_lasttime1_192() -> lasttime1_192_SyncCell<i32> {
-    lasttime1_192_SyncCell(unsafe {  0 
+unsafe fn __static_init_lasttime1_193() -> lasttime1_193_SyncCell<i32> {
+    lasttime1_193_SyncCell(unsafe {  0 
     })
 }
 
 /// The static, initialised exactly once.
-pub static lasttime1_192: std::sync::OnceLock<lasttime1_192_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static lasttime1_193: std::sync::OnceLock<lasttime1_193_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn lasttime1_192_get() -> &'static i32 {
-    &lasttime1_192.get_or_init(|| unsafe { __static_init_lasttime1_192() }).0
+pub unsafe fn lasttime1_193_get() -> &'static i32 {
+    &lasttime1_193.get_or_init(|| unsafe { __static_init_lasttime1_193() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn lasttime1_192_get_mut() -> &'static mut i32 {
-    let cell = lasttime1_192.get_or_init(|| unsafe { __static_init_lasttime1_192() });
-    &mut (*(cell as *const lasttime1_192_SyncCell<i32> as *mut lasttime1_192_SyncCell<i32>)).0
+pub unsafe fn lasttime1_193_get_mut() -> &'static mut i32 {
+    let cell = lasttime1_193.get_or_init(|| unsafe { __static_init_lasttime1_193() });
+    &mut (*(cell as *const lasttime1_193_SyncCell<i32> as *mut lasttime1_193_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct lasttime2_193_SyncCell<T>(T);
-impl<T> std::ops::Deref for lasttime2_193_SyncCell<T> {
+struct lasttime2_194_SyncCell<T>(T);
+impl<T> std::ops::Deref for lasttime2_194_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for lasttime2_193_SyncCell<T> {}
-unsafe impl<T> Send for lasttime2_193_SyncCell<T> {}
+unsafe impl<T> Sync for lasttime2_194_SyncCell<T> {}
+unsafe impl<T> Send for lasttime2_194_SyncCell<T> {}
 
-unsafe fn __static_init_lasttime2_193() -> lasttime2_193_SyncCell<i32> {
-    lasttime2_193_SyncCell(unsafe {  0 
+unsafe fn __static_init_lasttime2_194() -> lasttime2_194_SyncCell<i32> {
+    lasttime2_194_SyncCell(unsafe {  0 
     })
 }
 
 /// The static, initialised exactly once.
-pub static lasttime2_193: std::sync::OnceLock<lasttime2_193_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static lasttime2_194: std::sync::OnceLock<lasttime2_194_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn lasttime2_193_get() -> &'static i32 {
-    &lasttime2_193.get_or_init(|| unsafe { __static_init_lasttime2_193() }).0
+pub unsafe fn lasttime2_194_get() -> &'static i32 {
+    &lasttime2_194.get_or_init(|| unsafe { __static_init_lasttime2_194() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn lasttime2_193_get_mut() -> &'static mut i32 {
-    let cell = lasttime2_193.get_or_init(|| unsafe { __static_init_lasttime2_193() });
-    &mut (*(cell as *const lasttime2_193_SyncCell<i32> as *mut lasttime2_193_SyncCell<i32>)).0
+pub unsafe fn lasttime2_194_get_mut() -> &'static mut i32 {
+    let cell = lasttime2_194.get_or_init(|| unsafe { __static_init_lasttime2_194() });
+    &mut (*(cell as *const lasttime2_194_SyncCell<i32> as *mut lasttime2_194_SyncCell<i32>)).0
 }
-pub unsafe fn Get_Join_Responses_190(
+pub unsafe fn Get_Join_Responses_191(
     mut joinstate: *mut JoinStateType,
     mut gamelist: *mut ListClass,
     mut playerlist: *mut ColorListClass,
@@ -9499,27 +9509,27 @@ pub unsafe fn Get_Join_Responses_190(
     let mut crc: u16 = 0_u16;
     rc = (unsafe {
         IPXManagerClass::Get_Global_Message(
-            &raw mut (*Ipx_28_get_mut()),
-            ((&raw mut (*GPacket_46_get_mut())
+            &raw mut (*Ipx_29_get_mut()),
+            ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void),
-            (&raw mut (*GPacketlen_47_get_mut()) as *mut i32),
-            (&raw mut (*GAddress_48_get_mut())
+            (&raw mut (*GPacketlen_48_get_mut()) as *mut i32),
+            (&raw mut (*GAddress_49_get_mut())
                 as *mut IPXAddressClass),
-            (&raw mut (*GProductID_49_get_mut()) as *mut u16),
+            (&raw mut (*GProductID_50_get_mut()) as *mut u16),
         )
     });
     if (!(rc != 0))
-        || (((*GProductID_49_get_mut()) as i32)
-            != (anon_83_COMMAND_AND_CONQUER as i32))
+        || (((*GProductID_50_get_mut()) as i32)
+            != (anon_84_COMMAND_AND_CONQUER as i32))
     {
         return (JoinEventType_EV_NONE);
     }
     if (((*joinstate) as i32) == (JoinStateType_JOIN_CONFIRMED as i32))
         && (((unsafe {
-            Process_Global_Packet_174(
-                (&raw mut (*GPacket_46_get_mut())
+            Process_Global_Packet_175(
+                (&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType),
-                (&raw mut (*GAddress_48_get_mut())
+                (&raw mut (*GAddress_49_get_mut())
                     as *mut IPXAddressClass),
             )
         }) as i32)
@@ -9527,7 +9537,7 @@ pub unsafe fn Get_Join_Responses_190(
     {
         return (JoinEventType_EV_NONE);
     }
-    if (((*GPacket_46_get_mut()).Command as i32)
+    if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_ANSWER_GAME as i32))
     {
         retcode = JoinEventType_EV_NONE;
@@ -9536,7 +9546,7 @@ pub unsafe fn Get_Join_Responses_190(
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Games_79_get_mut()),
+                    &raw const (*Games_80_get_mut()),
                 )
             }))
         {
@@ -9544,14 +9554,14 @@ pub unsafe fn Get_Join_Responses_190(
                 if !(cnc_strcmp(
                     ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Games_79_get_mut()),
+                            &raw mut (*Games_80_get_mut()),
                             i,
                         )
                     })))
                     .Name
                     .as_mut_ptr())
                     .cast_const(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
@@ -9560,25 +9570,25 @@ pub unsafe fn Get_Join_Responses_190(
                     found = 1;
                     (*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Games_79_get_mut()),
+                            &raw mut (*Games_80_get_mut()),
                             i,
                         )
                     })))
-                    .Game
+                    .U.Game
                     .LastTime = ((unsafe {
                         TimerClass::Time(
-                            &raw mut (*TickCount_16_get_mut()),
+                            &raw mut (*TickCount_17_get_mut()),
                         )
                     }) as u64);
                     if (((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Games_79_get_mut()),
+                            &raw mut (*Games_80_get_mut()),
                             i,
                         )
                     })))
-                    .Game
+                    .U.Game
                     .IsOpen as u32)
-                        != ((*GPacket_46_get_mut())
+                        != ((*GPacket_47_get_mut())
                             .U
                             .GameInfo
                             .IsOpen))
@@ -9586,7 +9596,7 @@ pub unsafe fn Get_Join_Responses_190(
                         item = ((unsafe {
                             ListClass::Get_Item(&raw const (*(gamelist).cast_const()), i)
                         }) as *mut c_char);
-                        if ((*GPacket_46_get_mut())
+                        if ((*GPacket_47_get_mut())
                             .U
                             .GameInfo
                             .IsOpen
@@ -9595,49 +9605,49 @@ pub unsafe fn Get_Join_Responses_190(
                             (unsafe {
                                 cnc_sprintf(
                                     item,
-                                    (unsafe { Text_String_15(277) }),
-                                    Box::new([CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr()))]),
+                                    (unsafe { Text_String_16(277) }),
+                                    Box::new([CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr()))]),
                                 )
                             });
                         } else {
                             (unsafe {
                                 cnc_sprintf(
                                     item,
-                                    (unsafe { Text_String_15(278) }),
-                                    Box::new([CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr()))]),
+                                    (unsafe { Text_String_16(278) }),
+                                    Box::new([CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr()))]),
                                 )
                             });
                         }
                         (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         })))
-                        .Game
-                        .IsOpen = ((*GPacket_46_get_mut())
+                        .U.Game
+                        .IsOpen = ((*GPacket_47_get_mut())
                             .U
                             .GameInfo
                             .IsOpen as u8);
                         (unsafe { GadgetClass::Flag_To_Redraw((&raw mut (*gamelist) as *mut GadgetClass)) });
                         if ((*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         })))
-                        .Game
+                        .U.Game
                         .IsOpen
                             != 0)
                         {
                             (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Games_79_get_mut()),
+                                    &raw mut (*Games_80_get_mut()),
                                     i,
                                 )
                             })))
                             .Address =
-                                (*GAddress_48_get_mut());
+                                (*GAddress_49_get_mut());
                         }
                     }
                     break 'loop_;
@@ -9654,34 +9664,36 @@ pub unsafe fn Get_Join_Responses_190(
             (unsafe {
                 cnc_strcpy(
                     (*who).Name.as_mut_ptr(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
                 )
             });
-            (*who).Address = (*GAddress_48_get_mut());
-            (*who).Game.Version = (*GPacket_46_get_mut())
-                .U
-                .GameInfo
-                .Version;
-            (*who).Game.IsOpen = ((*GPacket_46_get_mut())
-                .U
-                .GameInfo
-                .IsOpen as u8);
-            (*who).Game.LastTime = ((unsafe {
+            (*who).Address = (*GAddress_49_get_mut());
+            (*who).U.Game.Version =
+                (*GPacket_47_get_mut())
+                    .U
+                    .GameInfo
+                    .Version;
+            (*who).U.Game.IsOpen =
+                ((*GPacket_47_get_mut())
+                    .U
+                    .GameInfo
+                    .IsOpen as u8);
+            (*who).U.Game.LastTime = ((unsafe {
                 TimerClass::Time(
-                    &raw mut (*TickCount_16_get_mut()),
+                    &raw mut (*TickCount_17_get_mut()),
                 )
             }) as u64);
             (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Add(
-                    &raw mut (*Games_79_get_mut()),
+                    &raw mut (*Games_80_get_mut()),
                     who,
                 )
             });
             item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(((12) + (9)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-            if ((*GPacket_46_get_mut())
+            if ((*GPacket_47_get_mut())
                 .U
                 .GameInfo
                 .IsOpen
@@ -9690,9 +9702,9 @@ pub unsafe fn Get_Join_Responses_190(
                 (unsafe {
                     cnc_sprintf(
                         item,
-                        (unsafe { Text_String_15(277) }),
+                        (unsafe { Text_String_16(277) }),
                         Box::new([
-                            CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
+                            CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
                         ]),
                     )
                 });
@@ -9700,9 +9712,9 @@ pub unsafe fn Get_Join_Responses_190(
                 (unsafe {
                     cnc_sprintf(
                         item,
-                        (unsafe { Text_String_15(278) }),
+                        (unsafe { Text_String_16(278) }),
                         Box::new([
-                            CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
+                            CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
                         ]),
                     )
                 });
@@ -9710,7 +9722,7 @@ pub unsafe fn Get_Join_Responses_190(
             (unsafe { ListClass::Add_Item_3(&raw mut (*gamelist), (item).cast_const()) });
             retcode = JoinEventType_EV_NEW_GAME;
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_ANSWER_PLAYER as i32))
     {
         retcode = JoinEventType_EV_NONE;
@@ -9719,7 +9731,7 @@ pub unsafe fn Get_Join_Responses_190(
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
@@ -9728,12 +9740,12 @@ pub unsafe fn Get_Join_Responses_190(
                     IPXAddressClass::operator_eq(
                         &raw const (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         })))
                         .Address,
-                        &(*GAddress_48_get_mut()),
+                        &(*GAddress_49_get_mut()),
                     )
                 }) != 0)
                 {
@@ -9741,13 +9753,13 @@ pub unsafe fn Get_Join_Responses_190(
                         cnc_strcpy(
                             (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
                             .Name
                             .as_mut_ptr(),
-                            ((*GPacket_46_get_mut())
+                            ((*GPacket_47_get_mut())
                                 .Name
                                 .as_mut_ptr())
                             .cast_const(),
@@ -9755,30 +9767,30 @@ pub unsafe fn Get_Join_Responses_190(
                     });
                     (*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
-                    .Player
-                    .House = (*GPacket_46_get_mut())
+                    .U.Player
+                    .House = (*GPacket_47_get_mut())
                         .U
                         .PlayerInfo
                         .House;
                     (*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
-                    .Player
-                    .Color = ((*GPacket_46_get_mut())
+                    .U.Player
+                    .Color = ((*GPacket_47_get_mut())
                         .U
                         .PlayerInfo
                         .Color as u8);
                     (*(unsafe {
                         DynamicVectorClass_char_::operator_index_3(&raw mut (*playerlist).Colors, i)
-                    })) = ((*MPlayerTColors_70_get_mut())
-                        [((*GPacket_46_get_mut())
+                    })) = ((*MPlayerTColors_71_get_mut())
+                        [((*GPacket_47_get_mut())
                             .U
                             .PlayerInfo
                             .Color) as usize] as c_char);
@@ -9791,18 +9803,18 @@ pub unsafe fn Get_Join_Responses_190(
         i = (unsafe { ListClass::Current_Index(&raw mut (*gamelist)) });
         if ((unsafe {
             DynamicVectorClass_NodeNameType_ptr_::Count(
-                &raw const (*Games_79_get_mut()),
+                &raw const (*Games_80_get_mut()),
             )
         }) != 0)
-            && (((*GPacket_46_get_mut())
+            && (((*GPacket_47_get_mut())
                 .U
                 .PlayerInfo
                 .NameCRC)
                 != (unsafe {
-                    Compute_Name_CRC_176(
+                    Compute_Name_CRC_177(
                         (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         })))
@@ -9814,11 +9826,11 @@ pub unsafe fn Get_Join_Responses_190(
             found = 1;
         }
         if !(cnc_strcmp(
-            ((*GPacket_46_get_mut())
+            ((*GPacket_47_get_mut())
                 .Name
                 .as_mut_ptr())
             .cast_const(),
-            ((*MPlayerName_50_get_mut()).as_mut_ptr())
+            ((*MPlayerName_51_get_mut()).as_mut_ptr())
                 .cast_const(),
         ) != 0)
         {
@@ -9833,29 +9845,31 @@ pub unsafe fn Get_Join_Responses_190(
             (unsafe {
                 cnc_strcpy(
                     (*who).Name.as_mut_ptr(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
                 )
             });
-            (*who).Address = (*GAddress_48_get_mut());
-            (*who).Player.House = (*GPacket_46_get_mut())
-                .U
-                .PlayerInfo
-                .House;
-            (*who).Player.Color = ((*GPacket_46_get_mut())
-                .U
-                .PlayerInfo
-                .Color as u8);
+            (*who).Address = (*GAddress_49_get_mut());
+            (*who).U.Player.House =
+                (*GPacket_47_get_mut())
+                    .U
+                    .PlayerInfo
+                    .House;
+            (*who).U.Player.Color =
+                ((*GPacket_47_get_mut())
+                    .U
+                    .PlayerInfo
+                    .Color as u8);
             (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Add(
-                    &raw mut (*Players_80_get_mut()),
+                    &raw mut (*Players_81_get_mut()),
                     who,
                 )
             });
             item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(((12) + (4)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-            if (((*GPacket_46_get_mut())
+            if (((*GPacket_47_get_mut())
                 .U
                 .PlayerInfo
                 .House as i32)
@@ -9866,8 +9880,8 @@ pub unsafe fn Get_Join_Responses_190(
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
-                            CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
-                            CrtArg::Str((unsafe { Text_String_15(241) })),
+                            CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
+                            CrtArg::Str((unsafe { Text_String_16(241) })),
                         ]),
                     )
                 });
@@ -9877,8 +9891,8 @@ pub unsafe fn Get_Join_Responses_190(
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
-                            CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
-                            CrtArg::Str((unsafe { Text_String_15(242) })),
+                            CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
+                            CrtArg::Str((unsafe { Text_String_16(242) })),
                         ]),
                     )
                 });
@@ -9887,68 +9901,69 @@ pub unsafe fn Get_Join_Responses_190(
                 ColorListClass::Add_Item_3(
                     &raw mut (*playerlist),
                     (item).cast_const(),
-                    ((*MPlayerTColors_70_get_mut())
-                        [((*who).Player.Color) as usize] as c_char),
+                    ((*MPlayerTColors_71_get_mut())
+                        [((*who).U.Player.Color) as usize]
+                        as c_char),
                 )
             });
             retcode = JoinEventType_EV_NEW_PLAYER;
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_CONFIRM_JOIN as i32))
     {
         if (((*joinstate) as i32) != (JoinStateType_JOIN_CONFIRMED as i32)) {
             (unsafe {
                 cnc_strcpy(
-                    (*MPlayerGameName_51_get_mut())
+                    (*MPlayerGameName_52_get_mut())
                         .as_mut_ptr(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
                 )
             });
-            (*MPlayerHouse_59_get_mut()) =
-                (*GPacket_46_get_mut())
+            (*MPlayerHouse_60_get_mut()) =
+                (*GPacket_47_get_mut())
                     .U
                     .PlayerInfo
                     .House;
-            (*MPlayerColorIdx_57_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerColorIdx_58_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .PlayerInfo
                     .Color as i32);
             (*joinstate) = JoinStateType_JOIN_CONFIRMED;
             retcode = JoinEventType_EV_STATE_CHANGE;
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_REJECT_JOIN as i32))
     {
         if (((*joinstate) as i32) != (JoinStateType_JOIN_REJECTED as i32)) {
             {
-                let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+                let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
                     as *mut u8;
                 for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
-                ((&raw mut (*GPacket_46_get_mut())
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
             };
-            (*GPacket_46_get_mut()).Command =
+            (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_SIGN_OFF;
             (unsafe {
                 cnc_strcpy(
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr(),
-                    ((*MPlayerName_50_get_mut()).as_mut_ptr())
+                    ((*MPlayerName_51_get_mut()).as_mut_ptr())
                         .cast_const(),
                 )
             });
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
@@ -9957,151 +9972,151 @@ pub unsafe fn Get_Join_Responses_190(
             });
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
                     std::ptr::null_mut(),
                 )
             });
-            if ((*IsBridge_42_get_mut()) != 0) {
+            if ((*IsBridge_43_get_mut()) != 0) {
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         0,
-                        (&raw mut (*BridgeNet_43_get_mut())
+                        (&raw mut (*BridgeNet_44_get_mut())
                             as *mut IPXAddressClass),
                     )
                 });
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         0,
-                        (&raw mut (*BridgeNet_43_get_mut())
+                        (&raw mut (*BridgeNet_44_get_mut())
                             as *mut IPXAddressClass),
                     )
                 });
             }
             'loop_: while ((unsafe {
                 IPXManagerClass::Global_Num_Send(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                 )
             }) > (0))
                 && ((unsafe {
                     IPXManagerClass::Service(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) != (0))
             {}
-            (*MPlayerGameName_51_get_mut())[(0) as usize] =
+            (*MPlayerGameName_52_get_mut())[(0) as usize] =
                 (0 as c_char);
             (*joinstate) = JoinStateType_JOIN_REJECTED;
             retcode = JoinEventType_EV_STATE_CHANGE;
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_GAME_OPTIONS as i32))
     {
         if (((*joinstate) as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
-            (*MPlayerCredits_61_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerCredits_62_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .Credits as i32);
-            (*MPlayerBases_60_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerBases_61_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .IsBases as i32);
-            (*MPlayerTiberium_62_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerTiberium_63_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .IsTiberium as i32);
-            (*MPlayerGoodies_63_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerGoodies_64_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .IsGoodies as i32);
-            (*MPlayerGhosts_64_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerGhosts_65_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .IsGhosties as i32);
-            (*BuildLevel_74_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*BuildLevel_75_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .BuildLevel as u32);
-            (*MPlayerUnitCount_66_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerUnitCount_67_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .UnitCount as i32);
-            (*Seed_75_get_mut()) =
-                (*GPacket_46_get_mut())
+            (*Seed_76_get_mut()) =
+                (*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .Seed;
-            (*Special_35_get_mut()) =
-                (*GPacket_46_get_mut())
+            (*Special_36_get_mut()) =
+                (*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .Special;
-            (*Options_32_get_mut()).GameSpeed =
-                (*GPacket_46_get_mut())
+            (*Options_33_get_mut()).GameSpeed =
+                (*GPacket_47_get_mut())
                     .U
                     .ScenarioInfo
                     .GameSpeed;
-            if ((*MPlayerTiberium_62_get_mut()) != 0) {
-                (*Special_35_get_mut()).IsTGrowth = 1_u32;
-                (*Special_35_get_mut()).IsTSpread = 1_u32;
+            if ((*MPlayerTiberium_63_get_mut()) != 0) {
+                (*Special_36_get_mut()).IsTGrowth = 1_u32;
+                (*Special_36_get_mut()).IsTSpread = 1_u32;
             } else {
-                (*Special_35_get_mut()).IsTGrowth = 0_u32;
-                (*Special_35_get_mut()).IsTSpread = 0_u32;
+                (*Special_36_get_mut()).IsTGrowth = 0_u32;
+                (*Special_36_get_mut()).IsTSpread = 0_u32;
             }
             if ((unsafe {
                 TcpipManagerClass::Get_Connected(
-                    &raw mut (*Winsock_29_get_mut()),
+                    &raw mut (*Winsock_30_get_mut()),
                 )
             }) != 0)
             {
-                (*ScenarioIdx_38_get_mut()) =
-                    ((*GPacket_46_get_mut())
+                (*ScenarioIdx_39_get_mut()) =
+                    ((*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .Scenario as i32);
             } else {
-                (*ScenarioIdx_38_get_mut()) = -1_i32;
+                (*ScenarioIdx_39_get_mut()) = -1_i32;
                 i = 0;
                 'loop_: while ((i)
                     < (unsafe {
                         DynamicVectorClass_int_::Count(
-                            &raw const (*MPlayerFilenum_82_get_mut()),
+                            &raw const (*MPlayerFilenum_83_get_mut()),
                         )
                     }))
                 {
                     'for_body: {
-                        if (((*GPacket_46_get_mut())
+                        if (((*GPacket_47_get_mut())
                             .U
                             .ScenarioInfo
                             .Scenario as i32)
                             == (*(unsafe {
                                 DynamicVectorClass_int_::operator_index_3(
-                                    &raw mut (*MPlayerFilenum_82_get_mut()),
+                                    &raw mut (*MPlayerFilenum_83_get_mut()),
                                     i,
                                 )
                             })))
                         {
-                            (*ScenarioIdx_38_get_mut()) = i;
+                            (*ScenarioIdx_39_get_mut()) = i;
                         }
                     }
                     i.postfix_inc();
@@ -10109,14 +10124,14 @@ pub unsafe fn Get_Join_Responses_190(
             }
             retcode = JoinEventType_EV_GAME_OPTIONS;
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_SIGN_OFF as i32))
     {
         i = 0;
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Games_79_get_mut()),
+                    &raw const (*Games_80_get_mut()),
                 )
             }))
         {
@@ -10124,14 +10139,14 @@ pub unsafe fn Get_Join_Responses_190(
                 if (!(cnc_strcmp(
                     ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Games_79_get_mut()),
+                            &raw mut (*Games_80_get_mut()),
                             i,
                         )
                     })))
                     .Name
                     .as_mut_ptr())
                     .cast_const(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
@@ -10140,17 +10155,17 @@ pub unsafe fn Get_Join_Responses_190(
                         IPXAddressClass::operator_eq(
                             &raw const (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Games_79_get_mut()),
+                                    &raw mut (*Games_80_get_mut()),
                                     i,
                                 )
                             })))
                             .Address,
-                            &(*GAddress_48_get_mut()),
+                            &(*GAddress_49_get_mut()),
                         )
                     }) != 0)
                 {
                     if ((i) == (unsafe { ListClass::Current_Index(&raw mut (*gamelist)) })) {
-                        (unsafe { Clear_Player_List_188(playerlist as *mut ListClass) });
+                        (unsafe { Clear_Player_List_189(playerlist as *mut ListClass) });
                     }
                     if (((*joinstate) as i32) > (JoinStateType_JOIN_NOTHING as i32))
                         && ((i) == (join_index))
@@ -10168,12 +10183,12 @@ pub unsafe fn Get_Join_Responses_190(
                     (unsafe {
                         let _item: *mut NodeNameType = (*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         }));
                         DynamicVectorClass_NodeNameType_ptr_::Delete_7(
-                            &raw mut (*Games_79_get_mut()),
+                            &raw mut (*Games_80_get_mut()),
                             _item,
                         )
                     });
@@ -10200,7 +10215,7 @@ pub unsafe fn Get_Join_Responses_190(
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
@@ -10209,12 +10224,12 @@ pub unsafe fn Get_Join_Responses_190(
                     IPXAddressClass::operator_eq(
                         &raw const (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         })))
                         .Address,
-                        &(*GAddress_48_get_mut()),
+                        &(*GAddress_49_get_mut()),
                     )
                 }) != 0)
                 {
@@ -10236,12 +10251,12 @@ pub unsafe fn Get_Join_Responses_190(
                     (unsafe {
                         let _item: *mut NodeNameType = (*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         }));
                         DynamicVectorClass_NodeNameType_ptr_::Delete_7(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             _item,
                         )
                     });
@@ -10253,42 +10268,42 @@ pub unsafe fn Get_Join_Responses_190(
             }
             i.postfix_inc();
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_GO as i32))
     {
         if (((*joinstate) as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
-            (*MPlayerMaxAhead_67_get_mut()) =
-                ((*GPacket_46_get_mut())
+            (*MPlayerMaxAhead_68_get_mut()) =
+                ((*GPacket_47_get_mut())
                     .U
                     .ResponseTime
                     .OneWay as u64);
             (*joinstate) = JoinStateType_JOIN_GAME_START;
             retcode = JoinEventType_EV_STATE_CHANGE;
             (unsafe {
-                CCDebugString_163((c"C&C95 - Received the \'GO\' packet\n".as_ptr()).cast_mut())
+                CCDebugString_164((c"C&C95 - Received the \'GO\' packet\n".as_ptr()).cast_mut())
             });
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_MESSAGE as i32))
     {
         (unsafe {
             cnc_sprintf(
                 txt.as_mut_ptr(),
-                (unsafe { Text_String_15(337) }),
+                (unsafe { Text_String_16(337) }),
                 Box::new([
-                    CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
-                    CrtArg::Str(((*GPacket_46_get_mut()).U.Message.Buf.as_mut_ptr())),
+                    CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
+                    CrtArg::Str(((*GPacket_47_get_mut()).U.Message.Buf.as_mut_ptr())),
                 ]),
             )
         });
-        magic_number = (*(((*GPacket_46_get_mut())
+        magic_number = (*(((*GPacket_47_get_mut())
             .U
             .Message
             .Buf
             .as_mut_ptr()
             .offset((28) as isize)
             .offset(-((4) as isize))) as *mut u16));
-        crc = (*(((*GPacket_46_get_mut())
+        crc = (*(((*GPacket_47_get_mut())
             .U
             .Message
             .Buf
@@ -10296,8 +10311,8 @@ pub unsafe fn Get_Join_Responses_190(
             .offset((28) as isize)
             .offset(-((2) as isize))) as *mut u16));
         color = ((unsafe {
-            MPlayerID_To_ColorIndex_22(
-                ((*GPacket_46_get_mut())
+            MPlayerID_To_ColorIndex_23(
+                ((*GPacket_47_get_mut())
                     .U
                     .Message
                     .ID as u16),
@@ -10305,9 +10320,9 @@ pub unsafe fn Get_Join_Responses_190(
         }) as i32);
         (unsafe {
             MessageListClass::Add_Message(
-                &raw mut (*Messages_34_get_mut()),
+                &raw mut (*Messages_35_get_mut()),
                 txt.as_mut_ptr(),
-                (*MPlayerTColors_70_get_mut())
+                (*MPlayerTColors_71_get_mut())
                     [(color) as usize],
                 ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
                     | (anon_2_TPF_FULLSHADOW as i32)) as u16),
@@ -10317,7 +10332,7 @@ pub unsafe fn Get_Join_Responses_190(
             )
         });
         retcode = JoinEventType_EV_MESSAGE;
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_PING as i32))
     {
         retcode = JoinEventType_EV_NONE;
@@ -10326,10 +10341,10 @@ pub unsafe fn Get_Join_Responses_190(
     }
     return (retcode);
 }
-pub unsafe fn Net_New_Dialog_181() -> i32 {
+pub unsafe fn Net_New_Dialog_182() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
-            &raw mut (*SeenBuff_17_get_mut()),
+            &raw mut (*SeenBuff_18_get_mut()),
         )
     }) == (320))
     {
@@ -10432,16 +10447,16 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
     let mut commands: *mut GadgetClass = std::ptr::null_mut();
     let mut up_button: *const c_void = std::ptr::null();
     let mut down_button: *const c_void = std::ptr::null();
-    if (*InMainLoop_26_get_mut()) {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
+    if (*InMainLoop_27_get_mut()) {
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
     } else {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
     }
     let mut playerlist: ColorListClass = std::mem::zeroed();
     ColorListClass::construct_1(&raw mut playerlist, 
-            (anon_194_BUTTON_PLAYERLIST as i32),
+            (anon_195_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -10453,7 +10468,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut scenariolist: ListClass = std::mem::zeroed();
     ListClass::construct_1(&raw mut scenariolist, 
-            (anon_194_BUTTON_SCENARIOLIST as i32),
+            (anon_195_BUTTON_SCENARIOLIST as i32),
             d_scenariolist_x,
             d_scenariolist_y,
             d_scenariolist_w,
@@ -10465,7 +10480,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut credit_edt: EditClass = std::mem::zeroed();
     EditClass::construct_1(&raw mut credit_edt, 
-            (anon_194_BUTTON_CREDITS as i32),
+            (anon_195_BUTTON_CREDITS as i32),
             credbuf.as_mut_ptr(),
             5,
             ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10478,7 +10493,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut rejectbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut rejectbtn, 
-            (anon_194_BUTTON_REJECT as u32),
+            (anon_195_BUTTON_REJECT as u32),
             280,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10491,7 +10506,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut countgauge: GaugeClass = std::mem::zeroed();
     GaugeClass::construct_1(&raw mut countgauge, 
-            (anon_194_BUTTON_COUNT as u32),
+            (anon_195_BUTTON_COUNT as u32),
             d_count_x,
             d_count_y,
             d_count_w,
@@ -10499,7 +10514,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut levelgauge: GaugeClass = std::mem::zeroed();
     GaugeClass::construct_1(&raw mut levelgauge, 
-            (anon_194_BUTTON_LEVEL as u32),
+            (anon_195_BUTTON_LEVEL as u32),
             d_level_x,
             d_level_y,
             d_level_w,
@@ -10507,7 +10522,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut basesbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut basesbtn, 
-            (anon_194_BUTTON_BASES as u32),
+            (anon_195_BUTTON_BASES as u32),
             284,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10520,7 +10535,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut tiberiumbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut tiberiumbtn, 
-            (anon_194_BUTTON_TIBERIUM as u32),
+            (anon_195_BUTTON_TIBERIUM as u32),
             68,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10533,7 +10548,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut goodiesbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut goodiesbtn, 
-            (anon_194_BUTTON_GOODIES as u32),
+            (anon_195_BUTTON_GOODIES as u32),
             286,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10546,7 +10561,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut ghostsbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut ghostsbtn, 
-            (anon_194_BUTTON_GHOSTS as u32),
+            (anon_195_BUTTON_GHOSTS as u32),
             288,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10559,7 +10574,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut okbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut okbtn, 
-            (anon_194_BUTTON_OK as u32),
+            (anon_195_BUTTON_OK as u32),
             37,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10572,7 +10587,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut cancelbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut cancelbtn, 
-            (anon_194_BUTTON_CANCEL as u32),
+            (anon_195_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10585,7 +10600,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         );
     let mut sendbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut sendbtn, 
-            (anon_194_BUTTON_SEND as u32),
+            (anon_195_BUTTON_SEND as u32),
             257,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10610,39 +10625,39 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
     (unsafe { GadgetClass::Add_Tail((&raw mut cancelbtn as *mut GadgetClass), &mut (*commands)) });
     (unsafe { GadgetClass::Add_Tail((&raw mut sendbtn as *mut GadgetClass), &mut (*commands)) });
     (unsafe { ListClass::Set_Tabs((&raw mut playerlist as *mut ListClass), (tabs.as_mut_ptr()).cast_const()) });
-    if ((*first_time_195_get_mut()) != 0) {
-        (*MPlayerCredits_61_get_mut()) = 3000;
-        (*MPlayerBases_60_get_mut()) = 1;
-        (*MPlayerTiberium_62_get_mut()) = 0;
-        (*MPlayerGoodies_63_get_mut()) = 0;
-        (*MPlayerGhosts_64_get_mut()) = 0;
-        (*Special_35_get_mut()).IsCaptureTheFlag = 0_u32;
-        (*MPlayerUnitCount_66_get_mut()) =
-            ((((*MPlayerCountMax_69_get_mut())
-                [(*MPlayerBases_60_get_mut()) as usize])
-                + ((*MPlayerCountMin_68_get_mut())
-                    [(*MPlayerBases_60_get_mut()) as usize]))
+    if ((*first_time_196_get_mut()) != 0) {
+        (*MPlayerCredits_62_get_mut()) = 3000;
+        (*MPlayerBases_61_get_mut()) = 1;
+        (*MPlayerTiberium_63_get_mut()) = 0;
+        (*MPlayerGoodies_64_get_mut()) = 0;
+        (*MPlayerGhosts_65_get_mut()) = 0;
+        (*Special_36_get_mut()).IsCaptureTheFlag = 0_u32;
+        (*MPlayerUnitCount_67_get_mut()) =
+            ((((*MPlayerCountMax_70_get_mut())
+                [(*MPlayerBases_61_get_mut()) as usize])
+                + ((*MPlayerCountMin_69_get_mut())
+                    [(*MPlayerBases_61_get_mut()) as usize]))
                 / (2));
-        (*first_time_195_get_mut()) = 0;
+        (*first_time_196_get_mut()) = 0;
     }
-    if ((*MPlayerBases_60_get_mut()) != 0) {
+    if ((*MPlayerBases_61_get_mut()) != 0) {
         (unsafe { ToggleClass::Turn_On((&raw mut basesbtn as *mut ToggleClass)) });
         (unsafe { TextButtonClass::Set_Text_5(&raw mut basesbtn, 283, false) });
     }
-    if ((*MPlayerTiberium_62_get_mut()) != 0) {
+    if ((*MPlayerTiberium_63_get_mut()) != 0) {
         (unsafe { ToggleClass::Turn_On((&raw mut tiberiumbtn as *mut ToggleClass)) });
         (unsafe { TextButtonClass::Set_Text_5(&raw mut tiberiumbtn, 67, false) });
     }
-    if ((*MPlayerGoodies_63_get_mut()) != 0) {
+    if ((*MPlayerGoodies_64_get_mut()) != 0) {
         (unsafe { ToggleClass::Turn_On((&raw mut goodiesbtn as *mut ToggleClass)) });
         (unsafe { TextButtonClass::Set_Text_5(&raw mut goodiesbtn, 285, false) });
     }
-    if ((*MPlayerGhosts_64_get_mut()) != 0) {
+    if ((*MPlayerGhosts_65_get_mut()) != 0) {
         (unsafe { ToggleClass::Turn_On((&raw mut ghostsbtn as *mut ToggleClass)) });
         (unsafe { TextButtonClass::Set_Text_5(&raw mut ghostsbtn, 287, false) });
     }
-    if ((*Special_35_get_mut()).IsCaptureTheFlag != 0) {
-        (*MPlayerGhosts_64_get_mut()) = 0;
+    if ((*Special_36_get_mut()).IsCaptureTheFlag != 0) {
+        (*MPlayerGhosts_65_get_mut()) = 0;
         (unsafe { ToggleClass::Turn_On((&raw mut ghostsbtn as *mut ToggleClass)) });
         (unsafe { TextButtonClass::Set_Text_5(&raw mut ghostsbtn, 644, false) });
     }
@@ -10650,46 +10665,46 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         cnc_sprintf(
             credbuf.as_mut_ptr(),
             c"%d".as_ptr(),
-            Box::new([(*MPlayerCredits_61_get_mut()).into()]),
+            Box::new([(*MPlayerCredits_62_get_mut()).into()]),
         )
     });
     (unsafe { EditClass::Set_Text(&raw mut credit_edt, credbuf.as_mut_ptr(), 5) });
-    old_cred = (*MPlayerCredits_61_get_mut());
+    old_cred = (*MPlayerCredits_62_get_mut());
     (unsafe { GaugeClass::Set_Maximum(&raw mut levelgauge, ((7) - (1))) });
     (unsafe {
         GaugeClass::Set_Value(
             &raw mut levelgauge,
-            (((*BuildLevel_74_get_mut()).wrapping_sub(1_u32))
+            (((*BuildLevel_75_get_mut()).wrapping_sub(1_u32))
                 as i32),
         )
     });
     (unsafe {
         GaugeClass::Set_Maximum(
             &raw mut countgauge,
-            (((*MPlayerCountMax_69_get_mut())
-                [(*MPlayerBases_60_get_mut()) as usize])
-                - ((*MPlayerCountMin_68_get_mut())
-                    [(*MPlayerBases_60_get_mut()) as usize])),
+            (((*MPlayerCountMax_70_get_mut())
+                [(*MPlayerBases_61_get_mut()) as usize])
+                - ((*MPlayerCountMin_69_get_mut())
+                    [(*MPlayerBases_61_get_mut()) as usize])),
         )
     });
     (unsafe {
         GaugeClass::Set_Value(
             &raw mut countgauge,
-            ((*MPlayerUnitCount_66_get_mut())
-                - ((*MPlayerCountMin_68_get_mut())
-                    [(*MPlayerBases_60_get_mut()) as usize])),
+            ((*MPlayerUnitCount_67_get_mut())
+                - ((*MPlayerCountMin_69_get_mut())
+                    [(*MPlayerBases_61_get_mut()) as usize])),
         )
     });
-    (*Special_35_get_mut()).IsTGrowth =
-        ((*MPlayerTiberium_62_get_mut()) as u32);
-    (*Special_35_get_mut()).IsTSpread =
-        ((*MPlayerTiberium_62_get_mut()) as u32);
+    (*Special_36_get_mut()).IsTGrowth =
+        ((*MPlayerTiberium_63_get_mut()) as u32);
+    (*Special_36_get_mut()).IsTSpread =
+        ((*MPlayerTiberium_63_get_mut()) as u32);
     transmit = 0;
     i = 0;
     'loop_: while ((i)
         < (unsafe {
             DynamicVectorClass_char_ptr_::Count(
-                &raw const (*MPlayerScenarios_81_get_mut()),
+                &raw const (*MPlayerScenarios_82_get_mut()),
             )
         }))
     {
@@ -10698,10 +10713,10 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 ListClass::Add_Item_3(
                     &raw mut scenariolist,
                     (unsafe {
-                        strupr_156(
+                        strupr_157(
                             (*(unsafe {
                                 DynamicVectorClass_char_ptr_::operator_index_3(
-                                    &raw mut (*MPlayerScenarios_81_get_mut()),
+                                    &raw mut (*MPlayerScenarios_82_get_mut()),
                                     i,
                                 )
                             })),
@@ -10713,16 +10728,16 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         }
         i.postfix_inc();
     }
-    (*ScenarioIdx_38_get_mut()) = 0;
+    (*ScenarioIdx_39_get_mut()) = 0;
     i = 0;
     'loop_: while ((i) < (6)) {
         'for_body: {
-            (*ColorUsed_72_get_mut())[(i) as usize] = 0;
+            (*ColorUsed_73_get_mut())[(i) as usize] = 0;
         }
         i.postfix_inc();
     }
-    (*ColorUsed_72_get_mut())
-        [(*MPlayerColorIdx_57_get_mut()) as usize] = 1;
+    (*ColorUsed_73_get_mut())
+        [(*MPlayerColorIdx_58_get_mut()) as usize] = 1;
     (unsafe {
         ColorListClass::Set_Selected_Style(
             &raw mut playerlist,
@@ -10734,7 +10749,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         let _x: i32 = ((d_message_x) + ((2) * (factor)));
         let _y: i32 = ((d_message_y) + ((2) * (factor)));
         MessageListClass::Init(
-            &raw mut (*Messages_34_get_mut()),
+            &raw mut (*Messages_35_get_mut()),
             _x,
             _y,
             4,
@@ -10743,7 +10758,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         )
     });
     item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(((12) + (4)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-    if (((*MPlayerHouse_59_get_mut()) as i32)
+    if (((*MPlayerHouse_60_get_mut()) as i32)
         == (HousesType_HOUSE_GOOD as i32))
     {
         (unsafe {
@@ -10751,8 +10766,8 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
-                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                    CrtArg::Str((unsafe { Text_String_15(241) })),
+                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                    CrtArg::Str((unsafe { Text_String_16(241) })),
                 ]),
             )
         });
@@ -10762,8 +10777,8 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
-                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                    CrtArg::Str((unsafe { Text_String_15(242) })),
+                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                    CrtArg::Str((unsafe { Text_String_16(242) })),
                 ]),
             )
         });
@@ -10772,28 +10787,28 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         ColorListClass::Add_Item_3(
             &raw mut playerlist,
             (item).cast_const(),
-            ((*MPlayerTColors_70_get_mut())
-                [(*MPlayerColorIdx_57_get_mut()) as usize]
+            ((*MPlayerTColors_71_get_mut())
+                [(*MPlayerColorIdx_58_get_mut()) as usize]
                 as c_char),
         )
     });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { Set_Palette_147((*Palette_21_get_mut())) });
-    'loop_: while ((unsafe { Get_Mouse_State_155() }) > (0)) {
-        (unsafe { Show_Mouse_153() });
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { Set_Palette_148((*Palette_22_get_mut())) });
+    'loop_: while ((unsafe { Get_Mouse_State_156() }) > (0)) {
+        (unsafe { Show_Mouse_154() });
     }
     'loop_: while process {
-        if ((*AllSurfaces_20_get_mut()).SurfacesRestored != 0)
+        if ((*AllSurfaces_21_get_mut()).SurfacesRestored != 0)
         {
-            (*AllSurfaces_20_get_mut()).SurfacesRestored = 0;
+            (*AllSurfaces_21_get_mut()).SurfacesRestored = 0;
             display = RedrawType_2_REDRAW_ALL;
         }
         if ((display as i32) == (RedrawType_2_REDRAW_UNIT_COUNT as i32)) {
@@ -10803,7 +10818,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 let _dx: i32 = ((((d_count_x) + (d_count_w)) + ((2) * (factor))) + (20));
                 let _dy: i32 = ((d_count_y) + (12));
                 GraphicViewPortClass::Fill_Rect(
-                    &raw mut (*(*LogicPage_19_get_mut())),
+                    &raw mut (*(*LogicPage_20_get_mut())),
                     _sx,
                     _sy,
                     _dx,
@@ -10815,12 +10830,12 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 cnc_sprintf(
                     txt.as_mut_ptr(),
                     c"%d".as_ptr(),
-                    Box::new([(*MPlayerUnitCount_66_get_mut())
+                    Box::new([(*MPlayerUnitCount_67_get_mut())
                     .into()]),
                 )
             });
             (unsafe {
-                Fancy_Text_Print_138(
+                Fancy_Text_Print_139(
                     (txt.as_mut_ptr()).cast_const(),
                     ((((d_count_x) + (d_count_w)) + ((2) * (factor))) as u32),
                     (d_count_y as u32),
@@ -10833,24 +10848,24 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             display = RedrawType_2_REDRAW_NONE;
         }
         if (display != 0) {
-            (unsafe { Hide_Mouse_154() });
+            (unsafe { Hide_Mouse_155() });
             if ((display as i32) >= (RedrawType_2_REDRAW_BACKGROUND as i32)) {
                 (unsafe {
-                    Load_Title_Screen_145(
+                    Load_Title_Screen_146(
                         (c"HTITLE.PCX".as_ptr()).cast_mut(),
-                        (&raw mut (*HidPage_18_get_mut())
+                        (&raw mut (*HidPage_19_get_mut())
                             as *mut GraphicViewPortClass),
-                        (*Palette_21_get_mut()),
+                        (*Palette_22_get_mut()),
                     )
                 });
-                (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
+                (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
                 (unsafe {
-                    Set_Palette_147((*Palette_21_get_mut()))
+                    Set_Palette_148((*Palette_22_get_mut()))
                 });
-                (unsafe { Dialog_Box_140(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
-                (unsafe { Draw_Caption_141(279, d_dialog_x, d_dialog_y, d_dialog_w) });
+                (unsafe { Dialog_Box_141(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
+                (unsafe { Draw_Caption_142(279, d_dialog_x, d_dialog_y, d_dialog_w) });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         262,
                         (((d_playerlist_x) + ((d_playerlist_w) / (2))) as u32),
                         (((d_playerlist_y) - (d_txt6_h)) as u32),
@@ -10862,7 +10877,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         289,
                         (((d_scenariolist_x) + ((d_scenariolist_w) / (2))) as u32),
                         (((d_scenariolist_y) - (d_txt6_h)) as u32),
@@ -10874,7 +10889,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         638,
                         (((d_count_x) - ((2) * (factor))) as u32),
                         (d_count_y as u32),
@@ -10889,12 +10904,12 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     cnc_sprintf(
                         txt.as_mut_ptr(),
                         c"%d".as_ptr(),
-                        Box::new([(*MPlayerUnitCount_66_get_mut())
+                        Box::new([(*MPlayerUnitCount_67_get_mut())
                         .into()]),
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_138(
+                    Fancy_Text_Print_139(
                         (txt.as_mut_ptr()).cast_const(),
                         ((((d_count_x) + (d_count_w)) + ((2) * (factor))) as u32),
                         (d_count_y as u32),
@@ -10905,7 +10920,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         639,
                         (((d_level_x) - ((2) * (factor))) as u32),
                         (d_level_y as u32),
@@ -10916,12 +10931,12 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                             | (anon_2_TPF_RIGHT as i32)) as u16),
                     )
                 });
-                if ((*BuildLevel_74_get_mut()) <= (7_u32)) {
+                if ((*BuildLevel_75_get_mut()) <= (7_u32)) {
                     (unsafe {
                         cnc_sprintf(
                             txt.as_mut_ptr(),
                             c"%d".as_ptr(),
-                            Box::new([(*BuildLevel_74_get_mut())
+                            Box::new([(*BuildLevel_75_get_mut())
                             .into()]),
                         )
                     });
@@ -10929,7 +10944,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     (unsafe { cnc_sprintf(txt.as_mut_ptr(), c"**".as_ptr(), Box::new([])) });
                 }
                 (unsafe {
-                    Fancy_Text_Print_138(
+                    Fancy_Text_Print_139(
                         (txt.as_mut_ptr()).cast_const(),
                         ((((d_level_x) + (d_level_w)) + ((2) * (factor))) as u32),
                         (d_level_y as u32),
@@ -10942,7 +10957,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 (unsafe {
                     let _x: u32 = (((d_credits_x) - ((5) * (factor))) as u32);
                     let _y: u32 = (((d_credits_y) + ((1) * (factor))) as u32);
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         265,
                         _x,
                         _y,
@@ -10959,7 +10974,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             }
             if ((display as i32) >= (RedrawType_2_REDRAW_MESSAGE as i32)) {
                 (unsafe {
-                    Draw_Box_142(
+                    Draw_Box_143(
                         d_message_x,
                         d_message_y,
                         d_message_w,
@@ -10970,28 +10985,28 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 });
                 (unsafe {
                     MessageListClass::Draw(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 });
             }
-            (unsafe { Show_Mouse_153() });
+            (unsafe { Show_Mouse_154() });
             display = RedrawType_2_REDRAW_NONE;
         }
         input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
         switch!(match input {
-            __v if __v == ((anon_194_BUTTON_SCENARIOLIST as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_195_BUTTON_SCENARIOLIST as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((unsafe { ListClass::Current_Index(&raw mut scenariolist) })
-                    != (*ScenarioIdx_38_get_mut()))
+                    != (*ScenarioIdx_39_get_mut()))
                 {
-                    (*ScenarioIdx_38_get_mut()) =
+                    (*ScenarioIdx_39_get_mut()) =
                         (unsafe { ListClass::Current_Index(&raw mut scenariolist) });
-                    (*MPlayerCredits_61_get_mut()) =
+                    (*MPlayerCredits_62_get_mut()) =
                         (unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) });
                     transmit = 1;
                 }
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_REJECT as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_195_BUTTON_REJECT as i32) | (anon_3_KN_BUTTON as i32)) => {
                 index = (unsafe { ListClass::Current_Index((&raw mut playerlist as *mut ListClass)) });
                 if ((index) == (0)) {
                     {
@@ -11032,28 +11047,28 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 }
                 {
                     let mut byte_0 =
-                        ((&raw mut (*GPacket_46_get_mut())
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void) as *mut u8;
                     for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                         *byte_0.offset(offset as isize) = 0 as u8;
                     }
-                    ((&raw mut (*GPacket_46_get_mut())
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void)
                 };
-                (*GPacket_46_get_mut()).Command =
+                (*GPacket_47_get_mut()).Command =
                     NetCommandType_NET_REJECT_JOIN;
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         1,
                         (&mut ((*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 ((index) - (1)),
                             )
                         })))
@@ -11062,20 +11077,20 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 });
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_COUNT as i32) | (anon_3_KN_BUTTON as i32)) => {
-                (*MPlayerUnitCount_66_get_mut()) =
+            __v if __v == ((anon_195_BUTTON_COUNT as i32) | (anon_3_KN_BUTTON as i32)) => {
+                (*MPlayerUnitCount_67_get_mut()) =
                     ((unsafe { GaugeClass::Get_Value(&raw const countgauge) })
-                        + ((*MPlayerCountMin_68_get_mut())
-                            [(*MPlayerBases_60_get_mut())
+                        + ((*MPlayerCountMin_69_get_mut())
+                            [(*MPlayerBases_61_get_mut())
                                 as usize]));
-                (unsafe { Hide_Mouse_154() });
+                (unsafe { Hide_Mouse_155() });
                 (unsafe {
                     let _sx: i32 = (((d_count_x) + (d_count_w)) + ((2) * (factor)));
                     let _sy: i32 = d_count_y;
                     let _dx: i32 = (((d_count_x) + (d_count_w)) + ((14) * (factor)));
                     let _dy: i32 = ((d_count_y) + ((6) * (factor)));
                     GraphicViewPortClass::Fill_Rect(
-                        &raw mut (*(*LogicPage_19_get_mut())),
+                        &raw mut (*(*LogicPage_20_get_mut())),
                         _sx,
                         _sy,
                         _dx,
@@ -11087,12 +11102,12 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     cnc_sprintf(
                         txt.as_mut_ptr(),
                         c"%d".as_ptr(),
-                        Box::new([(*MPlayerUnitCount_66_get_mut())
+                        Box::new([(*MPlayerUnitCount_67_get_mut())
                         .into()]),
                     )
                 });
                 (unsafe {
-                    Fancy_Text_Print_138(
+                    Fancy_Text_Print_139(
                         (txt.as_mut_ptr()).cast_const(),
                         ((((d_count_x) + (d_count_w)) + ((2) * (factor))) as u32),
                         (d_count_y as u32),
@@ -11102,24 +11117,24 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                             | (anon_2_TPF_USE_GRAD_PAL as i32)) as u16),
                     )
                 });
-                (unsafe { Show_Mouse_153() });
+                (unsafe { Show_Mouse_154() });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_LEVEL as i32) | (anon_3_KN_BUTTON as i32)) => {
-                (*BuildLevel_74_get_mut()) =
+            __v if __v == ((anon_195_BUTTON_LEVEL as i32) | (anon_3_KN_BUTTON as i32)) => {
+                (*BuildLevel_75_get_mut()) =
                     (((unsafe { GaugeClass::Get_Value(&raw const levelgauge) }) + (1)) as u32);
-                if ((*BuildLevel_74_get_mut()) > (7_u32)) {
-                    (*BuildLevel_74_get_mut()) = 7_u32;
+                if ((*BuildLevel_75_get_mut()) > (7_u32)) {
+                    (*BuildLevel_75_get_mut()) = 7_u32;
                 }
-                (unsafe { Hide_Mouse_154() });
+                (unsafe { Hide_Mouse_155() });
                 (unsafe {
                     let _sx: i32 = (((d_level_x) + (d_level_w)) + ((2) * (factor)));
                     let _sy: i32 = d_level_y;
                     let _dx: i32 = (((d_level_x) + (d_level_w)) + ((14) * (factor)));
                     let _dy: i32 = ((d_level_y) + ((6) * (factor)));
                     GraphicViewPortClass::Fill_Rect(
-                        &raw mut (*(*LogicPage_19_get_mut())),
+                        &raw mut (*(*LogicPage_20_get_mut())),
                         _sx,
                         _sy,
                         _dx,
@@ -11127,12 +11142,12 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                         (anon_0_BLACK as u8),
                     )
                 });
-                if ((*BuildLevel_74_get_mut()) <= (7_u32)) {
+                if ((*BuildLevel_75_get_mut()) <= (7_u32)) {
                     (unsafe {
                         cnc_sprintf(
                             txt.as_mut_ptr(),
                             c"%d".as_ptr(),
-                            Box::new([(*BuildLevel_74_get_mut())
+                            Box::new([(*BuildLevel_75_get_mut())
                             .into()]),
                         )
                     });
@@ -11140,7 +11155,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     (unsafe { cnc_sprintf(txt.as_mut_ptr(), c"**".as_ptr(), Box::new([])) });
                 }
                 (unsafe {
-                    Fancy_Text_Print_138(
+                    Fancy_Text_Print_139(
                         (txt.as_mut_ptr()).cast_const(),
                         ((((d_level_x) + (d_level_w)) + ((2) * (factor))) as u32),
                         (d_level_y as u32),
@@ -11150,80 +11165,80 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                             | (anon_2_TPF_USE_GRAD_PAL as i32)) as u16),
                     )
                 });
-                (unsafe { Show_Mouse_153() });
+                (unsafe { Show_Mouse_154() });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_CREDITS as i32) | (anon_3_KN_BUTTON as i32)) => {
-                (*MPlayerCredits_61_get_mut()) =
+            __v if __v == ((anon_195_BUTTON_CREDITS as i32) | (anon_3_KN_BUTTON as i32)) => {
+                (*MPlayerCredits_62_get_mut()) =
                     (unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_BASES as i32) | (anon_3_KN_BUTTON as i32)) => {
-                if ((*MPlayerBases_60_get_mut()) != 0) {
-                    (*MPlayerBases_60_get_mut()) = 0;
+            __v if __v == ((anon_195_BUTTON_BASES as i32) | (anon_3_KN_BUTTON as i32)) => {
+                if ((*MPlayerBases_61_get_mut()) != 0) {
+                    (*MPlayerBases_61_get_mut()) = 0;
                     (unsafe { ToggleClass::Turn_Off((&raw mut basesbtn as *mut ToggleClass)) });
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut basesbtn, 284, false) });
-                    (*MPlayerUnitCount_66_get_mut()) =
+                    (*MPlayerUnitCount_67_get_mut()) =
                         (((unsafe {
-                            let _base: u32 = ((((*MPlayerCountMax_69_get_mut())[(0) as usize])
-                                - ((*MPlayerCountMin_68_get_mut())[(0) as usize]))
+                            let _base: u32 = ((((*MPlayerCountMax_70_get_mut())[(0) as usize])
+                                - ((*MPlayerCountMin_69_get_mut())[(0) as usize]))
                                 as u32);
                             let _fixed: u32 = (unsafe {
-                                let _base: u32 = ((((*MPlayerCountMax_69_get_mut())[(1) as usize])
-                                    - ((*MPlayerCountMin_68_get_mut())[(1) as usize]))
+                                let _base: u32 = ((((*MPlayerCountMax_70_get_mut())[(1) as usize])
+                                    - ((*MPlayerCountMin_69_get_mut())[(1) as usize]))
                                     as u32);
-                                let _cardinal: u32 = (((*MPlayerUnitCount_66_get_mut()) - ((*MPlayerCountMin_68_get_mut())[(1) as usize]))
+                                let _cardinal: u32 = (((*MPlayerUnitCount_67_get_mut()) - ((*MPlayerCountMin_69_get_mut())[(1) as usize]))
                                     as u32);
-                                Cardinal_To_Fixed_160(_base, _cardinal)
+                                Cardinal_To_Fixed_161(_base, _cardinal)
                             });
-                            Fixed_To_Cardinal_161(_base, _fixed)
+                            Fixed_To_Cardinal_162(_base, _fixed)
                         })
                         .wrapping_add(
-                            ((*MPlayerCountMin_68_get_mut())
+                            ((*MPlayerCountMin_69_get_mut())
                                 [(0) as usize] as u32),
                         )) as i32);
                 } else {
-                    (*MPlayerBases_60_get_mut()) = 1;
+                    (*MPlayerBases_61_get_mut()) = 1;
                     (unsafe { ToggleClass::Turn_On((&raw mut basesbtn as *mut ToggleClass)) });
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut basesbtn, 283, false) });
-                    (*MPlayerUnitCount_66_get_mut()) =
+                    (*MPlayerUnitCount_67_get_mut()) =
                         (((unsafe {
-                            let _base: u32 = ((((*MPlayerCountMax_69_get_mut())[(1) as usize])
-                                - ((*MPlayerCountMin_68_get_mut())[(1) as usize]))
+                            let _base: u32 = ((((*MPlayerCountMax_70_get_mut())[(1) as usize])
+                                - ((*MPlayerCountMin_69_get_mut())[(1) as usize]))
                                 as u32);
                             let _fixed: u32 = (unsafe {
-                                let _base: u32 = ((((*MPlayerCountMax_69_get_mut())[(0) as usize])
-                                    - ((*MPlayerCountMin_68_get_mut())[(0) as usize]))
+                                let _base: u32 = ((((*MPlayerCountMax_70_get_mut())[(0) as usize])
+                                    - ((*MPlayerCountMin_69_get_mut())[(0) as usize]))
                                     as u32);
-                                let _cardinal: u32 = (((*MPlayerUnitCount_66_get_mut()) - ((*MPlayerCountMin_68_get_mut())[(0) as usize]))
+                                let _cardinal: u32 = (((*MPlayerUnitCount_67_get_mut()) - ((*MPlayerCountMin_69_get_mut())[(0) as usize]))
                                     as u32);
-                                Cardinal_To_Fixed_160(_base, _cardinal)
+                                Cardinal_To_Fixed_161(_base, _cardinal)
                             });
-                            Fixed_To_Cardinal_161(_base, _fixed)
+                            Fixed_To_Cardinal_162(_base, _fixed)
                         })
                         .wrapping_add(
-                            ((*MPlayerCountMin_68_get_mut())
+                            ((*MPlayerCountMin_69_get_mut())
                                 [(1) as usize] as u32),
                         )) as i32);
                 }
-                (*MPlayerCredits_61_get_mut()) =
+                (*MPlayerCredits_62_get_mut()) =
                     (unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) });
                 (unsafe {
                     GaugeClass::Set_Maximum(
                         &raw mut countgauge,
-                        (((*MPlayerCountMax_69_get_mut())
-                            [(*MPlayerBases_60_get_mut())
+                        (((*MPlayerCountMax_70_get_mut())
+                            [(*MPlayerBases_61_get_mut())
                                 as usize])
-                            - ((*MPlayerCountMin_68_get_mut())[(*MPlayerBases_60_get_mut()) as usize])),
+                            - ((*MPlayerCountMin_69_get_mut())[(*MPlayerBases_61_get_mut()) as usize])),
                     )
                 });
                 (unsafe {
                     GaugeClass::Set_Value(
                         &raw mut countgauge,
-                        ((*MPlayerUnitCount_66_get_mut())
-                            - ((*MPlayerCountMin_68_get_mut())[(*MPlayerBases_60_get_mut()) as usize])),
+                        ((*MPlayerUnitCount_67_get_mut())
+                            - ((*MPlayerCountMin_69_get_mut())[(*MPlayerBases_61_get_mut()) as usize])),
                     )
                 });
                 transmit = 1;
@@ -11231,65 +11246,65 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 display = RedrawType_2_REDRAW_UNIT_COUNT;
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_TIBERIUM as i32) | (anon_3_KN_BUTTON as i32)) => {
-                if ((*MPlayerTiberium_62_get_mut()) != 0) {
-                    (*MPlayerTiberium_62_get_mut()) = 0;
-                    (*Special_35_get_mut()).IsTGrowth = 0_u32;
-                    (*Special_35_get_mut()).IsTSpread = 0_u32;
+            __v if __v == ((anon_195_BUTTON_TIBERIUM as i32) | (anon_3_KN_BUTTON as i32)) => {
+                if ((*MPlayerTiberium_63_get_mut()) != 0) {
+                    (*MPlayerTiberium_63_get_mut()) = 0;
+                    (*Special_36_get_mut()).IsTGrowth = 0_u32;
+                    (*Special_36_get_mut()).IsTSpread = 0_u32;
                     (unsafe { ToggleClass::Turn_Off((&raw mut tiberiumbtn as *mut ToggleClass)) });
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut tiberiumbtn, 68, false) });
                 } else {
-                    (*MPlayerTiberium_62_get_mut()) = 1;
-                    (*Special_35_get_mut()).IsTGrowth = 1_u32;
-                    (*Special_35_get_mut()).IsTSpread = 1_u32;
+                    (*MPlayerTiberium_63_get_mut()) = 1;
+                    (*Special_36_get_mut()).IsTGrowth = 1_u32;
+                    (*Special_36_get_mut()).IsTSpread = 1_u32;
                     (unsafe { ToggleClass::Turn_On((&raw mut tiberiumbtn as *mut ToggleClass)) });
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut tiberiumbtn, 67, false) });
                 }
-                (*MPlayerCredits_61_get_mut()) =
+                (*MPlayerCredits_62_get_mut()) =
                     (unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_GOODIES as i32) | (anon_3_KN_BUTTON as i32)) => {
-                if ((*MPlayerGoodies_63_get_mut()) != 0) {
-                    (*MPlayerGoodies_63_get_mut()) = 0;
+            __v if __v == ((anon_195_BUTTON_GOODIES as i32) | (anon_3_KN_BUTTON as i32)) => {
+                if ((*MPlayerGoodies_64_get_mut()) != 0) {
+                    (*MPlayerGoodies_64_get_mut()) = 0;
                     (unsafe { ToggleClass::Turn_Off((&raw mut goodiesbtn as *mut ToggleClass)) });
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut goodiesbtn, 286, false) });
                 } else {
-                    (*MPlayerGoodies_63_get_mut()) = 1;
+                    (*MPlayerGoodies_64_get_mut()) = 1;
                     (unsafe { ToggleClass::Turn_On((&raw mut goodiesbtn as *mut ToggleClass)) });
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut goodiesbtn, 285, false) });
                 }
-                (*MPlayerCredits_61_get_mut()) =
+                (*MPlayerCredits_62_get_mut()) =
                     (unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_GHOSTS as i32) | (anon_3_KN_BUTTON as i32)) => {
-                if (!((*MPlayerGhosts_64_get_mut()) != 0))
-                    && (!((*Special_35_get_mut())
+            __v if __v == ((anon_195_BUTTON_GHOSTS as i32) | (anon_3_KN_BUTTON as i32)) => {
+                if (!((*MPlayerGhosts_65_get_mut()) != 0))
+                    && (!((*Special_36_get_mut())
                         .IsCaptureTheFlag
                         != 0))
                 {
-                    (*MPlayerGhosts_64_get_mut()) = 1;
-                    (*Special_35_get_mut()).IsCaptureTheFlag =
+                    (*MPlayerGhosts_65_get_mut()) = 1;
+                    (*Special_36_get_mut()).IsCaptureTheFlag =
                         0_u32;
                     (unsafe { ToggleClass::Turn_On((&raw mut ghostsbtn as *mut ToggleClass)) });
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut ghostsbtn, 287, false) });
                 } else {
-                    if ((*MPlayerGhosts_64_get_mut()) != 0) {
-                        (*MPlayerGhosts_64_get_mut()) = 0;
-                        (*Special_35_get_mut())
+                    if ((*MPlayerGhosts_65_get_mut()) != 0) {
+                        (*MPlayerGhosts_65_get_mut()) = 0;
+                        (*Special_36_get_mut())
                             .IsCaptureTheFlag = 1_u32;
                         (unsafe { ToggleClass::Turn_On((&raw mut ghostsbtn as *mut ToggleClass)) });
                         (unsafe { TextButtonClass::Set_Text_5(&raw mut ghostsbtn, 644, false) });
                     } else {
-                        if ((*Special_35_get_mut())
+                        if ((*Special_36_get_mut())
                             .IsCaptureTheFlag
                             != 0)
                         {
-                            (*MPlayerGhosts_64_get_mut()) = 0;
-                            (*Special_35_get_mut())
+                            (*MPlayerGhosts_65_get_mut()) = 0;
+                            (*Special_36_get_mut())
                                 .IsCaptureTheFlag = 0_u32;
                             (unsafe { ToggleClass::Turn_Off((&raw mut ghostsbtn as *mut ToggleClass)) });
                             (unsafe {
@@ -11298,17 +11313,17 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                         }
                     }
                 }
-                (*MPlayerCredits_61_get_mut()) =
+                (*MPlayerCredits_62_get_mut()) =
                     (unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_194_BUTTON_OK as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_195_BUTTON_OK as i32) | (anon_3_KN_BUTTON as i32)) => {
                 i = ((unsafe {
-                    MAX_170(
+                    MAX_171(
                         (unsafe {
                             IPXManagerClass::Global_Response_Time(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                             )
                         })
                         .wrapping_mul(2_u64),
@@ -11317,21 +11332,21 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 }) as i32);
                 'loop_: while (((unsafe {
                     TimerClass::Time(
-                        &raw mut (*TickCount_16_get_mut()),
+                        &raw mut (*TickCount_17_get_mut()),
                     )
                 }) - (ok_timer))
                     < (i as i64))
                 {
                     (unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     });
                 }
-                if ((*MPlayerSolo_65_get_mut()) != 0)
+                if ((*MPlayerSolo_66_get_mut()) != 0)
                     || ((unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Count(
-                            &raw const (*Players_80_get_mut()),
+                            &raw const (*Players_81_get_mut()),
                         )
                     }) > (0))
                 {
@@ -11359,14 +11374,14 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             __v if __v == ((anon_3_KN_ESC) as i32) => {
                 if !((unsafe {
                     MessageListClass::Get_Edit_Buf(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 })
                 .is_null())
                 {
                     (unsafe {
                         MessageListClass::Input(
-                            &raw mut (*Messages_34_get_mut()),
+                            &raw mut (*Messages_35_get_mut()),
                             &mut input,
                         )
                     });
@@ -11376,34 +11391,34 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     break;
                 }
             }
-            __v if __v == ((anon_194_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_195_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
                 {
                     let mut byte_0 =
-                        ((&raw mut (*GPacket_46_get_mut())
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void) as *mut u8;
                     for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                         *byte_0.offset(offset as isize) = 0 as u8;
                     }
-                    ((&raw mut (*GPacket_46_get_mut())
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void)
                 };
-                (*GPacket_46_get_mut()).Command =
+                (*GPacket_47_get_mut()).Command =
                     NetCommandType_NET_SIGN_OFF;
                 (unsafe {
                     cnc_strcpy(
-                        (*GPacket_46_get_mut())
+                        (*GPacket_47_get_mut())
                             .Name
                             .as_mut_ptr(),
-                        ((*MPlayerName_50_get_mut())
+                        ((*MPlayerName_51_get_mut())
                             .as_mut_ptr())
                         .cast_const(),
                     )
                 });
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -11413,8 +11428,8 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 });
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -11424,49 +11439,49 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 });
                 'loop_: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) > (0))
                     && ((unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) != (0))
                 {}
-                if ((*IsBridge_42_get_mut()) != 0) {
+                if ((*IsBridge_43_get_mut()) != 0) {
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             0,
-                            (&raw mut (*BridgeNet_43_get_mut())
+                            (&raw mut (*BridgeNet_44_get_mut())
                                 as *mut IPXAddressClass),
                         )
                     });
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             0,
-                            (&raw mut (*BridgeNet_43_get_mut())
+                            (&raw mut (*BridgeNet_44_get_mut())
                                 as *mut IPXAddressClass),
                         )
                     });
                 }
                 'loop_: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) > (0))
                     && ((unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) != (0))
                 {}
@@ -11474,21 +11489,21 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 'loop_: while ((i)
                     < (unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Count(
-                            &raw const (*Players_80_get_mut()),
+                            &raw const (*Players_81_get_mut()),
                         )
                     }))
                 {
                     'for_body: {
                         (unsafe {
                             IPXManagerClass::Send_Global_Message(
-                                &raw mut (*Ipx_28_get_mut()),
-                                ((&raw mut (*GPacket_46_get_mut()) as *mut GlobalPacketType)
+                                &raw mut (*Ipx_29_get_mut()),
+                                ((&raw mut (*GPacket_47_get_mut()) as *mut GlobalPacketType)
                                     as *mut c_void),
                                 (::std::mem::size_of::<GlobalPacketType>() as i32),
                                 1,
                                 (&mut ((*(*(unsafe {
                                     DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                        &raw mut (*Players_80_get_mut()),
+                                        &raw mut (*Players_81_get_mut()),
                                         i,
                                     )
                                 })))
@@ -11497,7 +11512,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                         });
                         (unsafe {
                             IPXManagerClass::Service(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                             )
                         });
                     }
@@ -11505,16 +11520,16 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 }
                 'loop_: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) > (0))
                     && ((unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) != (0))
                 {}
-                (*MPlayerGameName_51_get_mut())
+                (*MPlayerGameName_52_get_mut())
                     [(0) as usize] = (0 as c_char);
                 process = false;
                 rc = (false as i32);
@@ -11523,13 +11538,13 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             _ => {
                 if (unsafe {
                     MessageListClass::Get_Edit_Buf(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 })
                 .is_null()
                 {
                     if (((input) == (anon_3_KN_M as i32))
-                        || ((input) == ((anon_194_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
+                        || ((input) == ((anon_195_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
                         || ((input) == (anon_3_KN_F4 as i32))
                     {
                         {
@@ -11540,12 +11555,12 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                             }
                             __tmp_16
                         };
-                        (unsafe { cnc_strcpy(txt.as_mut_ptr(), (unsafe { Text_String_15(294) })) });
+                        (unsafe { cnc_strcpy(txt.as_mut_ptr(), (unsafe { Text_String_16(294) })) });
                         (unsafe {
                             MessageListClass::Add_Edit(
-                                &raw mut (*Messages_34_get_mut()),
-                                (*MPlayerTColors_70_get_mut())
-                                    [(*MPlayerColorIdx_57_get_mut()) as usize],
+                                &raw mut (*Messages_35_get_mut()),
+                                (*MPlayerTColors_71_get_mut())
+                                    [(*MPlayerColorIdx_58_get_mut()) as usize],
                                 ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
                                     | (anon_2_TPF_FULLSHADOW as i32))
                                     as u16),
@@ -11561,13 +11576,13 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                         break;
                     }
                 } else {
-                    if ((input) == ((anon_194_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
+                    if ((input) == ((anon_195_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
                         input = (anon_3_KN_RETURN as i32);
                     }
                 }
                 if ((unsafe {
                     MessageListClass::Manage(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                     )
                 }) != 0)
                 {
@@ -11577,14 +11592,14 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 }
                 i = (unsafe {
                     MessageListClass::Input(
-                        &raw mut (*Messages_34_get_mut()),
+                        &raw mut (*Messages_35_get_mut()),
                         &mut input,
                     )
                 });
                 if ((i) == (1)) {
                     (unsafe {
                         MessageListClass::Draw(
-                            &raw mut (*Messages_34_get_mut()),
+                            &raw mut (*Messages_35_get_mut()),
                         )
                     });
                 } else if ((i) == (2)) {
@@ -11599,16 +11614,16 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     message_length = ((cnc_strlen(
                         (unsafe {
                             MessageListClass::Get_Edit_Buf(
-                                &raw mut (*Messages_34_get_mut()),
+                                &raw mut (*Messages_35_get_mut()),
                             )
                         })
                         .cast_const(),
                     )) as i32);
                     crc = (((unsafe {
-                        Calculate_CRC_158(
+                        Calculate_CRC_159(
                             ((unsafe {
                                 MessageListClass::Get_Edit_Buf(
-                                    &raw mut (*Messages_34_get_mut()),
+                                    &raw mut (*Messages_35_get_mut()),
                                 )
                             }) as *mut c_void),
                             (message_length as i64),
@@ -11616,24 +11631,24 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     }) & (65535_i64)) as u16);
                     'loop_: while ((sent_so_far) < (message_length)) {
                         {
-                            let mut byte_0 = ((&raw mut (*GPacket_46_get_mut()) as *mut GlobalPacketType)
+                            let mut byte_0 = ((&raw mut (*GPacket_47_get_mut()) as *mut GlobalPacketType)
                                 as *mut c_void)
                                 as *mut u8;
                             for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                                 *byte_0.offset(offset as isize) = 0 as u8;
                             }
-                            ((&raw mut (*GPacket_46_get_mut())
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void)
                         };
-                        (*GPacket_46_get_mut()).Command =
+                        (*GPacket_47_get_mut()).Command =
                             NetCommandType_NET_MESSAGE;
                         (unsafe {
                             cnc_strcpy(
-                                (*GPacket_46_get_mut())
+                                (*GPacket_47_get_mut())
                                     .Name
                                     .as_mut_ptr(),
-                                ((*MPlayerName_50_get_mut())
+                                ((*MPlayerName_51_get_mut())
                                     .as_mut_ptr())
                                 .cast_const(),
                             )
@@ -11642,7 +11657,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                             let mut __tmp_17 = {
                                 ((unsafe {
                                     MessageListClass::Get_Edit_Buf(
-                                        &raw mut (*Messages_34_get_mut()),
+                                        &raw mut (*Messages_35_get_mut()),
                                     )
                                 })
                                 .offset((sent_so_far) as isize)
@@ -11651,7 +11666,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                             if (((28) - (5)) as usize) != 0 {
                                 ::std::ptr::copy_nonoverlapping(
                                     __tmp_17,
-                                    ((*GPacket_46_get_mut())
+                                    ((*GPacket_47_get_mut())
                                         .U
                                         .Message
                                         .Buf
@@ -11660,14 +11675,14 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                                     (((28) - (5)) as usize),
                                 )
                             }
-                            ((*GPacket_46_get_mut())
+                            ((*GPacket_47_get_mut())
                                 .U
                                 .Message
                                 .Buf
                                 .as_mut_ptr() as *mut c_void)
                         };
                         actual_message_size = (((28) - (5)) as i64);
-                        the_string = (*GPacket_46_get_mut())
+                        the_string = (*GPacket_47_get_mut())
                             .U
                             .Message
                             .Buf
@@ -11697,42 +11712,42 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                         } else {
                             actual_message_size = (((28) - (5)) as i64);
                         }
-                        (*((*GPacket_46_get_mut())
+                        (*((*GPacket_47_get_mut())
                             .U
                             .Message
                             .Buf
                             .as_mut_ptr()
                             .offset((28) as isize)
                             .offset(-((5) as isize)))) = (0 as c_char);
-                        (*(((*GPacket_46_get_mut())
+                        (*(((*GPacket_47_get_mut())
                             .U
                             .Message
                             .Buf
                             .as_mut_ptr()
                             .offset((28) as isize)
                             .offset(-((4) as isize))) as *mut u16)) = magic_number;
-                        (*(((*GPacket_46_get_mut())
+                        (*(((*GPacket_47_get_mut())
                             .U
                             .Message
                             .Buf
                             .as_mut_ptr()
                             .offset((28) as isize)
                             .offset(-((2) as isize))) as *mut u16)) = crc;
-                        (*GPacket_46_get_mut())
+                        (*GPacket_47_get_mut())
                             .U
                             .Message
                             .ID = ((unsafe {
-                            Build_MPlayerID_23(
-                                (*MPlayerColorIdx_57_get_mut()),
-                                (*MPlayerHouse_59_get_mut()),
+                            Build_MPlayerID_24(
+                                (*MPlayerColorIdx_58_get_mut()),
+                                (*MPlayerHouse_60_get_mut()),
                             )
                         }) as u64);
-                        (*GPacket_46_get_mut())
+                        (*GPacket_47_get_mut())
                             .U
                             .Message
                             .NameCRC = ((unsafe {
-                            Compute_Name_CRC_176(
-                                (*MPlayerGameName_51_get_mut())
+                            Compute_Name_CRC_177(
+                                (*MPlayerGameName_52_get_mut())
                                 .as_mut_ptr(),
                             )
                         }) as u32);
@@ -11740,22 +11755,22 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                         'loop_: while ((i)
                             < (unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                                    &raw const (*Players_80_get_mut()),
+                                    &raw const (*Players_81_get_mut()),
                                 )
                             }))
                         {
                             'for_body: {
                                 (unsafe {
                                     IPXManagerClass::Send_Global_Message(
-                                        &raw mut (*Ipx_28_get_mut()),
-                                        ((&raw mut (*GPacket_46_get_mut())
+                                        &raw mut (*Ipx_29_get_mut()),
+                                        ((&raw mut (*GPacket_47_get_mut())
                                             as *mut GlobalPacketType)
                                             as *mut c_void),
                                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                                         1,
                                         (&mut ((*(*(unsafe {
                                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                                &raw mut (*Players_80_get_mut()),
+                                                &raw mut (*Players_81_get_mut()),
                                                 i,
                                             )
                                         })))
@@ -11765,7 +11780,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                                 });
                                 (unsafe {
                                     IPXManagerClass::Service(
-                                        &raw mut (*Ipx_28_get_mut()),
+                                        &raw mut (*Ipx_29_get_mut()),
                                     )
                                 });
                             }
@@ -11774,19 +11789,19 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                         (unsafe {
                             cnc_sprintf(
                                 txt.as_mut_ptr(),
-                                (unsafe { Text_String_15(337) }),
+                                (unsafe { Text_String_16(337) }),
                                 Box::new([
-                                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                                    CrtArg::Str(((*GPacket_46_get_mut()).U.Message.Buf.as_mut_ptr())),
+                                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                                    CrtArg::Str(((*GPacket_47_get_mut()).U.Message.Buf.as_mut_ptr())),
                                 ]),
                             )
                         });
                         (unsafe {
                             MessageListClass::Add_Message(
-                                &raw mut (*Messages_34_get_mut()),
+                                &raw mut (*Messages_35_get_mut()),
                                 txt.as_mut_ptr(),
-                                (*MPlayerTColors_70_get_mut())
-                                    [(*MPlayerColorIdx_57_get_mut()) as usize],
+                                (*MPlayerTColors_71_get_mut())
+                                    [(*MPlayerColorIdx_58_get_mut()) as usize],
                                 ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
                                     | (anon_2_TPF_FULLSHADOW as i32))
                                     as u16),
@@ -11806,30 +11821,30 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         });
         if ((unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) }) != (old_cred)) {
             old_cred = (unsafe {
-                Bound_135(
+                Bound_136(
                     (unsafe { cnc_atoi((credbuf.as_mut_ptr()).cast_const()) }),
                     0,
                     9999,
                 )
             });
-            (*MPlayerCredits_61_get_mut()) = old_cred;
+            (*MPlayerCredits_62_get_mut()) = old_cred;
             transmit = 1;
             (unsafe {
                 cnc_sprintf(
                     credbuf.as_mut_ptr(),
                     c"%d".as_ptr(),
                     Box::new([
-                        (*MPlayerCredits_61_get_mut()).into(),
+                        (*MPlayerCredits_62_get_mut()).into(),
                     ]),
                 )
             });
             (unsafe { EditClass::Set_Text(&raw mut credit_edt, credbuf.as_mut_ptr(), 5) });
         }
-        whahoppa = (unsafe { Get_NewGame_Responses_197((&mut playerlist as *mut ColorListClass)) });
+        whahoppa = (unsafe { Get_NewGame_Responses_198((&mut playerlist as *mut ColorListClass)) });
         if ((whahoppa as i32) == (JoinEventType_EV_NEW_PLAYER as i32)) {
             ok_timer = (unsafe {
                 TimerClass::Time(
-                    &raw mut (*TickCount_16_get_mut()),
+                    &raw mut (*TickCount_17_get_mut()),
                 )
             });
             transmit = 1;
@@ -11845,97 +11860,97 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     {
                         let mut byte_0 =
-                            ((&raw mut (*GPacket_46_get_mut())
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void) as *mut u8;
                         for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                             *byte_0.offset(offset as isize) = 0 as u8;
                         }
-                        ((&raw mut (*GPacket_46_get_mut())
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void)
                     };
-                    (*GPacket_46_get_mut()).Command =
+                    (*GPacket_47_get_mut()).Command =
                         NetCommandType_NET_GAME_OPTIONS;
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .Scenario = ((*(unsafe {
                         DynamicVectorClass_int_::operator_index_3(
-                            &raw mut (*MPlayerFilenum_82_get_mut()),
-                            (*ScenarioIdx_38_get_mut()),
+                            &raw mut (*MPlayerFilenum_83_get_mut()),
+                            (*ScenarioIdx_39_get_mut()),
                         )
                     })) as u8);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .Credits =
-                        ((*MPlayerCredits_61_get_mut())
+                        ((*MPlayerCredits_62_get_mut())
                             as u32);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsBases =
-                        ((*MPlayerBases_60_get_mut()) as u32);
-                    (*GPacket_46_get_mut())
+                        ((*MPlayerBases_61_get_mut()) as u32);
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsTiberium =
-                        ((*MPlayerTiberium_62_get_mut())
+                        ((*MPlayerTiberium_63_get_mut())
                             as u32);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsGoodies =
-                        ((*MPlayerGoodies_63_get_mut())
+                        ((*MPlayerGoodies_64_get_mut())
                             as u32);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsGhosties =
-                        ((*MPlayerGhosts_64_get_mut()) as u32);
-                    (*GPacket_46_get_mut())
+                        ((*MPlayerGhosts_65_get_mut()) as u32);
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .BuildLevel =
-                        ((*BuildLevel_74_get_mut()) as u8);
-                    (*GPacket_46_get_mut())
+                        ((*BuildLevel_75_get_mut()) as u8);
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .UnitCount =
-                        ((*MPlayerUnitCount_66_get_mut())
+                        ((*MPlayerUnitCount_67_get_mut())
                             as u8);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
-                        .Seed = (*Seed_75_get_mut());
-                    (*GPacket_46_get_mut())
+                        .Seed = (*Seed_76_get_mut());
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
-                        .Special = (*Special_35_get_mut());
-                    (*GPacket_46_get_mut())
+                        .Special = (*Special_36_get_mut());
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .GameSpeed =
-                        (*Options_32_get_mut()).GameSpeed;
+                        (*Options_33_get_mut()).GameSpeed;
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             1,
                             (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -11949,43 +11964,43 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         }
         if (((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) - (ping_timer))
             > (15_i64))
         {
             {
-                let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+                let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
                     as *mut u8;
                 for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
-                ((&raw mut (*GPacket_46_get_mut())
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
             };
-            (*GPacket_46_get_mut()).Command =
+            (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_PING;
             i = 0;
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             1,
                             (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -11997,40 +12012,40 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             }
             ping_timer = (unsafe {
                 TimerClass::Time(
-                    &raw mut (*TickCount_16_get_mut()),
+                    &raw mut (*TickCount_17_get_mut()),
                 )
             });
         }
         (unsafe {
             IPXManagerClass::Service(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         });
-        (unsafe { Call_Back_115() });
+        (unsafe { Call_Back_116() });
     }
     if (rc != 0) {
-        (*MPlayerCount_55_get_mut()) = ((unsafe {
+        (*MPlayerCount_56_get_mut()) = ((unsafe {
             DynamicVectorClass_NodeNameType_ptr_::Count(
-                &raw const (*Players_80_get_mut()),
+                &raw const (*Players_81_get_mut()),
             )
         }) + (1));
-        (*MPlayerLocalID_56_get_mut()) = ((unsafe {
-            Build_MPlayerID_23(
-                (*MPlayerColorIdx_57_get_mut()),
-                (*MPlayerHouse_59_get_mut()),
+        (*MPlayerLocalID_57_get_mut()) = ((unsafe {
+            Build_MPlayerID_24(
+                (*MPlayerColorIdx_58_get_mut()),
+                (*MPlayerHouse_60_get_mut()),
             )
         }) as u8);
-        (*Scenario_37_get_mut()) = ((*(unsafe {
+        (*Scenario_38_get_mut()) = ((*(unsafe {
             DynamicVectorClass_int_::operator_index_3(
-                &raw mut (*MPlayerFilenum_82_get_mut()),
-                (*ScenarioIdx_38_get_mut()),
+                &raw mut (*MPlayerFilenum_83_get_mut()),
+                (*ScenarioIdx_39_get_mut()),
             )
         })) as u32);
-        (*MPlayerMaxAhead_67_get_mut()) = (unsafe {
-            MAX_170(
+        (*MPlayerMaxAhead_68_get_mut()) = (unsafe {
+            MAX_171(
                 ((unsafe {
                     IPXManagerClass::Global_Response_Time(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 })
                 .wrapping_div(8_u64)),
@@ -12038,41 +12053,41 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             )
         });
         {
-            let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+            let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
                 as *mut u8;
             for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                 *byte_0.offset(offset as isize) = 0 as u8;
             }
-            ((&raw mut (*GPacket_46_get_mut())
+            ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
         };
-        (*GPacket_46_get_mut()).Command =
+        (*GPacket_47_get_mut()).Command =
             NetCommandType_NET_GO;
-        (*GPacket_46_get_mut())
+        (*GPacket_47_get_mut())
             .U
             .ResponseTime
-            .OneWay = ((*MPlayerMaxAhead_67_get_mut()) as i32);
+            .OneWay = ((*MPlayerMaxAhead_68_get_mut()) as i32);
         i = 0;
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
             'for_body: {
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         1,
                         (&mut ((*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         })))
@@ -12081,13 +12096,13 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 });
                 'loop_: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) > (0))
                 {
                     (unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     });
                 }
@@ -12098,7 +12113,7 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
@@ -12106,27 +12121,27 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 id = ((unsafe {
                     let _c_idx: i32 = ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
-                    .Player
+                    .U.Player
                     .Color as i32);
                     let _htype: HousesType = (*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
-                    .Player
+                    .U.Player
                     .House;
-                    Build_MPlayerID_23(_c_idx, _htype)
+                    Build_MPlayerID_24(_c_idx, _htype)
                 }) as u8);
                 tmp_id[(i) as usize] = id;
                 (unsafe {
                     let _name: *mut c_char = (*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
@@ -12134,14 +12149,14 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     .as_mut_ptr();
                     let _address: *mut IPXAddressClass = (&mut ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
                     .Address)
                         as *mut IPXAddressClass);
                     IPXManagerClass::Create_Connection(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                         (id as i32),
                         _name,
                         _address,
@@ -12150,15 +12165,15 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             }
             i.postfix_inc();
         }
-        tmp_id[(i) as usize] = (*MPlayerLocalID_56_get_mut());
+        tmp_id[(i) as usize] = (*MPlayerLocalID_57_get_mut());
         i = 0;
-        'loop_: while ((i) < (*MPlayerCount_55_get_mut())) {
+        'loop_: while ((i) < (*MPlayerCount_56_get_mut())) {
             'for_body: {
                 min_index = 0;
                 min_id = 255_u8;
                 j = 0;
                 'loop_: while ((j)
-                    < (*MPlayerCount_55_get_mut()))
+                    < (*MPlayerCount_56_get_mut()))
                 {
                     'for_body: {
                         if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
@@ -12168,25 +12183,25 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                     }
                     j.postfix_inc();
                 }
-                (*MPlayerID_53_get_mut())[(i) as usize] =
+                (*MPlayerID_54_get_mut())[(i) as usize] =
                     tmp_id[(min_index) as usize];
                 tmp_id[(min_index) as usize] = 255_u8;
             }
             i.postfix_inc();
         }
         i = 0;
-        'loop_: while ((i) < (*MPlayerCount_55_get_mut())) {
+        'loop_: while ((i) < (*MPlayerCount_56_get_mut())) {
             'for_body: {
-                if (((*MPlayerID_53_get_mut())[(i) as usize]
+                if (((*MPlayerID_54_get_mut())[(i) as usize]
                     as i32)
-                    == ((*MPlayerLocalID_56_get_mut()) as i32))
+                    == ((*MPlayerLocalID_57_get_mut()) as i32))
                 {
                     (unsafe {
                         cnc_strcpy(
-                            (*MPlayerNames_52_get_mut())
+                            (*MPlayerNames_53_get_mut())
                                 [(i) as usize]
                                 .as_mut_ptr(),
-                            ((*MPlayerName_50_get_mut())
+                            ((*MPlayerName_51_get_mut())
                                 .as_mut_ptr())
                             .cast_const(),
                         )
@@ -12194,13 +12209,13 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
                 } else {
                     (unsafe {
                         let ___dest: *mut c_char =
-                            (*MPlayerNames_52_get_mut())
+                            (*MPlayerNames_53_get_mut())
                                 [(i) as usize]
                                 .as_mut_ptr();
                         let ___src: *const c_char = (unsafe {
                             IPXManagerClass::Connection_Name(
-                                &raw mut (*Ipx_28_get_mut()),
-                                ((*MPlayerID_53_get_mut())
+                                &raw mut (*Ipx_29_get_mut()),
+                                ((*MPlayerID_54_get_mut())
                                     [(i) as usize] as i32),
                             )
                         })
@@ -12215,18 +12230,18 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
     (unsafe {
         let _retrydelta: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_add(2_u64);
         let _timeout: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_mul(4_u64);
         IPXManagerClass::Set_Timing(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             _retrydelta,
             (-1_i32 as u64),
             _timeout,
@@ -12239,34 +12254,34 @@ pub unsafe fn Net_New_Dialog_181() -> i32 {
             ListClass::Remove_Item(&raw mut scenariolist, _text)
         });
     }
-    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
-    (unsafe { Hide_Mouse_154() });
+    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+    (unsafe { Hide_Mouse_155() });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { Show_Mouse_153() });
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { Show_Mouse_154() });
     return (rc);
 }
-pub type anon_194 = u32;
-pub const anon_194_BUTTON_PLAYERLIST: anon_194 = 100;
-pub const anon_194_BUTTON_SCENARIOLIST: anon_194 = 101;
-pub const anon_194_BUTTON_REJECT: anon_194 = 102;
-pub const anon_194_BUTTON_COUNT: anon_194 = 103;
-pub const anon_194_BUTTON_LEVEL: anon_194 = 104;
-pub const anon_194_BUTTON_CREDITS: anon_194 = 105;
-pub const anon_194_BUTTON_BASES: anon_194 = 106;
-pub const anon_194_BUTTON_TIBERIUM: anon_194 = 107;
-pub const anon_194_BUTTON_GOODIES: anon_194 = 108;
-pub const anon_194_BUTTON_GHOSTS: anon_194 = 109;
-pub const anon_194_BUTTON_OK: anon_194 = 110;
-pub const anon_194_BUTTON_CANCEL: anon_194 = 111;
-pub const anon_194_BUTTON_SEND: anon_194 = 112;
+pub type anon_195 = u32;
+pub const anon_195_BUTTON_PLAYERLIST: anon_195 = 100;
+pub const anon_195_BUTTON_SCENARIOLIST: anon_195 = 101;
+pub const anon_195_BUTTON_REJECT: anon_195 = 102;
+pub const anon_195_BUTTON_COUNT: anon_195 = 103;
+pub const anon_195_BUTTON_LEVEL: anon_195 = 104;
+pub const anon_195_BUTTON_CREDITS: anon_195 = 105;
+pub const anon_195_BUTTON_BASES: anon_195 = 106;
+pub const anon_195_BUTTON_TIBERIUM: anon_195 = 107;
+pub const anon_195_BUTTON_GOODIES: anon_195 = 108;
+pub const anon_195_BUTTON_GHOSTS: anon_195 = 109;
+pub const anon_195_BUTTON_OK: anon_195 = 110;
+pub const anon_195_BUTTON_CANCEL: anon_195 = 111;
+pub const anon_195_BUTTON_SEND: anon_195 = 112;
 pub type RedrawType_2 = u32;
 pub const RedrawType_2_REDRAW_NONE: RedrawType_2 = 0;
 pub const RedrawType_2_REDRAW_UNIT_COUNT: RedrawType_2 = 1;
@@ -12277,37 +12292,37 @@ pub const RedrawType_2_REDRAW_ALL: RedrawType_2 = 4;
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct first_time_195_SyncCell<T>(T);
-impl<T> std::ops::Deref for first_time_195_SyncCell<T> {
+struct first_time_196_SyncCell<T>(T);
+impl<T> std::ops::Deref for first_time_196_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for first_time_195_SyncCell<T> {}
-unsafe impl<T> Send for first_time_195_SyncCell<T> {}
+unsafe impl<T> Sync for first_time_196_SyncCell<T> {}
+unsafe impl<T> Send for first_time_196_SyncCell<T> {}
 
-unsafe fn __static_init_first_time_195() -> first_time_195_SyncCell<i32> {
-    first_time_195_SyncCell(unsafe {  1 
+unsafe fn __static_init_first_time_196() -> first_time_196_SyncCell<i32> {
+    first_time_196_SyncCell(unsafe {  1 
     })
 }
 
 /// The static, initialised exactly once.
-pub static first_time_195: std::sync::OnceLock<first_time_195_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static first_time_196: std::sync::OnceLock<first_time_196_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn first_time_195_get() -> &'static i32 {
-    &first_time_195.get_or_init(|| unsafe { __static_init_first_time_195() }).0
+pub unsafe fn first_time_196_get() -> &'static i32 {
+    &first_time_196.get_or_init(|| unsafe { __static_init_first_time_196() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn first_time_195_get_mut() -> &'static mut i32 {
-    let cell = first_time_195.get_or_init(|| unsafe { __static_init_first_time_195() });
-    &mut (*(cell as *const first_time_195_SyncCell<i32> as *mut first_time_195_SyncCell<i32>)).0
+pub unsafe fn first_time_196_get_mut() -> &'static mut i32 {
+    let cell = first_time_196.get_or_init(|| unsafe { __static_init_first_time_196() });
+    &mut (*(cell as *const first_time_196_SyncCell<i32> as *mut first_time_196_SyncCell<i32>)).0
 }
-pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> JoinEventType {
+pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> JoinEventType {
     let mut rc: i32 = 0_i32;
     let mut item: *mut c_char = std::ptr::null_mut();
     let mut who: *mut NodeNameType = std::ptr::null_mut();
@@ -12321,33 +12336,33 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
     let mut crc: u16 = 0_u16;
     rc = (unsafe {
         IPXManagerClass::Get_Global_Message(
-            &raw mut (*Ipx_28_get_mut()),
-            ((&raw mut (*GPacket_46_get_mut())
+            &raw mut (*Ipx_29_get_mut()),
+            ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void),
-            (&raw mut (*GPacketlen_47_get_mut()) as *mut i32),
-            (&raw mut (*GAddress_48_get_mut())
+            (&raw mut (*GPacketlen_48_get_mut()) as *mut i32),
+            (&raw mut (*GAddress_49_get_mut())
                 as *mut IPXAddressClass),
-            (&raw mut (*GProductID_49_get_mut()) as *mut u16),
+            (&raw mut (*GProductID_50_get_mut()) as *mut u16),
         )
     });
     if (!(rc != 0))
-        || (((*GProductID_49_get_mut()) as i32)
-            != (anon_83_COMMAND_AND_CONQUER as i32))
+        || (((*GProductID_50_get_mut()) as i32)
+            != (anon_84_COMMAND_AND_CONQUER as i32))
     {
         return (JoinEventType_EV_NONE);
     }
     if (((unsafe {
-        Process_Global_Packet_174(
-            (&raw mut (*GPacket_46_get_mut())
+        Process_Global_Packet_175(
+            (&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType),
-            (&raw mut (*GAddress_48_get_mut())
+            (&raw mut (*GAddress_49_get_mut())
                 as *mut IPXAddressClass),
         )
     }) as i32)
         != (0))
     {
         return (JoinEventType_EV_NONE);
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_QUERY_JOIN as i32))
     {
         found = 0;
@@ -12356,7 +12371,7 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
@@ -12364,14 +12379,14 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                 if !(cnc_strcmp(
                     ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
                     .Name
                     .as_mut_ptr())
                     .cast_const(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
@@ -12381,12 +12396,12 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                         IPXAddressClass::operator_ne(
                             &raw const (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
                             .Address,
-                            &(*GAddress_48_get_mut()),
+                            &(*GAddress_49_get_mut()),
                         )
                     }) != 0)
                     {
@@ -12400,9 +12415,9 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
             i.postfix_inc();
         }
         if !(cnc_strcmp(
-            ((*MPlayerName_50_get_mut()).as_mut_ptr())
+            ((*MPlayerName_51_get_mut()).as_mut_ptr())
                 .cast_const(),
-            ((*GPacket_46_get_mut())
+            ((*GPacket_47_get_mut())
                 .Name
                 .as_mut_ptr())
             .cast_const(),
@@ -12413,31 +12428,31 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
         if (found != 0)
             || (((unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
-            }) >= ((*MPlayerMax_77_get_mut()) - (1)))
+            }) >= ((*MPlayerMax_78_get_mut()) - (1)))
                 && (!(resend != 0)))
         {
             {
-                let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+                let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
                     as *mut u8;
                 for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
-                ((&raw mut (*GPacket_46_get_mut())
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
             };
-            (*GPacket_46_get_mut()).Command =
+            (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_REJECT_JOIN;
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     1,
-                    (&raw mut (*GAddress_48_get_mut())
+                    (&raw mut (*GAddress_49_get_mut())
                         as *mut IPXAddressClass),
                 )
             });
@@ -12450,53 +12465,55 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
             (unsafe {
                 cnc_strcpy(
                     (*who).Name.as_mut_ptr(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
                 )
             });
-            (*who).Address = (*GAddress_48_get_mut());
-            (*who).Player.House = (*GPacket_46_get_mut())
-                .U
-                .PlayerInfo
-                .House;
+            (*who).Address = (*GAddress_49_get_mut());
+            (*who).U.Player.House =
+                (*GPacket_47_get_mut())
+                    .U
+                    .PlayerInfo
+                    .House;
             (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Add(
-                    &raw mut (*Players_80_get_mut()),
+                    &raw mut (*Players_81_get_mut()),
                     who,
                 )
             });
-            if (((*ColorUsed_72_get_mut())
-                [((*GPacket_46_get_mut())
+            if (((*ColorUsed_73_get_mut())
+                [((*GPacket_47_get_mut())
                     .U
                     .PlayerInfo
                     .Color) as usize])
                 == (0))
             {
-                (*who).Player.Color = ((*GPacket_46_get_mut())
-                    .U
-                    .PlayerInfo
-                    .Color as u8);
+                (*who).U.Player.Color =
+                    ((*GPacket_47_get_mut())
+                        .U
+                        .PlayerInfo
+                        .Color as u8);
             } else {
                 i = 0;
                 'loop_: while ((i) < (6)) {
                     'for_body: {
-                        if (((*ColorUsed_72_get_mut())
+                        if (((*ColorUsed_73_get_mut())
                             [(i) as usize])
                             == (0))
                         {
-                            (*who).Player.Color = (i as u8);
+                            (*who).U.Player.Color = (i as u8);
                             break 'loop_;
                         }
                     }
                     i.postfix_inc();
                 }
             }
-            (*ColorUsed_72_get_mut())
-                [((*who).Player.Color) as usize] = 1;
+            (*ColorUsed_73_get_mut())
+                [((*who).U.Player.Color) as usize] = 1;
             item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(((12) + (4)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-            if (((*GPacket_46_get_mut())
+            if (((*GPacket_47_get_mut())
                 .U
                 .PlayerInfo
                 .House as i32)
@@ -12507,8 +12524,8 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
-                            CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
-                            CrtArg::Str((unsafe { Text_String_15(241) })),
+                            CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
+                            CrtArg::Str((unsafe { Text_String_16(241) })),
                         ]),
                     )
                 });
@@ -12518,8 +12535,8 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
-                            CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
-                            CrtArg::Str((unsafe { Text_String_15(242) })),
+                            CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
+                            CrtArg::Str((unsafe { Text_String_16(242) })),
                         ]),
                     )
                 });
@@ -12528,60 +12545,61 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                 ColorListClass::Add_Item_3(
                     &raw mut (*playerlist),
                     (item).cast_const(),
-                    ((*MPlayerTColors_70_get_mut())
-                        [((*who).Player.Color) as usize] as c_char),
+                    ((*MPlayerTColors_71_get_mut())
+                        [((*who).U.Player.Color) as usize]
+                        as c_char),
                 )
             });
             {
-                let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+                let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
                     as *mut u8;
                 for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
-                ((&raw mut (*GPacket_46_get_mut())
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
             };
-            (*GPacket_46_get_mut()).Command =
+            (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_CONFIRM_JOIN;
             (unsafe {
                 cnc_strcpy(
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr(),
-                    ((*MPlayerName_50_get_mut()).as_mut_ptr())
+                    ((*MPlayerName_51_get_mut()).as_mut_ptr())
                         .cast_const(),
                 )
             });
-            (*GPacket_46_get_mut())
+            (*GPacket_47_get_mut())
                 .U
                 .PlayerInfo
-                .House = (*who).Player.House;
-            (*GPacket_46_get_mut())
+                .House = (*who).U.Player.House;
+            (*GPacket_47_get_mut())
                 .U
                 .PlayerInfo
-                .Color = ((*who).Player.Color as u32);
+                .Color = ((*who).U.Player.Color as u32);
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     1,
-                    (&raw mut (*GAddress_48_get_mut())
+                    (&raw mut (*GAddress_49_get_mut())
                         as *mut IPXAddressClass),
                 )
             });
             retval = JoinEventType_EV_NEW_PLAYER;
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_SIGN_OFF as i32))
     {
         i = 0;
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
@@ -12589,14 +12607,14 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                 if (!(cnc_strcmp(
                     ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
                     .Name
                     .as_mut_ptr())
                     .cast_const(),
-                    ((*GPacket_46_get_mut())
+                    ((*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr())
                     .cast_const(),
@@ -12605,12 +12623,12 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                         IPXAddressClass::operator_eq(
                             &raw const (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
                             .Address,
-                            &(*GAddress_48_get_mut()),
+                            &(*GAddress_49_get_mut()),
                         )
                     }) != 0)
                 {
@@ -12630,24 +12648,24 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
                             )))
                         }
                     };
-                    (*ColorUsed_72_get_mut())[((*(*(unsafe {
+                    (*ColorUsed_73_get_mut())[((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
-                    .Player
+                    .U.Player
                     .Color)
                         as usize] = 0;
                     (unsafe {
                         let _item: *mut NodeNameType = (*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         }));
                         DynamicVectorClass_NodeNameType_ptr_::Delete_7(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             _item,
                         )
                     });
@@ -12656,27 +12674,27 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
             }
             i.postfix_inc();
         }
-    } else if (((*GPacket_46_get_mut()).Command as i32)
+    } else if (((*GPacket_47_get_mut()).Command as i32)
         == (NetCommandType_NET_MESSAGE as i32))
     {
         (unsafe {
             cnc_sprintf(
                 txt.as_mut_ptr(),
-                (unsafe { Text_String_15(337) }),
+                (unsafe { Text_String_16(337) }),
                 Box::new([
-                    CrtArg::Str(((*GPacket_46_get_mut()).Name.as_mut_ptr())),
-                    CrtArg::Str(((*GPacket_46_get_mut()).U.Message.Buf.as_mut_ptr())),
+                    CrtArg::Str(((*GPacket_47_get_mut()).Name.as_mut_ptr())),
+                    CrtArg::Str(((*GPacket_47_get_mut()).U.Message.Buf.as_mut_ptr())),
                 ]),
             )
         });
-        magic_number = (*(((*GPacket_46_get_mut())
+        magic_number = (*(((*GPacket_47_get_mut())
             .U
             .Message
             .Buf
             .as_mut_ptr()
             .offset((28) as isize)
             .offset(-((4) as isize))) as *mut u16));
-        crc = (*(((*GPacket_46_get_mut())
+        crc = (*(((*GPacket_47_get_mut())
             .U
             .Message
             .Buf
@@ -12684,8 +12702,8 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
             .offset((28) as isize)
             .offset(-((2) as isize))) as *mut u16));
         color = ((unsafe {
-            MPlayerID_To_ColorIndex_22(
-                ((*GPacket_46_get_mut())
+            MPlayerID_To_ColorIndex_23(
+                ((*GPacket_47_get_mut())
                     .U
                     .Message
                     .ID as u16),
@@ -12693,9 +12711,9 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
         }) as i32);
         (unsafe {
             MessageListClass::Add_Message(
-                &raw mut (*Messages_34_get_mut()),
+                &raw mut (*Messages_35_get_mut()),
                 txt.as_mut_ptr(),
-                (*MPlayerTColors_70_get_mut())
+                (*MPlayerTColors_71_get_mut())
                     [(color) as usize],
                 ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
                     | (anon_2_TPF_FULLSHADOW as i32)) as u16),
@@ -12708,22 +12726,22 @@ pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> 
     }
     return (retval);
 }
-pub unsafe fn Compute_Name_CRC_176(mut name: *mut c_char) -> u32 {
+pub unsafe fn Compute_Name_CRC_177(mut name: *mut c_char) -> u32 {
     let mut buf: [c_char; 80] = [(0 as c_char); 80];
     let mut crc: u32 = 0_u32;
     let mut i: i32 = 0_i32;
     (unsafe { cnc_strcpy(buf.as_mut_ptr(), (name).cast_const()) });
-    (unsafe { strupr_156(buf.as_mut_ptr()) });
+    (unsafe { strupr_157(buf.as_mut_ptr()) });
     i = 0;
     'loop_: while ((i) < ((cnc_strlen((buf.as_mut_ptr()).cast_const())) as i32)) {
         'for_body: {
-            (unsafe { Add_CRC_159((&mut crc as *mut u32), (buf[(i) as usize] as u32)) });
+            (unsafe { Add_CRC_160((&mut crc as *mut u32), (buf[(i) as usize] as u32)) });
         }
         i.postfix_inc();
     }
     return (crc);
 }
-pub unsafe fn Net_Reconnect_Dialog_198(
+pub unsafe fn Net_Reconnect_Dialog_199(
     mut reconn: i32,
     mut fresh: i32,
     mut oldest_index: i32,
@@ -12735,7 +12753,7 @@ pub unsafe fn Net_Reconnect_Dialog_198(
     let mut buf3: *const c_char = c"".as_ptr();
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
-            &raw mut (*SeenBuff_17_get_mut()),
+            &raw mut (*SeenBuff_18_get_mut()),
         )
     }) == (320))
     {
@@ -12747,7 +12765,7 @@ pub unsafe fn Net_Reconnect_Dialog_198(
     let mut d_margin: i32 = ((5) * (factor));
     if (fresh != 0) {
         (unsafe {
-            Fancy_Text_Print_138(
+            Fancy_Text_Print_139(
                 c"".as_ptr(),
                 0_u32,
                 0_u32,
@@ -12761,16 +12779,16 @@ pub unsafe fn Net_Reconnect_Dialog_198(
         if (reconn != 0) {
             id = (unsafe {
                 IPXManagerClass::Connection_ID(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                     oldest_index,
                 )
             });
             (unsafe {
                 cnc_sprintf(
                     buf1.as_mut_ptr(),
-                    (unsafe { Text_String_15(666) }),
+                    (unsafe { Text_String_16(666) }),
                     Box::new([CrtArg::Str(unsafe { IPXManagerClass::Connection_Name(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                             id,
                         ) })]),
                 )
@@ -12779,7 +12797,7 @@ pub unsafe fn Net_Reconnect_Dialog_198(
             (unsafe {
                 cnc_sprintf(
                     buf1.as_mut_ptr(),
-                    (unsafe { Text_String_15(667) }),
+                    (unsafe { Text_String_16(667) }),
                     Box::new([]),
                 )
             });
@@ -12787,46 +12805,46 @@ pub unsafe fn Net_Reconnect_Dialog_198(
         (unsafe {
             cnc_sprintf(
                 buf2.as_mut_ptr(),
-                (unsafe { Text_String_15(668) }),
+                (unsafe { Text_String_16(668) }),
                 Box::new([((timeval).wrapping_add(1_u64)).into()]),
             )
         });
-        buf3 = (unsafe { Text_String_15(669) });
-        (*w_201_get_mut()) = ((unsafe {
-            let _a: u32 = (unsafe { String_Pixel_Width_144((buf1.as_mut_ptr()).cast_const()) });
-            let _b: u32 = (unsafe { String_Pixel_Width_144((buf2.as_mut_ptr()).cast_const()) });
-            MAX_171(_a, _b)
+        buf3 = (unsafe { Text_String_16(669) });
+        (*w_202_get_mut()) = ((unsafe {
+            let _a: u32 = (unsafe { String_Pixel_Width_145((buf1.as_mut_ptr()).cast_const()) });
+            let _b: u32 = (unsafe { String_Pixel_Width_145((buf2.as_mut_ptr()).cast_const()) });
+            MAX_172(_a, _b)
         }) as i32);
-        (*w_201_get_mut()) = ((unsafe {
-            MAX_171(
-                (unsafe { String_Pixel_Width_144(buf3) }),
-                ((*w_201_get_mut()) as u32),
+        (*w_202_get_mut()) = ((unsafe {
+            MAX_172(
+                (unsafe { String_Pixel_Width_145(buf3) }),
+                ((*w_202_get_mut()) as u32),
             )
         }) as i32);
-        (*w_201_get_mut()) += ((d_margin) * (4));
-        (*h_202_get_mut()) =
+        (*w_202_get_mut()) += ((d_margin) * (4));
+        (*h_203_get_mut()) =
             (((d_txt6_h) * (3)) + ((d_margin) * (6)));
-        (*x_199_get_mut()) =
-            (((160) * (factor)) - ((*w_201_get_mut()) / (2)));
-        (*y_200_get_mut()) =
-            (((100) * (factor)) - ((*h_202_get_mut()) / (2)));
-        (unsafe { Hide_Mouse_154() });
+        (*x_200_get_mut()) =
+            (((160) * (factor)) - ((*w_202_get_mut()) / (2)));
+        (*y_201_get_mut()) =
+            (((100) * (factor)) - ((*h_203_get_mut()) / (2)));
+        (unsafe { Hide_Mouse_155() });
         (unsafe {
-            Set_Logic_Page_148(&mut (*SeenBuff_17_get_mut()))
+            Set_Logic_Page_149(&mut (*SeenBuff_18_get_mut()))
         });
         (unsafe {
-            Dialog_Box_140(
-                (*x_199_get_mut()),
-                (*y_200_get_mut()),
-                (*w_201_get_mut()),
-                (*h_202_get_mut()),
+            Dialog_Box_141(
+                (*x_200_get_mut()),
+                (*y_201_get_mut()),
+                (*w_202_get_mut()),
+                (*h_203_get_mut()),
             )
         });
         (unsafe {
-            Fancy_Text_Print_138(
+            Fancy_Text_Print_139(
                 (buf1.as_mut_ptr()).cast_const(),
                 (((160) * (factor)) as u32),
-                (((*y_200_get_mut()) + ((d_margin) * (2)))
+                (((*y_201_get_mut()) + ((d_margin) * (2)))
                     as u32),
                 (anon_1_CC_GREEN as u32),
                 (anon_0_BLACK as u32),
@@ -12836,10 +12854,10 @@ pub unsafe fn Net_Reconnect_Dialog_198(
             )
         });
         (unsafe {
-            Fancy_Text_Print_138(
+            Fancy_Text_Print_139(
                 (buf2.as_mut_ptr()).cast_const(),
                 (((160) * (factor)) as u32),
-                (((((*y_200_get_mut()) + ((d_margin) * (2)))
+                (((((*y_201_get_mut()) + ((d_margin) * (2)))
                     + (d_txt6_h))
                     + (d_margin)) as u32),
                 (anon_1_CC_GREEN as u32),
@@ -12850,10 +12868,10 @@ pub unsafe fn Net_Reconnect_Dialog_198(
             )
         });
         (unsafe {
-            Fancy_Text_Print_138(
+            Fancy_Text_Print_139(
                 buf3,
                 (((160) * (factor)) as u32),
-                ((((*y_200_get_mut()) + ((d_margin) * (2)))
+                ((((*y_201_get_mut()) + ((d_margin) * (2)))
                     + (((d_txt6_h) + (d_margin)) * (2))) as u32),
                 (anon_1_CC_GREEN as u32),
                 (anon_0_BLACK as u32),
@@ -12862,34 +12880,34 @@ pub unsafe fn Net_Reconnect_Dialog_198(
                     | (anon_2_TPF_NOSHADOW as i32)) as u16),
             )
         });
-        (unsafe { Show_Mouse_153() });
+        (unsafe { Show_Mouse_154() });
     } else {
-        (unsafe { Hide_Mouse_154() });
+        (unsafe { Hide_Mouse_155() });
         (unsafe {
-            Set_Logic_Page_148(&mut (*SeenBuff_17_get_mut()))
+            Set_Logic_Page_149(&mut (*SeenBuff_18_get_mut()))
         });
         (unsafe {
             cnc_sprintf(
                 buf2.as_mut_ptr(),
-                (unsafe { Text_String_15(668) }),
+                (unsafe { Text_String_16(668) }),
                 Box::new([((timeval).wrapping_add(1_u64)).into()]),
             )
         });
         let mut pixwidth: i32 =
-            ((unsafe { String_Pixel_Width_144((buf2.as_mut_ptr()).cast_const()) }) as i32);
+            ((unsafe { String_Pixel_Width_145((buf2.as_mut_ptr()).cast_const()) }) as i32);
         (unsafe {
             let _sx: i32 = ((((160) * (factor)) - ((pixwidth) / (2))) - (12));
-            let _sy: i32 = ((((*y_200_get_mut())
+            let _sy: i32 = ((((*y_201_get_mut())
                 + ((d_margin) * (2)))
                 + (d_txt6_h))
                 + (d_margin));
             let _dx: i32 = ((((160) * (factor)) + ((pixwidth) / (2))) + (12));
-            let _dy: i32 = ((((*y_200_get_mut())
+            let _dy: i32 = ((((*y_201_get_mut())
                 + ((d_margin) * (2)))
                 + ((d_txt6_h) * (2)))
                 + (d_margin));
             GraphicViewPortClass::Fill_Rect(
-                &raw mut (*(*LogicPage_19_get_mut())),
+                &raw mut (*(*LogicPage_20_get_mut())),
                 _sx,
                 _sy,
                 _dx,
@@ -12898,10 +12916,10 @@ pub unsafe fn Net_Reconnect_Dialog_198(
             )
         });
         (unsafe {
-            Fancy_Text_Print_138(
+            Fancy_Text_Print_139(
                 (buf2.as_mut_ptr()).cast_const(),
                 (((160) * (factor)) as u32),
-                (((((*y_200_get_mut()) + ((d_margin) * (2)))
+                (((((*y_201_get_mut()) + ((d_margin) * (2)))
                     + (d_txt6_h))
                     + (d_margin)) as u32),
                 (anon_1_CC_GREEN as u32),
@@ -12911,180 +12929,180 @@ pub unsafe fn Net_Reconnect_Dialog_198(
                     | (anon_2_TPF_NOSHADOW as i32)) as u16),
             )
         });
-        (unsafe { Show_Mouse_153() });
+        (unsafe { Show_Mouse_154() });
     }
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct x_199_SyncCell<T>(T);
-impl<T> std::ops::Deref for x_199_SyncCell<T> {
+struct x_200_SyncCell<T>(T);
+impl<T> std::ops::Deref for x_200_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for x_199_SyncCell<T> {}
-unsafe impl<T> Send for x_199_SyncCell<T> {}
+unsafe impl<T> Sync for x_200_SyncCell<T> {}
+unsafe impl<T> Send for x_200_SyncCell<T> {}
 
-unsafe fn __static_init_x_199() -> x_199_SyncCell<i32> {
-    x_199_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_x_200() -> x_200_SyncCell<i32> {
+    x_200_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static x_199: std::sync::OnceLock<x_199_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static x_200: std::sync::OnceLock<x_200_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn x_199_get() -> &'static i32 {
-    &x_199.get_or_init(|| unsafe { __static_init_x_199() }).0
+pub unsafe fn x_200_get() -> &'static i32 {
+    &x_200.get_or_init(|| unsafe { __static_init_x_200() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn x_199_get_mut() -> &'static mut i32 {
-    let cell = x_199.get_or_init(|| unsafe { __static_init_x_199() });
-    &mut (*(cell as *const x_199_SyncCell<i32> as *mut x_199_SyncCell<i32>)).0
+pub unsafe fn x_200_get_mut() -> &'static mut i32 {
+    let cell = x_200.get_or_init(|| unsafe { __static_init_x_200() });
+    &mut (*(cell as *const x_200_SyncCell<i32> as *mut x_200_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct y_200_SyncCell<T>(T);
-impl<T> std::ops::Deref for y_200_SyncCell<T> {
+struct y_201_SyncCell<T>(T);
+impl<T> std::ops::Deref for y_201_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for y_200_SyncCell<T> {}
-unsafe impl<T> Send for y_200_SyncCell<T> {}
+unsafe impl<T> Sync for y_201_SyncCell<T> {}
+unsafe impl<T> Send for y_201_SyncCell<T> {}
 
-unsafe fn __static_init_y_200() -> y_200_SyncCell<i32> {
-    y_200_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_y_201() -> y_201_SyncCell<i32> {
+    y_201_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static y_200: std::sync::OnceLock<y_200_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static y_201: std::sync::OnceLock<y_201_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn y_200_get() -> &'static i32 {
-    &y_200.get_or_init(|| unsafe { __static_init_y_200() }).0
+pub unsafe fn y_201_get() -> &'static i32 {
+    &y_201.get_or_init(|| unsafe { __static_init_y_201() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn y_200_get_mut() -> &'static mut i32 {
-    let cell = y_200.get_or_init(|| unsafe { __static_init_y_200() });
-    &mut (*(cell as *const y_200_SyncCell<i32> as *mut y_200_SyncCell<i32>)).0
+pub unsafe fn y_201_get_mut() -> &'static mut i32 {
+    let cell = y_201.get_or_init(|| unsafe { __static_init_y_201() });
+    &mut (*(cell as *const y_201_SyncCell<i32> as *mut y_201_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct w_201_SyncCell<T>(T);
-impl<T> std::ops::Deref for w_201_SyncCell<T> {
+struct w_202_SyncCell<T>(T);
+impl<T> std::ops::Deref for w_202_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for w_201_SyncCell<T> {}
-unsafe impl<T> Send for w_201_SyncCell<T> {}
+unsafe impl<T> Sync for w_202_SyncCell<T> {}
+unsafe impl<T> Send for w_202_SyncCell<T> {}
 
-unsafe fn __static_init_w_201() -> w_201_SyncCell<i32> {
-    w_201_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_w_202() -> w_202_SyncCell<i32> {
+    w_202_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static w_201: std::sync::OnceLock<w_201_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static w_202: std::sync::OnceLock<w_202_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn w_201_get() -> &'static i32 {
-    &w_201.get_or_init(|| unsafe { __static_init_w_201() }).0
+pub unsafe fn w_202_get() -> &'static i32 {
+    &w_202.get_or_init(|| unsafe { __static_init_w_202() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn w_201_get_mut() -> &'static mut i32 {
-    let cell = w_201.get_or_init(|| unsafe { __static_init_w_201() });
-    &mut (*(cell as *const w_201_SyncCell<i32> as *mut w_201_SyncCell<i32>)).0
+pub unsafe fn w_202_get_mut() -> &'static mut i32 {
+    let cell = w_202.get_or_init(|| unsafe { __static_init_w_202() });
+    &mut (*(cell as *const w_202_SyncCell<i32> as *mut w_202_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct h_202_SyncCell<T>(T);
-impl<T> std::ops::Deref for h_202_SyncCell<T> {
+struct h_203_SyncCell<T>(T);
+impl<T> std::ops::Deref for h_203_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for h_202_SyncCell<T> {}
-unsafe impl<T> Send for h_202_SyncCell<T> {}
+unsafe impl<T> Sync for h_203_SyncCell<T> {}
+unsafe impl<T> Send for h_203_SyncCell<T> {}
 
-unsafe fn __static_init_h_202() -> h_202_SyncCell<i32> {
-    h_202_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_h_203() -> h_203_SyncCell<i32> {
+    h_203_SyncCell(unsafe {  0_i32 
     })
 }
 
 /// The static, initialised exactly once.
-pub static h_202: std::sync::OnceLock<h_202_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static h_203: std::sync::OnceLock<h_203_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn h_202_get() -> &'static i32 {
-    &h_202.get_or_init(|| unsafe { __static_init_h_202() }).0
+pub unsafe fn h_203_get() -> &'static i32 {
+    &h_203.get_or_init(|| unsafe { __static_init_h_203() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn h_202_get_mut() -> &'static mut i32 {
-    let cell = h_202.get_or_init(|| unsafe { __static_init_h_202() });
-    &mut (*(cell as *const h_202_SyncCell<i32> as *mut h_202_SyncCell<i32>)).0
+pub unsafe fn h_203_get_mut() -> &'static mut i32 {
+    let cell = h_203.get_or_init(|| unsafe { __static_init_h_203() });
+    &mut (*(cell as *const h_203_SyncCell<i32> as *mut h_203_SyncCell<i32>)).0
 }
-pub unsafe fn Wait_For_Focus_203() {
+pub unsafe fn Wait_For_Focus_204() {
     let mut focus_timer: CountDownTimerClass = std::mem::zeroed();
     (unsafe {
         CountDownTimerClass::Set(&raw mut focus_timer, (((5) * (60)) as i64), (true as i32))
     });
     (unsafe {
-        ShowWindow_167(
-            (*MainWindow_27_get_mut()),
+        ShowWindow_168(
+            (*MainWindow_28_get_mut()),
             3,
         )
     });
-    if !(*GameInFocus_25_get_mut()) {
+    if !(*GameInFocus_26_get_mut()) {
         (unsafe {
-            CCDebugString_163((c"C&C95 - Waiting for game to come into focus.".as_ptr()).cast_mut())
+            CCDebugString_164((c"C&C95 - Waiting for game to come into focus.".as_ptr()).cast_mut())
         });
         let mut __do_while = true;
         'loop_: while __do_while
-            || (!(*GameInFocus_25_get_mut()))
+            || (!(*GameInFocus_26_get_mut()))
         {
             __do_while = false;
-            (unsafe { CCDebugString_163((c".".as_ptr()).cast_mut()) });
+            (unsafe { CCDebugString_164((c".".as_ptr()).cast_mut()) });
             (unsafe { Keyboard::Check() });
             if !((unsafe { CountDownTimerClass::Time(&raw mut focus_timer) }) != 0) {
                 (unsafe {
-                    CCDebugString_163(
+                    CCDebugString_164(
                         (c"C&C95 - Calling SetForgroundWindow.\n".as_ptr()).cast_mut(),
                     )
                 });
                 (unsafe {
-                    SetForegroundWindow_168(
-                        (*MainWindow_27_get_mut()),
+                    SetForegroundWindow_169(
+                        (*MainWindow_28_get_mut()),
                     )
                 });
                 (unsafe {
-                    CCDebugString_163((c"C&C95 - Calling ShowWindow.\n".as_ptr()).cast_mut())
+                    CCDebugString_164((c"C&C95 - Calling ShowWindow.\n".as_ptr()).cast_mut())
                 });
                 (unsafe {
-                    ShowWindow_167(
-                        (*MainWindow_27_get_mut()),
+                    ShowWindow_168(
+                        (*MainWindow_28_get_mut()),
                         3,
                     )
                 });
@@ -13097,14 +13115,14 @@ pub unsafe fn Wait_For_Focus_203() {
                 });
             }
         }
-        (unsafe { CCDebugString_163((c"\n".as_ptr()).cast_mut()) });
-        (*AllSurfaces_20_get_mut()).SurfacesRestored = 0;
+        (unsafe { CCDebugString_164((c"\n".as_ptr()).cast_mut()) });
+        (*AllSurfaces_21_get_mut()).SurfacesRestored = 0;
     }
 }
-pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
+pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
-            &raw mut (*SeenBuff_17_get_mut()),
+            &raw mut (*SeenBuff_18_get_mut()),
         )
     }) == (320))
     {
@@ -13130,7 +13148,7 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
     let mut player_joined: bool = false;
     let mut join_timer: CountDownTimerClass = std::mem::zeroed();
     (unsafe {
-        Fancy_Text_Print_139(
+        Fancy_Text_Print_140(
             0,
             0_u32,
             0_u32,
@@ -13140,11 +13158,11 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
         )
     });
     (unsafe {
-        Format_Window_String_143(
-            ((unsafe { Text_String_15(728) }) as *mut c_char),
+        Format_Window_String_144(
+            ((unsafe { Text_String_16(728) }) as *mut c_char),
             (unsafe {
                 GraphicViewPortClass::Get_Height(
-                    &raw mut (*SeenBuff_17_get_mut()),
+                    &raw mut (*SeenBuff_18_get_mut()),
                 )
             }),
             &mut width,
@@ -13171,17 +13189,17 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
     let mut whahoppa: JoinEventType = 0_u32;
     let mut up_button: *const c_void = std::ptr::null();
     let mut down_button: *const c_void = std::ptr::null();
-    if (*InMainLoop_26_get_mut()) {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
+    if (*InMainLoop_27_get_mut()) {
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
     } else {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
     }
     let mut commands: *mut GadgetClass = std::ptr::null_mut();
     let mut playerlist: ColorListClass = std::mem::zeroed();
     ColorListClass::construct_1(&raw mut playerlist, 
-            (anon_204_BUTTON_PLAYERLIST as i32),
+            (anon_205_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -13193,7 +13211,7 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
         );
     let mut cancelbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut cancelbtn, 
-            (anon_204_BUTTON_CANCEL as u32),
+            (anon_205_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -13205,7 +13223,7 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
             (false as i32)
         );
     (unsafe {
-        CCDebugString_163(
+        CCDebugString_164(
             (c"C&C95 - In new game dialog - initialising lists.\n".as_ptr()).cast_mut(),
         )
     });
@@ -13216,24 +13234,24 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
         cnc_sprintf(
             credbuf.as_mut_ptr(),
             c"%d".as_ptr(),
-            Box::new([(*MPlayerCredits_61_get_mut()).into()]),
+            Box::new([(*MPlayerCredits_62_get_mut()).into()]),
         )
     });
-    old_cred = (*MPlayerCredits_61_get_mut());
-    (*Special_35_get_mut()).IsTGrowth =
-        ((*MPlayerTiberium_62_get_mut()) as u32);
-    (*Special_35_get_mut()).IsTSpread =
-        ((*MPlayerTiberium_62_get_mut()) as u32);
+    old_cred = (*MPlayerCredits_62_get_mut());
+    (*Special_36_get_mut()).IsTGrowth =
+        ((*MPlayerTiberium_63_get_mut()) as u32);
+    (*Special_36_get_mut()).IsTSpread =
+        ((*MPlayerTiberium_63_get_mut()) as u32);
     transmit = 0;
     i = 0;
     'loop_: while ((i) < (6)) {
         'for_body: {
-            (*ColorUsed_72_get_mut())[(i) as usize] = 0;
+            (*ColorUsed_73_get_mut())[(i) as usize] = 0;
         }
         i.postfix_inc();
     }
-    (*ColorUsed_72_get_mut())
-        [(*MPlayerColorIdx_57_get_mut()) as usize] = 1;
+    (*ColorUsed_73_get_mut())
+        [(*MPlayerColorIdx_58_get_mut()) as usize] = 1;
     (unsafe {
         ColorListClass::Set_Selected_Style(
             &raw mut playerlist,
@@ -13242,7 +13260,7 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
         )
     });
     item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(((12) + (4)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-    if (((*MPlayerHouse_59_get_mut()) as i32)
+    if (((*MPlayerHouse_60_get_mut()) as i32)
         == (HousesType_HOUSE_GOOD as i32))
     {
         (unsafe {
@@ -13250,8 +13268,8 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
-                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                    CrtArg::Str((unsafe { Text_String_15(241) })),
+                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                    CrtArg::Str((unsafe { Text_String_16(241) })),
                 ]),
             )
         });
@@ -13261,8 +13279,8 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
-                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                    CrtArg::Str((unsafe { Text_String_15(242) })),
+                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                    CrtArg::Str((unsafe { Text_String_16(242) })),
                 ]),
             )
         });
@@ -13271,37 +13289,37 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
         ColorListClass::Add_Item_3(
             &raw mut playerlist,
             (item).cast_const(),
-            ((*MPlayerTColors_70_get_mut())
-                [(*MPlayerColorIdx_57_get_mut()) as usize]
+            ((*MPlayerTColors_71_get_mut())
+                [(*MPlayerColorIdx_58_get_mut()) as usize]
                 as c_char),
         )
     });
-    (unsafe { Wait_For_Focus_203() });
+    (unsafe { Wait_For_Focus_204() });
     (unsafe {
-        CCDebugString_163((c"C&C95 - About to uncompress title page.\n".as_ptr()).cast_mut())
+        CCDebugString_164((c"C&C95 - About to uncompress title page.\n".as_ptr()).cast_mut())
     });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { CCDebugString_163((c"C&C95 - About to set the palette.\n".as_ptr()).cast_mut()) });
-    (unsafe { Set_Palette_147((*Palette_21_get_mut())) });
-    (unsafe { CCDebugString_163((c"C&C95 - Palette was set OK.\n".as_ptr()).cast_mut()) });
-    if ((*LogicPage_19_get_mut())
-        != (&raw mut (*SeenBuff_17_get_mut())
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { CCDebugString_164((c"C&C95 - About to set the palette.\n".as_ptr()).cast_mut()) });
+    (unsafe { Set_Palette_148((*Palette_22_get_mut())) });
+    (unsafe { CCDebugString_164((c"C&C95 - Palette was set OK.\n".as_ptr()).cast_mut()) });
+    if ((*LogicPage_20_get_mut())
+        != (&raw mut (*SeenBuff_18_get_mut())
             as *mut GraphicViewPortClass))
-        && ((*LogicPage_19_get_mut())
-            != (&raw mut (*HidPage_18_get_mut())
+        && ((*LogicPage_20_get_mut())
+            != (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass))
     {
-        (unsafe { CCDebugString_163((c"C&C95 - Logic page invalid".as_ptr()).cast_mut()) });
+        (unsafe { CCDebugString_164((c"C&C95 - Logic page invalid".as_ptr()).cast_mut()) });
         (unsafe {
-            Set_Logic_Page_148(&mut (*SeenBuff_17_get_mut()))
+            Set_Logic_Page_149(&mut (*SeenBuff_18_get_mut()))
         });
     }
     let mut a_buffer: [c_char; 128] = [(0 as c_char); 128];
@@ -13311,43 +13329,43 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
             c"Number of players:%d".as_ptr(),
             Box::new([(unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             })
             .into()]),
         )
     });
-    (unsafe { CCDebugString_163(a_buffer.as_mut_ptr()) });
-    (unsafe { CCDebugString_163((c"C&C95 - About to reveal mouse\n".as_ptr()).cast_mut()) });
-    'loop_: while ((unsafe { Get_Mouse_State_155() }) > (0)) {
-        (unsafe { Show_Mouse_153() });
+    (unsafe { CCDebugString_164(a_buffer.as_mut_ptr()) });
+    (unsafe { CCDebugString_164((c"C&C95 - About to reveal mouse\n".as_ptr()).cast_mut()) });
+    'loop_: while ((unsafe { Get_Mouse_State_156() }) > (0)) {
+        (unsafe { Show_Mouse_154() });
     }
-    (unsafe { CCDebugString_163((c"C&C95 - Entering join dialogue loop\n".as_ptr()).cast_mut()) });
+    (unsafe { CCDebugString_164((c"C&C95 - Entering join dialogue loop\n".as_ptr()).cast_mut()) });
     'loop_: while process {
-        if ((*AllSurfaces_20_get_mut()).SurfacesRestored != 0)
+        if ((*AllSurfaces_21_get_mut()).SurfacesRestored != 0)
         {
-            (*AllSurfaces_20_get_mut()).SurfacesRestored = 0;
+            (*AllSurfaces_21_get_mut()).SurfacesRestored = 0;
             display = RedrawType_3_REDRAW_ALL;
         }
         if (display != 0) {
-            (unsafe { Hide_Mouse_154() });
+            (unsafe { Hide_Mouse_155() });
             if ((display as i32) >= (RedrawType_3_REDRAW_BACKGROUND as i32)) {
                 (unsafe {
-                    Load_Title_Screen_145(
+                    Load_Title_Screen_146(
                         (c"HTITLE.PCX".as_ptr()).cast_mut(),
-                        (&raw mut (*HidPage_18_get_mut())
+                        (&raw mut (*HidPage_19_get_mut())
                             as *mut GraphicViewPortClass),
-                        (*Palette_21_get_mut()),
+                        (*Palette_22_get_mut()),
                     )
                 });
-                (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
+                (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
                 (unsafe {
-                    Set_Palette_147((*Palette_21_get_mut()))
+                    Set_Palette_148((*Palette_22_get_mut()))
                 });
-                (unsafe { Dialog_Box_140(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
-                (unsafe { Draw_Caption_141(0, d_dialog_x, d_dialog_y, d_dialog_w) });
+                (unsafe { Dialog_Box_141(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
+                (unsafe { Draw_Caption_142(0, d_dialog_x, d_dialog_y, d_dialog_w) });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         728,
                         (((d_dialog_cx) - ((width) / (2))) as u32),
                         (((d_dialog_y) + ((25) * (factor))) as u32),
@@ -13361,43 +13379,43 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
             if ((display as i32) >= (RedrawType_3_REDRAW_BUTTONS as i32)) {
                 (unsafe { GadgetClass::Draw_All(&raw mut (*commands), true) });
             }
-            (unsafe { Show_Mouse_153() });
+            (unsafe { Show_Mouse_154() });
             display = RedrawType_3_REDRAW_NONE;
         }
         input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
         'switch: {
             match { input } {
                 __v if __v == ((anon_3_KN_ESC) as i32)
-                    || __v == ((anon_204_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
+                    || __v == ((anon_205_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
                 {
                     {
                         let mut byte_0 =
-                            ((&raw mut (*GPacket_46_get_mut())
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void) as *mut u8;
                         for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                             *byte_0.offset(offset as isize) = 0 as u8;
                         }
-                        ((&raw mut (*GPacket_46_get_mut())
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void)
                     };
-                    (*GPacket_46_get_mut()).Command =
+                    (*GPacket_47_get_mut()).Command =
                         NetCommandType_NET_SIGN_OFF;
                     (unsafe {
                         cnc_strcpy(
-                            (*GPacket_46_get_mut())
+                            (*GPacket_47_get_mut())
                                 .Name
                                 .as_mut_ptr(),
-                            ((*MPlayerName_50_get_mut())
+                            ((*MPlayerName_51_get_mut())
                                 .as_mut_ptr())
                             .cast_const(),
                         )
                     });
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -13407,8 +13425,8 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                     });
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -13418,23 +13436,23 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                     });
                     'loop_: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) > (0))
                         && ((unsafe {
                             IPXManagerClass::Service(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                             )
                         }) != (0))
                     {}
                     'loop_: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) > (0))
                         && ((unsafe {
                             IPXManagerClass::Service(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                             )
                         }) != (0))
                     {}
@@ -13442,22 +13460,22 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                     'loop_: while ((i)
                         < (unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Count(
-                                &raw const (*Players_80_get_mut()),
+                                &raw const (*Players_81_get_mut()),
                             )
                         }))
                     {
                         'for_body: {
                             (unsafe {
                                 IPXManagerClass::Send_Global_Message(
-                                    &raw mut (*Ipx_28_get_mut()),
-                                    ((&raw mut (*GPacket_46_get_mut())
+                                    &raw mut (*Ipx_29_get_mut()),
+                                    ((&raw mut (*GPacket_47_get_mut())
                                         as *mut GlobalPacketType)
                                         as *mut c_void),
                                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                                     1,
                                     (&mut ((*(*(unsafe {
                                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                            &raw mut (*Players_80_get_mut()),
+                                            &raw mut (*Players_81_get_mut()),
                                             i,
                                         )
                                     })))
@@ -13467,7 +13485,7 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                             });
                             (unsafe {
                                 IPXManagerClass::Service(
-                                    &raw mut (*Ipx_28_get_mut()),
+                                    &raw mut (*Ipx_29_get_mut()),
                                 )
                             });
                         }
@@ -13475,35 +13493,35 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                     }
                     'loop_: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) > (0))
                         && ((unsafe {
                             IPXManagerClass::Service(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                             )
                         }) != (0))
                     {}
-                    (*MPlayerGameName_51_get_mut())
+                    (*MPlayerGameName_52_get_mut())
                         [(0) as usize] = (0 as c_char);
                     process = false;
                     rc = (false as i32);
                     (unsafe {
-                        Send_Data_To_DDE_Server_169(
+                        Send_Data_To_DDE_Server_170(
                             (c"Hello".as_ptr()).cast_mut(),
                             ((cnc_strlen(c"Hello".as_ptr())) as i32),
-                            (anon_30_DDE_CONNECTION_FAILED as i32),
+                            (anon_31_DDE_CONNECTION_FAILED as i32),
                         )
                     });
-                    (*GameStatisticsPacketSent_78_get_mut()) =
+                    (*GameStatisticsPacketSent_79_get_mut()) =
                         false;
-                    (unsafe { Spawn_WChat_166(false) });
+                    (unsafe { Spawn_WChat_167(false) });
                     break 'switch;
                 }
                 _ => {
                     if ((unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Count(
-                            &raw const (*Players_80_get_mut()),
+                            &raw const (*Players_81_get_mut()),
                         )
                     }) > (0))
                     {
@@ -13523,13 +13541,13 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                             }
                         }
                         (unsafe {
-                            CCDebugString_163((c"C&C95 - Join timer expired\n".as_ptr()).cast_mut())
+                            CCDebugString_164((c"C&C95 - Join timer expired\n".as_ptr()).cast_mut())
                         });
                         i = ((unsafe {
-                            MAX_170(
+                            MAX_171(
                                 (unsafe {
                                     IPXManagerClass::Global_Response_Time(
-                                        &raw mut (*Ipx_28_get_mut()),
+                                        &raw mut (*Ipx_29_get_mut()),
                                     )
                                 })
                                 .wrapping_mul(2_u64),
@@ -13538,21 +13556,21 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                         }) as i32);
                         'loop_: while (((unsafe {
                             TimerClass::Time(
-                                &raw mut (*TickCount_16_get_mut()),
+                                &raw mut (*TickCount_17_get_mut()),
                             )
                         }) - (ok_timer))
                             < (i as i64))
                         {
                             (unsafe {
                                 IPXManagerClass::Service(
-                                    &raw mut (*Ipx_28_get_mut()),
+                                    &raw mut (*Ipx_29_get_mut()),
                                 )
                             });
                         }
-                        if ((*MPlayerSolo_65_get_mut()) != 0)
+                        if ((*MPlayerSolo_66_get_mut()) != 0)
                             || ((unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                                    &raw const (*Players_80_get_mut()),
+                                    &raw const (*Players_81_get_mut()),
                                 )
                             }) > (0))
                         {
@@ -13580,11 +13598,11 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                 }
             }
         };
-        whahoppa = (unsafe { Get_NewGame_Responses_197((&mut playerlist as *mut ColorListClass)) });
+        whahoppa = (unsafe { Get_NewGame_Responses_198((&mut playerlist as *mut ColorListClass)) });
         if ((whahoppa as i32) == (JoinEventType_EV_NEW_PLAYER as i32)) {
             ok_timer = (unsafe {
                 TimerClass::Time(
-                    &raw mut (*TickCount_16_get_mut()),
+                    &raw mut (*TickCount_17_get_mut()),
                 )
             });
             transmit = 1;
@@ -13598,93 +13616,93 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     {
                         let mut byte_0 =
-                            ((&raw mut (*GPacket_46_get_mut())
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void) as *mut u8;
                         for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                             *byte_0.offset(offset as isize) = 0 as u8;
                         }
-                        ((&raw mut (*GPacket_46_get_mut())
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void)
                     };
-                    (*GPacket_46_get_mut()).Command =
+                    (*GPacket_47_get_mut()).Command =
                         NetCommandType_NET_GAME_OPTIONS;
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .Scenario =
-                        ((*ScenarioIdx_38_get_mut()) as u8);
-                    (*GPacket_46_get_mut())
+                        ((*ScenarioIdx_39_get_mut()) as u8);
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .Credits =
-                        ((*MPlayerCredits_61_get_mut())
+                        ((*MPlayerCredits_62_get_mut())
                             as u32);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsBases =
-                        ((*MPlayerBases_60_get_mut()) as u32);
-                    (*GPacket_46_get_mut())
+                        ((*MPlayerBases_61_get_mut()) as u32);
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsTiberium =
-                        ((*MPlayerTiberium_62_get_mut())
+                        ((*MPlayerTiberium_63_get_mut())
                             as u32);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsGoodies =
-                        ((*MPlayerGoodies_63_get_mut())
+                        ((*MPlayerGoodies_64_get_mut())
                             as u32);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .IsGhosties =
-                        ((*MPlayerGhosts_64_get_mut()) as u32);
-                    (*GPacket_46_get_mut())
+                        ((*MPlayerGhosts_65_get_mut()) as u32);
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .BuildLevel =
-                        ((*BuildLevel_74_get_mut()) as u8);
-                    (*GPacket_46_get_mut())
+                        ((*BuildLevel_75_get_mut()) as u8);
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .UnitCount =
-                        ((*MPlayerUnitCount_66_get_mut())
+                        ((*MPlayerUnitCount_67_get_mut())
                             as u8);
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
-                        .Seed = (*Seed_75_get_mut());
-                    (*GPacket_46_get_mut())
+                        .Seed = (*Seed_76_get_mut());
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
-                        .Special = (*Special_35_get_mut());
-                    (*GPacket_46_get_mut())
+                        .Special = (*Special_36_get_mut());
+                    (*GPacket_47_get_mut())
                         .U
                         .ScenarioInfo
                         .GameSpeed =
-                        (*Options_32_get_mut()).GameSpeed;
+                        (*Options_33_get_mut()).GameSpeed;
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             1,
                             (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -13698,43 +13716,43 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
         }
         if (((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) - (ping_timer))
             > (15_i64))
         {
             {
-                let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+                let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
                     as *mut u8;
                 for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
-                ((&raw mut (*GPacket_46_get_mut())
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
             };
-            (*GPacket_46_get_mut()).Command =
+            (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_PING;
             i = 0;
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             1,
                             (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -13746,37 +13764,37 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
             }
             ping_timer = (unsafe {
                 TimerClass::Time(
-                    &raw mut (*TickCount_16_get_mut()),
+                    &raw mut (*TickCount_17_get_mut()),
                 )
             });
         }
         (unsafe {
             IPXManagerClass::Service(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         });
-        (unsafe { Call_Back_115() });
+        (unsafe { Call_Back_116() });
     }
-    (unsafe { CCDebugString_163((c"C&C95 - Exited process loop\n".as_ptr()).cast_mut()) });
+    (unsafe { CCDebugString_164((c"C&C95 - Exited process loop\n".as_ptr()).cast_mut()) });
     if (rc != 0) {
-        (*MPlayerCount_55_get_mut()) = ((unsafe {
+        (*MPlayerCount_56_get_mut()) = ((unsafe {
             DynamicVectorClass_NodeNameType_ptr_::Count(
-                &raw const (*Players_80_get_mut()),
+                &raw const (*Players_81_get_mut()),
             )
         }) + (1));
-        (*MPlayerLocalID_56_get_mut()) = ((unsafe {
-            Build_MPlayerID_23(
-                (*MPlayerColorIdx_57_get_mut()),
-                (*MPlayerHouse_59_get_mut()),
+        (*MPlayerLocalID_57_get_mut()) = ((unsafe {
+            Build_MPlayerID_24(
+                (*MPlayerColorIdx_58_get_mut()),
+                (*MPlayerHouse_60_get_mut()),
             )
         }) as u8);
-        (*Scenario_37_get_mut()) =
-            ((*ScenarioIdx_38_get_mut()) as u32);
-        (*MPlayerMaxAhead_67_get_mut()) = (unsafe {
-            MAX_170(
+        (*Scenario_38_get_mut()) =
+            ((*ScenarioIdx_39_get_mut()) as u32);
+        (*MPlayerMaxAhead_68_get_mut()) = (unsafe {
+            MAX_171(
                 ((unsafe {
                     IPXManagerClass::Global_Response_Time(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 })
                 .wrapping_div(8_u64)),
@@ -13784,29 +13802,29 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
             )
         });
         (unsafe {
-            CCDebugString_163((c"C&C95 - Sending the \'GO\' packet\n".as_ptr()).cast_mut())
+            CCDebugString_164((c"C&C95 - Sending the \'GO\' packet\n".as_ptr()).cast_mut())
         });
         {
-            let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+            let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
                 as *mut u8;
             for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                 *byte_0.offset(offset as isize) = 0 as u8;
             }
-            ((&raw mut (*GPacket_46_get_mut())
+            ((&raw mut (*GPacket_47_get_mut())
                 as *mut GlobalPacketType) as *mut c_void)
         };
-        (*GPacket_46_get_mut()).Command =
+        (*GPacket_47_get_mut()).Command =
             NetCommandType_NET_GO;
-        (*GPacket_46_get_mut())
+        (*GPacket_47_get_mut())
             .U
             .ResponseTime
-            .OneWay = ((*MPlayerMaxAhead_67_get_mut()) as i32);
+            .OneWay = ((*MPlayerMaxAhead_68_get_mut()) as i32);
         i = 0;
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
@@ -13818,7 +13836,7 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                         c"Sending \'GO\' packet to address %d\n".as_ptr(),
                         Box::new([((*((&mut ((*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         })))
@@ -13827,18 +13845,18 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                             .into()]),
                     )
                 });
-                (unsafe { CCDebugString_163(flopbuf.as_mut_ptr()) });
+                (unsafe { CCDebugString_164(flopbuf.as_mut_ptr()) });
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         1,
                         (&mut ((*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         })))
@@ -13847,13 +13865,13 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                 });
                 'loop_: while ((unsafe {
                     IPXManagerClass::Global_Num_Send(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) > (0))
                 {
                     (unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     });
                 }
@@ -13864,7 +13882,7 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             }))
         {
@@ -13872,27 +13890,27 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                 id = ((unsafe {
                     let _c_idx: i32 = ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
-                    .Player
+                    .U.Player
                     .Color as i32);
                     let _htype: HousesType = (*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
-                    .Player
+                    .U.Player
                     .House;
-                    Build_MPlayerID_23(_c_idx, _htype)
+                    Build_MPlayerID_24(_c_idx, _htype)
                 }) as u8);
                 tmp_id[(i) as usize] = id;
                 (unsafe {
                     let _name: *mut c_char = (*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
@@ -13900,14 +13918,14 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                     .as_mut_ptr();
                     let _address: *mut IPXAddressClass = (&mut ((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             i,
                         )
                     })))
                     .Address)
                         as *mut IPXAddressClass);
                     IPXManagerClass::Create_Connection(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                         (id as i32),
                         _name,
                         _address,
@@ -13916,15 +13934,15 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
             }
             i.postfix_inc();
         }
-        tmp_id[(i) as usize] = (*MPlayerLocalID_56_get_mut());
+        tmp_id[(i) as usize] = (*MPlayerLocalID_57_get_mut());
         i = 0;
-        'loop_: while ((i) < (*MPlayerCount_55_get_mut())) {
+        'loop_: while ((i) < (*MPlayerCount_56_get_mut())) {
             'for_body: {
                 min_index = 0;
                 min_id = 255_u8;
                 j = 0;
                 'loop_: while ((j)
-                    < (*MPlayerCount_55_get_mut()))
+                    < (*MPlayerCount_56_get_mut()))
                 {
                     'for_body: {
                         if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
@@ -13934,25 +13952,25 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                     }
                     j.postfix_inc();
                 }
-                (*MPlayerID_53_get_mut())[(i) as usize] =
+                (*MPlayerID_54_get_mut())[(i) as usize] =
                     tmp_id[(min_index) as usize];
                 tmp_id[(min_index) as usize] = 255_u8;
             }
             i.postfix_inc();
         }
         i = 0;
-        'loop_: while ((i) < (*MPlayerCount_55_get_mut())) {
+        'loop_: while ((i) < (*MPlayerCount_56_get_mut())) {
             'for_body: {
-                if (((*MPlayerID_53_get_mut())[(i) as usize]
+                if (((*MPlayerID_54_get_mut())[(i) as usize]
                     as i32)
-                    == ((*MPlayerLocalID_56_get_mut()) as i32))
+                    == ((*MPlayerLocalID_57_get_mut()) as i32))
                 {
                     (unsafe {
                         cnc_strcpy(
-                            (*MPlayerNames_52_get_mut())
+                            (*MPlayerNames_53_get_mut())
                                 [(i) as usize]
                                 .as_mut_ptr(),
-                            ((*MPlayerName_50_get_mut())
+                            ((*MPlayerName_51_get_mut())
                                 .as_mut_ptr())
                             .cast_const(),
                         )
@@ -13960,13 +13978,13 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
                 } else {
                     (unsafe {
                         let ___dest: *mut c_char =
-                            (*MPlayerNames_52_get_mut())
+                            (*MPlayerNames_53_get_mut())
                                 [(i) as usize]
                                 .as_mut_ptr();
                         let ___src: *const c_char = (unsafe {
                             IPXManagerClass::Connection_Name(
-                                &raw mut (*Ipx_28_get_mut()),
-                                ((*MPlayerID_53_get_mut())
+                                &raw mut (*Ipx_29_get_mut()),
+                                ((*MPlayerID_54_get_mut())
                                     [(i) as usize] as i32),
                             )
                         })
@@ -13981,53 +13999,53 @@ pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
     (unsafe {
         let _retrydelta: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_add(2_u64);
         let _timeout: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_mul(4_u64);
         IPXManagerClass::Set_Timing(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             _retrydelta,
             (-1_i32 as u64),
             _timeout,
         )
     });
-    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
-    (unsafe { Hide_Mouse_154() });
+    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+    (unsafe { Hide_Mouse_155() });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { Show_Mouse_153() });
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { Show_Mouse_154() });
     if (rc != 0) {
-        (unsafe { Wait_For_Focus_203() });
+        (unsafe { Wait_For_Focus_204() });
     }
     return (rc);
 }
-pub type anon_204 = u32;
-pub const anon_204_BUTTON_CANCEL: anon_204 = 100;
-pub const anon_204_BUTTON_PLAYERLIST: anon_204 = 101;
+pub type anon_205 = u32;
+pub const anon_205_BUTTON_CANCEL: anon_205 = 100;
+pub const anon_205_BUTTON_PLAYERLIST: anon_205 = 101;
 pub type RedrawType_3 = u32;
 pub const RedrawType_3_REDRAW_NONE: RedrawType_3 = 0;
 pub const RedrawType_3_REDRAW_MESSAGE: RedrawType_3 = 1;
 pub const RedrawType_3_REDRAW_BUTTONS: RedrawType_3 = 2;
 pub const RedrawType_3_REDRAW_BACKGROUND: RedrawType_3 = 3;
 pub const RedrawType_3_REDRAW_ALL: RedrawType_3 = 3;
-pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
+pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
-            &raw mut (*SeenBuff_17_get_mut()),
+            &raw mut (*SeenBuff_18_get_mut()),
         )
     }) == (320))
     {
@@ -14058,7 +14076,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
     let mut width: i32 = ((120) * (factor));
     let mut height: i32 = ((80) * (factor));
     (unsafe {
-        Fancy_Text_Print_139(
+        Fancy_Text_Print_140(
             0,
             0_u32,
             0_u32,
@@ -14068,11 +14086,11 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         )
     });
     (unsafe {
-        Format_Window_String_143(
-            ((unsafe { Text_String_15(728) }) as *mut c_char),
+        Format_Window_String_144(
+            ((unsafe { Text_String_16(728) }) as *mut c_char),
             (unsafe {
                 GraphicViewPortClass::Get_Height(
-                    &raw mut (*SeenBuff_17_get_mut()),
+                    &raw mut (*SeenBuff_18_get_mut()),
                 )
             }),
             &mut width,
@@ -14100,17 +14118,17 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
     let mut who: *mut NodeNameType = std::ptr::null_mut();
     let mut up_button: *const c_void = std::ptr::null();
     let mut down_button: *const c_void = std::ptr::null();
-    if (*InMainLoop_26_get_mut()) {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
+    if (*InMainLoop_27_get_mut()) {
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN.SHP".as_ptr()).cast_mut()) });
     } else {
-        up_button = (unsafe { Hires_Retrieve_149((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
-        down_button = (unsafe { Hires_Retrieve_149((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
+        up_button = (unsafe { Hires_Retrieve_150((c"BTN-UP2.SHP".as_ptr()).cast_mut()) });
+        down_button = (unsafe { Hires_Retrieve_150((c"BTN-DN2.SHP".as_ptr()).cast_mut()) });
     }
     let mut commands: *mut GadgetClass = std::ptr::null_mut();
     let mut playerlist: ColorListClass = std::mem::zeroed();
     ColorListClass::construct_1(&raw mut playerlist, 
-            (anon_205_BUTTON_PLAYERLIST as i32),
+            (anon_206_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -14122,7 +14140,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         );
     let mut gamelist: ListClass = std::mem::zeroed();
     ListClass::construct_1(&raw mut gamelist, 
-            (anon_205_BUTTON_GAMELIST as i32),
+            (anon_206_BUTTON_GAMELIST as i32),
             d_gamelist_x,
             d_gamelist_y,
             d_gamelist_w,
@@ -14134,7 +14152,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         );
     let mut cancelbtn: TextButtonClass = std::mem::zeroed();
     TextButtonClass::construct_2(&raw mut cancelbtn, 
-            (anon_205_BUTTON_CANCEL as u32),
+            (anon_206_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -14153,7 +14171,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         )
     });
     (unsafe {
-        Fancy_Text_Print_138(
+        Fancy_Text_Print_139(
             c"".as_ptr(),
             0_u32,
             0_u32,
@@ -14165,35 +14183,35 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         )
     });
     (unsafe {
-        CCDebugString_163((c"C&C95 - About to call Send_Join_Queries.\n".as_ptr()).cast_mut())
+        CCDebugString_164((c"C&C95 - About to call Send_Join_Queries.\n".as_ptr()).cast_mut())
     });
-    (unsafe { Send_Join_Queries_187(game_index, 1, 0) });
-    (unsafe { Wait_For_Focus_203() });
+    (unsafe { Send_Join_Queries_188(game_index, 1, 0) });
+    (unsafe { Wait_For_Focus_204() });
     (unsafe {
-        CCDebugString_163((c"C&C95 - About to uncompress title page.\n".as_ptr()).cast_mut())
+        CCDebugString_164((c"C&C95 - About to uncompress title page.\n".as_ptr()).cast_mut())
     });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { CCDebugString_163((c"C&C95 - About to set the palette.\n".as_ptr()).cast_mut()) });
-    (unsafe { Set_Palette_147((*Palette_21_get_mut())) });
-    (unsafe { CCDebugString_163((c"C&C95 - Palette was set OK.\n".as_ptr()).cast_mut()) });
-    if ((*LogicPage_19_get_mut())
-        != (&raw mut (*SeenBuff_17_get_mut())
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { CCDebugString_164((c"C&C95 - About to set the palette.\n".as_ptr()).cast_mut()) });
+    (unsafe { Set_Palette_148((*Palette_22_get_mut())) });
+    (unsafe { CCDebugString_164((c"C&C95 - Palette was set OK.\n".as_ptr()).cast_mut()) });
+    if ((*LogicPage_20_get_mut())
+        != (&raw mut (*SeenBuff_18_get_mut())
             as *mut GraphicViewPortClass))
-        && ((*LogicPage_19_get_mut())
-            != (&raw mut (*HidPage_18_get_mut())
+        && ((*LogicPage_20_get_mut())
+            != (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass))
     {
-        (unsafe { CCDebugString_163((c"C&C95 - Logic page invalid\n".as_ptr()).cast_mut()) });
+        (unsafe { CCDebugString_164((c"C&C95 - Logic page invalid\n".as_ptr()).cast_mut()) });
         (unsafe {
-            Set_Logic_Page_148(&mut (*SeenBuff_17_get_mut()))
+            Set_Logic_Page_149(&mut (*SeenBuff_18_get_mut()))
         });
     }
     let mut a_buffer: [c_char; 128] = [(0 as c_char); 128];
@@ -14203,43 +14221,43 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             c"C&C95 - Number of players:%d\n".as_ptr(),
             Box::new([(unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             })
             .into()]),
         )
     });
-    (unsafe { CCDebugString_163(a_buffer.as_mut_ptr()) });
-    (unsafe { CCDebugString_163((c"C&C95 - About to reveal mouse\n".as_ptr()).cast_mut()) });
-    'loop_: while ((unsafe { Get_Mouse_State_155() }) > (0)) {
-        (unsafe { Show_Mouse_153() });
+    (unsafe { CCDebugString_164(a_buffer.as_mut_ptr()) });
+    (unsafe { CCDebugString_164((c"C&C95 - About to reveal mouse\n".as_ptr()).cast_mut()) });
+    'loop_: while ((unsafe { Get_Mouse_State_156() }) > (0)) {
+        (unsafe { Show_Mouse_154() });
     }
-    (unsafe { CCDebugString_163((c"C&C95 - Entering join dialogue loop\n".as_ptr()).cast_mut()) });
+    (unsafe { CCDebugString_164((c"C&C95 - Entering join dialogue loop\n".as_ptr()).cast_mut()) });
     'loop_: while process {
-        if ((*AllSurfaces_20_get_mut()).SurfacesRestored != 0)
+        if ((*AllSurfaces_21_get_mut()).SurfacesRestored != 0)
         {
-            (*AllSurfaces_20_get_mut()).SurfacesRestored = 0;
+            (*AllSurfaces_21_get_mut()).SurfacesRestored = 0;
             display = RedrawType_4_REDRAW_ALL;
         }
         if (display != 0) {
-            (unsafe { Hide_Mouse_154() });
+            (unsafe { Hide_Mouse_155() });
             if ((display as i32) >= (RedrawType_4_REDRAW_BACKGROUND as i32)) {
                 (unsafe {
-                    Load_Title_Screen_145(
+                    Load_Title_Screen_146(
                         (c"HTITLE.PCX".as_ptr()).cast_mut(),
-                        (&raw mut (*HidPage_18_get_mut())
+                        (&raw mut (*HidPage_19_get_mut())
                             as *mut GraphicViewPortClass),
-                        (*Palette_21_get_mut()),
+                        (*Palette_22_get_mut()),
                     )
                 });
-                (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
+                (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
                 (unsafe {
-                    Set_Palette_147((*Palette_21_get_mut()))
+                    Set_Palette_148((*Palette_22_get_mut()))
                 });
-                (unsafe { Dialog_Box_140(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
-                (unsafe { Draw_Caption_141(0, d_dialog_x, d_dialog_y, d_dialog_w) });
+                (unsafe { Dialog_Box_141(d_dialog_x, d_dialog_y, d_dialog_w, d_dialog_h) });
+                (unsafe { Draw_Caption_142(0, d_dialog_x, d_dialog_y, d_dialog_w) });
                 (unsafe {
-                    Fancy_Text_Print_139(
+                    Fancy_Text_Print_140(
                         728,
                         (((d_dialog_cx) - ((width) / (2))) as u32),
                         (((d_dialog_y) + ((25) * (factor))) as u32),
@@ -14259,35 +14277,35 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             if ((display as i32) >= (RedrawType_4_REDRAW_BUTTONS as i32)) {
                 (unsafe { GadgetClass::Draw_All(&raw mut (*commands), true) });
             }
-            (unsafe { Show_Mouse_153() });
+            (unsafe { Show_Mouse_154() });
             display = RedrawType_4_REDRAW_NONE;
         }
         input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
         'switch: {
             match { input } {
                 __v if __v == ((anon_3_KN_ESC) as i32)
-                    || __v == ((anon_205_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
+                    || __v == ((anon_206_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
                 {
                     {
                         let mut byte_0 =
-                            ((&raw mut (*GPacket_46_get_mut())
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void) as *mut u8;
                         for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                             *byte_0.offset(offset as isize) = 0 as u8;
                         }
-                        ((&raw mut (*GPacket_46_get_mut())
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void)
                     };
-                    (*GPacket_46_get_mut()).Command =
+                    (*GPacket_47_get_mut()).Command =
                         NetCommandType_NET_SIGN_OFF;
                     (unsafe {
                         cnc_strcpy(
-                            (*GPacket_46_get_mut())
+                            (*GPacket_47_get_mut())
                                 .Name
                                 .as_mut_ptr(),
-                            ((*MPlayerName_50_get_mut())
+                            ((*MPlayerName_51_get_mut())
                                 .as_mut_ptr())
                             .cast_const(),
                         )
@@ -14311,13 +14329,13 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         (unsafe { GadgetClass::Flag_To_Redraw((&raw mut playerlist as *mut GadgetClass)) });
                         who = (*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 0,
                             )
                         }));
                         (unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Delete_6(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 0,
                             )
                         });
@@ -14331,22 +14349,22 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         'loop_: while ((i)
                             < (unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                                    &raw const (*Players_80_get_mut()),
+                                    &raw const (*Players_81_get_mut()),
                                 )
                             }))
                         {
                             'for_body: {
                                 (unsafe {
                                     IPXManagerClass::Send_Global_Message(
-                                        &raw mut (*Ipx_28_get_mut()),
-                                        ((&raw mut (*GPacket_46_get_mut())
+                                        &raw mut (*Ipx_29_get_mut()),
+                                        ((&raw mut (*GPacket_47_get_mut())
                                             as *mut GlobalPacketType)
                                             as *mut c_void),
                                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                                         1,
                                         (&mut ((*(*(unsafe {
                                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                                &raw mut (*Players_80_get_mut()),
+                                                &raw mut (*Players_81_get_mut()),
                                                 i,
                                             )
                                         })))
@@ -14356,7 +14374,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                                 });
                                 (unsafe {
                                     IPXManagerClass::Service(
-                                        &raw mut (*Ipx_28_get_mut()),
+                                        &raw mut (*Ipx_29_get_mut()),
                                     )
                                 });
                             }
@@ -14365,8 +14383,8 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     }
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -14376,8 +14394,8 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     });
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
@@ -14385,49 +14403,49 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                             std::ptr::null_mut(),
                         )
                     });
-                    if ((*IsBridge_42_get_mut()) != 0) {
+                    if ((*IsBridge_43_get_mut()) != 0) {
                         (unsafe {
                             IPXManagerClass::Send_Global_Message(
-                                &raw mut (*Ipx_28_get_mut()),
-                                ((&raw mut (*GPacket_46_get_mut()) as *mut GlobalPacketType)
+                                &raw mut (*Ipx_29_get_mut()),
+                                ((&raw mut (*GPacket_47_get_mut()) as *mut GlobalPacketType)
                                     as *mut c_void),
                                 (::std::mem::size_of::<GlobalPacketType>() as i32),
                                 0,
-                                (&raw mut (*BridgeNet_43_get_mut()) as *mut IPXAddressClass),
+                                (&raw mut (*BridgeNet_44_get_mut()) as *mut IPXAddressClass),
                             )
                         });
                         (unsafe {
                             IPXManagerClass::Send_Global_Message(
-                                &raw mut (*Ipx_28_get_mut()),
-                                ((&raw mut (*GPacket_46_get_mut()) as *mut GlobalPacketType)
+                                &raw mut (*Ipx_29_get_mut()),
+                                ((&raw mut (*GPacket_47_get_mut()) as *mut GlobalPacketType)
                                     as *mut c_void),
                                 (::std::mem::size_of::<GlobalPacketType>() as i32),
                                 0,
-                                (&raw mut (*BridgeNet_43_get_mut()) as *mut IPXAddressClass),
+                                (&raw mut (*BridgeNet_44_get_mut()) as *mut IPXAddressClass),
                             )
                         });
                     }
                     'loop_: while ((unsafe {
                         IPXManagerClass::Global_Num_Send(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     }) > (0))
                         && ((unsafe {
                             IPXManagerClass::Service(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                             )
                         }) != (0))
                     {}
                     (unsafe {
-                        Send_Data_To_DDE_Server_169(
+                        Send_Data_To_DDE_Server_170(
                             (c"Hello".as_ptr()).cast_mut(),
                             ((cnc_strlen(c"Hello".as_ptr())) as i32),
-                            (anon_30_DDE_CONNECTION_FAILED as i32),
+                            (anon_31_DDE_CONNECTION_FAILED as i32),
                         )
                     });
-                    (*GameStatisticsPacketSent_78_get_mut()) =
+                    (*GameStatisticsPacketSent_79_get_mut()) =
                         false;
-                    (unsafe { Spawn_WChat_166(false) });
+                    (unsafe { Spawn_WChat_167(false) });
                     process = false;
                     rc = -1_i32;
                     break 'switch;
@@ -14436,7 +14454,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     if ((joinstate as i32) == (JoinStateType_JOIN_NOTHING as i32))
                         && ((unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Count(
-                                &raw const (*Games_79_get_mut()),
+                                &raw const (*Games_80_get_mut()),
                             )
                         }) != (0))
                     {
@@ -14444,13 +14462,13 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         join_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
                         parms_received = 0;
                         if ((unsafe {
-                            Request_To_Join_189(
-                                (*MPlayerName_50_get_mut())
+                            Request_To_Join_190(
+                                (*MPlayerName_51_get_mut())
                                     .as_mut_ptr(),
                                 join_index,
                                 (&mut playerlist as *mut ColorListClass as *mut ListClass),
-                                (*MPlayerHouse_59_get_mut()),
-                                (*MPlayerColorIdx_57_get_mut()),
+                                (*MPlayerHouse_60_get_mut()),
+                                (*MPlayerColorIdx_58_get_mut()),
                             )
                         }) != 0)
                         {
@@ -14463,9 +14481,9 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                 }
             }
         };
-        (unsafe { Send_Join_Queries_187(game_index, 0, 0) });
+        (unsafe { Send_Join_Queries_188(game_index, 0, 0) });
         event = (unsafe {
-            Get_Join_Responses_190(
+            Get_Join_Responses_191(
                 (&mut joinstate as *mut JoinStateType),
                 (&mut gamelist as *mut ListClass),
                 (&mut playerlist as *mut ColorListClass),
@@ -14476,14 +14494,14 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             display = RedrawType_4_REDRAW_ALL;
             if ((joinstate as i32) == (JoinStateType_JOIN_GAME_START as i32)) {
                 (unsafe {
-                    CCDebugString_163((c"C&C95 - Received \'GO\' packet\n".as_ptr()).cast_mut())
+                    CCDebugString_164((c"C&C95 - Received \'GO\' packet\n".as_ptr()).cast_mut())
                 });
                 ready_to_go = true;
             } else {
                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
-                    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+                    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
                     item = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(((12) + (4)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-                    if (((*MPlayerHouse_59_get_mut()) as i32)
+                    if (((*MPlayerHouse_60_get_mut()) as i32)
                         == (HousesType_HOUSE_GOOD as i32))
                     {
                         (unsafe {
@@ -14491,8 +14509,8 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
-                                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                                    CrtArg::Str((unsafe { Text_String_15(241) })),
+                                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                                    CrtArg::Str((unsafe { Text_String_16(241) })),
                                 ]),
                             )
                         });
@@ -14502,8 +14520,8 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
-                                    CrtArg::Str(((*MPlayerName_50_get_mut()).as_mut_ptr())),
-                                    CrtArg::Str((unsafe { Text_String_15(242) })),
+                                    CrtArg::Str(((*MPlayerName_51_get_mut()).as_mut_ptr())),
+                                    CrtArg::Str((unsafe { Text_String_16(242) })),
                                 ]),
                             )
                         });
@@ -14512,8 +14530,8 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         ColorListClass::Add_Item_3(
                             &raw mut playerlist,
                             (item).cast_const(),
-                            ((*MPlayerTColors_70_get_mut())
-                                [(*MPlayerColorIdx_57_get_mut()) as usize] as c_char),
+                            ((*MPlayerTColors_71_get_mut())
+                                [(*MPlayerColorIdx_58_get_mut()) as usize] as c_char),
                         )
                     });
                     who = {
@@ -14525,7 +14543,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     (unsafe {
                         cnc_strcpy(
                             (*who).Name.as_mut_ptr(),
-                            ((*MPlayerName_50_get_mut())
+                            ((*MPlayerName_51_get_mut())
                                 .as_mut_ptr())
                             .cast_const(),
                         )
@@ -14535,18 +14553,18 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         
                         __v
                     };
-                    (*who).Player.House =
-                        (*MPlayerHouse_59_get_mut());
-                    (*who).Player.Color =
-                        ((*MPlayerColorIdx_57_get_mut())
+                    (*who).U.Player.House =
+                        (*MPlayerHouse_60_get_mut());
+                    (*who).U.Player.Color =
+                        ((*MPlayerColorIdx_58_get_mut())
                             as u8);
                     (unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::Add(
-                            &raw mut (*Players_80_get_mut()),
+                            &raw mut (*Players_81_get_mut()),
                             who,
                         )
                     });
-                    (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+                    (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
                 } else {
                     if ((joinstate as i32) == (JoinStateType_JOIN_REJECTED as i32)) {
                         item = ((unsafe { ListClass::Get_Item((&raw const playerlist as *const ListClass), 0) })
@@ -14575,19 +14593,19 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         }
                         if ((unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::Count(
-                                &raw const (*Players_80_get_mut()),
+                                &raw const (*Players_81_get_mut()),
                             )
                         }) != 0)
                         {
                             who = (*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     0,
                                 )
                             }));
                             (unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::Delete_6(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     0,
                                 )
                             });
@@ -14606,7 +14624,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         {
             (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, 0) });
             game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-            (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+            (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
         } else if ((event as i32) == (JoinEventType_EV_GAME_OPTIONS as i32)) {
             parms_received = 1;
             display = RedrawType_4_REDRAW_MESSAGE;
@@ -14619,38 +14637,38 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                 (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, join_index) });
             } else {
                 (unsafe { GadgetClass::Flag_To_Redraw((&raw mut gamelist as *mut GadgetClass)) });
-                (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+                (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
                 game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+                (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
             }
         }
         (unsafe {
             IPXManagerClass::Service(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         });
         i = 0;
         'loop_: while ((i)
             < (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Games_79_get_mut()),
+                    &raw const (*Games_80_get_mut()),
                 )
             }))
         {
             'for_body: {
                 if ((((unsafe {
                     TimerClass::Time(
-                        &raw mut (*TickCount_16_get_mut()),
+                        &raw mut (*TickCount_17_get_mut()),
                     )
                 }) as u64)
                     .wrapping_sub(
                         (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         })))
-                        .Game
+                        .U.Game
                         .LastTime,
                     ))
                     > (400_u64))
@@ -14658,12 +14676,12 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     (unsafe {
                         let _item: *mut NodeNameType = (*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Games_79_get_mut()),
+                                &raw mut (*Games_80_get_mut()),
                                 i,
                             )
                         }));
                         DynamicVectorClass_NodeNameType_ptr_::Delete_7(
-                            &raw mut (*Games_79_get_mut()),
+                            &raw mut (*Games_80_get_mut()),
                             _item,
                         )
                     });
@@ -14683,10 +14701,10 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     if ((i) <= (game_index)) {
                         (unsafe { GadgetClass::Flag_To_Redraw((&raw mut gamelist as *mut GadgetClass)) });
                         (unsafe {
-                            Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass))
+                            Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass))
                         });
                         game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                        (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
+                        (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
                     }
                 }
             }
@@ -14696,10 +14714,10 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             rc = 0;
             process = false;
         }
-        (unsafe { Call_Back_115() });
+        (unsafe { Call_Back_116() });
     }
     if ((rc) == (0)) {
-        if ((*ScenarioIdx_38_get_mut()) == (-1_i32)) {
+        if ((*ScenarioIdx_39_get_mut()) == (-1_i32)) {
             {
                 let mut __tmp_19: CCMessageBox = std::mem::zeroed();
                 (unsafe {
@@ -14728,13 +14746,13 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             (unsafe { GadgetClass::Flag_To_Redraw((&raw mut playerlist as *mut GadgetClass)) });
             who = (*(unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                    &raw mut (*Players_80_get_mut()),
+                    &raw mut (*Players_81_get_mut()),
                     0,
                 )
             }));
             (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Delete_6(
-                    &raw mut (*Players_80_get_mut()),
+                    &raw mut (*Players_81_get_mut()),
                     0,
                 )
             });
@@ -14745,23 +14763,23 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                 }
             };
             {
-                let mut byte_0 = ((&raw mut (*GPacket_46_get_mut())
+                let mut byte_0 = ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
                     as *mut u8;
                 for offset in 0..::std::mem::size_of::<GlobalPacketType>() {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
-                ((&raw mut (*GPacket_46_get_mut())
+                ((&raw mut (*GPacket_47_get_mut())
                     as *mut GlobalPacketType) as *mut c_void)
             };
-            (*GPacket_46_get_mut()).Command =
+            (*GPacket_47_get_mut()).Command =
                 NetCommandType_NET_SIGN_OFF;
             (unsafe {
                 cnc_strcpy(
-                    (*GPacket_46_get_mut())
+                    (*GPacket_47_get_mut())
                         .Name
                         .as_mut_ptr(),
-                    ((*MPlayerName_50_get_mut()).as_mut_ptr())
+                    ((*MPlayerName_51_get_mut()).as_mut_ptr())
                         .cast_const(),
                 )
             });
@@ -14769,22 +14787,22 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     (unsafe {
                         IPXManagerClass::Send_Global_Message(
-                            &raw mut (*Ipx_28_get_mut()),
-                            ((&raw mut (*GPacket_46_get_mut())
+                            &raw mut (*Ipx_29_get_mut()),
+                            ((&raw mut (*GPacket_47_get_mut())
                                 as *mut GlobalPacketType)
                                 as *mut c_void),
                             (::std::mem::size_of::<GlobalPacketType>() as i32),
                             1,
                             (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -14793,7 +14811,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     });
                     (unsafe {
                         IPXManagerClass::Service(
-                            &raw mut (*Ipx_28_get_mut()),
+                            &raw mut (*Ipx_29_get_mut()),
                         )
                     });
                 }
@@ -14801,8 +14819,8 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             }
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
@@ -14811,83 +14829,83 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             });
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
-                    &raw mut (*Ipx_28_get_mut()),
-                    ((&raw mut (*GPacket_46_get_mut())
+                    &raw mut (*Ipx_29_get_mut()),
+                    ((&raw mut (*GPacket_47_get_mut())
                         as *mut GlobalPacketType) as *mut c_void),
                     (::std::mem::size_of::<GlobalPacketType>() as i32),
                     0,
                     std::ptr::null_mut(),
                 )
             });
-            if ((*IsBridge_42_get_mut()) != 0) {
+            if ((*IsBridge_43_get_mut()) != 0) {
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         0,
-                        (&raw mut (*BridgeNet_43_get_mut())
+                        (&raw mut (*BridgeNet_44_get_mut())
                             as *mut IPXAddressClass),
                     )
                 });
                 (unsafe {
                     IPXManagerClass::Send_Global_Message(
-                        &raw mut (*Ipx_28_get_mut()),
-                        ((&raw mut (*GPacket_46_get_mut())
+                        &raw mut (*Ipx_29_get_mut()),
+                        ((&raw mut (*GPacket_47_get_mut())
                             as *mut GlobalPacketType)
                             as *mut c_void),
                         (::std::mem::size_of::<GlobalPacketType>() as i32),
                         0,
-                        (&raw mut (*BridgeNet_43_get_mut())
+                        (&raw mut (*BridgeNet_44_get_mut())
                             as *mut IPXAddressClass),
                     )
                 });
             }
             'loop_: while ((unsafe {
                 IPXManagerClass::Global_Num_Send(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                 )
             }) > (0))
                 && ((unsafe {
                     IPXManagerClass::Service(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 }) != (0))
             {}
             rc = -1_i32;
         } else {
-            (*MPlayerCount_55_get_mut()) = (unsafe {
+            (*MPlayerCount_56_get_mut()) = (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Count(
-                    &raw const (*Players_80_get_mut()),
+                    &raw const (*Players_81_get_mut()),
                 )
             });
-            (*MPlayerLocalID_56_get_mut()) = ((unsafe {
-                Build_MPlayerID_23(
-                    (*MPlayerColorIdx_57_get_mut()),
-                    (*MPlayerHouse_59_get_mut()),
+            (*MPlayerLocalID_57_get_mut()) = ((unsafe {
+                Build_MPlayerID_24(
+                    (*MPlayerColorIdx_58_get_mut()),
+                    (*MPlayerHouse_60_get_mut()),
                 )
             })
                 as u8);
-            (*Scenario_37_get_mut()) =
-                ((*ScenarioIdx_38_get_mut()) as u32);
+            (*Scenario_38_get_mut()) =
+                ((*ScenarioIdx_39_get_mut()) as u32);
             i = 0;
             'loop_: while ((i)
                 < (unsafe {
                     DynamicVectorClass_NodeNameType_ptr_::Count(
-                        &raw const (*Players_80_get_mut()),
+                        &raw const (*Players_81_get_mut()),
                     )
                 }))
             {
                 'for_body: {
                     if (cnc_strcmp(
-                        ((*MPlayerName_50_get_mut())
+                        ((*MPlayerName_51_get_mut())
                             .as_mut_ptr())
                         .cast_const(),
                         ((*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                &raw mut (*Players_80_get_mut()),
+                                &raw mut (*Players_81_get_mut()),
                                 i,
                             )
                         })))
@@ -14899,27 +14917,27 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         id = ((unsafe {
                             let _c_idx: i32 = ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
-                            .Player
+                            .U.Player
                             .Color as i32);
                             let _htype: HousesType = (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
-                            .Player
+                            .U.Player
                             .House;
-                            Build_MPlayerID_23(_c_idx, _htype)
+                            Build_MPlayerID_24(_c_idx, _htype)
                         }) as u8);
                         tmp_id[(i) as usize] = id;
                         (unsafe {
                             let _name: *mut c_char = (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
@@ -14927,14 +14945,14 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                             .as_mut_ptr();
                             let _address: *mut IPXAddressClass = (&mut ((*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-                                    &raw mut (*Players_80_get_mut()),
+                                    &raw mut (*Players_81_get_mut()),
                                     i,
                                 )
                             })))
                             .Address)
                                 as *mut IPXAddressClass);
                             IPXManagerClass::Create_Connection(
-                                &raw mut (*Ipx_28_get_mut()),
+                                &raw mut (*Ipx_29_get_mut()),
                                 (id as i32),
                                 _name,
                                 _address,
@@ -14942,20 +14960,20 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         });
                     } else {
                         tmp_id[(i) as usize] =
-                            (*MPlayerLocalID_56_get_mut());
+                            (*MPlayerLocalID_57_get_mut());
                     }
                 }
                 i.postfix_inc();
             }
             i = 0;
-            'loop_: while ((i) < (*MPlayerCount_55_get_mut()))
+            'loop_: while ((i) < (*MPlayerCount_56_get_mut()))
             {
                 'for_body: {
                     min_index = 0;
                     min_id = 255_u8;
                     j = 0;
                     'loop_: while ((j)
-                        < (*MPlayerCount_55_get_mut()))
+                        < (*MPlayerCount_56_get_mut()))
                     {
                         'for_body: {
                             if ((tmp_id[(j) as usize] as i32) < (min_id as i32)) {
@@ -14965,27 +14983,27 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                         }
                         j.postfix_inc();
                     }
-                    (*MPlayerID_53_get_mut())[(i) as usize] =
+                    (*MPlayerID_54_get_mut())[(i) as usize] =
                         tmp_id[(min_index) as usize];
                     tmp_id[(min_index) as usize] = 255_u8;
                 }
                 i.postfix_inc();
             }
             i = 0;
-            'loop_: while ((i) < (*MPlayerCount_55_get_mut()))
+            'loop_: while ((i) < (*MPlayerCount_56_get_mut()))
             {
                 'for_body: {
-                    if (((*MPlayerID_53_get_mut())
+                    if (((*MPlayerID_54_get_mut())
                         [(i) as usize] as i32)
-                        == ((*MPlayerLocalID_56_get_mut())
+                        == ((*MPlayerLocalID_57_get_mut())
                             as i32))
                     {
                         (unsafe {
                             cnc_strcpy(
-                                (*MPlayerNames_52_get_mut())
+                                (*MPlayerNames_53_get_mut())
                                     [(i) as usize]
                                     .as_mut_ptr(),
-                                ((*MPlayerName_50_get_mut())
+                                ((*MPlayerName_51_get_mut())
                                     .as_mut_ptr())
                                 .cast_const(),
                             )
@@ -14993,13 +15011,13 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
                     } else {
                         (unsafe {
                             let ___dest: *mut c_char =
-                                (*MPlayerNames_52_get_mut())
+                                (*MPlayerNames_53_get_mut())
                                     [(i) as usize]
                                     .as_mut_ptr();
                             let ___src: *const c_char = (unsafe {
                                 IPXManagerClass::Connection_Name(
-                                    &raw mut (*Ipx_28_get_mut()),
-                                    ((*MPlayerID_53_get_mut())
+                                    &raw mut (*Ipx_29_get_mut()),
+                                    ((*MPlayerID_54_get_mut())
                                         [(i) as usize] as i32),
                                 )
                             })
@@ -15012,10 +15030,10 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
             }
         }
         i = ((unsafe {
-            MAX_170(
+            MAX_171(
                 (unsafe {
                     IPXManagerClass::Global_Response_Time(
-                        &raw mut (*Ipx_28_get_mut()),
+                        &raw mut (*Ipx_29_get_mut()),
                     )
                 })
                 .wrapping_mul(2_u64),
@@ -15024,12 +15042,12 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         }) as i32);
         starttime = ((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) as u64);
         'loop_: while ((((unsafe {
             TimerClass::Time(
-                &raw mut (*TickCount_16_get_mut()),
+                &raw mut (*TickCount_17_get_mut()),
             )
         }) as u64)
             .wrapping_sub(starttime))
@@ -15037,7 +15055,7 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
         {
             (unsafe {
                 IPXManagerClass::Service(
-                    &raw mut (*Ipx_28_get_mut()),
+                    &raw mut (*Ipx_29_get_mut()),
                 )
             });
         }
@@ -15045,45 +15063,45 @@ pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
     (unsafe {
         let _retrydelta: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_add(2_u64);
         let _timeout: u64 = (unsafe {
             IPXManagerClass::Global_Response_Time(
-                &raw mut (*Ipx_28_get_mut()),
+                &raw mut (*Ipx_29_get_mut()),
             )
         })
         .wrapping_mul(4_u64);
         IPXManagerClass::Set_Timing(
-            &raw mut (*Ipx_28_get_mut()),
+            &raw mut (*Ipx_29_get_mut()),
             _retrydelta,
             (-1_i32 as u64),
             _timeout,
         )
     });
-    (unsafe { Clear_Game_List_191((&mut gamelist as *mut ListClass)) });
-    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
-    (unsafe { Hide_Mouse_154() });
+    (unsafe { Clear_Game_List_192((&mut gamelist as *mut ListClass)) });
+    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass as *mut ListClass)) });
+    (unsafe { Hide_Mouse_155() });
     (unsafe {
-        Load_Title_Screen_145(
+        Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
-            (&raw mut (*HidPage_18_get_mut())
+            (&raw mut (*HidPage_19_get_mut())
                 as *mut GraphicViewPortClass),
-            (*Palette_21_get_mut()),
+            (*Palette_22_get_mut()),
         )
     });
-    (unsafe { Blit_Hid_Page_To_Seen_Buff_146() });
-    (unsafe { Show_Mouse_153() });
+    (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
+    (unsafe { Show_Mouse_154() });
     if ((rc) != (-1_i32)) {
-        (unsafe { Wait_For_Focus_203() });
+        (unsafe { Wait_For_Focus_204() });
     }
     return (rc);
 }
-pub type anon_205 = u32;
-pub const anon_205_BUTTON_CANCEL: anon_205 = 100;
-pub const anon_205_BUTTON_GAMELIST: anon_205 = 101;
-pub const anon_205_BUTTON_PLAYERLIST: anon_205 = 102;
+pub type anon_206 = u32;
+pub const anon_206_BUTTON_CANCEL: anon_206 = 100;
+pub const anon_206_BUTTON_GAMELIST: anon_206 = 101;
+pub const anon_206_BUTTON_PLAYERLIST: anon_206 = 102;
 pub type RedrawType_4 = u32;
 pub const RedrawType_4_REDRAW_NONE: RedrawType_4 = 0;
 pub const RedrawType_4_REDRAW_MESSAGE: RedrawType_4 = 1;
@@ -15092,109 +15110,109 @@ pub const RedrawType_4_REDRAW_BUTTONS: RedrawType_4 = 3;
 pub const RedrawType_4_REDRAW_BACKGROUND: RedrawType_4 = 4;
 pub const RedrawType_4_REDRAW_ALL: RedrawType_4 = 4;
 pub unsafe fn __cpp2rust_init_globals() {
-    *Stub_CallBackCalls_84_get();
-    *InputQueue_116_get();
-    *InputHead_117_get();
-    *InputTail_118_get();
-    *GlobalQueue_121_get();
-    *GlobalAddrQueue_122_get();
-    *GlobalHead_123_get();
-    *GlobalTail_124_get();
-    *Stub_VersionValue_85_get();
-    *Stub_ReadSettingsCalls_86_get();
-    *Stub_WriteSettingsCalls_87_get();
-    *Stub_SpawnWChatResult_88_get();
-    *Stub_SendDDECalls_89_get();
-    *Stub_SendDDEResult_90_get();
-    *Stub_MessageBoxCalls_91_get();
-    *Stub_LastMessageBoxText_92_get();
-    *Stub_LastMessageBoxCaption_93_get();
-    *Stub_DebugStringCalls_94_get();
-    *Stub_LastDebugString_95_get();
-    *Stub_TextPrintCalls_96_get();
-    *Stub_LastPrintText_97_get();
-    *Stub_LastPrintX_98_get();
-    *Stub_LastPrintY_99_get();
-    *Stub_LastPrintFore_100_get();
-    *Stub_LastPrintBack_101_get();
-    *Stub_LastPrintFlags_102_get();
-    *Stub_DialogBoxCalls_103_get();
-    *Stub_DrawBoxCalls_104_get();
-    *Stub_LoadTitleCalls_105_get();
-    *Stub_SetPaletteCalls_106_get();
-    *Stub_BlitCalls_107_get();
-    *Stub_MouseState_108_get();
-    *Stub_ShowMouseCalls_109_get();
-    *Stub_HideMouseCalls_110_get();
-    *Stub_FocusChecks_111_get();
-    *Stub_FocusAfterChecks_112_get();
-    *Stub_ShowWindowCalls_113_get();
-    *TheirProcessTime_73_get();
-    *BuildLevel_74_get();
-    *Seed_75_get();
-    *CustomSeed_76_get();
-    *MPlayerMax_77_get();
-    *GameStatisticsPacketSent_78_get();
-    *Stub_SetForegroundCalls_114_get();
-    *PaletteStorage_128_get();
-    *Ipx_28_get();
-    *Winsock_29_get();
-    *DDEServer_31_get();
-    *TickCount_16_get();
-    *Special_35_get();
-    *Options_32_get();
-    *Map_33_get();
-    *Messages_34_get();
-    *SeenBuff_17_get();
-    *HidPage_18_get();
-    *LogicPage_19_get();
-    *AllSurfaces_20_get();
-    *Palette_21_get();
-    *KeyboardStorage_129_get();
-    *_Kbd_24_get();
-    *GameInFocus_25_get();
-    *InMainLoop_26_get();
-    *MainWindow_27_get();
-    *GameToPlay_36_get();
-    *Scenario_37_get();
-    *ScenarioIdx_38_get();
-    *IsV107_39_get();
-    *NetOpen_40_get();
-    *NetStealth_41_get();
-    *IsBridge_42_get();
-    *BridgeNet_43_get();
-    *MetaPacket_44_get();
-    *MetaSize_45_get();
-    *GPacket_46_get();
-    *GPacketlen_47_get();
-    *GAddress_48_get();
-    *GProductID_49_get();
-    *MPlayerName_50_get();
-    *MPlayerGameName_51_get();
-    *MPlayerNames_52_get();
-    *MPlayerID_53_get();
-    *MPlayerHouses_54_get();
-    *MPlayerCount_55_get();
-    *MPlayerLocalID_56_get();
-    *MPlayerColorIdx_57_get();
-    *MPlayerPrefColor_58_get();
-    *MPlayerHouse_59_get();
-    *MPlayerBases_60_get();
-    *MPlayerCredits_61_get();
-    *MPlayerTiberium_62_get();
-    *MPlayerGoodies_63_get();
-    *MPlayerGhosts_64_get();
-    *MPlayerSolo_65_get();
-    *MPlayerUnitCount_66_get();
-    *MPlayerMaxAhead_67_get();
-    *MPlayerCountMin_68_get();
-    *MPlayerCountMax_69_get();
-    *MPlayerGColors_71_get();
-    *MPlayerTColors_70_get();
-    *ColorUsed_72_get();
-    *Games_79_get();
-    *Players_80_get();
-    *MPlayerScenarios_81_get();
-    *MPlayerFilenum_82_get();
-    *HousePool_130_get();
+    *Stub_CallBackCalls_85_get();
+    *InputQueue_117_get();
+    *InputHead_118_get();
+    *InputTail_119_get();
+    *GlobalQueue_122_get();
+    *GlobalAddrQueue_123_get();
+    *GlobalHead_124_get();
+    *GlobalTail_125_get();
+    *Stub_VersionValue_86_get();
+    *Stub_ReadSettingsCalls_87_get();
+    *Stub_WriteSettingsCalls_88_get();
+    *Stub_SpawnWChatResult_89_get();
+    *Stub_SendDDECalls_90_get();
+    *Stub_SendDDEResult_91_get();
+    *Stub_MessageBoxCalls_92_get();
+    *Stub_LastMessageBoxText_93_get();
+    *Stub_LastMessageBoxCaption_94_get();
+    *Stub_DebugStringCalls_95_get();
+    *Stub_LastDebugString_96_get();
+    *Stub_TextPrintCalls_97_get();
+    *Stub_LastPrintText_98_get();
+    *Stub_LastPrintX_99_get();
+    *Stub_LastPrintY_100_get();
+    *Stub_LastPrintFore_101_get();
+    *Stub_LastPrintBack_102_get();
+    *Stub_LastPrintFlags_103_get();
+    *Stub_DialogBoxCalls_104_get();
+    *Stub_DrawBoxCalls_105_get();
+    *Stub_LoadTitleCalls_106_get();
+    *Stub_SetPaletteCalls_107_get();
+    *Stub_BlitCalls_108_get();
+    *Stub_MouseState_109_get();
+    *Stub_ShowMouseCalls_110_get();
+    *Stub_HideMouseCalls_111_get();
+    *Stub_FocusChecks_112_get();
+    *Stub_FocusAfterChecks_113_get();
+    *Stub_ShowWindowCalls_114_get();
+    *TheirProcessTime_74_get();
+    *BuildLevel_75_get();
+    *Seed_76_get();
+    *CustomSeed_77_get();
+    *MPlayerMax_78_get();
+    *GameStatisticsPacketSent_79_get();
+    *Stub_SetForegroundCalls_115_get();
+    *PaletteStorage_129_get();
+    *Ipx_29_get();
+    *Winsock_30_get();
+    *DDEServer_32_get();
+    *TickCount_17_get();
+    *Special_36_get();
+    *Options_33_get();
+    *Map_34_get();
+    *Messages_35_get();
+    *SeenBuff_18_get();
+    *HidPage_19_get();
+    *LogicPage_20_get();
+    *AllSurfaces_21_get();
+    *Palette_22_get();
+    *KeyboardStorage_130_get();
+    *_Kbd_25_get();
+    *GameInFocus_26_get();
+    *InMainLoop_27_get();
+    *MainWindow_28_get();
+    *GameToPlay_37_get();
+    *Scenario_38_get();
+    *ScenarioIdx_39_get();
+    *IsV107_40_get();
+    *NetOpen_41_get();
+    *NetStealth_42_get();
+    *IsBridge_43_get();
+    *BridgeNet_44_get();
+    *MetaPacket_45_get();
+    *MetaSize_46_get();
+    *GPacket_47_get();
+    *GPacketlen_48_get();
+    *GAddress_49_get();
+    *GProductID_50_get();
+    *MPlayerName_51_get();
+    *MPlayerGameName_52_get();
+    *MPlayerNames_53_get();
+    *MPlayerID_54_get();
+    *MPlayerHouses_55_get();
+    *MPlayerCount_56_get();
+    *MPlayerLocalID_57_get();
+    *MPlayerColorIdx_58_get();
+    *MPlayerPrefColor_59_get();
+    *MPlayerHouse_60_get();
+    *MPlayerBases_61_get();
+    *MPlayerCredits_62_get();
+    *MPlayerTiberium_63_get();
+    *MPlayerGoodies_64_get();
+    *MPlayerGhosts_65_get();
+    *MPlayerSolo_66_get();
+    *MPlayerUnitCount_67_get();
+    *MPlayerMaxAhead_68_get();
+    *MPlayerCountMin_69_get();
+    *MPlayerCountMax_70_get();
+    *MPlayerGColors_72_get();
+    *MPlayerTColors_71_get();
+    *ColorUsed_73_get();
+    *Games_80_get();
+    *Players_81_get();
+    *MPlayerScenarios_82_get();
+    *MPlayerFilenum_83_get();
+    *HousePool_131_get();
 }

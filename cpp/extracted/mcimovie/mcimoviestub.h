@@ -12,7 +12,32 @@
 
 #define MCIMPEG 1
 
+#include <stdint.h>
+// Win32 LONG is 32-bit; the shared shim spells LONG as host `long`
+// (64-bit), so its tagPOINT/tagRECT are 16/32 bytes. Mangle the shim
+// names on include (its MSG.pt becomes the unused *_shim64 spelling;
+// no unit here uses MSG) and define the Win32 layouts below.
+#define tagPOINT tagPOINT_shim64
+#define tagRECT tagRECT_shim64
+#define POINT POINT_shim64
+#define RECT RECT_shim64
 #include <windows.h>
+#undef tagPOINT
+#undef tagRECT
+#undef POINT
+#undef RECT
+typedef struct tagPOINT {
+	int32_t x;
+	int32_t y;
+} POINT;
+typedef struct tagRECT {
+	int32_t left;
+	int32_t top;
+	int32_t right;
+	int32_t bottom;
+} RECT;
+static_assert(sizeof(POINT) == 8, "Win32 POINT is 8 bytes");
+static_assert(sizeof(RECT) == 16, "Win32 RECT is 16 bytes");
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>

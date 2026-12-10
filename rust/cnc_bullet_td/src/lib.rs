@@ -74,7 +74,7 @@ mod generated {
 }
 
 pub use generated::{
-    AbstractClass, AircraftClass, AnimClass, AnimPoolClass, AnimType, BuildingClass,
+    AbstractClass, AbstractTypeClass, AircraftClass, AnimClass, AnimPoolClass, AnimType, ArmorType,
     BuildingTypeClass, BulletClass, BulletPoolClass, BulletType, BulletTypeClass, CellClass,
     DisplayClass, FacingClass, FacingType, FlyClass, FuseClass, HouseClass, HouseTypeClass,
     HousesType, KindType, LandType, LayerType, LogicStub, MPHType, MapClass, MarkType, MoveType,
@@ -262,18 +262,21 @@ pub unsafe fn free_house(h: *mut HouseClass) {
     }
 }
 
-/// A techno type fixture (Class_Of target): image data + sentient/footprint.
+/// A techno type fixture (Class_Of target): image data + sentient.
+/// TD `ObjectTypeClass` has no IsFootprint bit (RA-only); the
+/// `is_footprint` parameter is kept for harness ABI compatibility
+/// and ignored. IsSentient is bit 7 of the packed ObjectTypeFlags.
 pub fn make_techno_type(
     image_data: usize,
     is_sentient: bool,
     is_footprint: bool,
 ) -> *mut TechnoTypeClass {
+    let _ = is_footprint;
     unsafe {
         let t = Box::leak(Box::new(std::mem::zeroed::<TechnoTypeClass>()));
         TechnoTypeClass::construct_1(t, std::ptr::null());
         (*t).ImageData = image_data as *const std::ffi::c_void;
-        (*t).IsSentient = is_sentient as u32;
-        (*t).IsFootprint = is_footprint as u32;
+        (*t).ObjectTypeFlags = if is_sentient { 128 } else { 0 };
         t
     }
 }
@@ -418,9 +421,7 @@ pub fn bullet_type_set_field(slot: *mut BulletTypeClass, field: i32, value: i64)
             16 => (*slot).MaxSpeed = value as MPHType,
             17 => (*slot).Warhead = value as WarheadType,
             18 => (*slot).Explosion = value as AnimType,
-            24 => (*slot).IsFootprint = v,
-            25 => (*slot).IsSentient = v,
-            26 => (*slot).FixupCoord = value as u32,
+            25 => (*slot).ObjectTypeFlags = ((*slot).ObjectTypeFlags & !128_u32) | ((v & 1) << 7),
             27 => (*slot).MaxStrength = value as u16,
             _ => {}
         }
@@ -452,9 +453,7 @@ pub fn bullet_type_get_field(slot: *const BulletTypeClass, field: i32) -> i64 {
             16 => (*slot).MaxSpeed as i64,
             17 => (*slot).Warhead as i64,
             18 => (*slot).Explosion as i64,
-            24 => (*slot).IsFootprint as i64,
-            25 => (*slot).IsSentient as i64,
-            26 => (*slot).FixupCoord as i64,
+            25 => (((*slot).ObjectTypeFlags >> 7) & 1) as i64,
             27 => (*slot).MaxStrength as i64,
             _ => -777,
         }

@@ -1252,31 +1252,57 @@ inline int Distance(TARGET target1, TARGET target2)
 void Shorten_Attached_Anims(ObjectClass * obj);
 inline TARGET As_Target(CELL cell) {return (TARGET)(((unsigned)KIND_CELL << TARGET_MANTISSA) | (unsigned)cell);}
 
-/* `ABSTRACT.H`'s AbstractTypeClass, narrowed to the ID the target packers use. */
+/* `DEFINES.H` ArmorType, verbatim. */
+typedef enum ArmorType : unsigned char {
+	ARMOR_NONE,			// Vulnerable to SA and HE.
+	ARMOR_WOOD,			// Vulnerable to HE and Fire.
+	ARMOR_ALUMINUM,	// Vulnerable to AP and SA.
+	ARMOR_STEEL,		// Vulnerable to AP.
+	ARMOR_CONCRETE,	// Vulnerable to HE and AP.
+
+	ARMOR_COUNT
+} ArmorType;
+
+/* `TYPE.H`'s AbstractTypeClass, with the shipped field layout (IniName,
+** Name) and the shipped virtual bodies from `ABSTRACT.CPP`. */
 class AbstractTypeClass {
 	public:
-		int ID;
-		RTTIType RTTI;
-		AbstractTypeClass(void) : ID(0), RTTI(RTTI_NONE) {}
-		AbstractTypeClass(NoInitClass const &) : ID(0), RTTI(RTTI_NONE) {}
+		char IniName[9];
+		int Name;
+		AbstractTypeClass(void) : IniName(), Name(0) { IniName[0] = '\0'; }
+		AbstractTypeClass(NoInitClass const &) : IniName(), Name(0) { IniName[0] = '\0'; }
+		virtual RTTIType What_Am_I(void) const {return(RTTI_ABSTRACTTYPE);};
+		virtual COORDINATE Coord_Fixup(COORDINATE coord) const {return(coord);};
+		virtual int Full_Name(void) const {return(Name);};
+		virtual unsigned short Get_Ownable(void) const {return(0xffff);};
 };
 
-/* `TYPE.H`'s ObjectTypeClass, narrowed to the reached surface: MaxStrength,
-** IsFootprint/IsSentient (Object AI/Unlimbo), and the Get_Image_Data /
-** Coord_Fixup fixtures. */
+/* `TYPE.H`'s ObjectTypeClass, with the shipped field layout: the eight
+** flag bits in declaration order, then Armor, MaxStrength, ImageData
+** and RadarIcon. (IsFootprint is RA-only and does not exist in TD;
+** the narrowed ObjectClass bodies below follow TD OBJECT.CPP, which
+** overlaps unconditionally.) */
 class ObjectTypeClass : public AbstractTypeClass {
 	public:
-		unsigned short MaxStrength;
-		unsigned IsFootprint:1;
+		unsigned IsCrushable:1;
+		unsigned IsStealthy:1;
+		unsigned IsSelectable:1;
+		unsigned IsLegalTarget:1;
+		unsigned IsInsignificant:1;
+		unsigned IsImmune:1;
+		unsigned IsFlammable:1;
 		unsigned IsSentient:1;
+		ArmorType Armor;
+		unsigned short MaxStrength;
 		void const * ImageData;
-		COORDINATE FixupCoord;
+		void const * RadarIcon;
 
-		ObjectTypeClass(void) : IsFootprint(0), IsSentient(0), MaxStrength(0), ImageData(0), FixupCoord(0) {}
-		ObjectTypeClass(NoInitClass const &) : IsFootprint(0), IsSentient(0), MaxStrength(0), ImageData(0), FixupCoord(0) {}
+		ObjectTypeClass(void) : AbstractTypeClass(), IsCrushable(0), IsStealthy(0), IsSelectable(0), IsLegalTarget(0), IsInsignificant(0), IsImmune(0), IsFlammable(0), IsSentient(0), Armor(ARMOR_NONE), MaxStrength(0), ImageData(0), RadarIcon(0) {}
+		ObjectTypeClass(NoInitClass const & x) : AbstractTypeClass(x), IsCrushable(0), IsStealthy(0), IsSelectable(0), IsLegalTarget(0), IsInsignificant(0), IsImmune(0), IsFlammable(0), IsSentient(0), Armor(ARMOR_NONE), MaxStrength(0), ImageData(0), RadarIcon(0) {}
 		virtual ~ObjectTypeClass(void) {}
 		void const * Get_Image_Data(void) const {return(ImageData);};
-		COORDINATE Coord_Fixup(COORDINATE coord) const {return(FixupCoord != 0 ? FixupCoord : coord);};
+		void const * Get_Radar_Data(void) const {return(RadarIcon);};
+		COORDINATE Coord_Fixup(COORDINATE coord) const {return(coord);};
 };
 
 /* `TYPE.H`'s TechnoTypeClass, narrowed. */
@@ -1816,12 +1842,10 @@ class ObjectClass : public AbstractClass
 				if (layer != In_Which_Layer()) {
 					Map.Remove(this, layer);
 					Map.Submit(this, In_Which_Layer());
-					if (Class_Of().IsFootprint) {
-						if (In_Which_Layer() == LAYER_GROUND) {
-							Map.Place_Down(Coord_Cell(Center_Coord()), this);
-						} else {
-							Map.Pick_Up(Coord_Cell(Center_Coord()), this);
-						}
+					if (In_Which_Layer() == LAYER_GROUND) {
+						Map.Place_Down(Coord_Cell(Center_Coord()), this);
+					} else {
+						Map.Pick_Up(Coord_Cell(Center_Coord()), this);
 					}
 				}
 			}
@@ -1866,9 +1890,7 @@ inline bool ObjectClass::Mark(MarkType mark) {
 				}
 				if (mark == MARK_OVERLAP_UP) {
 					if (IsDown == true) {
-						if (Class_Of().IsFootprint) {
-							Map.Overlap_Up(Coord_Cell(Coord), this);
-						}
+						Map.Overlap_Up(Coord_Cell(Coord), this);
 						Mark_For_Redraw();
 						return(true);
 					}
@@ -1876,9 +1898,7 @@ inline bool ObjectClass::Mark(MarkType mark) {
 				}
 				if (mark == MARK_OVERLAP_DOWN) {
 					if (IsDown == true) {
-						if (Class_Of().IsFootprint) {
-							Map.Overlap_Down(Coord_Cell(Coord), this);
-						}
+						Map.Overlap_Down(Coord_Cell(Coord), this);
 						Mark_For_Redraw();
 						return(true);
 					}
@@ -1908,9 +1928,7 @@ inline bool ObjectClass::Mark(MarkType mark) {
 					if (tech && Session.Type == GAME_NORMAL && In_Which_Layer() == LAYER_GROUND) {
 						Map[cell].Adjust_Threat(house, -threat);
 					}
-					if (Class_Of().IsFootprint) {
-						Map.Overlap_Up(Coord_Cell(Coord), this);
-					}
+					Map.Overlap_Up(Coord_Cell(Coord), this);
 					IsDown = false;
 					return(true);
 				}

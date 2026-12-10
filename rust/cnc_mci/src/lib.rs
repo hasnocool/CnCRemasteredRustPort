@@ -24,8 +24,11 @@
 //! stabilises the recorder names and reroutes the stub's
 //! `snprintf` sites to `cnc_sprintf`.
 //!
-//! Win32 width pin: MCI.H `unsigned long` type/capItem/result and
-//! `dwReturn` are 32-bit; prepare_mci.py pins them to `uint32_t`.
+//! Win32 width pin: MCI.H `unsigned long` type/capItem/result,
+//! `dwReturn`, the MCI_*_PARMS DWORD fields (dwCallback/dwItem/
+//! dwRetSize/dwNumber), mciSendCommand's dwFlags/MCIERROR, and the
+//! recorder mirrors are 32-bit; prepare_mci.py / mcistub.h pin them
+//! to `uint32_t`. DWORD_PTR pointer fields stay host-width.
 
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
@@ -173,7 +176,7 @@ pub fn close_set(result: i32) {
     unsafe { generated::CNC_MCI_Close_Set(result) }
 }
 
-pub fn caps_set(result: i32, item: u32, value: u64) {
+pub fn caps_set(result: i32, item: u32, value: u32) {
     unsafe { generated::CNC_MCI_Caps_Set(result, item, value) }
 }
 
@@ -385,7 +388,7 @@ pub unsafe extern "C" fn cnc_mci_close_set(result: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mci_caps_set(result: i32, item: u32, value: u64) {
+pub unsafe extern "C" fn cnc_mci_caps_set(result: i32, item: u32, value: u32) {
     caps_set(result, item, value)
 }
 

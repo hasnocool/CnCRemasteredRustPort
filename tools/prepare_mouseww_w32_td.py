@@ -8,7 +8,11 @@ Width pin: the Process_Mouse callback and timeSetEvent carry DWORD
 parameters -- 32-bit Win32 types. The shared shim spells DWORD as host
 `unsigned long` (64-bit), so the own-mod header, mmsystem shim, stub
 definition and this TU's declaration/definition are pinned to uint32_t.
-The patch script pins the restored tagPOINT fields to i32 (LONG).
+The own-mod header defines tagPOINT/tagRECT with int32_t fields
+(the shared shim spells LONG as host long, 64-bit; its names are
+mangled on include), and the stub cursor globals/recorder API are
+pinned to int32_t, so GetCursorPos writes 4-byte fields. The patch
+script pins the restored tagPOINT fields to i32 (LONG).
 """
 import subprocess, sys
 from pathlib import Path
@@ -36,6 +40,14 @@ def main():
     assert "uint32_t dwUser" in mm, "mmsystem pin missing"
     stub = (root / "mousewwstub.cpp").read_text()
     assert "uint32_t dwUser" in stub, "stub timeSetEvent pin missing"
+    assert "typedef struct tagPOINT" in hdr, "own tagPOINT missing"
+    assert "int32_t x;" in hdr and "int32_t left;" in hdr, "POINT/RECT int32 pin missing"
+    assert 'static_assert(sizeof(POINT) == 8' in hdr, "POINT size pin missing"
+    assert "static int32_t StubCursorX = 0;" in stub, "stub cursor X pin missing"
+    assert "static int32_t StubCursorY = 0;" in stub, "stub cursor Y pin missing"
+    assert "static int32_t CursorPosCalls = 0;" in stub, "stub cursor calls pin missing"
+    assert "CNC_MOUSEWW_W32_TD_SetCursorPos(int32_t x, int32_t y)" in stub, "stub SetCursorPos pin missing"
+    assert "CNC_MOUSEWW_W32_TD_SetCursorPos(int32_t x, int32_t y)" in hdr, "header SetCursorPos pin missing"
     assert cpp == expect, "not pinned transform of pristine"
     for tu in ["mouseww.cpp", "mousewwstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_mouseww_w32_td_prepare.o"]

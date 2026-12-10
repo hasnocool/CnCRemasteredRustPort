@@ -19,13 +19,12 @@
 //     List/ColorList/Gauge) de-virtualised, with LinkClass folded into
 //     GadgetClass (Next/Prev/Add_Tail) and a scripted Input queue
 //     (`Stub_PushKey`) in place of the mouse/keyboard loop;
-//   * GlobalPacketType as the shipped union overlay (the named
-//     structs alias one storage, as DEFINES.H/SESSION.H declare;
-//     the GameInfo.Version field NETDLG.CPP writes is supplied
-//     here, as the shipped SESSION.H in this tree does not
-//     declare it) and NodeNameType with the shipped layouts the
-//     live lines reach, and IPXAddressClass over net/node byte
-//     arrays;
+//   * GlobalPacketType and NodeNameType as the shipped union
+//     overlays (the named structs alias one storage, as
+//     DEFINES.H/SESSION.H declare; the GameInfo.Version and
+//     Game.Version fields NETDLG.CPP writes are supplied here, as
+//     the shipped SESSION.H in this tree does not declare them)
+//     and IPXAddressClass over net/node byte arrays;
 //   * IPXManagerClass (Ipx) and TcpipManagerClass (Winsock) as
 //     recorders over scripted global-packet queues
 //     (`Stub_PushGlobalPacket`), a scripted Init result and a
@@ -383,11 +382,19 @@ typedef struct GlobalPacketType {
 	GlobalPacketType(void) {}
 } GlobalPacketType;
 
-/* `SESSION.H` NodeNameType, reached members (union flattened the
-** same way; Game carries the Version field NETDLG.CPP writes). */
+/* `SESSION.H:230-249` NodeNameType, reached members, as the shipped
+** union: Game/Player/Chat overlay one storage after Name/Address
+** (the same shape GlobalPacketType above keeps). Game carries the
+** Version field NETDLG.CPP writes (`who->Game.Version`,
+** `Games[i]->Game.Version`); SESSION.H's Game has only
+** IsOpen/LastTime -- the same stub merge GlobalPacketType.GameInfo
+** needed for its Version (DEFINES.H has no NodeNameType at all;
+** SESSION.H is the sole original). Player and Chat match
+** SESSION.H member-for-member, order and types included. */
 typedef struct NodeNameType {
 	char Name[MPLAYER_NAME_MAX];
 	IPXAddressClass Address;
+	union {
 	struct {
 		unsigned char IsOpen;
 		unsigned long LastTime;
@@ -403,6 +410,7 @@ typedef struct NodeNameType {
 		unsigned char LastChance;
 		unsigned char Color;
 	} Chat;
+	};
 	NodeNameType(void);
 } NodeNameType;
 

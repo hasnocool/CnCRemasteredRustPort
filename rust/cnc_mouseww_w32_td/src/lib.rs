@@ -146,12 +146,12 @@ pub fn recorder_reset() {
         generated::CNC_MOUSEWW_W32_TD_Reset();
     }
 }
-pub fn recorder_set_cursor_pos(x: i64, y: i64) {
+pub fn recorder_set_cursor_pos(x: i32, y: i32) {
     unsafe {
         generated::CNC_MOUSEWW_W32_TD_SetCursorPos(x, y);
     }
 }
-pub fn recorder_cursor_pos_calls() -> i64 {
+pub fn recorder_cursor_pos_calls() -> i32 {
     unsafe { generated::CNC_MOUSEWW_W32_TD_CursorPosCalls() }
 }
 pub fn recorder_set_force_x(v: i32) {
@@ -264,11 +264,11 @@ pub extern "C" fn cnc_mouseww_w32_td_reset() {
     recorder_reset();
 }
 #[no_mangle]
-pub extern "C" fn cnc_mouseww_w32_td_set_cursor_pos(x: i64, y: i64) {
+pub extern "C" fn cnc_mouseww_w32_td_set_cursor_pos(x: i32, y: i32) {
     recorder_set_cursor_pos(x, y);
 }
 #[no_mangle]
-pub extern "C" fn cnc_mouseww_w32_td_cursor_pos_calls() -> i64 {
+pub extern "C" fn cnc_mouseww_w32_td_cursor_pos_calls() -> i32 {
     recorder_cursor_pos_calls()
 }
 #[no_mangle]

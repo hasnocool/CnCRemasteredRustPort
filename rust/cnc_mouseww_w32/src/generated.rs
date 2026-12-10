@@ -1,6 +1,28 @@
 use std::ffi::{c_char, c_void};
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
+pub struct tagPOINT {
+    pub x: i32,
+    pub y: i32,
+}
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct tagRECT {
+    pub left: i32,
+    pub top: i32,
+    pub right: i32,
+    pub bottom: i32,
+}
+const _: () = assert!(
+    ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
+    "sizeof(POINT) == 8"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<tagRECT>()) == (16_usize)),
+    "sizeof(RECT) == 16"
+);
+#[repr(C)]
+#[derive(Copy, Clone, Default)]
 pub struct CRITICAL_SECTION {
     pub EnterCount: i64,
     pub LeaveCount: i64,
@@ -106,17 +128,17 @@ impl<T> std::ops::Deref for StubCursorX_1_SyncCell<T> {
 unsafe impl<T> Sync for StubCursorX_1_SyncCell<T> {}
 unsafe impl<T> Send for StubCursorX_1_SyncCell<T> {}
 
-unsafe fn __static_init_StubCursorX_1() -> StubCursorX_1_SyncCell<i64> {
-    StubCursorX_1_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_StubCursorX_1() -> StubCursorX_1_SyncCell<i32> {
+    StubCursorX_1_SyncCell(unsafe {  0 
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubCursorX_1: std::sync::OnceLock<StubCursorX_1_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static StubCursorX_1: std::sync::OnceLock<StubCursorX_1_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubCursorX_1_get() -> &'static i64 {
+pub unsafe fn StubCursorX_1_get() -> &'static i32 {
     &StubCursorX_1.get_or_init(|| unsafe { __static_init_StubCursorX_1() }).0
 }
 
@@ -124,9 +146,9 @@ pub unsafe fn StubCursorX_1_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubCursorX_1_get_mut() -> &'static mut i64 {
+pub unsafe fn StubCursorX_1_get_mut() -> &'static mut i32 {
     let cell = StubCursorX_1.get_or_init(|| unsafe { __static_init_StubCursorX_1() });
-    &mut (*(cell as *const StubCursorX_1_SyncCell<i64> as *mut StubCursorX_1_SyncCell<i64>)).0
+    &mut (*(cell as *const StubCursorX_1_SyncCell<i32> as *mut StubCursorX_1_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -139,17 +161,17 @@ impl<T> std::ops::Deref for StubCursorY_2_SyncCell<T> {
 unsafe impl<T> Sync for StubCursorY_2_SyncCell<T> {}
 unsafe impl<T> Send for StubCursorY_2_SyncCell<T> {}
 
-unsafe fn __static_init_StubCursorY_2() -> StubCursorY_2_SyncCell<i64> {
-    StubCursorY_2_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_StubCursorY_2() -> StubCursorY_2_SyncCell<i32> {
+    StubCursorY_2_SyncCell(unsafe {  0 
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubCursorY_2: std::sync::OnceLock<StubCursorY_2_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static StubCursorY_2: std::sync::OnceLock<StubCursorY_2_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubCursorY_2_get() -> &'static i64 {
+pub unsafe fn StubCursorY_2_get() -> &'static i32 {
     &StubCursorY_2.get_or_init(|| unsafe { __static_init_StubCursorY_2() }).0
 }
 
@@ -157,9 +179,9 @@ pub unsafe fn StubCursorY_2_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubCursorY_2_get_mut() -> &'static mut i64 {
+pub unsafe fn StubCursorY_2_get_mut() -> &'static mut i32 {
     let cell = StubCursorY_2.get_or_init(|| unsafe { __static_init_StubCursorY_2() });
-    &mut (*(cell as *const StubCursorY_2_SyncCell<i64> as *mut StubCursorY_2_SyncCell<i64>)).0
+    &mut (*(cell as *const StubCursorY_2_SyncCell<i32> as *mut StubCursorY_2_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -172,17 +194,17 @@ impl<T> std::ops::Deref for CursorPosCalls_3_SyncCell<T> {
 unsafe impl<T> Sync for CursorPosCalls_3_SyncCell<T> {}
 unsafe impl<T> Send for CursorPosCalls_3_SyncCell<T> {}
 
-unsafe fn __static_init_CursorPosCalls_3() -> CursorPosCalls_3_SyncCell<i64> {
-    CursorPosCalls_3_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_CursorPosCalls_3() -> CursorPosCalls_3_SyncCell<i32> {
+    CursorPosCalls_3_SyncCell(unsafe {  0 
     })
 }
 
 /// The static, initialised exactly once.
-pub static CursorPosCalls_3: std::sync::OnceLock<CursorPosCalls_3_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static CursorPosCalls_3: std::sync::OnceLock<CursorPosCalls_3_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CursorPosCalls_3_get() -> &'static i64 {
+pub unsafe fn CursorPosCalls_3_get() -> &'static i32 {
     &CursorPosCalls_3.get_or_init(|| unsafe { __static_init_CursorPosCalls_3() }).0
 }
 
@@ -190,9 +212,9 @@ pub unsafe fn CursorPosCalls_3_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CursorPosCalls_3_get_mut() -> &'static mut i64 {
+pub unsafe fn CursorPosCalls_3_get_mut() -> &'static mut i32 {
     let cell = CursorPosCalls_3.get_or_init(|| unsafe { __static_init_CursorPosCalls_3() });
-    &mut (*(cell as *const CursorPosCalls_3_SyncCell<i64> as *mut CursorPosCalls_3_SyncCell<i64>)).0
+    &mut (*(cell as *const CursorPosCalls_3_SyncCell<i32> as *mut CursorPosCalls_3_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -409,8 +431,8 @@ pub unsafe fn LeaveCriticalSection(mut cs: *mut CRITICAL_SECTION) {
 }
 pub unsafe fn GetCursorPos(mut pt: *mut tagPOINT) -> i32 {
     (*CursorPosCalls_3_get_mut()).postfix_inc();
-    (*pt).x = ((*StubCursorX_1_get_mut()) as i32);
-    (*pt).y = ((*StubCursorY_2_get_mut()) as i32);
+    (*pt).x = (*StubCursorX_1_get_mut());
+    (*pt).y = (*StubCursorY_2_get_mut());
     return (1);
 }
 pub unsafe fn timeBeginPeriod(mut uPeriod: u32) -> u32 {
@@ -436,9 +458,9 @@ pub unsafe fn timeKillEvent(mut uTimerID: u32) -> u32 {
     return ((0) as u32);
 }
 pub unsafe fn CNC_MOUSEWW_W32_Reset() {
-    (*StubCursorX_1_get_mut()) = 0_i64;
-    (*StubCursorY_2_get_mut()) = 0_i64;
-    (*CursorPosCalls_3_get_mut()) = 0_i64;
+    (*StubCursorX_1_get_mut()) = 0;
+    (*StubCursorY_2_get_mut()) = 0;
+    (*CursorPosCalls_3_get_mut()) = 0;
     (*BeginCalls_4_get_mut()) = 0;
     (*EndCalls_5_get_mut()) = 0;
     (*KillCalls_6_get_mut()) = 0;
@@ -446,11 +468,11 @@ pub unsafe fn CNC_MOUSEWW_W32_Reset() {
     (*DLLForceMouseX_8_get_mut()) = -1_i32;
     (*DLLForceMouseY_9_get_mut()) = -1_i32;
 }
-pub unsafe fn CNC_MOUSEWW_W32_SetCursorPos(mut x: i64, mut y: i64) {
+pub unsafe fn CNC_MOUSEWW_W32_SetCursorPos(mut x: i32, mut y: i32) {
     (*StubCursorX_1_get_mut()) = x;
     (*StubCursorY_2_get_mut()) = y;
 }
-pub unsafe fn CNC_MOUSEWW_W32_CursorPosCalls() -> i64 {
+pub unsafe fn CNC_MOUSEWW_W32_CursorPosCalls() -> i32 {
     return (*CursorPosCalls_3_get_mut());
 }
 pub unsafe fn CNC_MOUSEWW_W32_SetForceMouseX(mut value: i32) {
@@ -468,6 +490,14 @@ pub unsafe fn CNC_MOUSEWW_W32_EndCalls() -> i32 {
 pub unsafe fn CNC_MOUSEWW_W32_KillCalls() -> i32 {
     return (*KillCalls_6_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
+    "sizeof(POINT) == 8"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<tagRECT>()) == (16_usize)),
+    "sizeof(RECT) == 16"
+);
 pub unsafe fn MAX_27(mut a: i32, mut b: i32) -> i32 {
     return if ((b) > (a)) { b } else { a };
 }
@@ -597,12 +627,12 @@ pub unsafe fn Low_Show_Mouse(this: *mut Self, mut x: i32, mut y: i32) {
         (*this).State.postfix_dec();
     }
 pub unsafe fn Show_Mouse(this: *mut Self) {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos((&mut pt as *mut tagPOINT)) });
         (*this).MouseUpdate.postfix_inc();
         (unsafe {
-            let _x: i32 = (pt.x as i32);
-            let _y: i32 = (pt.y as i32);
+            let _x: i32 = pt.x;
+            let _y: i32 = pt.y;
             WWMouseClass::Low_Show_Mouse(this, _x, _y)
         });
         (*this).MouseUpdate.postfix_dec();
@@ -614,7 +644,7 @@ pub unsafe fn Conditional_Hide_Mouse(
         mut x2: i32,
         mut y2: i32,
     ) {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (*this).MouseUpdate.postfix_inc();
         x1 -= (((*this).CursorWidth) - ((*this).MouseXHot));
         x1 = (unsafe { MAX_27(0, x1) });
@@ -691,20 +721,20 @@ pub unsafe fn Get_Mouse_State(this: *mut Self) -> i32 {
         return ((*this).State);
     }
 pub unsafe fn Get_Mouse_X(this: *mut Self) -> i32 {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos((&mut pt as *mut tagPOINT)) });
-        return ((pt.x) as i32);
+        return (pt.x);
     }
 pub unsafe fn Get_Mouse_Y(this: *mut Self) -> i32 {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos((&mut pt as *mut tagPOINT)) });
-        return ((pt.y) as i32);
+        return (pt.y);
     }
 pub unsafe fn Get_Mouse_XY(this: *mut Self, x: *mut i32, y: *mut i32) {
-        let mut pt: tagPOINT = unsafe { std::mem::zeroed::<tagPOINT>() };
+        let mut pt: tagPOINT = <tagPOINT>::default();
         (unsafe { GetCursorPos((&mut pt as *mut tagPOINT)) });
-        (*x) = (pt.x as i32);
-        (*y) = (pt.y as i32);
+        (*x) = pt.x;
+        (*y) = pt.y;
     }
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
@@ -921,13 +951,6 @@ pub unsafe fn __cpp2rust_init_globals() {
     *DLLForceMouseX_8_get();
     *DLLForceMouseY_9_get();
     *_Mouse_29_get();
-}
-
-#[repr(C)]
-#[derive(Copy, Clone, Default)]
-pub struct tagPOINT {
-    pub x: i32,
-    pub y: i32,
 }
 
 impl WWMouseClass {

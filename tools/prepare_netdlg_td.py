@@ -91,6 +91,8 @@ STUB_REQUIRED = (
     "typedef struct GlobalPacketType {",
     "uint32_t NameCRC;",
     "typedef struct NodeNameType {",
+    "IPXAddressClass Address;\n\tunion {",
+    "\t} Game;\n\tstruct {",
     "void Stub_PushKey(int key);",
     "void Stub_PushGlobalPacket(GlobalPacketType const & packet, IPXAddressClass const & address);",
     "void Stub_ResetAll(void);",
@@ -151,6 +153,7 @@ def main():
     require(defines, r"#define\s+MESSAGE_HEAD_MAGIC_NUMBER\s+0xFACE", "MESSAGE_HEAD_MAGIC_NUMBER 0xFACE (DEFINES.H)")
     require(session, r"NET_QUERY_GAME,", "NET_QUERY_GAME first (SESSION.H)")
     require(session, r"typedef struct NodeNameTag", "NodeNameType (SESSION.H)")
+    require(session, r"typedef struct NodeNameTag \{[\s\S]*?union \{[\s\S]*?unsigned char IsOpen;[\s\S]*?unsigned long LastTime;", "NodeNameType union Game (SESSION.H)")
     require(keyboard, r"WWKEY_BTN_BIT\s+= 0x8000", "WWKEY_BTN_BIT 0x8000 (KEYBOARD.H)")
     require(keyboard, r"KN_ESC\s+= KA_ESC", "KN_ESC (KEYBOARD.H)")
     require(keyboard, r"KN_LMOUSE\s+= KA_LMOUSE", "KN_LMOUSE (KEYBOARD.H)")

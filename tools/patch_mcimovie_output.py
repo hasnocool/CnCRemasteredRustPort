@@ -8,10 +8,12 @@
   * reroutes the stub's two snprintf("%d") sites to cnc_sprintf and
     free_unsafe to cnc_free;
   * makes SizeDestination/AttachWindow public for the harness.
-  * Win32 width pin: LONG is 32-bit, so the restored POINT/RECT fields
-    are i32 (prepare pins mWidth/mHeight/GetWidth/GetHeight in the
-    header). SizeDestination's RECT-as-POINT cast + offset(1) then
-    lands on right/bottom exactly as in Win32 (POINT is 8 bytes).
+  * Win32 width pin: LONG is 32-bit. The stub header defines own
+    tagPOINT/tagRECT with int32_t fields (prepare pins
+    mWidth/mHeight/GetWidth/GetHeight too), so cpp2rust emits the i32
+    POINT/RECT layouts itself; SizeDestination's RECT-as-POINT cast +
+    offset(1) lands on right/bottom exactly as in Win32 (POINT is
+    8 bytes). No POINT/RECT restoration or cast fixing needed here.
 
 Usage: patch_mcimovie_output.py IN.rs OUT.rs
 """
@@ -51,25 +53,17 @@ def main():
     text = text.replace("free_unsafe(", "cnc_free(")
     text = replace_n(text, "(Default::default() as u64)", "(0_u64)", 8,
                      "Default::default() as u64 casts")
-    # cpp2rust drops the win32shim <windows.h> C structs; restore the
-    # POINT/RECT layouts SizeDestination casts between.
-    text = replace_n(text,
-        "use std::ffi::{c_char, c_void};\n",
-        "use std::ffi::{c_char, c_void};\n"
-        "#[repr(C)]\n#[derive(Copy, Clone, Default)]\n"
-        "pub struct tagPOINT {\n    pub x: i32,\n    pub y: i32,\n}\n"
-        "pub type POINT = tagPOINT;\n"
-        "#[repr(C)]\n#[derive(Copy, Clone, Default)]\n"
-        "pub struct tagRECT {\n    pub left: i32,\n    pub top: i32,\n    pub right: i32,\n    pub bottom: i32,\n}\n"
-        "pub type RECT = tagRECT;\n",
-        1, "POINT/RECT definitions")
-
-    # Stub recorder ints land in the pinned i32 RECT/POINT fields.
+    # Own-header tagPOINT/tagRECT (int32_t fields) are emitted by
+    # cpp2rust directly; assert the i32 layout and that no i64 casts
+    # into RECT/POINT fields survive.
+    assert "pub struct tagPOINT {\n    pub x: i32,\n    pub y: i32,\n}" in text, \
+        "emitted tagPOINT i32 layout missing"
+    assert "pub struct tagRECT {\n    pub left: i32," in text, \
+        "emitted tagRECT i32 layout missing"
     for field in ("WhereLeft", "WhereTop", "WhereRight", "WhereBottom",
                   "ClientLeft", "ClientTop", "ClientRight", "ClientBottom",
                   "ScreenOffX", "ScreenOffY"):
-        text = replace_n(text, ".%s as i64" % field, ".%s as i32" % field, 1,
-                         "%s cast" % field)
+        assert ".%s as i64" % field not in text, "%s still cast via i64" % field
 
     # snprintf("%d") sites -> cnc_sprintf (both stub sites).
     def _sprintf_repl(m):

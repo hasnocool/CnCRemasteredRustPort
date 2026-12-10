@@ -18,11 +18,13 @@
 //! asserts the extraction; `tools/patch_netdlg_td_output.py`
 //! flattens the gadget bases and restores the base constructors the
 //! translator drops.
-//! `GlobalPacketType` keeps the shipped union overlay
-//! (`GlobalPacketUnion`, field `U`): the GameInfo/PlayerInfo/
-//! ScenarioInfo/Message/ResponseTime/Reject/Chat structs alias one
-//! storage, sized by the largest member. `NameCRC`/`Add_CRC`/
-//! `Compute_Name_CRC` are u32 -- Win32 `unsigned long` -- with the
+//! `GlobalPacketType` and `NodeNameType` keep the shipped union
+//! overlays (`GlobalPacketUnion`/`NodeNameUnion`, field `U`): the
+//! GameInfo/PlayerInfo/ScenarioInfo/Message/ResponseTime/Reject/
+//! Chat structs of the packet, and the Game/Player/Chat structs
+//! of the node (SESSION.H), each alias one storage, sized by the
+//! largest member.
+//! `NameCRC`/`Add_CRC`/`Compute_Name_CRC` are u32 -- Win32 `unsigned long` -- with the
 //! shift/add wrapping at 32 bits; the `extern "C"` CRC entry points
 //! widen to u64 zero-extended for the C++ harness ABI.
 
@@ -109,10 +111,10 @@ fn lc<T>(p: &mut std::cell::LazyCell<T>) -> &mut T {
 // -- friendly wrappers over the shipped definitions -------------------------
 
 pub fn init_network() -> bool {
-    unsafe { Init_Network_172() }
+    unsafe { Init_Network_173() }
 }
 pub fn shutdown_network() {
-    unsafe { Shutdown_Network_173() }
+    unsafe { Shutdown_Network_174() }
 }
 /// # Safety: `packet`/`address` valid for the call (may be null-checked
 /// only where the shipped body dereferences unconditionally).
@@ -120,37 +122,37 @@ pub unsafe fn process_global_packet(
     packet: *mut GlobalPacketType,
     address: *mut IPXAddressClass,
 ) -> bool {
-    unsafe { Process_Global_Packet_174(packet, address) }
+    unsafe { Process_Global_Packet_175(packet, address) }
 }
 pub fn destroy_connection(id: i32, error: i32) {
-    unsafe { Destroy_Connection_177(id, error) }
+    unsafe { Destroy_Connection_178(id, error) }
 }
 pub fn remote_connect() -> bool {
-    unsafe { Remote_Connect_179() }
+    unsafe { Remote_Connect_180() }
 }
 pub fn server_remote_connect() -> bool {
-    unsafe { Server_Remote_Connect_182() }
+    unsafe { Server_Remote_Connect_183() }
 }
 pub fn client_remote_connect() -> bool {
-    unsafe { Client_Remote_Connect_184() }
+    unsafe { Client_Remote_Connect_185() }
 }
 /// # Safety: `name` NUL-terminated.
 pub unsafe fn compute_name_crc(name: *mut c_char) -> u32 {
-    unsafe { Compute_Name_CRC_176(name) }
+    unsafe { Compute_Name_CRC_177(name) }
 }
 pub fn net_reconnect_dialog(reconn: i32, fresh: i32, oldest_index: i32, timeval: u64) {
-    unsafe { Net_Reconnect_Dialog_198(reconn, fresh, oldest_index, timeval) }
+    unsafe { Net_Reconnect_Dialog_199(reconn, fresh, oldest_index, timeval) }
 }
 pub fn wait_for_focus() {
-    unsafe { Wait_For_Focus_203() }
+    unsafe { Wait_For_Focus_204() }
 }
 /// # Safety: `gamelist` valid.
 pub unsafe fn clear_game_list(gamelist: *mut ListClass) {
-    unsafe { Clear_Game_List_191(gamelist) }
+    unsafe { Clear_Game_List_192(gamelist) }
 }
 /// # Safety: `playerlist` valid.
 pub unsafe fn clear_player_list(playerlist: *mut ListClass) {
-    unsafe { Clear_Player_List_188(playerlist) }
+    unsafe { Clear_Player_List_189(playerlist) }
 }
 /// # Safety: `playername`/`playerlist` valid.
 pub unsafe fn request_to_join(
@@ -160,10 +162,10 @@ pub unsafe fn request_to_join(
     house: HousesType,
     color: i32,
 ) -> i32 {
-    unsafe { Request_To_Join_189(playername, join_index, playerlist, house, color) }
+    unsafe { Request_To_Join_190(playername, join_index, playerlist, house, color) }
 }
 pub fn send_join_queries(curgame: i32, gamenow: i32, playernow: i32) {
-    unsafe { Send_Join_Queries_187(curgame, gamenow, playernow) }
+    unsafe { Send_Join_Queries_188(curgame, gamenow, playernow) }
 }
 /// # Safety: all pointers valid.
 pub unsafe fn get_join_responses(
@@ -172,54 +174,54 @@ pub unsafe fn get_join_responses(
     playerlist: *mut ColorListClass,
     join_index: i32,
 ) -> JoinEventType {
-    unsafe { Get_Join_Responses_190(joinstate, gamelist, playerlist, join_index) }
+    unsafe { Get_Join_Responses_191(joinstate, gamelist, playerlist, join_index) }
 }
 /// # Safety: `playerlist` valid.
 pub unsafe fn get_newgame_responses(playerlist: *mut ColorListClass) -> JoinEventType {
-    unsafe { Get_NewGame_Responses_197(playerlist) }
+    unsafe { Get_NewGame_Responses_198(playerlist) }
 }
 pub fn net_join_dialog() -> i32 {
-    unsafe { Net_Join_Dialog_180() }
+    unsafe { Net_Join_Dialog_181() }
 }
 pub fn net_new_dialog() -> i32 {
-    unsafe { Net_New_Dialog_181() }
+    unsafe { Net_New_Dialog_182() }
 }
 pub fn net_fake_new_dialog() -> i32 {
-    unsafe { Net_Fake_New_Dialog_183() }
+    unsafe { Net_Fake_New_Dialog_184() }
 }
 pub fn net_fake_join_dialog() -> i32 {
-    unsafe { Net_Fake_Join_Dialog_185() }
+    unsafe { Net_Fake_Join_Dialog_186() }
 }
 
 // -- stub controls (the same scripted closure the harness drives) ----------
 
 pub fn stub_reset() {
-    unsafe { Stub_ResetAll_134() }
+    unsafe { Stub_ResetAll_135() }
 }
 pub fn stub_push_key(key: i32) {
-    unsafe { Stub_PushKey_119(key) }
+    unsafe { Stub_PushKey_120(key) }
 }
 pub fn stub_clear_keys() {
-    unsafe { Stub_ClearKeys_120() }
+    unsafe { Stub_ClearKeys_121() }
 }
 /// # Safety: both pointers valid.
 pub fn stub_push_global_packet(packet: *const GlobalPacketType, address: *const IPXAddressClass) {
-    unsafe { Stub_PushGlobalPacket_125(packet, address) }
+    unsafe { Stub_PushGlobalPacket_126(packet, address) }
 }
 pub fn stub_clear_global_packets() {
-    unsafe { Stub_ClearGlobalPackets_126() }
+    unsafe { Stub_ClearGlobalPackets_127() }
 }
 pub fn stub_pending_global_packets() -> i32 {
-    unsafe { Stub_PendingGlobalPackets_127() }
+    unsafe { Stub_PendingGlobalPackets_128() }
 }
 pub fn stub_set_tick(now: i64) {
-    unsafe { Stub_SetTick_131(now) }
+    unsafe { Stub_SetTick_132(now) }
 }
 pub fn stub_set_mouse_state(count: i32) {
-    unsafe { Stub_SetMouseState_132(count) }
+    unsafe { Stub_SetMouseState_133(count) }
 }
 pub fn stub_set_focus_after_checks(count: i32) {
-    unsafe { Stub_SetFocusAfterChecks_133(count) }
+    unsafe { Stub_SetFocusAfterChecks_134(count) }
 }
 
 // -- C ABI boundary for the C++ differential harness -------------------------
@@ -453,45 +455,45 @@ pub unsafe extern "C" fn cnc_netdlg_td_color_list_size() -> usize {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_int(which: i32, value: i32) {
     unsafe {
         match which {
-            0 => *MPlayerCount_55_get_mut() = value,
-            1 => *MPlayerColorIdx_57_get_mut() = value,
-            2 => *MPlayerPrefColor_58_get_mut() = value,
-            3 => *MPlayerHouse_59_get_mut() = value as HousesType,
-            4 => *MPlayerLocalID_56_get_mut() = value as u8,
-            5 => *MPlayerBases_60_get_mut() = value,
-            6 => *MPlayerCredits_61_get_mut() = value,
-            7 => *MPlayerTiberium_62_get_mut() = value,
-            8 => *MPlayerGoodies_63_get_mut() = value,
-            9 => *MPlayerGhosts_64_get_mut() = value,
-            10 => *MPlayerSolo_65_get_mut() = value,
-            11 => *MPlayerUnitCount_66_get_mut() = value,
-            12 => *ScenarioIdx_38_get_mut() = value,
-            13 => *Scenario_37_get_mut() = value as u32,
-            14 => *BuildLevel_74_get_mut() = value as u32,
-            15 => *Seed_75_get_mut() = value,
-            16 => *IsBridge_42_get_mut() = value,
-            17 => *NetOpen_40_get_mut() = value != 0,
-            18 => *NetStealth_41_get_mut() = value != 0,
-            19 => *GameInFocus_25_get_mut() = value != 0,
-            20 => *InMainLoop_26_get_mut() = value != 0,
-            21 => *IsV107_39_get_mut() = value != 0,
-            22 => *GameToPlay_36_get_mut() = value as GameEnum,
-            23 => (*Special_35_get_mut()).IsCaptureTheFlag = value as u32,
-            24 => (*Special_35_get_mut()).IsTGrowth = value as u32,
-            25 => (*Special_35_get_mut()).IsTSpread = value as u32,
-            26 => (*Options_32_get_mut()).GameSpeed = value as u32,
-            27 => *Stub_VersionValue_85_get_mut() = value,
-            28 => (*Ipx_28_get_mut()).InitResult = value,
-            29 => (*Ipx_28_get_mut()).NumSendScript = value,
-            30 => (*Winsock_29_get_mut()).Connected = value,
-            31 => *Stub_SpawnWChatResult_88_get_mut() = value,
-            32 => *Stub_SendDDEResult_90_get_mut() = value,
-            33 => (*SeenBuff_17_get_mut()).Width = value,
-            34 => (*SeenBuff_17_get_mut()).Height = value,
-            35 => *MPlayerMax_77_get_mut() = value,
-            36 => *GameStatisticsPacketSent_78_get_mut() = value != 0,
-            37 => (*AllSurfaces_20_get_mut()).SurfacesRestored = value,
-            38 => (*Ipx_28_get_mut()).CreateResult = value != 0,
+            0 => *MPlayerCount_56_get_mut() = value,
+            1 => *MPlayerColorIdx_58_get_mut() = value,
+            2 => *MPlayerPrefColor_59_get_mut() = value,
+            3 => *MPlayerHouse_60_get_mut() = value as HousesType,
+            4 => *MPlayerLocalID_57_get_mut() = value as u8,
+            5 => *MPlayerBases_61_get_mut() = value,
+            6 => *MPlayerCredits_62_get_mut() = value,
+            7 => *MPlayerTiberium_63_get_mut() = value,
+            8 => *MPlayerGoodies_64_get_mut() = value,
+            9 => *MPlayerGhosts_65_get_mut() = value,
+            10 => *MPlayerSolo_66_get_mut() = value,
+            11 => *MPlayerUnitCount_67_get_mut() = value,
+            12 => *ScenarioIdx_39_get_mut() = value,
+            13 => *Scenario_38_get_mut() = value as u32,
+            14 => *BuildLevel_75_get_mut() = value as u32,
+            15 => *Seed_76_get_mut() = value,
+            16 => *IsBridge_43_get_mut() = value,
+            17 => *NetOpen_41_get_mut() = value != 0,
+            18 => *NetStealth_42_get_mut() = value != 0,
+            19 => *GameInFocus_26_get_mut() = value != 0,
+            20 => *InMainLoop_27_get_mut() = value != 0,
+            21 => *IsV107_40_get_mut() = value != 0,
+            22 => *GameToPlay_37_get_mut() = value as GameEnum,
+            23 => (*Special_36_get_mut()).IsCaptureTheFlag = value as u32,
+            24 => (*Special_36_get_mut()).IsTGrowth = value as u32,
+            25 => (*Special_36_get_mut()).IsTSpread = value as u32,
+            26 => (*Options_33_get_mut()).GameSpeed = value as u32,
+            27 => *Stub_VersionValue_86_get_mut() = value,
+            28 => (*Ipx_29_get_mut()).InitResult = value,
+            29 => (*Ipx_29_get_mut()).NumSendScript = value,
+            30 => (*Winsock_30_get_mut()).Connected = value,
+            31 => *Stub_SpawnWChatResult_89_get_mut() = value,
+            32 => *Stub_SendDDEResult_91_get_mut() = value,
+            33 => (*SeenBuff_18_get_mut()).Width = value,
+            34 => (*SeenBuff_18_get_mut()).Height = value,
+            35 => *MPlayerMax_78_get_mut() = value,
+            36 => *GameStatisticsPacketSent_79_get_mut() = value != 0,
+            37 => (*AllSurfaces_21_get_mut()).SurfacesRestored = value,
+            38 => (*Ipx_29_get_mut()).CreateResult = value != 0,
             _ => {}
         }
     }
@@ -500,45 +502,45 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_set_int(which: i32, value: i32) {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_int(which: i32) -> i32 {
     unsafe {
         match which {
-            0 => *MPlayerCount_55_get(),
-            1 => *MPlayerColorIdx_57_get(),
-            2 => *MPlayerPrefColor_58_get(),
-            3 => *MPlayerHouse_59_get() as i32,
-            4 => *MPlayerLocalID_56_get() as i32,
-            5 => *MPlayerBases_60_get(),
-            6 => *MPlayerCredits_61_get(),
-            7 => *MPlayerTiberium_62_get(),
-            8 => *MPlayerGoodies_63_get(),
-            9 => *MPlayerGhosts_64_get(),
-            10 => *MPlayerSolo_65_get(),
-            11 => *MPlayerUnitCount_66_get(),
-            12 => *ScenarioIdx_38_get(),
-            13 => *Scenario_37_get() as i32,
-            14 => *BuildLevel_74_get() as i32,
-            15 => *Seed_75_get(),
-            16 => *IsBridge_42_get(),
-            17 => *NetOpen_40_get() as i32,
-            18 => *NetStealth_41_get() as i32,
-            19 => *GameInFocus_25_get() as i32,
-            20 => *InMainLoop_26_get() as i32,
-            21 => *IsV107_39_get() as i32,
-            22 => *GameToPlay_36_get() as i32,
-            23 => (*Special_35_get()).IsCaptureTheFlag as i32,
-            24 => (*Special_35_get()).IsTGrowth as i32,
-            25 => (*Special_35_get()).IsTSpread as i32,
-            26 => (*Options_32_get()).GameSpeed as i32,
-            27 => *Stub_VersionValue_85_get(),
-            28 => (*Ipx_28_get()).InitResult,
-            29 => (*Ipx_28_get()).NumSendScript,
-            30 => (*Winsock_29_get()).Connected,
-            31 => *Stub_SpawnWChatResult_88_get(),
-            32 => *Stub_SendDDEResult_90_get(),
-            33 => (*SeenBuff_17_get()).Width,
-            34 => (*SeenBuff_17_get()).Height,
-            35 => *MPlayerMax_77_get(),
-            36 => *GameStatisticsPacketSent_78_get() as i32,
-            37 => (*AllSurfaces_20_get()).SurfacesRestored,
-            38 => (*Ipx_28_get()).CreateResult as i32,
+            0 => *MPlayerCount_56_get(),
+            1 => *MPlayerColorIdx_58_get(),
+            2 => *MPlayerPrefColor_59_get(),
+            3 => *MPlayerHouse_60_get() as i32,
+            4 => *MPlayerLocalID_57_get() as i32,
+            5 => *MPlayerBases_61_get(),
+            6 => *MPlayerCredits_62_get(),
+            7 => *MPlayerTiberium_63_get(),
+            8 => *MPlayerGoodies_64_get(),
+            9 => *MPlayerGhosts_65_get(),
+            10 => *MPlayerSolo_66_get(),
+            11 => *MPlayerUnitCount_67_get(),
+            12 => *ScenarioIdx_39_get(),
+            13 => *Scenario_38_get() as i32,
+            14 => *BuildLevel_75_get() as i32,
+            15 => *Seed_76_get(),
+            16 => *IsBridge_43_get(),
+            17 => *NetOpen_41_get() as i32,
+            18 => *NetStealth_42_get() as i32,
+            19 => *GameInFocus_26_get() as i32,
+            20 => *InMainLoop_27_get() as i32,
+            21 => *IsV107_40_get() as i32,
+            22 => *GameToPlay_37_get() as i32,
+            23 => (*Special_36_get()).IsCaptureTheFlag as i32,
+            24 => (*Special_36_get()).IsTGrowth as i32,
+            25 => (*Special_36_get()).IsTSpread as i32,
+            26 => (*Options_33_get()).GameSpeed as i32,
+            27 => *Stub_VersionValue_86_get(),
+            28 => (*Ipx_29_get()).InitResult,
+            29 => (*Ipx_29_get()).NumSendScript,
+            30 => (*Winsock_30_get()).Connected,
+            31 => *Stub_SpawnWChatResult_89_get(),
+            32 => *Stub_SendDDEResult_91_get(),
+            33 => (*SeenBuff_18_get()).Width,
+            34 => (*SeenBuff_18_get()).Height,
+            35 => *MPlayerMax_78_get(),
+            36 => *GameStatisticsPacketSent_79_get() as i32,
+            37 => (*AllSurfaces_21_get()).SurfacesRestored,
+            38 => (*Ipx_29_get()).CreateResult as i32,
             _ => 0,
         }
     }
@@ -548,9 +550,9 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_get_int(which: i32) -> i32 {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_u64(which: i32, value: u64) {
     unsafe {
         match which {
-            0 => *MPlayerMaxAhead_67_get_mut() = value,
-            1 => (*Ipx_28_get_mut()).ResponseTimeScript = value,
-            2 => (*TickCount_16_get_mut()).Now = value as i64,
+            0 => *MPlayerMaxAhead_68_get_mut() = value,
+            1 => (*Ipx_29_get_mut()).ResponseTimeScript = value,
+            2 => (*TickCount_17_get_mut()).Now = value as i64,
             _ => {}
         }
     }
@@ -559,9 +561,9 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_set_u64(which: i32, value: u64) {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_u64(which: i32) -> u64 {
     unsafe {
         match which {
-            0 => *MPlayerMaxAhead_67_get(),
-            1 => (*Ipx_28_get()).ResponseTimeScript,
-            2 => (*TickCount_16_get()).Now as u64,
+            0 => *MPlayerMaxAhead_68_get(),
+            1 => (*Ipx_29_get()).ResponseTimeScript,
+            2 => (*TickCount_17_get()).Now as u64,
             _ => 0,
         }
     }
@@ -569,7 +571,7 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_get_u64(which: i32) -> u64 {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_name(s: *const c_char) {
     unsafe {
-        let dst = (*MPlayerName_50_get_mut()).as_mut_ptr();
+        let dst = (*MPlayerName_51_get_mut()).as_mut_ptr();
         let n = if s.is_null() {
             0
         } else {
@@ -583,7 +585,7 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_name(s: *const c_char) {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_game_name(s: *const c_char) {
     unsafe {
-        let dst = (*MPlayerGameName_51_get_mut()).as_mut_ptr();
+        let dst = (*MPlayerGameName_52_get_mut()).as_mut_ptr();
         let n = if s.is_null() {
             0
         } else {
@@ -596,35 +598,35 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_game_name(s: *const c_ch
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_name(out: *mut c_char, len: usize) -> i32 {
-    unsafe { copy_fixed(out, len, (*MPlayerName_50_get()).as_ptr(), 12) }
+    unsafe { copy_fixed(out, len, (*MPlayerName_51_get()).as_ptr(), 12) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_game_name(
     out: *mut c_char,
     len: usize,
 ) -> i32 {
-    unsafe { copy_fixed(out, len, (*MPlayerGameName_51_get()).as_ptr(), 12) }
+    unsafe { copy_fixed(out, len, (*MPlayerGameName_52_get()).as_ptr(), 12) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_id(i: i32, v: i32) {
-    unsafe { (*MPlayerID_53_get_mut())[i as usize] = v as u8 }
+    unsafe { (*MPlayerID_54_get_mut())[i as usize] = v as u8 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_id(i: i32) -> i32 {
-    unsafe { (*MPlayerID_53_get())[i as usize] as i32 }
+    unsafe { (*MPlayerID_54_get())[i as usize] as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_house_arr(i: i32, v: i32) {
-    unsafe { (*MPlayerHouses_54_get_mut())[i as usize] = v as HousesType }
+    unsafe { (*MPlayerHouses_55_get_mut())[i as usize] = v as HousesType }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_house_arr(i: i32) -> i32 {
-    unsafe { (*MPlayerHouses_54_get())[i as usize] as i32 }
+    unsafe { (*MPlayerHouses_55_get())[i as usize] as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_mplayer_name_arr(i: i32, s: *const c_char) {
     unsafe {
-        let dst = (*MPlayerNames_52_get_mut())[i as usize].as_mut_ptr();
+        let dst = (*MPlayerNames_53_get_mut())[i as usize].as_mut_ptr();
         let n = if s.is_null() {
             0
         } else {
@@ -641,15 +643,15 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_get_mplayer_name_arr(
     out: *mut c_char,
     len: usize,
 ) -> i32 {
-    unsafe { copy_fixed(out, len, (*MPlayerNames_52_get())[i as usize].as_ptr(), 12) }
+    unsafe { copy_fixed(out, len, (*MPlayerNames_53_get())[i as usize].as_ptr(), 12) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_their_process_time(i: i32, v: i32) {
-    unsafe { (*TheirProcessTime_73_get_mut())[i as usize] = v }
+    unsafe { (*TheirProcessTime_74_get_mut())[i as usize] = v }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_their_process_time(i: i32) -> i32 {
-    unsafe { (*TheirProcessTime_73_get())[i as usize] }
+    unsafe { (*TheirProcessTime_74_get())[i as usize] }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_house_is_human(h: i32) -> i32 {
@@ -676,62 +678,62 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_set_house_flags(h: i32, human: i32, 
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_send_calls() -> i32 {
-    unsafe { (*Ipx_28_get()).SendCalls }
+    unsafe { (*Ipx_29_get()).SendCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_ack() -> i32 {
-    unsafe { (*Ipx_28_get()).LastAck }
+    unsafe { (*Ipx_29_get()).LastAck }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_len() -> i32 {
-    unsafe { (*Ipx_28_get()).LastLen }
+    unsafe { (*Ipx_29_get()).LastLen }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_command() -> i32 {
-    unsafe { (*Ipx_28_get()).LastSent.Command as i32 }
+    unsafe { (*Ipx_29_get()).LastSent.Command as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_name(
     out: *mut c_char,
     len: usize,
 ) -> i32 {
-    unsafe { copy_fixed(out, len, (*Ipx_28_get()).LastSent.Name.as_ptr(), 12) }
+    unsafe { copy_fixed(out, len, (*Ipx_29_get()).LastSent.Name.as_ptr(), 12) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_gameinfo_isopen() -> i32 {
-    unsafe { (*Ipx_28_get()).LastSent.U.GameInfo.IsOpen as i32 }
+    unsafe { (*Ipx_29_get()).LastSent.U.GameInfo.IsOpen as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_gameinfo_version() -> u64 {
-    unsafe { (*Ipx_28_get()).LastSent.U.GameInfo.Version }
+    unsafe { (*Ipx_29_get()).LastSent.U.GameInfo.Version }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_player_house() -> i32 {
-    unsafe { (*Ipx_28_get()).LastSent.U.PlayerInfo.House as i32 }
+    unsafe { (*Ipx_29_get()).LastSent.U.PlayerInfo.House as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_player_color() -> i32 {
-    unsafe { (*Ipx_28_get()).LastSent.U.PlayerInfo.Color as i32 }
+    unsafe { (*Ipx_29_get()).LastSent.U.PlayerInfo.Color as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_player_namecrc() -> u64 {
-    unsafe { (*Ipx_28_get()).LastSent.U.PlayerInfo.NameCRC as u64 }
+    unsafe { (*Ipx_29_get()).LastSent.U.PlayerInfo.NameCRC as u64 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_service_calls() -> i32 {
-    unsafe { (*Ipx_28_get()).ServiceCalls }
+    unsafe { (*Ipx_29_get()).ServiceCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_timing_retry() -> i32 {
-    unsafe { (*Ipx_28_get()).TimingRetry }
+    unsafe { (*Ipx_29_get()).TimingRetry }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_timing_max_retries() -> i32 {
-    unsafe { (*Ipx_28_get()).TimingMaxRetries }
+    unsafe { (*Ipx_29_get()).TimingMaxRetries }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_timing_timeout() -> i32 {
-    unsafe { (*Ipx_28_get()).TimingTimeout }
+    unsafe { (*Ipx_29_get()).TimingTimeout }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_bridge_num(out: *mut u8, len: usize) -> i32 {
@@ -740,91 +742,91 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_bridge_num(out: *mut u8, len: us
             return 0;
         }
         let n = len.min(4);
-        std::ptr::copy_nonoverlapping((*Ipx_28_get()).BridgeNetNum.as_ptr(), out, n);
+        std::ptr::copy_nonoverlapping((*Ipx_29_get()).BridgeNetNum.as_ptr(), out, n);
         n as i32
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_create_calls() -> i32 {
-    unsafe { (*Ipx_28_get()).CreateCalls }
+    unsafe { (*Ipx_29_get()).CreateCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_create_id() -> i32 {
-    unsafe { (*Ipx_28_get()).LastCreateID }
+    unsafe { (*Ipx_29_get()).LastCreateID }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_create_name(
     out: *mut c_char,
     len: usize,
 ) -> i32 {
-    unsafe { copy_cstr(out, len, (*Ipx_28_get()).LastCreateName.as_ptr()) }
+    unsafe { copy_cstr(out, len, (*Ipx_29_get()).LastCreateName.as_ptr()) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_delete_calls() -> i32 {
-    unsafe { (*Ipx_28_get()).DeleteCalls }
+    unsafe { (*Ipx_29_get()).DeleteCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_delete_id() -> i32 {
-    unsafe { (*Ipx_28_get()).LastDeleteID }
+    unsafe { (*Ipx_29_get()).LastDeleteID }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_get_calls() -> i32 {
-    unsafe { (*Ipx_28_get()).GetCalls }
+    unsafe { (*Ipx_29_get()).GetCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_add_calls() -> i32 {
-    unsafe { (*Messages_34_get()).AddMessageCalls }
+    unsafe { (*Messages_35_get()).AddMessageCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_last_message(
     out: *mut c_char,
     len: usize,
 ) -> i32 {
-    unsafe { copy_cstr(out, len, (*Messages_34_get()).LastMessage.as_ptr()) }
+    unsafe { copy_cstr(out, len, (*Messages_35_get()).LastMessage.as_ptr()) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_last_color() -> i32 {
-    unsafe { (*Messages_34_get()).LastColor }
+    unsafe { (*Messages_35_get()).LastColor }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_last_timeout() -> i32 {
-    unsafe { (*Messages_34_get()).LastTimeout }
+    unsafe { (*Messages_35_get()).LastTimeout }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_last_magic() -> i32 {
-    unsafe { (*Messages_34_get()).LastMagic as i32 }
+    unsafe { (*Messages_35_get()).LastMagic as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_last_crc() -> i32 {
-    unsafe { (*Messages_34_get()).LastCRC as i32 }
+    unsafe { (*Messages_35_get()).LastCRC as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_editing() -> i32 {
-    unsafe { (*Messages_34_get()).Editing }
+    unsafe { (*Messages_35_get()).Editing }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_draw_calls() -> i32 {
-    unsafe { (*Messages_34_get()).DrawCalls }
+    unsafe { (*Messages_35_get()).DrawCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_input_calls() -> i32 {
-    unsafe { (*Messages_34_get()).InputCalls }
+    unsafe { (*Messages_35_get()).InputCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_manage_calls() -> i32 {
-    unsafe { (*Messages_34_get()).ManageCalls }
+    unsafe { (*Messages_35_get()).ManageCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messages_add_edit_calls() -> i32 {
-    unsafe { (*Messages_34_get()).AddEditCalls }
+    unsafe { (*Messages_35_get()).AddEditCalls }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_games_count() -> i32 {
-    unsafe { DynamicVectorClass_NodeNameType_ptr_::Count(&raw const (*Games_79_get())) }
+    unsafe { DynamicVectorClass_NodeNameType_ptr_::Count(&raw const (*Games_80_get())) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_players_count() -> i32 {
-    unsafe { DynamicVectorClass_NodeNameType_ptr_::Count(&raw const (*Players_80_get())) }
+    unsafe { DynamicVectorClass_NodeNameType_ptr_::Count(&raw const (*Players_81_get())) }
 }
 fn fill_fixed(dst: *mut c_char, s: *const c_char, max: usize) {
     unsafe {
@@ -856,10 +858,10 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_add_game(
         if !node.is_null() {
             std::ptr::copy_nonoverlapping(node, (*who).Address.NodeAddress.as_mut_ptr(), 6);
         }
-        (*who).Game.IsOpen = isopen as u8;
-        (*who).Game.Version = version;
-        (*who).Game.LastTime = lasttime;
-        DynamicVectorClass_NodeNameType_ptr_::Add(&raw mut (*Games_79_get_mut()), who);
+        (*who).U.Game.IsOpen = isopen as u8;
+        (*who).U.Game.Version = version;
+        (*who).U.Game.LastTime = lasttime;
+        DynamicVectorClass_NodeNameType_ptr_::Add(&raw mut (*Games_80_get_mut()), who);
     }
 }
 /// # Safety: `name`/`net`/`node` valid.
@@ -881,17 +883,17 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_add_player(
         if !node.is_null() {
             std::ptr::copy_nonoverlapping(node, (*who).Address.NodeAddress.as_mut_ptr(), 6);
         }
-        (*who).Player.House = house as HousesType;
-        (*who).Player.Color = color as u8;
-        (*who).Player.ID = id as HousesType;
-        DynamicVectorClass_NodeNameType_ptr_::Add(&raw mut (*Players_80_get_mut()), who);
+        (*who).U.Player.House = house as HousesType;
+        (*who).U.Player.Color = color as u8;
+        (*who).U.Player.ID = id as HousesType;
+        DynamicVectorClass_NodeNameType_ptr_::Add(&raw mut (*Players_81_get_mut()), who);
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_game_name(i: i32, out: *mut c_char, len: usize) -> i32 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
             i,
         );
         copy_fixed(out, len, (*who).Name.as_ptr(), 12)
@@ -901,30 +903,30 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_game_name(i: i32, out: *mut c_char, 
 pub unsafe extern "C" fn cnc_netdlg_td_stub_game_isopen(i: i32) -> i32 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
             i,
         );
-        (*who).Game.IsOpen as i32
+        (*who).U.Game.IsOpen as i32
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_game_version(i: i32) -> u64 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
             i,
         );
-        (*who).Game.Version
+        (*who).U.Game.Version
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_game_lasttime(i: i32) -> u64 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Games_79_get_mut()),
+            &raw mut (*Games_80_get_mut()),
             i,
         );
-        (*who).Game.LastTime
+        (*who).U.Game.LastTime
     }
 }
 #[no_mangle]
@@ -935,7 +937,7 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_player_name(
 ) -> i32 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Players_80_get_mut()),
+            &raw mut (*Players_81_get_mut()),
             i,
         );
         copy_fixed(out, len, (*who).Name.as_ptr(), 12)
@@ -945,30 +947,30 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_player_name(
 pub unsafe extern "C" fn cnc_netdlg_td_stub_player_house(i: i32) -> i32 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Players_80_get_mut()),
+            &raw mut (*Players_81_get_mut()),
             i,
         );
-        (*who).Player.House as i32
+        (*who).U.Player.House as i32
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_player_color(i: i32) -> i32 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Players_80_get_mut()),
+            &raw mut (*Players_81_get_mut()),
             i,
         );
-        (*who).Player.Color as i32
+        (*who).U.Player.Color as i32
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_player_id(i: i32) -> i32 {
     unsafe {
         let who = *DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
-            &raw mut (*Players_80_get_mut()),
+            &raw mut (*Players_81_get_mut()),
             i,
         );
-        (*who).Player.ID as i32
+        (*who).U.Player.ID as i32
     }
 }
 /// # Safety: `name` valid.
@@ -989,12 +991,12 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_scenario_add(name: *const c_char, fi
         // The generated vectors carry no Add (NETDLG.CPP never calls
         // it on these two); append through the storage directly,
         // mirroring the stub template's Add.
-        let scenarios = MPlayerScenarios_81_get_mut();
+        let scenarios = MPlayerScenarios_82_get_mut();
         if scenarios.ItemCount < 64 {
             scenarios.Items[scenarios.ItemCount as usize] = stored;
             scenarios.ItemCount += 1;
         }
-        let filenums = MPlayerFilenum_82_get_mut();
+        let filenums = MPlayerFilenum_83_get_mut();
         if filenums.ItemCount < 64 {
             filenums.Items[filenums.ItemCount as usize] = filenum;
             filenums.ItemCount += 1;
@@ -1003,15 +1005,15 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_scenario_add(name: *const c_char, fi
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_scenarios_count() -> i32 {
-    unsafe { DynamicVectorClass_char_ptr_::Count(&raw const (*MPlayerScenarios_81_get())) }
+    unsafe { DynamicVectorClass_char_ptr_::Count(&raw const (*MPlayerScenarios_82_get())) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_gpacket_command() -> i32 {
-    unsafe { (*GPacket_46_get()).Command as i32 }
+    unsafe { (*GPacket_47_get()).Command as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_gpacket_name(out: *mut c_char, len: usize) -> i32 {
-    unsafe { copy_fixed(out, len, (*GPacket_46_get()).Name.as_ptr(), 12) }
+    unsafe { copy_fixed(out, len, (*GPacket_47_get()).Name.as_ptr(), 12) }
 }
 extern "C" {
     fn malloc(size: usize) -> *mut c_void;
@@ -1020,120 +1022,120 @@ extern "C" {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_alloc_meta() {
     unsafe {
         let p = malloc(64) as *mut c_char;
-        *MetaPacket_44_get_mut() = p;
+        *MetaPacket_45_get_mut() = p;
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_meta_is_null() -> i32 {
-    unsafe { (*MetaPacket_44_get()).is_null() as i32 }
+    unsafe { (*MetaPacket_45_get()).is_null() as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_read_settings_calls() -> i32 {
-    unsafe { *Stub_ReadSettingsCalls_86_get() }
+    unsafe { *Stub_ReadSettingsCalls_87_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_write_settings_calls() -> i32 {
-    unsafe { *Stub_WriteSettingsCalls_87_get() }
+    unsafe { *Stub_WriteSettingsCalls_88_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messagebox_calls() -> i32 {
-    unsafe { *Stub_MessageBoxCalls_91_get() }
+    unsafe { *Stub_MessageBoxCalls_92_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messagebox_last_text() -> i32 {
-    unsafe { *Stub_LastMessageBoxText_92_get() }
+    unsafe { *Stub_LastMessageBoxText_93_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_messagebox_last_caption() -> i32 {
-    unsafe { *Stub_LastMessageBoxCaption_93_get() }
+    unsafe { *Stub_LastMessageBoxCaption_94_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_debug_calls() -> i32 {
-    unsafe { *Stub_DebugStringCalls_94_get() }
+    unsafe { *Stub_DebugStringCalls_95_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_debug_last(out: *mut c_char, len: usize) -> i32 {
-    unsafe { copy_cstr(out, len, (*Stub_LastDebugString_95_get()).as_ptr()) }
+    unsafe { copy_cstr(out, len, (*Stub_LastDebugString_96_get()).as_ptr()) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_print_calls() -> i32 {
-    unsafe { *Stub_TextPrintCalls_96_get() }
+    unsafe { *Stub_TextPrintCalls_97_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_print_last_text(out: *mut c_char, len: usize) -> i32 {
-    unsafe { copy_cstr(out, len, (*Stub_LastPrintText_97_get()).as_ptr()) }
+    unsafe { copy_cstr(out, len, (*Stub_LastPrintText_98_get()).as_ptr()) }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_print_last_x() -> i32 {
-    unsafe { *Stub_LastPrintX_98_get() }
+    unsafe { *Stub_LastPrintX_99_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_print_last_y() -> i32 {
-    unsafe { *Stub_LastPrintY_99_get() }
+    unsafe { *Stub_LastPrintY_100_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_print_last_fore() -> i32 {
-    unsafe { *Stub_LastPrintFore_100_get() }
+    unsafe { *Stub_LastPrintFore_101_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_print_last_back() -> i32 {
-    unsafe { *Stub_LastPrintBack_101_get() }
+    unsafe { *Stub_LastPrintBack_102_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_print_last_flags() -> i32 {
-    unsafe { *Stub_LastPrintFlags_102_get() as i32 }
+    unsafe { *Stub_LastPrintFlags_103_get() as i32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_dialogbox_calls() -> i32 {
-    unsafe { *Stub_DialogBoxCalls_103_get() }
+    unsafe { *Stub_DialogBoxCalls_104_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_drawbox_calls() -> i32 {
-    unsafe { *Stub_DrawBoxCalls_104_get() }
+    unsafe { *Stub_DrawBoxCalls_105_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_loadtitle_calls() -> i32 {
-    unsafe { *Stub_LoadTitleCalls_105_get() }
+    unsafe { *Stub_LoadTitleCalls_106_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_setpalette_calls() -> i32 {
-    unsafe { *Stub_SetPaletteCalls_106_get() }
+    unsafe { *Stub_SetPaletteCalls_107_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_blit_calls() -> i32 {
-    unsafe { *Stub_BlitCalls_107_get() }
+    unsafe { *Stub_BlitCalls_108_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_showmouse_calls() -> i32 {
-    unsafe { *Stub_ShowMouseCalls_109_get() }
+    unsafe { *Stub_ShowMouseCalls_110_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_hidemouse_calls() -> i32 {
-    unsafe { *Stub_HideMouseCalls_110_get() }
+    unsafe { *Stub_HideMouseCalls_111_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_callback_calls() -> i32 {
-    unsafe { *Stub_CallBackCalls_84_get() }
+    unsafe { *Stub_CallBackCalls_85_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_focus_checks() -> i32 {
-    unsafe { *Stub_FocusChecks_111_get() }
+    unsafe { *Stub_FocusChecks_112_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_showwindow_calls() -> i32 {
-    unsafe { *Stub_ShowWindowCalls_113_get() }
+    unsafe { *Stub_ShowWindowCalls_114_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_setforeground_calls() -> i32 {
-    unsafe { *Stub_SetForegroundCalls_114_get() }
+    unsafe { *Stub_SetForegroundCalls_115_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_senddde_calls() -> i32 {
-    unsafe { *Stub_SendDDECalls_89_get() }
+    unsafe { *Stub_SendDDECalls_90_get() }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_tick_now() -> i64 {
-    unsafe { (*TickCount_16_get()).Now }
+    unsafe { (*TickCount_17_get()).Now }
 }
 
 // -- safe Rust wrappers over the stub ABI (used by tests/parity.rs) ----------

@@ -24,7 +24,7 @@
 #define FALSE 0
 #endif
 
-typedef DWORD MCIERROR;
+typedef uint32_t MCIERROR;
 typedef UINT MCIDEVICEID;
 
 #define MCI_ALL_DEVICE_ID ((UINT)-1)
@@ -69,7 +69,7 @@ typedef UINT MCIDEVICEID;
 #define MCI_DEVTYPE_WAVEFORM_AUDIO 11
 
 typedef struct tagMCI_OPEN_PARMS {
-	DWORD dwCallback;
+	uint32_t dwCallback;
 	UINT wDeviceID;
 	LPCSTR lpstrDeviceType;
 	LPCSTR lpstrElementName;
@@ -77,32 +77,32 @@ typedef struct tagMCI_OPEN_PARMS {
 } MCI_OPEN_PARMS;
 
 typedef struct tagMCI_GENERIC_PARMS {
-	DWORD dwCallback;
+	uint32_t dwCallback;
 } MCI_GENERIC_PARMS;
 
 typedef struct tagMCI_SYSINFO_PARMS {
-	DWORD dwCallback;
+	uint32_t dwCallback;
 	LPSTR lpstrReturn;
-	DWORD dwRetSize;
-	DWORD dwNumber;
+	uint32_t dwRetSize;
+	uint32_t dwNumber;
 } MCI_SYSINFO_PARMS;
 
 typedef struct tagMCI_INFO_PARMS {
-	DWORD dwCallback;
+	uint32_t dwCallback;
 	LPSTR lpstrReturn;
-	DWORD dwRetSize;
+	uint32_t dwRetSize;
 } MCI_INFO_PARMS;
 
 typedef struct tagMCI_GETDEVCAPS_PARMS {
-	DWORD dwCallback;
+	uint32_t dwCallback;
 	uint32_t dwReturn;
-	DWORD dwItem;
+	uint32_t dwItem;
 } MCI_GETDEVCAPS_PARMS;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-MCIERROR mciSendCommand(UINT wDeviceID, UINT wCommand, DWORD dwFlags, DWORD_PTR dwParam);
+MCIERROR mciSendCommand(UINT wDeviceID, UINT wCommand, uint32_t dwFlags, DWORD_PTR dwParam);
 #ifdef __cplusplus
 }
 #endif
@@ -111,19 +111,19 @@ struct McistubRecord {
 	int SendCalls;
 	unsigned int LastDevice;
 	unsigned int LastCommand;
-	unsigned long LastFlags;
+	uint32_t LastFlags;
 	unsigned long long LastParam;
 	int SysinfoResult;
 	unsigned int SysinfoCount;
 	int SysinfoNumber; // last dwNumber seen (NAME path)
-	unsigned long SysinfoRetSize;
+	uint32_t SysinfoRetSize;
 	int InfoResult;
 	char ProductName[128];
 	int OpenResult;
 	unsigned int OpenDeviceID;
 	int CloseResult;
 	int CapsResult;
-	unsigned long CapsValues[16];
+	uint32_t CapsValues[16];
 	int CapsCalls;
 	char DeviceNames[8][64];
 	int DeviceNameCount;
@@ -138,7 +138,7 @@ void CNC_MCI_Sysinfo_Set(int result, unsigned int count);
 void CNC_MCI_Info_Set(int result, char const *product);
 void CNC_MCI_Open_Set(int result, unsigned int device_id);
 void CNC_MCI_Close_Set(int result);
-void CNC_MCI_Caps_Set(int result, unsigned int item, unsigned long value);
+void CNC_MCI_Caps_Set(int result, unsigned int item, uint32_t value);
 void CNC_MCI_DeviceName_Set(int index1based, char const *name);
 #ifdef __cplusplus
 }

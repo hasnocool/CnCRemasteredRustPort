@@ -28,10 +28,13 @@ Fixes (every replacement asserted):
    assignments) is spelled with the cast the flattened layout needs.
 4. **snprintf routing.** The two stub `snprintf` sites route to the
    crate helper `crate::cnc_snprintf`.
-5. **GlobalPacketType union.** The stub declares the shipped
-   overlay (DEFINES.H/SESSION.H); cpp2rust emits it as a named
-   union field. The union type is renamed `GlobalPacketUnion`,
-   its field `U`, and every `.anon_N.` access follows.
+5. **Union overlays.** The stub declares the shipped overlays
+   (DEFINES.H/SESSION.H); cpp2rust emits each as a named union
+   field. `GlobalPacketType`'s union type is renamed
+   `GlobalPacketUnion`, its field `U`, and every `.anon_N.`
+   access follows. `NodeNameType`'s union type is renamed
+   `NodeNameUnion`, its field `U`, and every access through
+   Game/Player/Chat follows (`.U.Game.`/`.U.Player.`/`.U.Chat.`).
 6. **CRC width.** Win32 `unsigned long` is 32-bit: `Add_CRC` and
    `Compute_Name_CRC` become u32 (the stub pins NameCRC to
    uint32_t; the byte conversion truncates the sign-extended
@@ -378,6 +381,33 @@ def fix_crc_and_union(text):
     if re.search(r"\b%s\b" % field, text):
         raise SystemExit("patch_netdlg_td: %s survived the union rename" % field)
 
+    # NodeNameType union: same rename, for the Game/Player/Chat
+    # overlay (SESSION.H). Accesses arrive either through the
+    # cpp2rust union field (`.anon_N.Game`) or promoted bare
+    # (`.Game`); route both through `.U.`, never doubling an
+    # existing `.U.`.
+    m = re.search(r"pub struct NodeNameType \{\n    pub Name: [^\n]+\n    pub Address: [^\n]+\n    pub (\w+): (\w+),\n\}", text)
+    if not m or m.group(1) != m.group(2):
+        raise SystemExit("patch_netdlg_td: NodeNameType union field not found")
+    nfield = m.group(1)
+    text = replace_once(text, "pub union %s {" % nfield,
+                        "pub union NodeNameUnion {",
+                        "the NodeNameType union definition")
+    text = replace_once(text, "impl Default for %s {" % nfield,
+                        "impl Default for NodeNameUnion {",
+                        "the NodeNameType union Default impl")
+    text = replace_once(text, "    pub %s: %s," % (nfield, nfield),
+                        "    pub U: NodeNameUnion,",
+                        "the NodeNameType union field")
+    text, n = re.subn(r"\.%s\s*\.(Game|Player|Chat)\b" % nfield, r".U.\1", text)
+    text, n2 = re.subn(r"(^|[^U])\.(Game|Player|Chat)\b", r"\1.U.\2", text)
+    if n + n2 == 0:
+        raise SystemExit("patch_netdlg_td: no NodeNameType union accesses to rename")
+    if re.search(r"\b%s\b" % nfield, text):
+        raise SystemExit("patch_netdlg_td: %s survived the NodeNameType union rename" % nfield)
+    if ".U.Game" not in text or ".U.Player" not in text:
+        raise SystemExit("patch_netdlg_td: NodeNameType .U.Game/.U.Player accesses missing")
+
     # CRC width: Win32 unsigned long is 32-bit. Rewrite the two
     # function spans in place (targeted replaces, each asserted).
     def span(pattern, transform, what):
@@ -455,6 +485,7 @@ def assert_shape(text):
         (r"pub unsafe fn Send_Join_Queries_\d+\(", "Send_Join_Queries missing"),
         (r"pub struct GadgetClass \{", "GadgetClass struct missing"),
         (r"pub struct GlobalPacketType \{", "GlobalPacketType struct missing"),
+        (r"pub struct NodeNameType \{", "NodeNameType struct missing"),
         (r"anon_\d+_COMMAND_AND_CONQUER: anon_\d+ = 43521;", "COMMAND_AND_CONQUER (0xAA01) missing"),
         (r"pub union anon_\d+ \{", "GlobalPacketType union missing"),
     )

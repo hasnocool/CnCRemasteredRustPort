@@ -69,6 +69,10 @@ CLOSURE = (
     "extern MapClass Map;",
     "void Delete_This(void);",
     "As_Reference(BulletType type)",
+    "char IniName[9];",
+    "ArmorType Armor;",
+    "void const * RadarIcon;",
+    "unsigned IsSentient:1;",
 )
 
 FORBIDDEN = ("function.h", "FUNCTION.H", "object.h", "OBJECT.H", "fly.h",

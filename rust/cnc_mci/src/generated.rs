@@ -2,7 +2,7 @@ use std::ffi::{c_char, c_void};
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagMCI_OPEN_PARMS {
-    pub dwCallback: u64,
+    pub dwCallback: u32,
     pub wDeviceID: u32,
     pub lpstrDeviceType: *const c_char,
     pub lpstrElementName: *const c_char,
@@ -11,29 +11,29 @@ pub struct tagMCI_OPEN_PARMS {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagMCI_GENERIC_PARMS {
-    pub dwCallback: u64,
+    pub dwCallback: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagMCI_SYSINFO_PARMS {
-    pub dwCallback: u64,
+    pub dwCallback: u32,
     pub lpstrReturn: *mut c_char,
-    pub dwRetSize: u64,
-    pub dwNumber: u64,
+    pub dwRetSize: u32,
+    pub dwNumber: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagMCI_INFO_PARMS {
-    pub dwCallback: u64,
+    pub dwCallback: u32,
     pub lpstrReturn: *mut c_char,
-    pub dwRetSize: u64,
+    pub dwRetSize: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagMCI_GETDEVCAPS_PARMS {
-    pub dwCallback: u64,
+    pub dwCallback: u32,
     pub dwReturn: u32,
-    pub dwItem: u64,
+    pub dwItem: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -41,19 +41,19 @@ pub struct McistubRecord {
     pub SendCalls: i32,
     pub LastDevice: u32,
     pub LastCommand: u32,
-    pub LastFlags: u64,
+    pub LastFlags: u32,
     pub LastParam: u64,
     pub SysinfoResult: i32,
     pub SysinfoCount: u32,
     pub SysinfoNumber: i32,
-    pub SysinfoRetSize: u64,
+    pub SysinfoRetSize: u32,
     pub InfoResult: i32,
     pub ProductName: [c_char; 128],
     pub OpenResult: i32,
     pub OpenDeviceID: u32,
     pub CloseResult: i32,
     pub CapsResult: i32,
-    pub CapsValues: [u64; 16],
+    pub CapsValues: [u32; 16],
     pub CapsCalls: i32,
     pub DeviceNames: [[c_char; 64]; 8],
     pub DeviceNameCount: i32,
@@ -65,19 +65,19 @@ impl Default for McistubRecord {
                 SendCalls: 0_i32,
                 LastDevice: 0_u32,
                 LastCommand: 0_u32,
-                LastFlags: 0_u64,
+                LastFlags: 0_u32,
                 LastParam: 0_u64,
                 SysinfoResult: 0_i32,
                 SysinfoCount: 0_u32,
                 SysinfoNumber: 0_i32,
-                SysinfoRetSize: 0_u64,
+                SysinfoRetSize: 0_u32,
                 InfoResult: 0_i32,
                 ProductName: [(0 as c_char); 128],
                 OpenResult: 0_i32,
                 OpenDeviceID: 0_u32,
                 CloseResult: 0_i32,
                 CapsResult: 0_i32,
-                CapsValues: [0_u64; 16],
+                CapsValues: [0_u32; 16],
                 CapsCalls: 0_i32,
                 DeviceNames: [[(0 as c_char); 64]; 8],
                 DeviceNameCount: 0_i32,
@@ -121,9 +121,9 @@ pub unsafe fn record_0_get_mut() -> &'static mut McistubRecord {
 pub unsafe fn mciSendCommand(
     mut wDeviceID: u32,
     mut wCommand: u32,
-    mut dwFlags: u64,
+    mut dwFlags: u32,
     mut dwParam: u64,
-) -> u64 {
+) -> u32 {
     (*record_0_get_mut())
         .SendCalls
         .postfix_inc();
@@ -138,16 +138,16 @@ pub unsafe fn mciSendCommand(
                     ((dwParam as *mut c_void) as *mut tagMCI_SYSINFO_PARMS);
                 (*record_0_get_mut()).SysinfoRetSize =
                     if !(p).is_null() {
-                        ((*p).dwRetSize as u64)
+                        (*p).dwRetSize
                     } else {
-                        0_u64
+                        0_u32
                     };
-                if (((dwFlags) & (256_u64)) != 0) {
+                if (((dwFlags) & (256_u32)) != 0) {
                     if (!(p).is_null()) && (!((*p).lpstrReturn).is_null()) {
                         (*(((*p).lpstrReturn as *mut c_void) as *mut u32)) =
                             (*record_0_get_mut()).SysinfoCount;
                     }
-                } else if (((dwFlags) & (512_u64)) != 0) {
+                } else if (((dwFlags) & (512_u32)) != 0) {
                     (*record_0_get_mut()).SysinfoNumber =
                         if !(p).is_null() {
                             ((*p).dwNumber as i32)
@@ -173,7 +173,7 @@ pub unsafe fn mciSendCommand(
                     }
                 }
                 return ((*record_0_get_mut()).SysinfoResult
-                    as u64);
+                    as u32);
             }
             __v if __v == 2309_u32 => {
                 let mut p: *mut tagMCI_INFO_PARMS =
@@ -186,7 +186,7 @@ pub unsafe fn mciSendCommand(
                     });
                 }
                 return ((*record_0_get_mut()).InfoResult
-                    as u64);
+                    as u32);
             }
             __v if __v == 2051_u32 => {
                 if (dwParam != 0) {
@@ -194,11 +194,11 @@ pub unsafe fn mciSendCommand(
                         (*record_0_get_mut()).OpenDeviceID;
                 }
                 return ((*record_0_get_mut()).OpenResult
-                    as u64);
+                    as u32);
             }
             __v if __v == 2052_u32 => {
                 return ((*record_0_get_mut()).CloseResult
-                    as u64);
+                    as u32);
             }
             __v if __v == 2310_u32 => {
                 (*record_0_get_mut())
@@ -206,16 +206,15 @@ pub unsafe fn mciSendCommand(
                     .postfix_inc();
                 let mut p: *mut tagMCI_GETDEVCAPS_PARMS =
                     ((dwParam as *mut c_void) as *mut tagMCI_GETDEVCAPS_PARMS);
-                if (!(p).is_null()) && (((*p).dwItem) < (16_u64)) {
-                    (*p).dwReturn = (((*record_0_get_mut())
-                        .CapsValues[((*p).dwItem) as usize]
-                        as u64) as u32);
+                if (!(p).is_null()) && (((*p).dwItem) < (16_u32)) {
+                    (*p).dwReturn = (*record_0_get_mut())
+                        .CapsValues[((*p).dwItem) as usize];
                 }
                 return ((*record_0_get_mut()).CapsResult
-                    as u64);
+                    as u32);
             }
             _ => {
-                return 0_u64;
+                return 0_u32;
             }
         }
     };
@@ -257,7 +256,7 @@ pub unsafe fn CNC_MCI_Open_Set(mut result: i32, mut device_id: u32) {
 pub unsafe fn CNC_MCI_Close_Set(mut result: i32) {
     (*record_0_get_mut()).CloseResult = result;
 }
-pub unsafe fn CNC_MCI_Caps_Set(mut result: i32, mut item: u32, mut value: u64) {
+pub unsafe fn CNC_MCI_Caps_Set(mut result: i32, mut item: u32, mut value: u32) {
     (*record_0_get_mut()).CapsResult = result;
     if ((item) < (16_u32)) {
         (*record_0_get_mut()).CapsValues[(item) as usize] =
@@ -318,7 +317,7 @@ impl Default for _MCIDevice {
 pub struct MCI {}
 impl MCI {
 pub unsafe fn GetDeviceCount(this: *mut Self) -> u32 {
-        let mut rc: u64 = 0_u64;
+        let mut rc: u32 = 0_u32;
         let mut sysInfo: tagMCI_SYSINFO_PARMS = <tagMCI_SYSINFO_PARMS>::default();
         let mut count: u32 = 0_u32;
         {
@@ -331,12 +330,12 @@ pub unsafe fn GetDeviceCount(this: *mut Self) -> u32 {
             __tmp_0
         };
         sysInfo.lpstrReturn = ((&mut count as *mut u32) as *mut c_char);
-        sysInfo.dwRetSize = (::std::mem::size_of::<u32>() as u64);
+        sysInfo.dwRetSize = (::std::mem::size_of::<u32>() as u32);
         rc = (unsafe {
             mciSendCommand(
                 (-1_i32 as u32),
                 2308_u32,
-                (((2) | (256)) as u64),
+                (((2) | (256)) as u32),
                 ((&mut sysInfo as *mut tagMCI_SYSINFO_PARMS) as u64),
             )
         });
@@ -350,7 +349,7 @@ pub unsafe fn GetDeviceName(
         mut item: u32,
         mut buffer: *mut c_char,
     ) -> bool {
-        let mut rc: u64 = 0_u64;
+        let mut rc: u32 = 0_u32;
         let mut sysInfo: tagMCI_SYSINFO_PARMS = <tagMCI_SYSINFO_PARMS>::default();
         {
             let mut __tmp_1 =
@@ -362,13 +361,13 @@ pub unsafe fn GetDeviceName(
             __tmp_1
         };
         sysInfo.lpstrReturn = (buffer as *mut c_char);
-        sysInfo.dwRetSize = 63_u64;
-        sysInfo.dwNumber = (item as u64);
+        sysInfo.dwRetSize = 63_u32;
+        sysInfo.dwNumber = item;
         rc = (unsafe {
             mciSendCommand(
                 (-1_i32 as u32),
                 2308_u32,
-                (((2) | (512)) as u64),
+                (((2) | (512)) as u32),
                 ((&mut sysInfo as *mut tagMCI_SYSINFO_PARMS) as u64),
             )
         });
@@ -382,7 +381,7 @@ pub unsafe fn GetProductName(
         mut id: u32,
         mut buffer: *mut c_char,
     ) -> bool {
-        let mut rc: u64 = 0_u64;
+        let mut rc: u32 = 0_u32;
         let mut info: tagMCI_INFO_PARMS = <tagMCI_INFO_PARMS>::default();
         {
             let mut __tmp_2 = { ((&mut info as *mut tagMCI_INFO_PARMS) as *mut c_void) };
@@ -393,12 +392,12 @@ pub unsafe fn GetProductName(
             __tmp_2
         };
         info.lpstrReturn = (buffer as *mut c_char);
-        info.dwRetSize = 63_u64;
+        info.dwRetSize = 63_u32;
         rc = (unsafe {
             mciSendCommand(
                 id,
                 2309_u32,
-                (((2) | (256)) as u64),
+                (((2) | (256)) as u32),
                 ((&mut info as *mut tagMCI_INFO_PARMS) as u64),
             )
         });
@@ -408,7 +407,7 @@ pub unsafe fn GetProductName(
         return true;
     }
 pub unsafe fn OpenDevice(this: *mut Self, mut name: *const c_char) -> u32 {
-        let mut rc: u64 = 0_u64;
+        let mut rc: u32 = 0_u32;
         let mut open: tagMCI_OPEN_PARMS = <tagMCI_OPEN_PARMS>::default();
         {
             let mut __tmp_3 = { ((&mut open as *mut tagMCI_OPEN_PARMS) as *mut c_void) };
@@ -423,7 +422,7 @@ pub unsafe fn OpenDevice(this: *mut Self, mut name: *const c_char) -> u32 {
             mciSendCommand(
                 0_u32,
                 2051_u32,
-                (((2) | (8192)) as u64),
+                (((2) | (8192)) as u32),
                 ((&mut open as *mut tagMCI_OPEN_PARMS) as u64),
             )
         });
@@ -434,13 +433,13 @@ pub unsafe fn OpenDevice(this: *mut Self, mut name: *const c_char) -> u32 {
     }
 pub unsafe fn CloseDevice(this: *mut Self, mut id: u32) {
         let mut close: tagMCI_GENERIC_PARMS = <tagMCI_GENERIC_PARMS>::default();
-        close.dwCallback = (0_u64);
+        close.dwCallback = (0_u32);
         if (id != 0) {
             (unsafe {
                 mciSendCommand(
                     id,
                     2052_u32,
-                    2_u64,
+                    2_u32,
                     ((&mut close as *mut tagMCI_GENERIC_PARMS) as u64),
                 )
             });
@@ -498,7 +497,7 @@ pub unsafe fn GetCapability(
         mut capItem: u32,
         mut result: *mut u32,
     ) -> bool {
-        let mut rc: u64 = 0_u64;
+        let mut rc: u32 = 0_u32;
         let mut devCaps: tagMCI_GETDEVCAPS_PARMS = <tagMCI_GETDEVCAPS_PARMS>::default();
         {
             let mut __tmp_4 =
@@ -509,12 +508,12 @@ pub unsafe fn GetCapability(
             }
             __tmp_4
         };
-        devCaps.dwItem = (capItem as u64);
+        devCaps.dwItem = capItem;
         rc = (unsafe {
             mciSendCommand(
                 id,
                 2310_u32,
-                (((2) | (256)) as u64),
+                (((2) | (256)) as u32),
                 ((&mut devCaps as *mut tagMCI_GETDEVCAPS_PARMS) as u64),
             )
         });
@@ -549,15 +548,15 @@ pub unsafe fn EnumerateDevices(
         mut callback: Option<unsafe fn(*mut _MCIDevice, *mut c_void) -> bool>,
         mut context: *mut c_void,
     ) -> bool {
-        let mut count: u64 = 0_u64;
-        let mut i: u64 = 0_u64;
+        let mut count: u32 = 0_u32;
+        let mut i: u32 = 0_u32;
         let mut name: [c_char; 64] = [(0 as c_char); 64];
         let mut device: _MCIDevice = <_MCIDevice>::default();
-        count = ((unsafe { MCI::GetDeviceCount(this) }) as u64);
-        i = 1_u64;
+        count = (unsafe { MCI::GetDeviceCount(this) });
+        i = 1_u32;
         'loop_: while ((i) <= (count)) {
             'for_body: {
-                (unsafe { MCI::GetDeviceName(this, (i as u32), name.as_mut_ptr()) });
+                (unsafe { MCI::GetDeviceName(this, i, name.as_mut_ptr()) });
                 {
                     let mut __tmp_5 = { ((&mut device as *mut _MCIDevice) as *mut c_void) };
                     let mut byte_0 = __tmp_5 as *mut u8;
