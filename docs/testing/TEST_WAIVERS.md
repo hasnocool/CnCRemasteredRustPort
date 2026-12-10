@@ -36,6 +36,14 @@ when a real translation (`src/generated.rs` with live code) lands.
 | cnc_surface | REDALERT/SURFACE.CPP | `#if (0)` SURFACE.CPP:34-160 (lib.rs doc) | lib.rs 15 lines, 0 pub fn, no generated.rs |
 | cnc_tooltip | REDALERT/TOOLTIP.CPP | `#if (0)` TOOLTIP.CPP:17-294 (lib.rs doc) | lib.rs 13 lines, 0 pub fn, no generated.rs |
 | cnc_version | (no C++ TU) | Empty scaffold, compiled-out convention (lib.rs doc) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_wol_cgam | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_wol_chat | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_wol_dnld | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_wol_logn | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_wol_main | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_wol_opt | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_wolapiob | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
+| cnc_woledit | (WOLAPI, no shipped TU) | Empty scaffold, compiled-out convention (lib.rs:1-4) | lib.rs 9 lines, 0 pub fn, no generated.rs |
 
-Verification for the 27 crates above: `cargo test --tests` and clippy pass
+Verification for the 35 crates above: `cargo test --tests` and clippy pass
 with 0 tests (nothing to run). Waivers recorded wave-3 (fix/1to1-blockers-wave3).
