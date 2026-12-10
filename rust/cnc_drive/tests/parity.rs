@@ -44,12 +44,12 @@ unsafe fn suite() {
     // --- Do_Turn (RA shipped: Set_Desired only) ---
     cnc_drive_record_reset();
     let d = fresh();
-    cnc_drive_set_primary_facing(d, DirType_DIR_N as u8, DirType_DIR_N as u8);
-    cnc_drive_do_turn(d, DirType_DIR_N as u8);
-    assert_eq!(cnc_drive_get_primary_desired(d), DirType_DIR_N as u8);
-    cnc_drive_do_turn(d, DirType_DIR_E as u8);
-    assert_eq!(cnc_drive_get_primary_desired(d), DirType_DIR_E as u8);
-    assert_eq!(cnc_drive_get_primary_current(d), DirType_DIR_N as u8);
+    cnc_drive_set_primary_facing(d, DirType_DIR_N, DirType_DIR_N);
+    cnc_drive_do_turn(d, DirType_DIR_N);
+    assert_eq!(cnc_drive_get_primary_desired(d), DirType_DIR_N);
+    cnc_drive_do_turn(d, DirType_DIR_E);
+    assert_eq!(cnc_drive_get_primary_desired(d), DirType_DIR_E);
+    assert_eq!(cnc_drive_get_primary_current(d), DirType_DIR_N);
     assert_eq!(cnc_drive_get_track_number(d), -1);
     cnc_drive_destroy(d);
 
@@ -65,8 +65,8 @@ unsafe fn suite() {
 
     // --- Ok_To_Move always true (DRIVE.CPP:1692) ---
     let d = fresh();
-    assert_eq!(cnc_drive_ok_to_move(d, DirType_DIR_E as u8), 1);
-    assert_eq!(cnc_drive_ok_to_move(d, DirType_DIR_N as u8), 1);
+    assert_eq!(cnc_drive_ok_to_move(d, DirType_DIR_E), 1);
+    assert_eq!(cnc_drive_ok_to_move(d, DirType_DIR_N), 1);
     cnc_drive_destroy(d);
 
     // --- While_Moving early-out clears SpeedAccum; Start_Of_Move
@@ -79,7 +79,9 @@ unsafe fn suite() {
     cnc_drive_set_drive_flag(d, 2, 1); // IsTurretLockedDown
     assert_eq!(cnc_drive_start_of_move(d), 0);
     assert_eq!(cnc_drive_get_drive_flag(d, 2), 0);
+    assert_eq!(rec_record().TargetLegal_Calls, 1); // DRIVE.CPP:905 Start_Of_Move
     cnc_drive_ai(d);
+    assert_eq!(rec_record().TargetLegal_Calls, 2); // DRIVE.CPP:1362 AI idle (1361 short-circuits: Mission != GUARD)
     assert_eq!(cnc_drive_get_track_number(d), -1);
     cnc_drive_destroy(d);
 
@@ -94,9 +96,9 @@ unsafe fn suite() {
     let d = fresh();
     cnc_drive_set_head_to_coord(d, (1000u32 << 16) | 2000);
     cnc_drive_set_track_number(d, 0);
-    let mut dir_out: u8 = DirType_DIR_E as u8;
+    let mut dir_out: u8 = DirType_DIR_E;
     let ret = cnc_drive_smooth_turn(d, (5u32 << 16) | 7, &mut dir_out);
-    assert_eq!(dir_out, DirType_DIR_E as u8);
+    assert_eq!(dir_out, DirType_DIR_E);
     // XY_Coord(1000+5, 2000+7): TrackControl[0] has no transform flags.
     assert_eq!(ret, (1005u32 << 16) | 2007);
     cnc_drive_destroy(d);
@@ -105,7 +107,7 @@ unsafe fn suite() {
     cnc_drive_record_reset();
     let d = fresh();
     cnc_drive_set_coord(d, (100u32 << 16) | 200);
-    cnc_drive_mark_track(d, (10u32 << 16) | 20, MarkType_MARK_DOWN as u8);
+    cnc_drive_mark_track(d, (10u32 << 16) | 20, MarkType_MARK_DOWN);
     // Coord_Cell (INLINE.H): ((coord>>8)&0xFF) | ((coord>>26)&0x3F).
     let head = (10u32 << 16) | 20;
     let cell = ((head >> 8) & 0xFF) | ((head >> 26) & 0x3F);

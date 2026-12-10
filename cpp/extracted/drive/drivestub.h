@@ -2327,9 +2327,9 @@ class AbstractClass {
 typedef enum LayerType : unsigned char { LAYER_GROUND, LAYER_AIR, LAYER_COUNT } LayerType;
 class ObjectClass : public AbstractClass {
 	public:
-		ObjectClass(void) : Next(0), Trigger(0), Strength(0), StoredType(0) {};
-		ObjectClass(RTTIType rtti, int id) : AbstractClass(rtti, id), Next(0), Trigger(0), Strength(0), StoredType(0) {};
-		ObjectClass(NoInitClass const & x) : AbstractClass(x), Next(0), Trigger(0), Strength(0), StoredType(0) {};
+		ObjectClass(void) : Next(0), Trigger(0), Strength(0), StoredType(0), Height(0), Riser(0) {};
+		ObjectClass(RTTIType rtti, int id) : AbstractClass(rtti, id), Next(0), Trigger(0), Strength(0), StoredType(0), Height(0), Riser(0) {};
+		ObjectClass(NoInitClass const & x) : AbstractClass(x), Next(0), Trigger(0), Strength(0), StoredType(0), Height(0), Riser(0) {};
 		ObjectTypeClass const & Class_Of(void) const;
 		bool Is_Infantry(void) const {return(RTTI == RTTI_INFANTRY);};
 		bool Is_Foot(void) const {return(RTTI == RTTI_INFANTRY || RTTI == RTTI_UNIT || RTTI == RTTI_VESSEL || RTTI == RTTI_AIRCRAFT);};

@@ -170,6 +170,18 @@ def generate_stubs(root: Path) -> bool:
                 'DirType Desired_Facing8(int x1, int y1, int x2, int y2);', 'desired_facing8 decl')
     stub = sub1(stub, 'class TurretClass : public DriveClass {\n\tpublic:\n\t\tTCountDownTimerClass Reload;',
                 'class TurretClass : public DriveClass {\n\tpublic:\n\t\tTurretClass(void) : DriveClass(RTTI_NONE, 0, HOUSE_NONE) {};\n\t\tTCountDownTimerClass Reload;', 'turret ctor')
+    # ObjectClass stub ctors omit Height/Riser (shipped OBJECT.CPP:129-144
+    # also leaves Height uninitialised); stack DriveClass objects in the
+    # harness then read garbage Height and DriveClass::AI early-returns
+    # at DRIVE.CPP:1294 (`Height > 0`), dropping the Target_Legal call
+    # at DRIVE.CPP:1362 nondeterministically. Rust construct writes
+    # Height/Riser = 0, so pin the C++ stub to the same deterministic 0.
+    stub = sub1(stub, 'ObjectClass(void) : Next(0), Trigger(0), Strength(0), StoredType(0) {};',
+                'ObjectClass(void) : Next(0), Trigger(0), Strength(0), StoredType(0), Height(0), Riser(0) {};', 'object height void')
+    stub = sub1(stub, 'ObjectClass(RTTIType rtti, int id) : AbstractClass(rtti, id), Next(0), Trigger(0), Strength(0), StoredType(0) {};',
+                'ObjectClass(RTTIType rtti, int id) : AbstractClass(rtti, id), Next(0), Trigger(0), Strength(0), StoredType(0), Height(0), Riser(0) {};', 'object height rtti')
+    stub = sub1(stub, 'ObjectClass(NoInitClass const & x) : AbstractClass(x), Next(0), Trigger(0), Strength(0), StoredType(0) {};',
+                'ObjectClass(NoInitClass const & x) : AbstractClass(x), Next(0), Trigger(0), Strength(0), StoredType(0), Height(0), Riser(0) {};', 'object height noinit')
 
     # --- RA completions over the footstub closure ---
     # UnitClass IsDumping field (shipped UNIT.H member reached by DRIVE.CPP)

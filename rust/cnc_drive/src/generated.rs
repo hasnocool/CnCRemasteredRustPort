@@ -2706,8 +2706,8 @@ impl ObjectClass {
         (&raw mut (*this).IsSelected).write(0_u32);
         (&raw mut (*this).IsSelectedMask).write(0_u32);
         (&raw mut (*this).IsFalling).write(0_u32);
-        (&raw mut (*this).Riser).write(0_i32);
-        (&raw mut (*this).Height).write(0_i32);
+        (&raw mut (*this).Riser).write(0);
+        (&raw mut (*this).Height).write(0);
         (&raw mut (*this).IsAnimAttached).write(0_u32);
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_1(&raw mut (*this).Trigger, std::ptr::null_mut());
@@ -2724,8 +2724,8 @@ impl ObjectClass {
         (&raw mut (*this).IsSelected).write(0_u32);
         (&raw mut (*this).IsSelectedMask).write(0_u32);
         (&raw mut (*this).IsFalling).write(0_u32);
-        (&raw mut (*this).Riser).write(0_i32);
-        (&raw mut (*this).Height).write(0_i32);
+        (&raw mut (*this).Riser).write(0);
+        (&raw mut (*this).Height).write(0);
         (&raw mut (*this).IsAnimAttached).write(0_u32);
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_1(&raw mut (*this).Trigger, std::ptr::null_mut());

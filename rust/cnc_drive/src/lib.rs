@@ -41,6 +41,7 @@ use std::os::raw::{c_char, c_void};
     private_interfaces,
     while_true,
     unused_imports,
+    unused_macros,
     unreachable_patterns,
     static_mut_refs,
     path_statements,
@@ -1157,12 +1158,6 @@ impl Drive {
         self.inner.Cloak
     }
 
-
-
-
-
-
-
     pub fn set_drive_flag(&mut self, which: u32, value: u32) {
         match which {
             0 => self.inner.IsHarvesting = value,
@@ -1210,7 +1205,6 @@ impl Drive {
     pub fn force_track(&mut self, track: i32, coord: u32) {
         unsafe { DriveClass::Force_Track(&raw mut self.inner, track, coord) }
     }
-
 
     pub fn overrun_square(&mut self, cell: i16, threaten: bool) {
         unsafe { DriveClass::Overrun_Square(&mut self.inner, cell, threaten) }
@@ -1264,10 +1258,19 @@ impl Drive {
         unsafe { FootClass::Mark(&mut *(&raw mut self.inner as *mut FootClass), mark) }
     }
     pub fn can_enter_cell(&self, cell: i16, facing: FacingType) -> MoveType {
-        unsafe { FootClass::Can_Enter_Cell(&*(&raw const self.inner as *const FootClass), cell, facing) }
+        unsafe {
+            FootClass::Can_Enter_Cell(&*(&raw const self.inner as *const FootClass), cell, facing)
+        }
     }
     pub fn override_mission(&mut self, mission: MissionType, tarcom: u16, navcom: u16) {
-        unsafe { MissionClass::Override_Mission(&raw mut self.inner as *mut MissionClass, mission, tarcom, navcom) }
+        unsafe {
+            MissionClass::Override_Mission(
+                &raw mut self.inner as *mut MissionClass,
+                mission,
+                tarcom,
+                navcom,
+            )
+        }
     }
 }
 
@@ -1354,11 +1357,7 @@ pub unsafe extern "C" fn cnc_drive_set_game_to_play(value: u8) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_drive_set_special(
-    smart_defense: u32,
-    scatter: u32,
-    three_point: u32,
-) {
+pub unsafe extern "C" fn cnc_drive_set_special(smart_defense: u32, scatter: u32, three_point: u32) {
     rec_set_special(smart_defense, scatter, three_point);
 }
 
@@ -1417,7 +1416,9 @@ pub unsafe extern "C" fn cnc_drive_house_destroy(house: *mut HouseClass) {
 pub unsafe extern "C" fn cnc_drive_house_set_cur_units(_house: *mut HouseClass, _value: u32) {}
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_drive_house_get_cur_units(_house: *const HouseClass) -> u32 { 0 }
+pub unsafe extern "C" fn cnc_drive_house_get_cur_units(_house: *const HouseClass) -> u32 {
+    0
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_drive_house_set_max_unit(_house: *mut HouseClass, _value: u32) {}
@@ -1616,10 +1617,7 @@ pub unsafe extern "C" fn cnc_drive_get_suspended_mission_value(drive: *const Dri
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_drive_set_mission_queue_value(
-    drive: *mut DriveHandle,
-    mission: i8,
-) {
+pub unsafe extern "C" fn cnc_drive_set_mission_queue_value(drive: *mut DriveHandle, mission: i8) {
     (*drive).set_mission_queue(mission);
 }
 
@@ -1694,15 +1692,9 @@ pub unsafe extern "C" fn cnc_drive_stop_driver(drive: *mut DriveHandle) -> i32 {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_drive_start_driver(
-    drive: *mut DriveHandle,
-    headto: *mut u32,
-) -> i32 {
+pub unsafe extern "C" fn cnc_drive_start_driver(drive: *mut DriveHandle, headto: *mut u32) -> i32 {
     (*drive).start_driver(&mut *headto) as i32
 }
-
-#[no_mangle]
-
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_drive_per_cell_process(drive: *mut DriveHandle, center: i32) {
@@ -1725,9 +1717,6 @@ pub unsafe extern "C" fn cnc_drive_assign_destination(drive: *mut DriveHandle, t
 }
 
 #[no_mangle]
-
-
-#[no_mangle]
 pub unsafe extern "C" fn cnc_drive_can_enter_cell(
     drive: *const DriveHandle,
     cell: i16,
@@ -1737,32 +1726,7 @@ pub unsafe extern "C" fn cnc_drive_can_enter_cell(
 }
 
 #[no_mangle]
-
-
-#[no_mangle]
-
-
-#[no_mangle]
-
-
-#[no_mangle]
-
-
-#[no_mangle]
-
-
-#[no_mangle]
-
-
-#[no_mangle]
-
-
-#[no_mangle]
-pub unsafe extern "C" fn cnc_drive_set_drive_flag(
-    drive: *mut DriveHandle,
-    which: u32,
-    value: u32,
-) {
+pub unsafe extern "C" fn cnc_drive_set_drive_flag(drive: *mut DriveHandle, which: u32, value: u32) {
     (*drive).set_drive_flag(which, value);
 }
 
@@ -1822,9 +1786,6 @@ pub unsafe extern "C" fn cnc_drive_force_track(drive: *mut DriveHandle, track: i
 }
 
 #[no_mangle]
-
-
-#[no_mangle]
 pub unsafe extern "C" fn cnc_drive_overrun_square(
     drive: *mut DriveHandle,
     cell: i16,
@@ -1832,9 +1793,6 @@ pub unsafe extern "C" fn cnc_drive_overrun_square(
 ) {
     (*drive).overrun_square(cell, threaten != 0);
 }
-
-#[no_mangle]
-
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_drive_smooth_turn(
@@ -1879,9 +1837,6 @@ pub unsafe extern "C" fn cnc_drive_mark_track(drive: *mut DriveHandle, headto: u
 pub unsafe extern "C" fn cnc_drive_ok_to_move(drive: *const DriveHandle, dir: u8) -> i32 {
     (*drive).ok_to_move(dir) as i32
 }
-
-#[no_mangle]
-
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_drive_map_cell_vehicle(cell: i16) -> i32 {
