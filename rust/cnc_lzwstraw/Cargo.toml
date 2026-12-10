@@ -10,5 +10,7 @@ path = "src/lib.rs"
 crate-type = ["staticlib", "lib"]
 
 [dependencies]
-cnc_lzwpipe = { path = "../cnc_lzwpipe" }
 cnc_support = { path = "../cnc_support" }
+
+[dev-dependencies]
+cnc_lzwpipe = { path = "../cnc_lzwpipe" }

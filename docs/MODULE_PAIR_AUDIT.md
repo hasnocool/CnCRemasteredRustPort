@@ -42,12 +42,12 @@ For each pair:
 
 ## Results summary
 
-| Category | Total pairs | Identical | Near-identical | Different |
-|----------|-------------|-----------|----------------|-----------|
-| **A: RA/TD** | 178 | 0 | 5 | 173 |
-| **B_RA: _w32 (RA)** | 1 | 0 | 0 | 1 |
-| **B_TD: _w32 (TD)** | 1 | 0 | 0 | 1 |
-| **Total (A+B)** | 180 | 0 | 5 | 175 |
+| Category | Total pairs | Identical | Near-identical | Different | Both-missing | File-set differ |
+|----------|-------------|-----------|----------------|-----------|--------------|-----------------|
+| **A: RA/TD** | 178 | 0 | 5 | 145 | 25 | 3 |
+| **B_RA: _w32 (RA)** | 1 | 0 | 0 | 0 | 1 | 0 |
+| **B_TD: _w32 (TD)** | 1 | 0 | 0 | 0 | 0 | 1 |
+| **Total (A+B)** | 180 | 0 | 5 | 145 | 25 | 4 |
 
 **RA/TD split for Category A:** All 178 pairs are RA/TD cross-game pairs by definition.
 
@@ -70,13 +70,18 @@ These 5 pairs have Jaccard similarity >= 95% but are not hash-identical (origina
 All 5 have hashes differ between RA and TD (C++ source differs but line overlap is very high).
 
 ### Different pairs (173)
+Different umbrella =173
 
-All 173 different pairs have similarity < 95% or file sets differ. One-side-missing count: 0.
+The 173 different pairs break down as follows (umbrella = 173):
+- Missing original files: 25
+- File-set differ (RA CPP+H, TD CPP only; also similarity <95%): 3 — ini, internet, scenario
+- Similarity <95% only (file sets equal, files present): 145
 
 **Reason breakdown:**
-- Missing original files: 0
-- File set mismatch: 0
-- Similarity <95% (files present but different): 173
+- Missing original files: 25
+- File-set differ (RA CPP+H, TD CPP only; also similarity <95%): 3 — ini, internet, scenario
+- Similarity <95% only (file sets equal, files present): 145
+- Both original file sets missing: 25
 
 ### Identical pairs (0)
 
@@ -150,22 +155,21 @@ Only `alloc` has both base TD crate and _w32_td variant. Most TD _w32_td crates 
 
 ### Category A (178 pairs)
 - **Identical:** 0 (0.0%)
-- **Different — similarity <95%:** 173 (97.2%)
+- **Different — similarity <95%:** 145 (81.5%)
 - **Near-identical (95-99.9%):** 5 (2.8%)
-- **Different — both originals missing:** 0 (0.0%)
+- **Different — both originals missing:** 25 (14.0%)
+- **Different — file-set differ:** 3 (1.7%) — ini, internet, scenario
 
 ### Category B_RA (1 pair)
 - **Different — both originals missing:** 1 (100%)
 
 ### Category B_TD (1 pair)
-- **Different — second original missing:** 1 (100%)
+- **Different — file-set differ:** 1 (100%)
 
 **Top diff reasons overall:**
-1. Similarity <95% (files present but different): 173 pairs (97.2% of A)
-2. Both original file sets missing: 0 pairs (0.0% of A)
-3. Second original file set missing: 1 pair (B_TD alloc)
-
-No pairs exhibit file-set mismatches with present files in Category A. The binary outcome (identical vs near-identical vs different) reflects that RA and TD originals are either substantially different (similarity <95%), very similar but not identical (95-99.9%), or missing entirely.
+Similarity <95% (files present but different): 145 pairs (81.5% of A)
+File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
+3. Both original file sets missing: 25 pairs (14.0% of A)
 
 ## Method and reproducibility
 
@@ -201,7 +205,7 @@ No pairs exhibit file-set mismatches with present files in Category A. The binar
 
 **Primary vs secondary:** Verdicts based solely on original .CPP/.H files. Extracted directories (`cpp/extracted/`) and generated Rust code (`src/generated.rs`) were not compared in primary classification. Secondary comparison would require separate audit.
 
-**Missing originals:** 0 A pairs lack original files. The 2 B pair instances (palette in RA, alloc in TD) lack original files in expected locations. These may use alternative naming, be Windows-only implementations, or have originals elsewhere in the collection. Absence of files does not imply crates are invalid — only that original-source comparison is not possible under current naming rules.
+**Missing originals:** 25 A pairs lack original files (the `_w32` modules where both originals are absent). The B_RA palette and B_TD alloc pairs also lack original files. These may use alternative naming, be Windows-only implementations, or have originals elsewhere in the collection. Absence of files does not imply crates are valid — only that original-source comparison is not possible under current naming rules.
 
 **Near-identical pairs:** 5 pairs fall in 95-99.9% similarity range. These require manual review for potential consolidation opportunities, but crates remain separate per Rec1.
 

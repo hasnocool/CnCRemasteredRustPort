@@ -9,4 +9,3 @@ path = "src/lib.rs"
 crate-type = ["staticlib", "lib"]
 
 [dependencies]
-cnc_support = { path = "../cnc_support" }
