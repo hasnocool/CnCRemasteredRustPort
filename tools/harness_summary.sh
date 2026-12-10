@@ -8,12 +8,13 @@
 # tail and the isolated probe on a captured log -- need the same counting
 # rules, so the rules live here, once, and read stdin.
 #
-# It counts both spellings of the per-suite trailer that the 54 suites print:
-# the prefixed form (`all ok: N checks, 0 failures` / `FAILURES: N checks, M
-# failures`, used by 32 of them) and the bare form (`N checks, M failures`,
-# used by the other 22). Counting only one spelling is the drift this exists
-# to prevent -- it reports 32 of 54 and 59,263 checks where the row says 54 of
-# 54 and 7,508,353. No harness is modified by this tool.
+# It counts every spelling of the per-suite trailer that the 260 suites
+# print: the verdict form (`all ok: N checks, 0 failures` / `FAILURES: N
+# checks, M failures`), the name form (`<name>_diff: N checks, M failures`;
+# also `PASS: ...` and `techno: ...`), the bare form (`N checks, M
+# failures`), and `checks=N failures=M`. Counting only the verdict and bare
+# spellings is the drift this exists to prevent -- it reports 223 of 260
+# suites. No harness is modified by this tool.
 set -euo pipefail
 
 suites=0
@@ -24,10 +25,11 @@ prefixed=0
 bare=0
 partial=0
 
-# The two shapes, in one pass. A line is a suite marker, a prefixed trailer, a
-# bare trailer, or none of them (the suites' own progress lines, e.g. "  85
-# conversion cases  ok", are none of them, and are what makes the shape check
-# necessary: they say "checks" without a comma).
+# The shapes, in one pass. A line is a suite marker, a colon-prefixed
+# trailer, a bare trailer, a `checks=` trailer, or none of them (the
+# suites' own progress lines, e.g. "  85 conversion cases  ok" and "  123
+# chained-pipe checks  ok", are none of them, and are what makes the shape
+# check necessary: they say "checks" without a comma or an `=`).
 
 while IFS= read -r line || [ -n "$line" ]; do
   case "$line" in
@@ -37,15 +39,16 @@ while IFS= read -r line || [ -n "$line" ]; do
       ;;
   esac
 
-  # The prefixed form: `VERDICT: N checks, M failures`, where VERDICT is
-  # `all ok` on a green suite and `FAILURES` on a red one -- the suites'
-  # progress lines print their own names, so the verdict is what the shape
-  # keys on and the count is what follows it.
-  if [[ $line =~ (FAILURES|all ok):[[:space:]]*([0-9]+)[[:space:]]+checks,[[:space:]]*([0-9]+)[[:space:]]+failures[[:space:]]*$ ]]; then
-    if [ "${BASH_REMATCH[1]}" = "FAILURES" ]; then
-      failures=$((failures + BASH_REMATCH[3]))
-    fi
-    checks=$((checks + BASH_REMATCH[2]))
+  # The colon-prefixed form: `PREFIX: N checks, M failures`, where PREFIX is
+  # a verdict (`all ok` / `FAILURES` / `FAILED` / `PASS` / `FAIL`), a suite
+  # name (`anim_diff`, `techno`), or either printed through `%s:`. The shape
+  # keys on the colon plus the anchored `N checks, M failures` tail -- the
+  # suites' progress lines print their own names and counts but never that
+  # tail, so they cannot match. Failures are added unconditionally: a
+  # verdict word is not evidence, the count is.
+  if [[ $line =~ ^[[:space:]]*[^:]+:[[:space:]]*([0-9]+)[[:space:]]+checks,[[:space:]]*([0-9]+)[[:space:]]+failures[[:space:]]*$ ]]; then
+    checks=$((checks + BASH_REMATCH[1]))
+    failures=$((failures + BASH_REMATCH[2]))
     prefixed=$((prefixed + 1))
     continue
   fi
@@ -61,7 +64,17 @@ while IFS= read -r line || [ -n "$line" ]; do
     continue
   fi
 
-  # A trailer-shaped line the two forms above did not claim is a spelling this
+  # The `checks=` form: `checks=N failures=M` (team), optionally prefixed.
+  # Same counting as the bare form; the `=` is what separates it from the
+  # progress lines that say "checks" in prose.
+  if [[ $line =~ checks[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]+failures[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*$ ]]; then
+    checks=$((checks + BASH_REMATCH[1]))
+    failures=$((failures + BASH_REMATCH[2]))
+    trailers=$((trailers + 1))
+    continue
+  fi
+
+  # A trailer-shaped line the forms above did not claim is a spelling this
   # tool does not know: it is counted as partial, and the run fails, rather
   # than being silently dropped from the total.
   if [[ $line =~ checks, ]]; then
