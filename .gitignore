@@ -73,6 +73,7 @@ build/
 Thumbs.db
 # Logs & scratch
 *.log
+logs/
 /tmp/
 # Secrets & local state (never commit)
 .env
