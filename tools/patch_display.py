@@ -440,7 +440,7 @@ def fix_operator_index_bounds(text: str) -> str:
         // Bounds check: return static zeroed element on OOB to avoid UB.
         // Precondition: index in [0, Count_) for valid cell access.
         if index < 0 || index >= (*this).Count_ {
-            static ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
+            static mut ZERO_CELL: CellClass = unsafe { std::mem::zeroed() };
             return &ZERO_CELL;
         }
         return &(*(*this).Data.offset((index) as isize));
