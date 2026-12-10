@@ -1041,7 +1041,9 @@ pub extern "C" fn cnc_display_in_view(d: *const DisplayClass, cell: i32) -> i32 
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_is_spot_free(d: *const DisplayClass, coord: u32) -> i32 {
-    if d.is_null() { return 0; }
+    if d.is_null() {
+        return 0;
+    }
     unsafe { DisplayClass::Is_Spot_Free(d, coord) as i32 }
 }
 #[no_mangle]
@@ -1170,7 +1172,9 @@ pub extern "C" fn cnc_display_next_object(
     d: *const DisplayClass,
     obj: *mut ObjectClass,
 ) -> *mut ObjectClass {
-    if d.is_null() { return std::ptr::null_mut(); }
+    if d.is_null() {
+        return std::ptr::null_mut();
+    }
     unsafe { DisplayClass::Next_Object(d, obj) }
 }
 #[no_mangle]
@@ -1178,7 +1182,9 @@ pub extern "C" fn cnc_display_prev_object(
     d: *const DisplayClass,
     obj: *mut ObjectClass,
 ) -> *mut ObjectClass {
-    if d.is_null() { return std::ptr::null_mut(); }
+    if d.is_null() {
+        return std::ptr::null_mut();
+    }
     unsafe { DisplayClass::Prev_Object(d, obj) }
 }
 #[no_mangle]
