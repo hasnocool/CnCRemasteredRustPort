@@ -66,8 +66,11 @@ fn object_draw_it_count_non_negative() {
 fn object_reset_draw_it_count() {
     let _guard = SERIAL.lock().unwrap();
     unsafe {
+        *std::ptr::addr_of_mut!(ObjectTestDrawItCount) = 42;
+        assert_eq!(cnc_object_draw_it_count(), 42);
         cnc_object_reset_draw_it_count();
-        // void function; resets global ObjectTestDrawItCount
+        assert_eq!(cnc_object_draw_it_count(), 0);
+        assert_eq!(*std::ptr::addr_of!(ObjectTestDrawItCount), 0);
     }
 }
 
@@ -117,7 +120,10 @@ fn object_set_player_house() {
     let _guard = SERIAL.lock().unwrap();
     unsafe {
         cnc_object_set_player_house(1);
-        // void function; sets global PlayerPtr_86
+        let ptr = *std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(PlayerPtr_86));
+        assert!(!ptr.is_null(), "PlayerPtr_86 should be non-null after set");
+        assert!(!(*ptr).Class.is_null(), "house Class should be non-null");
+        assert_eq!((*(*ptr).Class).House, 1, "PlayerPtr_86 house should be 1");
     }
 }
 
@@ -127,7 +133,10 @@ fn object_set_game_active() {
     let _guard = SERIAL.lock().unwrap();
     unsafe {
         cnc_object_set_game_active(true);
-        // void function; sets global GameActive_81
+        assert!(
+            *std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(GameActive_81)),
+            "GameActive_81 should be true after set"
+        );
     }
 }
 
@@ -137,7 +146,11 @@ fn object_set_rule_gravity() {
     let _guard = SERIAL.lock().unwrap();
     unsafe {
         cnc_object_set_rule_gravity(98);
-        // void function; sets global Rule_89.Gravity
+        assert_eq!(
+            std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(Rule_89)).Gravity,
+            98,
+            "Rule_89.Gravity should be 98 after set"
+        );
     }
 }
 
@@ -147,7 +160,10 @@ fn object_set_debug_map() {
     let _guard = SERIAL.lock().unwrap();
     unsafe {
         cnc_object_set_debug_map(true);
-        // void function; sets global Debug_Map_50
+        assert!(
+            *std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(Debug_Map_50)),
+            "Debug_Map_50 should be true after set"
+        );
     }
 }
 
@@ -157,6 +173,9 @@ fn object_set_debug_unshroud() {
     let _guard = SERIAL.lock().unwrap();
     unsafe {
         cnc_object_set_debug_unshroud(true);
-        // void function; sets global Debug_Unshroud_49
+        assert!(
+            *std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(Debug_Unshroud_49)),
+            "Debug_Unshroud_49 should be true after set"
+        );
     }
 }
