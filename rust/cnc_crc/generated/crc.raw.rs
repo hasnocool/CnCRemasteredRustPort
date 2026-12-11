@@ -7,6 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn cnc_lrotl_0(mut value: i32, mut shift: i32) -> i32 {
+    shift &= 31;
+    if ((shift) == (0)) {
+        return value;
+    }
     return ((((value as u32) << (shift)) | ((value as u32) >> ((32) - (shift)))) as i32);
 }
 #[repr(C)]

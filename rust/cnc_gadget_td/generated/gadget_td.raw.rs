@@ -120,6 +120,16 @@ impl LinkClass {
     }
 }
 impl LinkClass {
+    pub unsafe fn Add_Tail(this: *mut Self, list: *mut LinkClass) -> *mut LinkClass {
+        let mut ptr: *mut LinkClass = std::ptr::null_mut();
+        ptr = (unsafe { LinkClass::Tail_Of_List_7(&raw mut (*list)) });
+        (*ptr).Next = this;
+        (*this).Prev = ptr;
+        (*this).Next = std::ptr::null_mut();
+        return &mut (*(unsafe { LinkClass::Head_Of_List_5(this) }));
+    }
+}
+impl LinkClass {
     pub unsafe fn Remove(this: *mut Self) -> *mut LinkClass {
         let mut head: *mut LinkClass = (unsafe { LinkClass::Head_Of_List_5(this) });
         let mut tail: *mut LinkClass = (unsafe { LinkClass::Tail_Of_List_7(this) });

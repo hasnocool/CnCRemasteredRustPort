@@ -187,6 +187,20 @@ BUFFERPIPE_NEW = """        let mut bpipe: BufferPipe = std::mem::zeroed();
             ((*_staging_buffer_81_get_mut()).as_mut_ptr() as *mut c_void),
             (::std::mem::size_of::<[c_char; 32000]>() as i32),
         );"""
+# normalize_cpp2rust.py's `_expand_object_unsafe` already rewrites the raw
+# `object_unsafe!(bpipe, BufferPipe(...))` macro to the zeroed-local +
+# `BufferPipe::construct` form before this patch runs (see the loaddlg
+# precedent in patch_loaddlg_output.py), so BUFFERPIPE_OLD never reaches
+# here. This is that expansion, verbatim (note the trailing space after
+# `bpipe,` and the 4-space second line `construct_call` emits).
+BUFFERPIPE_NORMALIZED = (
+    "        let mut bpipe: BufferPipe = std::mem::zeroed();\n"
+    "    BufferPipe::construct(&raw mut bpipe, \n"
+    "                ((*_staging_buffer_81_get_mut()).as_mut_ptr()\n"
+    "                    as *mut c_void),\n"
+    "                (::std::mem::size_of::<[c_char; 32000]>() as i32)\n"
+    "            );"
+)
 
 
 CAST_BASES = ("MapClass", "GadgetClass", "ObjectClass", "TechnoClass",
@@ -341,8 +355,12 @@ def main() -> None:
     text = widen_display_fields(text)
     text = fix_trailing_commas(text)
     text = fix_switch(text)
-    text = replace_once(text, BUFFERPIPE_OLD, BUFFERPIPE_NEW,
-                        "the BufferPipe object_unsafe")
+    if text.count(BUFFERPIPE_OLD) == 1:
+        text = replace_once(text, BUFFERPIPE_OLD, BUFFERPIPE_NEW,
+                            "the BufferPipe object_unsafe")
+    else:
+        text = replace_once(text, BUFFERPIPE_NORMALIZED, BUFFERPIPE_NEW,
+                            "the BufferPipe object_unsafe")
     text = fix_base_calls(text)
     text = replace_once(text, ATTACK_OLD, ATTACK_NEW, "the ATTACK fallthrough")
     nomove_old = """                        (unsafe { MapClass::Set_Default_Mouse(this as *mut MapClass, mouse_type, wsmall) });
@@ -414,8 +432,6 @@ def main() -> None:
     Path(sys.argv[2]).write_text(text)
 
 
-if __name__ == "__main__":
-    main()
 
 def fix_operator_index_bounds(text: str) -> str:
     # Fix unchecked Data.offset in operator_index_6/7 for VectorClass_CellClass_.
@@ -452,3 +468,5 @@ def fix_operator_index_bounds(text: str) -> str:
     text = text.replace(old6, new6)
     text = text.replace(old7, new7)
     return text
+if __name__ == "__main__":
+    main()

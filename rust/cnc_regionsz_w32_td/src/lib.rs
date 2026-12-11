@@ -39,11 +39,11 @@ mod generated {
 }
 pub use generated::*;
 
-pub fn size_of_region(width: i32, height: i32) -> i64 {
+pub fn size_of_region(width: i32, height: i32) -> i32 {
     unsafe { generated::Size_Of_Region(width, height) }
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_regionsz_w32_td_size_of_region(width: i32, height: i32) -> i64 {
+pub extern "C" fn cnc_regionsz_w32_td_size_of_region(width: i32, height: i32) -> i32 {
     size_of_region(width, height)
 }
