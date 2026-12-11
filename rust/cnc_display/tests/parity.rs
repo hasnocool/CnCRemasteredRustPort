@@ -360,3 +360,13 @@ fn select_these_box() {
         assert_eq!(first, unit);
     }
 }
+
+#[test]
+fn closest_free_spot_null_high_coord() {
+    let _g = serial();
+    // HIGH_COORD mask 2147516416 (0x80008000); generated returns 0x00800080 without derefing this.
+    assert_eq!(
+        cnc_display_closest_free_spot(std::ptr::null(), 2147516416, 0),
+        0x0080_0080
+    );
+}

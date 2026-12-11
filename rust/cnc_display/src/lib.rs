@@ -1041,9 +1041,6 @@ pub extern "C" fn cnc_display_in_view(d: *const DisplayClass, cell: i32) -> i32 
 }
 #[no_mangle]
 pub extern "C" fn cnc_display_is_spot_free(d: *const DisplayClass, coord: u32) -> i32 {
-    if d.is_null() {
-        return 0;
-    }
     unsafe { DisplayClass::Is_Spot_Free(d, coord) as i32 }
 }
 #[no_mangle]
@@ -1052,9 +1049,6 @@ pub extern "C" fn cnc_display_closest_free_spot(
     coord: u32,
     any: i32,
 ) -> u32 {
-    if d.is_null() {
-        return 0;
-    }
     unsafe { DisplayClass::Closest_Free_Spot(d, coord, any != 0) }
 }
 #[no_mangle]

@@ -74,3 +74,14 @@ fn get_next_text_print_xy_cases() {
     get_next_text_print_xy(vp, 1000 + 336 * 2, &mut x, &mut y);
     assert_eq!((x, y), (0, 2));
 }
+
+#[test]
+fn get_next_text_print_xy_null_gp() {
+    let _g = lock();
+    let (mut x, mut y) = (-7i32, -7i32);
+    cnc_font_w32_get_next_text_print_xy(std::ptr::null_mut(), 0, &mut x, &mut y);
+    assert_eq!((x, y), (0, 0));
+    let (mut x, mut y) = (-7i32, -7i32);
+    cnc_font_w32_get_next_text_print_xy(std::ptr::null_mut(), 1000, &mut x, &mut y);
+    assert_eq!((x, y), (-7, -7));
+}
