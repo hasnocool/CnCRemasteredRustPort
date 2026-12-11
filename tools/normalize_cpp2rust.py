@@ -205,6 +205,141 @@ INHERITANCE_MARKER_RE = re.compile(
 # cpp2rust's `goto_block!` lowers C labels/gotos. It expands to its argument,
 # which is already valid Rust (labelled blocks), so route it to the identity
 # macro `cnc_support` exports rather than leaving an undefined macro call.
+def _rust_skip_noncode(text: str, i: int):
+    """Index just past the string/comment/char literal at `i`, else None.
+
+    Lifetimes/labels (`'a`) are code, not char literals, and return None.
+    """
+    n = len(text)
+    if text.startswith("//", i):
+        j = text.find("\n", i)
+        return n if j < 0 else j
+    if text.startswith("/*", i):
+        depth, j = 1, i + 2
+        while j < n and depth:
+            if text.startswith("/*", j):
+                depth += 1
+                j += 2
+            elif text.startswith("*/", j):
+                depth -= 1
+                j += 2
+            else:
+                j += 1
+        return j
+    # Raw / byte strings: r".." r#".."#, br#".."#, b".."
+    if text[i] in "rb" and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == "_")):
+        j = i + (2 if text.startswith("br", i) else 1)
+        if text[i] == "b" and j < n and text[j] == '"':
+            j += 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == '"':
+                    return j + 1
+                j += 1
+            return n
+        hashes = 0
+        while j < n and text[j] == "#":
+            hashes += 1
+            j += 1
+        if j < n and text[j] == '"':
+            close = '"' + "#" * hashes
+            k = text.find(close, j + 1)
+            return n if k < 0 else k + len(close)
+    if text[i] == '"':
+        j = i + 1
+        while j < n:
+            if text[j] == "\\":
+                j += 2
+                continue
+            if text[j] == '"':
+                return j + 1
+            j += 1
+        return n
+    if text[i] == "'":
+        if i + 1 < n and text[i + 1] == "\\":
+            j = i + 2
+            while j < n and text[j] != "'":
+                j += 1
+            return j + 1 if j < n else n
+        if i + 2 < n and text[i + 2] == "'" and text[i + 1] != "'":
+            return i + 3
+    return None
+
+
+def _matching_brace_end(text: str, open_brace: int) -> int:
+    depth, i = 0, open_brace
+    while i < len(text):
+        skipped = _rust_skip_noncode(text, i)
+        if skipped is not None:
+            i = skipped
+            continue
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise ValueError("unbalanced braces")
+
+
+def _fn_body_spans(text: str):
+    """(start, end) spans of every `fn` body, nested fns included."""
+    spans = []
+    i, n = 0, len(text)
+    while i < n:
+        skipped = _rust_skip_noncode(text, i)
+        if skipped is not None:
+            i = skipped
+            continue
+        if (
+            text.startswith("fn", i)
+            and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == "_"))
+            and (i + 2 >= n or not (text[i + 2].isalnum() or text[i + 2] == "_"))
+        ):
+            j, depth, brace = i + 2, 0, -1
+            while j < n:
+                skipped = _rust_skip_noncode(text, j)
+                if skipped is not None:
+                    j = skipped
+                    continue
+                c = text[j]
+                if c in "([":
+                    depth += 1
+                elif c in ")]":
+                    depth -= 1
+                elif depth == 0 and c == "{":
+                    brace = j
+                    break
+                elif depth == 0 and c in ";}":
+                    break
+                j += 1
+            if brace >= 0:
+                spans.append((brace, _matching_brace_end(text, brace)))
+                i = brace + 1
+                continue
+            i += 2
+            continue
+        i += 1
+    return spans
+
+
+def _noncode_spans(text: str):
+    """(start, end) spans of strings/comments/char literals in `text`."""
+    spans = []
+    i, n = 0, len(text)
+    while i < n:
+        skipped = _rust_skip_noncode(text, i)
+        if skipped is not None:
+            spans.append((i, skipped))
+            i = skipped
+        else:
+            i += 1
+    return spans
+
+
 def strip_goto_block(text: str) -> str:
     text = text.replace("goto_block!", "crate::goto_block!")
     text = re.sub(r"(?<![\w:.])goto!", "crate::goto!", text)
@@ -216,15 +351,41 @@ def strip_goto_block(text: str) -> str:
     # Promoting every label is wrong: cpp2rust also emits plain labelled blocks
     # for loop bodies (`'for_body: { ... }`), and turning one of those into a
     # `loop` deletes its exit condition -- an infinite loop that runs the body
-    # until it writes past the end of an array. Only jump targets are promoted.
-    jumped = set(re.findall(r"crate::goto!\('([a-z_][a-z0-9_]*)\)", text))
-    for label in jumped:
-        text = re.sub(
-            r"(?<![\w])'" + label + r": \{",
-            "'" + label + ": loop {",
-            text,
-        )
-    return text
+    # until it writes past the end of an array. Only jump targets are promoted,
+    # and only within the function that jumps to them: the same label name in
+    # another function is a plain block there and must stay one. Matches
+    # inside strings/comments are not jumps or declarations.
+    goto_re = re.compile(r"crate::goto!\('([A-Za-z_][A-Za-z0-9_]*)\)")
+    decl_re = re.compile(r"(?<![\w])'([A-Za-z_][A-Za-z0-9_]*): \{")
+    spans = _fn_body_spans(text)
+    noncode = _noncode_spans(text)
+
+    def in_noncode(pos: int) -> bool:
+        return any(start <= pos < end for start, end in noncode)
+
+    def scope_of(pos: int):
+        best = None
+        for idx, (start, end) in enumerate(spans):
+            if start <= pos < end and (
+                best is None or end - start < spans[best][1] - spans[best][0]
+            ):
+                best = idx
+        return best  # None: outside any fn body (its own scope)
+
+    jumped = {}
+    for match in goto_re.finditer(text):
+        if not in_noncode(match.start()):
+            jumped.setdefault(scope_of(match.start()), set()).add(match.group(1))
+    if not jumped:
+        return text
+    out, last = [], 0
+    for match in decl_re.finditer(text):
+        if not in_noncode(match.start()) and match.group(1) in jumped.get(scope_of(match.start()), ()):
+            out.append(text[last:match.start()])
+            out.append("'" + match.group(1) + ": loop {")
+            last = match.end()
+    out.append(text[last:])
+    return "".join(out)
 
 
 def strip_inheritance_markers(text: str) -> str:
@@ -1395,7 +1556,14 @@ def uniqueify_shadowed_labels(text: str) -> str:
     spec = importlib.util.spec_from_file_location("fix_label_shadows", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    new_text, _stats = module.uniqueify_labels(text)
+    new_text, stats = module.uniqueify_labels(text)
+    remaining = stats.get("remaining_shadowed", 0)
+    unbound = stats.get("unbound_refs", 0)
+    if remaining or unbound:
+        raise ValueError(
+            "uniqueify_labels left %d shadowed label(s) and %d unbound label "
+            "ref(s); refusing to emit ambiguous labels" % (remaining, unbound)
+        )
     return new_text
 
 

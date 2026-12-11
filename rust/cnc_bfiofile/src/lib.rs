@@ -107,7 +107,8 @@ impl BufferedFile {
 
     /// `BufferIOFileClass(char const *filename)`.
     pub fn with_name(filename: &str) -> Self {
-        let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
+        let owned = std::ffi::CString::new(filename.split('\0').next().unwrap_or(""))
+            .expect("a filename with no NUL");
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe { generated::BufferIOFileClass::construct_1(&mut raw, owned.as_ptr()) };
         Self { raw }
@@ -157,7 +158,8 @@ impl BufferedFile {
 
     /// `Open(char const *filename, int rights)`.
     pub fn open_named(&mut self, filename: &str, rights: i32) -> bool {
-        let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
+        let owned = std::ffi::CString::new(filename.split('\0').next().unwrap_or(""))
+            .expect("a filename with no NUL");
         unsafe { generated::BufferIOFileClass::Open_10(&mut self.raw, owned.as_ptr(), rights) != 0 }
     }
 
@@ -247,7 +249,8 @@ impl BufferedFile {
 
     /// `Set_Name`.
     pub fn set_name(&mut self, filename: &str) -> String {
-        let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
+        let owned = std::ffi::CString::new(filename.split('\0').next().unwrap_or(""))
+            .expect("a filename with no NUL");
         unsafe {
             let ptr = generated::BufferIOFileClass::Set_Name(&mut self.raw, owned.as_ptr());
             if ptr.is_null() {

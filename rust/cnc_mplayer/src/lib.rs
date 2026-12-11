@@ -335,7 +335,7 @@ pub fn vector_add(vector: *mut DynamicVectorClass_NodeNameType_ptr_, name: &str)
         if vector.is_null() || (*vector).ItemCount >= 64 {
             return;
         }
-        let c = std::ffi::CString::new(name).unwrap();
+        let c = std::ffi::CString::new(name.split('\0').next().unwrap_or("")).unwrap();
         let node = Stub_NewNodeName_26(c.as_ptr());
         (*vector).Items[(*vector).ItemCount as usize] = node;
         (*vector).ItemCount += 1;

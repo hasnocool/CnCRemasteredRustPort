@@ -201,9 +201,9 @@ pub fn stub_ini_clear() {
 
 /// Add one synthetic INI entry.
 pub fn stub_ini_set(section: &str, entry: &str, value: &str) {
-    let section = std::ffi::CString::new(section).unwrap();
-    let entry = std::ffi::CString::new(entry).unwrap();
-    let value = std::ffi::CString::new(value).unwrap();
+    let section = std::ffi::CString::new(section.split('\0').next().unwrap_or("")).unwrap();
+    let entry = std::ffi::CString::new(entry.split('\0').next().unwrap_or("")).unwrap();
+    let value = std::ffi::CString::new(value.split('\0').next().unwrap_or("")).unwrap();
     unsafe { Stub_INI_Set_65(section.as_ptr(), entry.as_ptr(), value.as_ptr()) }
 }
 

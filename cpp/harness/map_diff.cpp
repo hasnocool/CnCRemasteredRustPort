@@ -258,9 +258,26 @@ static void ResetAll(void)
 	for (int i = 0; i < LAYER_COUNT; i++) DisplayClass::Layer[i].Clear();
 	memset(TemplateTable, 0, sizeof(TemplateTable));
 	memset(OverlayTable, 0, sizeof(OverlayTable));
+	// Rust side: run the same sequence the C++ side ran above
+	// (stub reset, Free_Cells, One_Time, Init_Clear, Free_Cells, stub
+	// reset) through the real Rust MapClass entry points, then
+	// cnc_map_reset_global() for the manual field resets (Rule/Session/
+	// Scen/Special/PlayerPtr/Frame/NewINIFormat/Debug_Force_Crash,
+	// Aircraft/MapTriggers active counts, layer clears, template/overlay
+	// tables, crate reconstruction, MapCell*/TotalValue/PendingHouse/
+	// CursorSize zeroing, XSize/YSize/Size from One_Time).
+	cnc_map_stub_reset();
+	cnc_map_free_cells();
+	cnc_map_one_time();
+	cnc_map_init_clear();
+	cnc_map_free_cells();
+	cnc_map_stub_reset();
 	cnc_map_reset_global();
-	// The C++ reset above ran One_Time+Init_Clear (allocating then freeing);
-	// the Rust reset mirrors the resulting state (XSize/YSize/Size set).
+	// Field-by-field equivalence assert: post-reset stub counters, map
+	// fields and crates must be identical on both sides.
+	CheckStub();
+	CheckMap();
+	CheckCrates();
 }
 
 static void SetupDims(int x, int y, int w, int h)

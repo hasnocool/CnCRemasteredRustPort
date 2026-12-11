@@ -322,7 +322,7 @@ def main() -> int:
     if fat is None:
         fail("the translated Fatal body was not found")
     text = text[:fat.start()] + (
-        "#[allow(deref_nullptr)]\npub unsafe fn Fatal_7(mut message: *const c_char, _args: *const c_void) {\n"
+        "pub unsafe fn Fatal_7(mut message: *const c_char, _args: *const c_void) {\n"
         "    // The shipped routine formats the message into `stderr` and never\n"
         "    // returns. Rust cannot define a C-variadic function, so the format\n"
         "    // expansion is the recorded seam; the shipped non-returning control\n"
@@ -334,7 +334,7 @@ def main() -> int:
         "    if !(*&raw mut RunningAsDLL_3) {\n"
         "        std::process::exit(1);\n"
         "    } else {\n"
-        "        (*(std::ptr::null_mut::<i32>())) = 0;\n"
+        "        std::process::abort();\n"
         "    }\n"
         "}\n"
     ) + text[fat.end():]

@@ -428,7 +428,8 @@ impl FileObject {
 
     /// `FileClass(char const *)`.
     pub fn with_name(filename: &str) -> Self {
-        let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
+        let owned = std::ffi::CString::new(filename.split('\0').next().unwrap_or(""))
+            .expect("a filename with no NUL");
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe { generated::FileClass::construct_1(&mut raw, owned.as_ptr()) };
         Self { raw }

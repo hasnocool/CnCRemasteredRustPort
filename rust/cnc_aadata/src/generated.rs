@@ -856,7 +856,7 @@ pub unsafe fn construct_2(
         (*this).IsLegalTarget = (is_legal_target as u32);
         (*this).IsInsignificant = (is_insignificant as u32);
         (*this).IsImmune = (is_immune as u32);
-        (*this).IsFootprint = (false as u32);
+        (*this).IsFootprint = (true as u32);
         (*this).Armor = ArmorType_ARMOR_NONE;
         (*this).MaxStrength = 0;
         (*this).ImageData = 0;

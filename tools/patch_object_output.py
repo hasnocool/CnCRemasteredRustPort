@@ -339,6 +339,12 @@ def main():
     text = re.sub(r"(AbstractTypeClass::[A-Za-z0-9_]+)\(\s*&raw const \(\*\(unsafe \{ ObjectClass::Class_Of\((this as \*mut ObjectClass|\(this\)\.cast_const\(\))\) \}\)\)", r"\1(&raw const (*(unsafe { ObjectClass::Class_Of(\2) } as *const AbstractTypeClass))", text)
     # Owner(SelectedObjects[i]): operator_index_9 returns *mut *mut ObjectClass; cast inner *mut ObjectClass to *const AbstractClass before final deref. Prefix unchanged; only suffix gains cast.
     text = text.replace("                                            )\n                                        }))),", "                                            )\n                                        }) as *const AbstractClass)),")
+    # ObjectClass::ObjectClass(rtti, id) chains AbstractClass(rtti, id)
+    # (OBJECT.CPP:129-130; stub ABSTRACT ctor sets RTTI/ID/Coord=0xFFFFFFFF).
+    # cpp2rust drops the base-ctor call; restore it as the first statement.
+    sub(r"(pub unsafe fn construct_2\(this: \*mut Self, mut rtti: RTTIType, mut id: i32\) \{\n)(        \(&raw mut \(\*this\)\.IsDown\))",
+        r"\1        AbstractClass::construct_2(this as *mut AbstractClass, rtti, id);\n\2",
+        why="ObjectClass construct_2 base chain")
     text = text.replace("\n    Items:", "\n    pub Items:")
     text = text.replace("\n    ActiveCount:", "\n    pub ActiveCount:")
     first_nl = text.index("\n")

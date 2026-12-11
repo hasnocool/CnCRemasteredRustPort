@@ -339,7 +339,7 @@ pub fn set_random(value: u64) {
 }
 
 pub fn file_put(name: &str, data: &[u8]) {
-    let n = CString::new(name).unwrap();
+    let n = CString::new(name.split('\0').next().unwrap_or("")).unwrap();
     unsafe { CNC_File_Put_57(n.as_ptr(), data.as_ptr(), data.len() as i64) }
 }
 
@@ -348,7 +348,7 @@ pub fn file_clear() {
 }
 
 pub fn file_exists(name: &str) -> bool {
-    let n = CString::new(name).unwrap();
+    let n = CString::new(name.split('\0').next().unwrap_or("")).unwrap();
     unsafe { CNC_File_Exists_60(n.as_ptr()) != 0 }
 }
 
