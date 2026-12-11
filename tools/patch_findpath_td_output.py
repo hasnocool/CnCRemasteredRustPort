@@ -58,7 +58,7 @@ pub static mut CNC_Findpath_DefaultThreat_18: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut CNC_Findpath_SelectedValue_19: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
-pub static mut PathCount_10: std::cell::LazyCell<i64> =
+pub static mut PathCount_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut Session_33: std::cell::LazyCell<SessionClass> =
     std::cell::LazyCell::new(|| SessionClass::default());

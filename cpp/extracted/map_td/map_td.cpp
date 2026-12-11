@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -608,9 +613,9 @@ void MapClass::Overlap_Up(CELL cell, ObjectClass * object)
  *   02/13/1995 JLB : Returns total tiberium worth.                                            *
  *   02/15/1995 JLB : Optimal scan.                                                            *
  *=============================================================================================*/
-long MapClass::Overpass(void)
+cnc_long MapClass::Overpass(void)
 {
-	long value = 0;
+	cnc_long value = 0;
 
 	/*
 	**	Smooth out Tiberium. Cells that are not surrounded by other tiberium
@@ -643,9 +648,9 @@ long MapClass::Overpass(void)
  *   01/08/1995 JLB : Fixup any obsolete icons detected.                                       *
  *=============================================================================================*/
 #ifdef DEMO
-bool MapClass::Read_Binary(char const * root, unsigned long *)
+bool MapClass::Read_Binary(char const * root, cnc_ulong *)
 #else
-bool MapClass::Read_Binary(char const * root, unsigned long *crc)
+bool MapClass::Read_Binary(char const * root, cnc_ulong *crc)
 #endif
 {
 	CCFileClass file;
@@ -708,8 +713,8 @@ bool MapClass::Read_Binary(char const * root, unsigned long *crc)
 		cellptr->Recalc_Attributes();
 
 #ifndef DEMO
-		Add_CRC(crc, (unsigned long)cellptr->TType);
-		Add_CRC(crc, (unsigned long)cellptr->TIcon);
+		Add_CRC(crc, (cnc_ulong)cellptr->TType);
+		Add_CRC(crc, (cnc_ulong)cellptr->TIcon);
 #endif
 
 		cellptr++;
@@ -740,7 +745,7 @@ bool MapClass::Read_Binary(char const * root, unsigned long *crc)
  * HISTORY:                                                                                    *
  *   10/28/2019 JAS : Created.                                                                  *
  *=============================================================================================*/
-bool MapClass::Read_Binary_File(char const * fname, unsigned long *crc)
+bool MapClass::Read_Binary_File(char const * fname, cnc_ulong *crc)
 {
 	CCFileClass file;
 
@@ -796,8 +801,8 @@ bool MapClass::Read_Binary_File(char const * fname, unsigned long *crc)
 		cellptr->Recalc_Attributes();
 
 #ifndef DEMO
-		Add_CRC(crc, (unsigned long)cellptr->TType);
-		Add_CRC(crc, (unsigned long)cellptr->TIcon);
+		Add_CRC(crc, (cnc_ulong)cellptr->TType);
+		Add_CRC(crc, (cnc_ulong)cellptr->TIcon);
 #endif
 
 		cellptr++;
@@ -1282,7 +1287,7 @@ void MapClass::Clean(void)
 	const char *type_text = NULL;
 	const char *ini_name = NULL;
 	AbstractClass abstract_object;
-	unsigned long abstract_vtable = *(unsigned long*)&abstract_object;
+	cnc_ulong abstract_vtable = *(cnc_ulong*)&abstract_object;
 
 	/*------------------------------------------------------------------------
 	Check every cell on the map, even those that aren't displayed.
@@ -1316,7 +1321,7 @@ void MapClass::Clean(void)
 					/*
 					** This object is likely deleted. 
 					*/
-					if (abstract_vtable == *(unsigned long*)obj) {
+					if (abstract_vtable == *(cnc_ulong*)obj) {
 						type_text = "Abstract";
 						ini_name = "UNKNOWN";
 					} else {

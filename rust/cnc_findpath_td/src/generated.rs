@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type FacingType = c_char;
 pub const FacingType_FACING_NONE: FacingType = -1;
 pub const FacingType_FACING_N: FacingType = 0;
@@ -83,7 +99,7 @@ pub struct PathType {
     pub Cost: i32,
     pub Length: i32,
     pub Command: *mut FacingType,
-    pub Overlap: *mut u64,
+    pub Overlap: *mut u32,
     pub LastOverlap: i16,
     pub LastFixup: i16,
 }
@@ -96,11 +112,12 @@ pub unsafe fn BEnd_21(mut type_: BenchType) {
 pub unsafe fn Mem_Copy_22(
     mut source: *const c_void,
     mut dest: *mut c_void,
-    mut bytes: u64,
+    mut bytes: u32,
 ) {
     {
-        if (bytes as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(source, dest, (bytes as usize))
+        let mut __tmp_0 = { (bytes as usize) };
+        if __tmp_0 != 0 {
+            ::std::ptr::copy_nonoverlapping(source, dest, __tmp_0)
         }
         dest
     };
@@ -467,7 +484,7 @@ pub unsafe fn Unravel_Loop(
             (*path).Cost -=
                 (unsafe { FootClass::Passable_Cell(this, curr_pos, (*list), -1_i32, threshhold) });
             (*(*path).Overlap.offset(((curr_pos as i32) >> (5)) as isize)) &=
-                (!((1) << (((curr_pos as i32) & (31)) - (1))) as u64);
+                (!((1) << (((curr_pos as i32) & (31)) - (1))) as u32);
             (unsafe { Draw_Cell_Point_63(curr_pos, true, -1_i32, (anon_37_LTCYAN as i32)) });
             curr_dir = (*list.postfix_dec());
             curr_pos = (unsafe { Adjacent_Cell_33(curr_pos, (unsafe { Opposite_62(curr_dir) })) });
@@ -486,14 +503,14 @@ pub unsafe fn Register_Cell(
         let mut list: *mut FacingType = std::ptr::null_mut();
         let mut pos: i32 = ((cell as i32) >> (5));
         let mut bit: i32 = (((cell as i32) & (31)) - (1));
-        if (((*(*path).Overlap.offset((pos) as isize)) & (((1) << (bit)) as u64)) != 0) {
+        if (((*(*path).Overlap.offset((pos) as isize)) & (((1) << (bit)) as u32)) != 0) {
             if (((*(*path).Command.offset((((*path).Length) - (1)) as isize)) as i32)
                 == ((unsafe { Opposite_62(dir) }) as i32))
             {
                 let mut pos: i16 =
                     (unsafe { Adjacent_Cell_33(cell, (unsafe { Opposite_62(dir) })) });
                 (*(*path).Overlap.offset(((pos as i32) >> (5)) as isize)) &=
-                    (!((1) << (((pos as i32) & (31)) - (1))) as u64);
+                    (!((1) << (((pos as i32) & (31)) - (1))) as u32);
                 (*path).Length.postfix_dec();
                 (unsafe { Draw_Cell_Point_63(pos, true, -1_i32, (anon_37_BLUE as i32)) });
             } else {
@@ -525,7 +542,7 @@ pub unsafe fn Register_Cell(
                         FootClass::Passable_Cell(this, pos, (*list), -1_i32, threshhold)
                     });
                     (*(*path).Overlap.offset(((pos as i32) >> (5)) as isize)) &=
-                        (!((1) << (((pos as i32) & (31)) - (1))) as u64);
+                        (!((1) << (((pos as i32) & (31)) - (1))) as u32);
                     (unsafe { Draw_Cell_Point_63(pos, true, -1_i32, (anon_37_LTBLUE as i32)) });
                     idx.postfix_inc();
                     list.postfix_inc();
@@ -536,7 +553,7 @@ pub unsafe fn Register_Cell(
             let mut cpos: i32 = (*path).Length.postfix_inc();
             (*(*path).Command.offset((cpos) as isize)) = dir;
             (*path).Cost += cost;
-            (*(*path).Overlap.offset((pos) as isize)) |= (((1) << (bit)) as u64);
+            (*(*path).Overlap.offset((pos) as isize)) |= (((1) << (bit)) as u32);
         }
         return (true);
     }
@@ -623,20 +640,20 @@ pub unsafe fn Find_Path(
                 (*path_71_get_mut()).LastFixup =
                     (-1_i32 as i16);
                 {
-                    let mut __tmp_0 = {
+                    let mut __tmp_1 = {
                         ((*path_71_get_mut()).Overlap
                             as *mut c_void)
                     };
-                    let mut byte_0 = __tmp_0 as *mut u8;
-                    for offset in 0..::std::mem::size_of::<[u64; 128]>() {
+                    let mut byte_0 = __tmp_1 as *mut u8;
+                    for offset in 0..::std::mem::size_of::<[u32; 128]>() {
                         *byte_0.offset(offset as isize) = 0 as u8;
                     }
-                    __tmp_0
+                    __tmp_1
                 };
                 (*(*path_71_get_mut())
                     .Overlap
                     .offset(((source as i32) >> (5)) as isize)) |=
-                    (((1) << (((source as i32) & (31)) - (1))) as u64);
+                    (((1) << (((source as i32) & (31)) - (1))) as u32);
                 startcell = source;
                 maxlen.postfix_dec();
                 'findpath_outer: while (((*path_71_get_mut()).Length)
@@ -688,9 +705,9 @@ pub unsafe fn Find_Path(
                                 }
                                 {
                                     let mut limiter: i32 = 0;
-                                    'loop_: while ((limiter) < (5)) {
+                                    'loop__2: while ((limiter) < (5)) {
                                         'for_body: {
-                                            'loop__2: while true {
+                                            'loop__3: while true {
                                                 newdir = (unsafe {
                                                     Dir_Facing_32(
                                                         (unsafe { Direction_31((next), (dest)) }),
@@ -769,7 +786,7 @@ pub unsafe fn Find_Path(
                                                         as *const c_void),
                                                     ((&mut pleft as *mut PathType)
                                                         as *mut c_void),
-                                                    (::std::mem::size_of::<PathType>() as u64),
+                                                    (::std::mem::size_of::<PathType>() as u32),
                                                 )
                                             });
                                             pleft.Command =
@@ -783,9 +800,9 @@ pub unsafe fn Find_Path(
                                                         as *const c_void);
                                                 let _dest: *mut c_void =
                                                     (pleft.Command as *mut c_void);
-                                                let _bytes: u64 = ((*path_71_get_mut())
+                                                let _bytes: u32 = ((*path_71_get_mut())
                                                 .Length
-                                                    as u64);
+                                                    as u32);
                                                 Mem_Copy_22(_source, _dest, _bytes)
                                             });
                                             (unsafe {
@@ -798,7 +815,7 @@ pub unsafe fn Find_Path(
                                                 Mem_Copy_22(
                                                     _source,
                                                     _dest,
-                                                    (::std::mem::size_of::<[u64; 128]>() as u64),
+                                                    (::std::mem::size_of::<[u32; 128]>() as u32),
                                                 )
                                             });
                                             left = (unsafe {
@@ -891,7 +908,7 @@ pub unsafe fn Find_Path(
                                                         as *const c_void),
                                                     ((&mut pright as *mut PathType)
                                                         as *mut c_void),
-                                                    (::std::mem::size_of::<PathType>() as u64),
+                                                    (::std::mem::size_of::<PathType>() as u32),
                                                 )
                                             });
                                             pright.Command =
@@ -905,9 +922,9 @@ pub unsafe fn Find_Path(
                                                         as *const c_void);
                                                 let _dest: *mut c_void =
                                                     (pright.Command as *mut c_void);
-                                                let _bytes: u64 = ((*path_71_get_mut())
+                                                let _bytes: u32 = ((*path_71_get_mut())
                                                 .Length
-                                                    as u64);
+                                                    as u32);
                                                 Mem_Copy_22(_source, _dest, _bytes)
                                             });
                                             (unsafe {
@@ -920,7 +937,7 @@ pub unsafe fn Find_Path(
                                                 Mem_Copy_22(
                                                     _source,
                                                     _dest,
-                                                    (::std::mem::size_of::<[u64; 128]>() as u64),
+                                                    (::std::mem::size_of::<[u32; 128]>() as u32),
                                                 )
                                             });
                                             right = (unsafe {
@@ -989,10 +1006,10 @@ pub unsafe fn Find_Path(
                                                 }
                                             }
                                             if (left) || (right) {
-                                                break 'loop_;
+                                                break 'loop__2;
                                             }
                                             let mut __do_while = true;
-                                            'loop__3: while __do_while
+                                            'loop__4: while __do_while
                                                 || ((unsafe {
                                                     FootClass::Passable_Cell(
                                                         this, next, newdir, threat, threshhold,
@@ -1052,47 +1069,47 @@ pub unsafe fn Find_Path(
                                 len = (if ((len) < (maxlen)) { (len) } else { (maxlen) });
                                 if ((len) > (0)) {
                                     {
-                                        let mut __tmp_1 = {
+                                        let mut __tmp_2 = {
                                             ((&mut (*(*path_71_get_mut())
                                             .Overlap
                                             .offset((0) as isize))
-                                                as *mut u64)
+                                                as *mut u32)
                                                 as *mut c_void)
                                         };
-                                        let mut __tmp_2 = {
+                                        let mut __tmp_3 = {
                                             ((&mut (*(*which).Overlap.offset((0) as isize))
-                                                as *mut u64)
+                                                as *mut u32)
                                                 as *const c_void)
                                         };
-                                        if ::std::mem::size_of::<[u64; 128]>() != 0 {
+                                        if ::std::mem::size_of::<[u32; 128]>() != 0 {
                                             ::std::ptr::copy_nonoverlapping(
+                                                __tmp_3,
                                                 __tmp_2,
-                                                __tmp_1,
-                                                ::std::mem::size_of::<[u64; 128]>(),
+                                                ::std::mem::size_of::<[u32; 128]>(),
                                             )
                                         }
-                                        __tmp_1
+                                        __tmp_2
                                     };
                                     {
-                                        let mut __tmp_3 = {
+                                        let mut __tmp_4 = {
                                             ((&mut (*(*path_71_get_mut())
                                             .Command
                                             .offset((0) as isize))
                                                 as *mut FacingType)
                                                 as *mut c_void)
                                         };
-                                        let mut __tmp_4 = {
+                                        let mut __tmp_5 = {
                                             ((&mut (*(*which).Command.offset((0) as isize))
                                                 as *mut FacingType)
                                                 as *const c_void)
                                         };
-                                        let mut __tmp_5 = { (len as usize) };
-                                        if __tmp_5 != 0 {
+                                        let mut __tmp_6 = { (len as usize) };
+                                        if __tmp_6 != 0 {
                                             ::std::ptr::copy_nonoverlapping(
-                                                __tmp_4, __tmp_3, __tmp_5,
+                                                __tmp_5, __tmp_4, __tmp_6,
                                             )
                                         }
-                                        __tmp_3
+                                        __tmp_4
                                     };
                                     (*path_71_get_mut())
                                         .Length = len;
@@ -1217,7 +1234,7 @@ pub unsafe fn Follow_Edge(
         newcell = (unsafe { Adjacent_Cell_33(oldcell, newdir) });
         'loop_: while (((*path).Length) < (max_cells)) {
             newdir = olddir;
-            'loop__4: while true {
+            'loop__5: while true {
                 let mut forcefail: bool = false;
                 forcefail = false;
                 newdir = (unsafe { Next_Direction_64(newdir, search) });
@@ -1372,7 +1389,7 @@ pub unsafe fn Optimize_Moves(
             cmd2 = (*path).Command.offset((1) as isize);
             'loop_: while (((*cmd2) as i32) != (FacingType_FACING_NONE as i32)) {
                 cmd1 = cmd2.offset(-((1) as isize));
-                'loop__5: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
+                'loop__6: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
                     && ((cmd1) != ((*path).Command))
                 {
                     cmd1.postfix_dec();
@@ -1434,7 +1451,7 @@ pub unsafe fn Optimize_Moves(
                     }
                     (*cmd2) = newdir;
                     (*cmd1) = ((-2_i32) as FacingType);
-                    'loop__6: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
+                    'loop__7: while (((*cmd1) as i32) == (((-2_i32) as FacingType) as i32))
                         && ((cmd1) != ((*path).Command))
                     {
                         cmd1.postfix_dec();
@@ -1496,7 +1513,7 @@ pub unsafe fn Safety_Point(
                 'for_body: {
                     next = dst;
                     lp = 0;
-                    'loop__7: while ((lp) < (dist)) {
+                    'loop__8: while ((lp) < (dist)) {
                         'for_body_2: {
                             next = (unsafe { Adjacent_Cell_33(next, dir) });
                         }
@@ -1504,7 +1521,7 @@ pub unsafe fn Safety_Point(
                     }
                     if (((dir as i32) & (1)) != 0) {
                         lp = 0;
-                        'loop__8: while ((lp) < ((dist) << (1))) {
+                        'loop__9: while ((lp) < ((dist) << (1))) {
                             'for_body_3: {
                                 next = (unsafe {
                                     Adjacent_Cell_33(
@@ -1530,7 +1547,7 @@ pub unsafe fn Safety_Point(
                         }
                     } else {
                         lp = 0;
-                        'loop__9: while ((lp) < (dist)) {
+                        'loop__10: while ((lp) < (dist)) {
                             'for_body_4: {
                                 next = (unsafe {
                                     Adjacent_Cell_33(
@@ -1555,7 +1572,7 @@ pub unsafe fn Safety_Point(
                             lp.postfix_inc();
                         }
                         lp = 0;
-                        'loop__10: while ((lp) < (dist)) {
+                        'loop__11: while ((lp) < (dist)) {
                             'for_body_5: {
                                 next = (unsafe {
                                     Adjacent_Cell_33(
@@ -1670,7 +1687,7 @@ pub unsafe fn Debug_Draw_Map(
                 'for_body: {
                     {
                         let mut y: i32 = 0;
-                        'loop__11: while ((y) < (64)) {
+                        'loop__12: while ((y) < (64)) {
                             'for_body_6: {
                                 let mut color: i32 = 0;
                                 'switch: {
@@ -1890,17 +1907,17 @@ impl<T> std::ops::Deref for MainOverlap_65_SyncCell<T> {
 unsafe impl<T> Sync for MainOverlap_65_SyncCell<T> {}
 unsafe impl<T> Send for MainOverlap_65_SyncCell<T> {}
 
-unsafe fn __static_init_MainOverlap_65() -> MainOverlap_65_SyncCell<[u64; 128]> {
-    MainOverlap_65_SyncCell(unsafe {  [0_u64; 128] 
+unsafe fn __static_init_MainOverlap_65() -> MainOverlap_65_SyncCell<[u32; 128]> {
+    MainOverlap_65_SyncCell(unsafe {  [0_u32; 128] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static MainOverlap_65: std::sync::OnceLock<MainOverlap_65_SyncCell<[u64; 128]>> = std::sync::OnceLock::new();
+pub static MainOverlap_65: std::sync::OnceLock<MainOverlap_65_SyncCell<[u32; 128]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MainOverlap_65_get() -> &'static [u64; 128] {
+pub unsafe fn MainOverlap_65_get() -> &'static [u32; 128] {
     &MainOverlap_65.get_or_init(|| unsafe { __static_init_MainOverlap_65() }).0
 }
 
@@ -1908,9 +1925,9 @@ pub unsafe fn MainOverlap_65_get() -> &'static [u64; 128] {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MainOverlap_65_get_mut() -> &'static mut [u64; 128] {
+pub unsafe fn MainOverlap_65_get_mut() -> &'static mut [u32; 128] {
     let cell = MainOverlap_65.get_or_init(|| unsafe { __static_init_MainOverlap_65() });
-    &mut (*(cell as *const MainOverlap_65_SyncCell<[u64; 128]> as *mut MainOverlap_65_SyncCell<[u64; 128]>)).0
+    &mut (*(cell as *const MainOverlap_65_SyncCell<[u32; 128]> as *mut MainOverlap_65_SyncCell<[u32; 128]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1923,17 +1940,17 @@ impl<T> std::ops::Deref for LeftOverlap_66_SyncCell<T> {
 unsafe impl<T> Sync for LeftOverlap_66_SyncCell<T> {}
 unsafe impl<T> Send for LeftOverlap_66_SyncCell<T> {}
 
-unsafe fn __static_init_LeftOverlap_66() -> LeftOverlap_66_SyncCell<[u64; 128]> {
-    LeftOverlap_66_SyncCell(unsafe {  [0_u64; 128] 
+unsafe fn __static_init_LeftOverlap_66() -> LeftOverlap_66_SyncCell<[u32; 128]> {
+    LeftOverlap_66_SyncCell(unsafe {  [0_u32; 128] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static LeftOverlap_66: std::sync::OnceLock<LeftOverlap_66_SyncCell<[u64; 128]>> = std::sync::OnceLock::new();
+pub static LeftOverlap_66: std::sync::OnceLock<LeftOverlap_66_SyncCell<[u32; 128]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn LeftOverlap_66_get() -> &'static [u64; 128] {
+pub unsafe fn LeftOverlap_66_get() -> &'static [u32; 128] {
     &LeftOverlap_66.get_or_init(|| unsafe { __static_init_LeftOverlap_66() }).0
 }
 
@@ -1941,9 +1958,9 @@ pub unsafe fn LeftOverlap_66_get() -> &'static [u64; 128] {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn LeftOverlap_66_get_mut() -> &'static mut [u64; 128] {
+pub unsafe fn LeftOverlap_66_get_mut() -> &'static mut [u32; 128] {
     let cell = LeftOverlap_66.get_or_init(|| unsafe { __static_init_LeftOverlap_66() });
-    &mut (*(cell as *const LeftOverlap_66_SyncCell<[u64; 128]> as *mut LeftOverlap_66_SyncCell<[u64; 128]>)).0
+    &mut (*(cell as *const LeftOverlap_66_SyncCell<[u32; 128]> as *mut LeftOverlap_66_SyncCell<[u32; 128]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1956,17 +1973,17 @@ impl<T> std::ops::Deref for RightOverlap_67_SyncCell<T> {
 unsafe impl<T> Sync for RightOverlap_67_SyncCell<T> {}
 unsafe impl<T> Send for RightOverlap_67_SyncCell<T> {}
 
-unsafe fn __static_init_RightOverlap_67() -> RightOverlap_67_SyncCell<[u64; 128]> {
-    RightOverlap_67_SyncCell(unsafe {  [0_u64; 128] 
+unsafe fn __static_init_RightOverlap_67() -> RightOverlap_67_SyncCell<[u32; 128]> {
+    RightOverlap_67_SyncCell(unsafe {  [0_u32; 128] 
     })
 }
 
 /// The static, initialised exactly once.
-pub static RightOverlap_67: std::sync::OnceLock<RightOverlap_67_SyncCell<[u64; 128]>> = std::sync::OnceLock::new();
+pub static RightOverlap_67: std::sync::OnceLock<RightOverlap_67_SyncCell<[u32; 128]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn RightOverlap_67_get() -> &'static [u64; 128] {
+pub unsafe fn RightOverlap_67_get() -> &'static [u32; 128] {
     &RightOverlap_67.get_or_init(|| unsafe { __static_init_RightOverlap_67() }).0
 }
 
@@ -1974,9 +1991,9 @@ pub unsafe fn RightOverlap_67_get() -> &'static [u64; 128] {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn RightOverlap_67_get_mut() -> &'static mut [u64; 128] {
+pub unsafe fn RightOverlap_67_get_mut() -> &'static mut [u32; 128] {
     let cell = RightOverlap_67.get_or_init(|| unsafe { __static_init_RightOverlap_67() });
-    &mut (*(cell as *const RightOverlap_67_SyncCell<[u64; 128]> as *mut RightOverlap_67_SyncCell<[u64; 128]>)).0
+    &mut (*(cell as *const RightOverlap_67_SyncCell<[u32; 128]> as *mut RightOverlap_67_SyncCell<[u32; 128]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -2052,8 +2069,8 @@ pub unsafe fn Point_Relative_To_Line_70(
     mut x2: i32,
     mut z2: i32,
 ) -> i32 {
-    return (((((x as i64) - (x2 as i64)) * ((z1 as i64) - (z2 as i64)))
-        - (((z as i64) - (z2 as i64)) * ((x1 as i64) - (x2 as i64)))) as i32);
+    return ((((x as i32) - (x2 as i32)) * ((z1 as i32) - (z2 as i32)))
+        - (((z as i32) - (z2 as i32)) * ((x1 as i32) - (x2 as i32))));
 }
 
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
@@ -2206,7 +2223,7 @@ pub static mut CNC_Findpath_DefaultThreat_18: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut CNC_Findpath_SelectedValue_19: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
-pub static mut PathCount_10: std::cell::LazyCell<i64> =
+pub static mut PathCount_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut Session_33: std::cell::LazyCell<SessionClass> =
     std::cell::LazyCell::new(|| SessionClass::default());

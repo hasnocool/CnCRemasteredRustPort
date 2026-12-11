@@ -96,7 +96,7 @@ fn bench_begins_mut() -> &'static mut i32 {
 fn bench_ends_mut() -> &'static mut i32 {
     unsafe { std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Findpath_BenchEnds_9) }
 }
-fn path_count_mut() -> &'static mut i64 {
+fn path_count_mut() -> &'static mut i32 {
     unsafe { std::cell::LazyCell::force_mut(&mut *&raw mut PathCount_10) }
 }
 fn can_enter_table_mut() -> &'static mut [u8; 4096] {
@@ -292,10 +292,10 @@ pub fn bench_begins() -> i32 {
 pub fn bench_ends() -> i32 {
     *bench_ends_mut()
 }
-pub fn path_count() -> i64 {
+pub fn path_count() -> i32 {
     *path_count_mut()
 }
-pub fn set_path_count(value: i64) {
+pub fn set_path_count(value: i32) {
     *path_count_mut() = value;
 }
 pub fn set_default_move(value: u8) {
@@ -405,8 +405,8 @@ pub fn new_command_buffer(length: usize) -> *mut FacingType {
     p
 }
 
-pub fn new_overlap_buffer() -> *mut u64 {
-    let mut v = vec![0u64; 128];
+pub fn new_overlap_buffer() -> *mut u32 {
+    let mut v = vec![0u32; 128];
     let p = v.as_mut_ptr();
     std::mem::forget(v);
     p
@@ -432,11 +432,11 @@ pub extern "C" fn cnc_findpath_td_bench_ends() -> i32 {
     bench_ends()
 }
 #[no_mangle]
-pub extern "C" fn cnc_findpath_td_path_count() -> i64 {
+pub extern "C" fn cnc_findpath_td_path_count() -> i32 {
     path_count()
 }
 #[no_mangle]
-pub extern "C" fn cnc_findpath_td_set_path_count(value: i64) {
+pub extern "C" fn cnc_findpath_td_set_path_count(value: i32) {
     set_path_count(value);
 }
 #[no_mangle]
@@ -518,7 +518,7 @@ pub extern "C" fn cnc_findpath_td_new_command_buffer(length: i32) -> *mut Facing
     new_command_buffer(length.max(0) as usize)
 }
 #[no_mangle]
-pub extern "C" fn cnc_findpath_td_new_overlap_buffer() -> *mut u64 {
+pub extern "C" fn cnc_findpath_td_new_overlap_buffer() -> *mut u32 {
     new_overlap_buffer()
 }
 
@@ -539,7 +539,7 @@ pub unsafe extern "C" fn cnc_findpath_td_path_set(
         1 => (*pointer).Cost = value as i32,
         2 => (*pointer).Length = value as i32,
         3 => (*pointer).Command = ptr as *mut FacingType,
-        4 => (*pointer).Overlap = ptr as *mut u64,
+        4 => (*pointer).Overlap = ptr as *mut u32,
         5 => (*pointer).LastOverlap = value as i16,
         6 => (*pointer).LastFixup = value as i16,
         _ => {}
@@ -586,7 +586,7 @@ pub unsafe extern "C" fn cnc_findpath_td_path_set_command(
 /// # Safety
 /// `pointer` is null or a valid `PathType` with an Overlap buffer.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_findpath_td_path_overlap(pointer: *const PathType, index: i32) -> u64 {
+pub unsafe extern "C" fn cnc_findpath_td_path_overlap(pointer: *const PathType, index: i32) -> u32 {
     if pointer.is_null() || (*pointer).Overlap.is_null() {
         return 0;
     }
@@ -598,7 +598,7 @@ pub unsafe extern "C" fn cnc_findpath_td_path_overlap(pointer: *const PathType, 
 pub unsafe extern "C" fn cnc_findpath_td_path_set_overlap(
     pointer: *mut PathType,
     index: i32,
-    value: u64,
+    value: u32,
 ) {
     if pointer.is_null() || (*pointer).Overlap.is_null() {
         return;

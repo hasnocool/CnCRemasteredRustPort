@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -85,7 +88,7 @@ class MapClass: public GScreenClass
 		void Detach(TARGET target, bool all=true);
 		void Shroud_The_Map(HouseClass *house);
 
-		long Overpass(void);
+		cnc_long Overpass(void);
 
 		void Logic(void);
 		void Set_Map_Dimensions(int x, int y, int w, int h);
@@ -114,7 +117,7 @@ class MapClass: public GScreenClass
 		/*
 		**	This is the total value of all harvestable Tiberium on the map.
 		*/
-		long TotalValue;
+		cnc_long TotalValue;
 
 		CellClass & operator [] (COORDINATE coord) {return(Array[Coord_Cell(coord)]);};
 		CellClass & operator [] (CELL cell) {return(Array[cell]);};

@@ -221,7 +221,7 @@ def main():
         ("Scen", "ScenarioClass"),
         ("Special", "SpecialClass"),
         ("PlayerPtr", "*mut HouseClass"),
-        ("Frame", "i64"),
+        ("Frame", "i32"),
         ("NewINIFormat", "i32"),
         ("Debug_Force_Crash", "bool"),
         ("Aircraft", "AircraftList"),

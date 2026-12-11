@@ -334,8 +334,8 @@ pub fn set_field(m: *mut MapEditClass, field: i32, value: i64) {
             5 => (*m).ZoneOffset = value as i16,
             6 => (*m).TacPixelX = value as i32,
             7 => (*m).TacPixelY = value as i32,
-            8 => (*m).TacticalCoord = value,
-            9 => (*m).TotalValue = value,
+            8 => (*m).TacticalCoord = value as i32,
+            9 => (*m).TotalValue = value as i32,
             10 => {
                 (*m).CurTrigger = if value < 0 {
                     std::ptr::null_mut()
@@ -471,7 +471,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[6] = this.PendingObjectPtr.is_null() as i64;
             if !this.PendingObjectPtr.is_null() {
                 out[7] = (*this.PendingObjectPtr).TemplateIdx as i64;
-                out[8] = (*this.PendingObjectPtr).Coord;
+                out[8] = (*this.PendingObjectPtr).Coord as i64;
                 out[9] = (*this.PendingObjectPtr).IsTechnoFlag as i64;
                 out[10] = house_index((*(this.PendingObjectPtr as *mut TechnoClass)).House);
             } else {
@@ -488,8 +488,8 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[14] = this.ZoneOffset as i64;
             out[15] = this.TacPixelX as i64;
             out[16] = this.TacPixelY as i64;
-            out[17] = this.TacticalCoord;
-            out[18] = this.TotalValue;
+            out[17] = this.TacticalCoord as i64;
+            out[18] = this.TotalValue as i64;
             out[19] = if this.HouseList.is_null() {
                 -99
             } else {

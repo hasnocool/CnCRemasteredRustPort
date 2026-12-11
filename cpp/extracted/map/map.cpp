@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -870,9 +873,9 @@ void MapClass::Overlap_Up(CELL cell, ObjectClass * object)
  *   02/13/1995 JLB : Returns total tiberium worth.                                            *
  *   02/15/1995 JLB : Optimal scan.                                                            *
  *=============================================================================================*/
-long MapClass::Overpass(void)
+cnc_long MapClass::Overpass(void)
 {
-	long value = 0;
+	cnc_long value = 0;
 
 	/*
 	**	Smooth out Tiberium. Cells that are not surrounded by other tiberium

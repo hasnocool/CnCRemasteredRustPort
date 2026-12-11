@@ -1,4 +1,16 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -416,7 +428,7 @@ pub struct ObjectClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -439,7 +451,7 @@ pub struct TechnoClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -474,7 +486,7 @@ pub struct AircraftClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -1012,7 +1024,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
     pub YSize: i32,
@@ -1033,7 +1045,7 @@ pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).MapCellY).write(0_i32);
         (&raw mut (*this).MapCellWidth).write(0_i32);
         (&raw mut (*this).MapCellHeight).write(0_i32);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0_i32);
         VectorClass_CellClass_::construct_1(&raw mut (*this).Array, x);
         (&raw mut (*this).XSize).write(0_i32);
         (&raw mut (*this).YSize).write(0_i32);
@@ -1129,7 +1141,7 @@ pub unsafe fn Free_Cells(this: *mut Self) {
         (unsafe { VectorClass_CellClass_::Clear(&raw mut (*this).Array) });
     }
 pub unsafe fn Init_Cells(this: *mut Self) {
-        (*this).TotalValue = 0_i64;
+        (*this).TotalValue = 0;
         {
             let mut index: i32 = 0;
             'loop_: while ((index) < ((128) * (128))) {
@@ -1693,8 +1705,8 @@ pub unsafe fn Overlap_Up(this: *mut Self, mut cell: i16, mut object: *mut Object
             }
         }
     }
-pub unsafe fn Overpass(this: *mut Self) -> i64 {
-        let mut value: i64 = 0_i64;
+pub unsafe fn Overpass(this: *mut Self) -> i32 {
+        let mut value: i32 = 0;
         {
             let mut y: i32 = 0;
             'loop_: while ((y) < ((*this).MapCellHeight)) {
@@ -2816,8 +2828,8 @@ pub unsafe fn Nearby_Location(
         }
         if ((count) > (0)) {
             return (topten[(((*Frame_get_mut())
-                + (locationmod as i64))
-                % (count as i64)) as usize]);
+                + (locationmod))
+                % (count)) as usize]);
         }
         return ((0) as i16);
     }
@@ -3398,7 +3410,7 @@ pub unsafe fn Destroy_Bridge_At(this: *mut Self, mut cell: i16) -> bool {
         }
         return (destroyed);
     }
-pub unsafe fn Detach_33(this: *mut Self, mut target: i64, mut _a1: bool) {
+pub unsafe fn Detach_33(this: *mut Self, mut target: i32, mut _a1: bool) {
         if (unsafe { Is_Target_Trigger(target) }) {
             {
                 let mut index: i32 = 0;
@@ -3598,7 +3610,7 @@ pub struct DisplayClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
     pub YSize: i32,
@@ -3658,7 +3670,7 @@ pub struct MouseClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
     pub YSize: i32,
@@ -4248,9 +4260,9 @@ pub unsafe fn Special_get_mut() -> &'static mut SpecialClass { &mut *&raw mut Sp
 pub static mut PlayerPtr: *mut HouseClass = unsafe { std::mem::zeroed() };
 #[allow(non_snake_case)]
 pub unsafe fn PlayerPtr_get_mut() -> &'static mut *mut HouseClass { &mut *&raw mut PlayerPtr }
-pub static mut Frame: i64 = unsafe { std::mem::zeroed() };
+pub static mut Frame: i32 = unsafe { std::mem::zeroed() };
 #[allow(non_snake_case)]
-pub unsafe fn Frame_get_mut() -> &'static mut i64 { &mut *&raw mut Frame }
+pub unsafe fn Frame_get_mut() -> &'static mut i32 { &mut *&raw mut Frame }
 pub static mut NewINIFormat: i32 = unsafe { std::mem::zeroed() };
 #[allow(non_snake_case)]
 pub unsafe fn NewINIFormat_get_mut() -> &'static mut i32 { &mut *&raw mut NewINIFormat }

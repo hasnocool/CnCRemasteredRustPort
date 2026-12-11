@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -464,7 +476,7 @@ pub struct ObjectClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -1180,7 +1192,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     Array: VectorClass_CellClass_,
     XSize: i32,
     YSize: i32,
@@ -1201,7 +1213,7 @@ impl MapClass {
         (&raw mut (*this).MapCellY).write(0_i32);
         (&raw mut (*this).MapCellWidth).write(0_i32);
         (&raw mut (*this).MapCellHeight).write(0_i32);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0_i32);
         VectorClass_CellClass_::construct_1(&raw mut (*this).Array, x);
         (&raw mut (*this).XSize).write(0_i32);
         (&raw mut (*this).YSize).write(0_i32);
@@ -1260,7 +1272,7 @@ impl DefaultConstructibleUnsafe for MapClass {
         (&raw mut (*this).MapCellY).write(0_i32);
         (&raw mut (*this).MapCellWidth).write(0_i32);
         (&raw mut (*this).MapCellHeight).write(0_i32);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0_i32);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Array);
         (&raw mut (*this).XSize).write(0_i32);
         (&raw mut (*this).YSize).write(0_i32);
@@ -1752,7 +1764,7 @@ impl MapClass {
 }
 impl MapClass {
     pub unsafe fn Init_Cells(this: *mut Self) {
-        (*this).TotalValue = 0_i64;
+        (*this).TotalValue = 0;
         {
             let mut index: i32 = 0;
             'loop_: while ((index) < ((128) * (128))) {
@@ -2344,8 +2356,8 @@ impl MapClass {
     }
 }
 impl MapClass {
-    pub unsafe fn Overpass(this: *mut Self) -> i64 {
-        let mut value: i64 = 0_i64;
+    pub unsafe fn Overpass(this: *mut Self) -> i32 {
+        let mut value: i32 = 0;
         {
             let mut y: i32 = 0;
             'loop_: while ((y) < ((*this).MapCellHeight)) {
@@ -3524,8 +3536,8 @@ impl MapClass {
         }
         if ((count) > (0)) {
             return (topten[(((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_27))
-                + (locationmod as i64))
-                % (count as i64)) as usize]);
+                + (locationmod))
+                % (count)) as usize]);
         }
         return ((0) as i16);
     }
@@ -4152,7 +4164,7 @@ impl MapClass {
     }
 }
 impl MapClass {
-    pub unsafe fn Detach_33(this: *mut Self, mut target: i64, mut _a1: bool) {
+    pub unsafe fn Detach_33(this: *mut Self, mut target: i32, mut _a1: bool) {
         if (unsafe { Is_Target_Trigger_47(target) }) {
             {
                 let mut index: i32 = 0;
