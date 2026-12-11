@@ -404,10 +404,14 @@ void * shapefile = 0;
 int const UnitClass::BodyShape[32] = {0};
 TechnoClass::TechnoClass(RTTIType rtti, int id, HousesType house) : RadioClass(), ArchiveTarget(0), House(0), Cloak((CloakType)0), TarCom(0), SuspendedTarCom(0), Arm(0), Ammo(0), LineCount(0), LineFrame(0), LineMaxFrames(0), PurchasePrice(0), IsDiscoveredByPlayerMask(0), ClassOf(0)
 {
-	RTTI = rtti; ID = id; (void)house;
+	RTTI = rtti; ID = id;
+	static HouseClass stub_houses[HOUSE_COUNT];
+	if (house >= 0 && HOUSE_COUNT > house) { House = &stub_houses[(int)house]; House->ActLike = house; }
+	IsActive = 1; IsInLimbo = 0;
 	for (int i = 0; i < HOUSE_COUNT; i++) FlashCountPerPlayer[i] = 0;
 }
 TechnoClass::TechnoClass(NoInitClass const & x) : RadioClass(x), ArchiveTarget(0), House(0), Cloak((CloakType)0), TarCom(0), SuspendedTarCom(0), Arm(0), Ammo(0), LineCount(0), LineFrame(0), LineMaxFrames(0), PurchasePrice(0), IsDiscoveredByPlayerMask(0), ClassOf(0) { (void)x; }
+const fixed fixed::_1_2(1, 2);
 void TechnoClass::AI(void) {}
 ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadType warhead, TechnoClass * source, bool forced)
 {

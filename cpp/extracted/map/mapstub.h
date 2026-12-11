@@ -49,7 +49,10 @@
 typedef unsigned short LEPTON;
 typedef unsigned int COORDINATE;
 typedef signed short CELL;
-typedef long TARGET;
+/* REDALERT/DEFINES.H:587 `typedef long TARGET;` -- Win32 `long` is 32 bits
+** (TARGET_COMPOSITE is 24-bit mantissa + 8-bit exponent = 32 bits), so pin
+** to int32_t; host `long` is 64 bits and would double the width. */
+typedef int32_t TARGET;
 
 typedef enum RTTIType : unsigned char {
 	RTTI_NONE = 0, RTTI_AIRCRAFT, RTTI_AIRCRAFTTYPE, RTTI_ANIM, RTTI_ANIMTYPE,

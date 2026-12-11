@@ -124,10 +124,10 @@ impl MessageBox {
         b3txt: Option<&str>,
         preserve: bool,
     ) -> i32 {
-        let msg = CString::new(msg).unwrap();
-        let b1 = b1txt.map(|s| CString::new(s).unwrap());
-        let b2 = b2txt.map(|s| CString::new(s).unwrap());
-        let b3 = b3txt.map(|s| CString::new(s).unwrap());
+        let msg = CString::new(msg.split('\0').next().unwrap_or("")).unwrap();
+        let b1 = b1txt.map(|s| CString::new(s.split('\0').next().unwrap_or("")).unwrap());
+        let b2 = b2txt.map(|s| CString::new(s.split('\0').next().unwrap_or("")).unwrap());
+        let b3 = b3txt.map(|s| CString::new(s.split('\0').next().unwrap_or("")).unwrap());
         let ptr = |v: &Option<CString>| -> *const c_char {
             match v {
                 Some(s) => s.as_ptr(),
@@ -171,7 +171,7 @@ impl MessageBox {
         b3txt: i32,
         preserve: bool,
     ) -> i32 {
-        let msg = CString::new(msg).unwrap();
+        let msg = CString::new(msg.split('\0').next().unwrap_or("")).unwrap();
         unsafe {
             generated::CCMessageBox::Process_4(
                 &mut *self.raw,

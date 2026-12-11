@@ -127,7 +127,8 @@ impl RawFile {
     /// `RawFileClass(char const *filename)`: named, closed, `Rights(0)`,
     /// unbiased. The string is borrowed, not copied -- see the type docs.
     pub fn with_name(filename: &str) -> Self {
-        let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
+        let owned = std::ffi::CString::new(filename.split('\0').next().unwrap_or(""))
+            .expect("a filename with no NUL");
         let mut raw = unsafe { std::mem::zeroed() };
         unsafe { generated::RawFileClass::construct_1(&mut raw, owned.into_raw()) };
         Self { raw }
@@ -144,7 +145,8 @@ impl RawFile {
         let ptr = match filename {
             None => unsafe { generated::RawFileClass::Set_Name(&mut self.raw, std::ptr::null()) },
             Some(name) => {
-                let owned = std::ffi::CString::new(name).expect("a filename with no NUL");
+                let owned = std::ffi::CString::new(name.split('\0').next().unwrap_or(""))
+                    .expect("a filename with no NUL");
                 unsafe { generated::RawFileClass::Set_Name(&mut self.raw, owned.as_ptr()) }
             }
         };
@@ -163,7 +165,8 @@ impl RawFile {
 
     /// `Open(char const *filename, int rights)`: `Set_Name`, then `Open`.
     pub fn open_named(&mut self, filename: &str, rights: i32) -> bool {
-        let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
+        let owned = std::ffi::CString::new(filename.split('\0').next().unwrap_or(""))
+            .expect("a filename with no NUL");
         unsafe { generated::RawFileClass::Open_12(&mut self.raw, owned.as_ptr(), rights) != 0 }
     }
 

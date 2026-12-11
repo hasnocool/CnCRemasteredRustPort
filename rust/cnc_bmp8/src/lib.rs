@@ -99,7 +99,8 @@ impl Bmp8 {
     /// records rather than draws, which is the whole of what the module does with
     /// it after the reads are done.
     pub fn init(&mut self, filename: &str) -> bool {
-        let owned = std::ffi::CString::new(filename).expect("a filename with no NUL");
+        let owned = std::ffi::CString::new(filename.split('\0').next().unwrap_or(""))
+            .expect("a filename with no NUL");
         unsafe { generated::BMP8::Init(&mut self.raw, owned.as_ptr(), std::ptr::null_mut()) }
     }
 

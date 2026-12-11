@@ -271,8 +271,27 @@ def analyze(text):
     return toks, decls, refs
 
 
+def _remaining_stats(text):
+    """(shadowed decls, unbound refs) still present in `text`."""
+    _, decls, refs = analyze(text)
+    by_orig = {}
+    for d in decls:
+        by_orig.setdefault(d["orig"], []).append(d)
+    shadowed = sum(
+        1 for d in decls
+        if any(e is not d and e["body_frame"] in d["frames"] for e in by_orig[d["orig"]])
+    )
+    unbound = sum(1 for r in refs if r["decl"] is None)
+    return shadowed, unbound
+
+
 def uniqueify_labels(text):
-    """Return (new_text, stats). Renames shadowed labels and their refs."""
+    """Return (new_text, stats). Renames shadowed labels and their refs.
+
+    Stats carry `remaining_shadowed`/`unbound_refs` measured on the output so
+    callers (normalize_cpp2rust) can refuse to emit ambiguous labels instead
+    of silently discarding them.
+    """
     toks, decls, refs = analyze(text)
     edits = {}  # tok index -> new label text (without quote)
     renamed = 0
@@ -283,21 +302,25 @@ def uniqueify_labels(text):
     for r in refs:
         if r["decl"] is not None and r["decl"]["unique"] != r["orig"]:
             edits[r["tok"]] = r["decl"]["unique"]
-    if not edits:
-        return text, {"decls": len(decls), "refs": len(refs), "renamed": 0}
-    out = []
-    last = 0
-    for idx in sorted(edits):
-        t = toks[idx]
-        out.append(text[last:t.start])
-        out.append("'" + edits[idx])
-        last = t.end
-    out.append(text[last:])
-    new_text = "".join(out)
+    if edits:
+        out = []
+        last = 0
+        for idx in sorted(edits):
+            t = toks[idx]
+            out.append(text[last:t.start])
+            out.append("'" + edits[idx])
+            last = t.end
+        out.append(text[last:])
+        new_text = "".join(out)
+    else:
+        new_text = text
     errors = self_check(text, new_text)
     if errors:
         raise ValueError("label unique-ification self-check failed: " + "; ".join(errors[:5]))
-    return new_text, {"decls": len(decls), "refs": len(refs), "renamed": renamed}
+    remaining_shadowed, unbound_refs = _remaining_stats(new_text)
+    return new_text, {"decls": len(decls), "refs": len(refs), "renamed": renamed,
+                      "remaining_shadowed": remaining_shadowed,
+                      "unbound_refs": unbound_refs}
 
 
 def self_check(old_text, new_text):
@@ -336,7 +359,7 @@ def main(argv):
             print(f"{name}: {e}")
             rc = 1
             continue
-        print(f"{name}: decls={stats['decls']} refs={stats['refs']} renamed={stats['renamed']}")
+        print(f"{name}: decls={stats['decls']} refs={stats['refs']} renamed={stats['renamed']} remaining_shadowed={stats['remaining_shadowed']} unbound_refs={stats['unbound_refs']}")
         if check:
             if new_text != text:
                 rc = 1

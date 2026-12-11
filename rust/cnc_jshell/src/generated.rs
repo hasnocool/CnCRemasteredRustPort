@@ -394,7 +394,6 @@ pub unsafe fn Set_Window_10(mut window: i32, mut x: i32, mut y: i32, mut w: i32,
     (*&raw mut WindowList_0)[(window) as usize]
         [(WindowIndexType_WINDOWY) as usize] = y;
 }
-#[allow(deref_nullptr)]
 pub unsafe fn Fatal_11(mut message: *const c_char, _args: *const c_void) {
     // The shipped routine formats the message and never returns.
     // Rust cannot define a C-variadic function, so the format
@@ -405,7 +404,7 @@ pub unsafe fn Fatal_11(mut message: *const c_char, _args: *const c_void) {
     if !(*&raw mut RunningAsDLL_7) {
         std::process::exit(1);
     } else {
-        (*(std::ptr::null_mut::<i32>())) = 0;
+        std::process::abort();
     }
 }
 pub unsafe fn Load_Uncompress_16(

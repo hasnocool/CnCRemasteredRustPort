@@ -104,11 +104,11 @@ cnc_long CRCEngine::operator() (void const * buffer, int length)
 		}
 
 		/*
-		**	Perform the fast 'bulk' processing by reading cnc_long word sized
+		**	Perform the fast 'bulk' processing by reading long word sized
 		**	data blocks.
 		*/
 		cnc_long const * longptr = (cnc_long const *)dataptr;
-		int longcount = bytes_left / sizeof(cnc_long);		// Whole 'cnc_long' elements remaining.
+		int longcount = bytes_left / sizeof(cnc_long);		// Whole 'long' elements remaining.
 		while (longcount--) {
 			CRC = cnc_lrotl(CRC, 1) + *longptr++;
 			bytes_left -= sizeof(cnc_long);

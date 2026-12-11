@@ -249,8 +249,8 @@ impl MessageList {
         style: u16,
         timeout: i32,
     ) -> bool {
-        let name = name.map(|n| CString::new(n).unwrap());
-        let txt = CString::new(txt).unwrap();
+        let name = name.map(|n| CString::new(n.split('\0').next().unwrap_or("")).unwrap());
+        let txt = CString::new(txt.split('\0').next().unwrap_or("")).unwrap();
         let name_ptr = name.as_ref().map_or(std::ptr::null(), |n| n.as_ptr());
         unsafe {
             !generated::MessageListClass::Add_Message(
@@ -286,8 +286,8 @@ impl MessageList {
     /// int timeout)` (`MSGLIST.CPP:532-598`). Returns whether the message was
     /// found and concatenated.
     pub fn concat_message(&mut self, name: Option<&str>, id: i32, txt: &str, timeout: i32) -> bool {
-        let name = name.map(|n| CString::new(n).unwrap());
-        let txt = CString::new(txt).unwrap();
+        let name = name.map(|n| CString::new(n.split('\0').next().unwrap_or("")).unwrap());
+        let txt = CString::new(txt.split('\0').next().unwrap_or("")).unwrap();
         let name_ptr = name.as_ref().map_or(std::ptr::null(), |n| n.as_ptr());
         unsafe {
             generated::MessageListClass::Concat_Message(

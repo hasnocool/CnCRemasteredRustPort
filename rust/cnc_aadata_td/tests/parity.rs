@@ -1,12 +1,18 @@
 // Parity vs shipped TIBERIANDAWN/AADATA.CPP table (values read off source).
 use cnc_aadata_td::*;
 use std::ffi::CString;
+use std::sync::Mutex;
+
+/// Process-global state (`init`, resolution factor, last theater); every
+/// global-touching test holds this serial lock.
+static SERIAL: Mutex<()> = Mutex::new(());
 fn snap(t: i32) -> [i64; 45] {
     init();
     unsafe { snapshot(as_reference(t as AircraftType)) }
 }
 #[test]
 fn counts_and_names() {
+    let _guard = SERIAL.lock().unwrap();
     assert_eq!(AircraftType_AIRCRAFT_COUNT, 5);
     let names = ["TRAN", "A10", "HELI", "C17", "ORCA"];
     for (i, n) in names.iter().enumerate() {
@@ -19,6 +25,7 @@ fn counts_and_names() {
 }
 #[test]
 fn from_name_cases() {
+    let _guard = SERIAL.lock().unwrap();
     init();
     for (s, want) in [
         ("TRAN", 0),
@@ -37,6 +44,7 @@ fn from_name_cases() {
 }
 #[test]
 fn shipped_table_fields() {
+    let _guard = SERIAL.lock().unwrap();
     // enum order: TRANSPORT, A10, HELICOPTER, CARGO, ORCA
     let expect: [(usize, i64); 0] = [];
     let _ = expect;
@@ -71,6 +79,7 @@ fn shipped_table_fields() {
 }
 #[test]
 fn derived_values() {
+    let _guard = SERIAL.lock().unwrap();
     init();
     let costs = [13, 10, 8, 26, 8];
     for i in 0..5 {
@@ -85,6 +94,7 @@ fn derived_values() {
 }
 #[test]
 fn lists() {
+    let _guard = SERIAL.lock().unwrap();
     init();
     let p = unsafe { as_reference(0 as AircraftType) };
     let occ = unsafe { std::slice::from_raw_parts(occupy_list(p), 2) };
@@ -94,6 +104,7 @@ fn lists() {
 }
 #[test]
 fn one_time_and_init() {
+    let _guard = SERIAL.lock().unwrap();
     init();
     set_resolution_factor(0);
     one_time();
@@ -113,6 +124,7 @@ fn one_time_and_init() {
 }
 #[test]
 fn create_one_of_records() {
+    let _guard = SERIAL.lock().unwrap();
     init();
     reset_recorder();
     let p = unsafe { as_reference(2 as AircraftType) };

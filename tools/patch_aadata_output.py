@@ -165,7 +165,7 @@ def main():
     text = insert_after_sig(text, "AircraftTypeClass", "mut is_fixedwing: bool",
         abstract_assign("RTTIType_RTTI_AIRCRAFTTYPE", "(airtype as i32)", "name", "ininame")
         + object_assign("true", "false", "is_stealthy", "is_selectable",
-                        "is_legal_target", "is_insignificant", "is_immune", "false")
+                        "is_legal_target", "is_insignificant", "is_immune", "true")
         + ac_techno)
     # 3. Init_Heap: shipped `new AircraftTypeClass(X)` = Alloc + copy
     for plane in ["TransportHeli_14", "BadgerPlane_10", "U2Plane_11", "MigPlane_12",

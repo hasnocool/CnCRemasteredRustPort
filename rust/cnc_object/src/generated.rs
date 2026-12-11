@@ -4676,6 +4676,7 @@ pub struct ObjectClass {
 }
 impl ObjectClass {
 pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
+        AbstractClass::construct_2(this as *mut AbstractClass, rtti, id);
         (&raw mut (*this).IsDown).write((false as u32));
         (&raw mut (*this).IsToDamage).write((false as u32));
         (&raw mut (*this).IsToDisplay).write((false as u32));

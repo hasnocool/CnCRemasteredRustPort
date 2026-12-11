@@ -46,6 +46,10 @@
 typedef int32_t cnc_long;
 static inline cnc_long cnc_lrotl(cnc_long value, int shift)
 {
+	shift &= 31;
+	if (shift == 0) {
+		return value;
+	}
 	return (cnc_long)(((uint32_t)value << shift) | ((uint32_t)value >> (32 - shift)));
 }
 
@@ -87,7 +91,7 @@ class CRCEngine {
 		// Submits an arbitrary buffer to the CRC accumulator.
 		cnc_long operator() (void const * buffer, int length);
 
-		// Implicit conversion operator so this object appears like a 'cnc_long integer'.
+		// Implicit conversion operator so this object appears like a 'long integer'.
 		operator cnc_long(void) const {return(Value());};
 
 	protected:

@@ -23,14 +23,109 @@ HELPER = """/*
 typedef int32_t cnc_long;
 static inline cnc_long cnc_lrotl(cnc_long value, int shift)
 {
+	shift &= 31;
+	if (shift == 0) {
+		return value;
+	}
 	return (cnc_long)(((uint32_t)value << shift) | ((uint32_t)value >> (32 - shift)));
 }
 """
 
 
+_IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def _replace_tokens(text: str) -> str:
+    """Replace `long`/`_lrotl(` identifier tokens only.
+
+    Comments, string literals, character literals and raw strings are copied
+    verbatim (same skip-noncode approach as fix_label_shadows.py's tokenizer,
+    but with C++ comment nesting rules: block comments do not nest). A plain
+    regex also rewrote prose such as "long word" inside comments.
+    """
+    out = []
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if text.startswith("//", i):
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+            out.append(text[i:j])
+            i = j
+            continue
+        if text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            out.append(text[i:j])
+            i = j
+            continue
+        if c == '"':
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == '"':
+                    j += 1
+                    break
+                j += 1
+            out.append(text[i:j])
+            i = j
+            continue
+        if c == "'":
+            # Digit separator (1'000'000) is code punctuation, not a literal.
+            if i > 0 and text[i - 1].isdigit() and i + 1 < n and text[i + 1].isdigit():
+                out.append(c)
+                i += 1
+                continue
+            j = i + 1
+            closed = False
+            while j < n and text[j] != "\n":
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == "'":
+                    closed = True
+                    j += 1
+                    break
+                j += 1
+            if closed:
+                out.append(text[i:j])
+                i = j
+                continue
+            out.append(c)
+            i += 1
+            continue
+        if c.isalpha() or c == "_":
+            m = _IDENT.match(text, i)
+            word, j = m.group(0), m.end()
+            # Raw string: [encoding]R"delim( ... )delim" -- copy verbatim.
+            if word.endswith("R") and j < n and text[j] == '"':
+                k = j + 1
+                while k < n and text[k] != "(" and text[k] not in ' \t\n\\"':
+                    k += 1
+                if k < n and text[k] == "(":
+                    close = ")" + text[j + 1:k] + '"'
+                    e = text.find(close, k + 1)
+                    e = n if e < 0 else e + len(close)
+                    out.append(text[i:e])
+                    i = e
+                    continue
+            if word == "long":
+                out.append("cnc_long")
+            elif word == "_lrotl" and j < n and text[j] == "(":
+                out.append("cnc_lrotl")
+            else:
+                out.append(word)
+            i = j
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def transform(text: str, add_helper: bool) -> str:
-    text = re.sub(r"\blong\b", "cnc_long", text)
-    text = text.replace("_lrotl(", "cnc_lrotl(")
+    text = _replace_tokens(text)
     if add_helper:
         for include in ("#include\t<stdlib.h>", "#include <stdlib.h>"):
             if include in text:

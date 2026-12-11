@@ -167,7 +167,10 @@ pub extern "C" fn cnc_wolstrng_count() -> i32 {
 static C_NAMES: std::sync::LazyLock<Vec<std::ffi::CString>> = std::sync::LazyLock::new(|| {
     NAMES
         .iter()
-        .map(|name| std::ffi::CString::new(*name).expect("a shipped identifier"))
+        .map(|name| {
+            std::ffi::CString::new((*name).split('\0').next().unwrap_or(""))
+                .expect("a shipped identifier")
+        })
         .collect()
 });
 

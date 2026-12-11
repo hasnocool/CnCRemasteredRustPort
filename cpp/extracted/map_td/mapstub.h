@@ -52,7 +52,9 @@
 typedef unsigned short LEPTON;
 typedef unsigned int COORDINATE;
 typedef signed short CELL;
-typedef long TARGET;
+/* TIBERIANDAWN/DEFINES.H:1651 `typedef unsigned short TARGET;` -- pin to
+** uint16_t (the RA stub's `long` was wrong for TD: 64 bits on this host). */
+typedef uint16_t TARGET;
 
 typedef enum RTTIType : unsigned char {
 	RTTI_NONE = 0, RTTI_AIRCRAFT, RTTI_AIRCRAFTTYPE, RTTI_ANIM, RTTI_ANIMTYPE,

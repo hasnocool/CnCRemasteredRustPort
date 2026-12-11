@@ -225,9 +225,26 @@ static void ResetAll(void)
 	CellTriggers.Clear();
 	memset(TemplateTable, 0, sizeof(TemplateTable));
 	memset(OverlayTable, 0, sizeof(OverlayTable));
+	// Rust side: run the same sequence the C++ side ran above
+	// (stub reset, Free_Cells, One_Time, Init_Clear, Free_Cells, stub
+	// reset) through the real Rust MapClass entry points, then
+	// cnc_map_td_reset_global() for the manual field resets
+	// (MapCell*/TotalValue/TiberiumScan/TiberiumGrowth*/TiberiumSpread*/
+	// PendingHouse/CursorSize/PendingObject*, Special, PlayerPtr, Frame,
+	// Debug_Force_Crash, ShareAllyVisibility, MPlayerTiberium,
+	// ScenarioInit, GameToPlay, Aircraft active count, CellTriggers,
+	// template/overlay tables, XSize/YSize/Size from One_Time).
+	cnc_map_td_stub_reset();
+	cnc_map_td_free_cells();
+	cnc_map_td_one_time();
+	cnc_map_td_init_clear();
+	cnc_map_td_free_cells();
+	cnc_map_td_stub_reset();
 	cnc_map_td_reset_global();
-	// The C++ reset above ran One_Time+Init_Clear (allocating then freeing);
-	// the Rust reset mirrors the resulting state (XSize/YSize/Size set).
+	// Field-by-field equivalence assert: post-reset stub counters and
+	// map fields must be identical on both sides.
+	CheckStub();
+	CheckMap();
 }
 
 static void SetupDims(int x, int y, int w, int h)
