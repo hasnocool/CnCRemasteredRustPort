@@ -119,6 +119,9 @@ pub extern "C" fn cnc_font_w32_td_get_next_text_print_xy(
     x: *mut i32,
     y: *mut i32,
 ) {
+    if gp.is_null() {
+        return;
+    }
     if x.is_null() {
         return;
     }
