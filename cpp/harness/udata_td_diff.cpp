@@ -267,6 +267,17 @@ int main()
 			true, false, false, false, -1, 600, 4, 1500, 13, 80, 80, 1017,
 			WEAPON_120MM, WEAPON_MAMMOTH_TUSK, ARMOR_STEEL, SPEED_TRACK,
 			MPH_MEDIUM_SLOW, 5, 0, MISSION_HUNT);
+		// `RadarIcon` and `MaxSize` are never initialized by the shipped
+		// constructors: `OBJECT.CPP:139` has `//RadarIcon = NULL;`
+		// commented out, and the `UnitTypeClass` constructor
+		// (`UDATA.CPP:1486-1504`) never assigns `MaxSize` (only
+		// `One_Time`, `UDATA.CPP:1698`, does, for the static table).
+		// A fresh automatic object therefore holds indeterminate values
+		// there; the Rust translation zero-initializes both fields.
+		// Zero the C++ fields so the comparison covers the initialized
+		// state instead of stack garbage.
+		cpp.RadarIcon = 0;
+		cpp.MaxSize = 0;
 		int64_t cpp_values[SNAPSHOT_LEN];
 		int64_t rust_values[SNAPSHOT_LEN];
 		cpp_snapshot(&cpp, cpp_values);
