@@ -1052,6 +1052,9 @@ pub extern "C" fn cnc_display_closest_free_spot(
     coord: u32,
     any: i32,
 ) -> u32 {
+    if d.is_null() {
+        return 0;
+    }
     unsafe { DisplayClass::Closest_Free_Spot(d, coord, any != 0) }
 }
 #[no_mangle]
