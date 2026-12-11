@@ -1,7 +1,7 @@
 # CnC Remastered Rust Migration — Module Pair Audit
 
 **Date:** 2026-12-10  
-**Method:** Script `/tmp/audit_pairs.py` ran against original C++ sources in `CnC_Remastered_Collection/REDALERT` (RA) and `CnC_Remastered_Collection/TIBERIANDAWN` (TD). Machine-readable output: `/tmp/pair_audit.json`. Summary: `/tmp/pair_audit_summary.txt`.
+**Method:** Script `tools/audit_pairs.py` ran against original C++ sources in `CnC_Remastered_Collection/REDALERT` (RA) and `CnC_Remastered_Collection/TIBERIANDAWN` (TD). Machine-readable output: `/tmp/pair_audit.json`. Summary: `/tmp/pair_audit_summary.txt`.
 
 ## Pair definitions
 
@@ -44,10 +44,10 @@ For each pair:
 
 | Category | Total pairs | Identical | Near-identical | Different | Both-missing | File-set differ |
 |----------|-------------|-----------|----------------|-----------|--------------|-----------------|
-| **A: RA/TD** | 178 | 0 | 5 | 145 | 25 | 3 |
+| **A: RA/TD** | 178 | 0 | 6 | 147 | 22 | 3 |
 | **B_RA: _w32 (RA)** | 1 | 0 | 0 | 0 | 1 | 0 |
 | **B_TD: _w32 (TD)** | 1 | 0 | 0 | 0 | 0 | 1 |
-| **Total (A+B)** | 180 | 0 | 5 | 145 | 26 | 4 |
+| **Total (A+B)** | 180 | 0 | 6 | 147 | 23 | 4 |
 
 **RA/TD split for Category A:** All 178 pairs are RA/TD cross-game pairs by definition.
 
@@ -55,33 +55,34 @@ For each pair:
 
 ## Category A: RA/TD pairs (178 total)
 
-### Near-identical pairs (5)
+### Near-identical pairs (6)
 
-These 5 pairs have Jaccard similarity >= 95% but are not hash-identical (original files differ but are very similar):
+These 6 pairs have Jaccard similarity >= 95% but are not hash-identical (original files differ but are very similar):
 
 | Mod | Similarity |
 |-----|------------|
 | field | 97.87% |
+| miscasm | 97.0% |
 | noseqcon | 96.54% |
 | packet | 95.5% |
 | rawfile | 99.52% |
 | seqconn | 98.0% |
 
-All 5 have hashes differ between RA and TD (C++ source differs but line overlap is very high).
+All 6 have hashes differ between RA and TD (C++ source differs but line overlap is very high).
 
-### Different pairs (173)
-Different umbrella =173
+### Different pairs (172)
+Different umbrella =172
 
-The 173 different pairs break down as follows (umbrella = 173):
-- Missing original files: 25
-- File-set differ (RA CPP+H, TD CPP only; also similarity <95%): 3 — ini, internet, scenario
-- Similarity <95% only (file sets equal, files present): 145
+The 172 different pairs break down as follows (umbrella = 172):
+- Missing original files: 22
+- File-set differ: 3 — ini, internet, scenario
+- Similarity below 95% only (file sets equal, files present): 147
 
 **Reason breakdown:**
-- Missing original files: 25
+- Missing original files: 22
 - File-set differ (RA CPP+H, TD CPP only; also similarity <95%): 3 — ini, internet, scenario
-- Similarity <95% only (file sets equal, files present): 145
-- Both original file sets missing: 25
+- Similarity below 95% only (file sets equal, files present): 147
+- Both original file sets missing: 22
 
 ### Identical pairs (0)
 
@@ -155,9 +156,9 @@ Only `alloc` has both base TD crate and _w32_td variant. Most TD _w32_td crates 
 
 ### Category A (178 pairs)
 - **Identical:** 0 (0.0%)
-- **Different — similarity <95%:** 145 (81.5%)
-- **Near-identical (95-99.9%):** 5 (2.8%)
-- **Different — both originals missing:** 25 (14.0%)
+- **Different — similarity below 95%:** 147 (82.6%)
+- **Near-identical (95-99.9%):** 6 (3.4%)
+- **Different — both originals missing:** 22 (12.4%)
 - **Different — file-set differ:** 3 (1.7%) — ini, internet, scenario
 
 ### Category B_RA (1 pair)
@@ -167,14 +168,14 @@ Only `alloc` has both base TD crate and _w32_td variant. Most TD _w32_td crates 
 - **Different — file-set differ:** 1 (100%)
 
 **Top diff reasons overall:**
-Similarity <95% (files present but different): 145 pairs (81.5% of A)
+Similarity below 95% (files present but different): 147 pairs (82.6% of A)
 File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
-3. Both original file sets missing: 25 pairs (14.0% of A)
+3. Both original file sets missing: 22 pairs (12.4% of A)
 
 ## Method and reproducibility
 
-**Script:** `/tmp/audit_pairs.py`  
-**Command:** `python3 /tmp/audit_pairs.py`  
+**Script:** `tools/audit_pairs.py`  
+**Command:** `python3 tools/audit_pairs.py`
 **Outputs:**
 - `/tmp/pair_audit.json` — machine-readable full results
 - `/tmp/pair_audit_summary.txt` — human-readable summary
@@ -205,9 +206,9 @@ File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
 
 **Primary vs secondary:** Verdicts based solely on original .CPP/.H files. Extracted directories (`cpp/extracted/`) and generated Rust code (`src/generated.rs`) were not compared in primary classification. Secondary comparison would require separate audit.
 
-**Missing originals:** 25 A pairs lack original files (the `_w32` modules where both originals are absent). The B_RA palette and B_TD alloc pairs also lack original files. These may use alternative naming, be Windows-only implementations, or have originals elsewhere in the collection. Absence of files does not imply crates are valid — only that original-source comparison is not possible under current naming rules.
+**Missing originals:** 22 A pairs lack original files (the `_w32` modules where both originals are absent). The B_RA palette and B_TD alloc pairs also lack original files. These may use alternative naming, be Windows-only implementations, or have originals elsewhere in the collection. Absence of files does not imply crates are valid — only that original-source comparison is not possible under current naming rules.
 
-**Near-identical pairs:** 5 pairs fall in 95-99.9% similarity range. These require manual review for potential consolidation opportunities, but crates remain separate per Rec1.
+**Near-identical pairs:** 6 pairs fall in 95-99.9% similarity range. These require manual review for potential consolidation opportunities, but crates remain separate per Rec1.
 
 **Double suffix handling:** `_w32_td` treated as single suffix (7 chars). Stripping `_w32_td` from `cnc_<mod>_w32_td` yields `cnc_<mod>`, then TD base is `cnc_<mod>_td`. Modules with `_td_td` (e.g., `tcpip_td_td`) are distinct crates, not stripped twice.
 
