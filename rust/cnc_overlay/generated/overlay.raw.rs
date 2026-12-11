@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_OVERLAY: RTTIType = 15;
@@ -365,9 +369,9 @@ impl CellClass {
     pub unsafe fn Wall_Update(this: *mut Self) {
         (*this).WallUpdateCount.postfix_inc();
     }
-    pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i64 {
+    pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i32 {
         (*this).TiberiumAdjustCount.postfix_inc();
-        return ((0) as i64);
+        return (0);
     }
     pub unsafe fn Recalc_Attributes(this: *mut Self) {
         (*this).RecalcCount.postfix_inc();

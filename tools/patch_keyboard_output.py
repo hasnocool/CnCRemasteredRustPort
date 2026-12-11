@@ -104,23 +104,19 @@ fn script_key(prefix: &'static str, vkey: i32) -> &'static str {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn GetKeyState(vkey: i32) -> i32 {
     script_get(script_key("key", vkey)) as i32
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn GetAsyncKeyState(vkey: i32) -> i32 {
     script_get(script_key("async", vkey)) as i32
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn MapVirtualKey(u_code: u32, u_map_type: u32) -> u32 {
     let _ = (u_code, u_map_type);
     script_get("map") as u32
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ToAscii(
     u_virt_key: u32,
     u_scan_code: u32,
@@ -142,12 +138,10 @@ pub unsafe extern "C" fn ToAscii(
     result
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_get_len() -> i32 {
     script_get("get:len") as i32
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn PeekMessage(
     msg: *mut MSG,
     hwnd: *mut c_void,
@@ -163,7 +157,6 @@ pub unsafe extern "C" fn PeekMessage(
     if script_get("queue:count") > 0 { 1 } else { 0 }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn GetMessage(
     msg: *mut MSG,
     hwnd: *mut c_void,
@@ -183,54 +176,45 @@ pub unsafe extern "C" fn GetMessage(
     1
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn TranslateMessage(msg: *const MSG) -> i64 {
     let _ = msg;
     script_set("pump", script_get("pump") + 1);
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn DispatchMessage(msg: *const MSG) -> i64 {
     let _ = msg;
     script_set("pump", script_get("pump") + 1);
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn Stop_Execution() {}
 
 // The C ABI the differential harness uses to script the eight answers above,
 // together with a couple of diagnostic counters. `chars` packs the API's two
 // 16-bit characters, low first.
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_set_key(vk: i32, value: i32) {
     script_set(script_key("key", vk), value as i64);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_set_async(vk: i32, value: i32) {
     script_set(script_key("async", vk), value as i64);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_set_ascii(result: i32, chars: u32) {
     script_set("ascii:result", result as i64);
     script_set("ascii:char", (chars & 0xFFFF) as i64);
     script_set("ascii:char2", ((chars >> 16) & 0xFFFF) as i64);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_set_map(value: u32) {
     script_set("map", value as i64);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_set_queue(count: u32) {
     script_set("queue:count", count as i64);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_set_message(message: u32, w_param: u32, l_param: i64) {
     script_set("queue:message", message as i64);
     script_set("queue:wParam", w_param as i64);
@@ -238,13 +222,11 @@ pub unsafe extern "C" fn cnc_script_set_message(message: u32, w_param: u32, l_pa
 }
 
 /// Translate + dispatch count, which the pump increments.
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_pump() -> u32 {
     script_get("pump") as u32
 }
 
 /// The state `To_ASCII` handed the API: 0 is shift, 1 control, 2 alt.
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_last(which: i32) -> i32 {
     match which {
         0 => script_get("last:shift") as i32,
@@ -254,11 +236,10 @@ pub unsafe extern "C" fn cnc_script_last(which: i32) -> i32 {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn cnc_script_reset() {
     script().lock().unwrap().clear();
     // `ToAscii`'s result, as the shipped `int result = 1` has it before the
-    // call: a total reset answers `1` with a `\0` character. (Every test that
+    // call: a total reset answers `1` with a `\\0` character. (Every test that
     // reads a character scripts the result, so a script state of 0 is the
     // "no keyboard" case.)
     cnc_script_set_ascii(1, 0);

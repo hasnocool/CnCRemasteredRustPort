@@ -140,8 +140,20 @@ def main():
         1, "Unlimbo upcast")
 
     # COORDINATE (i64) null comparison in Place_Object infantry path.
-    text = replace_n(text, "if (obj_coord).is_null() {",
-                     "if ((obj_coord) == 0) {", 1, "obj_coord null check")
+    # normalize now spells the cast explicitly (`(obj_coord as i64)`),
+    # which has no `is_null` on i64; accept either spelling.
+    if text.count("if (obj_coord).is_null() {") == 1:
+        text = replace_n(text, "if (obj_coord).is_null() {",
+                         "if ((obj_coord) == 0) {", 1, "obj_coord null check")
+    else:
+        text = replace_n(text, "if (obj_coord as i64).is_null() {",
+                         "if ((obj_coord) == 0) {", 1, "obj_coord null check")
+    # normalize now spells the fallback as `(Default::default() as i32)`,
+    # which cannot infer the Default type; the shipped spelling infers
+    # i32 from the assignment target.
+    text = replace_n(text, "obj_coord = (Default::default() as i32);",
+                     "obj_coord = Default::default();", 1,
+                     "obj_coord Default fallback")
     text, n = re.subn(r"(?m)^    \*PooledObjects_\d+_get\(\);$",
                       lambda m: m.group(0).replace("*PooledObjects", "PooledObjects"), text)
     if n != 1:
@@ -236,9 +248,25 @@ def main():
             _name = None
             _construct = True
         _out.append(_line)
-    if _n_macro != 19:
-        raise SystemExit("patch_mapedplc_td_output: object_unsafe sites %d, want 19" % _n_macro)
     text = "".join(_out)
+    if _n_macro == 0:
+        # normalize_cpp2rust.py's `_expand_object_unsafe` already rewrote
+        # every `object_unsafe!(name, TextButtonClass::construct_N(args))`
+        # to the zeroed-local + `construct_N(&raw mut name, args)` form
+        # before this patch runs (see the loaddlg precedent in
+        # patch_loaddlg_output.py), so the loop above found no macros.
+        # Canonicalise the bare `std::mem::zeroed()` locals to the shipped
+        # `unsafe { std::mem::zeroed() }` spelling and require all 19.
+        text, _n_zeroed = re.subn(
+            r"let mut (\w+): TextButtonClass = std::mem::zeroed\(\);",
+            r"let mut \1: TextButtonClass = unsafe { std::mem::zeroed() };",
+            text)
+        if _n_zeroed != 19:
+            raise SystemExit(
+                "patch_mapedplc_td_output: expanded TextButtonClass "
+                "zeroed sites %d, want 19" % _n_zeroed)
+    elif _n_macro != 19:
+        raise SystemExit("patch_mapedplc_td_output: object_unsafe sites %d, want 19" % _n_macro)
 
     text, n = re.subn(
         r"(MapEditClass::Set_House_Buttons\((?:[^)]|\n)*?)commands,",

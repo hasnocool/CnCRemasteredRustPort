@@ -185,8 +185,8 @@ def main():
 
     # --- Clean vtable identity read (AbstractClass is a ZST) ------------
     text = replace_n(text,
-        'let mut abstract_vtable: u64 =\n            (*((&mut abstract_object as *mut AbstractClass) as *mut u64));',
-        'let mut abstract_vtable: u64 = abstract_object.VtableWord;',
+        'let mut abstract_vtable: u32 =\n            (*((&mut abstract_object as *mut AbstractClass) as *mut u32));',
+        'let mut abstract_vtable: u32 = abstract_object.VtableWord;',
         1, 'abstract_vtable read')
 
     # --- MapClass Default initializer (flattened vector fields) -----
