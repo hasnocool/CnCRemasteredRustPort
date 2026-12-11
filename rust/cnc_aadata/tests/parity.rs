@@ -5,11 +5,20 @@ use std::sync::Mutex;
 /// Process-global state; every test holds this serial lock.
 static SERIAL: Mutex<()> = Mutex::new(());
 
+/// Zero the fixed heap (`AircraftTypes_7` OnceLock cell) so `init_heap`
+/// starts from empty regardless of test order. Caller holds `SERIAL`.
+fn reset_heap() {
+    unsafe {
+        *AircraftTypes_7_get_mut() = TFixedIHeapClass::default();
+    }
+}
+
 /// `AADATA.CPP:7-23`: 7 static aircraft type records.
 /// Expect exactly 7 aircraft types initialized.
 #[test]
 fn seven_aircraft_types_initialized() {
     let _guard = SERIAL.lock().unwrap();
+    reset_heap();
     init_heap();
     let count = heap_count();
     assert_eq!(
@@ -22,6 +31,7 @@ fn seven_aircraft_types_initialized() {
 #[test]
 fn init_heap_copies_seven_records() {
     let _guard = SERIAL.lock().unwrap();
+    reset_heap();
     init_heap();
     let count = heap_count();
     // After init, heap should have 7 active entries

@@ -62,6 +62,8 @@ fn target_kind_extracts_correctly() {
 }
 
 /// `CELL.CPP`: `Build_Target_2` constructs target word.
+/// Layout (generated.rs:102-107): kind in bits 12+, payload in low 12 bits.
+/// No payload extractor exists, so decode `target & 0x0FFF` directly.
 #[test]
 fn build_target_constructs_correctly() {
     let _guard = SERIAL.lock().unwrap();
@@ -73,6 +75,16 @@ fn build_target_constructs_correctly() {
             extracted, kind,
             "Build_Target_2 + Target_Kind_1 should be inverse operations"
         );
+        assert_eq!(
+            target & 0x0FFF,
+            100,
+            "Build_Target_2 payload bits (low 12) should be 100"
+        );
+        assert_eq!(
+            target,
+            (((kind as u32) << 12) | 100) as u16,
+            "Build_Target_2 should encode kind in high nibble and payload 100"
+        );
     }
 }
 
@@ -80,20 +92,13 @@ fn build_target_constructs_correctly() {
 #[test]
 fn object_class_owner_defaults_none() {
     let _guard = SERIAL.lock().unwrap();
-    use cnc_cell::HousesType;
-    let _none: HousesType = HousesType_HOUSE_NONE;
-    // The owner_none! macro sets Owner() -> HOUSE_NONE for many classes
     assert_eq!(HousesType_HOUSE_NONE as i32, -1, "HOUSE_NONE should be -1");
-}
-
-/// `CELL.CPP`: ObjectClass methods have known behaviors.
-#[test]
-fn object_class_methods_have_expected_behavior() {
-    let _guard = SERIAL.lock().unwrap();
-    // Distance functions return 0 (compiled-out stubs)
-    let _cell: i16 = 0;
-    let _abstract: *const AbstractClass = std::ptr::null();
-    // These are verified to compile; runtime values are compiled-out stubs
+    let obj: ObjectClass = unsafe { std::mem::zeroed() };
+    assert_eq!(
+        unsafe { obj.Owner() },
+        HousesType_HOUSE_NONE,
+        "ObjectClass::Owner() on zeroed instance should be HOUSE_NONE"
+    );
 }
 
 /// `CELL.CPP`: TheaterType enum values.

@@ -615,9 +615,6 @@ pub unsafe extern "C" fn cnc_trigger_td_fill_in(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_trigger_td_write_ini(buffer: *mut c_char, refresh: i32) {
-    if buffer.is_null() {
-        return;
-    }
     TriggerClass::Write_INI(buffer, refresh != 0)
 }
 #[no_mangle]
