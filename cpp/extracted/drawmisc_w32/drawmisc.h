@@ -2,8 +2,8 @@
 //
 // DrawMisc.cpp has no shipped header of its own; its functions are declared
 // across GBUFFER.H/ICONCACH.H/MISC.H. These prototypes are transcribed from
-// the definitions in the .cpp (shipped `long` spellings kept; the 32-bit
-// pin is a respell-lane decision, see tools/prepare_drawmisc_w32.py), so
+// the definitions in the .cpp (shipped Win32 `long` spellings pinned to
+// cnc_long, the 32-bit pin from drawmiscstub.h), so
 // the extraction's routing header carries exactly the unit's own surface.
 #ifndef DRAWMISC_H
 #define DRAWMISC_H
@@ -45,15 +45,15 @@ void Apply_XOR_Delta_To_Page_Or_Viewport(void *target, void *delta, int width,
                                          int nextrow, int copy);
 void XOR_Delta_Buffer(int nextrow);
 void Copy_Delta_Buffer(int nextrow);
-void *Build_Fading_Table(void const *palette, void const *dest, long int color,
-                         long int frac);
+void *Build_Fading_Table(void const *palette, void const *dest, cnc_long color,
+                         cnc_long frac);
 void Set_Palette_Range(void *palette);
 BOOL Bump_Color(void *pal, int color, int desired);
 void Buffer_Put_Pixel(void *this_object, int x_pixel, int y_pixel, unsigned char color);
 extern "C" int Clip_Rect(int *x, int *y, int *w, int *h, int width, int height);
 extern "C" int Confine_Rect(int *x, int *y, int w, int h, int width, int height);
 extern "C" unsigned long LCW_Uncompress(void *source, void *dest, unsigned long length_);
-extern "C" long Buffer_To_Page(int x_pixel, int y_pixel, int pixel_width,
+extern "C" cnc_long Buffer_To_Page(int x_pixel, int y_pixel, int pixel_width,
                                int pixel_height, void *src, void *dest);
 extern "C" int Buffer_Get_Pixel(void *this_object, int x_pixel, int y_pixel);
 

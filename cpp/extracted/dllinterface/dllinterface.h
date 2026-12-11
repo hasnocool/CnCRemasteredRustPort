@@ -1,6 +1,5 @@
 // dllinterface.h -- REDALERT/DLLInterface.cpp routing header (replaces
-// `function.h`). Carries only the bounded scalar stub; see
-// dllinterfacestub.h for why the game-core surface is not modelled here.
+// `function.h`). Carries the full stub model; see dllinterfacestub.h.
 #ifndef DLLINTERFACE_H_ROUTED
 #define DLLINTERFACE_H_ROUTED
 

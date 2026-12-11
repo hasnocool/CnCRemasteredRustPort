@@ -23,6 +23,7 @@
 #include <windows.h>
 
 typedef int32_t cnc_long;
+typedef uint32_t cnc_ulong;
 
 #ifndef VOID_DEFINED
 typedef void VOID;
@@ -84,6 +85,23 @@ typedef struct tIconSetType {
 	void *IconSetPtr;
 	int IconListOffset;
 } IconSetType;
+// IControl_Type at the head of a loaded icon set (WIN32LIB/TILE.H C&C
+// layout; shipped `long` fields pinned to cnc_long, pointer fields
+// spelled as the 32-bit offsets the shipped asm adds to the base).
+// Field order gives Width@0 Height@2 Count@4 Allocated@6 Size@8
+// Icons@12 Palettes@16 Remaps@20 TransFlag@24 Map@28.
+typedef struct {
+	short Width;
+	short Height;
+	short Count;
+	short Allocated;
+	cnc_long Size;
+	cnc_long Icons;
+	cnc_long Palettes;
+	cnc_long Remaps;
+	cnc_long TransFlag;
+	cnc_long Map;
+} IControl_Type;
 
 extern "C" void Set_DD_Palette(void *palette);
 
