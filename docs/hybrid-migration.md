@@ -9,7 +9,7 @@ Rust. This document records the pipeline and the completed slices.
 
 | Piece | State |
 |---|---|
-| `rust/` workspace (490 crates: `cnc_support` plus 389 migrated modules of the 428 denominator and 61 further migrated crates outside it, including `cnc_drive`, `cnc_foot`, `cnc_drive_td`, `cnc_foot_td`, `cnc_house`, `cnc_turret_td` and the `cnc_*_w32` family) | working |
+| `rust/` workspace (499 crates: `cnc_support` plus 389 migrated modules of the 428 denominator and 61 further migrated crates outside it, including `cnc_drive`, `cnc_foot`, `cnc_drive_td`, `cnc_foot_td`, `cnc_house`, `cnc_turret_td` and the `cnc_*_w32` family) | working |
 | cpp2rust → standalone Rust (no `libcc2rs`) | working |
 | C ABI boundary + C++ differential harness | working |
 | Differential testing against real installed game assets | working |
@@ -55,6 +55,11 @@ Rust. This document records the pipeline and the completed slices.
 | Bar (Red Alert) parity vs. original C++ | **1,189,097 checks, 0 failures** |
 | CheckBox (Red Alert) parity vs. original C++ | **314 checks, 0 failures** |
 | Tiberian Dawn description dialog parity vs. original C++ | **3,077 checks, 0 failures** |
+| Winhide (Win32) parity vs. original C++ | **7 checks, 0 failures** |
+| Winhide (Win32, Tiberian Dawn) parity vs. original C++ | **7 checks, 0 failures** |
+| Loadfont (Win32) parity vs. original C++ | **16 checks, 0 failures** |
+| Loadfont (Win32, Tiberian Dawn) parity vs. original C++ | **16 checks, 0 failures** |
+| Cell parity vs. original C++ | **192 checks, 0 failures** |
 
 All three harnesses now run their data through the **original installed game
 assets** as well as synthetic vectors: `SETUP.MIX` (the one plain, unencrypted

@@ -2489,9 +2489,28 @@ echo "==> compiling Object differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/object -isystem cpp/win32shim cpp/harness/object_diff.cpp cpp/extracted/object/object.cpp cpp/extracted/object/objectstub.cpp rust/target/release/libcnc_object.a -lpthread -ldl -lm -o $BIN_DIR/cnc_object_diff
 defer_run "==> running Object" $BIN_DIR/cnc_object_diff
 
-# Gap-crate harnesses written but NOT wired (documented blockers; see each
+echo "==> compiling Winhide (Win32) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/winhide_w32 -isystem cpp/win32shim cpp/harness/winhide_w32_diff.cpp cpp/extracted/winhide_w32/winhide.cpp cpp/extracted/winhide_w32/winhidestub.cpp rust/target/release/libcnc_winhide_w32.a -lpthread -ldl -lm -o $BIN_DIR/cnc_winhide_w32_diff
+defer_run "==> running Winhide (Win32)" $BIN_DIR/cnc_winhide_w32_diff
+
+echo "==> compiling Winhide (Win32, Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/winhide_w32_td -isystem cpp/win32shim cpp/harness/winhide_w32_td_diff.cpp cpp/extracted/winhide_w32_td/winhide.cpp cpp/extracted/winhide_w32_td/winhidestub.cpp rust/target/release/libcnc_winhide_w32_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_winhide_w32_td_diff
+defer_run "==> running Winhide (Win32, Tiberian Dawn)" $BIN_DIR/cnc_winhide_w32_td_diff
+
+echo "==> compiling Loadfont (Win32) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/loadfont_w32 -isystem cpp/win32shim cpp/harness/loadfont_w32_diff.cpp cpp/extracted/loadfont_w32/loadfont.cpp cpp/extracted/loadfont_w32/loadfontstub.cpp rust/target/release/libcnc_loadfont_w32.a -lpthread -ldl -lm -o $BIN_DIR/cnc_loadfont_w32_diff
+defer_run "==> running Loadfont (Win32)" $BIN_DIR/cnc_loadfont_w32_diff
+
+echo "==> compiling Loadfont (Win32, Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/loadfont_w32_td -isystem cpp/win32shim cpp/harness/loadfont_w32_td_diff.cpp cpp/extracted/loadfont_w32_td/loadfont.cpp cpp/extracted/loadfont_w32_td/loadfontstub.cpp rust/target/release/libcnc_loadfont_w32_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_loadfont_w32_td_diff
+defer_run "==> running Loadfont (Win32, Tiberian Dawn)" $BIN_DIR/cnc_loadfont_w32_td_diff
+
+echo "==> compiling Cell differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -Wno-non-pod-varargs -DTRUE_FALSE_DEFINED -Icpp/extracted/cell -Icpp/win32shim cpp/harness/cell_diff.cpp cpp/extracted/cell/cell.cpp cpp/extracted/cell/cellstub.cpp rust/target/release/libcnc_cell.a -lpthread -ldl -lm -o $BIN_DIR/cnc_cell_diff
+defer_run "==> running Cell" $BIN_DIR/cnc_cell_diff
+
+# Gap-crate harness written but NOT wired (documented blocker; see the
 # file's header for the full evidence):
-#   cell_diff.cpp    -- rust/cnc_cell has no C ABI (0 extern "C" items).
 #   support_diff.cpp -- cnc_support is Rust-only glue; no shipped C++
 #                       counterpart exists to compare against (waiver).
 
