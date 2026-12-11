@@ -489,4 +489,8 @@ members = ["cnc_support",
 "cnc_gbuffer_w32_td",
 "cnc_windows_w32_td",
 "cnc_ddraw_w32_td",
-"cnc_mouseww_w32_td"]
+"cnc_mouseww_w32_td",
+"cnc_winhide_w32",
+"cnc_winhide_w32_td",
+"cnc_loadfont_w32",
+"cnc_loadfont_w32_td"]

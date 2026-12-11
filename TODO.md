@@ -5,7 +5,7 @@ evidence for each line is in `docs/hybrid-migration.md`, and the four contracts
 are what say whether the plan is holding.
 
 **Status: 389 migrated modules; 428 top-level translation units (271 Red Alert +
-157 Tiberian Dawn).** 39 remain. Workspace: 490 crates including `cnc_support`.
+157 Tiberian Dawn).** 39 remain. Workspace: 494 crates including `cnc_support`.
 subset, every time, and no contract has been made green by narrowing one.
 
 > The counts in this file are generated and asserted: `python3 tools/gen_todo.py`
@@ -35,7 +35,7 @@ subset, every time, and no contract has been made green by narrowing one.
 | `tools/reproduce_all.sh` | **449 scripts, tracked — all 450 checked-in translations covered** |
 | `cargo test --release --workspace --tests` | **3955 passed, 0 failed** |
 | `cargo test --workspace --tests` | **3955 passed, 0 failed** |
-| `cpp/harness/run.sh` | **14,884,252 checks, 0 failures — 379 of 379 suites at 0** |
+| `cpp/harness/run.sh` | **14,899,009 checks, 0 failures — 388 of 388 suites at 0** |
 
 > That reproduce row is new. The old loop derived one `generated.rs` path from
 > each script's *name*, and `tools/regen_lzo1x.sh` writes **two** — the LZO1X-1
@@ -137,7 +137,7 @@ subset, every time, and no contract has been made green by narrowing one.
 evidence is in `docs/hybrid-migration.md`'s disposition table, which is the source
 this file is generated against, and repeating it would give two places to drift.
 Table-supported count here is 122 named units; the workspace total is 389 migrated
-denominator modules (490 crates including `cnc_support`), remainder not itemised above.)
+denominator modules (494 crates including `cnc_support`), remainder not itemised above.)
 
 ## The recorded walls, and which are closed
 
@@ -224,4 +224,4 @@ These units are **not in the queue above** (`turret` and the `FootClass`/`DriveC
 
 - [ ] Run first workspace-wide audit with new skill `cnc-shape-audit` (`.agents/plugins/cnc-migration-reviewer/skills/cnc-shape-audit/SKILL.md`, synced to harness skills dir): fresh census + `tools/audit_pairs.py`, shard by prefix/alphabet/variant, read-only auditors, single integrator; record findings/recommendations per skill §9. Skill added 2026-12-10 (cross-linked from `cnc-1to1-review`, agent, and plugin README); audit run itself not yet done — implemented (skill written/synced), not built/tested/validated as an audit.
 
-<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 450, "crates": 490, "differential-harnesses": 443, "harness-checks": 14884252, "harness-failures": 0, "harness-suites": 379, "migrated-modules": 389, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 42, "red-alert": 271, "regen-scripts": 449, "remain": 39, "test-debug-passed": 3955, "test-release-passed": 3955, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
+<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 450, "crates": 494, "differential-harnesses": 454, "harness-checks": 14889909, "harness-failures": 0, "harness-suites": 388, "migrated-modules": 389, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 42, "red-alert": 271, "regen-scripts": 453, "remain": 39, "test-debug-passed": 3955, "test-release-passed": 3955, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->

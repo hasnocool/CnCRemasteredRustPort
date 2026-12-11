@@ -7594,18 +7594,18 @@ pub unsafe fn Occupy_Down(this: *mut Self, mut object: *mut ObjectClass) {
         'switch: {
             match { ((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32) } {
                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
-                    (*this).Flag.Occupy.Building = (true as u32);
+                    (*this).Flag.Composite |= (1 << 7);
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_VESSEL as i32)
                     || __v == (RTTIType_RTTI_AIRCRAFT as i32)
                     || __v == (RTTIType_RTTI_UNIT as i32) =>
                 {
-                    (*this).Flag.Occupy.Vehicle = (true as u32);
+                    (*this).Flag.Composite |= (1 << 5);
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_TERRAIN as i32) => {
-                    (*this).Flag.Occupy.Monolith = (true as u32);
+                    (*this).Flag.Composite |= (1 << 6);
                     break 'switch;
                 }
                 _ => {
@@ -7648,18 +7648,18 @@ pub unsafe fn Occupy_Up(this: *mut Self, mut object: *mut ObjectClass) {
         'switch: {
             match { ((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32) } {
                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
-                    (*this).Flag.Occupy.Building = (false as u32);
+                    (*this).Flag.Composite &= !((1) << 7);
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_VESSEL as i32)
                     || __v == (RTTIType_RTTI_AIRCRAFT as i32)
                     || __v == (RTTIType_RTTI_UNIT as i32) =>
                 {
-                    (*this).Flag.Occupy.Vehicle = (false as u32);
+                    (*this).Flag.Composite &= !((1) << 5);
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_TERRAIN as i32) => {
-                    (*this).Flag.Occupy.Monolith = (false as u32);
+                    (*this).Flag.Composite &= !((1) << 6);
                     break 'switch;
                 }
                 _ => {
@@ -8629,7 +8629,7 @@ pub unsafe fn Closest_Free_Spot(this: *const Self, mut coord: u32, mut any: bool
         );
         let mut spot_index: i32 = (unsafe { CellClass::Spot_Index(coord) });
         coord = (unsafe { Coord_Whole_112(coord) });
-        if (!(any)) && (((*this).Flag.Occupy.Vehicle != 0) || ((*this).Flag.Occupy.Monolith != 0)) {
+        if (!(any)) && ((((*this).Flag.Composite & ((1) << 5)) != 0) || (((*this).Flag.Composite & ((1) << 6)) != 0)) {
             return (0_u32);
         }
         if (any) || (unsafe { CellClass::Is_Spot_Free(this, spot_index) }) {

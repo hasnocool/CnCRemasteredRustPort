@@ -32,6 +32,9 @@ Then it:
     fixtures set them) and the countdown timer / `fixed` `Copy`;
   * repairs the normalizer-mangled `Is_Clear_To_Build` ground-cost
     comparison (see the fixup in `main`);
+  * spells the `Flag.Occupy` bitfield writes/reads as `Flag.Composite`
+    bit operations (Vehicle = bit 5, Monolith = bit 6, Building = bit 7),
+    so setting one occupation bit does not clobber the others;
   * leaves no `libc`/`libcc2rs` route and asserts the braces balance.
 
 Usage: patch_cell_output.py IN.rs OUT.rs
@@ -184,6 +187,34 @@ def chain(name):
     out.reverse()
     return out
 
+def fix_flag_occupy(text):
+    # `Flag` is a union: the `Occupy` bitfield struct (Center/NW/NE/SW/SE
+    # = bits 0-4, Vehicle = 5, Monolith = 6, Building = 7, per cell.h)
+    # overlays the `Composite` byte. The translator spells bitfield
+    # writes as whole-field assignments (`Flag.Occupy.Building =
+    # (true as u32)`), which would clobber the other seven bits stored
+    # in the same byte; spell them as Composite bit operations instead.
+    # Each raw shape occurs exactly once in the shipped translation.
+    for field, bit in (("Building", 7), ("Vehicle", 5), ("Monolith", 6)):
+        raw = "(*this).Flag.Occupy.%s = (true as u32);" % field
+        if text.count(raw) != 1:
+            fail("Flag.Occupy.%s set shape count %d" % (field, text.count(raw)))
+        text = text.replace(raw, "(*this).Flag.Composite |= (1 << %d);" % bit)
+        raw = "(*this).Flag.Occupy.%s = (false as u32);" % field
+        if text.count(raw) != 1:
+            fail("Flag.Occupy.%s clear shape count %d" % (field, text.count(raw)))
+        text = text.replace(raw, "(*this).Flag.Composite &= !((1) << %d);" % bit)
+    raw = "(((*this).Flag.Occupy.Vehicle != 0) || ((*this).Flag.Occupy.Monolith != 0))"
+    if text.count(raw) != 1:
+        fail("Flag.Occupy read shape count %d" % text.count(raw))
+    text = text.replace(
+        raw,
+        "((((*this).Flag.Composite & ((1) << 5)) != 0) || "
+        "(((*this).Flag.Composite & ((1) << 6)) != 0))")
+    if "Flag.Occupy." in text:
+        fail("stray Flag.Occupy. route remains")
+    return text
+
 
 def main():
     if len(sys.argv) != 3:
@@ -210,6 +241,8 @@ def main():
             ("fn Is_Clear_To_Build(", "CellClass::Is_Clear_To_Build missing")):
         if needle not in text:
             fail(why)
+
+    text = fix_flag_occupy(text)
 
     # --- restore dropped base-class prefixes ---
     own = {}

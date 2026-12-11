@@ -14,10 +14,9 @@
 //! never lifts the `#if 0` guard.
 //!
 //! cpp2rust lowers the C variadic tail to a boxed `VaArg` slice the
-//! empty body ignores; the C ABI entry below takes the format pointer
-//! only, which is ABI-compatible for the extra arguments on the
-//! harness platform (they are passed and ignored, as the shipped
-//! empty body ignores them).
+//! empty body ignores; the C ABI entry below is likewise variadic
+//! (`_: ...`), matching the shipped signature exactly. The tail is
+//! never read, as the shipped empty body never reads it.
 //!
 //! **Macro aliases excluded.** `W95TRACE.H:30-47` defines `TRACE`,
 //! `TRACE0`-`TRACE3` and `OutputDebugString` as preprocessor aliases
@@ -90,6 +89,6 @@ pub fn output_debug_string_w95(fmt: *const c_char) {
 // --- C ABI for the differential harness ------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_w95trace_output_debug_string_w95(fmt: *const c_char) {
+pub unsafe extern "C" fn cnc_w95trace_output_debug_string_w95(fmt: *const c_char, _: ...) {
     output_debug_string_w95(fmt)
 }

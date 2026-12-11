@@ -29,8 +29,8 @@ void OutputDebugStringW95(LPCTSTR lpOutputString, ...);
 
 extern "C" {
 /* Declared variadic to mirror the shipped call shape; the Rust
-** definition takes the format pointer only (extra arguments are
-** passed and ignored, as the shipped empty body ignores them). */
+** definition is likewise variadic and ignores the tail, as the
+** shipped empty body does. */
 void cnc_w95trace_output_debug_string_w95(LPCTSTR fmt, ...);
 }
 
