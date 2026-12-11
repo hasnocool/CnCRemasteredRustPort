@@ -45,15 +45,15 @@ void Apply_XOR_Delta_To_Page_Or_Viewport(void *target, void *delta, int width,
                                          int nextrow, int copy);
 void XOR_Delta_Buffer(int nextrow);
 void Copy_Delta_Buffer(int nextrow);
-void *Build_Fading_Table(void const *palette, void const *dest, long int color,
-                         long int frac);
+void *Build_Fading_Table(void const *palette, void const *dest, cnc_long color,
+                         cnc_long frac);
 void Set_Palette_Range(void *palette);
 BOOL Bump_Color(void *pal, int color, int desired);
 void Buffer_Put_Pixel(void *this_object, int x_pixel, int y_pixel, unsigned char color);
 extern "C" int Clip_Rect(int *x, int *y, int *w, int *h, int width, int height);
 extern "C" int Confine_Rect(int *x, int *y, int w, int h, int width, int height);
-extern "C" unsigned long LCW_Uncompress(void *source, void *dest, unsigned long length_);
-extern "C" long Buffer_To_Page(int x_pixel, int y_pixel, int pixel_width,
+extern "C" cnc_ulong LCW_Uncompress(void *source, void *dest, cnc_ulong length_);
+extern "C" cnc_long Buffer_To_Page(int x_pixel, int y_pixel, int pixel_width,
                                int pixel_height, void *src, void *dest);
 extern "C" int Buffer_Get_Pixel(void *this_object, int x_pixel, int y_pixel);
 

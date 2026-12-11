@@ -71,7 +71,10 @@ typedef __int64 int64;
 #pragma warning (disable : 4091)
 
 // From TiberianDawn\Audio.cpp 
-enum ContextType;
+// (dllinterface_td unblock respell: the shipped `enum ContextType;` forward
+// declaration is dropped here -- the stub header defines ContextType
+// complete, and cpp2rust aborts (exit 134, NULL QualType) on a forward
+// enum declaration. No TU semantics change.)
 extern struct SoundEffectNameStruct {
 	char const *Name;			// Digitized voice file name.
 	int			Priority;	// Playback priority of this sample.
@@ -6351,7 +6354,7 @@ void DLLExportClass::Calculate_Start_Positions(void)
 	for (int i=0 ; i<MPlayerCount ; i++) {
 		PlayerPtr = HouseClass::As_Pointer(MPlayerHouses[i]);
 		if (PlayerPtr) {
-			long x, y;
+			int32_t x, y;
 			Map.Compute_Start_Pos(x, y);
 			MultiplayerStartPositions[i] = XY_Cell(x, y);
 		}

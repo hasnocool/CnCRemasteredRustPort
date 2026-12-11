@@ -60,6 +60,25 @@ class GraphicViewPortClass
 		BOOL IsDirectDraw;
 		int LockCount;
 };
+// IControl_Type at the head of a loaded icon set (WIN32LIB/TILE.H live
+// typedef; shipped `long` fields pinned to cnc_long). Field order gives
+// Width@0 Height@2 Count@4 Allocated@6 MapWidth@8 MapHeight@10 Size@12
+// Icons@16 Palettes@20 Remaps@24 TransFlag@28 ColorMap@32 Map@36.
+typedef struct {
+	short Width;
+	short Height;
+	short Count;
+	short Allocated;
+	short MapWidth;
+	short MapHeight;
+	cnc_long Size;
+	cnc_long Icons;
+	cnc_long Palettes;
+	cnc_long Remaps;
+	cnc_long TransFlag;
+	cnc_long ColorMap;
+	cnc_long Map;
+} IControl_Type;
 
 class IconCacheClass
 {

@@ -2489,6 +2489,22 @@ echo "==> compiling Object differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/object -isystem cpp/win32shim cpp/harness/object_diff.cpp cpp/extracted/object/object.cpp cpp/extracted/object/objectstub.cpp rust/target/release/libcnc_object.a -lpthread -ldl -lm -o $BIN_DIR/cnc_object_diff
 defer_run "==> running Object" $BIN_DIR/cnc_object_diff
 
+echo "==> compiling Dllinterface differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -Icpp/extracted/dllinterface -isystem cpp/win32shim cpp/harness/dllinterface_diff.cpp cpp/extracted/dllinterface/dllinterface.cpp cpp/extracted/dllinterface/dllinterfacestub.cpp rust/target/release/libcnc_dllinterface.a -lpthread -ldl -lm -o $BIN_DIR/cnc_dllinterface_diff
+defer_run "==> running Dllinterface" $BIN_DIR/cnc_dllinterface_diff
+
+echo "==> compiling Dllinterface (Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -DENGLISH -DWIN32 -Icpp/extracted/dllinterface_td -isystem cpp/win32shim cpp/harness/dllinterface_td_diff.cpp cpp/extracted/dllinterface_td/dllinterface_td.cpp cpp/extracted/dllinterface_td/dllinterfacestub_td.cpp rust/target/release/libcnc_dllinterface_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_dllinterface_td_diff
+defer_run "==> running Dllinterface (Tiberian Dawn)" $BIN_DIR/cnc_dllinterface_td_diff
+
+echo "==> compiling Drawmisc (Win32) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/drawmisc_w32 -isystem cpp/win32shim cpp/harness/drawmisc_w32_diff.cpp cpp/extracted/drawmisc_w32/drawmisc.cpp cpp/extracted/drawmisc_w32/drawmiscstub.cpp rust/target/release/libcnc_drawmisc_w32.a -lpthread -ldl -lm -o $BIN_DIR/cnc_drawmisc_w32_diff
+defer_run "==> running Drawmisc (Win32)" $BIN_DIR/cnc_drawmisc_w32_diff
+
+echo "==> compiling Drawmisc (Win32, Tiberian Dawn) differential harness"
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/drawmisc_w32_td -isystem cpp/win32shim cpp/harness/drawmisc_w32_td_diff.cpp cpp/extracted/drawmisc_w32_td/drawmisc.cpp cpp/extracted/drawmisc_w32_td/drawmiscstub.cpp rust/target/release/libcnc_drawmisc_w32_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_drawmisc_w32_td_diff
+defer_run "==> running Drawmisc (Win32, Tiberian Dawn)" $BIN_DIR/cnc_drawmisc_w32_td_diff
+
 echo "==> compiling Winhide (Win32) differential harness"
 bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/winhide_w32 -isystem cpp/win32shim cpp/harness/winhide_w32_diff.cpp cpp/extracted/winhide_w32/winhide.cpp cpp/extracted/winhide_w32/winhidestub.cpp rust/target/release/libcnc_winhide_w32.a -lpthread -ldl -lm -o $BIN_DIR/cnc_winhide_w32_diff
 defer_run "==> running Winhide (Win32)" $BIN_DIR/cnc_winhide_w32_diff

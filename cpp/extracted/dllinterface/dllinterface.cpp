@@ -69,7 +69,6 @@ typedef __int64 int64;
 #pragma warning (disable : 4091)
 
 // From RedAlert\Audio.cpp 
-enum ContextType;
 extern struct SoundEffectNameStruct {
 	char const *Name;			// Digitized voice file name.
 	int			Priority;	// Playback priority of this sample.
@@ -2683,7 +2682,7 @@ void DLLExportClass::On_Message(const HouseClass* player_ptr, const char* messag
 			MessagesSent.insert(message_id);
 
 			localized_text_name = "TEXT_RA_TUTORIAL_MESSAGE_";
-			localized_text_name += std::to_string(message_id);
+			localized_text_name.append(std::to_string(message_id));
 		}
 		p_msg = localized_text_name.c_str();
 
