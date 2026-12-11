@@ -852,3 +852,27 @@ pub unsafe extern "C" fn cnc_building_set_scenario_init(v: i32) {
 pub unsafe extern "C" fn cnc_building_set_session_type(v: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_62)).Type = v as GameEnum;
 }
+#[no_mangle]
+pub unsafe extern "C" fn cnc_building_set_type_flags(
+    struct_type: i32,
+    captureable: u32,
+    unsellable: u32,
+    has_buildup: u32,
+) {
+    if !(0..1024).contains(&struct_type) {
+        return;
+    }
+    let vec = std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTypes_109);
+    let slot_ptr = DynamicVectorClass_BuildingTypeClass_ptr_::Ptr_6(vec, struct_type);
+    if (*slot_ptr).is_null() {
+        *slot_ptr = Box::into_raw(Box::new(std::mem::zeroed()));
+    }
+    let slot = &mut **slot_ptr;
+    slot.IsCaptureable = captureable;
+    slot.IsUnsellable = unsellable;
+    slot.BuildupData = if has_buildup != 0 {
+        1 as *const std::ffi::c_void
+    } else {
+        std::ptr::null()
+    };
+}

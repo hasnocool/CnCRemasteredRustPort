@@ -116,6 +116,6 @@ pub unsafe extern "C" fn cnc_pipe_put(this: *mut Pipe, buffer: *const c_void, sl
 /// # Safety
 /// `this` must be live.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_pipe_flush(this: *mut Pipe) {
-    unsafe { generated::Pipe::flush_shim(&mut (*this).raw) };
+pub unsafe extern "C" fn cnc_pipe_flush(this: *mut Pipe) -> i32 {
+    unsafe { generated::Pipe::flush_shim(&mut (*this).raw) }
 }

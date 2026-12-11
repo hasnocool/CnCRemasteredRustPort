@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Re-translate cpp/extracted/tooltip (Red Alert's tooltip unit).
+#
+# TOOLTIP.CPP is wrapped whole in `#if (0)//PG` (TOOLTIP.CPP:17-294) and
+# TOOLTIP.H likewise inside `#ifdef WOLAPI_INTEGRATION` (TOOLTIP.H:18-74),
+# so the measured live unit is 0 own live lines with an empty class set:
+# no function, no global, no type. The translation is only the init marker.
+#
+# tools/prepare_tooltip.py runs first and asserts the extraction is still
+# prepared: the header routed at tooltipstub.h, the single `#if (0)` guard
+# in the .cpp, the WOLAPI_INTEGRATION guard in the header, the empty
+# closure, and 0 compile errors.
+#
+# tools/patch_tooltip_output.py is the post-step, asserting that the
+# translation is exactly the init marker and nothing beyond it.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+export PATH="$HOME/.cargo/bin:$PATH"
+
+cpp2rust="${CPP2RUST:-/var/tmp/cpp2rust-src/build/cpp2rust/cpp2rust}"
+[[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
+
+python3 "$root/tools/prepare_tooltip.py" cpp/extracted/tooltip
+
+cd cpp/extracted/tooltip
+printf '%s\n' "[{\"directory\": \"$root/cpp/extracted/tooltip\", \"file\": \"tooltip.cpp\", \"arguments\": [\"clang\",\"-x\",\"c++\",\"-std=gnu++14\",\"-fms-extensions\",\"-w\",\"-DTRUE_FALSE_DEFINED\",\"-I.\",\"-c\",\"tooltip.cpp\",\"-o\",\"tooltip.o\"]}]" > compile_commands.json
+rm -f tooltip.raw.rs
+"$cpp2rust" --model=unsafe --dir=. -o tooltip.raw.rs
+cd "$root"
+python3 tools/normalize_cpp2rust.py cpp/extracted/tooltip/tooltip.raw.rs /tmp/cnc_tooltip.1.rs
+python3 tools/patch_tooltip_output.py /tmp/cnc_tooltip.1.rs /tmp/cnc_tooltip.2.rs
+cp /tmp/cnc_tooltip.2.rs rust/cnc_tooltip/src/generated.rs
+mkdir -p rust/cnc_tooltip/generated
+cp cpp/extracted/tooltip/tooltip.raw.rs rust/cnc_tooltip/generated/tooltip.raw.rs
+rm -f cpp/extracted/tooltip/compile_commands.json cpp/extracted/tooltip/tooltip.raw.rs cpp/extracted/tooltip/tooltip.o
+echo "done"

@@ -1,7 +1,7 @@
 [package]
 name = "cnc_bench"
 version = "0.1.0"
-description = "cnc_bench (bulk skeleton; worker replaces)"
+description = "Benchmark"
 edition = "2021"
 license = "GPL-3.0-or-later"
 

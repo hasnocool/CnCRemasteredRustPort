@@ -765,10 +765,10 @@ impl MapClass {
             let cells: &mut [CellClass; 4096] = Box::leak(Box::new(std::array::from_fn(|_| {
                 std::mem::zeroed::<CellClass>()
             })));
-            for cell in cells.iter_mut() {
-                CellClass::construct_1(cell, std::ptr::null());
-            }
             (*this).Cells = cells.as_mut_ptr();
+            for cell in cells.iter_mut() {
+                CellClass::construct(cell);
+            }
         }
         (*this).Cells
     }
@@ -830,11 +830,14 @@ impl GraphicBufferClass {
     }
 }
 
+static mut TEMPLATE_TYPES_401: std::cell::LazyCell<[TemplateTypeClass; 401]> =
+    std::cell::LazyCell::new(|| std::array::from_fn(|_| TemplateTypeClass::default()));
+
 impl TemplateTypeClass {
-    pub unsafe fn As_Reference(_type: TemplateType) -> *const TemplateTypeClass {
-        static mut DUMMY: std::mem::MaybeUninit<TemplateTypeClass> =
-            std::mem::MaybeUninit::zeroed();
-        &raw const (*(*std::ptr::addr_of_mut!(DUMMY)).assume_init_ref()) as *const TemplateTypeClass
+    pub unsafe fn As_Reference(type_: TemplateType) -> *const TemplateTypeClass {
+        let idx = type_ as usize;
+        let idx = if idx < 401 { idx } else { 0 };
+        &(*std::cell::LazyCell::force_mut(&mut *&raw mut TEMPLATE_TYPES_401))[idx]
     }
     pub unsafe fn Land_Type(this: *const Self, _icon: i32) -> LandType {
         (*this).Land
@@ -1208,13 +1211,13 @@ pub unsafe fn Adjacent_Cell_242(cell: i16, face: FacingType) -> i16 {
     let x = ((cell as u16) & 0x3F) as i32;
     let y = (((cell as u16) >> 6) & 0x3F) as i32;
     let (dx, dy) = match (face as i32) & 0x07 {
-        0 => (-1, 0),
-        1 => (-1, 1),
-        2 => (0, 1),
+        0 => (0, -1),
+        1 => (1, -1),
+        2 => (1, 0),
         3 => (1, 1),
-        4 => (1, 0),
-        5 => (1, -1),
-        6 => (0, -1),
+        4 => (0, 1),
+        5 => (-1, 1),
+        6 => (-1, 0),
         _ => (-1, -1),
     };
     let nx = x + dx;
@@ -1290,4 +1293,596 @@ pub mod fx {
         Speak_204, Speak_246, Speak_249, Target_Legal_185, Target_Legal_202, Text_String_205,
         Text_String_243, Unselect_All_201, Wide_Area_Damage_195,
     };
+}
+
+// ---------------------------------------------------------------------------
+// Shipped constructor + C ABI for `cpp/harness/cell_diff.cpp`.
+// ---------------------------------------------------------------------------
+
+impl CellClass {
+    /// Shipped `CellClass::CellClass` (`REDALERT/CELL.CPP:99`): zeroed
+    /// cell, `ID(Map.ID(this))`, empty-state sentinels. The translator
+    /// only emitted the `NoInitClass` form, so the default constructor
+    /// is spelled here exactly as shipped.
+    pub unsafe fn construct(this: *mut Self) {
+        std::ptr::write_bytes(this, 0, 1);
+        let map = std::cell::LazyCell::force_mut(&mut *&raw mut Map_156);
+        let cells = (*map).Cells;
+        (*this).ID = if cells.is_null() {
+            -1
+        } else {
+            let addr = this as usize;
+            let base = cells as usize;
+            let span = 4096 * std::mem::size_of::<CellClass>();
+            if addr >= base
+                && addr < base + span
+                && (addr - base) % std::mem::size_of::<CellClass>() == 0
+            {
+                ((addr - base) / std::mem::size_of::<CellClass>()) as i16
+            } else {
+                -1
+            }
+        };
+        (*this).TType = TemplateType_TEMPLATE_NONE;
+        (*this).Overlay = OverlayType_OVERLAY_NONE;
+        (*this).Smudge = SmudgeType_SMUDGE_NONE;
+        (*this).Owner = HousesType_HOUSE_NONE;
+        (*this).InfType = HousesType_HOUSE_NONE;
+        (*this).Land = LandType_LAND_CLEAR;
+        (*this).OverrideLand = LandType_LAND_NONE;
+    }
+}
+
+/// A cell with the shipped constructor applied.
+pub struct Cell {
+    pub raw: CellClass,
+}
+
+impl Cell {
+    pub unsafe fn new() -> Cell {
+        let mut cell: Cell = Cell {
+            raw: std::mem::zeroed(),
+        };
+        CellClass::construct(&mut cell.raw);
+        cell
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_new() -> *mut Cell {
+    Box::into_raw(Box::new(Cell::new()))
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_destroy(cell: *mut Cell) {
+    if !cell.is_null() {
+        drop(Box::from_raw(cell));
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_map_cell(cell: i32) -> *mut CellClass {
+    let map = std::cell::LazyCell::force_mut(&mut *&raw mut Map_156);
+    MapClass::operator_index_7(map, cell as i16)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_new_object(rtti: i32) -> *mut ObjectClass {
+    let mut object: Box<ObjectClass> = Box::new(std::mem::zeroed());
+    object.RTTI = rtti as RTTIType;
+    Box::into_raw(object)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_new_foot() -> *mut FootClass {
+    Box::into_raw(Box::new(std::mem::zeroed()))
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_new_house() -> *mut HouseClass {
+    Box::into_raw(Box::new(std::mem::zeroed()))
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_destroy_object(object: *mut ObjectClass) {
+    if !object.is_null() {
+        drop(Box::from_raw(object));
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_destroy_house(house: *mut HouseClass) {
+    if !house.is_null() {
+        drop(Box::from_raw(house));
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_object_next(
+    object: *mut ObjectClass,
+    next: *mut ObjectClass,
+) {
+    (*object).Next = next;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_object_active(object: *mut ObjectClass, value: u32) {
+    (*object).IsActive = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_foot_house(foot: *mut FootClass, house: *mut HouseClass) {
+    (*foot).House.Ptr = house;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_house_class(house: *mut HouseClass, type_index: i32) {
+    let types = std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_209);
+    (*house).Class = &mut types[type_index as usize];
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_housetype_house(index: i32, value: i32) {
+    let types = std::cell::LazyCell::force_mut(&mut *&raw mut HouseTypes_209);
+    types[index as usize].House = value as HousesType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_house_is_human(house: *mut HouseClass, value: u32) {
+    (*house).IsHuman = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_player_ptr(house: *mut HouseClass) {
+    *std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_158) = house;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_session_type(value: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162)).Type = value as GameEnum;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_session_tiberium(value: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_162))
+        .Options
+        .Tiberium = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_scenario_init(value: i32) {
+    *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_160) = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_last_theater(value: i32) {
+    *std::cell::LazyCell::force_mut(&mut *&raw mut LastTheater_3) = value as TheaterType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_rule_solo_crate_money(value: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).SoloCrateMoney = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_rule_wood_crate(value: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).WoodCrate = value as CrateType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_rule_is_tgrowth(value: u32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).IsTGrowth = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_rule_is_tspread(value: u32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_161)).IsTSpread = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_ground(index: i32, build: bool, cost_track_nonzero: bool) {
+    let ground = std::cell::LazyCell::force_mut(&mut *&raw mut Ground_134);
+    let entry = &mut ground.Entries[index as usize];
+    entry.Build = build;
+    fixed::construct_1(
+        &mut entry.Cost[SpeedType_SPEED_TRACK as usize],
+        if cost_track_nonzero { 1 } else { 0 },
+    );
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_overlay_type(
+    index: i32,
+    is_wall: u32,
+    is_crate: u32,
+    is_crushable: u32,
+    land: i32,
+    damage_levels: i32,
+    damage_points: i32,
+) {
+    let types = std::cell::LazyCell::force_mut(&mut *&raw mut OverlayTypes_215);
+    let entry = &mut types[index as usize];
+    entry.IsWall = is_wall;
+    entry.IsCrate = is_crate;
+    entry.IsCrushable = is_crushable;
+    entry.Land = land as LandType;
+    entry.DamageLevels = damage_levels;
+    entry.DamagePoints = damage_points;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_template_type(index: i32, land: i32) {
+    let types = std::cell::LazyCell::force_mut(&mut *&raw mut TEMPLATE_TYPES_401);
+    types[index as usize].Land = land as LandType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_template_name(index: i32, value: *const c_char) {
+    let types = std::cell::LazyCell::force_mut(&mut *&raw mut TEMPLATE_TYPES_401);
+    types[index as usize].IniName = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_template_image_data(
+    index: i32,
+    value: *const std::ffi::c_void,
+) {
+    let types = std::cell::LazyCell::force_mut(&mut *&raw mut TEMPLATE_TYPES_401);
+    types[index as usize].ImageData = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_reset_cell(cell: *mut CellClass) {
+    CellClass::construct(cell);
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_overlay(cell: *mut CellClass, value: i32) {
+    (*cell).Overlay = value as OverlayType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_overlay(cell: *const CellClass) -> i32 {
+    (*cell).Overlay as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_overlay_data(cell: *mut CellClass, value: i32) {
+    (*cell).OverlayData = value as u8;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_overlay_data(cell: *const CellClass) -> i32 {
+    (*cell).OverlayData as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_smudge(cell: *mut CellClass, value: i32) {
+    (*cell).Smudge = value as SmudgeType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_ttype(cell: *mut CellClass, value: i32) {
+    (*cell).TType = value as TemplateType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_ticon(cell: *mut CellClass, value: i32) {
+    (*cell).TIcon = value as u8;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_land(cell: *mut CellClass, value: i32) {
+    (*cell).Land = value as LandType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_land(cell: *const CellClass) -> i32 {
+    (*cell).Land as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_owner(cell: *mut CellClass, value: i32) {
+    (*cell).Owner = value as HousesType;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_owner(cell: *const CellClass) -> i32 {
+    (*cell).Owner as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_flag_composite(cell: *mut CellClass, value: i32) {
+    (*cell).Flag.Composite = value as u8;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_flag_composite(cell: *const CellClass) -> i32 {
+    (*cell).Flag.Composite as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_is_visible(cell: *mut CellClass, value: u32) {
+    (*cell).IsVisible = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_is_mapped(cell: *mut CellClass, value: u32) {
+    (*cell).IsMapped = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_zone(cell: *mut CellClass, check: i32, value: i32) {
+    (*cell).Zones[check as usize] = value as u8;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_jammed(cell: *mut CellClass, value: i32) {
+    (*cell).Jammed = value as u16;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_occupier(cell: *mut CellClass, value: *mut ObjectClass) {
+    (*cell).OccupierPtr = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_occupier(cell: *const CellClass) -> *mut ObjectClass {
+    (*cell).OccupierPtr
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_overlapper(
+    cell: *const CellClass,
+    index: i32,
+) -> *mut ObjectClass {
+    (*cell).Overlapper[index as usize]
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_ctf_flag(
+    cell: *const CellClass,
+) -> *mut std::ffi::c_void {
+    (*cell).CTFFlag as *mut std::ffi::c_void
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_number(cell: *const CellClass) -> i32 {
+    CellClass::Cell_Number(cell) as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_coord(cell: *const CellClass) -> u32 {
+    CellClass::Cell_Coord(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_color(cell: *const CellClass, override_: bool) -> i32 {
+    CellClass::Cell_Color(cell, override_)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_clear_icon(cell: *const CellClass) -> i32 {
+    CellClass::Clear_Icon(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_spot_index(coord: u32) -> i32 {
+    CellClass::Spot_Index(coord)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_closest_free_spot(
+    cell: *const CellClass,
+    coord: u32,
+    any: bool,
+) -> u32 {
+    CellClass::Closest_Free_Spot(cell, coord, any)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_spot_free(cell: *const CellClass, spot: i32) -> bool {
+    CellClass::Is_Spot_Free(cell, spot)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_clear_to_build(cell: *const CellClass, loco: i32) -> bool {
+    CellClass::Is_Clear_To_Build(cell, loco as SpeedType)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_clear_to_move(
+    cell: *const CellClass,
+    loco: i32,
+    ignoreinfantry: bool,
+    ignorevehicles: bool,
+    zone: i32,
+    check: i32,
+) -> bool {
+    CellClass::Is_Clear_To_Move(
+        cell,
+        loco as SpeedType,
+        ignoreinfantry,
+        ignorevehicles,
+        zone,
+        check as MZoneType,
+    )
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_land_type(cell: *const CellClass) -> i32 {
+    CellClass::Land_Type(cell) as i32
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_override_land_type(cell: *mut CellClass, value: i32) {
+    CellClass::Override_Land_Type(cell, value as LandType)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_recalc_attributes(cell: *mut CellClass) {
+    CellClass::Recalc_Attributes(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_reduce_tiberium(cell: *mut CellClass, levels: i32) -> i32 {
+    CellClass::Reduce_Tiberium(cell, levels)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_reduce_wall(cell: *mut CellClass, damage: i32) -> i32 {
+    CellClass::Reduce_Wall(cell, damage)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_tiberium_adjust(cell: *mut CellClass, pregame: bool) -> i64 {
+    CellClass::Tiberium_Adjust(cell, pregame)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_concrete_calc(cell: *mut CellClass) {
+    CellClass::Concrete_Calc(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_wall_update(cell: *mut CellClass) {
+    CellClass::Wall_Update(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_occupy_down(cell: *mut CellClass, object: *mut ObjectClass) {
+    CellClass::Occupy_Down(cell, object)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_occupy_up(cell: *mut CellClass, object: *mut ObjectClass) {
+    CellClass::Occupy_Up(cell, object)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_overlap_down(cell: *mut CellClass, object: *mut ObjectClass) {
+    CellClass::Overlap_Down(cell, object)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_overlap_up(cell: *mut CellClass, object: *mut ObjectClass) {
+    CellClass::Overlap_Up(cell, object)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_occupier(cell: *const CellClass) -> *mut ObjectClass {
+    CellClass::Cell_Occupier(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_find_object(
+    cell: *const CellClass,
+    rtti: i32,
+) -> *mut ObjectClass {
+    CellClass::Cell_Find_Object(cell, rtti as RTTIType)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_building(cell: *const CellClass) -> *mut BuildingClass {
+    CellClass::Cell_Building(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_unit(cell: *const CellClass) -> *mut UnitClass {
+    CellClass::Cell_Unit(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_vessel(cell: *const CellClass) -> *mut VesselClass {
+    CellClass::Cell_Vessel(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_infantry(cell: *const CellClass) -> *mut InfantryClass {
+    CellClass::Cell_Infantry(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_terrain(cell: *const CellClass) -> *mut TerrainClass {
+    CellClass::Cell_Terrain(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_object(
+    cell: *const CellClass,
+    x: i32,
+    y: i32,
+) -> *mut ObjectClass {
+    CellClass::Cell_Object(cell, x, y)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_cell_techno(
+    cell: *const CellClass,
+    x: i32,
+    y: i32,
+) -> *mut TechnoClass {
+    CellClass::Cell_Techno(cell, x, y)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_adjacent_cell(
+    cell: *const CellClass,
+    face: i32,
+) -> *mut CellClass {
+    CellClass::Adjacent_Cell_16(cell, face as FacingType) as *mut CellClass
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_flag_place(cell: *mut CellClass, house: i32) -> bool {
+    CellClass::Flag_Place(cell, house as HousesType)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_flag_remove(cell: *mut CellClass) -> bool {
+    CellClass::Flag_Remove(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_is_flagged(cell: *const CellClass) -> u32 {
+    (*cell).IsFlagged
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_mapped_house(cell: *mut CellClass, house: i32, set: bool) {
+    CellClass::Set_Mapped_64(cell, house as HousesType, set)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_mapped_house(cell: *const CellClass, house: i32) -> bool {
+    CellClass::Is_Mapped_66(cell, house as HousesType)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_visible_house(cell: *mut CellClass, house: i32, set: bool) {
+    CellClass::Set_Visible_68(cell, house as HousesType, set)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_visible_house(cell: *const CellClass, house: i32) -> bool {
+    CellClass::Is_Visible_70(cell, house as HousesType)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_jamming_house(cell: *const CellClass, house: i32) -> bool {
+    CellClass::Is_Jamming_72(cell, house as HousesType)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_mapped_player(
+    cell: *mut CellClass,
+    player: *mut HouseClass,
+    set: bool,
+) {
+    CellClass::Set_Mapped_65(cell, player, set)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_mapped_player(
+    cell: *const CellClass,
+    player: *mut HouseClass,
+) -> bool {
+    CellClass::Is_Mapped_67(cell, player)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_visible_player(
+    cell: *mut CellClass,
+    player: *mut HouseClass,
+    set: bool,
+) {
+    CellClass::Set_Visible_69(cell, player, set)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_visible_player(
+    cell: *const CellClass,
+    player: *mut HouseClass,
+) -> bool {
+    CellClass::Is_Visible_71(cell, player)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_mapped_mask(cell: *const CellClass) -> u32 {
+    (*cell).IsMappedByPlayerMask
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_visible_mask(cell: *const CellClass) -> u32 {
+    (*cell).IsVisibleByPlayerMask
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_goodie_check(
+    cell: *mut CellClass,
+    object: *mut FootClass,
+) -> bool {
+    CellClass::Goodie_Check(cell, object)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_template_info(
+    cell: *mut CellClass,
+    name: *mut c_char,
+    icon: *mut i32,
+    image_data: *mut *mut std::ffi::c_void,
+) -> bool {
+    CellClass::Get_Template_Info(cell, name, icon, image_data)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_is_bridge_here(cell: *const CellClass) -> bool {
+    CellClass::Is_Bridge_Here(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_can_tiberium_grow(cell: *const CellClass) -> bool {
+    CellClass::Can_Tiberium_Grow(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_can_tiberium_spread(cell: *const CellClass) -> bool {
+    CellClass::Can_Tiberium_Spread(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_can_tiberium_germinate(cell: *const CellClass) -> bool {
+    CellClass::Can_Tiberium_Germinate(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_grow_tiberium(cell: *mut CellClass) -> bool {
+    CellClass::Grow_Tiberium(cell)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_spread_tiberium(cell: *mut CellClass, forced: bool) -> bool {
+    CellClass::Spread_Tiberium(cell, forced)
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_is_mapped(cell: *const CellClass) -> u32 {
+    (*cell).IsMapped
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_is_visible(cell: *const CellClass) -> u32 {
+    (*cell).IsVisible
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_set_cell_flag_vehicle(cell: *mut CellClass, value: u32) {
+    (*cell).Flag.Occupy.Vehicle = value;
+}
+#[no_mangle]
+pub unsafe extern "C" fn cnc_cell_get_cell_flag_occupy(cell: *const CellClass) -> i32 {
+    let f = &(*cell).Flag.Occupy;
+    ((f.Center & 1) as i32)
+        | (((f.NW & 1) as i32) << 1)
+        | (((f.NE & 1) as i32) << 2)
+        | (((f.SW & 1) as i32) << 3)
+        | (((f.SE & 1) as i32) << 4)
+        | (((f.Vehicle & 1) as i32) << 5)
+        | (((f.Monolith & 1) as i32) << 6)
+        | (((f.Building & 1) as i32) << 7)
 }

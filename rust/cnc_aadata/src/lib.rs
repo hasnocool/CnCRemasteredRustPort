@@ -258,3 +258,84 @@ pub extern "C" fn cnc_adata_heap_count() -> i32 {
 pub unsafe extern "C" fn cnc_adata_anim_name(anim: AircraftType) -> *const c_char {
     ini_name(generated::AircraftTypeClass::As_Reference(anim))
 }
+
+// ---------------------------------------------------------------------------
+// C ABI for `cpp/harness/aadata_diff.cpp` (Red Alert aircraft types).
+// ---------------------------------------------------------------------------
+
+#[no_mangle]
+pub extern "C" fn cnc_aadata_init() {
+    init()
+}
+
+/// # Safety
+/// `obj` must be live.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_aadata_ini_name(obj: *const AircraftTypeClass) -> *const c_char {
+    ini_name(obj)
+}
+
+/// # Safety
+/// `obj` must be live.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_aadata_image_data(obj: *const AircraftTypeClass) -> usize {
+    image_data(obj)
+}
+
+/// # Safety
+/// `obj` must be live.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_aadata_cameo_data(obj: *const AircraftTypeClass) -> usize {
+    (*obj).CameoData
+}
+
+/// # Safety
+/// `name` must be null or a valid C string; `Init_Heap` must have run.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_aadata_from_name(name: *const c_char) -> i32 {
+    init();
+    generated::AircraftTypeClass::From_Name(name) as i32
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_aadata_lrotor() -> usize {
+    init();
+    unsafe { *generated::LRotorData_8_get() as usize }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_aadata_rrotor() -> usize {
+    init();
+    unsafe { *generated::RRotorData_9_get() as usize }
+}
+
+/// # Safety
+/// `type_` must be a valid `AircraftType` index and `Init_Heap` must have run.
+#[no_mangle]
+pub unsafe extern "C" fn cnc_aadata_create_one_of(type_: i32, house: i32) {
+    init();
+    let _ = create_one_of(
+        type_ as AircraftType,
+        HouseTypeClass {
+            House: house as HousesType,
+        },
+    );
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_aadata_rec_type() -> i32 {
+    unsafe { generated::CNC_Aircraft_Type_Get_22() }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_aadata_rec_house() -> i32 {
+    unsafe { generated::CNC_Aircraft_House_Get_23() }
+}
+
+#[no_mangle]
+pub extern "C" fn cnc_aadata_rec_reset() {
+    unsafe {
+        *generated::CNC_Aircraft_Type_20_get_mut() = 0;
+        *generated::CNC_Aircraft_House_21_get_mut() = 0;
+    }
+}
