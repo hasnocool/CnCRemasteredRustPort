@@ -202,7 +202,7 @@ File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
 
 **Audit only — no merges made.** This report documents pair similarities for Recommendation 2. No crates were merged, renamed, or deleted. No code or tooling was changed.
 
-**Rec1 policy stands:** Keep RA/TD/_w32 crates separate where original source differs. The 5 near-identical A pairs indicate originals are very similar between RA and TD but not byte-identical; crates remain separate per Rec1 (1:1 parity verification takes priority over consolidation).
+**Rec1 policy stands:** Keep RA/TD/_w32 crates separate where original source differs. The 6 near-identical A pairs indicate originals are very similar between RA and TD but not byte-identical; crates remain separate per Rec1 (1:1 parity verification takes priority over consolidation).
 
 **Primary vs secondary:** Verdicts based solely on original .CPP/.H files. Extracted directories (`cpp/extracted/`) and generated Rust code (`src/generated.rs`) were not compared in primary classification. Secondary comparison would require separate audit.
 
@@ -212,4 +212,4 @@ File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
 
 **Double suffix handling:** `_w32_td` treated as single suffix (7 chars). Stripping `_w32_td` from `cnc_<mod>_w32_td` yields `cnc_<mod>`, then TD base is `cnc_<mod>_td`. Modules with `_td_td` (e.g., `tcpip_td_td`) are distinct crates, not stripped twice.
 
-**Per-side lookup fix:** The script bug was in `get_original_files()` which searched both REDALERT and TIBERIANDAWN for any crate, returning the first hit for both RA and TD crates — causing RA vs TD = same path vs itself → false identical 153. Fixed: RA crate → REDALERT only, TD crate → TIBERIANDAWN only. This correctly produces 0 identical, 5 near-identical A pairs.
+**Per-side lookup fix:** The script bug was in `get_original_files()` which searched both REDALERT and TIBERIANDAWN for any crate, returning the first hit for both RA and TD crates — causing RA vs TD = same path vs itself → false identical 153. Fixed: RA crate → REDALERT only, TD crate → TIBERIANDAWN only. This correctly produces 0 identical, 6 near-identical A pairs.
