@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -162,9 +167,9 @@ inline static FacingType Next_Direction(FacingType facing, FacingType dir)
 /* Define a couple of variables which are private to the module they are   */
 /*      declared in.                                                       */
 /*=========================================================================*/
-static unsigned long MainOverlap[MAP_CELL_TOTAL/32];		// overlap list for the main path
-static unsigned long LeftOverlap[MAP_CELL_TOTAL/32];		// overlap list for the left path
-static unsigned long RightOverlap[MAP_CELL_TOTAL/32];	// overlap list for the right path
+static cnc_ulong MainOverlap[MAP_CELL_TOTAL/32];		// overlap list for the main path
+static cnc_ulong LeftOverlap[MAP_CELL_TOTAL/32];		// overlap list for the left path
+static cnc_ulong RightOverlap[MAP_CELL_TOTAL/32];	// overlap list for the right path
 
 
 //static CELL MoveMask = 0;
@@ -205,7 +210,7 @@ static CELL StartLocation;
  *=========================================================================*/
 int Point_Relative_To_Line(int x, int z, int x1, int z1, int x2, int z2)
 {
-	return((((long)x - (long)x2) * ((long)z1 - (long)z2)) - (((long)z - (long)z2) * ((long)x1 - (long)x2)));
+	return((((cnc_long)x - (cnc_long)x2) * ((cnc_long)z1 - (cnc_long)z2)) - (((cnc_long)z - (cnc_long)z2) * ((cnc_long)x1 - (cnc_long)x2)));
 }
 
 

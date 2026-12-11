@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type FacingType = libc::c_char;
 pub const FacingType_FACING_NONE: FacingType = -1;
 pub const FacingType_FACING_N: FacingType = 0;
@@ -99,7 +115,7 @@ pub struct PathType {
     pub Cost: i32,
     pub Length: i32,
     pub Command: *mut FacingType,
-    pub Overlap: *mut u64,
+    pub Overlap: *mut u32,
     pub LastOverlap: i16,
     pub LastFixup: i16,
 }
@@ -112,11 +128,12 @@ pub unsafe fn BEnd_21(mut type_: BenchType) {
 pub unsafe fn Mem_Copy_22(
     mut source: *const ::libc::c_void,
     mut dest: *mut ::libc::c_void,
-    mut bytes: u64,
+    mut bytes: u32,
 ) {
     {
-        if (bytes as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(source, dest, (bytes as usize))
+        let mut __tmp_0 = { (bytes as usize) };
+        if __tmp_0 != 0 {
+            ::std::ptr::copy_nonoverlapping(source, dest, __tmp_0)
         }
         dest
     };
@@ -584,12 +601,12 @@ pub unsafe fn Next_Direction_64(mut facing: FacingType, mut dir: FacingType) -> 
     });
     return (facing);
 }
-pub static mut MainOverlap_65: std::cell::LazyCell<[u64; 128]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 128] });
-pub static mut LeftOverlap_66: std::cell::LazyCell<[u64; 128]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 128] });
-pub static mut RightOverlap_67: std::cell::LazyCell<[u64; 128]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 128] });
+pub static mut MainOverlap_65: std::cell::LazyCell<[u32; 128]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 128] });
+pub static mut LeftOverlap_66: std::cell::LazyCell<[u32; 128]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 128] });
+pub static mut RightOverlap_67: std::cell::LazyCell<[u32; 128]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 128] });
 pub static mut DestLocation_68: std::cell::LazyCell<i16> =
     std::cell::LazyCell::new(|| unsafe { 0_i16 });
 pub static mut StartLocation_69: std::cell::LazyCell<i16> =
@@ -602,8 +619,8 @@ pub unsafe fn Point_Relative_To_Line_70(
     mut x2: i32,
     mut z2: i32,
 ) -> i32 {
-    return (((((x as i64) - (x2 as i64)) * ((z1 as i64) - (z2 as i64)))
-        - (((z as i64) - (z2 as i64)) * ((x1 as i64) - (x2 as i64)))) as i32);
+    return ((((x as i32) - (x2 as i32)) * ((z1 as i32) - (z2 as i32)))
+        - (((z as i32) - (z2 as i32)) * ((x1 as i32) - (x2 as i32))));
 }
 impl FootClass {
     pub unsafe fn Unravel_Loop(
@@ -647,7 +664,7 @@ impl FootClass {
             (*path).Cost -=
                 (unsafe { FootClass::Passable_Cell(this, curr_pos, (*list), -1_i32, threshhold) });
             (*(*path).Overlap.offset(((curr_pos as i32) >> (5)) as isize)) &=
-                (!((1) << (((curr_pos as i32) & (31)) - (1))) as u64);
+                (!((1) << (((curr_pos as i32) & (31)) - (1))) as u32);
             (unsafe { Draw_Cell_Point_63(curr_pos, true, -1_i32, (anon_37_LTCYAN as i32)) });
             curr_dir = (*list.postfix_dec());
             curr_pos = (unsafe { Adjacent_Cell_33(curr_pos, (unsafe { Opposite_62(curr_dir) })) });
@@ -668,14 +685,14 @@ impl FootClass {
         let mut list: *mut FacingType = std::ptr::null_mut();
         let mut pos: i32 = ((cell as i32) >> (5));
         let mut bit: i32 = (((cell as i32) & (31)) - (1));
-        if (((*(*path).Overlap.offset((pos) as isize)) & (((1) << (bit)) as u64)) != 0) {
+        if (((*(*path).Overlap.offset((pos) as isize)) & (((1) << (bit)) as u32)) != 0) {
             if (((*(*path).Command.offset((((*path).Length) - (1)) as isize)) as i32)
                 == ((unsafe { Opposite_62(dir) }) as i32))
             {
                 let mut pos: i16 =
                     (unsafe { Adjacent_Cell_33(cell, (unsafe { Opposite_62(dir) })) });
                 (*(*path).Overlap.offset(((pos as i32) >> (5)) as isize)) &=
-                    (!((1) << (((pos as i32) & (31)) - (1))) as u64);
+                    (!((1) << (((pos as i32) & (31)) - (1))) as u32);
                 (*path).Length.postfix_dec();
                 (unsafe { Draw_Cell_Point_63(pos, true, -1_i32, (anon_37_BLUE as i32)) });
             } else {
@@ -707,7 +724,7 @@ impl FootClass {
                         FootClass::Passable_Cell(this, pos, (*list), -1_i32, threshhold)
                     });
                     (*(*path).Overlap.offset(((pos as i32) >> (5)) as isize)) &=
-                        (!((1) << (((pos as i32) & (31)) - (1))) as u64);
+                        (!((1) << (((pos as i32) & (31)) - (1))) as u32);
                     (unsafe { Draw_Cell_Point_63(pos, true, -1_i32, (anon_37_LTBLUE as i32)) });
                     idx.postfix_inc();
                     list.postfix_inc();
@@ -718,7 +735,7 @@ impl FootClass {
             let mut cpos: i32 = (*path).Length.postfix_inc();
             (*(*path).Command.offset((cpos) as isize)) = dir;
             (*path).Cost += cost;
-            (*(*path).Overlap.offset((pos) as isize)) |= (((1) << (bit)) as u64);
+            (*(*path).Overlap.offset((pos) as isize)) |= (((1) << (bit)) as u32);
         }
         return (true);
     }
@@ -807,20 +824,20 @@ impl FootClass {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut path_71)).LastFixup =
                     (-1_i32 as i16);
                 {
-                    let mut __tmp_0 = {
+                    let mut __tmp_1 = {
                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut path_71)).Overlap
                             as *mut ::libc::c_void)
                     };
-                    let byte_0 = __tmp_0 as *mut u8;
-                    for offset in 0..::std::mem::size_of::<[u64; 128]>() {
+                    let byte_0 = __tmp_1 as *mut u8;
+                    for offset in 0..::std::mem::size_of::<[u32; 128]>() {
                         *byte_0.offset(offset as isize) = 0 as u8;
                     }
-                    __tmp_0
+                    __tmp_1
                 };
                 (*(*std::cell::LazyCell::force_mut(&mut *&raw mut path_71))
                     .Overlap
                     .offset(((source as i32) >> (5)) as isize)) |=
-                    (((1) << (((source as i32) & (31)) - (1))) as u64);
+                    (((1) << (((source as i32) & (31)) - (1))) as u32);
                 startcell = source;
                 maxlen.postfix_dec();
                 'loop_: while (((*std::cell::LazyCell::force_mut(&mut *&raw mut path_71)).Length)
@@ -959,7 +976,7 @@ impl FootClass {
                                                         as *const ::libc::c_void),
                                                     ((&mut pleft as *mut PathType)
                                                         as *mut ::libc::c_void),
-                                                    (::std::mem::size_of::<PathType>() as u64),
+                                                    (::std::mem::size_of::<PathType>() as u32),
                                                 )
                                             });
                                             pleft.Command =
@@ -977,11 +994,11 @@ impl FootClass {
                                                         as *const ::libc::c_void);
                                                 let _dest: *mut ::libc::c_void =
                                                     (pleft.Command as *mut ::libc::c_void);
-                                                let _bytes: u64 = ((*std::cell::LazyCell::force_mut(
+                                                let _bytes: u32 = ((*std::cell::LazyCell::force_mut(
                                                     &mut *&raw mut path_71,
                                                 ))
                                                 .Length
-                                                    as u64);
+                                                    as u32);
                                                 Mem_Copy_22(_source, _dest, _bytes)
                                             });
                                             (unsafe {
@@ -996,7 +1013,7 @@ impl FootClass {
                                                 Mem_Copy_22(
                                                     _source,
                                                     _dest,
-                                                    (::std::mem::size_of::<[u64; 128]>() as u64),
+                                                    (::std::mem::size_of::<[u32; 128]>() as u32),
                                                 )
                                             });
                                             left = (unsafe {
@@ -1093,7 +1110,7 @@ impl FootClass {
                                                         as *const ::libc::c_void),
                                                     ((&mut pright as *mut PathType)
                                                         as *mut ::libc::c_void),
-                                                    (::std::mem::size_of::<PathType>() as u64),
+                                                    (::std::mem::size_of::<PathType>() as u32),
                                                 )
                                             });
                                             pright.Command =
@@ -1111,11 +1128,11 @@ impl FootClass {
                                                         as *const ::libc::c_void);
                                                 let _dest: *mut ::libc::c_void =
                                                     (pright.Command as *mut ::libc::c_void);
-                                                let _bytes: u64 = ((*std::cell::LazyCell::force_mut(
+                                                let _bytes: u32 = ((*std::cell::LazyCell::force_mut(
                                                     &mut *&raw mut path_71,
                                                 ))
                                                 .Length
-                                                    as u64);
+                                                    as u32);
                                                 Mem_Copy_22(_source, _dest, _bytes)
                                             });
                                             (unsafe {
@@ -1130,7 +1147,7 @@ impl FootClass {
                                                 Mem_Copy_22(
                                                     _source,
                                                     _dest,
-                                                    (::std::mem::size_of::<[u64; 128]>() as u64),
+                                                    (::std::mem::size_of::<[u32; 128]>() as u32),
                                                 )
                                             });
                                             right = (unsafe {
@@ -1264,31 +1281,31 @@ impl FootClass {
                                 len = (if ((len) < (maxlen)) { (len) } else { (maxlen) });
                                 if ((len) > (0)) {
                                     {
-                                        let mut __tmp_1 = {
+                                        let mut __tmp_2 = {
                                             ((&mut (*(*std::cell::LazyCell::force_mut(
                                                 &mut *&raw mut path_71,
                                             ))
                                             .Overlap
                                             .offset((0) as isize))
-                                                as *mut u64)
+                                                as *mut u32)
                                                 as *mut ::libc::c_void)
                                         };
-                                        let mut __tmp_2 = {
+                                        let mut __tmp_3 = {
                                             ((&mut (*(*which).Overlap.offset((0) as isize))
-                                                as *mut u64)
+                                                as *mut u32)
                                                 as *const ::libc::c_void)
                                         };
-                                        if ::std::mem::size_of::<[u64; 128]>() != 0 {
+                                        if ::std::mem::size_of::<[u32; 128]>() != 0 {
                                             ::std::ptr::copy_nonoverlapping(
+                                                __tmp_3,
                                                 __tmp_2,
-                                                __tmp_1,
-                                                ::std::mem::size_of::<[u64; 128]>(),
+                                                ::std::mem::size_of::<[u32; 128]>(),
                                             )
                                         }
-                                        __tmp_1
+                                        __tmp_2
                                     };
                                     {
-                                        let mut __tmp_3 = {
+                                        let mut __tmp_4 = {
                                             ((&mut (*(*std::cell::LazyCell::force_mut(
                                                 &mut *&raw mut path_71,
                                             ))
@@ -1297,18 +1314,18 @@ impl FootClass {
                                                 as *mut FacingType)
                                                 as *mut ::libc::c_void)
                                         };
-                                        let mut __tmp_4 = {
+                                        let mut __tmp_5 = {
                                             ((&mut (*(*which).Command.offset((0) as isize))
                                                 as *mut FacingType)
                                                 as *const ::libc::c_void)
                                         };
-                                        let mut __tmp_5 = { (len as usize) };
-                                        if __tmp_5 != 0 {
+                                        let mut __tmp_6 = { (len as usize) };
+                                        if __tmp_6 != 0 {
                                             ::std::ptr::copy_nonoverlapping(
-                                                __tmp_4, __tmp_3, __tmp_5,
+                                                __tmp_5, __tmp_4, __tmp_6,
                                             )
                                         }
-                                        __tmp_3
+                                        __tmp_4
                                     };
                                     (*std::cell::LazyCell::force_mut(&mut *&raw mut path_71))
                                         .Length = len;

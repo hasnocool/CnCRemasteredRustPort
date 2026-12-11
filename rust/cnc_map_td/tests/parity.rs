@@ -155,11 +155,11 @@ fn overpass_and_binary_roundtrip() {
     unsafe {
         reset();
         dims(10, 10, 4, 3);
-        let mut expected = 0i64;
+        let mut expected = 0i32;
         for y in 10..12 {
             for x in 10..14 {
                 let v = x * 100 + y;
-                expected += v as i64;
+                expected += v;
                 cnc_map_td_cell_set(xy(x, y), 15, v as i64);
             }
         }
@@ -181,7 +181,7 @@ fn overpass_and_binary_roundtrip() {
             cnc_map_td_cell_set(i as i16, 1, TEMPLATE_NONE as i64);
             cnc_map_td_cell_set(i as i16, 2, 0);
         }
-        let mut crc: u64 = 0;
+        let mut crc: u32 = 0;
         assert_eq!(cnc_map_td_read_binary(c"test".as_ptr(), &mut crc), 1);
         let mut snap = [0i64; 42];
         cnc_map_td_cell_snapshot(254, snap.as_mut_ptr(), 42);
@@ -192,22 +192,22 @@ fn overpass_and_binary_roundtrip() {
         assert_eq!(snap[1], TEMPLATE_NONE as i64);
         assert_eq!(snap[2], 0);
         // CRC recomputed from the final cell contents must match.
-        let mut want: u64 = 0;
+        let mut want: u32 = 0;
         for i in 0..MAP_CELL_TOTAL {
             cnc_map_td_cell_snapshot(i as i16, snap.as_mut_ptr(), 42);
             want = want
                 .wrapping_mul(31)
-                .wrapping_add(snap[1] as u64)
+                .wrapping_add(snap[1] as u32)
                 .wrapping_add(1);
             want = want
                 .wrapping_mul(31)
-                .wrapping_add(snap[2] as u64)
+                .wrapping_add(snap[2] as u32)
                 .wrapping_add(1);
         }
         assert_eq!(crc, want);
 
         // Missing file: both readers fail cleanly.
-        let mut crc2: u64 = 7;
+        let mut crc2: u32 = 7;
         assert_eq!(cnc_map_td_read_binary(c"absent".as_ptr(), &mut crc2), 0);
         assert_eq!(
             cnc_map_td_read_binary_file(c"absent.bin".as_ptr(), &mut crc2),

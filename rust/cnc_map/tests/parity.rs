@@ -140,11 +140,11 @@ fn overpass_and_binary_roundtrip() {
     unsafe {
         reset();
         dims(10, 10, 4, 3);
-        let mut expected = 0i64;
+        let mut expected = 0i32;
         for y in 10..13 {
             for x in 10..14 {
                 let v = x * 100 + y;
-                expected += v as i64;
+                expected += v;
                 cnc_map_cell_set(xy(x, y), 15, v as i64);
             }
         }

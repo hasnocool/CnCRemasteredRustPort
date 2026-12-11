@@ -62,10 +62,10 @@ void cnc_map_td_place_down(short cell, ObjectClass * object);
 void cnc_map_td_pick_up(short cell, ObjectClass * object);
 void cnc_map_td_overlap_down(short cell, ObjectClass * object);
 void cnc_map_td_overlap_up(short cell, ObjectClass * object);
-long cnc_map_td_overpass(void);
+int32_t cnc_map_td_overpass(void);
 int cnc_map_td_write_binary(char const * root);
-int cnc_map_td_read_binary(char const * root, unsigned long * crc);
-int cnc_map_td_read_binary_file(char const * fname, unsigned long * crc);
+int cnc_map_td_read_binary(char const * root, uint32_t * crc);
+int cnc_map_td_read_binary_file(char const * fname, uint32_t * crc);
 void cnc_map_td_clean(void);
 void cnc_map_td_file_put(char const * name, unsigned char const * data, int len);
 int cnc_map_td_file_get(char const * name, unsigned char * buf, int cap);
@@ -436,7 +436,7 @@ int main(void)
 			cnc_map_td_cell_set((CELL)i, 1, TEMPLATE_NONE);
 			cnc_map_td_cell_set((CELL)i, 2, 0);
 		}
-		unsigned long crc_a = 0, crc_b = 0;
+		uint32_t crc_a = 0, crc_b = 0;
 		Check("read_ok", Map.Read_Binary("tdtest", &crc_a) ? 1 : 0, cnc_map_td_read_binary("tdtest", &crc_b));
 		Check("read_crc", (long long)crc_a, (long long)crc_b);
 		CELL samples[] = {0, 1, 100, 254, 4095};
@@ -455,7 +455,7 @@ int main(void)
 				cnc_map_td_cell_set((CELL)i, 1, TEMPLATE_NONE);
 				cnc_map_td_cell_set((CELL)i, 2, 0);
 			}
-			unsigned long fcrc_a = 0, fcrc_b = 0;
+			uint32_t fcrc_a = 0, fcrc_b = 0;
 			Check("read_file_ok", Map.Read_Binary_File("tdfile.bin", &fcrc_a) ? 1 : 0,
 				cnc_map_td_read_binary_file("tdfile.bin", &fcrc_b));
 			Check("read_file_crc", (long long)fcrc_a, (long long)fcrc_b);

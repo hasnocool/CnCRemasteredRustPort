@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 /* mapstub.h -- closure for REDALERT/MAP.CPP (cnc_map).
 **
 ** `function.h` pulls in the whole object model; this stub de-virtualises
@@ -401,7 +404,7 @@ extern SessionClass Session;
 extern RulesClass Rule;
 extern ScenarioClass Scen;
 extern SpecialClass Special;
-extern long Frame;
+extern cnc_long Frame;
 extern int NewINIFormat;
 extern bool Debug_Force_Crash;
 
@@ -473,7 +476,7 @@ class CellClass {
 		void Overlap_Up(ObjectClass * object);
 		void Recalc_Attributes(void);
 		void Redraw_Objects(void);
-		long Tiberium_Adjust(bool pregame);
+		cnc_long Tiberium_Adjust(bool pregame);
 		bool Can_Tiberium_Grow(void) const;
 		bool Can_Tiberium_Spread(void) const;
 		bool Grow_Tiberium(void);

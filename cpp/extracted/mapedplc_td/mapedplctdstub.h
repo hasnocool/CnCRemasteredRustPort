@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for TIBERIANDAWN/MAPEDPLC.CPP (cnc_mapedplc_td): the
 // reached slice of the map-editor placement model -- the
 // MapEditClass placement state (Objects/ObjCount/NumType/
@@ -29,7 +32,7 @@
 #define FALSE 0
 #endif
 
-typedef long COORDINATE;
+typedef cnc_long COORDINATE;
 typedef signed short LEPTON;
 typedef int CELL;
 typedef int KeyNumType;
@@ -66,7 +69,7 @@ typedef int TARGET;
 
 inline COORDINATE XY_Coord(LEPTON x, LEPTON y)
 {
-	return (COORDINATE)(((long)(unsigned short)y << 16) | (unsigned short)x);
+	return (COORDINATE)(((cnc_long)(unsigned short)y << 16) | (unsigned short)x);
 }
 inline LEPTON Coord_X(COORDINATE coord) { return (LEPTON)(short)(coord & 0xFFFF); }
 inline LEPTON Coord_Y(COORDINATE coord) { return (LEPTON)(short)((coord >> 16) & 0xFFFF); }
@@ -470,7 +473,7 @@ class MouseClass {
 		ObjectClass *PendingObjectPtr;
 		ObjectTypeClass const *PendingObject;
 		HousesType PendingHouse;
-		long TotalValue;
+		cnc_long TotalValue;
 		MouseClass(void)
 			: TacticalCoord(0), ZoneCell(0), ZoneOffset(0), TacPixelX(0),
 			  TacPixelY(0), TacLeptonWidth(0), TacLeptonHeight(0),
@@ -480,7 +483,7 @@ class MouseClass {
 		void Render(void);
 		void Set_Cursor_Pos(void);
 		void Set_Cursor_Shape(short const *shape);
-		long Overpass(void);
+		cnc_long Overpass(void);
 };
 
 class MapClass {

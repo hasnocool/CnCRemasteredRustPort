@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 /* mapstub.h -- closure for TIBERIANDAWN/MAP.CPP (cnc_map_td).
 **
 ** `function.h` pulls in the whole object model; this stub de-virtualises
@@ -436,7 +441,7 @@ extern SessionClass Session;
 extern RulesClass Rule;
 extern ScenarioClass Scen;
 extern SpecialClass Special;
-extern long Frame;
+extern cnc_long Frame;
 extern int NewINIFormat;
 extern bool Debug_Force_Crash;
 extern bool ShareAllyVisibility;
@@ -482,7 +487,7 @@ class AbstractClass {
 		/* Clean() reads the first word as a vtable identity; the stub
 		** object is not polymorphic, so the word is defined (zeroed)
 		** to keep both sides deterministic. */
-		unsigned long VtableWord;
+		cnc_ulong VtableWord;
 		AbstractClass(void) : VtableWord(0) {}
 };
 void GlyphX_Debug_Print(char const * text);
@@ -539,7 +544,7 @@ class CellClass {
 		void Overlap_Up(ObjectClass * object);
 		void Recalc_Attributes(void);
 		void Redraw_Objects(void);
-		long Tiberium_Adjust(bool pregame);
+		cnc_long Tiberium_Adjust(bool pregame);
 		bool Can_Tiberium_Grow(void) const;
 		bool Can_Tiberium_Spread(void) const;
 		bool Grow_Tiberium(void);
@@ -658,10 +663,10 @@ class CCFileClass {
 		int Write(void const * buffer, int size);
 		void Close(void);
 		char Name[64];
-		long Pos;
+		cnc_long Pos;
 		int Mode;
 };
-void Add_CRC(unsigned long * crc, unsigned long value);
+void Add_CRC(cnc_ulong * crc, cnc_ulong value);
 extern VectorClass<TriggerClass *> CellTriggers;
 void CNC_Map_FilePut(char const * name, unsigned char const * data, int len);
 int CNC_Map_FileGet(char const * name, unsigned char * buf, int cap);

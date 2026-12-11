@@ -6,6 +6,30 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -483,7 +507,7 @@ pub struct ObjectClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: u16,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -943,11 +967,11 @@ impl OverlayClass {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct AbstractClass {
-    pub VtableWord: u64,
+    pub VtableWord: u32,
 }
 impl DefaultConstructibleUnsafe for AbstractClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).VtableWord).write(0_u64);
+        (&raw mut (*this).VtableWord).write(0_u32);
     }
 }
 impl Default for AbstractClass {
@@ -1311,7 +1335,7 @@ pub const FileMode_APPEND: FileMode = 2;
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct CCFileClass {
     pub Name: [libc::c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
     pub Mode: i32,
 }
 impl CCFileClass {}
@@ -1320,7 +1344,7 @@ impl Default for CCFileClass {
         unsafe {
             CCFileClass {
                 Name: [(0 as libc::c_char); 64],
-                Pos: 0_i64,
+                Pos: 0_i32,
                 Mode: 0_i32,
             }
         }
@@ -1343,7 +1367,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     XSize: i32,
     YSize: i32,
     Size: i32,
@@ -1366,7 +1390,7 @@ impl Default for MapClass {
                 MapCellY: 0_i32,
                 MapCellWidth: 0_i32,
                 MapCellHeight: 0_i32,
-                TotalValue: 0_i64,
+                TotalValue: 0_i32,
                 XSize: 0_i32,
                 YSize: 0_i32,
                 Size: 0_i32,
@@ -1846,7 +1870,7 @@ impl MapClass {
 }
 impl MapClass {
     pub unsafe fn Init_Cells(this: *mut Self) {
-        (*this).TotalValue = 0_i64;
+        (*this).TotalValue = 0;
         {
             let mut index: i32 = 0;
             'loop_: while ((index) < ((64) * (64))) {
@@ -2189,8 +2213,8 @@ impl MapClass {
     }
 }
 impl MapClass {
-    pub unsafe fn Overpass(this: *mut Self) -> i64 {
-        let mut value: i64 = 0_i64;
+    pub unsafe fn Overpass(this: *mut Self) -> i32 {
+        let mut value: i32 = 0;
         {
             let mut y: i32 = 0;
             'loop_: while ((y) < (((*this).MapCellHeight) - (1))) {
@@ -2227,7 +2251,7 @@ impl MapClass {
     pub unsafe fn Read_Binary(
         this: *mut Self,
         mut root: *const libc::c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         object_unsafe!(file, CCFileClass);
         let mut fname: [libc::c_char; 17] = [(0 as libc::c_char); 17];
@@ -2292,8 +2316,8 @@ impl MapClass {
                 (*cellptr).TType = temp.TType;
                 (*cellptr).TIcon = temp.TIcon;
                 (unsafe { CellClass::Recalc_Attributes(&raw mut (*cellptr)) });
-                (unsafe { Add_CRC_57(crc, ((*cellptr).TType as u64)) });
-                (unsafe { Add_CRC_57(crc, ((*cellptr).TIcon as u64)) });
+                (unsafe { Add_CRC_57(crc, ((*cellptr).TType as u32)) });
+                (unsafe { Add_CRC_57(crc, ((*cellptr).TIcon as u32)) });
                 cellptr.postfix_inc();
             }
             i.postfix_inc();
@@ -2321,7 +2345,7 @@ impl MapClass {
     pub unsafe fn Read_Binary_File(
         this: *mut Self,
         mut fname: *const libc::c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         object_unsafe!(file, CCFileClass);
         let mut i: i32 = 0_i32;
@@ -2378,8 +2402,8 @@ impl MapClass {
                 (*cellptr).TType = temp.TType;
                 (*cellptr).TIcon = temp.TIcon;
                 (unsafe { CellClass::Recalc_Attributes(&raw mut (*cellptr)) });
-                (unsafe { Add_CRC_57(crc, ((*cellptr).TType as u64)) });
-                (unsafe { Add_CRC_57(crc, ((*cellptr).TIcon as u64)) });
+                (unsafe { Add_CRC_57(crc, ((*cellptr).TType as u32)) });
+                (unsafe { Add_CRC_57(crc, ((*cellptr).TIcon as u32)) });
                 cellptr.postfix_inc();
             }
             i.postfix_inc();
@@ -2929,7 +2953,7 @@ impl MapClass {
                     )
                 });
                 if !(obj).is_null() {
-                    let mut target: i64 =
+                    let mut target: u16 =
                         (unsafe { ObjectClass::As_Target(&raw const (*(obj).cast_const())) });
                     if !((*obj).IsActive) {
                         return (false as i32);
@@ -2952,7 +2976,7 @@ impl MapClass {
                         }))
                         .Overlapper[(i) as usize];
                         if !(obj).is_null() {
-                            let mut target: i64 = (unsafe {
+                            let mut target: u16 = (unsafe {
                                 ObjectClass::As_Target(&raw const (*(obj).cast_const()))
                             });
                             if !((*obj).IsActive) {
@@ -2985,8 +3009,8 @@ impl MapClass {
         let mut type_text: *const libc::c_char = std::ptr::null();
         let mut ini_name: *const libc::c_char = std::ptr::null();
         object_unsafe!(abstract_object, AbstractClass);
-        let mut abstract_vtable: u64 =
-            (*((&mut abstract_object as *mut AbstractClass) as *mut u64));
+        let mut abstract_vtable: u32 =
+            (*((&mut abstract_object as *mut AbstractClass) as *mut u32));
         cell = 0_i16;
         'loop_: while ((cell as i32) < ((64) * (64))) {
             'for_body: {
@@ -3032,7 +3056,7 @@ impl MapClass {
                                 limbo_fail = true;
                             }
                             if (active_fail) || (limbo_fail) {
-                                if ((abstract_vtable) == (*(obj as *mut u64))) {
+                                if ((abstract_vtable) == (*(obj as *mut u32))) {
                                     type_text = c"Abstract".as_ptr();
                                     ini_name = c"UNKNOWN".as_ptr();
                                 } else {
@@ -3464,8 +3488,8 @@ impl MapClass {
             }
         }
         if ((count) > (0)) {
-            return (topten[((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_39))
-                % (count as i64)) as usize]);
+            return (topten
+                [((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_39)) % (count)) as usize]);
         }
         return ((0) as i16);
     }

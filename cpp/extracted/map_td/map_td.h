@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -71,14 +76,14 @@ class MapClass: public GScreenClass
 		void  Pick_Up(CELL cell, ObjectClass * object);
 		void  Overlap_Down(CELL cell, ObjectClass * object);
 		void  Overlap_Up(CELL cell, ObjectClass * object);
-		bool  Read_Binary(char const *root, unsigned long *crc);
+		bool  Read_Binary(char const *root, cnc_ulong *crc);
 		bool  Write_Binary(char const *root);
 		bool  Place_Random_Crate(void);
 
 		//Added for loading custom maps - 2019/10/28 JAS
-		bool Read_Binary_File(char const *fname, unsigned long *crc);
+		bool Read_Binary_File(char const *fname, cnc_ulong *crc);
 
-		long  Overpass(void);
+		cnc_long  Overpass(void);
 
 		void Logic(void);
 		void Set_Map_Dimensions(int x, int y, int w, int h);
@@ -119,7 +124,7 @@ class MapClass: public GScreenClass
 		/*
 		**	This is the total value of all harvestable Tiberium on the map.
 		*/
-		long TotalValue;
+		cnc_long TotalValue;
 
 	protected:
 

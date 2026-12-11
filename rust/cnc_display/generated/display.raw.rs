@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u16;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -671,8 +683,7 @@ pub unsafe fn List_Copy_53(mut source: *const i16, mut len: i32, mut dest: *mut 
         len.postfix_dec();
     }
 }
-pub static mut TARGET_NONE_54: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut TARGET_NONE_54: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
     Copy,
@@ -1428,7 +1439,7 @@ pub struct HouseClass {
     pub AllyMask: u32,
     pub BScan: bool,
     pub IsGPSActive: bool,
-    pub UnitToTeleport: i64,
+    pub UnitToTeleport: i32,
 }
 impl DefaultConstructibleUnsafe for HouseClass {
     unsafe fn default_constructor(this: *mut Self) {
@@ -1442,7 +1453,7 @@ impl DefaultConstructibleUnsafe for HouseClass {
         (&raw mut (*this).AllyMask).write(0_u32);
         (&raw mut (*this).BScan).write(false);
         (&raw mut (*this).IsGPSActive).write(false);
-        (&raw mut (*this).UnitToTeleport).write(0_i64);
+        (&raw mut (*this).UnitToTeleport).write(0);
     }
 }
 impl Default for HouseClass {
@@ -1485,7 +1496,7 @@ pub struct ObjectClass {
     pub LastClickAction: i32,
     pub CenterCoordValue: u32,
     pub OwnerValue: HousesType,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub ActionVsObject: ActionType,
     pub ActionVsCell: ActionType,
     pub TypePtr: *const ObjectTypeClass,
@@ -1517,7 +1528,7 @@ impl ObjectClass {
     pub unsafe fn In_Which_Layer(this: *const Self) -> LayerType {
         return (*this).Layer;
     }
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).TargetValue;
     }
     pub unsafe fn Is_Selected_By_Player(this: *const Self) -> bool {
@@ -1567,7 +1578,7 @@ impl DefaultConstructibleUnsafe for ObjectClass {
         (&raw mut (*this).LastClickAction).write(0);
         (&raw mut (*this).CenterCoordValue).write(0_u32);
         (&raw mut (*this).OwnerValue).write(HousesType_HOUSE_NONE);
-        (&raw mut (*this).TargetValue).write(0_i64);
+        (&raw mut (*this).TargetValue).write(0);
         (&raw mut (*this).ActionVsObject).write(ActionType_ACTION_NONE);
         (&raw mut (*this).ActionVsCell).write(ActionType_ACTION_NONE);
         (&raw mut (*this).TypePtr).write(std::ptr::null());
@@ -2801,8 +2812,8 @@ pub const EventClass_EventType_OTHER: EventClass_EventType = 5;
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct EventClass {
     pub Type: i32,
-    pub Param1: i64,
-    pub Param2: i64,
+    pub Param1: i32,
+    pub Param2: i32,
 }
 impl EventClass {
     pub unsafe fn construct_1(
@@ -2812,18 +2823,18 @@ impl EventClass {
         mut cell: i16,
     ) {
         (&raw mut (*this).Type).write((type_ as i32));
-        (&raw mut (*this).Param1).write((id as i64));
-        (&raw mut (*this).Param2).write((cell as i64));
+        (&raw mut (*this).Param1).write((id as i32));
+        (&raw mut (*this).Param2).write((cell as i32));
     }
-    pub unsafe fn construct_2(this: *mut Self, mut type_: EventClass_EventType, mut target: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut type_: EventClass_EventType, mut target: i32) {
         (&raw mut (*this).Type).write((type_ as i32));
-        (&raw mut (*this).Param1).write((target as i64));
-        (&raw mut (*this).Param2).write(0_i64);
+        (&raw mut (*this).Param1).write((target as i32));
+        (&raw mut (*this).Param2).write(0);
     }
     pub unsafe fn construct_3(this: *mut Self, mut type_: EventClass_EventType, mut cell: i16) {
         (&raw mut (*this).Type).write((type_ as i32));
-        (&raw mut (*this).Param1).write((cell as i64));
-        (&raw mut (*this).Param2).write(0_i64);
+        (&raw mut (*this).Param1).write((cell as i32));
+        (&raw mut (*this).Param2).write(0);
     }
     pub unsafe fn construct_4(
         this: *mut Self,
@@ -2832,15 +2843,15 @@ impl EventClass {
         mut cell: i16,
     ) {
         (&raw mut (*this).Type).write((type_ as i32));
-        (&raw mut (*this).Param1).write((special as i64));
-        (&raw mut (*this).Param2).write((cell as i64));
+        (&raw mut (*this).Param1).write((special as i32));
+        (&raw mut (*this).Param2).write((cell as i32));
     }
 }
 impl DefaultConstructibleUnsafe for EventClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Type).write((EventClass_EventType_OTHER as i32));
-        (&raw mut (*this).Param1).write(0_i64);
-        (&raw mut (*this).Param2).write(0_i64);
+        (&raw mut (*this).Param1).write(0);
+        (&raw mut (*this).Param2).write(0);
     }
 }
 impl Default for EventClass {
@@ -2868,8 +2879,8 @@ impl EventListClass {
     pub unsafe fn Stub_Reset(this: *mut Self) {
         (*this).AddCount = 0;
         (*this).Last.Type = (EventClass_EventType_OTHER as i32);
-        (*this).Last.Param1 = 0_i64;
-        (*this).Last.Param2 = 0_i64;
+        (*this).Last.Param1 = 0;
+        (*this).Last.Param2 = 0;
     }
 }
 impl DefaultConstructibleUnsafe for EventListClass {
@@ -2953,7 +2964,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub IsSmall: bool,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
@@ -2990,7 +3001,7 @@ impl MapClass {
         (&raw mut (*this).MapCellY).write(0_i32);
         (&raw mut (*this).MapCellWidth).write(0_i32);
         (&raw mut (*this).MapCellHeight).write(0_i32);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0_i32);
         (&raw mut (*this).IsSmall).write(false);
         (&raw mut (*this).Array).write(<VectorClass_CellClass_>::default());
         (&raw mut (*this).XSize).write(0_i32);
@@ -3065,7 +3076,7 @@ impl DefaultConstructibleUnsafe for MapClass {
         (&raw mut (*this).MapCellY).write(0);
         (&raw mut (*this).MapCellWidth).write(0);
         (&raw mut (*this).MapCellHeight).write(0);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0);
         (&raw mut (*this).IsSmall).write(false);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Array);
         (&raw mut (*this).XSize).write(0);
@@ -3566,18 +3577,18 @@ pub unsafe fn GlyphX_Debug_Print_170(mut text: *const libc::c_char) {
 pub unsafe fn DLL_Export_Get_Input_Key_State_171(mut key: KeyNumType) -> bool {
     return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_ShiftDown_100)) != (0));
 }
-pub unsafe fn As_Target_172(mut cell: i16) -> i64 {
-    return (((1073741824_i64) + ((cell as u16) as i64)) as i64);
+pub unsafe fn As_Target_172(mut cell: i16) -> i32 {
+    return (((1073741824_i64) + (((cell as u16) as i32) as i64)) as i32);
 }
-pub unsafe fn Target_Legal_173(mut target: i64) -> bool {
+pub unsafe fn Target_Legal_173(mut target: i32) -> bool {
     return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_TargetLegalFlag_101)) != (0))
-        && ((target) != (0_i64));
+        && ((target) != (0));
 }
-pub unsafe fn TargetClass_174(mut object: *const ObjectClass) -> i64 {
+pub unsafe fn TargetClass_174(mut object: *const ObjectClass) -> i32 {
     return if !(object).is_null() {
         (unsafe { ObjectClass::As_Target(&raw const (*object)) })
     } else {
-        0_i64
+        0
     };
 }
 pub unsafe fn CC_Draw_Shape_175(
@@ -3604,8 +3615,8 @@ pub unsafe fn Target_Legal_Object_176(mut object: *const ObjectClass) -> bool {
             Target_Legal_173((unsafe { ObjectClass::As_Target(&raw const (*object)) }))
         });
 }
-pub unsafe fn As_Object_177(mut target: i64) -> *mut ObjectClass {
-    if ((target) == (0_i64)) {
+pub unsafe fn As_Object_177(mut target: i32) -> *mut ObjectClass {
+    if ((target) == (0)) {
         return std::ptr::null_mut();
     }
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_AsObjectPtr_102));
@@ -3985,7 +3996,7 @@ impl TechnoClass {
     }
 }
 impl TechnoClass {
-    pub unsafe fn In_Range(this: *const Self, mut target: i64, mut distance: i32) -> bool {
+    pub unsafe fn In_Range(this: *const Self, mut target: i32, mut distance: i32) -> bool {
         return (*this).InRangeFlag;
     }
 }
@@ -5451,12 +5462,12 @@ pub unsafe fn Stub_Recorder_Snapshot_220(mut out: *mut i64, mut len: i32) -> i32
     vals[(n.postfix_inc()) as usize] = ((*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_94))
         .Last
         .Type as i64);
-    vals[(n.postfix_inc()) as usize] = (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_94))
+    vals[(n.postfix_inc()) as usize] = ((*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_94))
         .Last
-        .Param1;
-    vals[(n.postfix_inc()) as usize] = (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_94))
+        .Param1 as i64);
+    vals[(n.postfix_inc()) as usize] = ((*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_94))
         .Last
-        .Param2;
+        .Param2 as i64);
     vals[(n.postfix_inc()) as usize] =
         ((!((*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_AsObjectPtr_102)).is_null()))
             as i64);
@@ -5578,6 +5589,18 @@ pub unsafe fn Stub_INI_Snapshot_221(mut out: *mut i64, mut len: i32) -> i32 {
     }
     return n;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn Bound_222(mut value: i32, mut low: i32, mut high: i32) -> i32 {
     if ((value) < (low)) {
         return low;
@@ -10290,7 +10313,7 @@ impl DisplayClass {
         mut wsmall: bool,
     ) {
         (*this).IsTentative = (false as u32);
-        let mut target: i64 = (*std::cell::LazyCell::force_mut(&mut *&raw mut TARGET_NONE_54));
+        let mut target: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut TARGET_NONE_54));
         if !((object).is_null()) {
             target = (unsafe { ObjectClass::As_Target(&raw const (*(object).cast_const())) });
         } else {
@@ -11308,10 +11331,10 @@ impl DisplayClass {
     }
 }
 impl DisplayClass {
-    pub unsafe fn Compute_Start_Pos(this: *mut Self, x: *mut i64, y: *mut i64) {
-        (*x) = 0_i64;
-        (*y) = 0_i64;
-        let mut num: i64 = 0_i64;
+    pub unsafe fn Compute_Start_Pos(this: *mut Self, x: *mut i32, y: *mut i32) {
+        (*x) = 0;
+        (*y) = 0;
+        let mut num: i32 = 0;
         let mut i: i32 = 0_i32;
         i = 0;
         'loop_: while ((i)
@@ -11331,8 +11354,8 @@ impl DisplayClass {
                 if (!((*infp).IsInLimbo))
                     && (unsafe { ObjectClass::Is_Owned_By_Player(&raw const (*infp)) })
                 {
-                    (*x) += ((unsafe { Coord_XCell_38((*infp).Coord) }) as i64);
-                    (*y) += ((unsafe { Coord_YCell_39((*infp).Coord) }) as i64);
+                    (*x) += ((unsafe { Coord_XCell_38((*infp).Coord) }) as i32);
+                    (*y) += ((unsafe { Coord_YCell_39((*infp).Coord) }) as i32);
                     num.postfix_inc();
                 }
             }
@@ -11356,8 +11379,8 @@ impl DisplayClass {
                 if (!((*unitp).IsInLimbo))
                     && (unsafe { ObjectClass::Is_Owned_By_Player(&raw const (*unitp)) })
                 {
-                    (*x) += ((unsafe { Coord_XCell_38((*unitp).Coord) }) as i64);
-                    (*y) += ((unsafe { Coord_YCell_39((*unitp).Coord) }) as i64);
+                    (*x) += ((unsafe { Coord_XCell_38((*unitp).Coord) }) as i32);
+                    (*y) += ((unsafe { Coord_YCell_39((*unitp).Coord) }) as i32);
                     num.postfix_inc();
                 }
             }
@@ -11381,9 +11404,9 @@ impl DisplayClass {
                 if (!((*bldgp).IsInLimbo))
                     && (unsafe { ObjectClass::Is_Owned_By_Player(&raw const (*bldgp)) })
                 {
-                    (*x) += (((unsafe { Coord_XCell_38((*bldgp).Coord) }) as i64) * (16_i64));
-                    (*y) += (((unsafe { Coord_YCell_39((*bldgp).Coord) }) as i64) * (16_i64));
-                    num += 16_i64;
+                    (*x) += (((unsafe { Coord_XCell_38((*bldgp).Coord) }) as i32) * (16));
+                    (*y) += (((unsafe { Coord_YCell_39((*bldgp).Coord) }) as i32) * (16));
+                    num += 16;
                 }
             }
             i.postfix_inc();
@@ -11406,22 +11429,22 @@ impl DisplayClass {
                 if (!((*bldgp).IsInLimbo))
                     && (unsafe { ObjectClass::Is_Owned_By_Player(&raw const (*bldgp)) })
                 {
-                    (*x) += ((unsafe { Coord_XCell_38((*bldgp).Coord) }) as i64);
-                    (*y) += ((unsafe { Coord_YCell_39((*bldgp).Coord) }) as i64);
+                    (*x) += ((unsafe { Coord_XCell_38((*bldgp).Coord) }) as i32);
+                    (*y) += ((unsafe { Coord_YCell_39((*bldgp).Coord) }) as i32);
                     num.postfix_inc();
                 }
             }
             i.postfix_inc();
         }
-        if ((num) > (0_i64)) {
+        if ((num) > (0)) {
             (*x) /= num;
         } else {
-            (*x) = 0_i64;
+            (*x) = 0;
         }
-        if ((num) > (0_i64)) {
+        if ((num) > (0)) {
             (*y) /= num;
         } else {
-            (*y) = 0_i64;
+            (*y) = 0;
         }
     }
 }

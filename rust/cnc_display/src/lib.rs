@@ -357,7 +357,7 @@ pub fn snapshot(d: *const DisplayClass) -> Vec<i64> {
         out.push(d.MapCellY as i64);
         out.push(d.MapCellWidth as i64);
         out.push(d.MapCellHeight as i64);
-        out.push(d.TotalValue);
+        out.push(d.TotalValue as i64);
         out.push(d.IsSmall as i64);
         let array_data = d.Array.Data;
         let array_count = d.Array.Count_;
@@ -667,7 +667,7 @@ pub unsafe fn house_set(h: *mut HouseClass, field: i32, value: i64) {
         5 => (*h).IsGPSActive = value != 0,
         6 => (*h).RadarSpied = value as u32,
         7 => (*h).AllyMask = value as u32,
-        8 => (*h).UnitToTeleport = value,
+        8 => (*h).UnitToTeleport = value as i32,
         _ => {}
     }
 }
@@ -683,7 +683,7 @@ pub unsafe fn object_set(o: *mut ObjectClass, field: i32, value: i64) {
         6 => (*o).IsInLimbo = value != 0,
         7 => (*o).Strength = value as i32,
         8 => (*o).OwnerValue = value as HousesType,
-        9 => (*o).TargetValue = value,
+        9 => (*o).TargetValue = value as i32,
         10 => (*o).ActionVsObject = value as ActionType,
         11 => (*o).ActionVsCell = value as ActionType,
         12 => (*o).SelectResult = value != 0,
@@ -1066,7 +1066,7 @@ pub extern "C" fn cnc_display_set_tactical_position(d: *mut DisplayClass, coord:
     unsafe { DisplayClass::Set_Tactical_Position(d, coord) };
 }
 #[no_mangle]
-pub extern "C" fn cnc_display_compute_start_pos(d: *mut DisplayClass, x: *mut i64, y: *mut i64) {
+pub extern "C" fn cnc_display_compute_start_pos(d: *mut DisplayClass, x: *mut i32, y: *mut i32) {
     if x.is_null() {
         return;
     }

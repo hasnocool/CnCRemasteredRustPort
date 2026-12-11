@@ -1,4 +1,28 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -745,7 +769,7 @@ pub struct ObjectClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: u16,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -768,7 +792,7 @@ pub struct TechnoClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: u16,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -803,7 +827,7 @@ pub struct AircraftClass {
     pub Rtti: RTTIType,
     pub CenterCoord: u32,
     pub Layer: LayerType,
-    pub TargetValue: i64,
+    pub TargetValue: u16,
     pub IsActive: bool,
     pub DamageTaken: i32,
     pub TakeDamageCount: i32,
@@ -1092,7 +1116,7 @@ pub struct OverlayClass {}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct AbstractClass {
-    pub VtableWord: u64,
+    pub VtableWord: u32,
 }
 impl Default for AbstractClass {
     fn default() -> Self {
@@ -1429,7 +1453,7 @@ pub const FileMode_APPEND: FileMode = 2;
 #[derive(Copy, Clone)]
 pub struct CCFileClass {
     pub Name: [c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
     pub Mode: i32,
 }
 impl Default for CCFileClass {
@@ -1437,7 +1461,7 @@ impl Default for CCFileClass {
         unsafe {
             CCFileClass {
                 Name: [(0 as c_char); 64],
-                Pos: 0_i64,
+                Pos: 0_i32,
                 Mode: 0_i32,
             }
         }
@@ -1455,7 +1479,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,
@@ -1515,7 +1539,7 @@ pub unsafe fn Free_Cells(this: *mut Self) {
         (unsafe { VectorClass_CellClass_::Clear((this as *mut VectorClass_CellClass_)) });
     }
 pub unsafe fn Init_Cells(this: *mut Self) {
-        (*this).TotalValue = 0_i64;
+        (*this).TotalValue = 0;
         {
             let mut index: i32 = 0;
             'loop_: while ((index) < ((64) * (64))) {
@@ -1840,8 +1864,8 @@ pub unsafe fn Overlap_Up(this: *mut Self, mut cell: i16, mut object: *mut Object
             }
         }
     }
-pub unsafe fn Overpass(this: *mut Self) -> i64 {
-        let mut value: i64 = 0_i64;
+pub unsafe fn Overpass(this: *mut Self) -> i32 {
+        let mut value: i32 = 0;
         {
             let mut y: i32 = 0;
             'loop_: while ((y) < (((*this).MapCellHeight) - (1))) {
@@ -1876,7 +1900,7 @@ pub unsafe fn Overpass(this: *mut Self) -> i64 {
 pub unsafe fn Read_Binary(
         this: *mut Self,
         mut root: *const c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         let mut file: CCFileClass = std::mem::zeroed();
         let mut fname: [c_char; 17] = [(0 as c_char); 17];
@@ -1941,8 +1965,8 @@ pub unsafe fn Read_Binary(
                 (*cellptr).TType = temp.TType;
                 (*cellptr).TIcon = temp.TIcon;
                 (unsafe { CellClass::Recalc_Attributes(&raw mut (*cellptr)) });
-                (unsafe { Add_CRC(crc, ((*cellptr).TType as u64)) });
-                (unsafe { Add_CRC(crc, ((*cellptr).TIcon as u64)) });
+                (unsafe { Add_CRC(crc, ((*cellptr).TType as u32)) });
+                (unsafe { Add_CRC(crc, ((*cellptr).TIcon as u32)) });
                 cellptr.postfix_inc();
             }
             i.postfix_inc();
@@ -1953,7 +1977,7 @@ pub unsafe fn Read_Binary(
 pub unsafe fn Read_Binary_File(
         this: *mut Self,
         mut fname: *const c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         let mut file: CCFileClass = std::mem::zeroed();
         let mut i: i32 = 0_i32;
@@ -2010,8 +2034,8 @@ pub unsafe fn Read_Binary_File(
                 (*cellptr).TType = temp.TType;
                 (*cellptr).TIcon = temp.TIcon;
                 (unsafe { CellClass::Recalc_Attributes(&raw mut (*cellptr)) });
-                (unsafe { Add_CRC(crc, ((*cellptr).TType as u64)) });
-                (unsafe { Add_CRC(crc, ((*cellptr).TIcon as u64)) });
+                (unsafe { Add_CRC(crc, ((*cellptr).TType as u32)) });
+                (unsafe { Add_CRC(crc, ((*cellptr).TIcon as u32)) });
                 cellptr.postfix_inc();
             }
             i.postfix_inc();
@@ -2522,7 +2546,7 @@ pub unsafe fn Validate(this: *mut Self) -> i32 {
                     )
                 });
                 if !(obj).is_null() {
-                    let mut target: i64 =
+                    let mut target: u16 =
                         (unsafe { ObjectClass::As_Target(&raw const (*(obj).cast_const())) });
                     if !((*obj).IsActive) {
                         return (false as i32);
@@ -2545,7 +2569,7 @@ pub unsafe fn Validate(this: *mut Self) -> i32 {
                         }))
                         .Overlapper[(i) as usize];
                         if !(obj).is_null() {
-                            let mut target: i64 = (unsafe {
+                            let mut target: u16 = (unsafe {
                                 ObjectClass::As_Target(&raw const (*(obj).cast_const()))
                             });
                             if !((*obj).IsActive) {
@@ -2576,7 +2600,7 @@ pub unsafe fn Clean(this: *mut Self) {
         let mut type_text: *const c_char = std::ptr::null();
         let mut ini_name: *const c_char = std::ptr::null();
         let mut abstract_object: AbstractClass = std::mem::zeroed();
-        let mut abstract_vtable: u64 = abstract_object.VtableWord;
+        let mut abstract_vtable: u32 = abstract_object.VtableWord;
         cell = 0_i16;
         'loop_: while ((cell as i32) < ((64) * (64))) {
             'for_body: {
@@ -2622,7 +2646,7 @@ pub unsafe fn Clean(this: *mut Self) {
                                 limbo_fail = true;
                             }
                             if (active_fail) || (limbo_fail) {
-                                if ((abstract_vtable) == (*(obj as *mut u64))) {
+                                if ((abstract_vtable) == (*(obj as *mut u32))) {
                                     type_text = c"Abstract".as_ptr();
                                     ini_name = c"UNKNOWN".as_ptr();
                                 } else {
@@ -3012,8 +3036,8 @@ pub unsafe fn Nearby_Location(this: *const Self, mut cell: i16) -> i16 {
             }
         }
         if ((count) > (0)) {
-            return (topten[((*Frame_get_mut())
-                % (count as i64)) as usize]);
+            return (topten
+                [(((*Frame_get_mut()) as i32) % (count)) as usize]);
         }
         return ((0) as i16);
     }
@@ -3029,7 +3053,7 @@ impl Default for MapClass {
                 MapCellY: 0_i32,
                 MapCellWidth: 0_i32,
                 MapCellHeight: 0_i32,
-                TotalValue: 0_i64,
+                TotalValue: 0_i32,
                 XSize: 0_i32,
                 YSize: 0_i32,
                 Size: 0_i32,
@@ -3054,7 +3078,7 @@ pub struct DisplayClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,
@@ -3114,7 +3138,7 @@ pub struct MouseClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,

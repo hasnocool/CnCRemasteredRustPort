@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 /* mapstub.cpp -- recorder definitions for REDALERT/MAP.CPP closure.
 ** Not translated; rust/cnc_map/src/lib.rs mirrors every recorder. */
 #include "map_td.h"
@@ -8,7 +13,7 @@ SessionClass Session;
 RulesClass Rule;
 ScenarioClass Scen;
 SpecialClass Special;
-long Frame = 0;
+cnc_long Frame = 0;
 int NewINIFormat = 3;
 bool Debug_Force_Crash = false;
 bool ShareAllyVisibility = false;
@@ -32,26 +37,26 @@ static int GScreenInitClearCount = 0;
 static int FlagRedrawCount = 0;
 static int FlagRedrawLast = 0;
 static int MapCellCount = 0;
-static long MapCellChecksum = 0;
+static cnc_long MapCellChecksum = 0;
 static int ShroudCellCount = 0;
-static long ShroudCellChecksum = 0;
+static cnc_long ShroudCellChecksum = 0;
 static int JamCellCount = 0;
-static long JamCellChecksum = 0;
+static cnc_long JamCellChecksum = 0;
 static int UnJamCellCount = 0;
-static long UnJamCellChecksum = 0;
+static cnc_long UnJamCellChecksum = 0;
 static int ConstrainedLookCount = 0;
-static long ConstrainedLookChecksum = 0;
+static cnc_long ConstrainedLookChecksum = 0;
 static int AnimCtorCount = 0;
 static int AnimCtorLastType = 0;
-static long AnimCtorLastCoord = 0;
+static cnc_long AnimCtorLastCoord = 0;
 static int TemplateCtorCount = 0;
-static long TemplateCtorChecksum = 0;
+static cnc_long TemplateCtorChecksum = 0;
 static int DetachAllCount = 0;
-static long DetachAllChecksum = 0;
+static cnc_long DetachAllChecksum = 0;
 static int ShakeCount = 0;
 static int ShakeLast = 0;
 static int OnUpdateCount = 0;
-static long OnUpdateChecksum = 0;
+static cnc_long OnUpdateChecksum = 0;
 static int RandomIndex = 0;
 static int RandomValues[1024];
 static int RandomValueCount = 0;
@@ -82,7 +87,7 @@ void Detach_This_From_All(TARGET target, bool all)
 {
 	(void)all;
 	DetachAllCount++;
-	DetachAllChecksum = DetachAllChecksum * 31 + (long)target;
+	DetachAllChecksum = DetachAllChecksum * 31 + (cnc_long)target;
 }
 bool Is_Target_Trigger(TARGET target) { (void)target; return IsTargetTriggerFlag != 0; }
 void Shake_The_Screen(int shakes) { ShakeCount++; ShakeLast = shakes; }
@@ -99,7 +104,7 @@ void On_Update_Map_Cell(int cell_x, int cell_y, char const * template_type_name)
 unsigned char * Get_Icon_Set_Map(void const * image_data) { (void)image_data; return IconSetMap; }
 TriggerClass * As_Trigger(TARGET target)
 {
-	long idx = target % 64;
+	cnc_long idx = target % 64;
 	if (idx < 0) idx += 64;
 	return &TriggerTable[idx];
 }
@@ -181,13 +186,13 @@ AnimClass::AnimClass(AnimType type, COORDINATE coord)
 {
 	AnimCtorCount++;
 	AnimCtorLastType = (int)type;
-	AnimCtorLastCoord = (long)coord;
+	AnimCtorLastCoord = (cnc_long)coord;
 }
 TemplateClass::TemplateClass(TemplateType type, CELL cell)
 {
 	TemplateCtorCount++;
-	TemplateCtorChecksum = TemplateCtorChecksum * 31 + (long)type;
-	TemplateCtorChecksum = TemplateCtorChecksum * 31 + (long)cell;
+	TemplateCtorChecksum = TemplateCtorChecksum * 31 + (cnc_long)type;
+	TemplateCtorChecksum = TemplateCtorChecksum * 31 + (cnc_long)cell;
 }
 
 int HouseRegion::Threat_Value(void) const { return Threat; }
@@ -264,7 +269,7 @@ void CellClass::Overlap_Up(ObjectClass * object)
 }
 void CellClass::Recalc_Attributes(void) { RecalcCount++; }
 void CellClass::Redraw_Objects(void) { RedrawCount++; }
-long CellClass::Tiberium_Adjust(bool pregame) { (void)pregame; return (long)TiberiumValue; }
+cnc_long CellClass::Tiberium_Adjust(bool pregame) { (void)pregame; return (cnc_long)TiberiumValue; }
 bool CellClass::Can_Tiberium_Grow(void) const { return CanGrowFlag != 0; }
 bool CellClass::Can_Tiberium_Spread(void) const { return CanSpreadFlag != 0; }
 bool CellClass::Grow_Tiberium(void) { GrowCount++; return true; }
@@ -314,36 +319,36 @@ bool DisplayClass::Map_Cell(CELL cell, HouseClass * house, bool check_radar_spie
 {
 	(void)check_radar_spied; (void)and_for_allies;
 	MapCellCount++;
-	MapCellChecksum = MapCellChecksum * 31 + (long)cell;
+	MapCellChecksum = MapCellChecksum * 31 + (cnc_long)cell;
 	MapCellChecksum = MapCellChecksum * 31 + HouseIdOf(house);
 	return true;
 }
 bool DisplayClass::Shroud_Cell(CELL cell, HouseClass * house)
 {
 	ShroudCellCount++;
-	ShroudCellChecksum = ShroudCellChecksum * 31 + (long)cell;
+	ShroudCellChecksum = ShroudCellChecksum * 31 + (cnc_long)cell;
 	ShroudCellChecksum = ShroudCellChecksum * 31 + HouseIdOf(house);
 	return true;
 }
 bool DisplayClass::Jam_Cell(CELL cell, HouseClass * house)
 {
 	JamCellCount++;
-	JamCellChecksum = JamCellChecksum * 31 + (long)cell;
+	JamCellChecksum = JamCellChecksum * 31 + (cnc_long)cell;
 	JamCellChecksum = JamCellChecksum * 31 + HouseIdOf(house);
 	return true;
 }
 bool DisplayClass::UnJam_Cell(CELL cell, HouseClass * house)
 {
 	UnJamCellCount++;
-	UnJamCellChecksum = UnJamCellChecksum * 31 + (long)cell;
+	UnJamCellChecksum = UnJamCellChecksum * 31 + (cnc_long)cell;
 	UnJamCellChecksum = UnJamCellChecksum * 31 + HouseIdOf(house);
 	return true;
 }
 void DisplayClass::Constrained_Look(COORDINATE coord, LEPTON distance, HouseClass * house)
 {
 	ConstrainedLookCount++;
-	ConstrainedLookChecksum = ConstrainedLookChecksum * 31 + (long)coord;
-	ConstrainedLookChecksum = ConstrainedLookChecksum * 31 + (long)distance;
+	ConstrainedLookChecksum = ConstrainedLookChecksum * 31 + (cnc_long)coord;
+	ConstrainedLookChecksum = ConstrainedLookChecksum * 31 + (cnc_long)distance;
 	ConstrainedLookChecksum = ConstrainedLookChecksum * 31 + HouseIdOf(house);
 }
 
@@ -354,19 +359,19 @@ MouseClass Map;
 /* ---- TD additions ---- */
 static int OverlayCtorCount = 0;
 static int OverlayCtorLastType = 0;
-static long OverlayCtorLastCell = 0;
+static cnc_long OverlayCtorLastCell = 0;
 OverlayClass::OverlayClass(int type, CELL cell)
 {
 	OverlayCtorCount++;
 	OverlayCtorLastType = (int)type;
-	OverlayCtorLastCell = (long)cell;
+	OverlayCtorLastCell = (cnc_long)cell;
 }
 static int GlyphXPrintCount = 0;
-static unsigned long GlyphXPrintHash = 0;
+static cnc_ulong GlyphXPrintHash = 0;
 void GlyphX_Debug_Print(char const * text)
 {
 	GlyphXPrintCount++;
-	unsigned long h = 5381;
+	cnc_ulong h = 5381;
 	if (text) {
 		for (char const * p = text; *p; p++) h = h * 33 + (unsigned char)*p;
 	}
@@ -380,7 +385,7 @@ int sprintf_s(char * dest, size_t size, char const * fmt, ...)
 	va_end(ap);
 	return n;
 }
-void Add_CRC(unsigned long * crc, unsigned long value)
+void Add_CRC(cnc_ulong * crc, cnc_ulong value)
 {
 	if (!crc) return;
 	*crc = (*crc * 31UL) + value + 1UL;
@@ -414,7 +419,7 @@ CellClass * CellClass::Adjacent_Cell(FacingType dir) const
 	return (&Map[XY_Cell(x, y)]);
 }
 
-struct StubMemFile { char Name[64]; unsigned char Data[32768]; long Len; bool Used; };
+struct StubMemFile { char Name[64]; unsigned char Data[32768]; cnc_long Len; bool Used; };
 static StubMemFile * StubMemFiles = new StubMemFile[16];
 static void stub_copy_name(char * dst, char const * src, int cap)
 {
@@ -453,7 +458,7 @@ int CNC_Map_FileGet(char const * name, unsigned char * buf, int cap)
 {
 	StubMemFile * f = StubFindFile(name, false);
 	if (!f) return -1;
-	long n = f->Len < cap ? f->Len : cap;
+	cnc_long n = f->Len < cap ? f->Len : cap;
 	memcpy(buf, f->Data, (size_t)n);
 	return (int)f->Len;
 }
@@ -483,9 +488,9 @@ int CCFileClass::Read(void * buffer, int size)
 {
 	StubMemFile * f = StubFindFile(Name, false);
 	if (!f || !buffer || size <= 0) return 0;
-	long avail = f->Len - Pos;
+	cnc_long avail = f->Len - Pos;
 	if (avail < 0) avail = 0;
-	long n = size < avail ? size : avail;
+	cnc_long n = size < avail ? size : avail;
 	memcpy(buffer, f->Data + Pos, (size_t)n);
 	Pos += n;
 	return (int)n;
@@ -545,7 +550,7 @@ HouseClass * stub_map_house(int index)
 }
 TriggerClass * stub_map_trigger(int index)
 {
-	long idx = ((long)index) % 64;
+	cnc_long idx = ((cnc_long)index) % 64;
 	if (idx < 0) idx += 64;
 	return &TriggerTable[idx];
 }

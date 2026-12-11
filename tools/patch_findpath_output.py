@@ -30,7 +30,7 @@ pub static mut CNC_Findpath_BenchBegins_8: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut CNC_Findpath_BenchEnds_9: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
-pub static mut PathCount_10: std::cell::LazyCell<i64> =
+pub static mut PathCount_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut CNC_Findpath_CanEnterTable_11: std::cell::LazyCell<[u8; 16384]> =
     std::cell::LazyCell::new(|| [0; 16384]);

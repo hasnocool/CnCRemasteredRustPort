@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `REDALERT/FINDPATH.CPP` needs from the umbrella `function.h`.
 //
 // Measured (`tools/measure_units.py --defines shipped REDALERT/FINDPATH.CPP`):
@@ -148,7 +153,7 @@ typedef struct {
 	int				Cost;
 	int				Length;
 	FacingType		*Command;
-	unsigned long	*Overlap;
+	cnc_ulong	*Overlap;
 	CELL			LastOverlap;
 	CELL			LastFixup;
 } PathType;
@@ -158,7 +163,7 @@ extern CELL const AdjacentCell[FACING_COUNT];
 /* Harness recorders: see the header note. */
 extern int CNC_Findpath_BenchBegins;
 extern int CNC_Findpath_BenchEnds;
-extern long PathCount;
+extern cnc_long PathCount;
 extern MoveType CNC_Findpath_CanEnterTable[MAP_CELL_TOTAL];
 extern bool CNC_Findpath_UseCanEnterTable;
 extern MoveType CNC_Findpath_DefaultMove;
@@ -179,7 +184,7 @@ inline void BEnd(BenchType type)
 	CNC_Findpath_BenchEnds++;
 }
 
-inline void Mem_Copy(void const *source, void *dest, unsigned long bytes)
+inline void Mem_Copy(void const *source, void *dest, cnc_ulong bytes)
 {
 	memcpy(dest, source, bytes);
 }
