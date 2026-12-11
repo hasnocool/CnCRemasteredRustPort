@@ -220,4 +220,8 @@ These units are **not in the queue above** (`turret` and the `FootClass`/`DriveC
 > `.cpp` files on disk (any case, any depth) and the 428 top-level `.CPP` units --
 > and no bucket in this file counts them in the denominator.
 
+## Backlog: workspace-wide shape audit skill
+
+- [ ] Run first workspace-wide audit with new skill `cnc-shape-audit` (`.agents/plugins/cnc-migration-reviewer/skills/cnc-shape-audit/SKILL.md`, synced to harness skills dir): fresh census + `tools/audit_pairs.py`, shard by prefix/alphabet/variant, read-only auditors, single integrator; record findings/recommendations per skill §9. Skill added 2026-12-10 (cross-linked from `cnc-1to1-review`, agent, and plugin README); audit run itself not yet done — implemented (skill written/synced), not built/tested/validated as an audit.
+
 <!-- gen_todo ledger {"classifier-rows": 428, "coverage": 450, "crates": 490, "differential-harnesses": 443, "harness-checks": 14884252, "harness-failures": 0, "harness-suites": 379, "migrated-modules": 389, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 42, "red-alert": 271, "regen-scripts": 449, "remain": 39, "test-debug-passed": 3955, "test-release-passed": 3955, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->

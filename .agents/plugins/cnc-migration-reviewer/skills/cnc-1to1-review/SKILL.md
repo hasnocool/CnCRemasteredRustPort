@@ -11,6 +11,8 @@ description: >-
 
 Use this skill when reviewing migrated crates, debugging C++/Rust output mismatches, verifying 1:1 parity, or submitting GitHub PR reviews with `gh` in `CnCRemasteredRustMigration`.
 
+For workspace-wide shape audits, module-pair censuses, RA vs TD vs `_w32` comparisons, and batch shape audits across C++/C#/Rust, use the sibling skill `cnc-shape-audit` instead; this skill remains the per-module/PR review runbook.
+
 ## 1. Module Naming & Original C++ Mapping
 
 - **Red Alert (`cnc_<mod>`)**:
