@@ -5,7 +5,7 @@ evidence for each line is in `docs/hybrid-migration.md`, and the four contracts
 are what say whether the plan is holding.
 
 **Status: 389 migrated modules; 428 top-level translation units (271 Red Alert +
-157 Tiberian Dawn).** 39 remain. Workspace: 499 crates including `cnc_support`.
+157 Tiberian Dawn).** 39 remain. Workspace: 494 crates including `cnc_support`.
 subset, every time, and no contract has been made green by narrowing one.
 
 > The counts in this file are generated and asserted: `python3 tools/gen_todo.py`
@@ -137,7 +137,7 @@ subset, every time, and no contract has been made green by narrowing one.
 evidence is in `docs/hybrid-migration.md`'s disposition table, which is the source
 this file is generated against, and repeating it would give two places to drift.
 Table-supported count here is 122 named units; the workspace total is 389 migrated
-denominator modules (499 crates including `cnc_support`), remainder not itemised above.)
+denominator modules (494 crates including `cnc_support`), remainder not itemised above.)
 
 ## The recorded walls, and which are closed
 
@@ -224,4 +224,4 @@ These units are **not in the queue above** (`turret` and the `FootClass`/`DriveC
 
 - [ ] Run first workspace-wide audit with new skill `cnc-shape-audit` (`.agents/plugins/cnc-migration-reviewer/skills/cnc-shape-audit/SKILL.md`, synced to harness skills dir): fresh census + `tools/audit_pairs.py`, shard by prefix/alphabet/variant, read-only auditors, single integrator; record findings/recommendations per skill §9. Skill added 2026-12-10 (cross-linked from `cnc-1to1-review`, agent, and plugin README); audit run itself not yet done — implemented (skill written/synced), not built/tested/validated as an audit.
 
-<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 450, "crates": 499, "differential-harnesses": 458, "harness-checks": 14889909, "harness-failures": 0, "harness-suites": 388, "migrated-modules": 389, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 42, "red-alert": 271, "regen-scripts": 457, "remain": 39, "test-debug-passed": 3955, "test-release-passed": 3955, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
+<!-- gen_todo ledger {"classifier-rows": 428, "coverage": 450, "crates": 494, "differential-harnesses": 454, "harness-checks": 14889909, "harness-failures": 0, "harness-suites": 388, "migrated-modules": 389, "mixed-case": 8, "never-seen": 66, "on-disk": 494, "ready-units": 42, "red-alert": 271, "regen-scripts": 453, "remain": 39, "test-debug-passed": 3955, "test-release-passed": 3955, "tiberian-dawn": 157, "top-level-units": 428, "win32lib": 58} -->
