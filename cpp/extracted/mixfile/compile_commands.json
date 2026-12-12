@@ -1,0 +1,282 @@
+[
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "mixfile.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "mixfile.cpp",
+   "-o",
+   "mixfile.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "buff.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "buff.cpp",
+   "-o",
+   "buff.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "crc.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "crc.cpp",
+   "-o",
+   "crc.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "random.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "random.cpp",
+   "-o",
+   "random.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "rndstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "rndstraw.cpp",
+   "-o",
+   "rndstraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "blowfish.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "blowfish.cpp",
+   "-o",
+   "blowfish.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "blwstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "blwstraw.cpp",
+   "-o",
+   "blwstraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "pk.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "pk.cpp",
+   "-o",
+   "pk.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "pkstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "pkstraw.cpp",
+   "-o",
+   "pkstraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "mp.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "mp.cpp",
+   "-o",
+   "mp.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "int.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "int.cpp",
+   "-o",
+   "int.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "sha.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "sha.cpp",
+   "-o",
+   "sha.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "shastraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "shastraw.cpp",
+   "-o",
+   "shastraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/mixfile",
+  "file": "straw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "straw.cpp",
+   "-o",
+   "straw.cpp.o"
+  ]
+ }
+]

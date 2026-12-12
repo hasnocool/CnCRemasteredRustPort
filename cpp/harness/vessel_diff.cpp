@@ -63,7 +63,7 @@ void const *TechnoTypeClass::MGunShapes = 0;
 int TechnoTypeClass::Repair_Cost(void) const { return(0); }
 int TechnoTypeClass::Repair_Step(void) const { return(0); }
 void TechnoClass::Techno_Draw_Object_Virtual(void const *, int, int, int, WindowNumberType, DirType, int, char const *) const {}
-RadioMessageType TechnoClass::Receive_Message(RadioClass *, RadioMessageType message, long &) { LastMessage = message; return(RADIO_ROGER); }
+RadioMessageType TechnoClass::Receive_Message(RadioClass *, RadioMessageType message, cnc_long & param) { LastMessage = message; return(RADIO_ROGER); }
 FireDataType TechnoClass::Fire_Data(int) const { FireDataType d = {0, 0}; return(d); }
 COORDINATE TechnoClass::Fire_Coord(int) const { return(0); }
 VesselType VesselTypeClass::From_Name(char const *) { return(VESSEL_NONE); }

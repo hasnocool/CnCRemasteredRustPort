@@ -17,7 +17,7 @@ fn new_vessel() -> Vessel {
     set_type(0, |t| {
         t.Type = VesselType_VESSEL_SS;
         t.MaxAmmo = 7;
-        t.IsCloakable = 1;
+        t.set_IsCloakable(1);
         t.MaxStrength = 100;
         t.MaxPassengers = 0;
     });
@@ -40,12 +40,12 @@ fn pinned_shipped_values() {
 fn ctor_defaults() {
     let v = new_vessel();
     assert_eq!(v.raw.Ammo, 7);
-    assert_eq!(v.raw.IsCloakable, 1);
+    assert_eq!(v.raw.get_IsCloakable(), 1);
     assert_eq!(v.raw.Strength, 100);
     // Is_Two_Shooter recorder answers false, so the second shot is armed.
-    assert_eq!(v.raw.IsSecondShot, 1);
-    assert_eq!(v.raw.IsToSelfRepair, 0);
-    assert_eq!(v.raw.IsSelfRepairing, 0);
+    assert_eq!(v.raw.get_IsSecondShot(), 1);
+    assert_eq!(v.raw.get_IsToSelfRepair(), 0);
+    assert_eq!(v.raw.get_IsSelfRepairing(), 0);
     assert_eq!(
         unsafe { VesselClass::to_VesselType(&v.raw) },
         VesselType_VESSEL_SS
@@ -110,7 +110,7 @@ fn mission_early_outs() {
     v.raw.Status = 0;
     assert_eq!(unsafe { v.raw.Mission_Retreat() }, 1);
     assert_eq!(v.raw.Status as i32, 1);
-    assert_eq!(v.raw.IsALoaner, 1);
+    assert_eq!(v.raw.get_IsALoaner(), 1);
     assert_eq!(unsafe { v.raw.Mission_Retreat() }, 0);
     assert_eq!(v.raw.Status as i32, 0);
 }

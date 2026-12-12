@@ -1,0 +1,1 @@
+[{"directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/fly", "file": "fly.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-I.","-isystem","/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim","-c","fly.cpp","-o","fly.o"]}]

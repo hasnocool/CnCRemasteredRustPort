@@ -1,0 +1,74 @@
+[
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/cstraw",
+  "file": "cstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-c",
+   "cstraw.cpp",
+   "-o",
+   "cstraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/cstraw",
+  "file": "straw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-c",
+   "straw.cpp",
+   "-o",
+   "straw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/cstraw",
+  "file": "buff.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-c",
+   "buff.cpp",
+   "-o",
+   "buff.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/cstraw",
+  "file": "xstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-c",
+   "xstraw.cpp",
+   "-o",
+   "xstraw.cpp.o"
+  ]
+ }
+]

@@ -1,0 +1,173 @@
+[
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "pkstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "pkstraw.cpp",
+   "-o",
+   "pkstraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "pk.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "pk.cpp",
+   "-o",
+   "pk.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "mp.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "mp.cpp",
+   "-o",
+   "mp.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "blowfish.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "blowfish.cpp",
+   "-o",
+   "blowfish.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "sha.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "sha.cpp",
+   "-o",
+   "sha.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "rndstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "rndstraw.cpp",
+   "-o",
+   "rndstraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "blwstraw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "blwstraw.cpp",
+   "-o",
+   "blwstraw.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "random.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "random.cpp",
+   "-o",
+   "random.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/pk",
+  "file": "straw.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-DNDEBUG",
+   "-I.",
+   "-c",
+   "straw.cpp",
+   "-o",
+   "straw.cpp.o"
+  ]
+ }
+]

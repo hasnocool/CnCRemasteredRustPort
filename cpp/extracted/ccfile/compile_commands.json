@@ -1,0 +1,42 @@
+[
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/ccfile",
+  "file": "ccfile.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "ccfile.cpp",
+   "-o",
+   "ccfile.cpp.o"
+  ]
+ },
+ {
+  "directory": "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/extracted/ccfile",
+  "file": "ccfilestub.cpp",
+  "arguments": [
+   "clang",
+   "-x",
+   "c++",
+   "-std=gnu++14",
+   "-fms-extensions",
+   "-w",
+   "-DTRUE_FALSE_DEFINED",
+   "-I.",
+   "-isystem",
+   "/home/hyperion/Projects/cnc/CnCRemasteredRustMigration/cpp/win32shim",
+   "-c",
+   "ccfilestub.cpp",
+   "-o",
+   "ccfilestub.cpp.o"
+  ]
+ }
+]
