@@ -114,35 +114,35 @@ static mut GSCREEN_INIT_CLEAR_COUNT: i32 = 0;
 static mut FLAG_REDRAW_COUNT: i32 = 0;
 static mut FLAG_REDRAW_LAST: i32 = 0;
 static mut MAP_CELL_COUNT: i32 = 0;
-static mut MAP_CELL_CHECKSUM: i64 = 0;
+static mut MAP_CELL_CHECKSUM: i32 = 0;
 static mut SHROUD_CELL_COUNT: i32 = 0;
-static mut SHROUD_CELL_CHECKSUM: i64 = 0;
+static mut SHROUD_CELL_CHECKSUM: i32 = 0;
 static mut JAM_CELL_COUNT: i32 = 0;
-static mut JAM_CELL_CHECKSUM: i64 = 0;
+static mut JAM_CELL_CHECKSUM: i32 = 0;
 static mut UNJAM_CELL_COUNT: i32 = 0;
-static mut UNJAM_CELL_CHECKSUM: i64 = 0;
+static mut UNJAM_CELL_CHECKSUM: i32 = 0;
 static mut CONSTRAINED_LOOK_COUNT: i32 = 0;
-static mut CONSTRAINED_LOOK_CHECKSUM: i64 = 0;
+static mut CONSTRAINED_LOOK_CHECKSUM: i32 = 0;
 static mut ANIM_CTOR_COUNT: i32 = 0;
 static mut ANIM_CTOR_LAST_TYPE: i32 = 0;
-static mut ANIM_CTOR_LAST_COORD: i64 = 0;
+static mut ANIM_CTOR_LAST_COORD: i32 = 0;
 static mut TEMPLATE_CTOR_COUNT: i32 = 0;
-static mut TEMPLATE_CTOR_CHECKSUM: i64 = 0;
+static mut TEMPLATE_CTOR_CHECKSUM: i32 = 0;
 static mut DETACH_ALL_COUNT: i32 = 0;
-static mut DETACH_ALL_CHECKSUM: i64 = 0;
+static mut DETACH_ALL_CHECKSUM: i32 = 0;
 static mut SHAKE_COUNT: i32 = 0;
 static mut SHAKE_LAST: i32 = 0;
 static mut ON_UPDATE_COUNT: i32 = 0;
-static mut ON_UPDATE_CHECKSUM: i64 = 0;
+static mut ON_UPDATE_CHECKSUM: i32 = 0;
 static mut RANDOM_INDEX: i32 = 0;
 static mut RANDOM_VALUES: [i32; 1024] = [0; 1024];
 static mut RANDOM_VALUE_COUNT: i32 = 0;
 static mut IS_TARGET_TRIGGER_FLAG: i32 = 0;
 static mut OVERLAY_CTOR_COUNT: i32 = 0;
 static mut OVERLAY_CTOR_LAST_TYPE: i32 = 0;
-static mut OVERLAY_CTOR_LAST_CELL: i64 = 0;
+static mut OVERLAY_CTOR_LAST_CELL: i32 = 0;
 static mut GLYPHX_PRINT_COUNT: i32 = 0;
-static mut GLYPHX_PRINT_HASH: u64 = 0;
+static mut GLYPHX_PRINT_HASH: u32 = 0;
 static mut ICON_SET_MAP: [u8; 4096] = [0; 4096];
 
 pub static mut TemplateTable: [TemplateTypeClass; 512] = [TemplateTypeClass {
@@ -221,7 +221,7 @@ pub unsafe fn As_Trigger(target: i64) -> *mut TriggerClass {
 }
 pub unsafe fn Detach_This_From_All(target: i64, _all: bool) {
     DETACH_ALL_COUNT += 1;
-    DETACH_ALL_CHECKSUM = DETACH_ALL_CHECKSUM.wrapping_mul(31).wrapping_add(target);
+    DETACH_ALL_CHECKSUM = DETACH_ALL_CHECKSUM.wrapping_mul(31).wrapping_add(target as i32);
 }
 pub unsafe fn Is_Target_Trigger(_target: i64) -> bool {
     IS_TARGET_TRIGGER_FLAG != 0
@@ -234,16 +234,16 @@ pub unsafe fn On_Update_Map_Cell(cell_x: i32, cell_y: i32, template_type_name: *
     ON_UPDATE_COUNT += 1;
     ON_UPDATE_CHECKSUM = ON_UPDATE_CHECKSUM
         .wrapping_mul(31)
-        .wrapping_add(cell_x as i64);
+        .wrapping_add(cell_x as i32);
     ON_UPDATE_CHECKSUM = ON_UPDATE_CHECKSUM
         .wrapping_mul(31)
-        .wrapping_add(cell_y as i64);
+        .wrapping_add(cell_y as i32);
     if !template_type_name.is_null() {
         let mut p = template_type_name;
         while *p != 0 {
             ON_UPDATE_CHECKSUM = ON_UPDATE_CHECKSUM
                 .wrapping_mul(31)
-                .wrapping_add((*p as u8) as i64);
+                .wrapping_add((*p as u8) as i32);
             p = p.add(1);
         }
     }
@@ -251,7 +251,7 @@ pub unsafe fn On_Update_Map_Cell(cell_x: i32, cell_y: i32, template_type_name: *
 pub unsafe fn Get_Icon_Set_Map(_image_data: *const c_void) -> *mut u8 {
     ICON_SET_MAP.as_mut_ptr()
 }
-pub unsafe fn Add_CRC(crc: *mut u64, value: u64) {
+pub unsafe fn Add_CRC(crc: *mut u32, value: u32) {
     if crc.is_null() {
         return;
     }
@@ -259,11 +259,11 @@ pub unsafe fn Add_CRC(crc: *mut u64, value: u64) {
 }
 pub unsafe fn GlyphX_Debug_Print(text: *const c_char) {
     GLYPHX_PRINT_COUNT += 1;
-    let mut h: u64 = 5381;
+    let mut h: u32 = 5381;
     if !text.is_null() {
         let mut p = text;
         while *p != 0 {
-            h = h.wrapping_mul(33).wrapping_add((*p as u8) as u64);
+            h = h.wrapping_mul(33).wrapping_add((*p as u8) as u32);
             p = p.add(1);
         }
     }
@@ -274,7 +274,7 @@ pub unsafe fn GlyphX_Debug_Print(text: *const c_char) {
 struct MemFile {
     Name: [u8; 64],
     Data: [u8; 32768],
-    Len: i64,
+    Len: i32,
     Used: bool,
 }
 const MEM_FILE_EMPTY: MemFile = MemFile {
@@ -324,7 +324,7 @@ unsafe fn mem_file_put(name: *const c_char, data: *const u8, len: i32) {
     if n > 0 {
         std::ptr::copy_nonoverlapping(data, (*f).Data.as_mut_ptr(), n as usize);
     }
-    (*f).Len = n as i64;
+    (*f).Len = n;
 }
 unsafe fn mem_file_get(name: *const c_char, buf: *mut u8, cap: i32) -> i32 {
     let f = mem_find_file(name, false);
@@ -332,13 +332,13 @@ unsafe fn mem_file_get(name: *const c_char, buf: *mut u8, cap: i32) -> i32 {
         return -1;
     }
     let mut n = (*f).Len;
-    if n > cap as i64 {
-        n = cap as i64;
+    if n > cap {
+        n = cap;
     }
     if n > 0 {
         std::ptr::copy_nonoverlapping((*f).Data.as_ptr(), buf, n as usize);
     }
-    (*f).Len as i32
+    (*f).Len
 }
 
 impl CCFileClass {
@@ -385,11 +385,7 @@ impl CCFileClass {
         if avail < 0 {
             avail = 0;
         }
-        let n = if (size as i64) < avail {
-            size as i64
-        } else {
-            avail
-        };
+        let n = if size < avail { size } else { avail };
         std::ptr::copy_nonoverlapping(
             (*f).Data.as_ptr().add((*this).Pos as usize),
             buffer as *mut u8,
@@ -403,7 +399,7 @@ impl CCFileClass {
         if f.is_null() || buffer.is_null() || size <= 0 {
             return 0;
         }
-        let mut n = size as i64;
+        let mut n = size;
         if (*this).Pos + n > 32768 {
             n = 32768 - (*this).Pos;
         }
@@ -429,7 +425,7 @@ impl OverlayClass {
     pub unsafe fn construct(_this: *mut Self, type_: i32, cell: i16) {
         OVERLAY_CTOR_COUNT += 1;
         OVERLAY_CTOR_LAST_TYPE = type_;
-        OVERLAY_CTOR_LAST_CELL = cell as i64;
+        OVERLAY_CTOR_LAST_CELL = cell as i32;
     }
 }
 
@@ -579,7 +575,7 @@ impl ObjectClass {
     pub unsafe fn Look(this: *mut Self) {
         (*this).LookCount += 1;
     }
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> u16 {
         (*this).TargetValue
     }
 }
@@ -611,7 +607,7 @@ impl AnimClass {
     pub unsafe fn construct(_this: *mut Self, type_: AnimType, coord: u32) {
         ANIM_CTOR_COUNT += 1;
         ANIM_CTOR_LAST_TYPE = type_ as i32;
-        ANIM_CTOR_LAST_COORD = coord as i64;
+        ANIM_CTOR_LAST_COORD = coord as i32;
     }
 }
 impl TemplateClass {
@@ -619,10 +615,10 @@ impl TemplateClass {
         TEMPLATE_CTOR_COUNT += 1;
         TEMPLATE_CTOR_CHECKSUM = TEMPLATE_CTOR_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(type_ as i64);
+            .wrapping_add(type_ as i32);
         TEMPLATE_CTOR_CHECKSUM = TEMPLATE_CTOR_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(cell as i64);
+            .wrapping_add(cell as i32);
     }
 }
 impl HouseRegion {
@@ -824,8 +820,8 @@ impl CellClass {
     pub unsafe fn Redraw_Objects(this: *mut Self) {
         (*this).RedrawCount += 1;
     }
-    pub unsafe fn Tiberium_Adjust(this: *mut Self, _pregame: bool) -> i64 {
-        (*this).TiberiumValue as i64
+    pub unsafe fn Tiberium_Adjust(this: *mut Self, _pregame: bool) -> i32 {
+        (*this).TiberiumValue
     }
     pub unsafe fn Can_Tiberium_Grow(this: *const Self) -> bool {
         (*this).CanGrowFlag != 0
@@ -926,38 +922,38 @@ impl DisplayClass {
         _and_for_allies: bool,
     ) -> bool {
         MAP_CELL_COUNT += 1;
-        MAP_CELL_CHECKSUM = MAP_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i64);
+        MAP_CELL_CHECKSUM = MAP_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i32);
         MAP_CELL_CHECKSUM = MAP_CELL_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(house_id_of(house) as i64);
+            .wrapping_add(house_id_of(house) as i32);
         true
     }
     pub unsafe fn Shroud_Cell(_this: *mut Self, cell: i16, house: *mut HouseClass) -> bool {
         SHROUD_CELL_COUNT += 1;
         SHROUD_CELL_CHECKSUM = SHROUD_CELL_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(cell as i64);
+            .wrapping_add(cell as i32);
         SHROUD_CELL_CHECKSUM = SHROUD_CELL_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(house_id_of(house) as i64);
+            .wrapping_add(house_id_of(house) as i32);
         true
     }
     pub unsafe fn Jam_Cell(_this: *mut Self, cell: i16, house: *mut HouseClass) -> bool {
         JAM_CELL_COUNT += 1;
-        JAM_CELL_CHECKSUM = JAM_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i64);
+        JAM_CELL_CHECKSUM = JAM_CELL_CHECKSUM.wrapping_mul(31).wrapping_add(cell as i32);
         JAM_CELL_CHECKSUM = JAM_CELL_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(house_id_of(house) as i64);
+            .wrapping_add(house_id_of(house) as i32);
         true
     }
     pub unsafe fn UnJam_Cell(_this: *mut Self, cell: i16, house: *mut HouseClass) -> bool {
         UNJAM_CELL_COUNT += 1;
         UNJAM_CELL_CHECKSUM = UNJAM_CELL_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(cell as i64);
+            .wrapping_add(cell as i32);
         UNJAM_CELL_CHECKSUM = UNJAM_CELL_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(house_id_of(house) as i64);
+            .wrapping_add(house_id_of(house) as i32);
         true
     }
     pub unsafe fn Constrained_Look(
@@ -969,13 +965,13 @@ impl DisplayClass {
         CONSTRAINED_LOOK_COUNT += 1;
         CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(coord as i64);
+            .wrapping_add(coord as i32);
         CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(distance as i64);
+            .wrapping_add(distance as i32);
         CONSTRAINED_LOOK_CHECKSUM = CONSTRAINED_LOOK_CHECKSUM
             .wrapping_mul(31)
-            .wrapping_add(house_id_of(house) as i64);
+            .wrapping_add(house_id_of(house) as i32);
     }
 }
 
@@ -1029,31 +1025,31 @@ pub unsafe extern "C" fn cnc_map_td_stub_snapshot(out: *mut i64, len: i32) -> i3
         FLAG_REDRAW_COUNT as i64,
         FLAG_REDRAW_LAST as i64,
         MAP_CELL_COUNT as i64,
-        MAP_CELL_CHECKSUM,
+        MAP_CELL_CHECKSUM as i64,
         SHROUD_CELL_COUNT as i64,
-        SHROUD_CELL_CHECKSUM,
+        SHROUD_CELL_CHECKSUM as i64,
         JAM_CELL_COUNT as i64,
-        JAM_CELL_CHECKSUM,
+        JAM_CELL_CHECKSUM as i64,
         UNJAM_CELL_COUNT as i64,
-        UNJAM_CELL_CHECKSUM,
+        UNJAM_CELL_CHECKSUM as i64,
         CONSTRAINED_LOOK_COUNT as i64,
-        CONSTRAINED_LOOK_CHECKSUM,
+        CONSTRAINED_LOOK_CHECKSUM as i64,
         ANIM_CTOR_COUNT as i64,
         ANIM_CTOR_LAST_TYPE as i64,
-        ANIM_CTOR_LAST_COORD,
+        ANIM_CTOR_LAST_COORD as i64,
         TEMPLATE_CTOR_COUNT as i64,
-        TEMPLATE_CTOR_CHECKSUM,
+        TEMPLATE_CTOR_CHECKSUM as i64,
         DETACH_ALL_COUNT as i64,
-        DETACH_ALL_CHECKSUM,
+        DETACH_ALL_CHECKSUM as i64,
         SHAKE_COUNT as i64,
         SHAKE_LAST as i64,
         ON_UPDATE_COUNT as i64,
-        ON_UPDATE_CHECKSUM,
+        ON_UPDATE_CHECKSUM as i64,
         RANDOM_INDEX as i64,
         IS_TARGET_TRIGGER_FLAG as i64,
         OVERLAY_CTOR_COUNT as i64,
         OVERLAY_CTOR_LAST_TYPE as i64,
-        OVERLAY_CTOR_LAST_CELL,
+        OVERLAY_CTOR_LAST_CELL as i64,
         GLYPHX_PRINT_COUNT as i64,
         GLYPHX_PRINT_HASH as i64,
     ];
@@ -1220,7 +1216,7 @@ pub unsafe extern "C" fn cnc_map_td_overlap_up(cell: i16, object: *mut ObjectCla
     MapClass::Overlap_Up(map_as_map(), cell, object)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_td_overpass() -> i64 {
+pub unsafe extern "C" fn cnc_map_td_overpass() -> i32 {
     MapClass::Overpass(map_as_map())
 }
 #[no_mangle]
@@ -1232,7 +1228,7 @@ pub unsafe extern "C" fn cnc_map_td_write_binary(root: *const c_char) -> i32 {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_td_read_binary(root: *const c_char, crc: *mut u64) -> i32 {
+pub unsafe extern "C" fn cnc_map_td_read_binary(root: *const c_char, crc: *mut u32) -> i32 {
     if MapClass::Read_Binary(map_as_map(), root, crc) {
         1
     } else {
@@ -1240,7 +1236,7 @@ pub unsafe extern "C" fn cnc_map_td_read_binary(root: *const c_char, crc: *mut u
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_map_td_read_binary_file(fname: *const c_char, crc: *mut u64) -> i32 {
+pub unsafe extern "C" fn cnc_map_td_read_binary_file(fname: *const c_char, crc: *mut u32) -> i32 {
     if MapClass::Read_Binary_File(map_as_map(), fname, crc) {
         1
     } else {
@@ -1468,7 +1464,7 @@ pub unsafe extern "C" fn cnc_map_td_object_set(obj: *mut ObjectClass, field: i32
         7 => (*obj).Rtti = value as RTTIType,
         8 => (*obj).CenterCoord = value as u32,
         9 => (*obj).Layer = value as LayerType,
-        10 => (*obj).TargetValue = value,
+        10 => (*obj).TargetValue = value as u16,
         11 => (*obj).IsActive = value != 0,
         12 => (*obj).CloakedFlag = value != 0,
         13 => (*obj).TypeObj.IsFootprint = value != 0,
@@ -1694,7 +1690,7 @@ pub unsafe extern "C" fn cnc_map_td_snapshot(out: *mut i64, len: i32) -> i32 {
         (*m).XSize as i64,
         (*m).YSize as i64,
         (*m).Size as i64,
-        (*m).TotalValue,
+        (*m).TotalValue as i64,
         (*m).TiberiumScan as i64,
         (*m).TiberiumGrowthCount as i64,
         (*m).TiberiumSpreadCount as i64,

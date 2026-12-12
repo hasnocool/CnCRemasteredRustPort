@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 /* displaystub.h -- closure for REDALERT/DISPLAY.CPP (cnc_display).
 **
 ** `function.h`/`vortex.h` pull in the whole object model; this stub
@@ -68,7 +71,7 @@
 typedef unsigned short LEPTON;
 typedef unsigned int COORDINATE;
 typedef signed short CELL;
-typedef long TARGET;
+typedef cnc_long TARGET;
 typedef int WAYPOINT;
 
 /* WWSTD.H ColorType (WIN32LIB/wwstd.h:321-341); COMPAT.H aliases. */
@@ -401,7 +404,7 @@ void GlyphX_Debug_Print(char const * text);
 bool DLL_Export_Get_Input_Key_State(KeyNumType key);
 TARGET As_Target(CELL cell);
 bool Target_Legal(TARGET target);
-const long TARGET_NONE = 0;
+const cnc_long TARGET_NONE = 0;
 void CC_Draw_Shape(void const * shapes, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fading = 0, void const * ghost = 0);
 
 class NoInitClass {};
@@ -1136,13 +1139,13 @@ class EventClass {
 			PLACE = 0, REPAIR, SELL, SELLCELL, SPECIAL_PLACE, OTHER
 		} EventType;
 		int Type;
-		long Param1;
-		long Param2;
+		cnc_long Param1;
+		cnc_long Param2;
 		EventClass(void) : Type(OTHER), Param1(0), Param2(0) {}
-		EventClass(EventType type, RTTIType id, CELL cell) : Type(type), Param1((long)id), Param2((long)cell) {}
-		EventClass(EventType type, TARGET target) : Type(type), Param1((long)target), Param2(0) {}
-		EventClass(EventType type, CELL cell) : Type(type), Param1((long)cell), Param2(0) {}
-		EventClass(EventType type, SpecialWeaponType special, CELL cell) : Type(type), Param1((long)special), Param2((long)cell) {}
+		EventClass(EventType type, RTTIType id, CELL cell) : Type(type), Param1((cnc_long)id), Param2((cnc_long)cell) {}
+		EventClass(EventType type, TARGET target) : Type(type), Param1((cnc_long)target), Param2(0) {}
+		EventClass(EventType type, CELL cell) : Type(type), Param1((cnc_long)cell), Param2(0) {}
+		EventClass(EventType type, SpecialWeaponType special, CELL cell) : Type(type), Param1((cnc_long)special), Param2((cnc_long)cell) {}
 };
 class EventListClass {
 	public:
@@ -1178,7 +1181,7 @@ class MapClass {
 		int MapCellY;
 		int MapCellWidth;
 		int MapCellHeight;
-		long TotalValue;
+		cnc_long TotalValue;
 		bool IsSmall;
 		VectorClass<CellClass> Array;
 		int XSize;

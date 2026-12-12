@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 /* displaystub.cpp -- recorder definitions for REDALERT/DISPLAY.CPP
 ** closure. Translated with the unit (sidebar pattern): both halves
 ** of the differential harness run this same closure. Palette-table
@@ -196,7 +199,7 @@ void GlyphX_Debug_Print(char const * text)
 	if (text) { for (char const * p = text; *p; p++) Stub_GlyphXChecksum = Stub_GlyphXChecksum * 31 + (unsigned char)*p; }
 }
 bool DLL_Export_Get_Input_Key_State(KeyNumType key) { (void)key; return Stub_ShiftDown != 0; }
-TARGET As_Target(CELL cell) { return (TARGET)(0x40000000L + (long)(unsigned short)cell); }
+TARGET As_Target(CELL cell) { return (TARGET)(0x40000000L + (cnc_long)(unsigned short)cell); }
 bool Target_Legal(TARGET target) { return Stub_TargetLegalFlag != 0 && target != 0; }
 TARGET TargetClass(ObjectClass const * object) { return object ? object->As_Target() : 0; }
 void CC_Draw_Shape(void const * shapes, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fading, void const * ghost)

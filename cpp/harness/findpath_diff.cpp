@@ -31,6 +31,7 @@
 //     cpp/extracted/findpath/findpathstub.cpp \
 //     rust/target/release/libcnc_findpath.a -lpthread -ldl -lm \
 //     -o /tmp/cnc_findpath_diff
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
 
@@ -40,8 +41,8 @@ extern "C" {
 void cnc_findpath_reset_world(void);
 int cnc_findpath_bench_begins(void);
 int cnc_findpath_bench_ends(void);
-long long cnc_findpath_path_count(void);
-void cnc_findpath_set_path_count(long long value);
+int32_t cnc_findpath_path_count(void);
+void cnc_findpath_set_path_count(int32_t value);
 void cnc_findpath_set_default_move(int value);
 void cnc_findpath_set_use_can_enter_table(int value);
 void cnc_findpath_set_can_enter(int cell, int value);
@@ -58,13 +59,13 @@ void cnc_findpath_foot_set_team(void *pointer, int present, int round_about, int
 void *cnc_findpath_new_path_type(void);
 void cnc_findpath_destroy_path_type(void *pointer);
 signed char *cnc_findpath_new_command_buffer(int length);
-unsigned long *cnc_findpath_new_overlap_buffer(void);
+uint32_t *cnc_findpath_new_overlap_buffer(void);
 void cnc_findpath_path_set(void *pointer, int field, long long value, void *ptr);
 long long cnc_findpath_path_get(const void *pointer, int field);
 int cnc_findpath_path_command(const void *pointer, int index);
 void cnc_findpath_path_set_command(void *pointer, int index, int value);
-unsigned long cnc_findpath_path_overlap(const void *pointer, int index);
-void cnc_findpath_path_set_overlap(void *pointer, int index, unsigned long value);
+uint32_t cnc_findpath_path_overlap(const void *pointer, int index);
+void cnc_findpath_path_set_overlap(void *pointer, int index, uint32_t value);
 int cnc_findpath_point_relative_to_line(int x, int z, int x1, int z1, int x2, int z2);
 int cnc_findpath_cell_x(int cell);
 int cnc_findpath_cell_y(int cell);
@@ -172,7 +173,7 @@ static void check_counters(const char *what)
     CHECK(CNC_Findpath_BenchEnds == cnc_findpath_bench_ends(),
           "%s bench ends cpp=%d rs=%d", what, CNC_Findpath_BenchEnds, cnc_findpath_bench_ends());
     CHECK(PathCount == cnc_findpath_path_count(),
-          "%s pathcount cpp=%ld rs=%lld", what, PathCount, cnc_findpath_path_count());
+          "%s pathcount cpp=%d rs=%d", what, (int)PathCount, (int)cnc_findpath_path_count());
 }
 
 /* ---- scalar helpers ---------------------------------------------------- */
@@ -295,10 +296,10 @@ static void test_safety(void)
 struct PathFixture {
     PathType cpp;
     FacingType cpp_cmd[64];
-    unsigned long cpp_overlap[512];
+    uint32_t cpp_overlap[512];
     void *rs;
     FacingType *rs_cmd;
-    unsigned long *rs_overlap;
+    uint32_t *rs_overlap;
     PathFixture(CELL start) : rs(0), rs_cmd(0), rs_overlap(0)
     {
         memset(&cpp, 0, sizeof(cpp));
@@ -311,7 +312,7 @@ struct PathFixture {
         cpp.LastFixup = -1;
         rs = cnc_findpath_new_path_type();
         rs_cmd = (FacingType*)cnc_findpath_new_command_buffer(64);
-        rs_overlap = (unsigned long*)cnc_findpath_new_overlap_buffer();
+        rs_overlap = (uint32_t*)cnc_findpath_new_overlap_buffer();
         cnc_findpath_path_set(rs, 0, start, 0);
         cnc_findpath_path_set(rs, 3, 0, rs_cmd);
         cnc_findpath_path_set(rs, 4, 0, rs_overlap);
@@ -331,7 +332,7 @@ struct PathFixture {
         }
         for (int i = 0; i < 512; i++) {
             if (cpp_overlap[i] != cnc_findpath_path_overlap(rs, i)) {
-                CHECK(false, "%s overlap[%d] cpp=%lu rs=%lu", what, i, cpp_overlap[i], cnc_findpath_path_overlap(rs, i));
+                CHECK(false, "%s overlap[%d] cpp=%u rs=%u", what, i, (unsigned)cpp_overlap[i], (unsigned)cnc_findpath_path_overlap(rs, i));
                 break;
             }
         }

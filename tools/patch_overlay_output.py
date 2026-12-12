@@ -407,24 +407,40 @@ def main() -> int:
             % allocations)
 
     # 9. The BufferPipe construction the translator could not spell.
-    text = replace_once(
-        text,
-        """object_unsafe!(
+    # normalize_cpp2rust.py's `_expand_object_unsafe` already rewrites the
+    # raw `object_unsafe!(bpipe, BufferPipe(...))` macro to the
+    # zeroed-local + `BufferPipe::construct` form before this patch runs
+    # (see the loaddlg precedent in patch_loaddlg_output.py), so the raw
+    # macro never reaches here. Accept either shape; step 10 below then
+    # rewrites the LazyCell staging-buffer read to its accessor.
+    _bpipe_old = """object_unsafe!(
             bpipe,
             BufferPipe(
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut _staging_buffer_11)).as_mut_ptr()
                     as *mut c_void),
                 (::std::mem::size_of::<[c_char; 32000]>() as i32)
             )
-        );""",
-        """let mut bpipe: BufferPipe = std::mem::zeroed();
+        );"""
+    _bpipe_normalized = (
+        "let mut bpipe: BufferPipe = std::mem::zeroed();\n"
+        "    BufferPipe::construct(&raw mut bpipe, \n"
+        "                ((*std::cell::LazyCell::force_mut(&mut *&raw mut _staging_buffer_11)).as_mut_ptr()\n"
+        "                    as *mut c_void),\n"
+        "                (::std::mem::size_of::<[c_char; 32000]>() as i32)\n"
+        "            );"
+    )
+    _bpipe_new = """let mut bpipe: BufferPipe = std::mem::zeroed();
         BufferPipe::construct(&raw mut bpipe,
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut _staging_buffer_11))
                 .as_mut_ptr() as *mut c_void),
             (::std::mem::size_of::<[c_char; 32000]>() as i32)
-        );""",
-        "Write_INI's BufferPipe",
-    )
+        );"""
+    if text.count(_bpipe_old) == 1:
+        text = replace_once(text, _bpipe_old, _bpipe_new,
+                            "Write_INI's BufferPipe")
+    else:
+        text = replace_once(text, _bpipe_normalized, _bpipe_new,
+                            "Write_INI's BufferPipe")
 
     # 10. Replace the lowered LazyCell global reads with named accessors.
     for raw, accessor in (

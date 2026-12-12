@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -191,7 +194,7 @@ class DisplayClass: public MapClass
 		/*
 		** Computes starting position based on player's units' Coords.
 		*/
-		void Compute_Start_Pos(long& x, long& y);
+		void Compute_Start_Pos(cnc_long& x, cnc_long& y);
 
 		/*
 		**	File I/O.

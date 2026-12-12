@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The state the findpath closure keeps out of the translation. The Rust
 // side carries the identical state in `tools/patch_findpath_output.py`'s
 // published definitions; the differential harness drives both with the
@@ -18,7 +21,7 @@ CELL const AdjacentCell[FACING_COUNT] = {
 
 int CNC_Findpath_BenchBegins = 0;
 int CNC_Findpath_BenchEnds = 0;
-long PathCount = 0;
+cnc_long PathCount = 0;
 MoveType CNC_Findpath_CanEnterTable[MAP_CELL_TOTAL] = {};
 bool CNC_Findpath_UseCanEnterTable = false;
 MoveType CNC_Findpath_DefaultMove = MOVE_OK;

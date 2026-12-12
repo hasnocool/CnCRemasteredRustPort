@@ -16,6 +16,7 @@
 //     cpp/extracted/map/map.cpp cpp/extracted/map/mapstub.cpp \
 //     rust/target/release/libcnc_map.a -lpthread -ldl -lm \
 //     -o /tmp/cnc_map_diff
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
 
@@ -63,7 +64,7 @@ void cnc_map_place_down(short cell, ObjectClass * object);
 void cnc_map_pick_up(short cell, ObjectClass * object);
 void cnc_map_overlap_down(short cell, ObjectClass * object);
 void cnc_map_overlap_up(short cell, ObjectClass * object);
-long cnc_map_overpass(void);
+int32_t cnc_map_overpass(void);
 int cnc_map_write_binary(Pipe * pipe);
 int cnc_map_read_binary(Straw * straw);
 void cnc_map_logic(void);
@@ -78,7 +79,7 @@ int cnc_map_zone_span(short cell, int zone, MZoneType check);
 int cnc_map_nearby_location(short cell, SpeedType speed, int zone, MZoneType check, bool checkflagged, int locationmod);
 int cnc_map_base_region(short cell, HousesType * house_out, ZoneType * zone_out);
 int cnc_map_destroy_bridge_at(short cell);
-void cnc_map_detach(long target, bool all);
+void cnc_map_detach(int32_t target, bool all);
 int cnc_map_intact_bridge_count(void);
 int cnc_map_pick_random_location(void);
 void cnc_map_shroud_the_map(HouseClass * house);
@@ -89,7 +90,7 @@ void cnc_map_session_clear_players(void);
 void cnc_map_set_scen(int theater, int bridge_count, int is_bridge_changed);
 void cnc_map_set_special(int is_ctf);
 void cnc_map_set_player_ptr(HouseClass * house);
-void cnc_map_set_frame(long value);
+void cnc_map_set_frame(int32_t value);
 void cnc_map_set_new_ini_format(int value);
 void cnc_map_set_template(int type_id, int width, int height, int is_crate);
 void cnc_map_set_overlay(int type_id, int is_crate);

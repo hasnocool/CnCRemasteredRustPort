@@ -185,8 +185,8 @@ def main():
 
     # --- Clean vtable identity read (AbstractClass is a ZST) ------------
     text = replace_n(text,
-        'let mut abstract_vtable: u64 =\n            (*((&mut abstract_object as *mut AbstractClass) as *mut u64));',
-        'let mut abstract_vtable: u64 = abstract_object.VtableWord;',
+        'let mut abstract_vtable: u32 =\n            (*((&mut abstract_object as *mut AbstractClass) as *mut u32));',
+        'let mut abstract_vtable: u32 = abstract_object.VtableWord;',
         1, 'abstract_vtable read')
 
     # --- MapClass Default initializer (flattened vector fields) -----
@@ -261,6 +261,12 @@ def main():
             raise SystemExit("patch_map_td_output: %s remains after rewrite" % suffixed)
     if re.search(r"LazyCell::force_mut\(", text):
         raise SystemExit("patch_map_td_output: LazyCell::force_mut remains")
+    # --- Frame % count: Frame global stays i64 in generated output, count is i32;
+    # original C++ is cnc_long (i32) % int, so cast Frame to i32 (Win32 long width).
+    text = replace_n(text,
+        "((*Frame_get_mut()) % (count))",
+        "(((*Frame_get_mut()) as i32) % (count))",
+        1, "Frame rem i32 cast")
 
     # --- upcasts ------------------------------------------------------------
     text = re.sub(r"(MapClass::\w+\(\s*)(&raw mut \(\*Map_get_mut\(\)\))",

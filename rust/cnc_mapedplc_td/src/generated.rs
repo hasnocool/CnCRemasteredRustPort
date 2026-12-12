@@ -1,12 +1,20 @@
 use std::ffi::{c_char, c_void};
-pub unsafe fn XY_Coord_0(mut x: i16, mut y: i16) -> i64 {
-    return (((((y as u16) as i64) << (16)) | ((x as u16) as i64)) as i64);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+pub unsafe fn XY_Coord_0(mut x: i16, mut y: i16) -> i32 {
+    return (((((y as u16) as i32) << (16)) | ((x as u16) as i32)) as i32);
 }
-pub unsafe fn Coord_X_1(mut coord: i64) -> i16 {
-    return ((((coord) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_X_1(mut coord: i32) -> i16 {
+    return ((((coord) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_Y_2(mut coord: i64) -> i16 {
-    return (((((coord) >> (16)) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_Y_2(mut coord: i32) -> i16 {
+    return (((((coord) >> (16)) & (65535)) as i16) as i16);
 }
 pub unsafe fn XY_Cell_3(mut x: i32, mut y: i32) -> i32 {
     return ((((x) & (255)) | (((y) & (255)) << (8))) as i32);
@@ -27,20 +35,20 @@ pub unsafe fn Lepton_To_Cell_7(mut lepton_distance: i16) -> i32 {
     }
     return cell;
 }
-pub unsafe fn Coord_XCell_8(mut coord: i64) -> i32 {
+pub unsafe fn Coord_XCell_8(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_X_1(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_YCell_9(mut coord: i64) -> i32 {
+pub unsafe fn Coord_YCell_9(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_Y_2(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_Cell_10(mut coord: i64) -> i32 {
+pub unsafe fn Coord_Cell_10(mut coord: i32) -> i32 {
     return (unsafe {
         let _x: i32 = (unsafe { Coord_XCell_8(coord) });
         let _y: i32 = (unsafe { Coord_YCell_9(coord) });
         XY_Cell_3(_x, _y)
     });
 }
-pub unsafe fn Cell_Coord_11(mut cell: i32) -> i64 {
+pub unsafe fn Cell_Coord_11(mut cell: i32) -> i32 {
     return (unsafe {
         let _x: i16 = ((((unsafe { Cell_X_4(cell) }) << (8)) + ((256) / (2))) as i16);
         let _y: i16 = ((((unsafe { Cell_Y_5(cell) }) << (8)) + ((256) / (2))) as i16);
@@ -453,7 +461,7 @@ pub struct ObjectClass {
     pub Idx: i32,
     pub TemplateIdx: i32,
     pub IsTechnoFlag: bool,
-    pub Coord: i64,
+    pub Coord: i32,
     pub OwnerHouse: HousesType,
     pub Trigger: *mut TriggerClass,
     pub UnlimboResult: i32,
@@ -512,12 +520,12 @@ pub unsafe fn Can_Enter_Cell(this: *mut Self, mut cell: i32) -> i32 {
         (*record_25_get_mut()).LastCanEnterCell = cell;
         return ((*record_25_get_mut()).CanEnterResult);
     }
-pub unsafe fn Unlimbo(this: *mut Self, mut coord: i64) -> bool {
+pub unsafe fn Unlimbo(this: *mut Self, mut coord: i32) -> bool {
         (*record_25_get_mut())
             .UnlimboCalls
             .postfix_inc();
         (*record_25_get_mut()).LastUnlimboCoord =
-            (coord as i32);
+            ((coord as i64) as i32);
         (*record_25_get_mut()).UnlimboScenarioInit =
             (*ScenarioInit_32_get_mut());
         return (((*this).UnlimboResult) != (0));
@@ -529,7 +537,7 @@ pub struct TechnoClass {
     pub Idx: i32,
     pub TemplateIdx: i32,
     pub IsTechnoFlag: bool,
-    pub Coord: i64,
+    pub Coord: i32,
     pub OwnerHouse: HousesType,
     pub Trigger: *mut TriggerClass,
     pub UnlimboResult: i32,
@@ -552,7 +560,7 @@ pub struct BuildingClass {
     pub Idx: i32,
     pub TemplateIdx: i32,
     pub IsTechnoFlag: bool,
-    pub Coord: i64,
+    pub Coord: i32,
     pub OwnerHouse: HousesType,
     pub Trigger: *mut TriggerClass,
     pub UnlimboResult: i32,
@@ -564,7 +572,7 @@ pub struct InfantryClass {
     pub Idx: i32,
     pub TemplateIdx: i32,
     pub IsTechnoFlag: bool,
-    pub Coord: i64,
+    pub Coord: i32,
     pub OwnerHouse: HousesType,
     pub Trigger: *mut TriggerClass,
     pub UnlimboResult: i32,
@@ -583,7 +591,7 @@ pub struct CellClass {
     pub IsTrigger: i32,
 }
 impl CellClass {
-pub unsafe fn Spot_Index(mut coord: i64) -> i32 {
+pub unsafe fn Spot_Index(mut coord: i32) -> i32 {
         return (0);
     }
 pub unsafe fn Cell_Occupier(this: *mut Self) -> *mut ObjectClass {
@@ -623,10 +631,10 @@ impl Default for CellClass {
 #[derive(Copy, Clone)]
 pub struct BaseNodeClass {
     pub Type: i32,
-    pub Coord: i64,
+    pub Coord: i32,
 }
 impl BaseNodeClass {
-    pub unsafe fn construct_1(this: *mut Self, mut type_: i32, mut coord: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut type_: i32, mut coord: i32) {
         (&raw mut (*this).Type).write(type_);
         (&raw mut (*this).Coord).write(coord);
     }
@@ -891,7 +899,7 @@ pub struct WWMessageBox {}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct MouseClass {
-    pub TacticalCoord: i64,
+    pub TacticalCoord: i32,
     pub ZoneCell: i32,
     pub ZoneOffset: i16,
     pub TacPixelX: i32,
@@ -901,7 +909,7 @@ pub struct MouseClass {
     pub PendingObjectPtr: *mut ObjectClass,
     pub PendingObject: *const ObjectTypeClass,
     pub PendingHouse: HousesType,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
 }
 impl MouseClass {
 pub unsafe fn operator_index(this: *mut Self, mut cell: i32) -> *mut CellClass {
@@ -931,12 +939,11 @@ pub unsafe fn Set_Cursor_Shape(this: *mut Self, mut shape: *const i16) {
                 -99_i32
             };
     }
-pub unsafe fn Overpass(this: *mut Self) -> i64 {
+pub unsafe fn Overpass(this: *mut Self) -> i32 {
         (*record_25_get_mut())
             .OverpassCalls
             .postfix_inc();
-        return (((*record_25_get_mut()).OverpassValue)
-            as i64);
+        return ((*record_25_get_mut()).OverpassValue);
     }
 }
 impl Default for MouseClass {
@@ -962,7 +969,7 @@ impl MapClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct MapEditClass {
-    pub TacticalCoord: i64,
+    pub TacticalCoord: i32,
     pub ZoneCell: i32,
     pub ZoneOffset: i16,
     pub TacPixelX: i32,
@@ -972,7 +979,7 @@ pub struct MapEditClass {
     pub PendingObjectPtr: *mut ObjectClass,
     pub PendingObject: *const ObjectTypeClass,
     pub PendingHouse: HousesType,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Objects: [*const ObjectTypeClass; 64],
     pub ObjCount: i32,
     pub LastChoice: i32,
@@ -2452,11 +2459,12 @@ pub unsafe fn Find_Or_Make_51(mut trigger: *mut TriggerClass) -> *mut TriggerCla
 }
 
 impl InfantryClass {
-    pub unsafe fn Set_Occupy_Bit(this: *mut Self, mut coord: i64) {
+    pub unsafe fn Set_Occupy_Bit(this: *mut Self, mut coord: i32) {
         (*record_25_get_mut())
             .SetOccupyBitCalls
             .postfix_inc();
-        (*record_25_get_mut()).LastSetOccupyCoord = coord;
+        (*record_25_get_mut()).LastSetOccupyCoord =
+            (coord as i64);
     }
 }
 
@@ -2746,8 +2754,8 @@ pub unsafe fn Cell_Object_64(mut cell: i32, mut x: i32, mut y: i32) -> *mut Obje
         [((*record_25_get_mut()).CellObjectIdx) as usize]
         as *mut ObjectClass);
 }
-pub unsafe fn Pixel_To_Coord_65(mut x: i32, mut y: i32) -> i64 {
-    return ((*record_25_get_mut()).PixelCoord);
+pub unsafe fn Pixel_To_Coord_65(mut x: i32, mut y: i32) -> i32 {
+    return ((*record_25_get_mut()).PixelCoord as i32);
 }
 pub unsafe fn Get_Mouse_X_66() -> i32 {
     return ((*(*_Kbd_29_get_mut())).MouseQX);
@@ -2755,17 +2763,17 @@ pub unsafe fn Get_Mouse_X_66() -> i32 {
 pub unsafe fn Get_Mouse_Y_67() -> i32 {
     return ((*(*_Kbd_29_get_mut())).MouseQY);
 }
-pub unsafe fn Is_Spot_Free_68(mut coord: i64) -> bool {
+pub unsafe fn Is_Spot_Free_68(mut coord: i32) -> bool {
     (*record_25_get_mut())
         .SpotFreeCalls
         .postfix_inc();
     return (((*record_25_get_mut()).SpotFreeResult) != (0));
 }
-pub unsafe fn Closest_Free_Spot_69(mut coord: i64) -> i64 {
+pub unsafe fn Closest_Free_Spot_69(mut coord: i32) -> i32 {
     (*record_25_get_mut())
         .ClosestCalls
         .postfix_inc();
-    return ((*record_25_get_mut()).ClosestSpot);
+    return ((*record_25_get_mut()).ClosestSpot as i32);
 }
 pub unsafe fn Set_Default_Mouse_70(mut shape: i32) {
     (*record_25_get_mut())
@@ -2846,8 +2854,8 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
         let mut i: i32 = 0_i32;
         let mut typeindex: i32 = 0_i32;
         let mut commands: *mut ControlClass = std::ptr::null_mut();
-            let mut gdibtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut gdibtn, 
+        let mut gdibtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut gdibtn, 
                 (anon_104_BUTTON_GDI as i32),
                 c"GDI".as_ptr(),
                 (unsafe {
@@ -2866,10 +2874,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_GDI_Y as i32),
                 (anon_102_D_GDI_W as i32),
                 (anon_102_D_GDI_H as i32)
-            )
-        ;
-            let mut nodbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut nodbtn, 
+            );
+        let mut nodbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut nodbtn, 
                 (anon_104_BUTTON_NOD as i32),
                 c"NOD".as_ptr(),
                 (unsafe {
@@ -2888,10 +2895,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_NOD_Y as i32),
                 (anon_102_D_NOD_W as i32),
                 (anon_102_D_NOD_H as i32)
-            )
-        ;
-            let mut neutbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut neutbtn, 
+            );
+        let mut neutbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut neutbtn, 
                 (anon_104_BUTTON_NEUTRAL as i32),
                 c"Neutral".as_ptr(),
                 (unsafe {
@@ -2910,10 +2916,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_NEUTRAL_Y as i32),
                 (anon_102_D_NEUTRAL_W as i32),
                 (anon_102_D_NEUTRAL_H as i32)
-            )
-        ;
-            let mut multi1btn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut multi1btn, 
+            );
+        let mut multi1btn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut multi1btn, 
                 (anon_104_BUTTON_MULTI1 as i32),
                 c"M1".as_ptr(),
                 (unsafe {
@@ -2932,10 +2937,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI1_Y as i32),
                 (anon_102_D_MULTI1_W as i32),
                 (anon_102_D_MULTI1_H as i32)
-            )
-        ;
-            let mut multi2btn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut multi2btn, 
+            );
+        let mut multi2btn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut multi2btn, 
                 (anon_104_BUTTON_MULTI2 as i32),
                 c"M2".as_ptr(),
                 (unsafe {
@@ -2954,10 +2958,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI2_Y as i32),
                 (anon_102_D_MULTI2_W as i32),
                 (anon_102_D_MULTI2_H as i32)
-            )
-        ;
-            let mut multi3btn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut multi3btn, 
+            );
+        let mut multi3btn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut multi3btn, 
                 (anon_104_BUTTON_MULTI3 as i32),
                 c"M3".as_ptr(),
                 (unsafe {
@@ -2976,10 +2979,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI3_Y as i32),
                 (anon_102_D_MULTI3_W as i32),
                 (anon_102_D_MULTI3_H as i32)
-            )
-        ;
-            let mut multi4btn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut multi4btn, 
+            );
+        let mut multi4btn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut multi4btn, 
                 (anon_104_BUTTON_MULTI4 as i32),
                 c"M4".as_ptr(),
                 (unsafe {
@@ -2998,10 +3000,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI4_Y as i32),
                 (anon_102_D_MULTI4_W as i32),
                 (anon_102_D_MULTI4_H as i32)
-            )
-        ;
-            let mut nextbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_1(&raw mut nextbtn, 
+            );
+        let mut nextbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_1(&raw mut nextbtn, 
                 (anon_104_BUTTON_NEXT as i32),
                 901,
                 (unsafe {
@@ -3020,10 +3021,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_RIGHT_Y as i32),
                 (anon_102_D_RIGHT_W as i32),
                 (anon_102_D_RIGHT_H as i32)
-            )
-        ;
-            let mut prevbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_1(&raw mut prevbtn, 
+            );
+        let mut prevbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_1(&raw mut prevbtn, 
                 (anon_104_BUTTON_PREV as i32),
                 902,
                 (unsafe {
@@ -3042,10 +3042,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_LEFT_Y as i32),
                 (anon_102_D_LEFT_W as i32),
                 (anon_102_D_LEFT_H as i32)
-            )
-        ;
-            let mut okbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_1(&raw mut okbtn, 
+            );
+        let mut okbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_1(&raw mut okbtn, 
                 (anon_104_BUTTON_OK as i32),
                 917,
                 (unsafe {
@@ -3064,10 +3063,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_OK_Y as i32),
                 (anon_102_D_OK_W as i32),
                 (anon_102_D_OK_H as i32)
-            )
-        ;
-            let mut cancelbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_1(&raw mut cancelbtn, 
+            );
+        let mut cancelbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_1(&raw mut cancelbtn, 
                 (anon_104_BUTTON_CANCEL as i32),
                 918,
                 (unsafe {
@@ -3086,10 +3084,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_CANCEL_Y as i32),
                 (anon_102_D_CANCEL_W as i32),
                 (anon_102_D_CANCEL_H as i32)
-            )
-        ;
-            let mut templatebtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut templatebtn, 
+            );
+        let mut templatebtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut templatebtn, 
                 (anon_104_BUTTON_TEMPLATE as i32),
                 c"Template".as_ptr(),
                 (unsafe {
@@ -3108,10 +3105,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_TEMPLATE_Y as i32),
                 (anon_102_D_TEMPLATE_W as i32),
                 (anon_102_D_TEMPLATE_H as i32)
-            )
-        ;
-            let mut overlaybtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut overlaybtn, 
+            );
+        let mut overlaybtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut overlaybtn, 
                 (anon_104_BUTTON_OVERLAY as i32),
                 c"Overlay".as_ptr(),
                 (unsafe {
@@ -3130,10 +3126,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_OVERLAY_Y as i32),
                 (anon_102_D_OVERLAY_W as i32),
                 (anon_102_D_OVERLAY_H as i32)
-            )
-        ;
-            let mut smudgebtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut smudgebtn, 
+            );
+        let mut smudgebtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut smudgebtn, 
                 (anon_104_BUTTON_SMUDGE as i32),
                 c"Smudge".as_ptr(),
                 (unsafe {
@@ -3152,10 +3147,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_SMUDGE_Y as i32),
                 (anon_102_D_SMUDGE_W as i32),
                 (anon_102_D_SMUDGE_H as i32)
-            )
-        ;
-            let mut terrainbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut terrainbtn, 
+            );
+        let mut terrainbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut terrainbtn, 
                 (anon_104_BUTTON_TERRAIN as i32),
                 c"Terrain".as_ptr(),
                 (unsafe {
@@ -3174,10 +3168,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_TERRAIN_Y as i32),
                 (anon_102_D_TERRAIN_W as i32),
                 (anon_102_D_TERRAIN_H as i32)
-            )
-        ;
-            let mut unitbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut unitbtn, 
+            );
+        let mut unitbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut unitbtn, 
                 (anon_104_BUTTON_UNIT as i32),
                 c"Unit".as_ptr(),
                 (unsafe {
@@ -3196,10 +3189,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_UNIT_Y as i32),
                 (anon_102_D_UNIT_W as i32),
                 (anon_102_D_UNIT_H as i32)
-            )
-        ;
-            let mut infantrybtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut infantrybtn, 
+            );
+        let mut infantrybtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut infantrybtn, 
                 (anon_104_BUTTON_INFANTRY as i32),
                 c"Infantry".as_ptr(),
                 (unsafe {
@@ -3218,10 +3210,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_INFANTRY_Y as i32),
                 (anon_102_D_INFANTRY_W as i32),
                 (anon_102_D_INFANTRY_H as i32)
-            )
-        ;
-            let mut aircraftbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut aircraftbtn, 
+            );
+        let mut aircraftbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut aircraftbtn, 
                 (anon_104_BUTTON_AIRCRAFT as i32),
                 c"Aircraft".as_ptr(),
                 (unsafe {
@@ -3240,10 +3231,9 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_AIRCRAFT_Y as i32),
                 (anon_102_D_AIRCRAFT_W as i32),
                 (anon_102_D_AIRCRAFT_H as i32)
-            )
-        ;
-            let mut buildingbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-            TextButtonClass::construct_2(&raw mut buildingbtn, 
+            );
+        let mut buildingbtn: TextButtonClass = unsafe { std::mem::zeroed() };
+    TextButtonClass::construct_2(&raw mut buildingbtn, 
                 (anon_104_BUTTON_BUILDING as i32),
                 c"Building".as_ptr(),
                 (unsafe {
@@ -3262,8 +3252,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_BUILDING_Y as i32),
                 (anon_102_D_BUILDING_W as i32),
                 (anon_102_D_BUILDING_H as i32)
-            )
-        ;
+            );
         (unsafe { MapEditClass::Clear_List(this) });
         (unsafe { TemplateTypeClass::Prep_For_Add() });
         (unsafe { OverlayTypeClass::Prep_For_Add() });
@@ -3865,7 +3854,7 @@ pub unsafe fn Start_Placement(this: *mut Self) {
     }
 pub unsafe fn Place_Object(this: *mut Self) -> i32 {
         let mut template_cell: i32 = 0_i32;
-        let mut obj_coord: i64 = 0_i64;
+        let mut obj_coord: i32 = 0_i32;
         let mut okflag: i32 = 0_i32;
         let mut occupy: *const i16 = std::ptr::null();
         let mut occupier: *mut ObjectClass = std::ptr::null_mut();
@@ -3944,7 +3933,7 @@ pub unsafe fn Place_Object(this: *mut Self) -> i32 {
             }
             if (okflag != 0) {
                 if (unsafe {
-                    let _coord: i64 = (unsafe {
+                    let _coord: i32 = (unsafe {
                         Cell_Coord_11((((*this).ZoneCell) + ((*this).ZoneOffset as i32)))
                     });
                     ObjectClass::Unlimbo(&raw mut (*(*this).PendingObjectPtr), _coord)
@@ -4047,7 +4036,7 @@ pub unsafe fn Place_Object(this: *mut Self) -> i32 {
             return (-1_i32);
         }
         if (unsafe {
-            let _coord: i64 =
+            let _coord: i32 =
                 (unsafe { Cell_Coord_11((((*this).ZoneCell) + ((*this).ZoneOffset as i32))) });
             ObjectClass::Unlimbo(&raw mut (*(*this).PendingObjectPtr), _coord)
         }) {
@@ -5069,7 +5058,7 @@ pub unsafe fn CNC_MAPEDPLC_TD_Pooled_Set(mut idx: i32, mut field: i32, mut value
                 break 'switch;
             }
             __v if __v == 1 => {
-                (*o).Coord = value;
+                (*o).Coord = (value as i32);
                 break 'switch;
             }
             __v if __v == 2 => {
@@ -5089,7 +5078,7 @@ pub unsafe fn CNC_MAPEDPLC_TD_Pooled_Set(mut idx: i32, mut field: i32, mut value
 pub unsafe fn CNC_MAPEDPLC_TD_BaseNode_Set(mut pos: i32, mut type_: i32, mut cell: i64) {
     (unsafe {
         let mut _object: BaseNodeClass = std::mem::zeroed();
-        BaseNodeClass::construct_1(&raw mut _object, type_, cell);
+        BaseNodeClass::construct_1(&raw mut _object, type_, (cell as i32));
         DynamicVectorClass_BaseNodeClass_::Add(
             &raw mut (*Base_22_get_mut()).Nodes,
             &mut _object,
@@ -5173,6 +5162,10 @@ pub unsafe fn CNC_MAPEDPLC_TD_Gadget_Set(mut pos: i32, mut id: i32) {
         (*GadgetTable_24_get_mut())[(pos) as usize].OnOff = 0;
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 
 pub type anon_102 = u32;
 pub const anon_102_D_DIALOG_W: anon_102 = 480;

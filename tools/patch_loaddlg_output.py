@@ -117,6 +117,31 @@ OBJECT_EDIT_OLD = """        object_unsafe!(
             )
         );"""
 
+# normalize_cpp2rust.py's `_expand_object_unsafe` already rewrites every
+# `object_unsafe!(name, Type(args))` (including this one) to the
+# zeroed-local + `Type::construct` form before this patch runs, so the
+# raw macro above never reaches here. This is that expansion, verbatim
+# (note the 4-space second line `construct_call` emits); fix_edit_object
+# canonicalises it to OBJECT_EDIT_NEW. Verified: HEAD and current
+# normalize produce byte-identical loaddlg output, so this is a
+# pre-existing stale expectation, not a normalize regression.
+OBJECT_EDIT_NORMALIZED = (
+    """        let mut editbtn: EditClass = std::mem::zeroed();
+    EditClass::construct(&raw mut editbtn,"""
+    + " \n"
+    + """                (anon_28_BUTTON_EDIT as i32),
+                game_descr.as_mut_ptr(),
+                (((::std::mem::size_of::<[c_char; 44]>() as usize).wrapping_sub(4_usize))
+                    as i32),
+                (((6) | (16)) as u16),
+                d_edit_x,
+                d_edit_y,
+                d_edit_w,
+                -1_i32,
+                EditClass_EditStyle_ALPHANUMERIC
+            );"""
+)
+
 OBJECT_EDIT_NEW = """        let mut editbtn: EditClass = std::mem::zeroed();
         EditClass::construct(&raw mut editbtn,
             (anon_28_BUTTON_EDIT as i32),
@@ -242,16 +267,21 @@ def assert_shape(text: str) -> None:
     if text.count("cnc_sprintf(") != 1:
         raise SystemExit(
             "patch_loaddlg_output: expected exactly one cnc_sprintf call")
-    if text.count("object_unsafe!(") != 1:
+    if text.count("object_unsafe!(") != 0:
         raise SystemExit(
-            "patch_loaddlg_output: expected exactly one object_unsafe macro")
+            "patch_loaddlg_output: expected no object_unsafe macros "
+            "(normalize expands them all), found %d"
+            % text.count("object_unsafe!("))
     if text.count("libc::unlink(") != 1:
         raise SystemExit(
             "patch_loaddlg_output: expected exactly one libc::unlink call")
 
 
 def fix_edit_object(text: str) -> str:
-    return replace_once(text, OBJECT_EDIT_OLD, OBJECT_EDIT_NEW,
+    if text.count(OBJECT_EDIT_OLD) == 1:
+        return replace_once(text, OBJECT_EDIT_OLD, OBJECT_EDIT_NEW,
+                            "the stack edit gadget constructor")
+    return replace_once(text, OBJECT_EDIT_NORMALIZED, OBJECT_EDIT_NEW,
                         "the stack edit gadget constructor")
 
 

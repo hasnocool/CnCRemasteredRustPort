@@ -1,5 +1,9 @@
 use std::ffi::{c_char, c_void};
 pub unsafe fn cnc_lrotl_0(mut value: i32, mut shift: i32) -> i32 {
+    shift &= 31;
+    if ((shift) == (0)) {
+        return value;
+    }
     return ((((value as u32) << (shift)) | ((value as u32) >> ((32) - (shift)))) as i32);
 }
 #[repr(C)]

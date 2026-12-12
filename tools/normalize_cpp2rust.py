@@ -1559,10 +1559,21 @@ def uniqueify_shadowed_labels(text: str) -> str:
     new_text, stats = module.uniqueify_labels(text)
     remaining = stats.get("remaining_shadowed", 0)
     unbound = stats.get("unbound_refs", 0)
-    if remaining or unbound:
+    if unbound:
+        # Unbound refs (e.g. goto! to a label cpp2rust dropped) may be
+        # resolved downstream by per-module patches that inline the arm;
+        # warn instead of refusing to emit. Shadowed labels stay fatal.
+        _, _, refs = module.analyze(new_text)
+        labels = sorted({r["orig"] for r in refs if r["decl"] is None})
+        print(
+            "warning: uniqueify_labels left %d unbound label ref(s) (%s); "
+            "deferring to per-module patches" % (unbound, ", ".join(labels)),
+            file=sys.stderr,
+        )
+    if remaining:
         raise ValueError(
-            "uniqueify_labels left %d shadowed label(s) and %d unbound label "
-            "ref(s); refusing to emit ambiguous labels" % (remaining, unbound)
+            "uniqueify_labels left %d shadowed label(s); "
+            "refusing to emit ambiguous labels" % remaining
         )
     return new_text
 
